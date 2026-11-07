@@ -284,6 +284,22 @@ def check_heading_wrap(page):
 
 def typography(context):
     page = context.new_page()
+    page.goto(BASE + "ceosuite/contact-us.html#gf_2")
+    page.keyboard.press("Escape")
+    popup = page.locator(".ceo-book-tour-popup")
+    panel = popup.locator(":scope > div")
+    viewport = page.viewport_size
+    for width, height in ((1536,695),(390,844),(320,568),(740,320)):
+        page.set_viewport_size({"width":width,"height":height})
+        box = panel.bounding_box()
+        assert box and box["y"] >= 0 and box["y"] + box["height"] <= height + 1
+        assert panel.locator(":scope > .relative").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        for action in popup.locator("[data-channel]").all():
+            action.click(trial=True)
+        popup.locator(".close-button").click(trial=True)
+    popup.locator(".close-button").click()
+    expect(popup).to_be_hidden()
+    page.set_viewport_size(viewport)
     page.add_init_script("""window.entries = [];
         window.replays = new Map();
         const schedule = window.setInterval, clear = window.clearInterval;
@@ -316,6 +332,7 @@ def typography(context):
             assert all(not w["withIntro"] for w in words)
             assert words[-1]["delay"] > words[0]["delay"]
             expect(title.locator(".workspace-motion-word")).to_have_count(0)
+            assert page.evaluate("entries.some(e=>e.id==='title-shine')")
             assert original == title.text_content() and title.locator("em").count() == 1
         heading = page.locator(label).first
         heading.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")

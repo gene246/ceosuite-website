@@ -372,6 +372,37 @@ html[data-site] .ceo-location-list .js-location-results>div {box-shadow:none;bor
 html[data-site] .form-card[data-contact-form] {border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 22px #18283b09}
 html[data-site] .form-card :is(input,select,textarea) {border-color:var(--line);border-radius:2px}
 html[data-site] .form-grid>* {min-width:0}
+.ceo-book-tour-popup {
+  --tour-gap:clamp(8px,2vmin,24px);
+  --tour-pad:clamp(16px,3vw,32px);
+  height:100vh;height:100dvh;
+}
+.ceo-book-tour-popup:not(.hidden) {
+  display:grid;place-items:center;box-sizing:border-box;
+  padding:max(var(--tour-gap),env(safe-area-inset-top)) max(var(--tour-gap),env(safe-area-inset-right))
+    max(var(--tour-gap),env(safe-area-inset-bottom)) max(var(--tour-gap),env(safe-area-inset-left));
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+}
+.ceo-book-tour-popup > div {
+  position:relative;inset:auto;transform:none;translate:none;width:min(100%,640px);max-width:100%;
+  max-height:100%;display:flex;flex-direction:column;padding:0;overflow:hidden;
+}
+.ceo-book-tour-popup > div > .relative {
+  min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 var(--tour-pad) var(--tour-pad);
+  scroll-padding-top:60px;
+}
+.ceo-book-tour-popup .relative > .heading6:first-child {
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;min-height:54px;
+  padding:10px 48px 10px 0;background:white;
+}
+.ceo-book-tour-popup .close-button {
+  top:5px;right:var(--tour-pad);z-index:3;width:44px;height:44px;display:grid;place-items:center;
+  border-radius:50%;background:white;
+}
+.ceo-book-tour-popup .form-card {padding:clamp(12px,2vw,24px)}
+@media(max-width:440px) {
+  .ceo-book-tour-popup .form-actions > button {width:100%}
+}
 /* Footer navigation shares the header palette. The floating contact button and
    newsletter dialog retain their own surfaces. */
 html[data-site] footer {background:var(--chrome);border-top:1px solid var(--chrome-rule)}
@@ -641,6 +672,12 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
 /* Recovered themes colour descendant spans. Each word should keep the colour
    of its original parent, including an emphasised phrase inside a title. */
 html[data-site] .workspace-motion-word {display:inline;position:relative;color:inherit!important;pointer-events:none}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .workspace-motion-word.title-glint {
+    background:linear-gradient(110deg,currentColor 42%,var(--edge-light) 50%,currentColor 58%) 100% 0 / 300% 100%;
+    background-clip:text;-webkit-text-fill-color:transparent;
+  }
+}
 
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   .concept-actions a:first-child::after,

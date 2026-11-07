@@ -514,7 +514,8 @@
 
     // Keep the original text, inline emphasis and line breaks. The temporary
     // word wrappers live only for the duration of a reveal.
-    function playWords(heading, hero) {
+    const shoneTitles = new WeakSet();
+    async function playWords(heading, hero) {
       if (heading.querySelector('.workspace-motion-word')) return;
       const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
       const nodes = [];
@@ -536,24 +537,40 @@
         node.replaceWith(fragment);
       }
       const small = !hero && heading.matches('label,legend,dt,th,figcaption,.concept-kicker,.text-eyebrow,.text-label,.js-hero-subtitle');
-      const stagger = Math.min(hero ? 76 : 60,(small ? 260 : 490)/Math.max(1,words.length-1));
+      const stagger = Math.min(hero ? 100 : 82,(small ? 350 : 650)/Math.max(1,words.length-1));
       const frames = hero
         ? [{filter:'blur(6px)',opacity:.35,top:'.12em'},{filter:'blur(0)',opacity:1,top:'0'}]
         : small
           ? [{opacity:.2,top:'.26em'},{opacity:1,top:'0'}]
           : [{clipPath:'inset(0 -8% 90%)',top:'.48em',opacity:.28},
              {clipPath:'inset(-15% -8%)',top:'0',opacity:1}];
-      for (const [i,word] of words.entries()) {
-        const animation = word.animate(frames,{id:hero ? 'hero-focus' : 'section-words',
-          duration:small ? 420 : 620,delay:i*stagger,easing:motionEase,fill:'backwards'});
+      async function play(word,keyframes,options) {
+        const animation = word.animate(keyframes,options);
         running.add(animation);
-        const clean = () => {
-          running.delete(animation);
+        try { await animation.finished; } finally { running.delete(animation); }
+      }
+      try {
+        await Promise.all(words.map((word,i)=>play(word,frames,{id:hero ? 'hero-focus' : 'section-words',
+          duration:small ? 590 : 850,delay:i*stagger,easing:motionEase,fill:'backwards'})));
+        if (!(hero || heading.matches('h1,h2,h3,h4,h5,h6,[role="heading"]')) || shoneTitles.has(heading) ||
+            !heading.isConnected || !motionVisible() || matchMedia('(forced-colors:active)').matches) return;
+        const box = heading.getBoundingClientRect();
+        if (!box.width || box.bottom<=0 || box.top>=innerHeight) return;
+        shoneTitles.add(heading);
+        const positions = words.map(word=>(word.getBoundingClientRect().left-box.left)/box.width);
+        await Promise.all(words.map((word,i)=>{
+          word.classList.add('title-glint');
+          return play(word,[{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0'}],
+            {id:'title-shine',duration:380,delay:Math.max(0,positions[i])*460,easing:'linear',fill:'both'});
+        }));
+      } catch (error) {
+        if (error.name !== 'AbortError') throw error;
+      } finally {
+        for (const word of words) {
           const parent = word.parentNode;
           word.replaceWith(word.textContent);
           parent?.normalize();
-        };
-        animation.finished.then(clean,clean);
+        }
       }
     }
 
