@@ -477,7 +477,7 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
 
 /* Recovered themes colour descendant spans. Each word should keep the colour
    of its original parent, including an emphasised phrase inside a title. */
-html[data-site] main .workspace-motion-word {display:inline-block;max-width:100%;color:inherit!important}
+html[data-site] .workspace-motion-word {display:inline-block;max-width:100%;color:inherit!important;pointer-events:none}
 
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   .concept-actions a:first-child::after,
@@ -767,4 +767,60 @@ html[data-site] main :is(.blog-content,.common-content) > h2 {
 html[data-site] main .blog-content blockquote {
   border-inline-start:3px solid var(--brand);background:var(--wash);
   padding:1rem clamp(1rem,3vw,2rem);margin-block:1.5rem;
+}
+
+/* Standalone policy sections retain their source order in both reading layouts. */
+html[data-site] main :is(.ceo-common-content,.workwise-common-content) p {line-height:1.75}
+html[data-site] main :is(.common-content,div.mt-8.workwise-common-content) > h2 {
+  color:var(--ink);border-top:1px solid var(--section-rule);padding-top:1em;
+  margin:1.4em 0 .55em;font:500 clamp(1.45rem,2vw,2.15rem)/1.16 var(--display);
+}
+@media(min-width:960px) {
+  html[data-site] :is(.ceo-common-content,.workwise-common-content) div:has(> .common-content,> .mt-8.workwise-common-content) {
+    display:grid;grid-template-columns:minmax(12rem,.72fr) minmax(0,1.65fr);
+    grid-template-rows:auto 1fr;gap:0 clamp(2.5rem,5vw,6rem);align-items:start;
+  }
+  html[data-site] :is(.ceo-common-content,.workwise-common-content) :is(.common-content,.mt-8.workwise-common-content) {
+    grid-column:2;grid-row:1/3;margin-top:0;max-width:72ch;
+  }
+}
+
+/* Give the recovered service, careers and company chapters their own hierarchy. */
+html[data-site] main > :is(.ceo-two-columns-card-with-image,.ceo-available-services,.ceo-why-ceo-suite,.ceo-office-banner-with-tabs) {
+  padding-block:var(--section-space);background-color:var(--section-tint);
+}
+html[data-site] main :is(.ceo-two-columns-card-with-image,.ceo-available-services,.ceo-office-banner-with-tabs,.ceo-open-position)
+  :is(.container-sm,.container-md) > h5,
+html[data-site] .ceo-service-text-and-image h1,
+html[data-site] .career-form h6.heading6:first-child {
+  font:500 clamp(2rem,3.6vw,3.65rem)/1.1 var(--display);letter-spacing:-.04em;text-wrap:balance;
+}
+html[data-site] .ceo-career-detail p > strong:only-child {
+  display:inline-block;color:var(--brand-dark);font:550 clamp(1.15rem,1.6vw,1.5rem)/1.35 var(--display);
+}
+html[data-site] .ceo-career-detail :is(p,ul) {max-width:70ch;line-height:1.7}
+html[data-site="workwise"] .wise-text-image-card-v2.bg-blue .text-turquoise {color:#bce6e1}
+
+/* Product photography and booking details share the first fold of the catalogue. */
+html[data-site="workwise"] main > .content-area > .site-main,
+html[data-site="workwise"] main:has(> .content-area) > #sidebar {
+  width:min(91%,1200px);margin-inline:auto;padding-block:clamp(2rem,4vw,4rem);
+}
+html[data-site="workwise"] .site-main .woocommerce-breadcrumb {color:var(--section-muted);margin-bottom:1.5rem}
+html[data-site="workwise"] .site-main div.product {
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;
+}
+.site-main div.product::before,.site-main div.product::after {display:none}
+html[data-site="workwise"] #primary .site-main div.product > :is(.images,.summary) {float:none;width:100%;margin:0;min-width:0}
+html[data-site="workwise"] .site-main .woocommerce-product-gallery {opacity:1!important}
+.site-main .woocommerce-product-gallery img {display:block;width:100%;height:auto;max-height:clamp(18rem,32vw,30rem);object-fit:cover;border-radius:5px}
+html[data-site="workwise"] .site-main :is(.product_title,.woocommerce-products-header__title) {
+  font:500 clamp(2.2rem,4vw,4.35rem)/1.08 var(--display);color:var(--ink);margin-bottom:.35em;
+}
+html[data-site="workwise"] .site-main .entry-summary .price {font-size:1.35rem;color:var(--brand);margin-bottom:1rem}
+.site-main .workwise-shop-actions {padding-block:1rem;border-block:1px solid var(--section-rule)}
+.site-main div.product > :is(.woocommerce-tabs,.related) {grid-column:1/-1;min-width:0}
+html[data-site="workwise"] main:has(> .content-area) > #sidebar {border-top:1px solid var(--section-rule)}
+@media(max-width:740px) {
+  html[data-site="workwise"] .site-main div.product {grid-template-columns:minmax(0,1fr)}
 }

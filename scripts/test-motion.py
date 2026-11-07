@@ -244,6 +244,33 @@ def typography(context):
         assert page.evaluate("replays.size") == 0
         assert not page.evaluate("entries.some(e=>['hero-focus','section-words','workspace-card'].includes(e.id))")
         page.emulate_media(reduced_motion="no-preference")
+    for brand in ("ceosuite", "workwise"):
+        page.goto(BASE + brand + "/terms-of-use.html", wait_until="domcontentloaded")
+        page.keyboard.press("Escape")
+        waiver = page.get_by_role("heading", name="Waiver", exact=True)
+        waiver.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        page.wait_for_function("entries.some(e=>e.id==='section-words' && e.text==='Waiver')")
+        assert page.evaluate("getComputedStyle(document.scrollingElement).scrollSnapType") == "none"
+        expect(waiver.locator(".workspace-motion-word")).to_have_count(0)
+        before = page.evaluate("scrollY")
+        page.mouse.wheel(0, -137)
+        page.wait_for_function("y=>scrollY<y", arg=before)
+        assert abs(before - page.evaluate("scrollY") - 137) < 2
+    page.goto(BASE + "ceosuite/", wait_until="domcontentloaded")
+    page.keyboard.press("Escape")
+    offices = page.locator("select[data-tour-office]")
+    values = offices.locator("option").all_text_contents()
+    offices.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    page.wait_for_function("entries.some(e=>e.id==='section-words' && e.text==='Choose')")
+    assert offices.locator("option").all_text_contents() == values
+    assert offices.locator(".workspace-motion-word").count() == 0
+    page.goto(BASE + "workwise/faqs.html", wait_until="domcontentloaded")
+    page.keyboard.press("Escape")
+    question = page.locator(".faq-question:visible").nth(1)
+    question.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    previous = question.get_attribute("aria-expanded")
+    question.click()
+    expect(question).not_to_have_attribute("aria-expanded", previous)
     page.close()
 
 

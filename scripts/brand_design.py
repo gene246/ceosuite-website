@@ -252,6 +252,30 @@ def directory_rows(main):
             grid.set("data-space-rows", "")
 
 
+def policy_paragraph(markup):
+    """Promote the recovered policy's standalone labels, keeping the wording and links."""
+    titles = {"Age Restriction.", "Intellectual Property Rights", "Prohibitions", "No warranties",
+              "General Conditions", "Disclaimer of Liability", "Indemnity", "Variation", "Invalidity",
+              "Complaints", "Waiver", "Entire Agreement", "Information Collection", "Use of Information",
+              "Cookies", "Security", "Changes to This Privacy Policy", "Contact Us"}
+    lines = re.split(r"<br\s*/?>", markup, flags=re.I)
+    result, body = [], []
+    for line in lines:
+        title = re.sub(r"</?(?:strong|b)>", "", line).strip()
+        if title in titles:
+            if body:
+                result.append("<p>" + "<br>".join(body) + "</p>")
+                body = []
+            result.append("<h2>" + title + "</h2>")
+        else:
+            body.append(line)
+    if not result:
+        return "<p>" + markup + "</p>" if html.fragment_fromstring("<p>" + markup + "</p>").text_content().strip() else ""
+    if body:
+        result.append("<p>" + "<br>".join(body) + "</p>")
+    return "".join(result)
+
+
 def workwise_shop(main, slug, root):
     """WordPress owns the cart and submitted reviews. Keep browsing and enquiries local."""
     hosted = "https://prelive.ceosuite.com/workwise/en-hk/"
@@ -435,6 +459,14 @@ def title_case_labels(doc):
 
 
 def apply_design(doc, brand, slug, stylesheet):
+    if slug in ("terms-of-use", "privacy-policy"):
+        for paragraph in doc.xpath('//main//div[contains(concat(" ",@class," ")," common-content ") or contains(concat(" ",@class," ")," workwise-common-content ")]/p[not(@*)]'):
+            original = html.tostring(paragraph, encoding="unicode", with_tail=False)
+            formatted = policy_paragraph(original[3:-4])
+            if formatted != original:
+                for element in html.fragments_fromstring(formatted):
+                    paragraph.addprevious(element)
+                paragraph.getparent().remove(paragraph)
     etree.SubElement(doc.find("head"), "link", rel="stylesheet", href=stylesheet)
     doc.set("data-page", slug)
     design_footer(doc, brand)

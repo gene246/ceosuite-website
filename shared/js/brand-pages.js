@@ -276,7 +276,7 @@
     const running = new Set();
     const cards = '.ceo-two-columns-card-with-image .grid>div,.wise-service-spaces-card-v3 .grid>.group,[data-directory-row],[data-solution-choice]';
     const premiumCard = '.ceo-premium-workspace .swiper-slide > a.group';
-    const text = 'main :is(h2,h3,h4,h5,p)';
+    const text = 'main p';
     const excluded = '.swiper,.concept-hero,form,dialog,[role="dialog"],.office-tour-controls,button,details';
     const photos = 'main img[class*="object-cover"],main .blog-content img,main .concept-contact-banner>img';
     // Use the viewport: many of the recovered photo cards have a non-scrolling
@@ -317,10 +317,12 @@
     // Keep the original text, inline emphasis and line breaks. The temporary
     // word wrappers live only for the duration of a reveal.
     function playWords(heading, hero) {
+      if (heading.querySelector('.workspace-motion-word')) return;
       const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walker.nextNode()) {
-        if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
+        const node = walker.currentNode;
+        if (node.textContent.trim() && !node.parentElement.closest('script,style,svg,select,textarea,option,[hidden],[aria-hidden="true"],.sr-only,.screen-reader-text')) nodes.push(node);
       }
       const words = [];
       for (const node of nodes) {
@@ -335,13 +337,17 @@
         }
         node.replaceWith(fragment);
       }
-      const stagger = Math.min(hero ? 76 : 42,(hero ? 540 : 280)/Math.max(1,words.length-1));
+      const small = !hero && heading.matches('label,legend,dt,th,figcaption,.concept-kicker,.text-eyebrow,.text-label,.js-hero-subtitle');
+      const stagger = Math.min(hero ? 76 : 60,(small ? 260 : 490)/Math.max(1,words.length-1));
       const frames = hero
         ? [{filter:'blur(6px)',opacity:.35,translate:'0 .12em'},{filter:'blur(0)',opacity:1,translate:'0 0'}]
-        : [{clipPath:'inset(0 0 65% 0)',translate:'0 .22em',opacity:.65},{clipPath:'inset(-15% -8%)',translate:'0 0',opacity:1}];
+        : small
+          ? [{opacity:.2,translate:'0 .26em'},{opacity:1,translate:'0 0'}]
+          : [{clipPath:'inset(0 -8% 90%)',translate:'0 .48em',opacity:.28},
+             {clipPath:'inset(-15% -8%)',translate:'0 0',opacity:1}];
       for (const [i,word] of words.entries()) {
         const animation = word.animate(frames,{id:hero ? 'hero-focus' : 'section-words',
-          duration:hero ? 580 : 400,delay:i*stagger,easing:motionEase,fill:'backwards'});
+          duration:small ? 420 : 620,delay:i*stagger,easing:motionEase,fill:'backwards'});
         running.add(animation);
         const clean = () => {
           running.delete(animation);
@@ -354,6 +360,7 @@
     }
 
     const labels = new Set();
+    const recurringLabels = new WeakSet();
     const visibleLabels = new Set();
     const playedLabels = new WeakSet();
     const labelTimers = new Map();
@@ -381,17 +388,18 @@
           playedLabels.add(label);
           playWords(label,false);
         }
-        labelTimers.set(label,setInterval(()=>playWords(label,false),30000));
+        if (recurringLabels.has(label)) labelTimers.set(label,setInterval(()=>playWords(label,false),30000));
       }
     }
     const labelObserver = new IntersectionObserver(entries=>{
       for (const entry of entries) {
         if (!labels.has(entry.target)) continue;
-        if (entry.intersectionRatio >= .6) visibleLabels.add(entry.target);
+        if (entry.isIntersecting && entry.intersectionRatio >= .12) visibleLabels.add(entry.target);
         else visibleLabels.delete(entry.target);
+        if (!entry.isIntersecting) playedLabels.delete(entry.target);
       }
       syncTextMotion();
-    },{threshold:[0,.6]});
+    },{threshold:[0,.12],rootMargin:'0px 0px -5% 0px'});
     window.addEventListener('workspace:intro-end',syncTextMotion);
     window.addEventListener('brand:visibility',syncTextMotion);
     document.addEventListener('visibilitychange',syncTextMotion);
@@ -417,11 +425,48 @@
         animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
       }
     },{threshold:0.08});
+    const titles = [
+      'h1,h2,h3,h4,h5,h6,[role="heading"],.display2,.heading1,.heading2,.heading3,.heading4,.heading5,.heading6',
+      'label,legend,dt,summary,th,figcaption,[role="tab"],.faq-question,.concept-kicker,.text-eyebrow,.text-label,.js-hero-subtitle',
+      '.ceo-vision-mission span.text-body-medium,.ceo-vision-mission .text-dark-knight',
+      '.text-body-medium.font-medium.text-blue,[data-solution-choice] strong',
+      'div.text-body-extra-small.font-bold:not(:has(*)),div.text-body-small.font-semibold:not(:has(*))',
+      ':is(.ceo-career-detail,.common-content,.workwise-common-content,.blog-content) p > :is(strong,b):only-child'
+    ].join(',');
+    function observeTitle(el) {
+      if (el === heroTitle || labels.has(el) || el.closest('[data-focus-title],.counter-number,[aria-live],.screen-reader-text,.sr-only')) return;
+      // Observe the outer title once when emphasis, links or labels are nested.
+      if (el.parentElement?.closest(titles) || !el.textContent.trim()) return;
+      if (el.matches('p > strong,p > b') && el.parentElement.textContent.trim() !== el.textContent.trim()) return;
+      labels.add(el);
+      labelObserver.observe(el);
+    }
+    const addedTitles = new MutationObserver(records=>{
+      let removed = false;
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1 || node.classList.contains('workspace-motion-word')) continue;
+          if (node.matches(titles)) observeTitle(node);
+          node.querySelectorAll(titles).forEach(observeTitle);
+        }
+        if (!removed) removed = [...record.removedNodes].some(node=>node.nodeType === 1 && !node.classList.contains('workspace-motion-word'));
+      }
+      if (removed) {
+        for (const el of labels) {
+          if (el.isConnected) continue;
+          labelObserver.unobserve(el);
+          labels.delete(el);
+          visibleLabels.delete(el);
+        }
+        syncTextMotion();
+      }
+    });
     function watchSections() {
       reveal.disconnect();
       photoObserver.disconnect();
       nearby.clear();
       labelObserver.disconnect();
+      addedTitles.disconnect();
       labels.clear();
       visibleLabels.clear();
       const main = document.querySelector('main');
@@ -437,10 +482,11 @@
       for (const section of main?.children || []) {
         if (section === first || section.matches('form,script,nav')) continue;
         const label = section.querySelector('h2,h3,h4,h5');
-        if (!label || label === heroTitle || label.closest(excluded+',a,'+cards) || label.querySelector('button,a,input')) continue;
-        labels.add(label);
-        labelObserver.observe(label);
+        if (label && !label.closest(excluded+',a,'+cards)) recurringLabels.add(label);
       }
+      main?.querySelectorAll(titles).forEach(observeTitle);
+      document.querySelectorAll('footer :is(h2,h3,h4,h5,h6),footer .footer-menu > ul > li > a').forEach(observeTitle);
+      if (main) addedTitles.observe(main,{childList:true,subtree:true});
       syncTextMotion();
       for (const card of document.querySelectorAll(premiumCard)) {
         if (!seen.has(card)) reveal.observe(card);
@@ -451,7 +497,7 @@
         photoObserver.observe(image);
       }
       for (const el of document.querySelectorAll(cards+','+text)) {
-        if (seen.has(el) || el === heroTitle || heroTitle?.contains(el) || labels.has(el) || el.closest(excluded)) continue;
+        if (seen.has(el) || el === heroTitle || heroTitle?.contains(el) || el.closest(titles) || el.closest(excluded)) continue;
         if (!el.matches(cards) && el.parentElement.closest(cards+',a,button')) continue;
         if (el.tagName === 'P' && (el.closest('h1,h2,h3,h4,h5,label') || el.textContent.trim().length < 18)) continue;
         reveal.observe(el);
