@@ -23,6 +23,7 @@ export function createBrandView() {
     host.metadata.forEach(el=>el.remove());
     host.elements = [...document.body.children].filter(el=>!el.hasAttribute('data-brand-view') && !el.inert);
     host.elements.forEach(el=>{ el.inert = true; });
+    window.dispatchEvent(new Event('brand:visibility'));
     host.overflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     document.querySelectorAll('video,audio').forEach(media=>media.pause());
@@ -33,6 +34,7 @@ export function createBrandView() {
     active.frame.contentWindow.BrandNavigation?.cancel();
     active.frame.style.visibility = 'hidden';
     active.frame.inert = true;
+    active.frame.contentWindow.dispatchEvent(new Event('brand:visibility'));
     active.frame.contentDocument.querySelectorAll('video,audio').forEach(media=>media.pause());
     active = null;
   }
@@ -43,6 +45,7 @@ export function createBrandView() {
     document.head.querySelectorAll(pageMeta).forEach(el=>el.remove());
     document.head.append(...host.metadata);
     host.elements.forEach(el=>{ el.inert = false; });
+    window.dispatchEvent(new Event('brand:visibility'));
     document.documentElement.style.overflow = host.overflow;
     document.documentElement.lang = host.lang;
     document.title = host.title;
@@ -94,6 +97,7 @@ export function createBrandView() {
     view.frame.style.visibility = 'visible';
     metadata(view);
     const child = view.frame.contentWindow;
+    child.dispatchEvent(new Event('brand:visibility'));
     child.focus();
     if (!traverse) {
       const main = child.document.querySelector('main');

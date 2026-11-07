@@ -11,6 +11,35 @@
   const local = path => new URL(path, base).href;
   const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionEase = 'cubic-bezier(.23,1,.32,1)';
+
+  document.addEventListener('change',event=>{
+    if (!event.target.matches('[data-tour-office]')) return;
+    const choice = event.target.selectedOptions[0];
+    const tour = event.target.closest('.office-tour');
+    const frame = tour.querySelector('iframe');
+    frame.title = '3D virtual tour · '+choice.text;
+    frame.src = choice.value;
+    tour.querySelector('.office-tour-controls a').href = choice.value;
+  });
+
+  // Touch browsers can defer :active until they distinguish a tap from a scroll.
+  let pressed;
+  function releasePress() {
+    pressed?.removeAttribute('data-touch-press');
+    pressed = null;
+  }
+  document.addEventListener('pointerdown',event=>{
+    if (event.pointerType !== 'touch' || !event.isPrimary || reducedMotion.matches) return;
+    releasePress();
+    pressed = event.target.closest('button:enabled,a[href]');
+    pressed?.setAttribute('data-touch-press','');
+  },{passive:true});
+  for (const type of ['pointerup','pointercancel']) {
+    window.addEventListener(type,event=>{ if (event.isPrimary && event.pointerType === 'touch') releasePress(); },true);
+  }
+  window.addEventListener('blur',releasePress);
 
   const gallery = document.querySelector('.concept-hero');
   if (gallery) {
@@ -47,6 +76,44 @@
     }
     if (photos.length) {
       selectPhoto(0);
+      if (window.IntersectionObserver) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'gallery-motion';
+        frame.append(toggle);
+        const preference = 'workspace-photo-paused';
+        let paused = false;
+        let onScreen = false;
+        function readPreference() {
+          try { paused = sessionStorage.getItem(preference) === 'true'; } catch { /* Storage is optional. */ }
+        }
+        function syncMotion() {
+          const label = paused ? 'Resume photo motion' : 'Pause photo motion';
+          toggle.setAttribute('aria-label',label);
+          toggle.title = label;
+          toggle.classList.toggle('is-paused',paused);
+          frame.classList.toggle('photo-moving',onScreen && !paused && !reducedMotion.matches &&
+            !document.hidden && frame.isConnected && !frame.closest('[inert]') && !window.frameElement?.inert);
+        }
+        readPreference();
+        syncMotion();
+        toggle.addEventListener('click',()=>{
+          paused = !paused;
+          try { sessionStorage.setItem(preference,String(paused)); } catch { /* Keep the in-memory choice. */ }
+          syncMotion();
+        });
+        new IntersectionObserver(([entry])=>{
+          onScreen = entry.isIntersecting;
+          syncMotion();
+        }).observe(frame);
+        document.addEventListener('visibilitychange',syncMotion);
+        window.addEventListener('brand:visibility',syncMotion);
+        window.addEventListener('brand:visit',syncMotion);
+        window.addEventListener('storage',event=>{
+          if (event.key === preference) { readPreference(); syncMotion(); }
+        });
+        reducedMotion.addEventListener('change',syncMotion);
+      }
       gallery.addEventListener('click',event=>{
         const button = event.target.closest('button[data-shift]');
         if (button) selectPhoto(Number(button.dataset.shift));
@@ -58,7 +125,7 @@
       });
       let start;
       frame.addEventListener('pointerdown',event=>{
-        if (event.isPrimary && event.pointerType !== 'mouse') start = {x:event.clientX,y:event.clientY};
+        if (event.isPrimary && event.pointerType !== 'mouse' && !event.target.closest('button')) start = {x:event.clientX,y:event.clientY};
       });
       frame.addEventListener('pointercancel',()=>{ start = null; });
       frame.addEventListener('pointerup',event=>{
@@ -70,25 +137,72 @@
     }
   }
 
-  // Observe fresh main content on partial visits. Sections remain readable before
-  // observation and when scripts or motion are disabled.
-  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Reveal each heading or card once, including content introduced by a partial visit.
+  // Start from readable content so an interrupted transition cannot leave it hidden.
+  if (window.IntersectionObserver && Element.prototype.animate) {
+    const seen = new WeakSet();
+    const running = new Set();
+    const cards = '.ceo-two-columns-card-with-image .grid>div,.wise-service-spaces-card-v3 .grid>.group,[data-directory-row],[data-solution-choice]';
     const reveal = new IntersectionObserver(entries=>{
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        entry.target.classList.add('workspace-reveal');
-        reveal.unobserve(entry.target);
+        const el = entry.target;
+        reveal.unobserve(el);
+        seen.add(el);
+        if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement)) continue;
+        const index = el.matches(cards) ? Array.prototype.indexOf.call(el.parentElement.children,el) : 0;
+        const animation = el.animate([{opacity:.7,translate:'0 9px'},{opacity:1,translate:'0 0'}],
+          {duration:320,delay:Math.min(index,3)*25,easing:motionEase,fill:'backwards'});
+        animation.id = 'workspace-reveal';
+        running.add(animation);
+        animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
       }
-    },{threshold:0.1});
+    },{threshold:0.08});
     function watchSections() {
       reveal.disconnect();
-      for (const title of document.querySelectorAll('main [block-name] :is(h2,h3,h4,h5):first-of-type')) {
-        if (!title.closest('a,button,.swiper,.concept-hero') && !title.classList.contains('workspace-reveal')) reveal.observe(title);
+      for (const el of document.querySelectorAll(cards+',main [block-name] :is(h2,h3,h4,h5):first-of-type')) {
+        if (seen.has(el) || el.closest('.swiper,.concept-hero')) continue;
+        if (!el.matches(cards) && el.parentElement.closest(cards+',a,button')) continue;
+        reveal.observe(el);
       }
     }
+    reducedMotion.addEventListener('change',()=>{
+      if (reducedMotion.matches) running.forEach(animation=>animation.cancel());
+    });
     watchSections();
     window.addEventListener('brand:visit',watchSections);
   }
+
+  // A reading line follows the article text, excluding the footer and related posts.
+  let article, readingLine, readingFrame;
+  function updateReading() {
+    readingFrame = 0;
+    if (!article || reducedMotion.matches || document.hidden || article.closest('[inert]') || window.frameElement?.inert) return;
+    const rect = article.getBoundingClientRect();
+    const read = Math.max(0,Math.min(1,(innerHeight-rect.top)/Math.max(rect.height,1)));
+    readingLine.style.transform = 'scaleX('+read+')';
+  }
+  function queueReading() {
+    if (article && !readingFrame && !reducedMotion.matches) readingFrame = requestAnimationFrame(updateReading);
+  }
+  function mountReading() {
+    article = document.querySelector('main .blog-content');
+    if (!article) { readingLine?.remove(); readingLine = null; return; }
+    if (!readingLine) {
+      readingLine = document.createElement('span');
+      readingLine.className = 'article-reading-line';
+      readingLine.setAttribute('aria-hidden','true');
+      document.querySelector('header')?.append(readingLine);
+    }
+    queueReading();
+  }
+  mountReading();
+  window.addEventListener('scroll',queueReading,{passive:true});
+  window.addEventListener('resize',queueReading);
+  window.addEventListener('brand:visit',mountReading);
+  window.addEventListener('brand:visibility',queueReading);
+  document.addEventListener('visibilitychange',queueReading);
+  reducedMotion.addEventListener('change',queueReading);
 
   function detailPath(kind, slug) {
     const name = site === 'workwise' && slug === 'chinachem-tower' ? 'work-wise-hong-kong-2' : slug;
@@ -421,10 +535,11 @@
         .find(el=>slugify(el.value).includes(slugify(value)) || slugify(value).includes(slugify(el.value)));
       if (input) input.checked=true;
     }
-    function go(target) {
+    function go(target, pointer = false) {
       const values=refresh();
       if (target>1 && (!values.space || !values.location)) { Contact.toast('Choose a space and location.'); return; }
       if (target>2 && !values.date) { second.querySelector('[name=date]').reportValidity(); return; }
+      panels.forEach((panel,i)=>panel.toggleAttribute('data-step-enter',pointer && step!==target && i+1===target));
       step=target;
       panels.forEach((panel,i)=>{panel.classList.toggle('active',i+1===step);panel.hidden=i+1!==step;});
       document.querySelectorAll('button[data-step]:not(.booking-step-next-btn,.booking-step-prev-btn)').forEach(button=>{
@@ -437,7 +552,7 @@
       const button=event.target.closest('button[data-step],[data-wizard-next],[data-wizard-back]');
       if (!button) return;
       stop(event);
-      go(button.matches('.booking-step-next-btn,[data-wizard-next]')?step+1:button.hasAttribute('data-wizard-back')?step-1:Number(button.dataset.step));
+      go(button.matches('.booking-step-next-btn,[data-wizard-next]')?step+1:button.hasAttribute('data-wizard-back')?step-1:Number(button.dataset.step), event.detail>0);
     },true);
     go(1);
   }

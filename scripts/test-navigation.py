@@ -195,6 +195,53 @@ def workspace_galleries(page):
     expect(amenities).to_have_attribute("aria-current", "location")
 
 
+def header_after_scroll(page):
+    for brand, route in (("ceosuite", "partner-page.html"), ("workwise", "index.html")):
+        for width in (390, 1536):
+            page.set_viewport_size({"width": width, "height": 850})
+            page.goto(BASE + brand + "/" + route)
+            # The recovered handler sets the transparent-header class on the way back up.
+            page.evaluate("window.scrollTo({top:240, behavior:'instant'})")
+            page.wait_for_function("scrollY >= 50")
+            page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
+            header = page.locator("header")
+            expect(header).to_have_class(re.compile("common-header-transparent"))
+            if width == 390:
+                menu = header.locator(".header-menu-btn:visible")
+                expect(menu).to_have_css("color", re.compile(r"rgb\((35, 30, 32|23, 43, 61)\)"))
+                if brand == "ceosuite":
+                    expect(menu.locator(".buger-black")).to_be_visible()
+                    expect(menu.locator(".buger-white")).to_be_hidden()
+                menu.click()
+                expect(header.locator(".mobile-menu.active")).to_be_visible()
+            else:
+                nav = header.locator(".desktop-menu nav>.nav-menu>li:not(.header-booknow-btn)>a").first
+                expect(nav).to_have_css("color", re.compile(r"rgb\((35, 30, 32|23, 43, 61|132, 35, 61|35, 78, 109)\)"))
+                if brand == "ceosuite":
+                    for icon in (".header-phone-icon", ".header-search-btn"):
+                        expect(header.locator(".desktop-menu " + icon).first).to_have_css("filter", "none")
+                    expect(header.locator(".desktop-menu .header-phone-icon+span")).to_have_css("color", "rgb(35, 30, 32)")
+
+
+def office_walkthroughs(page):
+    for width in (390, 1440):
+        page.set_viewport_size({"width": width, "height": 850})
+        page.goto(BASE + "ceosuite/")
+        page.get_by_role("link", name="Take a 3D tour").click()
+        tours = page.locator("#virtual-tour")
+        offices = tours.get_by_role("combobox", name="Choose an office")
+        for option in offices.locator("option").all():
+            url = option.get_attribute("value")
+            offices.select_option(url)
+            expect(tours.locator("iframe")).to_have_attribute("src", url)
+            expect(tours.locator("iframe")).to_have_attribute("title", "3D virtual tour · " + option.inner_text())
+            expect(tours.get_by_role("link", name="Open tour in Matterport")).to_have_attribute("href", url)
+        for slug in ("centennial-tower", "k11-atelier-victoria-dockside", "lujiazui-finance-plaza"):
+            page.goto(BASE + "ceosuite/location/" + slug + ".html")
+            page.get_by_role("link", name="3D tour", exact=True).click()
+            expect(page.locator("#virtual-tour iframe")).to_be_in_viewport()
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -212,6 +259,8 @@ if __name__ == "__main__":
         frame_policy_fallback(page)
         filters_and_article(page)
         workspace_galleries(page)
+        header_after_scroll(page)
+        office_walkthroughs(page)
         assert not errors, errors
         print("Filters, clipboard, history and persistent document checks passed")
         browser.close()

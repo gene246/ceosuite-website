@@ -1,13 +1,131 @@
 """Apply the two supplied concept boards to the localized, editable pages."""
 from html import escape
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 import re
 from lxml import etree, html
 
 
+ARCHIVE = Path(__file__).resolve().parents[1] / "mirror"
+# The public site and the Singapore CMS assign different URLs to the same buildings.
+OFFICIAL_LOCATIONS = {
+    "athenee-tower":"bangkok-athenee-tower", "axa-tower":"jakarta-axa", "axiata-tower":"kuala-lumpur-axiata-tower",
+    "centennial-tower":"centennial-tower", "chinachem-tower":"chinachem-tower",
+    "hyundai-i-park-tower":"seoul-hyundai-i-park-tower", "indonesia-stock-exchange":"jakarta-stock-exchange",
+    "k11-atelier-victoria-dockside":"hongkong-k11-atelier", "kyobo-building-2":"seoul-kyobo-building",
+    "lkg-tower":"office-space-for-rent-manila", "lotte-center":"hanoi-lotte-center",
+    "lotte-center-copy":"ho-chi-minh-vietcombank-tower", "lujiazui-finance-plaza":"shanghai-lujiazui-financial-plaza",
+    "menara-maxis-26th":"kuala-lumpur-maxis-26th", "menara-maxis-36th":"kuala-lumpur-maxis-36th",
+    "nan-fung-tower":"nanfung-tower", "one-pacific-place":"jakarta-one-pacific-place",
+    "parnas-tower":"seoul-gangnam-parnas-tower", "ping-an-finance-center":"ping-an-finance-center",
+    "q-sentral":"kuala-lumpur-q-sentral", "sahid-sudirman-center":"jakarta-sahid-sudirman-centre",
+    "shanghai-puxi-hong-kong-new-world":"shanghai-puxi-hong-kong-new-world-tower",
+    "shanghai-world-financial-centre":"shanghai-world-financial-centre",
+    "sunshine-financial-center":"sunshine-financial-center", "the-exchange-twin-towers":"beijing-the-exchange-twin-tower",
+}
+
+
+def building_contacts(main, slug):
+    key = OFFICIAL_LOCATIONS.get(slug.removeprefix("location/"))
+    section = block(main, "ceo-location-detail-map")
+    if not key or section is None:
+        return
+    source = html.parse(str(ARCHIVE / "www.ceosuite.com/locations" / key / "index.html"))
+    actions = etree.Element("div", {"class":"building-contacts"})
+    for phone in source.xpath('//*[contains(@class,"how-to-reach")]//a[starts-with(@href,"tel:")]'):
+        label = " ".join(phone.text_content().split())
+        if re.fullmatch(r"[+\d() .–-]+", label):
+            href = "tel:" + re.sub(r"[^+\d]", "", label)
+            etree.SubElement(actions, "a", href=href).text = "Call " + label
+            for number in main.xpath('.//*[@block-name="ceo-location-detail"]//img[@alt="phone"]/following-sibling::div[1]'):
+                number.tag = "a"
+                number.set("href", href)
+                number.text = label
+    directions = source.xpath('string(//p[@class="get-directions"]/a/@href)')
+    if directions.startswith(("https://www.google.com/maps/", "https://maps.app.goo.gl/", "https://goo.gl/maps/")):
+        etree.SubElement(actions, "a", href=directions, target="_blank", rel="noopener").text = "Get directions"
+    if len(actions):
+        section.xpath("(.//h5|.//h2)[1]")[0].addnext(actions)
+
+
 def block(main, name):
     return next((node for node in main if name in node.get("class", "").split()), None)
+
+
+def restore_company_content(main):
+    """Bring the production homepage's service descriptions into the Singapore layout."""
+    source = html.parse(str(ARCHIVE / "www.ceosuite.com/index.html"))
+    intro = block(main, "ceo-text-and-image")
+    if intro is not None:
+        more = etree.Element("details", {"class": "company-profile"})
+        etree.SubElement(more, "summary").text = "Who we are"
+        for paragraph in source.xpath('//h2[normalize-space(.)="WHO WE ARE"]/../p[normalize-space(.)]'):
+            etree.SubElement(more, "p").text = " ".join(paragraph.text_content().split())
+        action = intro.xpath(".//a")[0]
+        more.tail = (action.getprevious().tail if action.getprevious() is not None else action.getparent().text) or "\n"
+        action.addprevious(more)
+    solutions = block(main, "ceo-premium-workspace")
+    if solutions is None:
+        return
+    for heading in source.xpath('//h4[normalize-space(.)="suitable for"]'):
+        column = heading.getparent()
+        slug = column.xpath("string(.//a/@href)").split("/")[0]
+        for card in solutions.xpath(".//a[@href=$path]", path=slug+".html"):
+            listing = etree.Element("ul", {"class": "workspace-audience", "aria-label": "Suitable for"})
+            for item in column.xpath('./ul[1]/li'):
+                etree.SubElement(listing, "li").text = " ".join(item.text_content().split())
+            card.addnext(listing)
+    support = etree.Element("section", {"class": "company-services", "aria-labelledby": "business-support-title"})
+    etree.SubElement(support, "h2", id="business-support-title").text = "Business support services"
+    grid = etree.SubElement(support, "div")
+    for card in source.xpath('//a[h3 and p and contains(@href,"services/")]'):
+        item = etree.SubElement(grid, "article")
+        etree.SubElement(item, "h3").text = card.findtext("h3").strip()
+        listing = etree.SubElement(item, "ul")
+        for service in card.xpath("./p/text()[normalize-space()]"):
+            etree.SubElement(listing, "li").text = service.strip()
+    etree.SubElement(support, "a", href="services.html").text = "Explore business support services"
+    solutions.addnext(support)
+
+
+def virtual_tours(main, slug):
+    # The Singapore homepage publishes exactly these three building/model pairs.
+    offices = {"centennial-tower": "Singapore – Centennial Tower",
+               "k11-atelier-victoria-dockside": "Hong Kong – K11 Atelier Victoria Dockside",
+               "lujiazui-finance-plaza": "China – Shanghai Lujiazui Finance Plaza"}
+    original = block(main, "ceo-virtual-tour-matter-port")
+    if original is None and not (slug.startswith("location/") and slug.split("/")[1] in offices):
+        return
+    if original is not None:
+        options = original.xpath(".//li[@data-url]")
+    else:
+        home_source = ARCHIVE / "prelive.ceosuite.com/en-sg/index.html"
+        options = html.parse(str(home_source)).xpath('//li[@data-url and contains(@data-url,"my.matterport.com")]')
+    tour_urls = {o.text_content().strip(): o.get("data-url") for o in options}
+    names = list(offices.values()) if original is not None else [offices[slug.split("/")[1]]]
+    viewer = etree.Element("section", {"class": "office-tour", "id":"virtual-tour", "aria-labelledby":"tour-title"})
+    etree.SubElement(viewer, "h2", id="tour-title").text = "3D virtual tour"
+    controls = etree.SubElement(viewer, "div", {"class": "office-tour-controls"})
+    if len(names) > 1:
+        label = etree.SubElement(controls, "label")
+        label.text = "Choose an office"
+        select = etree.SubElement(label, "select", {"data-tour-office": ""})
+        for name in names:
+            etree.SubElement(select, "option", value=tour_urls[name]).text = name
+    else:
+        etree.SubElement(controls, "p").text = names[0]
+    etree.SubElement(controls, "a", href=tour_urls[names[0]], target="_blank", rel="noopener").text = "Open tour in Matterport"
+    etree.SubElement(viewer, "iframe", src=tour_urls[names[0]], title="3D virtual tour · "+names[0],
+                     loading="lazy", allow="autoplay; fullscreen; xr-spatial-tracking", allowfullscreen="")
+    if original is not None:
+        original.getparent().replace(original, viewer)
+        actions = main.find('.//*[@class="concept-actions"]')
+        etree.SubElement(actions, "a", href="#virtual-tour").text = "Take a 3D tour"
+    else:
+        overview = block(main, "ceo-location-detail")
+        overview.addnext(viewer)
+        nav = block(main, "concept-section-nav")
+        nav.insert(1, html.fragment_fromstring('<a href="#virtual-tour">3D tour</a>'))
 
 
 def home(main, brand):
@@ -232,6 +350,16 @@ def apply_design(doc, brand, slug, stylesheet):
                         banner.addnext(nav)
     if slug == "office-services":
         solution_index(main)
+    if brand == "ceosuite":
+        if slug.startswith("location/"):
+            building_contacts(main, slug)
+        if slug == "blog":
+            archive = etree.Element("a", {"class":"official-archive", "href":"https://www.ceosuite.com/blog/"})
+            archive.text = "Browse the full CEO SUITE blog archive"
+            main.xpath("(.//h1)[1]")[0].getparent().addnext(archive)
+        if block(main, "ceo-premium-workspace") is not None and block(main, "concept-hero") is not None:
+            restore_company_content(main)
+        virtual_tours(main, slug)
     if brand == "workwise":
         directory_rows(main)
     if brand == "workwise" and slug == "get-in-touch":

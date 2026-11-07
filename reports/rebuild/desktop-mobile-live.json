@@ -354,10 +354,10 @@
   "sections": [
    {
     "block": "ceo-blogs_list",
-    "height": 3624
+    "height": 3696
    }
   ],
-  "links": 160,
+  "links": 161,
   "headings": [
    "Blog"
   ],
@@ -373,10 +373,10 @@
   "sections": [
    {
     "block": "ceo-blogs_list",
-    "height": 4034
+    "height": 4082
    }
   ],
-  "links": 160,
+  "links": 161,
   "headings": [
    "Blog"
   ],
@@ -392,10 +392,10 @@
   "sections": [
    {
     "block": "ceo-blogs_list",
-    "height": 2328
+    "height": 2376
    }
   ],
-  "links": 160,
+  "links": 161,
   "headings": [
    "Blog"
   ],
@@ -411,10 +411,10 @@
   "sections": [
    {
     "block": "ceo-blogs_list",
-    "height": 1464
+    "height": 1512
    }
   ],
-  "links": 160,
+  "links": 161,
   "headings": [
    "Blog"
   ],
@@ -430,10 +430,10 @@
   "sections": [
    {
     "block": "ceo-blogs_list",
-    "height": 1644
+    "height": 1692
    }
   ],
-  "links": 160,
+  "links": 161,
   "headings": [
    "Blog"
   ],
@@ -4802,11 +4802,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 609
+    "height": 647
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 468
+    "height": 640
+   },
+   {
+    "block": "company-services",
+    "height": 742
    },
    {
     "block": "ceo-location-near-you",
@@ -4817,8 +4821,8 @@
     "height": 250
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 435
+    "block": "office-tour",
+    "height": 550
    },
    {
     "block": "ceo-client",
@@ -4829,10 +4833,16 @@
     "height": 477
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -4846,7 +4856,7 @@
   "sections": [
    {
     "block": "concept-hero",
-    "height": 617
+    "height": 675
    },
    {
     "block": "concept-finder",
@@ -4854,11 +4864,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 588
+    "height": 626
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 508
+    "height": 657
+   },
+   {
+    "block": "company-services",
+    "height": 709
    },
    {
     "block": "ceo-location-near-you",
@@ -4869,8 +4883,8 @@
     "height": 224
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 417
+    "block": "office-tour",
+    "height": 550
    },
    {
     "block": "ceo-client",
@@ -4881,10 +4895,16 @@
     "height": 411
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -4898,7 +4918,7 @@
   "sections": [
    {
     "block": "concept-hero",
-    "height": 520
+    "height": 578
    },
    {
     "block": "concept-finder",
@@ -4906,11 +4926,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 787
+    "height": 825
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 458
+    "height": 629
+   },
+   {
+    "block": "company-services",
+    "height": 465
    },
    {
     "block": "ceo-location-near-you",
@@ -4921,8 +4945,8 @@
     "height": 257
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 584
+    "block": "office-tour",
+    "height": 612
    },
    {
     "block": "ceo-client",
@@ -4933,10 +4957,16 @@
     "height": 449
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -4950,7 +4980,7 @@
   "sections": [
    {
     "block": "concept-hero",
-    "height": 476
+    "height": 487
    },
    {
     "block": "concept-finder",
@@ -4958,11 +4988,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 434
+    "height": 472
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 466
+    "height": 638
+   },
+   {
+    "block": "company-services",
+    "height": 497
    },
    {
     "block": "ceo-location-near-you",
@@ -4973,8 +5007,8 @@
     "height": 268
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 698
+    "block": "office-tour",
+    "height": 778
    },
    {
     "block": "ceo-client",
@@ -4985,10 +5019,16 @@
     "height": 507
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -5010,11 +5050,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 433
+    "height": 457
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 514
+    "height": 663
+   },
+   {
+    "block": "company-services",
+    "height": 402
    },
    {
     "block": "ceo-location-near-you",
@@ -5025,8 +5069,8 @@
     "height": 280
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 878
+    "block": "office-tour",
+    "height": 984
    },
    {
     "block": "ceo-client",
@@ -5037,10 +5081,16 @@
     "height": 459
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -5062,11 +5112,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 609
+    "height": 647
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 468
+    "height": 640
+   },
+   {
+    "block": "company-services",
+    "height": 742
    },
    {
     "block": "ceo-location-near-you",
@@ -5077,8 +5131,8 @@
     "height": 250
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 435
+    "block": "office-tour",
+    "height": 550
    },
    {
     "block": "ceo-client",
@@ -5089,10 +5143,16 @@
     "height": 477
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -5106,7 +5166,7 @@
   "sections": [
    {
     "block": "concept-hero",
-    "height": 617
+    "height": 675
    },
    {
     "block": "concept-finder",
@@ -5114,11 +5174,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 588
+    "height": 626
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 508
+    "height": 657
+   },
+   {
+    "block": "company-services",
+    "height": 709
    },
    {
     "block": "ceo-location-near-you",
@@ -5129,8 +5193,8 @@
     "height": 224
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 417
+    "block": "office-tour",
+    "height": 550
    },
    {
     "block": "ceo-client",
@@ -5141,10 +5205,16 @@
     "height": 411
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -5158,7 +5228,7 @@
   "sections": [
    {
     "block": "concept-hero",
-    "height": 520
+    "height": 578
    },
    {
     "block": "concept-finder",
@@ -5166,11 +5236,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 787
+    "height": 825
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 458
+    "height": 629
+   },
+   {
+    "block": "company-services",
+    "height": 465
    },
    {
     "block": "ceo-location-near-you",
@@ -5181,8 +5255,8 @@
     "height": 257
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 584
+    "block": "office-tour",
+    "height": 612
    },
    {
     "block": "ceo-client",
@@ -5193,10 +5267,16 @@
     "height": 449
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -5210,7 +5290,7 @@
   "sections": [
    {
     "block": "concept-hero",
-    "height": 476
+    "height": 487
    },
    {
     "block": "concept-finder",
@@ -5218,11 +5298,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 434
+    "height": 472
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 466
+    "height": 638
+   },
+   {
+    "block": "company-services",
+    "height": 497
    },
    {
     "block": "ceo-location-near-you",
@@ -5233,8 +5317,8 @@
     "height": 268
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 698
+    "block": "office-tour",
+    "height": 778
    },
    {
     "block": "ceo-client",
@@ -5245,10 +5329,16 @@
     "height": 507
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -5270,11 +5360,15 @@
    },
    {
     "block": "ceo-text-and-image",
-    "height": 433
+    "height": 457
    },
    {
     "block": "ceo-premium-workspace",
-    "height": 514
+    "height": 663
+   },
+   {
+    "block": "company-services",
+    "height": 402
    },
    {
     "block": "ceo-location-near-you",
@@ -5285,8 +5379,8 @@
     "height": 280
    },
    {
-    "block": "ceo-virtual-tour-matter-port",
-    "height": 878
+    "block": "office-tour",
+    "height": 984
    },
    {
     "block": "ceo-client",
@@ -5297,10 +5391,16 @@
     "height": 459
    }
   ],
-  "links": 158,
+  "links": 161,
   "headings": [
    "Asia’s Premium Serviced Offices for Rent",
-   "Find your workspace"
+   "Find your workspace",
+   "Business support services",
+   "Company Registration",
+   "Accounting & Finance",
+   "HR & Recruitment",
+   "IT & Admin Support",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -7109,14 +7209,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Athenee Tower",
    "Serviced Office For Rent on Wireless Road, Bangkok",
@@ -7154,14 +7254,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Athenee Tower",
    "Serviced Office For Rent on Wireless Road, Bangkok",
@@ -7199,14 +7299,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Athenee Tower",
    "Serviced Office For Rent on Wireless Road, Bangkok",
@@ -7244,14 +7344,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Athenee Tower",
    "Serviced Office For Rent on Wireless Road, Bangkok",
@@ -7289,14 +7389,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Athenee Tower",
    "Serviced Office For Rent on Wireless Road, Bangkok",
@@ -7334,14 +7434,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "AXA Tower",
    "Serviced Office in Kuningan, Jakarta",
@@ -7379,14 +7479,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "AXA Tower",
    "Serviced Office in Kuningan, Jakarta",
@@ -7424,14 +7524,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "AXA Tower",
    "Serviced Office in Kuningan, Jakarta",
@@ -7469,14 +7569,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "AXA Tower",
    "Serviced Office in Kuningan, Jakarta",
@@ -7514,14 +7614,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "AXA Tower",
    "Serviced Office in Kuningan, Jakarta",
@@ -7559,14 +7659,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Axiata Tower",
    "Private Workspace at KL Sentral, Kuala Lumpur",
@@ -7604,14 +7704,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 580
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Axiata Tower",
    "Private Workspace at KL Sentral, Kuala Lumpur",
@@ -7649,14 +7749,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 550
+    "height": 586
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Axiata Tower",
    "Private Workspace at KL Sentral, Kuala Lumpur",
@@ -7694,14 +7794,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 547
+    "height": 583
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Axiata Tower",
    "Private Workspace at KL Sentral, Kuala Lumpur",
@@ -7739,14 +7839,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Axiata Tower",
    "Private Workspace at KL Sentral, Kuala Lumpur",
@@ -7775,6 +7875,10 @@
     "height": 1755
    },
    {
+    "block": "office-tour",
+    "height": 507
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 501
    },
@@ -7784,18 +7888,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 164,
+  "links": 169,
   "headings": [
    "Centennial Tower",
    "Serviced Office For Rent in Suntec City",
-   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore"
+   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -7820,6 +7925,10 @@
     "height": 1481
    },
    {
+    "block": "office-tour",
+    "height": 507
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 502
    },
@@ -7829,18 +7938,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 164,
+  "links": 169,
   "headings": [
    "Centennial Tower",
    "Serviced Office For Rent in Suntec City",
-   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore"
+   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -7865,6 +7975,10 @@
     "height": 1293
    },
    {
+    "block": "office-tour",
+    "height": 569
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 296
    },
@@ -7874,18 +7988,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 493
+    "height": 529
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 164,
+  "links": 169,
   "headings": [
    "Centennial Tower",
    "Serviced Office For Rent in Suntec City",
-   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore"
+   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -7910,6 +8025,10 @@
     "height": 1224
    },
    {
+    "block": "office-tour",
+    "height": 735
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 301
    },
@@ -7919,18 +8038,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 164,
+  "links": 169,
   "headings": [
    "Centennial Tower",
    "Serviced Office For Rent in Suntec City",
-   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore"
+   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -7955,6 +8075,10 @@
     "height": 1225
    },
    {
+    "block": "office-tour",
+    "height": 940
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 282
    },
@@ -7964,18 +8088,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 164,
+  "links": 169,
   "headings": [
    "Centennial Tower",
    "Serviced Office For Rent in Suntec City",
-   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore"
+   "Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -8009,14 +8134,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Chinachem Tower",
    "Work Wise Chinachem Tower",
@@ -8054,14 +8179,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Chinachem Tower",
    "Work Wise Chinachem Tower",
@@ -8099,14 +8224,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Chinachem Tower",
    "Work Wise Chinachem Tower",
@@ -8144,14 +8269,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Chinachem Tower",
    "Work Wise Chinachem Tower",
@@ -8189,14 +8314,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Chinachem Tower",
    "Work Wise Chinachem Tower",
@@ -8234,14 +8359,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 566
+    "height": 636
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hyundai I-Park Tower",
    "Executive Office Suite in Gangnam, Seoul",
@@ -8279,14 +8404,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 580
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hyundai I-Park Tower",
    "Executive Office Suite in Gangnam, Seoul",
@@ -8324,14 +8449,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 550
+    "height": 586
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hyundai I-Park Tower",
    "Executive Office Suite in Gangnam, Seoul",
@@ -8369,14 +8494,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 547
+    "height": 583
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hyundai I-Park Tower",
    "Executive Office Suite in Gangnam, Seoul",
@@ -8414,14 +8539,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hyundai I-Park Tower",
    "Executive Office Suite in Gangnam, Seoul",
@@ -8459,14 +8584,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Indonesia Stock Exchange",
    "Corporate Office Leasing in Jakarta",
@@ -8504,14 +8629,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Indonesia Stock Exchange",
    "Corporate Office Leasing in Jakarta",
@@ -8549,14 +8674,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Indonesia Stock Exchange",
    "Corporate Office Leasing in Jakarta",
@@ -8594,14 +8719,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Indonesia Stock Exchange",
    "Corporate Office Leasing in Jakarta",
@@ -8639,14 +8764,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Indonesia Stock Exchange",
    "Corporate Office Leasing in Jakarta",
@@ -8675,6 +8800,10 @@
     "height": 1581
    },
    {
+    "block": "office-tour",
+    "height": 531
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 633
    },
@@ -8684,18 +8813,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 163,
+  "links": 168,
   "headings": [
    "K11 Atelier Victoria Dockside",
    "Premium Serviced Office at Victoria Dockside, Tsim Sha Tsui",
-   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong"
+   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -8720,6 +8850,10 @@
     "height": 1414
    },
    {
+    "block": "office-tour",
+    "height": 507
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 634
    },
@@ -8729,18 +8863,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 163,
+  "links": 168,
   "headings": [
    "K11 Atelier Victoria Dockside",
    "Premium Serviced Office at Victoria Dockside, Tsim Sha Tsui",
-   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong"
+   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -8765,6 +8900,10 @@
     "height": 1262
    },
    {
+    "block": "office-tour",
+    "height": 569
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 363
    },
@@ -8774,18 +8913,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 163,
+  "links": 168,
   "headings": [
    "K11 Atelier Victoria Dockside",
    "Premium Serviced Office at Victoria Dockside, Tsim Sha Tsui",
-   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong"
+   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -8810,6 +8950,10 @@
     "height": 1145
    },
    {
+    "block": "office-tour",
+    "height": 735
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 301
    },
@@ -8819,18 +8963,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 547
+    "height": 583
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 163,
+  "links": 168,
   "headings": [
    "K11 Atelier Victoria Dockside",
    "Premium Serviced Office at Victoria Dockside, Tsim Sha Tsui",
-   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong"
+   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -8855,6 +9000,10 @@
     "height": 1199
    },
    {
+    "block": "office-tour",
+    "height": 940
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 282
    },
@@ -8864,18 +9013,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 163,
+  "links": 168,
   "headings": [
    "K11 Atelier Victoria Dockside",
    "Premium Serviced Office at Victoria Dockside, Tsim Sha Tsui",
-   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong"
+   "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -8909,14 +9059,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Kyobo Building",
    "Private Serviced Office in Jongno, Seoul’s CBD",
@@ -8954,14 +9104,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Kyobo Building",
    "Private Serviced Office in Jongno, Seoul’s CBD",
@@ -8999,14 +9149,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 493
+    "height": 529
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Kyobo Building",
    "Private Serviced Office in Jongno, Seoul’s CBD",
@@ -9044,14 +9194,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Kyobo Building",
    "Private Serviced Office in Jongno, Seoul’s CBD",
@@ -9089,14 +9239,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Kyobo Building",
    "Private Serviced Office in Jongno, Seoul’s CBD",
@@ -9134,14 +9284,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "LKG Tower",
    "Serviced Office Solutions at Ayala Avenue, Makati CBD",
@@ -9179,14 +9329,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "LKG Tower",
    "Serviced Office Solutions at Ayala Avenue, Makati CBD",
@@ -9224,14 +9374,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "LKG Tower",
    "Serviced Office Solutions at Ayala Avenue, Makati CBD",
@@ -9269,14 +9419,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "LKG Tower",
    "Serviced Office Solutions at Ayala Avenue, Makati CBD",
@@ -9314,14 +9464,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "LKG Tower",
    "Serviced Office Solutions at Ayala Avenue, Makati CBD",
@@ -9359,14 +9509,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Vietcombank Tower",
    "Serviced Office in District 1, Ho Chi Minh City",
@@ -9404,14 +9554,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 580
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Vietcombank Tower",
    "Serviced Office in District 1, Ho Chi Minh City",
@@ -9449,14 +9599,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 550
+    "height": 586
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Vietcombank Tower",
    "Serviced Office in District 1, Ho Chi Minh City",
@@ -9494,14 +9644,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 547
+    "height": 583
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Vietcombank Tower",
    "Serviced Office in District 1, Ho Chi Minh City",
@@ -9539,14 +9689,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Vietcombank Tower",
    "Serviced Office in District 1, Ho Chi Minh City",
@@ -9584,14 +9734,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Lotte Center",
    "Serviced Office Solutions in Ba Dinh District, Hanoi",
@@ -9629,14 +9779,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 580
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Lotte Center",
    "Serviced Office Solutions in Ba Dinh District, Hanoi",
@@ -9674,14 +9824,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 550
+    "height": 586
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Lotte Center",
    "Serviced Office Solutions in Ba Dinh District, Hanoi",
@@ -9719,14 +9869,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 547
+    "height": 583
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Lotte Center",
    "Serviced Office Solutions in Ba Dinh District, Hanoi",
@@ -9764,14 +9914,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Lotte Center",
    "Serviced Office Solutions in Ba Dinh District, Hanoi",
@@ -9800,6 +9950,10 @@
     "height": 1281
    },
    {
+    "block": "office-tour",
+    "height": 531
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 633
    },
@@ -9809,18 +9963,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 321
    }
   ],
-  "links": 160,
+  "links": 165,
   "headings": [
    "Lujiazui Finance Plaza",
    "Premium Office Suite at Lujiazui Financial District",
-   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China"
+   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -9845,6 +10000,10 @@
     "height": 1170
    },
    {
+    "block": "office-tour",
+    "height": 507
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 634
    },
@@ -9854,18 +10013,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 345
    }
   ],
-  "links": 160,
+  "links": 165,
   "headings": [
    "Lujiazui Finance Plaza",
    "Premium Office Suite at Lujiazui Financial District",
-   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China"
+   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -9890,6 +10050,10 @@
     "height": 942
    },
    {
+    "block": "office-tour",
+    "height": 569
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 363
    },
@@ -9899,18 +10063,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 399
    }
   ],
-  "links": 160,
+  "links": 165,
   "headings": [
    "Lujiazui Finance Plaza",
    "Premium Office Suite at Lujiazui Financial District",
-   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China"
+   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -9935,6 +10100,10 @@
     "height": 987
    },
    {
+    "block": "office-tour",
+    "height": 735
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 326
    },
@@ -9944,18 +10113,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 371
    }
   ],
-  "links": 160,
+  "links": 165,
   "headings": [
    "Lujiazui Finance Plaza",
    "Premium Office Suite at Lujiazui Financial District",
-   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China"
+   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -9980,6 +10150,10 @@
     "height": 1123
    },
    {
+    "block": "office-tour",
+    "height": 940
+   },
+   {
     "block": "ceo-location-detail-workplace-highlights",
     "height": 282
    },
@@ -9989,18 +10163,19 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 447
    }
   ],
-  "links": 160,
+  "links": 165,
   "headings": [
    "Lujiazui Finance Plaza",
    "Premium Office Suite at Lujiazui Financial District",
-   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China"
+   "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China",
+   "3D virtual tour"
   ],
   "issues": []
  },
@@ -10034,14 +10209,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 26th",
    "Private Office Space in the Heart of KLCC",
@@ -10079,14 +10254,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 26th",
    "Private Office Space in the Heart of KLCC",
@@ -10124,14 +10299,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 26th",
    "Private Office Space in the Heart of KLCC",
@@ -10169,14 +10344,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 26th",
    "Private Office Space in the Heart of KLCC",
@@ -10214,14 +10389,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 26th",
    "Private Office Space in the Heart of KLCC",
@@ -10259,14 +10434,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 36th",
    "Managed Office Space in KLCC, Kuala Lumpur",
@@ -10304,14 +10479,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 36th",
    "Managed Office Space in KLCC, Kuala Lumpur",
@@ -10349,14 +10524,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 36th",
    "Managed Office Space in KLCC, Kuala Lumpur",
@@ -10394,14 +10569,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 36th",
    "Managed Office Space in KLCC, Kuala Lumpur",
@@ -10439,14 +10614,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Menara Maxis 36th",
    "Managed Office Space in KLCC, Kuala Lumpur",
@@ -10484,14 +10659,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Nan Fung Tower",
    "Work Wise Nan Fung Tower",
@@ -10529,14 +10704,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Nan Fung Tower",
    "Work Wise Nan Fung Tower",
@@ -10574,14 +10749,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Nan Fung Tower",
    "Work Wise Nan Fung Tower",
@@ -10619,14 +10794,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Nan Fung Tower",
    "Work Wise Nan Fung Tower",
@@ -10664,14 +10839,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Work Wise Nan Fung Tower",
    "Work Wise Nan Fung Tower",
@@ -10709,14 +10884,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "One Pacific Place",
    "Premium Serviced Workspace at SCBD, Jakarta",
@@ -10754,14 +10929,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "One Pacific Place",
    "Premium Serviced Workspace at SCBD, Jakarta",
@@ -10799,14 +10974,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "One Pacific Place",
    "Premium Serviced Workspace at SCBD, Jakarta",
@@ -10844,14 +11019,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "One Pacific Place",
    "Premium Serviced Workspace at SCBD, Jakarta",
@@ -10889,14 +11064,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "One Pacific Place",
    "Premium Serviced Workspace at SCBD, Jakarta",
@@ -10934,14 +11109,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Parnas Tower",
    "Premium Office Space on Teheran-ro, Gangnam",
@@ -10979,14 +11154,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Parnas Tower",
    "Premium Office Space on Teheran-ro, Gangnam",
@@ -11024,14 +11199,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Parnas Tower",
    "Premium Office Space on Teheran-ro, Gangnam",
@@ -11069,14 +11244,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Parnas Tower",
    "Premium Office Space on Teheran-ro, Gangnam",
@@ -11114,14 +11289,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 159,
+  "links": 162,
   "headings": [
    "Parnas Tower",
    "Premium Office Space on Teheran-ro, Gangnam",
@@ -11159,14 +11334,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 566
+    "height": 636
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Ping An Finance Center",
    "Office Space for Rent in Shangcheng, Hangzhou",
@@ -11204,14 +11379,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 580
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Ping An Finance Center",
    "Office Space for Rent in Shangcheng, Hangzhou",
@@ -11249,14 +11424,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 550
+    "height": 586
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Ping An Finance Center",
    "Office Space for Rent in Shangcheng, Hangzhou",
@@ -11294,14 +11469,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 547
+    "height": 583
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Ping An Finance Center",
    "Office Space for Rent in Shangcheng, Hangzhou",
@@ -11339,14 +11514,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Ping An Finance Center",
    "Office Space for Rent in Shangcheng, Hangzhou",
@@ -11384,14 +11559,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 566
+    "height": 636
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Q Sentral",
    "Executive Business Suite in KL Sentral",
@@ -11429,14 +11604,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 580
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Q Sentral",
    "Executive Business Suite in KL Sentral",
@@ -11474,14 +11649,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 550
+    "height": 586
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Q Sentral",
    "Executive Business Suite in KL Sentral",
@@ -11519,14 +11694,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 547
+    "height": 583
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Q Sentral",
    "Executive Business Suite in KL Sentral",
@@ -11564,14 +11739,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Q Sentral",
    "Executive Business Suite in KL Sentral",
@@ -11609,14 +11784,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sahid Sudirman Center",
    "Sahid Sudirman Center",
@@ -11654,14 +11829,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sahid Sudirman Center",
    "Sahid Sudirman Center",
@@ -11699,14 +11874,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sahid Sudirman Center",
    "Sahid Sudirman Center",
@@ -11744,14 +11919,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sahid Sudirman Center",
    "Sahid Sudirman Center",
@@ -11789,14 +11964,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sahid Sudirman Center",
    "Sahid Sudirman Center",
@@ -11834,14 +12009,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hong Kong New World",
    "Serviced Office Solutions in Puxi, Shanghai",
@@ -11879,14 +12054,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 71
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hong Kong New World",
    "Serviced Office Solutions in Puxi, Shanghai",
@@ -11924,14 +12099,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hong Kong New World",
    "Serviced Office Solutions in Puxi, Shanghai",
@@ -11969,14 +12144,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hong Kong New World",
    "Serviced Office Solutions in Puxi, Shanghai",
@@ -12014,14 +12189,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 91
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Hong Kong New World",
    "Serviced Office Solutions in Puxi, Shanghai",
@@ -12059,14 +12234,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 521
+    "height": 591
    },
    {
     "block": "ceo-explore-building",
     "height": 123
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "Shanghai World Financial",
    "Corporate Office Space in Pudong, Shanghai",
@@ -12092,7 +12267,7 @@
    },
    {
     "block": "ceo-location-detail",
-    "height": 1057
+    "height": 1090
    },
    {
     "block": "ceo-location-detail-workplace-highlights",
@@ -12104,14 +12279,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 97
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "Shanghai World Financial",
    "Corporate Office Space in Pudong, Shanghai",
@@ -12149,14 +12324,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 122
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "Shanghai World Financial",
    "Corporate Office Space in Pudong, Shanghai",
@@ -12194,14 +12369,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 125
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "Shanghai World Financial",
    "Corporate Office Space in Pudong, Shanghai",
@@ -12239,14 +12414,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 128
    }
   ],
-  "links": 161,
+  "links": 164,
   "headings": [
    "Shanghai World Financial",
    "Corporate Office Space in Pudong, Shanghai",
@@ -12284,14 +12459,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 321
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sunshine Financial Center",
    "Flexible Office Suite in Chaoyang, Beijing",
@@ -12329,14 +12504,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 345
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sunshine Financial Center",
    "Flexible Office Suite in Chaoyang, Beijing",
@@ -12374,14 +12549,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 698
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sunshine Financial Center",
    "Flexible Office Suite in Chaoyang, Beijing",
@@ -12419,14 +12594,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 371
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sunshine Financial Center",
    "Flexible Office Suite in Chaoyang, Beijing",
@@ -12464,14 +12639,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 447
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "Sunshine Financial Center",
    "Flexible Office Suite in Chaoyang, Beijing",
@@ -12509,14 +12684,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 544
+    "height": 614
    },
    {
     "block": "ceo-explore-building",
     "height": 321
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "The Exchange Twin Towers",
    "Serviced Office in Beijing CBD, Jianguomenwai",
@@ -12554,14 +12729,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 522
+    "height": 558
    },
    {
     "block": "ceo-explore-building",
     "height": 345
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "The Exchange Twin Towers",
    "Serviced Office in Beijing CBD, Jianguomenwai",
@@ -12599,14 +12774,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 527
+    "height": 563
    },
    {
     "block": "ceo-explore-building",
     "height": 399
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "The Exchange Twin Towers",
    "Serviced Office in Beijing CBD, Jianguomenwai",
@@ -12644,14 +12819,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 513
+    "height": 549
    },
    {
     "block": "ceo-explore-building",
     "height": 371
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "The Exchange Twin Towers",
    "Serviced Office in Beijing CBD, Jianguomenwai",
@@ -12689,14 +12864,14 @@
    },
    {
     "block": "ceo-location-detail-map",
-    "height": 617
+    "height": 653
    },
    {
     "block": "ceo-explore-building",
     "height": 447
    }
   ],
-  "links": 160,
+  "links": 163,
   "headings": [
    "The Exchange Twin Towers",
    "Serviced Office in Beijing CBD, Jianguomenwai",
