@@ -345,7 +345,21 @@ html[data-site] main .ceo-text-and-image {background:var(--paper)}
   pointer-events:none;user-select:none;
 }
 .price-reels > span {white-space:pre;text-align:center}
+.wise-workspace-card {--card-arrival:translateY(clamp(56px,10vh,96px)) scale(.91);height:100%;transform-origin:50% 80%}
+.grid:has(> .wise-workspace-card) {grid-auto-rows:1fr;align-items:stretch}
+.wise-workspace-card .workspace-price {font-size:1em;color:var(--price-ink);background:transparent}
+.wise-workspace-card .workspace-price:has(.price-reels) {color:transparent}
+.wise-workspace-card .price-reels {color:var(--price-ink)}
+@media (prefers-reduced-motion:no-preference) {
+  .wise-workspace-card[data-price-enter]:not(:focus-within) {opacity:.08}
+}
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .wise-workspace-card:hover .workspace-price::after {
+    content:attr(data-amount) / "";position:absolute;inset:0;pointer-events:none;color:transparent;
+    background:linear-gradient(112deg,transparent 38%,#8ed9cd 50%,transparent 62%) 120% 0 / 300% 100%;
+    background-clip:text;animation:wise-price-shine .28s ease both;
+  }
+  @keyframes wise-price-shine {from {background-position:100% 0} to {background-position:0% 0}}
   .ceo-premium-workspace a.group:hover .workspace-price::after {
     content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
     background:linear-gradient(112deg,transparent 27%,rgb(255 233 190 / 88%) 50%,transparent 73%);

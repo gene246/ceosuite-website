@@ -82,6 +82,24 @@ def check(page, mobile):
     assert cards.first.evaluate("e=>getComputedStyle(e).transform==='none' && getComputedStyle(e).opacity==='1'")
 
 
+def check_workwise(page, mobile):
+    for path, count in (("index",4), ("workplace-solution-landing-page",4), ("spaces",4), ("space",4), ("booking",3)):
+        page.emulate_media(reduced_motion="no-preference")
+        page.goto(f"{BASE}/workwise/{path}.html")
+        page.keyboard.press("Escape")
+        cards = page.locator(".wise-workspace-card")
+        prices = cards.locator(".workspace-price")
+        expect(prices).to_have_count(count)
+        assert len(set(cards.evaluate_all("es=>es.map(e=>e.offsetHeight)"))) == 1
+        prices.last.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        page.wait_for_function("rolls.length>0")
+        expect(cards.last).not_to_have_attribute("data-price-enter","")
+        expect(prices.last.locator(".price-reels")).to_have_count(0)
+        if not mobile:
+            cards.last.hover()
+            assert prices.last.evaluate("e=>getComputedStyle(e,'::after').animationName") == "wise-price-shine"
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -90,6 +108,7 @@ if __name__ == "__main__":
             page = browser.new_page(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile)
             page.route("https://**/*", lambda route: route.abort())
             check(page, mobile)
+            check_workwise(page, mobile)
             print(f"{width}px pricing motion passed", flush=True)
             page.close()
         browser.close()

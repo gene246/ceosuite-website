@@ -461,8 +461,9 @@
     const seen = new WeakSet();
     const running = new Set();
     const premiumCard = '.ceo-premium-workspace .swiper-slide > a.group';
+    const wiseCard = ':is(.wise-service-spaces-card-v3,.wise-space-listing) .grid > .scroll-up,.workwise-booking-step .grid > .group:has(label h5)';
     const cards = [
-      premiumCard,'.ceo-two-columns-card-with-image .grid>div,.wise-service-spaces-card-v3 .grid>.group',
+      premiumCard,wiseCard,'.ceo-two-columns-card-with-image .grid>div',
       '[data-directory-row],[data-solution-choice],.plan-grid>article,.company-services>div>article',
       '.ceo-service-benefit-list .grid>div,.workwise-inclusions .grid>div,.wise-content-card-with-icon .grid>div',
       '.ceo-blogs_list .grid>a,.ceo-news .grid>a,.js-location-results>div,.products>li.product,.post-grid>.post-card,.concept-table'
@@ -648,9 +649,10 @@
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const target = entry.target;
-        const premium = target.matches('.ceo-premium-workspace .swiper-slide');
+        const slide = target.matches('.ceo-premium-workspace .swiper-slide');
+        const premium = slide || target.matches(wiseCard);
         if (premium && entry.intersectionRatio < .12) continue;
-        const el = premium ? target.querySelector(':scope > a.group') : target;
+        const el = slide ? target.querySelector(':scope > a.group') : target;
         reveal.unobserve(target);
         if (!el) continue;
         if (premium) el.removeAttribute('data-price-enter');
@@ -681,7 +683,10 @@
         // Observe the stationary slide so the card's own movement cannot delay its entry.
         el.setAttribute('data-price-enter','');
         reveal.observe(el.parentElement);
-      } else reveal.observe(el);
+      } else {
+        if (el.matches(wiseCard)) el.setAttribute('data-price-enter','');
+        reveal.observe(el);
+      }
     }
     const titles = [
       'h1,h2,h3,h4,h5,h6,[role="heading"],.display2,.heading1,.heading2,.heading3,.heading4,.heading5,.heading6',
@@ -692,6 +697,7 @@
       ':is(.ceo-career-detail,.common-content,.workwise-common-content,.blog-content) p > :is(strong,b):only-child'
     ].join(',');
     function observeTitle(el) {
+      if (el.querySelector('.workspace-price')) return;
       if (el === heroTitle || labels.has(el) || el.closest('[data-focus-title],.counter-number,[aria-live],.screen-reader-text,.sr-only')) return;
       // Observe the outer title once when emphasis, links or labels are nested.
       if (el.parentElement?.closest(titles) || !el.textContent.trim()) return;
@@ -748,6 +754,17 @@
         if (section === first || section.matches('form,script,nav')) continue;
         const label = section.querySelector('h2,h3,h4,h5');
         if (label && !label.closest(excluded+',a,'+cards)) recurringLabels.add(label);
+      }
+      for (const card of main?.querySelectorAll(wiseCard) || []) {
+        card.classList.add('wise-workspace-card');
+        const heading = [...card.querySelectorAll('h5:not(:has(*))')].find(el=>/^\s*HKD\s/.test(el.textContent));
+        const match = heading?.textContent.match(/^(\s*HKD\s+)([\d,.]+)(\/\S+\s*)$/);
+        if (!match) continue;
+        const amount = document.createElement('span');
+        amount.className = 'workspace-price';
+        amount.dataset.amount = amount.textContent = match[2];
+        amount.style.setProperty('--price-ink',getComputedStyle(heading).color);
+        heading.replaceChildren(match[1],amount,match[3]);
       }
       main?.querySelectorAll(titles).forEach(observeTitle);
       document.querySelectorAll('footer :is(h2,h3,h4,h5,h6),footer .footer-menu > ul > li > a').forEach(observeTitle);
