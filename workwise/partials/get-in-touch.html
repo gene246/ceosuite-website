@@ -1,10 +1,10 @@
 <form class="form-card" data-contact-form data-template="contact"><div class="form-grid">
         <label class="field"><span>Name <em>*</em></span><input name="name" required autocomplete="name"></label>
         <label class="field"><span>Phone number <em>*</em></span><input name="phone" type="tel" required autocomplete="tel"></label>
-        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
-        <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
+        <label class="field"><span>Email <em>*</em></span><input name="email" type="email" required autocomplete="email"></label>
+        <label class="field"><span>Company <em>*</em></span><input name="company" required autocomplete="organization"></label>
         <label class="field"><span>Location</span><select name="location" data-fill="locations" data-placeholder="Select a location"></select></label>
-        <label class="field"><span>Interested in</span><select name="interest" data-fill="spaces" data-placeholder="Select a space"></select></label>
+        <label class="field"><span>Interested in</span><select name="interest"><option value="">Select a space</option><option>Private Office</option><option>Dedicated Desk</option><option>Coworking Space</option><option>Executive Meeting Room</option><option>Virtual Office</option></select></label>
         <label class="field full"><span>Message</span><textarea name="message"></textarea></label>
       </div>
           <div class="form-actions">

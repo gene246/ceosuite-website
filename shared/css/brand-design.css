@@ -79,6 +79,14 @@ html[data-site] main .concept-intro h1 {
 .concept-actions a+a:is(:hover,:focus-visible) {color:var(--brand);text-decoration-color:currentColor}
 .workspace-gallery {min-width:0;margin:0}
 .office-tour,.company-services {width:min(91%,1320px);margin-inline:auto;padding-block:clamp(32px,5vw,76px)}
+html[data-site="workwise"] .faq-question {display:block;width:100%;text-align:start}
+.workwise-shop-actions {display:flex;flex-wrap:wrap;gap:12px 24px;margin-block:16px}
+.workwise-shop-actions a,.workwise-source-link {color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.workwise-booking-handoff {margin-block:0 20px;color:white}
+.workwise-booking-handoff a {text-decoration:underline;text-underline-offset:3px}
+[data-extra-dates]>div {display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-block:12px}
+[data-extra-dates] button {text-decoration:underline;padding:8px}
+html[data-site="workwise"] #booking-step2 [hidden] {display:none}
 .office-tour h2,.company-services h2 {font-size:clamp(1.85rem,3.5vw,3.4rem);margin-bottom:20px}
 .office-tour-controls {display:flex;align-items:end;flex-wrap:wrap;gap:16px 32px;margin-bottom:16px}
 .office-tour-controls label {display:grid;gap:5px;max-width:100%;font-size:.88rem}

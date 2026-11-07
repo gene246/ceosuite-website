@@ -72,8 +72,9 @@ window.CONTACT_TEMPLATES = {
       'Space: {space}\n' +
       'Location: {location}\n' +
       'Duration: {duration}\n' +
-      'Date: {date}\n' +
-      'Time: {time}\n\n' +
+      'Dates: {dates}\n' +
+      'Time: {timeRange}\n' +
+      'Estimated total: {estimate}\n\n' +
       'Name: {name}\n' +
       'Phone: {phone}\n' +
       'Email: {email}\n\n' +

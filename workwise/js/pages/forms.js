@@ -21,5 +21,13 @@
     }
     sel.innerHTML = html;
   });
+  var interest = document.querySelector('select[name="interest"]:not([data-fill])');
+  var space = WW.qs('space');
+  if (interest && space) {
+    var aliases = {'private-offices':'Private Office', 'coworking':'Coworking Space', 'meeting-room':'Executive Meeting Room'};
+    var label = aliases[space.toLowerCase().replace(/\s+/g,'-')] || space.replace(/-/g,' ');
+    var option = Array.from(interest.options).find(function (o) { return o.value.toLowerCase() === label.toLowerCase(); });
+    if (option) interest.value = option.value;
+  }
   window.fillEnquiryFields = fillEnquiryFields;
 })();

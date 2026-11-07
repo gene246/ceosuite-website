@@ -13,6 +13,16 @@
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionEase = 'cubic-bezier(.23,1,.32,1)';
+  const faq = site === 'workwise' && document.querySelector('main .ceo-faq');
+  if (faq) {
+    new MutationObserver(changes=>{
+      for (const {target} of changes) {
+        if (target.classList.contains('faq-content')) {
+          target.querySelector('.faq-question')?.setAttribute('aria-expanded',String(target.classList.contains('active')));
+        }
+      }
+    }).observe(faq,{subtree:true,attributes:true,attributeFilter:['class']});
+  }
 
   document.addEventListener('change',event=>{
     if (!event.target.matches('[data-tour-office]')) return;
@@ -289,13 +299,32 @@
   }
   document.addEventListener('submit', event => {
     const form = event.target;
-    if (form.matches('.search-form') && form.elements.s) {
+    if (form.matches('.search-form,.wp-block-search') && form.elements.s) {
       stop(event); search(form);
     } else if (form.matches('.js-banner-location-filter-form')) {
       stop(event);
       visit(cityUrl(form.elements.ceo_loc.value, new FormData(form).get('ceo_svc')));
     }
   }, true);
+
+  const shopOrder = document.querySelector('.woocommerce-ordering select');
+  if (site === 'workwise' && shopOrder) {
+    const grid = document.querySelector('main ul.products');
+    const products = Array.from(grid.children);
+    function orderProducts() {
+      const key = shopOrder.value;
+      const field = key === 'price-desc' ? 'price' : key;
+      const sorted = [...products];
+      if (key !== 'menu_order') {
+        sorted.sort((a,b)=>(Number(a.dataset[field])-Number(b.dataset[field]))*(key==='price-desc' ? -1 : 1));
+      }
+      grid.replaceChildren(...sorted);
+    }
+    if ([...shopOrder.options].some(option=>option.value===params.get('orderby'))) shopOrder.value=params.get('orderby');
+    orderProducts();
+    shopOrder.addEventListener('change',orderProducts);
+    shopOrder.form.addEventListener('submit',event=>{event.preventDefault();orderProducts();});
+  }
 
   function serviceKey(value) {
     try { return slugify(decodeURIComponent(value || '')); } catch { return ''; }
@@ -493,7 +522,66 @@
     if (!first || !form) return;
     const second = document.getElementById('booking-step2');
     const panels = [first,second,document.getElementById('booking-step3')];
+    const date = second.querySelector('[name=date]');
+    const start = second.querySelector('[name=time]');
+    const end = second.querySelector('[name=endTime]');
+    const extra = second.querySelector('[data-extra-dates]');
+    const addDate = second.querySelector('[data-add-date]');
+    date.min = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     let step = 1;
+    addDate.addEventListener('click',()=>{
+      const row = document.createElement('div');
+      const label = document.createElement('label');
+      label.className = 'field';
+      label.textContent = 'Additional date';
+      const input = date.cloneNode();
+      input.removeAttribute('name');
+      input.value = '';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Remove date';
+      remove.addEventListener('click',()=>{ row.remove(); refresh(); addDate.focus(); });
+      label.append(input);
+      row.append(label,remove);
+      extra.append(row);
+      input.focus();
+    });
+    function schedule(rate) {
+      const duration = second.querySelector('[name=duration]').value;
+      const hourly = duration === 'Hourly';
+      const multiple = hourly || duration === 'Full Day';
+      extra.hidden = addDate.hidden = !multiple;
+      for (const el of [start,end]) {
+        el.disabled = !hourly;
+        el.closest('label').hidden = !hourly;
+      }
+      const selectedDates = new Set(date.value ? [date.value] : []);
+      for (const el of extra.querySelectorAll('input')) {
+        el.disabled = !multiple;
+        el.setCustomValidity(multiple && selectedDates.has(el.value) ? 'Choose a different date.' : '');
+        if (multiple && el.value) selectedDates.add(el.value);
+      }
+      let dates = [...selectedDates].sort().join(', ');
+      if (!multiple && date.value) {
+        const from = new Date(date.value+'T00:00:00Z');
+        const until = new Date(from);
+        if (duration === 'Weekly') {
+          from.setUTCDate(from.getUTCDate()-from.getUTCDay());
+          until.setTime(from.getTime()+6*86400000);
+        } else {
+          from.setUTCDate(1);
+          until.setUTCMonth(until.getUTCMonth()+1,0);
+        }
+        const begin = from.toISOString().slice(0,10);
+        dates = (begin < date.min ? date.min : begin)+' – '+until.toISOString().slice(0,10);
+      }
+      const hours = (end.valueAsNumber-start.valueAsNumber)/3600000;
+      end.setCustomValidity(hourly && end.value && !(hours>0) ? 'Choose a start time and a later end time.' : '');
+      const units = hourly ? hours*selectedDates.size : duration==='Weekly' ? 40 : duration==='Monthly' ? 176 : 8*selectedDates.size;
+      const estimate = dates && units>0 && rate ? 'HKD '+(rate*units).toLocaleString('en-HK') : '';
+      const timeRange = hourly ? [start.value,end.value].filter(Boolean).join(' – ') : '';
+      return {duration,date:date.value,time:hourly ? start.value : '',dates,timeRange,estimate};
+    }
     function choose(name, value) {
       const select = form.elements.namedItem(name);
       if (select.tagName==='SELECT' && ![...select.options].some(o=>o.value===value)) select.add(new Option(value,value));
@@ -501,7 +589,8 @@
     }
     function selected(name) { return first.querySelector('input[name="'+name+'"]:checked')?.value || ''; }
     function refresh() {
-      const sku = first.querySelector('[name="space-type"]:checked')?.dataset.sku;
+      const space = first.querySelector('[name="space-type"]:checked');
+      const sku = space?.dataset.sku;
       const offices = [...first.querySelectorAll('[name="location"]')];
       for (const radio of offices) {
         const unavailable = Boolean(sku && radio.dataset.spaces && !JSON.parse(radio.dataset.spaces).includes(sku));
@@ -511,20 +600,23 @@
       }
       const available = offices.find(radio=>!radio.disabled);
       if (available && !selected('location')) available.checked = true;
-      const values = {space:selected('space-type'),location:selected('location'),
-        date:second.querySelector('[name=date]').value,time:second.querySelector('[name=time]').value,
-        duration:second.querySelector('[name=duration]').value};
+      const values = {space:selected('space-type'),location:selected('location'),...schedule(Number(space?.dataset.price))};
+      const hosted = document.querySelector('[data-hosted-booking]');
+      const url = new URL(hosted.href);
+      if (space) url.searchParams.set('booking_space',space.id);
+      hosted.href = url.href;
       const next = first.querySelector('.booking-step-next-btn');
       next.disabled = !values.space || !values.location;
       next.style.pointerEvents = next.disabled ? 'none' : 'auto';
       next.style.opacity = next.disabled ? '.55' : '1';
-      for (const [key, id] of Object.entries({space:'sumSpace',location:'sumLoc',date:'sumDate',duration:'sumDur'})) {
+      for (const [key, id] of Object.entries({space:'sumSpace',location:'sumLoc',dates:'sumDate',duration:'sumDur',timeRange:'sumTime',estimate:'booking-estimate'})) {
         const cell=document.getElementById(id);
         if (cell) cell.textContent=values[key] || 'Not selected';
       }
       for (const [key,value] of Object.entries(values)) {
-        if (value) choose(key,value);
-        form.elements.namedItem(key).closest('label').hidden=true;
+        choose(key,value);
+        const label = form.elements.namedItem(key).closest('label');
+        if (label) label.hidden=true;
       }
       return values;
     }
@@ -538,7 +630,10 @@
     function go(target, pointer = false) {
       const values=refresh();
       if (target>1 && (!values.space || !values.location)) { Contact.toast('Choose a space and location.'); return; }
-      if (target>2 && !values.date) { second.querySelector('[name=date]').reportValidity(); return; }
+      if (target>2) {
+        const invalid = second.querySelector('input:enabled:invalid');
+        if (invalid) { if (step!==2) go(2); invalid.reportValidity(); return; }
+      }
       panels.forEach((panel,i)=>panel.toggleAttribute('data-step-enter',pointer && step!==target && i+1===target));
       step=target;
       panels.forEach((panel,i)=>{panel.classList.toggle('active',i+1===step);panel.hidden=i+1!==step;});

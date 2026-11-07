@@ -478,9 +478,9 @@ var wpApiSettings = {"root":"https://prelive.ceosuite.com/workwise/en-hk/wp-json
         <label class="field"><span>Name <em>*</em></span><input name="name" required autocomplete="name"></label>
         <label class="field"><span>Company (optional)</span><input name="company" autocomplete="organization"></label>
         <label class="field full"><span>Email or WhatsApp <em>*</em></span><input name="contact" required></label>
-        <label class="field full"><span>Preferred location</span><select name="location" data-fill="locations" data-placeholder="Select a location"></select></label>
-        <label class="field"><span>Date</span><input name="date" type="date"></label>
-        <label class="field"><span>Time</span><input name="time" type="time"></label>
+        <label class="field full"><span>Preferred location <em>*</em></span><select name="location" required data-fill="locations" data-placeholder="Select a location"></select></label>
+        <label class="field"><span>Date <em>*</em></span><input name="date" type="date" required></label>
+        <label class="field"><span>Tour time (Hong Kong)</span><select name="time"><option value="">Select a time</option><option>9:00 AM</option><option>9:30 AM</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>4:30 PM</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option></select></label>
         <label class="field full"><span>Anything we should know?</span><textarea name="notes"></textarea></label>
       </div>
           <div class="form-actions">
@@ -488,7 +488,7 @@ var wpApiSettings = {"root":"https://prelive.ceosuite.com/workwise/en-hk/wp-json
             <button class="btn btn--outline-navy" type="button" data-channel="email">Send via Email</button>
           </div>
           <p class="form-hint">Your WhatsApp / email app opens with this message already written - just press send. No long forms, no hard sell.</p>
-      </form></div>
+      <a class="workwise-source-link" href="https://prelive.ceosuite.com/workwise/en-hk/book-a-tour/">Use the original Work Wise online form</a></form></div>
                         <div class="text-body-small font-normal leading-[160%] text-grey-dark text-center mt-[15px] relative z-[-1]">
                             <p>No long forms. No hard sell.</p>
                         </div>

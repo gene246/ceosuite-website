@@ -219,9 +219,13 @@ def contact_ui(doc, brand, slug):
                 step.text = ""
                 if number == 2:
                     dates = fragment('<div class="form-card"><h2>Preferred date and time</h2><div class="form-grid"></div></div>')
-                    for name in ("date","time","duration"):
+                    for name in ("duration","date","time"):
                         label = deepcopy(form.xpath(f'.//*[@name="{name}"]')[0].getparent())
                         dates[1].append(label)
+                    dates[1].append(fragment('<label class="field"><span>End time</span><input type="time" name="endTime" min="07:00" max="23:00" step="3600"></label>'))
+                    dates[1].xpath('.//*[@name="time"]')[0].set("step","3600")
+                    dates.append(fragment('<div data-extra-dates></div>'))
+                    dates.append(fragment('<button type="button" class="enquiry-action" data-add-date>Add another date</button>'))
                     step.append(dates)
                 else:
                     step.append(form)
@@ -234,7 +238,17 @@ def contact_ui(doc, brand, slug):
                 if text.is_tail: parent.tail = str(text).replace("Checkout","Enquiry")
                 else: parent.text = str(text).replace("Checkout","Enquiry")
             total = doc.xpath('//*[@id="sumTotal"]')
-            if total: total[0].getparent().drop_tree()
+            if total:
+                total[0].getprevious().text = "Estimated total"
+                total[0].set("id", "booking-estimate")
+                total[0].text = "—"
+                total[0].getparent().addnext(fragment('<p class="workwise-booking-handoff">For live availability and checkout, <a href="https://prelive.ceosuite.com/workwise/en-hk/booking/" data-hosted-booking>open the original Work Wise booking page</a>. Choose your dates there.</p>'))
+            table = doc.get_element_by_id("sumDur").getparent().getparent()
+            row = etree.SubElement(table, "tr")
+            etree.SubElement(row, "td").text = "Time"
+            etree.SubElement(row, "td", id="sumTime", attrib={"class":"text-right"}).text = "Not selected"
+            for key in ("dates","timeRange","estimate"):
+                etree.SubElement(form, "input", type="hidden", name=key)
         else:
             main.append(section)
     for a in doc.xpath('//a[contains(@href,"wa.me/") or contains(@href,"api.whatsapp.com/")]'):

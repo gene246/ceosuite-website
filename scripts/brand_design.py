@@ -240,6 +240,41 @@ def directory_rows(main):
             grid.set("data-space-rows", "")
 
 
+def workwise_shop(main, slug, root):
+    """WordPress owns the cart and submitted reviews. Keep browsing and enquiries local."""
+    hosted = "https://prelive.ceosuite.com/workwise/en-hk/"
+    if slug.startswith("product-category/"):
+        # Sort orders published by the Hong Kong catalogue at recovery time.
+        for item in main.xpath('.//ul[contains(@class,"products")]/li'):
+            product = PurePosixPath(item.xpath('string(.//a[1]/@href)')).stem
+            amount = item.xpath('string(.//*[contains(@class,"amount")][1])')
+            item.set("data-price", re.sub(r"[^\d.]", "", amount))
+            popular = ["private-office","coworking-zone","meeting-room"]
+            latest = ["meeting-room","private-office","coworking-zone"]
+            if product in popular:
+                item.set("data-popularity", str(popular.index(product)))
+                item.set("data-rating", str(popular.index(product)))
+                item.set("data-date", str(latest.index(product)))
+    for card in main.xpath('.//a[contains(@class,"add_to_cart_button")]'):
+        product_links = card.xpath('ancestor::li[1]//a[contains(@class,"woocommerce-LoopProduct-link")]/@href')
+        if product_links:
+            product = PurePosixPath(product_links[0]).stem
+            card.getparent().replace(card, html.fragment_fromstring(
+                '<a class="button" href="'+root+'booking.html?booking_space='+escape(product)+'">Enquire about this space</a>'))
+    if not slug.startswith("product/"):
+        return
+    original = hosted + slug + "/"
+    for form in main.xpath('.//form[contains(concat(" ",@class," ")," cart ")]'):
+        actions = etree.Element("div", {"class":"workwise-shop-actions"})
+        etree.SubElement(actions,"a",href=root+"booking.html?booking_space="+slug.split("/")[1]).text = "Enquire about this space"
+        etree.SubElement(actions,"a",href=original).text = "View buying options on Work Wise"
+        form.getparent().replace(form,actions)
+    for form in main.xpath('.//form[@id="commentform"]'):
+        link = etree.Element("a", {"class":"workwise-source-link","href":original+"#respond"})
+        link.text = "Write a review on Work Wise"
+        form.getparent().replace(form,link)
+
+
 def solution_index(main):
     panels = {node.get("data-id"):node for node in main.xpath('./div[@data-id and contains(@class,"service-tab-content")]')}
     for button in main.xpath('.//button[contains(@class,"office-service-tabs") and @data-tab]'):
@@ -362,6 +397,32 @@ def apply_design(doc, brand, slug, stylesheet):
         virtual_tours(main, slug)
     if brand == "workwise":
         directory_rows(main)
+        for index, question in enumerate(main.xpath('.//*[contains(concat(" ",@class," ")," faq-question ")]')):
+            answer = question.xpath('../*[contains(@class,"faq-answer")]')[0]
+            answer.set("id", "wise-faq-answer-"+str(index))
+            question.tag = "button"
+            question.set("type", "button")
+            question.set("aria-controls", answer.get("id"))
+            question.set("aria-expanded", str("active" in question.getparent().get("class","").split()).lower())
+            title = " ".join(question.text_content().split())
+            for child in list(question):
+                question.remove(child)
+            question.text = title
+        if slug.startswith("location/"):
+            location = {"location/nan-fung-tower":"Nan Fung Tower","location/work-wise-hong-kong-2":"Chinachem Tower"}.get(slug)
+            if location:
+                for link in main.xpath('.//a[@href="../book-a-tour.html"]'):
+                    link.set("href","../book-a-tour.html?location="+location.replace(" ","%20"))
+        if slug == "virtual-office":
+            for link in main.xpath('.//a[contains(@href,"booking_space=virtual-office") or @href="book-a-tour.html" and contains(.,"Book Now")]'):
+                link.set("href","get-in-touch.html?space=virtual-office")
+        if slug.startswith(("product/","product-category/")):
+            workwise_shop(main, slug, doc.get("data-site-root"))
+        if slug in ("get-in-touch", "book-a-tour"):
+            for form in main.xpath('.//form[@data-contact-form]'):
+                link = etree.SubElement(form,"a",{"class":"workwise-source-link",
+                    "href":"https://prelive.ceosuite.com/workwise/en-hk/"+slug+"/"})
+                link.text = "Use the original Work Wise online form"
     if brand == "workwise" and slug == "get-in-touch":
         main.insert(0, html.fragment_fromstring('''<section class="concept-contact-banner">
           <img src="img/uploads/sites/2/2026/06/1-2-scaled.png" alt="">
