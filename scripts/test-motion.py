@@ -5,7 +5,7 @@ import sys
 from playwright.sync_api import expect, sync_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/") + "/"
-PHOTO = ".concept-photos img:not([hidden])"
+PHOTO = ".concept-photos img:not([hidden], [aria-hidden=true])"
 
 
 def slideshow(page, brand):
@@ -21,17 +21,29 @@ def slideshow(page, brand):
     page.mouse.move(0, 0)
     count = page.locator(".gallery-count")
     total = "07" if brand == "ceosuite" else "03"
-    expect(count).to_have_text("02 / " + total, timeout=9000)
+    expect(page.get_by_role("button", name=re.compile(r"(Pause|Resume) photo motion"))).to_have_count(0)
+    next_photo = page.get_by_role("button", name="Next workspace photograph")
+    next_photo.hover()
+    next_photo.focus()
+    expect(count).to_have_text("02 / " + total, timeout=5000)
     caption = page.locator(".concept-gallery a")
     expect(caption).to_have_attribute("aria-live", "off")
     expected = "location/lujiazui-finance-plaza.html" if brand == "ceosuite" else "private-offices.html"
     assert caption.evaluate("a=>a.href") == BASE + brand + "/" + expected
-    page.get_by_role("button", name="Pause photo motion").click()
-    page.get_by_role("button", name="Resume photo motion").click()
-    expect(count).to_have_text("03 / " + total, timeout=9000)
-    page.get_by_role("button", name="Pause photo motion").click()
+    page.wait_for_function("""() => {
+      const frame = document.querySelector('.concept-photos');
+      const images = [...frame.querySelectorAll('img:not([hidden])')];
+      const old = images.find(img=>img.getAttribute('aria-hidden')==='true');
+      const next = images.find(img=>img!==old);
+      return images.length===2 && old && old.naturalWidth && next.naturalWidth &&
+        getComputedStyle(old).opacity==='1' && Number(getComputedStyle(next).opacity)>0 &&
+        Number(getComputedStyle(next).opacity)<1;
+    }""",timeout=4500)
+    expect(count).to_have_text("03 / " + total, timeout=5000)
     page.get_by_role("button", name="Previous workspace photograph").click()
+    expect(count).to_have_text("02 / " + total)
     page.get_by_role("button", name="Next workspace photograph").click()
+    expect(count).to_have_text("03 / " + total)
     expect(caption).to_have_attribute("aria-live", "polite")
     caption.click()
     expect(page).to_have_url(re.compile("k11-atelier-victoria-dockside.html$|meeting-room.html$"))
@@ -44,12 +56,11 @@ def slideshow(page, brand):
     expect(intro).to_have_count(0)
     page.go_back()
     expect(intro).to_have_count(0)
-    page.evaluate("sessionStorage.removeItem('workspace-photo-paused')")
     page.emulate_media(reduced_motion="reduce")
     page.goto(BASE + path)
     expect(intro).to_have_count(0)
     expect(count).to_have_text("01 / " + total)
-    page.wait_for_timeout(6250)
+    page.wait_for_timeout(4000)
     expect(count).to_have_text("01 / " + total)
     page.emulate_media(reduced_motion="no-preference")
 
@@ -61,19 +72,9 @@ def gallery(page, brand, touch):
             page.reload()
         page.wait_for_function("motionStarts.includes('workspace-enter')")
     frame = page.locator(".concept-photos")
-    toggle = frame.get_by_role("button")
     expect(frame).to_have_class(re.compile("photo-moving"))
-    if touch:
-        toggle.tap()
-    else:
-        toggle.click()
-    expect(toggle).to_have_attribute("aria-label", "Resume photo motion")
-    expect(page.locator(PHOTO)).to_have_css("animation-play-state", "running, paused")
-    page.reload()
-    expect(toggle).to_have_attribute("aria-label", "Resume photo motion")
-    toggle.focus()
-    toggle.press("Enter")
-    expect(frame).to_have_class(re.compile("photo-moving"))
+    expect(frame.get_by_role("button")).to_have_count(0)
+    expect(page.locator(PHOTO)).to_have_css("animation-play-state", "running")
     page.evaluate("window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})")
     expect(frame).not_to_have_class(re.compile("photo-moving"))
     frame.scroll_into_view_if_needed()
@@ -104,7 +105,6 @@ def gallery(page, brand, touch):
             page.mouse.move(0, 0)
             page.mouse.up()
     page.emulate_media(reduced_motion="reduce")
-    expect(toggle).to_be_hidden()
     expect(page.locator(PHOTO)).to_have_css("animation-name", "none")
     page.reload()
     expect(page.locator(".concept-intro h1")).to_have_css("animation-name", "none")
@@ -173,17 +173,78 @@ def content(page):
 
 def brand_return(page):
     page.goto(BASE + "workwise/")
-    pause = page.get_by_role("button", name="Pause photo motion")
-    pause.click()
     page.locator("footer").get_by_role("link", name="CEO Suite Website").click()
     view = page.frame_locator('iframe[data-brand-view="ceosuite"]')
-    view.get_by_role("button", name="Resume photo motion").click()
     expect(view.locator(".concept-photos")).to_have_class(re.compile("photo-moving"))
     page.go_back()
     page.locator(".concept-photos").scroll_into_view_if_needed()
-    expect(pause).to_be_visible()
     expect(page.locator(".concept-photos")).to_have_class(re.compile("photo-moving"))
     expect(view.locator(".concept-photos")).not_to_have_class(re.compile("photo-moving"))
+
+
+def typography(context):
+    page = context.new_page()
+    page.add_init_script("""window.entries = [];
+        window.replays = new Map();
+        const schedule = window.setInterval, clear = window.clearInterval;
+        window.setInterval = (fn,ms,...args) => {
+          const id = schedule(fn,ms,...args);
+          if (ms === 30000) replays.set(id,fn);
+          return id;
+        };
+        window.clearInterval = id => { replays.delete(id); clear(id); };
+        const animate = Element.prototype.animate;
+        Element.prototype.animate = function(...args) {
+          const a = animate.apply(this,args);
+          queueMicrotask(() => entries.push({id:a.id, text:this.textContent.trim(),
+            delay:a.effect.getTiming().delay, withIntro:!!document.querySelector('.workspace-intro')}));
+          return a;
+        }""")
+    for brand, path, label in (
+        ("ceosuite", "partner-page.html", ".ceo-premium-workspace h5"),
+        ("workwise", "locations.html", ".wise-service-spaces-card-v3 h4"),
+    ):
+        page.goto(BASE + brand + "/", wait_until="domcontentloaded")
+        for reload in (False, True):
+            if reload:
+                page.reload(wait_until="domcontentloaded")
+            title = page.locator("#home-title")
+            original = title.text_content()
+            page.get_by_role("button", name="Skip intro").click()
+            page.wait_for_function("entries.some(e=>e.id==='hero-focus')")
+            words = page.evaluate("entries.filter(e=>e.id==='hero-focus')")
+            assert all(not w["withIntro"] for w in words)
+            assert words[-1]["delay"] > words[0]["delay"]
+            expect(title.locator(".workspace-motion-word")).to_have_count(0)
+            assert original == title.text_content() and title.locator("em").count() == 1
+        heading = page.locator(label).first
+        heading.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        word = heading.inner_text().split()[0]
+        count = "(word)=>entries.filter(e=>e.id==='section-words' && e.text===word).length"
+        page.wait_for_function("word=>(" + count + ")(word)>0", arg=word)
+        entered = page.evaluate(count, word)
+        expect(heading.locator(".workspace-motion-word")).to_have_count(0)
+        page.evaluate("replays.forEach(fn=>fn())")
+        assert page.evaluate(count, word) == entered + 1
+        if brand == "ceosuite":
+            card = page.locator(".ceo-premium-workspace .swiper-slide > a.group").first
+            card.scroll_into_view_if_needed()
+            page.wait_for_function("entries.some(e=>e.id==='workspace-card')")
+            expect(card).to_have_attribute("href", re.compile(r".+\.html"))
+        page.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+        expect(heading).not_to_be_in_viewport()
+        page.wait_for_timeout(100)
+        before = page.evaluate(count, word)
+        page.evaluate("replays.forEach(fn=>fn())")
+        assert page.evaluate(count, word) == before
+        page.goto(BASE + brand + "/" + path, wait_until="domcontentloaded")
+        page.wait_for_function("entries.some(e=>e.id==='hero-focus')")
+        page.emulate_media(reduced_motion="reduce")
+        page.reload(wait_until="domcontentloaded")
+        assert page.evaluate("replays.size") == 0
+        assert not page.evaluate("entries.some(e=>['hero-focus','section-words','workspace-card'].includes(e.id))")
+        page.emulate_media(reduced_motion="no-preference")
+    page.close()
 
 
 if __name__ == "__main__":
@@ -205,6 +266,7 @@ if __name__ == "__main__":
                 photo_pass(page)
             content(page)
             brand_return(page)
+            typography(context)
             assert not errors, errors
             print(f"{width}px galleries, entrances, scroll reveals, press feedback, booking, brand switching and reduced motion passed", flush=True)
             context.close()

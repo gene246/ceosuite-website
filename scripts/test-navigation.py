@@ -209,6 +209,12 @@ def header_after_scroll(page):
             page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
             expect(header).to_have_class(re.compile("common-header-transparent"))
             expect(header).to_have_css("background-color", surface)
+            if brand == "ceosuite":
+                logo = header.locator(".desktop-menu .logo img.default-logo")
+                expect(logo).to_be_visible()
+                expect(logo).to_have_attribute("src", re.compile(r"Group-11\.svg$"))
+                expect(logo).to_have_css("filter", "none")
+                expect(header.locator(".desktop-menu .logo>a")).to_have_css("background-color", "rgb(255, 255, 255)")
             if width == 390:
                 menu = header.locator(".header-menu-btn:visible")
                 expect(menu).to_have_css("color", "rgb(250, 247, 245)")

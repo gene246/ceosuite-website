@@ -31,7 +31,11 @@ html[data-site] header[data-nav-moving] {
   transform:translateY(calc(-1 * var(--nav-lift)))!important;
   opacity:var(--nav-opacity)!important;transition:none!important;
 }
-html[data-site] .desktop-menu .logo .default-logo,html[data-site] .site-header .site-logo img {filter:brightness(0) invert(1)}
+html[data-site="workwise"] :is(.desktop-menu .logo .default-logo,.site-header .site-logo img) {filter:brightness(0) invert(1)}
+html[data-site="ceosuite"] :is(.desktop-menu .logo>a,.site-header .site-logo) {
+  display:inline-flex;align-items:center;padding:6px 10px;border-radius:4px;background:var(--paper);
+}
+html[data-site="ceosuite"] :is(.desktop-menu .logo .default-logo,.site-header .site-logo img) {filter:none}
 html[data-site] .site-header .nav-toggle span {background:var(--chrome-text)}
 @media(min-width:1024px) {
   html[data-site] .site-header .site-nav>ul>li>a {color:var(--chrome-text)}
@@ -119,11 +123,7 @@ html[data-site] main .concept-intro h1 {
   color:white;text-decoration:none;font:600 .86rem/1.3 var(--ui);
   transition:background-color .2s,color .2s,border-color .2s;
 }
-.concept-actions a:first-child {position:relative;isolation:isolate;overflow:hidden;padding-right:13px}
-.concept-actions a:first-child::before {
-  content:"";position:absolute;z-index:-1;right:7px;top:50%;width:30px;height:30px;
-  border-radius:50%;background:var(--brand-dark);transform:translateY(-50%);
-}
+.concept-actions a:first-child {overflow:hidden;padding-right:13px}
 .concept-actions a:first-child::after {content:"→";font:400 1.12rem/1 var(--ui)}
 .concept-finder button:hover {background:var(--brand-dark);border-color:var(--brand-dark)}
 .concept-actions a+a {background:transparent;color:var(--ink);border:0;border-radius:0;padding-inline:0;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--line)}
@@ -441,39 +441,27 @@ html[data-site] [data-solution-choice]>span:last-child {font:400 1.3rem var(--ui
    use different durations so deliberate photography never slows a control. */
 html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
 .article-reading-line {display:none}
-.gallery-motion {
-  display:none;position:absolute;inset:auto auto 10px 10px;z-index:1;place-items:center;
-  width:44px;height:44px;padding:0;border:1px solid rgb(255 255 255 / 55%);border-radius:50%;
-  background:rgb(23 30 37 / 78%);color:white;cursor:pointer;
-}
-.gallery-motion::before {content:"";width:10px;height:12px;border-inline:3px solid currentColor}
-.gallery-motion.is-paused::before {
-  width:0;height:0;margin-left:2px;border:0;border-block:6px solid transparent;border-left:9px solid currentColor;
-}
 @media(prefers-reduced-motion:no-preference) {
   .article-reading-line {
     display:block;position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
     transform:scaleX(0);transform-origin:left;background:var(--brand);z-index:1;
   }
-  .gallery-motion {display:grid}
-  .concept-intro>* {animation:workspace-enter .48s var(--motion-out) backwards}
-  .concept-intro h1 {animation-delay:40ms}
+  .concept-intro>:not(h1) {animation:workspace-enter .48s var(--motion-out) backwards}
+  body:has(> .workspace-intro) [data-focus-title] {opacity:0}
   .concept-deck {animation-delay:80ms}
   .concept-actions {animation-delay:120ms}
-  .concept-contact-banner>div,.wise-common-banner .display2,.ceo-location-banner .js-hero-title,
-  main>:first-child:not(.concept-hero,.concept-contact-banner) h1 {animation:workspace-enter .36s var(--motion-out) backwards}
   .concept-contact-banner>img,.wise-common-banner .grid>div:last-child>img {animation:workspace-image-enter .44s var(--motion-out) backwards}
   .concept-photos img:not([hidden]) {
-    animation:workspace-image-enter .24s var(--motion-out), workspace-drift 16s ease-in-out infinite alternate;
-    animation-play-state:running,paused;
+    animation:workspace-drift 12s ease-in-out infinite alternate;
+    animation-play-state:paused;
   }
-  .concept-photos.photo-moving img:not([hidden]) {animation-play-state:running,running}
+  .concept-photos.photo-moving img:not([hidden]) {animation-play-state:running}
   .workwise-booking-step .booking-step-content.active[data-step-enter] {animation:workspace-step .18s var(--motion-out)}
-  html[data-site] :is(.concept-actions a,.concept-finder button,.concept-gallery button,.gallery-motion,
+  html[data-site] :is(.concept-actions a,.concept-finder button,.concept-gallery button,
     .enquiry-action,.form-card [data-channel],.booking-step-next-btn,.brand-pagination button) {
     transition:scale 140ms var(--motion-out),background-color 180ms ease,color 180ms ease,border-color 180ms ease;
   }
-  html[data-site] :is(.concept-actions a,.concept-finder button,.concept-gallery button,.gallery-motion,
+  html[data-site] :is(.concept-actions a,.concept-finder button,.concept-gallery button,
     .enquiry-action,.form-card [data-channel],.booking-step-next-btn,.brand-pagination button):not(:disabled):is(:active:not(:focus-visible),[data-touch-press]) {
     scale:.975;
   }
@@ -483,10 +471,14 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
   @keyframes workspace-drift {from {transform:scale(1)} to {transform:scale(1.035)}}
   @keyframes workspace-step {from {opacity:.78;translate:0 5px} to {opacity:1;translate:0 0}}
 }
+
+/* Recovered themes colour descendant spans. Each word should keep the colour
+   of its original parent, including an emphasised phrase inside a title. */
+html[data-site] main .workspace-motion-word {display:inline-block;max-width:100%;color:inherit!important}
+
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-  .concept-actions a:first-child::before,.concept-actions a:first-child::after,
+  .concept-actions a:first-child::after,
   [data-solution-choice]>span:last-child {transition:transform 220ms var(--motion-out)}
-  .concept-actions a:first-child:hover::before {transform:translateY(-50%) scale(16)}
   .concept-actions a:first-child:hover::after,[data-solution-choice]:hover>span:last-child {transform:translateX(3px)}
   .gallery-preview img {transition:transform 220ms var(--motion-out),filter 220ms ease}
   .gallery-preview:hover img {filter:none;transform:scale(1.035)}
@@ -508,11 +500,11 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
     transition:scale 240ms var(--motion-out);
   }
   :is(.ceo-two-columns-card-with-image .group:hover>div:first-child,[data-directory-row]:hover>div>div:first-child) img {scale:1.025}
-  .concept-gallery button:hover,.gallery-motion:hover {scale:1.045}
+  .concept-gallery button:hover {scale:1.045}
 }
 @media(prefers-reduced-motion:reduce) {
   html[data-site] :is(.concept-actions a,.gallery-preview img,.concept-gallery button,
-    [data-solution-choice]>span:last-child),.concept-actions a:first-child::before,.concept-actions a:first-child::after {transition:none}
+    [data-solution-choice]>span:last-child),.concept-actions a:first-child::after {transition:none}
 }
 /* The home photograph spans the stage. Copy stays in the same place as the gallery turns. */
 .concept-hero {
@@ -521,9 +513,10 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
 }
 .concept-hero > * {grid-area:1/1}
 .concept-hero .gallery-stage {position:relative;height:clamp(430px,64svh,690px)}
-.concept-hero .concept-photos {border-radius:0;background-position:center;background-size:cover}
+.concept-hero .concept-photos {border-radius:0;isolation:isolate}
+.concept-photos img:not([aria-hidden="true"]) {z-index:1}
 .concept-hero .concept-photos::after {
-  content:"";position:absolute;inset:0;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(90deg,rgba(11,17,22,.87),rgba(11,17,22,.70) 32%,rgba(11,17,22,.14) 72%,transparent);
 }
 .concept-hero .concept-intro {
@@ -532,10 +525,38 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
 }
 html[data-site] .concept-hero .concept-intro :is(h1,em,.concept-kicker,.concept-deck) {color:white}
 .concept-hero .concept-deck {max-width:40ch}
-.concept-hero .concept-actions a:first-child {background:var(--paper);border-color:var(--paper);color:var(--brand-dark)}
+@property --hero-fill-radius {
+  syntax:"<length-percentage>";inherits:false;initial-value:15px;
+}
+.concept-hero .concept-actions a:first-child {
+  --button-surface:var(--paper);--button-ink:var(--brand-dark);
+  --wipe:circle farthest-corner at calc(100% - 22px) 50%;
+  border-color:var(--button-surface);color:var(--button-ink);
+  background:var(--button-surface) radial-gradient(var(--wipe),var(--brand-dark) 15px,var(--button-surface) 15px);
+}
+@supports (background-clip:text) {
+  .concept-hero .concept-actions a:first-child {
+    /* Matching stops switch each letter's colour as the fill passes beneath it. */
+    background-image:radial-gradient(var(--wipe),white var(--hero-fill-radius,15px),var(--button-ink) var(--hero-fill-radius,15px)),
+      radial-gradient(var(--wipe),var(--brand-dark) var(--hero-fill-radius,15px),var(--button-surface) var(--hero-fill-radius,15px));
+    background-clip:text,padding-box;color:transparent;
+  }
+}
+@media(hover:hover) and (pointer:fine) {
+  .concept-hero .concept-actions a:first-child:hover {--hero-fill-radius:100%}
+}
+.concept-hero .concept-actions a:first-child:focus-visible {--hero-fill-radius:100%}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-site] .concept-hero .concept-actions a:first-child {
+    transition:--hero-fill-radius 220ms var(--motion-out),scale 140ms var(--motion-out);
+  }
+}
 .concept-hero .concept-actions a:first-child::after {color:white}
+@media(forced-colors:active) {
+  .concept-hero .concept-actions a:first-child {background:none;color:LinkText;border-color:LinkText}
+  .concept-hero .concept-actions a:first-child::after {color:LinkText}
+}
 .concept-hero .concept-actions a+a {color:white;text-decoration-color:rgb(255 255 255 / 65%)}
-.concept-hero .gallery-motion {inset:16px 16px auto auto}
 .concept-hero .gallery-preview {
   position:absolute;right:clamp(18px,3vw,48px);bottom:24px;width:clamp(70px,7vw,115px);
   height:clamp(50px,5vw,82px);border:2px solid white;box-shadow:0 2px 14px #15232a33;
@@ -561,7 +582,7 @@ html[data-site] .concept-hero .concept-intro :is(h1,em,.concept-kicker,.concept-
   .concept-hero .concept-intro {width:91%;margin:0 auto;padding:20px 0 26px;color:var(--ink)}
   html[data-site] .concept-hero .concept-intro :is(h1,.concept-deck) {color:var(--ink)}
   html[data-site] .concept-hero .concept-intro :is(em,.concept-kicker) {color:var(--brand)}
-  .concept-hero .concept-actions a:first-child {background:var(--brand);border-color:var(--brand);color:white}
+  .concept-hero .concept-actions a:first-child {--button-surface:var(--brand);--button-ink:white}
   .concept-hero .concept-actions a+a {color:var(--ink);text-decoration-color:var(--line)}
   .concept-hero .gallery-preview:has(+ .gallery-preview) {right:12px;bottom:12px}
   .concept-hero + .concept-finder {margin-top:0}
@@ -599,8 +620,6 @@ html[data-site] .concept-hero .concept-intro :is(h1,em,.concept-kicker,.concept-
     .ceo-office-banner-slider,.ceo-banner-slider,.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider)
     img:is(.js-hero-image,[class*="object-cover"]) {animation:workspace-aperture .72s var(--motion-out) backwards}
   @keyframes workspace-aperture {from {clip-path:inset(2% 4%);opacity:.78} to {clip-path:inset(0);opacity:1}}
-  .concept-photos.photo-changing img:not([hidden]) {animation-name:workspace-dissolve,workspace-drift;animation-duration:.85s,16s}
-  @keyframes workspace-dissolve {from {opacity:0} to {opacity:1}}
   .workspace-intro {
     position:fixed;inset:0;z-index:99999;display:grid;pointer-events:none;
     background:var(--paper);animation:workspace-intro-out 1.75s both;

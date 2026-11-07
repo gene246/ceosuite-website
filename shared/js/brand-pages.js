@@ -52,7 +52,7 @@
   window.addEventListener('blur',releasePress);
 
   function openWorkspaceIntro() {
-    if (window !== window.top || reducedMotion.matches) return;
+    if (window !== window.top || reducedMotion.matches || root.dataset.page === '404') return;
     const navigation = performance.getEntriesByType('navigation')[0];
     if (navigation?.type === 'back_forward' || navigation?.type === 'prerender') return;
     if (navigation?.type !== 'reload' && document.referrer) {
@@ -92,6 +92,7 @@
       clearTimeout(deadline);
       events.abort();
       intro.remove();
+      window.dispatchEvent(new Event('workspace:intro-end'));
     }
     const deadline = setTimeout(dismiss,1800);
     const options = {capture:true,passive:true,signal:events.signal};
@@ -129,13 +130,14 @@
         previews.push(button);
       }
     }
-    function selectPhoto(offset, automatic = false) {
-      if (offset && !reducedMotion.matches && photos[current].naturalWidth) {
-        frame.style.backgroundImage = 'url('+JSON.stringify(photos[current].src)+')';
-        frame.classList.add('photo-changing');
-      }
-      current = (current + offset + photos.length) % photos.length;
-      photos.forEach((photo,index)=>{ photo.hidden = index !== current; });
+    let requested = 0;
+    let decoding;
+    let fade;
+    let timer;
+    let onScreen = !window.IntersectionObserver;
+    const slideInterval = 3500;
+
+    function updateCaption(automatic) {
       const caption = gallery.querySelector('[aria-live]');
       caption.setAttribute('aria-live',automatic ? 'off' : 'polite');
       caption.href = local(photos[current].dataset.destination);
@@ -148,72 +150,59 @@
         button.setAttribute('aria-label','Show photograph '+(index+1)+': '+photos[index].alt);
       });
     }
+    async function selectPhoto(offset, automatic = false) {
+      if (automatic && decoding) return;
+      requested = (requested + offset + photos.length) % photos.length;
+      const target = requested;
+      const incoming = photos[target];
+      decoding = incoming;
+      if (!automatic) syncMotion();
+      incoming.loading = 'eager';
+      try {
+        await incoming.decode();
+      } catch {
+        // Keep the last good photograph on screen if this file cannot load.
+        if (!incoming.naturalWidth) return;
+      } finally {
+        if (decoding === incoming) decoding = null;
+      }
+      // Finish the current dissolve before showing the latest selection.
+      if (fade) await fade.finished;
+      if (target !== requested || target === current || (automatic && !frame.classList.contains('photo-moving'))) return;
+      const outgoing = photos[current];
+      current = target;
+      outgoing.setAttribute('aria-hidden','true');
+      incoming.hidden = false;
+      updateCaption(automatic);
+      if (!reducedMotion.matches && incoming.animate) {
+        fade = incoming.animate([{opacity:0},{opacity:1}],{id:'hero-photo-dissolve',duration:720,easing:'ease-in-out'});
+        await fade.finished;
+        fade = null;
+      }
+      outgoing.hidden = true;
+      outgoing.removeAttribute('aria-hidden');
+    }
+    function syncMotion() {
+      const moving = photos.length > 1 && onScreen && !reducedMotion.matches && !document.hidden &&
+        frame.isConnected && !frame.closest('[inert]') && !window.frameElement?.inert;
+      frame.classList.toggle('photo-moving',moving);
+      clearInterval(timer);
+      if (moving) timer = setInterval(()=>selectPhoto(1,true),slideInterval);
+      else fade?.finish();
+    }
     if (photos.length) {
-      selectPhoto(0);
+      updateCaption(false);
       if (window.IntersectionObserver) {
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'gallery-motion';
-        frame.append(toggle);
-        const preference = 'workspace-photo-paused';
-        let paused = false;
-        let onScreen = false;
-        let timer;
-        let hovering = false;
-        let resumed = false;
-        const carousel = gallery.querySelector('.workspace-gallery');
-        function readPreference() {
-          try { paused = sessionStorage.getItem(preference) === 'true'; } catch { /* Storage is optional. */ }
-        }
-        function syncMotion() {
-          const label = paused ? 'Resume photo motion' : 'Pause photo motion';
-          toggle.setAttribute('aria-label',label);
-          toggle.title = label;
-          toggle.classList.toggle('is-paused',paused);
-          const moving = onScreen && !paused && !reducedMotion.matches && !document.hidden &&
-            frame.isConnected && !frame.closest('[inert]') && !window.frameElement?.inert;
-          frame.classList.toggle('photo-moving',moving);
-          clearTimeout(timer);
-          const focus = document.activeElement;
-          const reading = carousel.contains(focus) && !(resumed && focus === toggle);
-          const pointing = hovering && !(resumed && toggle.matches(':hover'));
-          if (moving && photos.length > 1 && !pointing && !reading) {
-            timer = setTimeout(()=>{
-              selectPhoto(1,true);
-              syncMotion();
-            },6000);
-          }
-        }
-        readPreference();
-        syncMotion();
-        toggle.addEventListener('click',()=>{
-          paused = !paused;
-          resumed = !paused;
-          try { sessionStorage.setItem(preference,String(paused)); } catch { /* Keep the in-memory choice. */ }
-          syncMotion();
-        });
-        toggle.addEventListener('pointerleave',syncMotion);
-        toggle.addEventListener('blur',()=>{ resumed = false; });
         new IntersectionObserver(([entry])=>{
           onScreen = entry.isIntersecting;
           syncMotion();
         }).observe(frame);
-        carousel.addEventListener('pointerenter',event=>{
-          hovering = event.pointerType === 'mouse';
-          syncMotion();
-        });
-        carousel.addEventListener('pointerleave',()=>{ hovering = false; syncMotion(); });
-        carousel.addEventListener('focusin',syncMotion);
-        carousel.addEventListener('focusout',()=>queueMicrotask(syncMotion));
-        carousel.addEventListener('pointerup',syncMotion);
-        document.addEventListener('visibilitychange',syncMotion);
-        window.addEventListener('brand:visibility',syncMotion);
-        window.addEventListener('brand:visit',syncMotion);
-        window.addEventListener('storage',event=>{
-          if (event.key === preference) { readPreference(); syncMotion(); }
-        });
-        reducedMotion.addEventListener('change',syncMotion);
       }
+      document.addEventListener('visibilitychange',syncMotion);
+      window.addEventListener('brand:visibility',syncMotion);
+      window.addEventListener('brand:visit',syncMotion);
+      reducedMotion.addEventListener('change',syncMotion);
+      syncMotion();
       gallery.addEventListener('click',event=>{
         const button = event.target.closest('button[data-shift]');
         if (button) selectPhoto(Number(button.dataset.shift));
@@ -286,6 +275,7 @@
     const seen = new WeakSet();
     const running = new Set();
     const cards = '.ceo-two-columns-card-with-image .grid>div,.wise-service-spaces-card-v3 .grid>.group,[data-directory-row],[data-solution-choice]';
+    const premiumCard = '.ceo-premium-workspace .swiper-slide > a.group';
     const text = 'main :is(h2,h3,h4,h5,p)';
     const excluded = '.swiper,.concept-hero,form,dialog,[role="dialog"],.office-tour-controls,button,details';
     const photos = 'main img[class*="object-cover"],main .blog-content img,main .concept-contact-banner>img';
@@ -323,6 +313,90 @@
     window.addEventListener('resize',queuePhotos);
     window.addEventListener('brand:visibility',queuePhotos);
     reducedMotion.addEventListener('change',queuePhotos);
+
+    // Keep the original text, inline emphasis and line breaks. The temporary
+    // word wrappers live only for the duration of a reveal.
+    function playWords(heading, hero) {
+      const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
+      }
+      const words = [];
+      for (const node of nodes) {
+        const fragment = document.createDocumentFragment();
+        for (const token of node.data.split(/(\s+)/)) {
+          if (!token.trim()) { fragment.append(token); continue; }
+          const word = document.createElement('span');
+          word.className = 'workspace-motion-word';
+          word.textContent = token;
+          words.push(word);
+          fragment.append(word);
+        }
+        node.replaceWith(fragment);
+      }
+      const stagger = Math.min(hero ? 76 : 42,(hero ? 540 : 280)/Math.max(1,words.length-1));
+      const frames = hero
+        ? [{filter:'blur(6px)',opacity:.35,translate:'0 .12em'},{filter:'blur(0)',opacity:1,translate:'0 0'}]
+        : [{clipPath:'inset(0 0 65% 0)',translate:'0 .22em',opacity:.65},{clipPath:'inset(-15% -8%)',translate:'0 0',opacity:1}];
+      for (const [i,word] of words.entries()) {
+        const animation = word.animate(frames,{id:hero ? 'hero-focus' : 'section-words',
+          duration:hero ? 580 : 400,delay:i*stagger,easing:motionEase,fill:'backwards'});
+        running.add(animation);
+        const clean = () => {
+          running.delete(animation);
+          const parent = word.parentNode;
+          word.replaceWith(word.textContent);
+          parent?.normalize();
+        };
+        animation.finished.then(clean,clean);
+      }
+    }
+
+    const labels = new Set();
+    const visibleLabels = new Set();
+    const playedLabels = new WeakSet();
+    const labelTimers = new Map();
+    let heroTitle, heroPlayed;
+    function motionVisible() {
+      return !reducedMotion.matches && !document.hidden && !window.frameElement?.inert &&
+        !document.querySelector('main')?.closest('[inert]') && !document.querySelector('.workspace-intro');
+    }
+    function syncTextMotion() {
+      const active = motionVisible();
+      if (active && heroTitle && !heroPlayed) {
+        heroPlayed = true;
+        playWords(heroTitle,true);
+      }
+      for (const [label,timer] of labelTimers) {
+        if (!active || !visibleLabels.has(label)) {
+          clearInterval(timer);
+          labelTimers.delete(label);
+        }
+      }
+      if (!active) return;
+      for (const label of visibleLabels) {
+        if (labelTimers.has(label)) continue;
+        if (!playedLabels.has(label)) {
+          playedLabels.add(label);
+          playWords(label,false);
+        }
+        labelTimers.set(label,setInterval(()=>playWords(label,false),30000));
+      }
+    }
+    const labelObserver = new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if (!labels.has(entry.target)) continue;
+        if (entry.intersectionRatio >= .6) visibleLabels.add(entry.target);
+        else visibleLabels.delete(entry.target);
+      }
+      syncTextMotion();
+    },{threshold:[0,.6]});
+    window.addEventListener('workspace:intro-end',syncTextMotion);
+    window.addEventListener('brand:visibility',syncTextMotion);
+    document.addEventListener('visibilitychange',syncTextMotion);
+    reducedMotion.addEventListener('change',syncTextMotion);
+
     const reveal = new IntersectionObserver(entries=>{
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -330,11 +404,15 @@
         reveal.unobserve(el);
         seen.add(el);
         if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement)) continue;
-        const index = el.matches(cards) ? Array.prototype.indexOf.call(el.parentElement.children,el) : 0;
+        const premium = el.matches(premiumCard);
+        const item = premium ? el.parentElement : el;
+        const index = premium || el.matches(cards) ? Array.prototype.indexOf.call(item.parentElement.children,item) : 0;
         const distance = el.tagName === 'IMG' ? 12 : 9;
-        const animation = el.animate([{opacity:.62,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}],
-          {duration:420,delay:Math.min(index,3)*25,easing:motionEase,fill:'backwards'});
-        animation.id = 'workspace-reveal';
+        const frames = premium
+          ? [{opacity:.65,translate:'0 16px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}]
+          : [{opacity:.62,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}];
+        const animation = el.animate(frames,{duration:premium ? 540 : 420,delay:Math.min(index,3)*(premium ? 75 : 25),easing:motionEase,fill:'backwards'});
+        animation.id = premium ? 'workspace-card' : 'workspace-reveal';
         running.add(animation);
         animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
       }
@@ -343,13 +421,37 @@
       reveal.disconnect();
       photoObserver.disconnect();
       nearby.clear();
+      labelObserver.disconnect();
+      labels.clear();
+      visibleLabels.clear();
+      const main = document.querySelector('main');
+      const first = main?.firstElementChild;
+      const titleSelector = 'h1,.display2,.ceo-office-banner-slider .heading3,h2,h3,h4,h5';
+      const title = first?.matches('h1') ? first : first?.querySelector('.swiper-slide-active h1,.swiper-slide-active .heading3') ||
+        first?.querySelector(titleSelector) || main?.querySelector('h1,.booking-step-content.active h5');
+      if (title !== heroTitle) {
+        heroTitle = title;
+        heroTitle?.setAttribute('data-focus-title','');
+        heroPlayed = false;
+      }
+      for (const section of main?.children || []) {
+        if (section === first || section.matches('form,script,nav')) continue;
+        const label = section.querySelector('h2,h3,h4,h5');
+        if (!label || label === heroTitle || label.closest(excluded+',a,'+cards) || label.querySelector('button,a,input')) continue;
+        labels.add(label);
+        labelObserver.observe(label);
+      }
+      syncTextMotion();
+      for (const card of document.querySelectorAll(premiumCard)) {
+        if (!seen.has(card)) reveal.observe(card);
+      }
       for (const image of document.querySelectorAll(photos)) {
         if (image.closest(excluded) || image.closest('main > :first-child')) continue;
         image.classList.add('scroll-photograph');
         photoObserver.observe(image);
       }
       for (const el of document.querySelectorAll(cards+','+text)) {
-        if (seen.has(el) || el.closest(excluded)) continue;
+        if (seen.has(el) || el === heroTitle || heroTitle?.contains(el) || labels.has(el) || el.closest(excluded)) continue;
         if (!el.matches(cards) && el.parentElement.closest(cards+',a,button')) continue;
         if (el.tagName === 'P' && (el.closest('h1,h2,h3,h4,h5,label') || el.textContent.trim().length < 18)) continue;
         reveal.observe(el);
