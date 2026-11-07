@@ -80,7 +80,7 @@
   function buildMessage(templateKey, vars) {
     var tpl = TEMPLATES[templateKey] || TEMPLATES.general || { subject: 'Enquiry', body: 'Hello, I would like to know more.' };
     return {
-      subject: fill(tpl.subject || '', vars).text.trim(),
+      subject: fill(tpl.subject || '', vars).text.trim().replace(/\s+-$/, ''),
       body: fillMultiline(tpl.body || '', vars),
     };
   }
@@ -157,7 +157,12 @@
     Array.prototype.forEach.call(form.elements, function (f) {
       if (!f.name) return;
       if ((f.type === 'checkbox' || f.type === 'radio') && !f.checked) return;
-      out[f.name] = out[f.name] ? out[f.name] + ', ' + f.value : f.value;
+      var value = f.value;
+      if (f.type === 'tel' && f.dataset.countrycode && value.trim() && !/^(\+|00)/.test(value.trim())) {
+        var widget = window.intlTelInput?.getInstance?.(f);
+        value = widget?.getNumber?.() || value + ' (country code +' + f.dataset.countrycode + ')';
+      }
+      out[f.name] = out[f.name] ? out[f.name] + ', ' + value : value;
     });
     return out;
   }

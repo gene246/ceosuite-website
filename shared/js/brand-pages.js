@@ -51,6 +51,55 @@
   }
   window.addEventListener('blur',releasePress);
 
+  function openWorkspaceIntro(photo) {
+    if (window !== window.top || reducedMotion.matches || location.hash || document.hidden ||
+        performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+    try {
+      if (sessionStorage.getItem('workspace-intro-seen')) return;
+      sessionStorage.setItem('workspace-intro-seen','1');
+    } catch { return; }
+    const intro = document.createElement('div');
+    intro.className = 'workspace-intro';
+    const scene = document.createElement('div');
+    scene.className = 'intro-perspective';
+    scene.setAttribute('aria-hidden','true');
+    scene.style.backgroundImage = 'url('+JSON.stringify(photo.src)+')';
+    for (let i=0;i<3;i++) {
+      const plane = document.createElement('i');
+      plane.style.setProperty('--depth',String(i));
+      scene.append(plane);
+    }
+    const logo = document.querySelector('header .logo .default-logo,header .logo img[src*="Blue"]');
+    if (logo) {
+      const mark = new Image();
+      mark.alt = '';
+      mark.src = logo.src;
+      scene.append(mark);
+    }
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.textContent = 'Skip intro';
+    intro.append(scene,skip);
+    document.body.prepend(intro);
+    const events = new AbortController();
+    function dismiss() {
+      clearTimeout(deadline);
+      events.abort();
+      intro.remove();
+    }
+    const deadline = setTimeout(dismiss,1800);
+    const options = {capture:true,passive:true,signal:events.signal};
+    for (const type of ['wheel','pagehide','brand:visit']) {
+      window.addEventListener(type,dismiss,options);
+    }
+    window.addEventListener('pointerdown',event=>{ if (event.target !== skip) dismiss(); },options);
+    window.addEventListener('keydown',event=>{
+      if (event.target !== skip || !['Enter',' '].includes(event.key)) dismiss();
+    },options);
+    skip.addEventListener('click',dismiss,options);
+    reducedMotion.addEventListener('change',dismiss,options);
+  }
+
   const gallery = document.querySelector('.concept-hero');
   if (gallery) {
     const photos = [...gallery.querySelectorAll('.concept-photos img')];
@@ -72,10 +121,17 @@
         previews.push(button);
       }
     }
-    function selectPhoto(offset) {
+    function selectPhoto(offset, automatic = false) {
+      if (offset && !reducedMotion.matches && photos[current].naturalWidth) {
+        frame.style.backgroundImage = 'url('+JSON.stringify(photos[current].src)+')';
+        frame.classList.add('photo-changing');
+      }
       current = (current + offset + photos.length) % photos.length;
       photos.forEach((photo,index)=>{ photo.hidden = index !== current; });
-      gallery.querySelector('[aria-live]').textContent = photos[current].alt;
+      const caption = gallery.querySelector('[aria-live]');
+      caption.setAttribute('aria-live',automatic ? 'off' : 'polite');
+      caption.href = local(photos[current].dataset.destination);
+      caption.textContent = photos[current].alt;
       const count = gallery.querySelector('.gallery-count');
       if (count) count.textContent = format(current+1)+' / '+format(photos.length);
       previews.forEach((button,i)=>{
@@ -86,6 +142,7 @@
     }
     if (photos.length) {
       selectPhoto(0);
+      openWorkspaceIntro(photos[0]);
       if (window.IntersectionObserver) {
         const toggle = document.createElement('button');
         toggle.type = 'button';
@@ -94,6 +151,10 @@
         const preference = 'workspace-photo-paused';
         let paused = false;
         let onScreen = false;
+        let timer;
+        let hovering = false;
+        let resumed = false;
+        const carousel = gallery.querySelector('.workspace-gallery');
         function readPreference() {
           try { paused = sessionStorage.getItem(preference) === 'true'; } catch { /* Storage is optional. */ }
         }
@@ -102,20 +163,42 @@
           toggle.setAttribute('aria-label',label);
           toggle.title = label;
           toggle.classList.toggle('is-paused',paused);
-          frame.classList.toggle('photo-moving',onScreen && !paused && !reducedMotion.matches &&
-            !document.hidden && frame.isConnected && !frame.closest('[inert]') && !window.frameElement?.inert);
+          const moving = onScreen && !paused && !reducedMotion.matches && !document.hidden &&
+            frame.isConnected && !frame.closest('[inert]') && !window.frameElement?.inert;
+          frame.classList.toggle('photo-moving',moving);
+          clearTimeout(timer);
+          const focus = document.activeElement;
+          const reading = carousel.contains(focus) && !(resumed && focus === toggle);
+          const pointing = hovering && !(resumed && toggle.matches(':hover'));
+          if (moving && photos.length > 1 && !pointing && !reading) {
+            timer = setTimeout(()=>{
+              selectPhoto(1,true);
+              syncMotion();
+            },6000);
+          }
         }
         readPreference();
         syncMotion();
         toggle.addEventListener('click',()=>{
           paused = !paused;
+          resumed = !paused;
           try { sessionStorage.setItem(preference,String(paused)); } catch { /* Keep the in-memory choice. */ }
           syncMotion();
         });
+        toggle.addEventListener('pointerleave',syncMotion);
+        toggle.addEventListener('blur',()=>{ resumed = false; });
         new IntersectionObserver(([entry])=>{
           onScreen = entry.isIntersecting;
           syncMotion();
         }).observe(frame);
+        carousel.addEventListener('pointerenter',event=>{
+          hovering = event.pointerType === 'mouse';
+          syncMotion();
+        });
+        carousel.addEventListener('pointerleave',()=>{ hovering = false; syncMotion(); });
+        carousel.addEventListener('focusin',syncMotion);
+        carousel.addEventListener('focusout',()=>queueMicrotask(syncMotion));
+        carousel.addEventListener('pointerup',syncMotion);
         document.addEventListener('visibilitychange',syncMotion);
         window.addEventListener('brand:visibility',syncMotion);
         window.addEventListener('brand:visit',syncMotion);

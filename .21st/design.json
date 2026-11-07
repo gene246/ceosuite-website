@@ -64,8 +64,8 @@
     },
     {
       "id": "workspace-motion",
-      "decision": "Use manual gallery controls, a short image reveal and staggered editorial text. Preserve native scrolling.",
-      "source": "Matcha Marketing demo and 21st.dev Squeeze Carousel"
+      "decision": "Open each brand on its own photographic slideshow. Show a skippable perspective entrance once per tab and keep rotation manual for reduced motion. Link each caption to the featured space.",
+      "source": "Matcha Marketing demo, 21st.dev Perspective Tunnel Hero and Squeeze Carousel"
     }
   ],
   "evidence": [],

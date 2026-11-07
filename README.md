@@ -4,7 +4,7 @@ One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/
 
 ## Preview
 
-Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). From CEO SUITE, follow **About Us → Our Company → Our Brands**, then select **Learn More** on the Work Wise card. The **CEO Suite Website** link in the Work Wise footer returns to CEO SUITE. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. The committed contact defaults are empty.
+Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). From CEO SUITE, follow **About Us → Our Company → Our Brands**, then select **Learn More** on the Work Wise card. The **CEO Suite Website** link in the Work Wise footer returns to CEO SUITE. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. Fresh builds use the public destinations in `.env.example` when there is no local override.
 
 Alternatively, run `npm run dev` and open [the website on port 8080](http://localhost:8080/). The [reference chooser](http://localhost:8080/mirror/) is available when the local archive has been downloaded. Git includes the recovery manifest and scripts. To recreate missing reference files in a fresh clone, run `npm run recover` and `npm run localize:mirror`.
 
@@ -20,7 +20,9 @@ The archive keeps staging and production separate. Work Wise retains its `/workw
 
 Edit the brand HTML pages directly. The local search, directory filters, article lists and Work Wise booking steps live in `shared/js/brand-pages.js`. Enquiry buttons open email or WhatsApp using the public destinations configured in the local `.env`. See `.env.example` for the available settings. The booking flow collects preferences for an enquiry. Availability, payment and delivery require a backend or an operator.
 
-The wireframe styling is in `shared/css/brand-design.css`. Shared layout changes live in `scripts/brand_design.py`. The fonts and their licenses are in `shared/fonts/`. Published regional WhatsApp links keep the original destination when a brand-wide override is empty.
+The wireframe styling is in `shared/css/brand-design.css`. Shared layout changes live in `scripts/brand_design.py`. The fonts and their licenses are in `shared/fonts/`. The enquiry defaults are drawn from the [CEO SUITE Singapore contact directory](https://prelive.ceosuite.com/en-sg/contact-us/) and the [Work Wise Hong Kong enquiry page](https://prelive.ceosuite.com/workwise/en-hk/get-in-touch/).
+
+With project-root Live Server on port 5500 and Playwright Chromium installed, run `python -B scripts/test-enquiries.py` to check the public recipients and prefilled drafts on desktop and emulated mobile. The test intercepts the email and WhatsApp handoffs before delivery.
 
 To repeat the offline import, run `python scripts/import-design.py` with Python 3.9+ and `lxml` installed. This overwrites the 159 imported HTML pages and both generated page indexes. Make reusable template changes in the importer and the brand `partials/` folders before regenerating. The original hand-built pages replaced during import were backed up in `reports/rebuild/original-pages/`. Normal editing, preview and build require only Node.
 

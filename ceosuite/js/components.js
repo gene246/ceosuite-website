@@ -126,14 +126,15 @@
         '<a class="site-logo" href="index.html" aria-label="' + esc(SITE.name) + ' home"><img src="' + esc(SITE.logo) + '" alt="' + esc(SITE.name) + '"></a>' +
         '<button class="nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
         '<nav class="site-nav" aria-label="Main"><ul>' +
-          '<li data-dropdown><a href="locations.html" data-dropdown-trigger class="chevron" aria-expanded="false">Location</a><div class="dropdown dropdown--mega">' + megaMenu() + '</div></li>' +
+          '<li data-dropdown><a href="locations.html" data-dropdown-trigger class="chevron" aria-expanded="false">Locations</a><div class="dropdown dropdown--mega">' + megaMenu() + '</div></li>' +
           '<li data-dropdown><a href="office-services.html" data-dropdown-trigger class="chevron" aria-expanded="false">Office &amp; Services</a><div class="dropdown">' + svc + '</div></li>' +
-          '<li><a href="partner-page.html">Partners</a></li>' +
+          '<li><a href="https://www.ceosuite.com/compare-plans/">Compare plans</a></li>' +
           '<li data-dropdown><a href="about-us.html" data-dropdown-trigger class="chevron" aria-expanded="false">About Us</a><div class="dropdown">' +
             '<a href="about-us.html">About CEO SUITE</a><a href="our-brands.html">Our Brands</a><a href="frequently-asked-questions.html">FAQ</a><a href="careers.html">Careers</a>' +
-            '<div class="dropdown__label">Resources</div><a href="blog.html">Blog</a><a href="news.html">News</a></div></li>' +
-          '<li data-dropdown><a href="#" data-dropdown-trigger class="btn btn--primary chevron" aria-expanded="false">Book Now</a><div class="dropdown dropdown--right">' +
-            '<a href="#" data-contact="whatsapp" data-template="tourAny">Book a Tour</a><a href="book-a-meeting-room.html">Book a Meeting Room</a><a href="service-booking.html">Service Booking</a></div></li>' +
+            '<a href="partner-page.html">Partners</a><div class="dropdown__label">Resources</div><a href="blog.html">Blog</a><a href="news.html">News</a>' +
+            '<div class="dropdown__label">Bookings</div><a href="book-a-meeting-room.html">Book a Meeting Room</a><a href="service-booking.html">Service Booking</a></div></li>' +
+          '<li><a href="contact-us.html#enquiry">Enquire now</a></li>' +
+          '<li><a href="#" class="btn btn--primary" data-contact="whatsapp" data-template="tourAny">Book a tour</a></li>' +
           '<li><a class="nav-phone" href="' + esc(SITE.phoneHref) + '">' + ICON_PHONE + esc(SITE.phone) + '</a></li>' +
         '</ul></nav>' +
       '</div></header>';

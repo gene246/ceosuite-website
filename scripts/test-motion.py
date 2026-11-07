@@ -8,6 +8,44 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/
 PHOTO = ".concept-photos img:not([hidden])"
 
 
+def slideshow(page, brand):
+    path = "ceosuite/home.html" if brand == "ceosuite" else "workwise/workplace-solution-landing-page.html"
+    page.goto(BASE + path)
+    page.evaluate("sessionStorage.clear()")
+    page.reload(wait_until="domcontentloaded")
+    intro = page.locator(".workspace-intro")
+    expect(intro.locator(".intro-perspective img")).to_be_visible()
+    intro.get_by_role("button", name="Skip intro").click()
+    expect(intro).to_have_count(0)
+    page.reload()
+    expect(intro).to_have_count(0)
+    page.mouse.move(0, 0)
+    count = page.locator(".gallery-count")
+    total = "07" if brand == "ceosuite" else "03"
+    expect(count).to_have_text("02 / " + total, timeout=9000)
+    caption = page.locator(".concept-gallery a")
+    expect(caption).to_have_attribute("aria-live", "off")
+    expected = "location/lujiazui-finance-plaza.html" if brand == "ceosuite" else "private-offices.html"
+    assert caption.evaluate("a=>a.href") == BASE + brand + "/" + expected
+    page.get_by_role("button", name="Pause photo motion").click()
+    page.get_by_role("button", name="Resume photo motion").click()
+    expect(count).to_have_text("03 / " + total, timeout=9000)
+    page.get_by_role("button", name="Pause photo motion").click()
+    page.get_by_role("button", name="Previous workspace photograph").click()
+    page.get_by_role("button", name="Next workspace photograph").click()
+    expect(caption).to_have_attribute("aria-live", "polite")
+    caption.click()
+    expect(page).to_have_url(re.compile("k11-atelier-victoria-dockside.html$|meeting-room.html$"))
+    page.evaluate("sessionStorage.clear()")
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(BASE + path)
+    expect(intro).to_have_count(0)
+    expect(count).to_have_text("01 / " + total)
+    page.wait_for_timeout(6250)
+    expect(count).to_have_text("01 / " + total)
+    page.emulate_media(reduced_motion="no-preference")
+
+
 def gallery(page, brand, touch):
     page.goto(BASE + brand + "/")
     for refresh in (False, True):
@@ -124,6 +162,7 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             for brand in ("ceosuite", "workwise"):
+                slideshow(page, brand)
                 gallery(page, brand, touch)
             content(page)
             brand_return(page)

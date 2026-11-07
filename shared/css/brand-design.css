@@ -366,3 +366,86 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
   html[data-site] :is(.concept-actions a,.gallery-preview img,.concept-gallery button,
     [data-solution-choice]>span:last-child),.concept-actions a:first-child::before,.concept-actions a:first-child::after {transition:none}
 }
+/* The home photograph spans the stage. Copy stays in the same place as the gallery turns. */
+.concept-hero {
+  position:relative;isolation:isolate;width:min(100%,1800px);padding:0;
+  grid-template-columns:minmax(0,1fr);gap:0;
+}
+.concept-hero > * {grid-area:1/1}
+.concept-hero .gallery-stage {position:relative;height:clamp(430px,64svh,690px)}
+.concept-hero .concept-photos {border-radius:0;background-position:center;background-size:cover}
+.concept-hero .concept-photos::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,17,22,.87),rgba(11,17,22,.70) 32%,rgba(11,17,22,.14) 72%,transparent);
+}
+.concept-hero .concept-intro {
+  position:relative;z-index:1;width:min(54%,760px);padding:28px 0 28px clamp(25px,5vw,90px);
+  align-self:center;margin-bottom:56px;color:white;
+}
+html[data-site] .concept-hero .concept-intro :is(h1,em,.concept-kicker,.concept-deck) {color:white}
+.concept-hero .concept-deck {max-width:40ch}
+.concept-hero .concept-actions a:first-child {background:var(--paper);border-color:var(--paper);color:var(--brand-dark)}
+.concept-hero .concept-actions a:first-child::after {color:white}
+.concept-hero .concept-actions a+a {color:white;text-decoration-color:rgb(255 255 255 / 65%)}
+.concept-hero .gallery-motion {inset:16px 16px auto auto}
+.concept-hero .gallery-preview {
+  position:absolute;right:clamp(18px,3vw,48px);bottom:24px;width:clamp(70px,7vw,115px);
+  height:clamp(50px,5vw,82px);border:2px solid white;box-shadow:0 2px 14px #15232a33;
+}
+.concept-hero .gallery-preview:has(+ .gallery-preview) {right:calc(clamp(18px,3vw,48px) + clamp(70px,7vw,115px) + 8px)}
+.concept-hero .gallery-preview::after {width:20px;height:20px;bottom:4px;left:auto;right:4px;transform:none;font-size:12px}
+.concept-hero .concept-gallery {padding-inline:clamp(12px,4vw,72px)}
+.concept-gallery a {text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.concept-gallery a::after {content:" ↗";color:var(--brand)}
+.concept-gallery a:is(:hover,:focus-visible) {color:var(--brand);text-decoration-color:currentColor}
+.concept-hero + .concept-finder {margin-top:24px}
+@media(min-width:741px) and (max-width:970px) {
+  .concept-hero .gallery-preview:has(+ .gallery-preview) {right:18px}
+}
+@media(max-width:740px) {
+  .concept-hero {display:flex;flex-direction:column-reverse;align-items:stretch}
+  .concept-hero .gallery-stage {height:clamp(210px,63vw,340px)}
+  .concept-hero .concept-photos::after {background:none}
+  .concept-hero .concept-intro {width:91%;margin:0 auto;padding:20px 0 26px;color:var(--ink)}
+  html[data-site] .concept-hero .concept-intro :is(h1,.concept-deck) {color:var(--ink)}
+  html[data-site] .concept-hero .concept-intro :is(em,.concept-kicker) {color:var(--brand)}
+  .concept-hero .concept-actions a:first-child {background:var(--brand);border-color:var(--brand);color:white}
+  .concept-hero .concept-actions a+a {color:var(--ink);text-decoration-color:var(--line)}
+  .concept-hero .gallery-preview:has(+ .gallery-preview) {right:12px;bottom:12px}
+  .concept-hero + .concept-finder {margin-top:0}
+}
+.workspace-intro {display:none}
+@media(prefers-reduced-motion:no-preference) {
+  main > :first-child:is(.concept-contact-banner,.ceo-location-banner,.ceo-service-text-and-image,.wise-common-banner,
+    .ceo-office-banner-slider,.ceo-banner-slider,.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider)
+    img:is(.js-hero-image,[class*="object-cover"]) {animation:workspace-aperture .72s var(--motion-out) backwards}
+  @keyframes workspace-aperture {from {clip-path:inset(2% 4%);opacity:.78} to {clip-path:inset(0);opacity:1}}
+  .concept-photos.photo-changing img:not([hidden]) {animation-name:workspace-dissolve,workspace-drift;animation-duration:.85s,16s}
+  @keyframes workspace-dissolve {from {opacity:0} to {opacity:1}}
+  .workspace-intro {
+    position:fixed;inset:0;z-index:99999;display:grid;pointer-events:none;
+    background:var(--paper);animation:workspace-intro-out 1.75s both;
+  }
+  .intro-perspective {
+    position:relative;overflow:hidden;display:grid;place-items:center;perspective:800px;
+    background-position:center;background-size:cover;
+  }
+  .intro-perspective::before {content:"";position:absolute;inset:0;background:rgb(248 246 243 / 68%)}
+  .intro-perspective i {
+    position:absolute;inset:14% 20%;border:1px solid rgb(255 255 255 / 85%);
+    box-shadow:0 0 0 6vmax rgb(255 255 255 / 13%);animation:intro-plane 1.55s cubic-bezier(.5,0,.8,.6) both;
+  }
+  .intro-perspective img {
+    width:clamp(120px,17vw,225px);height:100px;object-fit:contain;position:relative;
+    filter:drop-shadow(0 2px 8px white);
+  }
+  .workspace-intro button {
+    position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:5%;pointer-events:auto;
+    min-height:44px;padding:0 20px;border-radius:24px;background:white;color:var(--ink);font:600 .82rem var(--ui);
+  }
+  @keyframes intro-plane {
+    from {transform:translateZ(calc(var(--depth) * -320px))}
+    to {transform:translateZ(calc(740px - var(--depth) * 280px))}
+  }
+  @keyframes workspace-intro-out {0%,69% {opacity:1} 100% {opacity:0}}
+}

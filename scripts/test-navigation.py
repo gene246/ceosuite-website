@@ -223,6 +223,26 @@ def header_after_scroll(page):
                     expect(header.locator(".desktop-menu .header-phone-icon+span")).to_have_css("color", "rgb(35, 30, 32)")
 
 
+def public_menu(page):
+    labels = ["Locations", "Office & Services", "Compare plans", "About Us", "Enquire now", "Book a tour"]
+    for width in (390, 1440):
+        page.set_viewport_size({"width": width, "height": 850})
+        page.goto(BASE + "ceosuite/location/centennial-tower.html")
+        if width == 390:
+            page.locator("header .header-menu-btn:visible").click()
+            menu = page.locator("header .mobile-menu.active .primary-menu > ul")
+        else:
+            menu = page.locator("header .desktop-menu nav > ul")
+        expect(menu.locator(":scope > li > a")).to_have_text(labels)
+        expect(menu.get_by_role("link", name="Compare plans")).to_have_attribute("href", "https://www.ceosuite.com/compare-plans/")
+        menu.get_by_role("link", name="Enquire now").click()
+        expect(page.locator('form#enquiry')).to_be_in_viewport()
+        if width == 390:
+            page.locator("header .header-menu-btn:visible").click()
+        menu.get_by_role("link", name="Book a tour", exact=True).click()
+        expect(page.locator('.ceo-book-tour-popup:visible form[data-template="tourRequest"]')).to_be_visible()
+
+
 def office_walkthroughs(page):
     for width in (390, 1440):
         page.set_viewport_size({"width": width, "height": 850})
@@ -260,6 +280,7 @@ if __name__ == "__main__":
         filters_and_article(page)
         workspace_galleries(page)
         header_after_scroll(page)
+        public_menu(page)
         office_walkthroughs(page)
         assert not errors, errors
         print("Filters, clipboard, history and persistent document checks passed")

@@ -134,6 +134,8 @@ def home(main, brand):
     if original is None:
         return
     if ceo:
+        destinations = {"Centennial-Tower": "centennial-tower", "K11-Victoria": "k11-atelier-victoria-dockside",
+                        "Lujiazui-Finance": "lujiazui-finance-plaza"}
         photos = [(img.get("src"), PurePosixPath(img.get("src")).stem.split("-", 1)[-1]
                    .replace("-scaled", "").replace("-", " "))
                   for img in original.xpath('.//img[contains(@src,"/uploads/")]')]
@@ -165,14 +167,24 @@ def home(main, brand):
       <button type="button" data-shift="1" aria-label="Next workspace photograph">→</button></figcaption></figure>
       </section>''')
     photo_strip = hero.find('.//*[@class="concept-photos"]')
+    space_pages = ("coworking.html", "private-offices.html", "meeting-room.html")
     for index, (src, caption) in enumerate(photos):
+        if ceo:
+            office = next((slug for key, slug in destinations.items() if key in src), None)
+            destination = f"location/{office}.html" if office else "locations.html"
+        else:
+            destination = space_pages[index]
         img = etree.SubElement(photo_strip, "img", src=src, alt=caption)
+        img.set("data-destination", destination)
         if index:
             img.set("hidden", "")
             img.set("loading", "lazy")
         else:
             img.set("fetchpriority", "high")
-            hero.find('.//*[@aria-live="polite"]').text = caption
+            link = hero.find('.//*[@aria-live="polite"]')
+            link.tag = "a"
+            link.set("href", destination)
+            link.text = caption
     original.getparent().replace(original, hero)
     if ceo:
         finder = html.fragment_fromstring('''<form class="concept-finder js-banner-location-filter-form" action="locations.html">
@@ -297,12 +309,45 @@ def solution_index(main):
         button.getparent().getparent().getparent().set("data-solution-index", "")
 
 
+def public_ceo_menu(header, site_root):
+    for menu in header.xpath('.//ul[not(ancestor::ul)]'):
+        location = menu.find('./li/a[.="Location"]')
+        partners = menu.find('./li/a[.="Partners"]')
+        company = menu.find('./li/a[.="About Us"]')
+        booking = menu.find('./li/a[.="Book Now"]')
+        if any(item is None for item in (location, partners, company, booking)):
+            continue
+        location.text = "Locations"
+        compare = etree.Element("li", {"class": "menu-item"})
+        etree.SubElement(compare, "a", href="https://www.ceosuite.com/compare-plans/").text = "Compare plans"
+        partners.getparent().addprevious(compare)
+        groups = company.getparent().find("ul")
+        groups.find("li/ul").append(partners.getparent())
+        enquiry = etree.Element("li", {"class": "menu-item"})
+        etree.SubElement(enquiry, "a", href=site_root+"contact-us.html#enquiry").text = "Enquire now"
+        booking_item = booking.getparent()
+        booking_item.addprevious(enquiry)
+        bookings = booking_item.find("ul")
+        bookings.remove(bookings.find("li"))
+        group = etree.SubElement(groups, "li", {"class": "menu-item menu-item-has-children"})
+        etree.SubElement(group, "a", href="#").text = "Bookings"
+        group.append(bookings)
+        booking_item.set("class", "header-booknow-btn book-a-tour-button-common menu-item")
+        booking.set("href", site_root+"contact-us.html#gf_2")
+        booking.text = "Book a tour"
+
+
 def apply_design(doc, brand, slug, stylesheet):
     etree.SubElement(doc.find("head"), "link", rel="stylesheet", href=stylesheet)
     doc.set("data-page", slug)
     for header in doc.xpath('//header[contains(@class,"main-header") or contains(@class,"workwise-header")]'):
         classes = header.get("class").split()
         header.set("class", " ".join(c for c in classes if c not in ("common-header-transparent","home-header")))
+        if brand == "ceosuite":
+            public_ceo_menu(header, doc.get("data-site-root"))
+    if brand == "ceosuite" and slug == "contact-us":
+        for form in doc.xpath('//main//form[@data-template="contact"]'):
+            form.set("id", "enquiry")
     if brand == "workwise":
         for link in doc.xpath('//footer//a[normalize-space(.)="CEO Suite Website"]'):
             link.set("href", doc.get("data-site-root")+"../ceosuite/")
