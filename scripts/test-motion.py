@@ -171,6 +171,77 @@ def content(page):
     assert line.bounding_box()["width"] > initial
 
 
+def company_profile(page, path):
+    page.goto(BASE + path)
+    page.keyboard.press("Escape")
+    details = page.locator(".company-profile")
+    summary = details.locator("summary")
+    image = page.locator(".ceo-text-and-image img").first
+    summary.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    expect(image).to_have_css("border-top-width", "1px")
+    assert image.evaluate("""e=>{const wrapper=getComputedStyle(e.parentElement);
+      return wrapper.borderRightWidth==='0px' && wrapper.boxShadow==='none' &&
+        getComputedStyle(e).clipPath==='none'}""")
+
+    # Sample the real layout halfway through each animation, including a reversal.
+    closed = details.evaluate("e=>e.offsetHeight")
+    def halfway():
+        return details.evaluate("""e=>{const a=e.getAnimations()[0];a.pause();
+          a.currentTime=a.effect.getTiming().duration/2;return e.getBoundingClientRect().height}""")
+
+    summary.press("Enter")
+    opening = halfway()
+    assert opening > closed + 2
+    details.evaluate("e=>e.getAnimations()[0].finish()")
+    expect(details).not_to_have_attribute("data-moving", "open")
+    expanded = details.evaluate("e=>e.offsetHeight")
+    assert expanded > opening + 2
+    summary.press("Space")
+    closing = halfway()
+    assert closed + 2 < closing < expanded - 2
+    summary.press("Enter")
+    assert closing < halfway() < expanded
+    details.evaluate("e=>e.getAnimations()[0].finish()")
+    expect(details).not_to_have_attribute("data-moving", "open")
+    summary.click()
+    expect(details).not_to_have_attribute("open", "")
+    assert details.evaluate("e=>e.offsetHeight") == closed
+
+    page.emulate_media(reduced_motion="reduce")
+    def anchors():
+        return page.evaluate("""()=>['.ceo-text-and-image img','.company-profile summary']
+          .map(s=>scrollY+document.querySelector(s).getBoundingClientRect().top)""")
+
+    before = anchors()
+    summary.click()
+    assert details.evaluate("e=>e.open && !e.getAnimations().length")
+    assert all(abs(a-b) < 1 for a,b in zip(before,anchors()))
+    summary.click()
+    assert details.evaluate("e=>!e.open && !e.getAnimations().length")
+    page.emulate_media(reduced_motion="no-preference")
+
+
+def surface_motion(page, touch):
+    page.goto(BASE + "ceosuite/compare-plans.html")
+    page.keyboard.press("Escape")
+    plan = page.locator(".plan-grid article").first
+    expect(plan).to_have_attribute("data-workspace-panel", "")
+    plan.locator("a").focus()
+    page.wait_for_function("e=>getComputedStyle(e).boxShadow!=='none'",arg=plan.element_handle())
+    if not touch:
+        plan.hover()
+        expect(plan).to_have_css("translate", "0px -4px")
+    page.goto(BASE + "workwise/coworking.html")
+    page.keyboard.press("Escape")
+    section = page.locator(".workwise-inclusions")
+    section.scroll_into_view_if_needed()
+    expect(section).to_have_attribute("data-section-edge", "drawn")
+    assert section.evaluate("e=>getComputedStyle(e,'::before').animationName") == "workspace-rule-draw"
+    page.emulate_media(reduced_motion="reduce")
+    assert section.evaluate("e=>getComputedStyle(e,'::before').animationName") == "none"
+    page.emulate_media(reduced_motion="no-preference")
+
+
 def brand_return(page):
     page.goto(BASE + "workwise/")
     page.locator("footer").get_by_role("link", name="CEO Suite Website").click()
@@ -292,6 +363,12 @@ if __name__ == "__main__":
                 scroll_header(page)
                 photo_pass(page)
             content(page)
+            surface_motion(page, touch)
+            company_profile(page, "ceosuite/")
+            if not touch:
+                page.set_viewport_size({"width": 1920, "height": 900})
+                company_profile(page, "ceosuite/home.html")
+                page.set_viewport_size({"width": width, "height": 850})
             brand_return(page)
             typography(context)
             assert not errors, errors

@@ -154,8 +154,20 @@ html[data-site="workwise"] #booking-step2 [hidden] {display:none}
 .company-services h3 {font-size:1.45rem;margin-bottom:12px}
 .company-services li,.workspace-audience li {line-height:1.55}
 .workspace-audience {list-style:disc;padding:12px 0 0 1.3rem;font-size:.92rem}
-.company-profile {margin:14px 0}
-.company-profile summary {cursor:pointer;color:var(--brand);font-weight:600}
+.ceo-text-and-image .grid:has(.company-profile) {align-items:start}
+.company-profile {margin:14px 0;display:flow-root}
+.company-profile[data-moving] {overflow:clip}
+.company-profile summary {display:block;padding-block:10px;line-height:24px;cursor:pointer;color:var(--brand);font-weight:600}
+.company-profile summary::-webkit-details-marker {display:none}
+.company-profile summary::before {
+  content:"";display:inline-block;width:.48em;height:.48em;margin-inline-end:.65em;vertical-align:.12em;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);
+}
+.company-profile[open]:not([data-moving="close"]) summary::before {transform:rotate(45deg)}
+.company-profile summary:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference) {
+  .company-profile summary::before {transition:transform .22s ease}
+}
 .company-profile p {margin-top:10px;max-width:68ch}
 .gallery-stage {
   display:flex;gap:7px;height:clamp(330px,34vw,565px);
@@ -823,4 +835,96 @@ html[data-site="workwise"] .site-main .entry-summary .price {font-size:1.35rem;c
 html[data-site="workwise"] main:has(> .content-area) > #sidebar {border-top:1px solid var(--section-rule)}
 @media(max-width:740px) {
   html[data-site="workwise"] .site-main div.product {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Brass edges echo the warm CEO interiors; Work Wise uses a sea-glass finish. */
+html[data-site] {
+  --edge-metal:#aa8259;--edge-light:#ead7bc;--edge-deep:#483039;
+  --panel-shadow:rgba(64,35,35,.15);
+}
+html[data-site="workwise"] {
+  --edge-metal:#548d88;--edge-light:#b6ddd3;--edge-deep:#193941;
+  --panel-shadow:rgba(22,62,66,.15);
+}
+.concept-hero .concept-photos::before {
+  content:"";position:absolute;z-index:3;inset:clamp(9px,1.25vw,22px);
+  border:1px solid rgb(255 255 255 / 36%);pointer-events:none;
+  background:
+    linear-gradient(var(--edge-light) 0 0) left top / 3rem 2px,
+    linear-gradient(var(--edge-light) 0 0) left top / 2px 1.6rem,
+    linear-gradient(var(--edge-light) 0 0) right bottom / 3rem 2px,
+    linear-gradient(var(--edge-light) 0 0) right bottom / 2px 1.6rem;
+  background-repeat:no-repeat;
+}
+html[data-site] .concept-hero .concept-gallery {
+  background:var(--edge-deep);color:#fff;border-block:1px solid var(--edge-metal);gap:10px;
+}
+.concept-hero .concept-gallery .gallery-count {color:var(--edge-light);border-color:rgb(255 255 255 / 35%)}
+.concept-hero .concept-gallery :is(a,button) {color:inherit}
+.concept-hero .concept-gallery a {text-decoration-color:rgb(255 255 255 / 45%)}
+.concept-hero .concept-gallery a::after {color:var(--edge-light)}
+.concept-hero .concept-gallery button {border:1px solid rgb(255 255 255 / 45%);width:40px;height:40px}
+.concept-hero .concept-gallery button:is(:hover,:focus-visible) {background:var(--edge-light);color:var(--masthead)}
+.concept-hero .concept-gallery a:is(:hover,:focus-visible) {color:var(--edge-light);text-decoration-color:currentColor}
+
+main > [data-section-edge] {position:relative;border-block-start:1px solid var(--section-rule)}
+main > [data-section-edge]::before {
+  content:"";position:absolute;pointer-events:none;top:-1px;inset-inline:4.5%;height:5px;
+  background:
+    linear-gradient(var(--edge-metal) 0 0) left top / clamp(3rem,8vw,8rem) 3px,
+    linear-gradient(var(--edge-metal) 0 0) right top / 2px 5px,
+    linear-gradient(var(--section-rule) 0 0) center top / 100% 1px;
+  background-repeat:no-repeat;transform-origin:left center;
+}
+html[data-site] main :is(.concept-finder,.form-card[data-contact-form]) {
+  border-color:var(--section-rule);border-inline-start:3px solid var(--edge-metal);
+}
+html[data-site] main :is(img.framed-photograph,.concept-contact-banner>img,.wise-common-banner .grid>div:last-child>img,
+  .ceo-text-and-image img.object-cover,.ceo-partner-image-and-text img.object-cover) {
+  box-sizing:border-box;border:1px solid var(--section-rule);
+}
+html[data-site] main :is(.ceo-blog-detail,.ceo-news-detail,.ceo-career-detail) [data-focus-title] {
+  border-inline-start:3px solid var(--edge-metal);padding-inline-start:clamp(.75rem,1.5vw,1.5rem);
+}
+main :is(.plan-grid,.company-services) article {border-top:2px solid var(--edge-metal)}
+html[data-site] main :is(.ceo-premium-workspace a.group,.wise-service-spaces-card-v3 .grid>.group>div,
+  .ceo-blogs_list .grid>a,.ceo-news .grid>a) {border:1px solid var(--section-rule)}
+html[data-site] main .concept-table {border:1px solid var(--section-rule);border-top:3px solid var(--edge-metal)}
+
+@media(prefers-reduced-motion:no-preference) {
+  main > [data-section-edge="drawn"]::before {animation:workspace-rule-draw .85s var(--motion-out) backwards}
+  @keyframes workspace-rule-draw {from {transform:scaleX(.07);opacity:.4} to {transform:scaleX(1);opacity:1}}
+  body:not(:has(> .workspace-intro)) .concept-hero .concept-photos::before {
+    animation:workspace-frame-in .8s var(--motion-out) backwards;
+  }
+  @keyframes workspace-frame-in {from {clip-path:inset(0 38% 0 38%);opacity:.15} to {clip-path:inset(0);opacity:1}}
+  html[data-site] main img.framed-photograph {
+    scale:var(--photo-scale,1);
+  }
+  html[data-site] main [data-workspace-panel]:is(a,button,:has(a[href],button)) {
+    transition:translate .26s var(--motion-out),box-shadow .26s ease,border-color .26s ease,background-color .22s ease;
+  }
+}
+@media (hover:hover) and (pointer:fine) {
+  html[data-site] main [data-workspace-panel]:is(a,button,:has(a[href],button)):hover {
+    border-color:var(--edge-metal);
+    box-shadow:inset 0 -3px var(--edge-metal),0 7px 18px -10px var(--panel-shadow);
+  }
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  html[data-site] main [data-workspace-panel]:is(a,button,:has(a[href],button)):hover {translate:0 -4px}
+  html[data-site] main .swiper [data-workspace-panel]:hover {translate:none}
+  .concept-hero .gallery-preview {transition:translate .24s var(--motion-out),border-color .24s ease}
+  .concept-hero .gallery-preview:hover {translate:0 -3px;border-color:var(--edge-light)}
+}
+@media(pointer:coarse) {
+  main [data-workspace-panel]:is(:active,[data-touch-press],:has([data-touch-press])) {
+    box-shadow:inset 0 -3px var(--edge-metal);
+  }
+}
+html[data-site] main [data-workspace-panel]:focus-within {
+  box-shadow:inset 0 -3px var(--edge-metal);border-color:var(--edge-metal);
+}
+@media(forced-colors:active) {
+  main > [data-section-edge],.concept-hero .concept-photos::before {border-color:CanvasText}
 }

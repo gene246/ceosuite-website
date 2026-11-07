@@ -13,6 +13,33 @@
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionEase = 'cubic-bezier(.23,1,.32,1)';
+  const profileAnimations = new Map();
+  document.addEventListener('click',event=>{
+    const summary = event.target.closest('.company-profile > summary');
+    if (!summary || event.defaultPrevented || reducedMotion.matches || !summary.animate) return;
+    event.preventDefault();
+    const details = summary.parentElement;
+    const expanding = details.dataset.moving ? details.dataset.moving === 'close' : !details.open;
+    const from = details.getBoundingClientRect().height;
+    profileAnimations.get(details)?.cancel();
+    // Keep the native content in layout until the closing animation finishes.
+    details.open = true;
+    details.dataset.moving = expanding ? 'open' : 'close';
+    const to = expanding ? details.getBoundingClientRect().height : summary.getBoundingClientRect().height;
+    const animation = details.animate([{height:from+'px'},{height:to+'px'}],{
+      duration:280,easing:'cubic-bezier(.25,.7,.25,1)'
+    });
+    profileAnimations.set(details,animation);
+    animation.onfinish = ()=>{
+      if (profileAnimations.get(details) !== animation) return;
+      details.open = expanding;
+      delete details.dataset.moving;
+      profileAnimations.delete(details);
+    };
+  });
+  reducedMotion.addEventListener('change',()=>{
+    if (reducedMotion.matches) profileAnimations.forEach(animation=>animation.finish());
+  });
   const faq = site === 'workwise' && document.querySelector('main .ceo-faq');
   if (faq) {
     new MutationObserver(changes=>{
@@ -274,11 +301,21 @@
   if (window.IntersectionObserver && Element.prototype.animate) {
     const seen = new WeakSet();
     const running = new Set();
-    const cards = '.ceo-two-columns-card-with-image .grid>div,.wise-service-spaces-card-v3 .grid>.group,[data-directory-row],[data-solution-choice]';
     const premiumCard = '.ceo-premium-workspace .swiper-slide > a.group';
+    const cards = [
+      premiumCard,'.ceo-two-columns-card-with-image .grid>div,.wise-service-spaces-card-v3 .grid>.group',
+      '[data-directory-row],[data-solution-choice],.plan-grid>article,.company-services>div>article',
+      '.ceo-service-benefit-list .grid>div,.workwise-inclusions .grid>div,.wise-content-card-with-icon .grid>div',
+      '.ceo-blogs_list .grid>a,.ceo-news .grid>a,.js-location-results>div,.products>li.product,.post-grid>.post-card,.concept-table'
+    ].join(',');
+    const borderedSections = [
+      '.ceo-premium-workspace,.wise-service-spaces-card-v3,.ceo-available-services,.ceo-two-columns-card-with-image',
+      '.workwise-inclusions,.ceo-service-benefit-list,.ceo-location-detail-workplace-highlights,.workwise-commitments-list',
+      '.ceo-blogs_list,.ceo-news,.ceo-faq,.ceo-open-position,.office-tour,.booking-enquiry,.ceo-location-list,.wise-available-locations-card'
+    ].join(',');
     const text = 'main p';
     const excluded = '.swiper,.concept-hero,form,dialog,[role="dialog"],.office-tour-controls,button,details';
-    const photos = 'main img[class*="object-cover"],main .blog-content img,main .concept-contact-banner>img';
+    const photos = 'main img[class*="object-cover"],main .blog-content img,main .article__hero,main .wp-post-image';
     // Use the viewport: many of the recovered photo cards have a non-scrolling
     // overflow:hidden wrapper, which would own a CSS view() timeline.
     const nearby = new Set();
@@ -292,11 +329,12 @@
         const progress = (viewport-rect.top)/(viewport+rect.height);
         const entering = Math.max(0,Math.min(1,1-progress/.25));
         const leaving = Math.max(0,Math.min(1,(progress-.78)/.22));
-        return [image,1-.48*entering-.36*leaving,10*entering-6*leaving];
+        return [image,1-.48*entering-.36*leaving,22*entering-8*leaving,1-.036*entering-.012*leaving];
       });
-      for (const [image,opacity,shift] of samples) {
+      for (const [image,opacity,shift,scale] of samples) {
         image.style.setProperty('--scroll-opacity',opacity.toFixed(3));
         image.style.setProperty('--scroll-shift',shift.toFixed(1)+'px');
+        image.style.setProperty('--photo-scale',scale.toFixed(3));
       }
     }
     function queuePhotos() {
@@ -411,20 +449,28 @@
         const el = entry.target;
         reveal.unobserve(el);
         seen.add(el);
+        if (el.hasAttribute('data-section-edge')) {
+          el.dataset.sectionEdge = 'drawn';
+          continue;
+        }
         if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement)) continue;
-        const premium = el.matches(premiumCard);
-        const item = premium ? el.parentElement : el;
-        const index = premium || el.matches(cards) ? Array.prototype.indexOf.call(item.parentElement.children,item) : 0;
-        const distance = el.tagName === 'IMG' ? 12 : 9;
-        const frames = premium
-          ? [{opacity:.65,translate:'0 16px',scale:'.985'},{opacity:1,translate:'0 0',scale:'1'}]
-          : [{opacity:.62,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}];
-        const animation = el.animate(frames,{duration:premium ? 540 : 420,delay:Math.min(index,3)*(premium ? 75 : 25),easing:motionEase,fill:'backwards'});
-        animation.id = premium ? 'workspace-card' : 'workspace-reveal';
+        const panel = el.hasAttribute('data-workspace-panel');
+        const item = el.matches(premiumCard) ? el.parentElement : el;
+        const index = panel ? Array.prototype.indexOf.call(item.parentElement.children,item) : 0;
+        const frames = panel
+          ? [{opacity:.38,translate:'0 32px',scale:'.968',rotate:index%2 ? '.7deg' : '-.7deg'},
+             {opacity:1,translate:'0 0',scale:'1',rotate:'0deg'}]
+          : [{opacity:.62,translate:'0 9px'},{opacity:1,translate:'0 0'}];
+        const animation = el.animate(frames,{duration:panel ? 680 : 420,delay:Math.min(index,3)*70,easing:motionEase,fill:'backwards'});
+        animation.id = panel ? 'workspace-card' : 'workspace-reveal';
         running.add(animation);
         animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
       }
     },{threshold:0.08});
+    function observeCard(el) {
+      el.setAttribute('data-workspace-panel','');
+      if (!seen.has(el)) reveal.observe(el);
+    }
     const titles = [
       'h1,h2,h3,h4,h5,h6,[role="heading"],.display2,.heading1,.heading2,.heading3,.heading4,.heading5,.heading6',
       'label,legend,dt,summary,th,figcaption,[role="tab"],.faq-question,.concept-kicker,.text-eyebrow,.text-label,.js-hero-subtitle',
@@ -448,6 +494,8 @@
           if (node.nodeType !== 1 || node.classList.contains('workspace-motion-word')) continue;
           if (node.matches(titles)) observeTitle(node);
           node.querySelectorAll(titles).forEach(observeTitle);
+          if (node.matches(cards)) observeCard(node);
+          node.querySelectorAll(cards).forEach(observeCard);
         }
         if (!removed) removed = [...record.removedNodes].some(node=>node.nodeType === 1 && !node.classList.contains('workspace-motion-word'));
       }
@@ -480,6 +528,10 @@
         heroPlayed = false;
       }
       for (const section of main?.children || []) {
+        if (section.matches(borderedSections) && !seen.has(section)) {
+          section.dataset.sectionEdge = 'ready';
+          reveal.observe(section);
+        }
         if (section === first || section.matches('form,script,nav')) continue;
         const label = section.querySelector('h2,h3,h4,h5');
         if (label && !label.closest(excluded+',a,'+cards)) recurringLabels.add(label);
@@ -488,17 +540,18 @@
       document.querySelectorAll('footer :is(h2,h3,h4,h5,h6),footer .footer-menu > ul > li > a').forEach(observeTitle);
       if (main) addedTitles.observe(main,{childList:true,subtree:true});
       syncTextMotion();
-      for (const card of document.querySelectorAll(premiumCard)) {
-        if (!seen.has(card)) reveal.observe(card);
-      }
+      main?.querySelectorAll(cards).forEach(observeCard);
       for (const image of document.querySelectorAll(photos)) {
-        if (image.closest(excluded) || image.closest('main > :first-child')) continue;
+        if (image.closest(excluded) || image.closest('.concept-contact-banner,.ceo-location-banner,.wise-common-banner,.ceo-service-text-and-image:first-child')) continue;
         image.classList.add('scroll-photograph');
+        if (!image.closest(cards) && image.matches('.blog-content img,img[class*="aspect-"],.article__hero,.wp-post-image')) {
+          image.classList.add('framed-photograph');
+        }
         photoObserver.observe(image);
       }
-      for (const el of document.querySelectorAll(cards+','+text)) {
+      for (const el of document.querySelectorAll(text)) {
         if (seen.has(el) || el === heroTitle || heroTitle?.contains(el) || el.closest(titles) || el.closest(excluded)) continue;
-        if (!el.matches(cards) && el.parentElement.closest(cards+',a,button')) continue;
+        if (el.parentElement.closest(cards+',a,button')) continue;
         if (el.tagName === 'P' && (el.closest('h1,h2,h3,h4,h5,label') || el.textContent.trim().length < 18)) continue;
         reveal.observe(el);
       }
