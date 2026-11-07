@@ -1,0 +1,6 @@
+.gform_fields .iti {
+	display: block !important;
+}
+.gfield_error.gfield--type-telephone .gf-telephone{
+    border: 1px solid #c02b0a;
+}

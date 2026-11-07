@@ -1,0 +1,6126 @@
+[
+ {
+  "page": "ceosuite/about-us.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-banner-slider",
+   "ceo-vision-mission",
+   "ceo-image-text-card",
+   "ceo-image-banner",
+   "ceo-why-ceo-suite",
+   "ceo-client",
+   "ceo-testimonial",
+   "ceo-social-responsibility"
+  ],
+  "rebuildBlocks": [
+   "ceo-banner-slider",
+   "ceo-vision-mission",
+   "ceo-image-text-card",
+   "ceo-image-banner",
+   "ceo-why-ceo-suite",
+   "ceo-client",
+   "ceo-testimonial",
+   "ceo-social-responsibility"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/about-us.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-banner-slider",
+   "ceo-vision-mission",
+   "ceo-image-text-card",
+   "ceo-image-banner",
+   "ceo-why-ceo-suite",
+   "ceo-client",
+   "ceo-testimonial",
+   "ceo-social-responsibility"
+  ],
+  "rebuildBlocks": [
+   "ceo-banner-slider",
+   "ceo-vision-mission",
+   "ceo-image-text-card",
+   "ceo-image-banner",
+   "ceo-why-ceo-suite",
+   "ceo-client",
+   "ceo-testimonial",
+   "ceo-social-responsibility"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blogs_list"
+  ],
+  "rebuildBlocks": [
+   "ceo-blogs_list"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blogs_list"
+  ],
+  "rebuildBlocks": [
+   "ceo-blogs_list"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/5-things-only-startup-business-owners-understand-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/5-things-only-startup-business-owners-understand-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/accounting-tax-managing-regional-finances-through-one-partner-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/accounting-tax-managing-regional-finances-through-one-partner-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/business-setup-your-gateway-to-the-worlds-fastest-growing-markets-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/business-setup-your-gateway-to-the-worlds-fastest-growing-markets-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/ceo-suite-launches-its-blog-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/ceo-suite-launches-its-blog-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/ceo-suite-launches-its-blog-3.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/ceo-suite-launches-its-blog-3.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/communicate-globally-start-a-conference-call-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/communicate-globally-start-a-conference-call-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/global-connectivity-using-our-network-as-your-regional-passport-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/global-connectivity-using-our-network-as-your-regional-passport-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/how-flexible-working-can-work-for-you-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/how-flexible-working-can-work-for-you-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/iwd-preview-how-we-empower-women-leaders-globally-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/iwd-preview-how-we-empower-women-leaders-globally-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/meeting-rooms-hosting-high-stakes-negotiations-with-confidence-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/meeting-rooms-hosting-high-stakes-negotiations-with-confidence-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/scalability-moving-from-a-desk-to-a-floor-as-your-team-grows-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/scalability-moving-from-a-desk-to-a-floor-as-your-team-grows-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/service-excellence-anticipating-needs-before-they-become-requests-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/service-excellence-anticipating-needs-before-they-become-requests-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/serviced-office-customizing-your-suite-to-reflect-your-brand-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/serviced-office-customizing-your-suite-to-reflect-your-brand-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/sharing-office-space-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/sharing-office-space-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/tasks-delegation-tips-for-leaders-bosses-and-business-owners-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/tasks-delegation-tips-for-leaders-bosses-and-business-owners-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/the-ceo-mindset-why-the-best-leaders-prioritize-their-environment-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/the-ceo-mindset-why-the-best-leaders-prioritize-their-environment-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/top-benefits-of-having-a-virtual-office-space-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/top-benefits-of-having-a-virtual-office-space-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/top-benefits-of-renting-a-conference-room-for-your-next-meeting-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/top-benefits-of-renting-a-conference-room-for-your-next-meeting-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/top-benefits-of-renting-an-office-space-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/top-benefits-of-renting-an-office-space-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/transmit-better-messages-use-video-conferencing-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/transmit-better-messages-use-video-conferencing-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/what-you-need-to-know-about-a-co-working-office-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/what-you-need-to-know-about-a-co-working-office-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/why-time-management-has-nothing-to-do-with-productivity-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/why-time-management-has-nothing-to-do-with-productivity-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/why-your-business-needs-managed-office-solutions-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/why-your-business-needs-managed-office-solutions-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/why-your-business-needs-to-offer-phone-support-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/blog/why-your-business-needs-to-offer-phone-support-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/book-a-meeting-room.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-meeting-room-list"
+  ],
+  "rebuildBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-meeting-room-list",
+   "booking-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/book-a-meeting-room.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-meeting-room-list"
+  ],
+  "rebuildBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-meeting-room-list",
+   "booking-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/booking-detail.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-booking-form-and-image-slider"
+  ],
+  "rebuildBlocks": [
+   "ceo-booking-form-and-image-slider"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/booking-detail.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-booking-form-and-image-slider"
+  ],
+  "rebuildBlocks": [
+   "ceo-booking-form-and-image-slider"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/career/marketing-manager-ceo-suite.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-career-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-career-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/career/marketing-manager-ceo-suite.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-career-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-career-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/career/sales-amp-business-development-manager.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-career-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-career-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/career/sales-amp-business-development-manager.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-career-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-career-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/career/sales-business-development-manager-1.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-career-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-career-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/career/sales-business-development-manager-1.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-career-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-career-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/careers.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-text-and-image-banner",
+   "common-text-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-open-position"
+  ],
+  "rebuildBlocks": [
+   "ceo-text-and-image-banner",
+   "common-text-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-open-position"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/careers.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-text-and-image-banner",
+   "common-text-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-open-position"
+  ],
+  "rebuildBlocks": [
+   "ceo-text-and-image-banner",
+   "common-text-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-image-and-text-with-white-button",
+   "ceo-open-position"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/co-working.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/co-working.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/conference-facilities.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list-v2",
+   "ceo-choose-perfect-meeting-plan",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list-v2",
+   "ceo-choose-perfect-meeting-plan",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/conference-facilities.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list-v2",
+   "ceo-choose-perfect-meeting-plan",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list-v2",
+   "ceo-choose-perfect-meeting-plan",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/contact-us.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-contact-us-by-location"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-contact-us-by-location"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/contact-us.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-contact-us-by-location"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-contact-us-by-location"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/frequently-asked-questions.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/frequently-asked-questions.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/home.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-banner-video",
+   "ceo-trust-by-counter",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-text-and-image",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "concept-finder",
+   "ceo-text-and-image",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-trust-by-counter",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/home.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-banner-video",
+   "ceo-trust-by-counter",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-text-and-image",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "concept-finder",
+   "ceo-text-and-image",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-trust-by-counter",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/index.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-banner-video",
+   "ceo-trust-by-counter",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-text-and-image",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "concept-finder",
+   "ceo-text-and-image",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-trust-by-counter",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/index.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-banner-video",
+   "ceo-trust-by-counter",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-text-and-image",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "concept-finder",
+   "ceo-text-and-image",
+   "ceo-premium-workspace",
+   "ceo-location-near-you",
+   "ceo-trust-by-counter",
+   "ceo-virtual-tour-matter-port",
+   "ceo-client",
+   "ceo-testimonial"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--1ed87b3538.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--1ed87b3538.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--3d04dbc462.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--3d04dbc462.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--498e5f6da1.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--498e5f6da1.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--63c6145112.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--63c6145112.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--6445dfc5b3.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--6445dfc5b3.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--7a9c1cd95f.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--7a9c1cd95f.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--888597585c.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--888597585c.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--89e91408b8.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--89e91408b8.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--8edf64712b.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--8edf64712b.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--ce2f6dbda6.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--ce2f6dbda6.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--dc91cad6f9.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--dc91cad6f9.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--f32ff16778.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location-listing/index--f32ff16778.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/athenee-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/athenee-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/axa-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/axa-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/axiata-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/axiata-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/centennial-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/centennial-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/chinachem-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/chinachem-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/hyundai-i-park-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/hyundai-i-park-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/indonesia-stock-exchange.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/indonesia-stock-exchange.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/k11-atelier-victoria-dockside.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/k11-atelier-victoria-dockside.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/kyobo-building-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/kyobo-building-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lkg-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lkg-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lotte-center-copy.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lotte-center-copy.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lotte-center.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lotte-center.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lujiazui-finance-plaza.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/lujiazui-finance-plaza.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/menara-maxis-26th.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/menara-maxis-26th.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/menara-maxis-36th.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/menara-maxis-36th.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/nan-fung-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/nan-fung-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/one-pacific-place.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/one-pacific-place.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/parnas-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/parnas-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/ping-an-finance-center.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/ping-an-finance-center.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/q-sentral.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/q-sentral.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/sahid-sudirman-center.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/sahid-sudirman-center.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/shanghai-puxi-hong-kong-new-world.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/shanghai-puxi-hong-kong-new-world.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/shanghai-world-financial-centre.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/shanghai-world-financial-centre.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/sunshine-financial-center.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/sunshine-financial-center.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/the-exchange-twin-towers.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/location/the-exchange-twin-towers.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "concept-section-nav",
+   "ceo-location-detail",
+   "ceo-location-detail-workplace-highlights",
+   "ceo-location-detail-available-services",
+   "ceo-location-detail-map",
+   "ceo-explore-building"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/locations.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": [
+   "บริการให้เช่าสำนักงานในเซี่ยงไฮ้ – สำนักงานเสมือนจริง",
+   "สำหรับข้อมูลเพิ่มเติม โปรดติดต่อเราได้ที่: sales@cn.ceosuite.com"
+  ]
+ },
+ {
+  "page": "ceosuite/locations.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "rebuildBlocks": [
+   "ceo-location-banner",
+   "ceo-location-list",
+   "ceo-location-enquiry"
+  ],
+  "sourceHeadingsChanged": [
+   "บริการให้เช่าสำนักงานในเซี่ยงไฮ้ – สำนักงานเสมือนจริง",
+   "สำหรับข้อมูลเพิ่มเติม โปรดติดต่อเราได้ที่: sales@cn.ceosuite.com"
+  ]
+ },
+ {
+  "page": "ceosuite/news.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-3.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-3.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expanding-in-region-on-bullish-demand.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expanding-in-region-on-bullish-demand.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-jakarta-one-pacific-place-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-jakarta-one-pacific-place-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-jakarta-one-pacific-place.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-jakarta-one-pacific-place.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-launches-exclusive-deals-for-visa-corporate-cardholders-in-asia-pacific.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-launches-exclusive-deals-for-visa-corporate-cardholders-in-asia-pacific.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-opens-its-first-location-in-vietnam-offering-premium-serviced-offices-at-hanoi-lotte-center.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-opens-its-first-location-in-vietnam-offering-premium-serviced-offices-at-hanoi-lotte-center.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-regions-finest-serviced-office-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-regions-finest-serviced-office-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-regions-finest-serviced-office.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-regions-finest-serviced-office.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-sets-up-in-bangkok-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-sets-up-in-bangkok-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-sets-up-in-bangkok.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite-sets-up-in-bangkok.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/ceo-suite.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/for-a-balanced-life.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/for-a-balanced-life.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/instant-office-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/instant-office-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/instant-office.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/instant-office.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/interview-feng-shui-matters-for-business-in-asia-ceo-suite-chief.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 170,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/interview-feng-shui-matters-for-business-in-asia-ceo-suite-chief.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/kls-finest-serviced-offices.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/kls-finest-serviced-offices.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/luxurious-office-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/luxurious-office-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/luxurious-office.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/luxurious-office.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/open-your-jakarta-office-in-10-minutes-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/open-your-jakarta-office-in-10-minutes-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/open-your-jakarta-office-in-10-minutes.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/open-your-jakarta-office-in-10-minutes.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/pursuing-the-indonesian-dream.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/pursuing-the-indonesian-dream.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/rent-an-office-on-hourly-basis-why-not-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/rent-an-office-on-hourly-basis-why-not-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/rent-an-office-on-hourly-basis-why-not.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/rent-an-office-on-hourly-basis-why-not.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/serviced-offices-popular-among-foreign-firms-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/serviced-offices-popular-among-foreign-firms-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/serviced-offices-popular-among-foreign-firms.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/serviced-offices-popular-among-foreign-firms.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/tailored-suites.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/tailored-suites.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/vietnam-and-korea-business-ties-intensify-with-ceo-suite-hanoi-lotte-center-launch.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/vietnam-and-korea-business-ties-intensify-with-ceo-suite-hanoi-lotte-center-launch.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-a-promising-business-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-a-promising-business-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-a-promising-business.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-a-promising-business.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/why-set-up-virtual-office-in-hong-kong.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/news/why-set-up-virtual-office-in-hong-kong.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "rebuildBlocks": [
+   "ceo-news-detail",
+   "ceo-recent-news"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-business.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-business.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-coworking.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-coworking.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-meeting.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-meeting.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-virtual-offices.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-amp-services-virtual-offices.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs",
+   "ceo-service-text-and-image",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-services.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs-v2",
+   "service-tab-content",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs-v2",
+   "service-tab-content",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/office-services.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs-v2",
+   "service-tab-content",
+   "ceo-featured-workspace"
+  ],
+  "rebuildBlocks": [
+   "ceo-office-banner-slider",
+   "ceo-office-banner-with-tabs-v2",
+   "service-tab-content",
+   "ceo-featured-workspace"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/our-brands.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-two-columns-card-with-image",
+   "ceo-image-and-text-with-white-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-two-columns-card-with-image",
+   "ceo-image-and-text-with-white-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/our-brands.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-two-columns-card-with-image",
+   "ceo-image-and-text-with-white-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-two-columns-card-with-image",
+   "ceo-image-and-text-with-white-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/partner-page.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-partner-image-and-text",
+   "ceo-partnership-model-slider",
+   "ceo-amenities-tenant-experience",
+   "ceo-benefits-for-landlords",
+   "ceo-contact-us"
+  ],
+  "rebuildBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-partner-image-and-text",
+   "ceo-partnership-model-slider",
+   "ceo-amenities-tenant-experience",
+   "ceo-benefits-for-landlords",
+   "ceo-contact-us"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/partner-page.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-partner-image-and-text",
+   "ceo-partnership-model-slider",
+   "ceo-amenities-tenant-experience",
+   "ceo-benefits-for-landlords",
+   "ceo-contact-us"
+  ],
+  "rebuildBlocks": [
+   "ceo-text-and-image-banner",
+   "ceo-partner-image-and-text",
+   "ceo-partnership-model-slider",
+   "ceo-amenities-tenant-experience",
+   "ceo-benefits-for-landlords",
+   "ceo-contact-us"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/privacy-policy.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-common-content"
+  ],
+  "rebuildBlocks": [
+   "ceo-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/privacy-policy.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-common-content"
+  ],
+  "rebuildBlocks": [
+   "ceo-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/service-booking.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-serivce-room-list"
+  ],
+  "rebuildBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-serivce-room-list",
+   "booking-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/service-booking.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-serivce-room-list"
+  ],
+  "rebuildBlocks": [
+   "ceo-booking-banner-filter",
+   "ceo-serivce-room-list",
+   "booking-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/serviced-office.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/serviced-office.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-service-benefit-list",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/services.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-available-services",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-available-services",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/services.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-available-services",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-available-services",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/terms-of-use.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-common-content"
+  ],
+  "rebuildBlocks": [
+   "ceo-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/terms-of-use.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-common-content"
+  ],
+  "rebuildBlocks": [
+   "ceo-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/virtual-offices.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "ceosuite/virtual-offices.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "rebuildBlocks": [
+   "ceo-service-text-and-image",
+   "ceo-service-enquiry-list",
+   "ceo-ideal-for-card",
+   "ceo-location-near-you",
+   "ceo-faq-with-enquiry-button"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blog.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blogs_list"
+  ],
+  "rebuildBlocks": [
+   "ceo-blogs_list"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blog.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blogs_list"
+  ],
+  "rebuildBlocks": [
+   "ceo-blogs_list"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blog/future-of-flexible-work-asia.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 985,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blog/future-of-flexible-work-asia.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 188,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blog/why-hospitality-led-workspaces-matter.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 1016,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blog/why-hospitality-led-workspaces-matter.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 219,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blog-detail"
+  ],
+  "rebuildBlocks": [
+   "ceo-blog-detail"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blogs.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blogs_list"
+  ],
+  "rebuildBlocks": [
+   "ceo-blogs_list"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/blogs.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-blogs_list"
+  ],
+  "rebuildBlocks": [
+   "ceo-blogs_list"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/book-a-tour.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-book-a-tour-form"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-book-a-tour-form"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/book-a-tour.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-book-a-tour-form"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-book-a-tour-form"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/booking.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "font-tertiary",
+   "workwise-booking-step"
+  ],
+  "rebuildBlocks": [
+   "font-tertiary",
+   "workwise-booking-step"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/booking.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "font-tertiary",
+   "workwise-booking-step"
+  ],
+  "rebuildBlocks": [
+   "font-tertiary",
+   "workwise-booking-step"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/coworking.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/coworking.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/faqs.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 44,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/faqs.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/get-in-touch.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-book-a-tour-form"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "wise-book-a-tour-form"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/get-in-touch.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-book-a-tour-form"
+  ],
+  "rebuildBlocks": [
+   "concept-contact-banner",
+   "wise-book-a-tour-form"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/index.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 5,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-landing-banner",
+   "workwise-content-with-background",
+   "wise-service-spaces-card-v3",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "wise-service-spaces-card-v3",
+   "workwise-content-with-background",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": [
+   "Work D i f f e r e n t l y"
+  ]
+ },
+ {
+  "page": "workwise/index.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-landing-banner",
+   "workwise-content-with-background",
+   "wise-service-spaces-card-v3",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "wise-service-spaces-card-v3",
+   "workwise-content-with-background",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": [
+   "Work D i f f e r e n t l y"
+  ]
+ },
+ {
+  "page": "workwise/location/nan-fung-tower.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-location-detail-banner-slider",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "rebuildBlocks": [
+   "workwise-location-detail-banner-slider",
+   "concept-section-nav",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/location/nan-fung-tower.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-location-detail-banner-slider",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "rebuildBlocks": [
+   "workwise-location-detail-banner-slider",
+   "concept-section-nav",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/location/work-wise-hong-kong-2.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-location-detail-banner-slider",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "rebuildBlocks": [
+   "workwise-location-detail-banner-slider",
+   "concept-section-nav",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/location/work-wise-hong-kong-2.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-location-detail-banner-slider",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "rebuildBlocks": [
+   "workwise-location-detail-banner-slider",
+   "concept-section-nav",
+   "workwise-inclusions",
+   "workwise-office-solutions-cards",
+   "workwise-location-map"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/locations.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-available-locations-card",
+   "wise-text-image-card-small",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-available-locations-card",
+   "wise-text-image-card-small",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/locations.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-available-locations-card",
+   "wise-text-image-card-small",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-available-locations-card",
+   "wise-text-image-card-small",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/meeting-room.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/meeting-room.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/privacy-policy.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-common-content"
+  ],
+  "rebuildBlocks": [
+   "workwise-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/privacy-policy.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-common-content"
+  ],
+  "rebuildBlocks": [
+   "workwise-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/private-offices.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/private-offices.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product-category/uncategorized-en-hk.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product-category/uncategorized-en-hk.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product/coworking-zone.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product/coworking-zone.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product/meeting-room.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product/meeting-room.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product/private-office.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/product/private-office.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "rebuildBlocks": [
+   "content-area",
+   "DIV"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/property-owner.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-two-card-content",
+   "wise-icon-card-with-blue",
+   "wise-text-image-card-small",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-two-card-content",
+   "wise-icon-card-with-blue",
+   "wise-text-image-card-small",
+   "wise-ready-to-work",
+   "booking-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/property-owner.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-two-card-content",
+   "wise-icon-card-with-blue",
+   "wise-text-image-card-small",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-two-card-content",
+   "wise-icon-card-with-blue",
+   "wise-text-image-card-small",
+   "wise-ready-to-work",
+   "booking-enquiry"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/space.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/space.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/space/flexible-space-on-your-terms.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/space/flexible-space-on-your-terms.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/space/for-teams-who-need-focus-and-privacy.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 4,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/space/for-teams-who-need-focus-and-privacy.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/spaces.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/spaces.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-space-listing",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/terms-of-use.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-common-content"
+  ],
+  "rebuildBlocks": [
+   "workwise-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/terms-of-use.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-common-content"
+  ],
+  "rebuildBlocks": [
+   "workwise-common-content"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/virtual-office.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/virtual-office.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "workwise-space-detail-banner-slider",
+   "workwise-inclusions",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-small-v2",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/why-choose-us.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-v2",
+   "wise-text-image-card-small",
+   "wise-text-image-card",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-v2",
+   "wise-text-image-card-small",
+   "wise-text-image-card",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/why-choose-us.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "wise-common-banner",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-v2",
+   "wise-text-image-card-small",
+   "wise-text-image-card",
+   "wise-ready-to-work"
+  ],
+  "rebuildBlocks": [
+   "wise-common-banner",
+   "wise-content-card-with-icon",
+   "wise-text-image-card-v2",
+   "wise-text-image-card-small",
+   "wise-text-image-card",
+   "wise-ready-to-work"
+  ],
+  "sourceHeadingsChanged": []
+ },
+ {
+  "page": "workwise/workplace-solution-landing-page.html",
+  "viewport": 390,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 5,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-landing-banner",
+   "workwise-content-with-background",
+   "wise-service-spaces-card-v3",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "wise-service-spaces-card-v3",
+   "workwise-content-with-background",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": [
+   "Work D i f f e r e n t l y"
+  ]
+ },
+ {
+  "page": "workwise/workplace-solution-landing-page.html",
+  "viewport": 1440,
+  "source": 200,
+  "rebuild": 200,
+  "overflowBefore": 0,
+  "overflowAfter": 0,
+  "sourceBlocks": [
+   "ceo-landing-banner",
+   "workwise-content-with-background",
+   "wise-service-spaces-card-v3",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "rebuildBlocks": [
+   "concept-hero",
+   "wise-service-spaces-card-v3",
+   "workwise-content-with-background",
+   "workwise-commitments-list",
+   "wise-ready-to-work",
+   "wise-blue-content",
+   "wise-image-slider",
+   "ceo-faq"
+  ],
+  "sourceHeadingsChanged": [
+   "Work D i f f e r e n t l y"
+  ]
+ }
+]

@@ -1,0 +1,320 @@
+/* Static equivalents of the original themes' server-backed navigation and filters. */
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const pages = window.BRAND_PAGES || [];
+  const site = root.dataset.site;
+  const base = new URL(root.dataset.siteRoot || './', location.href);
+  const params = new URLSearchParams(location.search);
+  const page = location.pathname.split('/').pop();
+  const local = path => new URL(path, base).href;
+  const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
+  const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
+
+  const gallery = document.querySelector('.concept-hero');
+  if (gallery) {
+    const photos = [...gallery.querySelectorAll('.concept-photos img')];
+    gallery.addEventListener('click', event => {
+      const button = event.target.closest('button[data-shift]');
+      if (!button || !photos.length) return;
+      const current = photos.findIndex(photo => !photo.hidden);
+      const next = (current + Number(button.dataset.shift) + photos.length) % photos.length;
+      photos.forEach((photo,index) => { photo.hidden = index !== next; });
+      gallery.querySelector('[aria-live]').textContent = photos[next].alt;
+    });
+  }
+
+  function detailPath(kind, slug) {
+    const name = site === 'workwise' && slug === 'chinachem-tower' ? 'work-wise-hong-kong-2' : slug;
+    const path = kind + '/' + name + '.html';
+    return pages.some(item => item.path === path) ? path : null;
+  }
+
+  // Older bookmarks retain the existing renderer when the source page wasn't captured.
+  if (!root.dataset.siteRoot) {
+    const kinds = { 'post.html': params.get('type') === 'blog' ? 'blog' : 'news',
+      'blog-post.html': 'blog', 'location.html': 'location', 'career.html': 'career' };
+    const path = detailPath(kinds[page], params.get('slug'));
+    if (path) location.replace(local(path) + location.hash);
+    return;
+  }
+
+  function cityUrl(city, service) {
+    const key = slugify(city);
+    const captured = pages.find(item => item.city === key);
+    const url = new URL(captured ? captured.path : 'locations.html', base);
+    if (key) url.searchParams.set('ceo_loc', key);
+    if (service) url.searchParams.set('service', service);
+    return url.href;
+  }
+  const requestedCity = params.get('city') || params.get('ceo_loc');
+  if (page === 'locations.html' && site === 'ceosuite' && pages.some(item => item.city && item.city === slugify(requestedCity))) {
+    location.replace(cityUrl(requestedCity, params.get('service') || params.get('ceo_svc')));
+    return;
+  }
+
+  function search(form) {
+    let results = form.nextElementSibling;
+    if (!results?.classList.contains('brand-search-results')) {
+      results = document.createElement('div');
+      results.className = 'brand-search-results';
+      results.setAttribute('aria-live', 'polite');
+      form.after(results);
+    }
+    const term = form.elements.s.value.trim().toLowerCase();
+    const found = pages.filter(p => !p.city && term && (p.title + ' ' + p.path).toLowerCase().includes(term));
+    results.replaceChildren();
+    results.textContent = found.length ? '' : term ? 'No matching pages.' : 'Enter a search term.';
+    for (const item of found.slice(0, 25)) {
+      const anchor = document.createElement('a');
+      anchor.href = local(item.path); anchor.textContent = item.title;
+      results.append(anchor);
+    }
+  }
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (form.matches('.search-form') && form.elements.s) {
+      stop(event); search(form);
+    } else if (form.matches('.js-banner-location-filter-form')) {
+      stop(event);
+      location.assign(cityUrl(form.elements.ceo_loc.value, new FormData(form).get('ceo_svc')));
+    }
+  }, true);
+
+  function serviceKey(value) {
+    try { return slugify(decodeURIComponent(value || '')); } catch { return ''; }
+  }
+  function filterLocations() {
+    const listing = document.querySelector('.ceo-location-list');
+    if (!listing) return;
+    const service = params.get('service') || params.get('ceo_svc');
+    const city = params.get('ceo_loc') || pages.find(item => item.path === 'location-listing/'+page)?.city;
+    const expressions = { 'private-offices': /private/i, 'virtual-offices': /virtual/i, coworking: /cowork|dedicated|day pass/i,
+      meetings: /meeting/i, 'meetings-events': /meeting/i };
+    const pattern = expressions[serviceKey(service)];
+    for (const [name, value, all] of [['location', city, 'All locations'], ['service', service, 'All services']]) {
+      const dropdown = listing.querySelector('input[name="'+name+'"]')?.closest('.custom-dropdown');
+      const first = dropdown?.querySelector('li[data-slug]');
+      if (!first) continue;
+      const reset = document.createElement('li');
+      reset.dataset.slug = '';
+      if (name === 'location') reset.dataset.parentId = '';
+      reset.textContent = all;
+      first.parentElement.prepend(reset);
+      for (const option of dropdown.querySelectorAll('li[data-slug]')) {
+        const active = option.getAttribute('aria-disabled') !== 'true' && serviceKey(option.dataset.slug) === serviceKey(value);
+        option.classList.toggle('active',active);
+        if (active) dropdown.querySelector('.selected-text').textContent = option.textContent.trim();
+      }
+    }
+    window.ceoLocationListSettings.themeUrl = local('../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite');
+    const products = [];
+    window.ceoLocationProductCache = {};
+    for (const checkbox of listing.querySelectorAll('input[data-product-permalink]')) {
+      const permalink = new URL(checkbox.dataset.productPermalink,location.href).href;
+      const title = checkbox.dataset.productTitle;
+      const office = window.CEO_LOCATIONS.find(o => permalink.endsWith('/'+o.slug+'.html') || o.name===title);
+      const image = new URL(checkbox.dataset.productImage,location.href).href;
+      const coords = office?.map?.match(/!2d(-?[\d.]+)!3d(-?[\d.]+)/);
+      const product = {title, image, permalink, address:office?.address, phone:office?.phone, lat:coords?.[2], lng:coords?.[1],
+        workspace:(office?.prices || []).map(row=>({type:row.service,information:row.price}))};
+      window.ceoLocationProductCache[checkbox.dataset.productId] = product;
+      const card = checkbox.closest('[class*="2xl:flex-row"]');
+      card.hidden = Boolean(pattern && office && !office.prices.some(price => pattern.test(price.service)));
+      if (!card.hidden) products.push(product);
+    }
+    listing.querySelector('.js-location-showing').textContent = 'Showing '+products.length+' location'+(products.length===1?'':'s');
+    window.ceoSuiteUpdateLocationMapProducts?.(products);
+  }
+  document.addEventListener('DOMContentLoaded',filterLocations);
+
+  const region = document.querySelector('.ceo-location-near-you');
+  function localOffices(option) {
+    const country = slugify(option.dataset.value);
+    const offices = window.CEO_LOCATIONS.filter(o => [o.country, o.city].some(x => slugify(x) === country));
+    if (!offices.length) return;
+    const sample = region.querySelector('a[data-location]');
+    for (const grid of region.querySelectorAll('.location-near-you-grid, .swiper-wrapper')) {
+      const first = grid.firstElementChild;
+      if (!first || !sample) continue;
+      grid.replaceChildren(...offices.map(office => {
+        const item = first.cloneNode(true);
+        const a = item.matches('a') ? item : item.querySelector('a');
+        if (!a) return item;
+        a.href = local(detailPath('location',office.slug) || 'location.html?slug='+encodeURIComponent(office.slug));
+        a.dataset.location = country;
+        a.lastElementChild.textContent = office.name;
+        a.firstElementChild.textContent = office.city;
+        const img = a.querySelector('img');
+        img.removeAttribute('data-lazy-src'); img.removeAttribute('srcset');
+        img.src = local(office.cover); img.alt = office.name;
+        return item;
+      }));
+      grid.closest('.swiper')?.swiper?.update();
+    }
+    const label = region.querySelector('.custom-dropdown .selected-text');
+    if (label) label.textContent = option.textContent.trim();
+  }
+  function restoreRegion() {
+    const value = new URLSearchParams(location.search).get('loc_filter');
+    const option = [...(region?.querySelectorAll('li[data-value]') || [])].find(el=>el.dataset.value===value);
+    if (option) localOffices(option);
+  }
+  document.addEventListener('DOMContentLoaded',restoreRegion);
+  document.addEventListener('click', event => {
+    const solution = event.target.closest('[data-solution-choice]');
+    if (solution) {
+      const panel = [...document.querySelectorAll('.service-tab-content')].find(el=>el.dataset.id===solution.dataset.tab);
+      if (panel) requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}));
+    }
+    const city = event.target.closest('.ceo-location-list li[data-parent-id]:not([aria-disabled="true"])');
+    if (city) { stop(event); location.assign(cityUrl(city.dataset.slug, params.get('service') || params.get('ceo_svc'))); return; }
+    const option = event.target.closest('.ceo-location-near-you li[data-value]');
+    if (option) {
+      stop(event);
+      const url = new URL(location.href);
+      url.searchParams.set('loc_filter',option.dataset.value);
+      location.assign(url);
+      return;
+    }
+    const service = event.target.closest('.ceo-location-list li[data-slug]:not([data-parent-id])');
+    if (service) {
+      stop(event);
+      const city = params.get('ceo_loc') || pages.find(item => item.path === 'location-listing/'+page)?.city;
+      location.assign(cityUrl(city, service.dataset.slug));
+    }
+    const room = event.target.closest('[data-enquire-room]');
+    if (room) {
+      stop(event);
+      const enquiry = document.getElementById('enquiry');
+      const title = room.closest('.js-room-list-item')?.innerText || '';
+      const office = (window.CEO_LOCATIONS || []).find(o=>title.toLowerCase().includes(o.name.toLowerCase()));
+      if (office && enquiry?.elements.location) enquiry.elements.location.value=office.name;
+      if (enquiry?.elements.message) enquiry.elements.message.value=title.trim().split('\n')[0];
+      enquiry?.scrollIntoView({behavior:'smooth'}); enquiry?.querySelector('select,input')?.focus({preventScroll:true});
+    }
+  }, true);
+
+  function articleList() {
+    const form = document.querySelector('main form:has(input[name="blog_search"],input[name="news_search"])');
+    if (!form) return;
+    const data = window.CEO_BLOG || window.CEO_NEWS || window.WW_BLOGS;
+    const card = document.querySelector('main a.group:has(h6)');
+    if (!card || !data) return;
+    const grid = card.parentElement, sample = card.cloneNode(true);
+    const oldPager = document.querySelector('main .custom-pagination');
+    const pager = document.createElement('nav'); pager.className = 'brand-pagination';
+    pager.setAttribute('aria-label','Article pages');
+    if (oldPager) oldPager.replaceWith(pager); else grid.after(pager);
+    let current = 1;
+    const kind = window.CEO_NEWS ? 'news' : 'blog';
+    const sourceCards = new Map([...grid.querySelectorAll('a.group')].map(a=>[new URL(a.href).pathname.split('/').pop().replace(/\.html$/,''),a.cloneNode(true)]));
+    const sourceOrder = [...grid.querySelectorAll('a.group')].map(a=>new URL(a.href).pathname.split('/').filter(Boolean).pop().replace(/\.html$/,''));
+    const rank = slug => sourceOrder.includes(slug) ? sourceOrder.indexOf(slug) : sourceOrder.length;
+    const categoryOptions = [...form.querySelectorAll('[name="selected_category"]')];
+    const available = new Set(pages.flatMap(p=>p.categories || []));
+    for (const input of categoryOptions) {
+      if (!available.has(input.value) && input.value !== 'all') input.closest('label')?.setAttribute('hidden','');
+    }
+    function draw() {
+      const query = new FormData(form);
+      const term = String(query.get(kind+'_search') || '').trim().toLowerCase();
+      const category = query.get('selected_category');
+      const list = data.filter(post => (post.title+' '+post.excerpt).toLowerCase().includes(term) &&
+        (!category || category === 'all' || pages.find(p=>p.path===kind+'/'+post.slug+'.html')?.categories?.includes(category)));
+      const sort = query.get(kind+'_sorting') || 'newest-to-oldest';
+      list.sort((a,b) => sort === 'a-to-z' ? a.title.localeCompare(b.title) : sort === 'z-to-a' ? b.title.localeCompare(a.title) :
+        sort === 'oldest-to-newest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date) || rank(a.slug)-rank(b.slug));
+      const count = Math.ceil(list.length/9);
+      current = Math.max(1,Math.min(current,count));
+      const cards = list.slice((current-1)*9,current*9).map(post => {
+        if (sourceCards.has(post.slug)) return sourceCards.get(post.slug).cloneNode(true);
+        const copy = sample.cloneNode(true);
+        copy.href = local(detailPath(kind,post.slug) || (site==='workwise'?'blog-post.html?slug=':'post.html?type='+kind+'&slug=')+encodeURIComponent(post.slug));
+        const img = copy.querySelector('img'); img.removeAttribute('data-lazy-srcset'); img.removeAttribute('srcset');
+        img.removeAttribute('data-lazy-src'); img.src = local(post.image); img.alt = post.title;
+        copy.querySelector('h6').textContent = post.title;
+        copy.querySelector('p').textContent = post.date.split('-').reverse().join('/');
+        const description = copy.querySelector('h6 + div');
+        if (description) description.textContent = post.excerpt || '';
+        return copy;
+      });
+      grid.replaceChildren(...cards);
+      if (!cards.length) grid.textContent = 'No matching articles.';
+      pager.replaceChildren();
+      if (count < 2) return;
+      for (let i=1;i<=count;i++) {
+        const button = document.createElement('button');
+        button.type='button'; button.textContent=String(i); button.setAttribute('aria-label','Page '+i);
+        if (i===current) button.setAttribute('aria-current','page');
+        button.onclick=()=>{ current=i; draw(); grid.scrollIntoView({block:'start'}); };
+        pager.append(button);
+      }
+    }
+    form.addEventListener('submit', e=>{stop(e);current=1;draw();},true);
+    form.addEventListener('change', ()=>{current=1;draw();});
+    form.querySelector('input[type="text"]')?.addEventListener('input',()=>{current=1;draw();});
+    draw();
+  }
+  articleList();
+
+  function bookingSteps() {
+    const first = document.getElementById('booking-step1');
+    const form = document.querySelector('#booking-step3 [data-contact-form]');
+    if (!first || !form) return;
+    const second = document.getElementById('booking-step2');
+    const panels = [first,second,document.getElementById('booking-step3')];
+    let step = 1;
+    function choose(name, value) {
+      const select = form.elements.namedItem(name);
+      if (select.tagName==='SELECT' && ![...select.options].some(o=>o.value===value)) select.add(new Option(value,value));
+      select.value = value;
+    }
+    function selected(name) { return first.querySelector('input[name="'+name+'"]:checked')?.value || ''; }
+    function refresh() {
+      const values = {space:selected('space-type'),location:selected('location'),
+        date:second.querySelector('[name=date]').value,time:second.querySelector('[name=time]').value,
+        duration:second.querySelector('[name=duration]').value};
+      const next = first.querySelector('.booking-step-next-btn');
+      next.disabled = !values.space || !values.location;
+      next.style.pointerEvents = next.disabled ? 'none' : 'auto';
+      next.style.opacity = next.disabled ? '.55' : '1';
+      for (const [key, id] of Object.entries({space:'sumSpace',location:'sumLoc',date:'sumDate',duration:'sumDur'})) {
+        const cell=document.getElementById(id);
+        if (cell) cell.textContent=values[key] || 'Not selected';
+      }
+      for (const [key,value] of Object.entries(values)) {
+        if (value) choose(key,value);
+        form.elements.namedItem(key).closest('label').hidden=true;
+      }
+      return values;
+    }
+    for (const name of ['space','location']) {
+      const value=params.get(name);
+      if (!value) continue;
+      const input=[...first.querySelectorAll('input[name="'+(name==='space'?'space-type':'location')+'"]')]
+        .find(el=>slugify(el.value).includes(slugify(value)) || slugify(value).includes(slugify(el.value)));
+      if (input) input.checked=true;
+    }
+    function go(target) {
+      const values=refresh();
+      if (target>1 && (!values.space || !values.location)) { Contact.toast('Choose a space and location.'); return; }
+      if (target>2 && !values.date) { second.querySelector('[name=date]').reportValidity(); return; }
+      step=target;
+      panels.forEach((panel,i)=>{panel.classList.toggle('active',i+1===step);panel.hidden=i+1!==step;});
+      document.querySelectorAll('button[data-step]:not(.booking-step-next-btn,.booking-step-prev-btn)').forEach(button=>{
+        button.classList.toggle('active',Number(button.dataset.step)===step);
+      });
+    }
+    second.querySelector('[name=date]').required=true;
+    first.addEventListener('change',refresh); second.addEventListener('change',refresh);
+    document.addEventListener('click',event=>{
+      const button=event.target.closest('button[data-step],[data-wizard-next],[data-wizard-back]');
+      if (!button) return;
+      stop(event);
+      go(button.matches('.booking-step-next-btn,[data-wizard-next]')?step+1:button.hasAttribute('data-wizard-back')?step-1:Number(button.dataset.step));
+    },true);
+    go(1);
+  }
+  bookingSteps();
+})();

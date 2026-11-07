@@ -1,0 +1,29 @@
+/* Enquiry controls shared by the recovered themes and the static contact engine. */
+html[data-site="ceosuite"] { --enquiry-color: #810d10; }
+html[data-site="workwise"] { --enquiry-color: #29246a; }
+.booking-enquiry { max-width: 840px; padding: 52px 24px; margin: auto; }
+.booking-enquiry h2 { font-size: clamp(26px, 4vw, 42px); margin-bottom: 24px; }
+.form-card[data-contact-form] { background: #fff; color: #222; border-radius: 12px; padding: clamp(16px, 3vw, 36px); }
+.form-card .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form-card .field { display: grid; align-content: start; gap: 6px; font: inherit; font-size: 15px; }
+.form-card .field.full { grid-column: 1/-1; }
+.form-card [hidden], .booking-step-content[hidden], .ceo-location-list [hidden] { display: none !important; }
+.form-card .field em { color: var(--enquiry-color); }
+.form-card :is(input, select, textarea) { min-width: 0; width: 100%; border: 1px solid #bababa; background: white;
+  color: #222; padding: 10px 12px; border-radius: 6px; font: inherit; }
+.form-card textarea { min-height: 82px; }
+.form-card .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
+.form-card [data-channel], .enquiry-action { display: inline-block; cursor: pointer; border-radius: 30px; padding: 11px 20px;
+  background: var(--enquiry-color); color: white; border: 1px solid var(--enquiry-color); font-weight: 600; }
+.form-card [data-channel="email"] { background: white; color: var(--enquiry-color); }
+.form-card .form-hint { font-size: 13px; line-height: 1.5; }
+.contact-toast { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); z-index: 99999;
+  width: max-content; max-width: 92vw; padding: 12px 18px; background: #242424; color: white; border-radius: 8px;
+  opacity: 0; pointer-events: none; }
+.contact-toast.is-visible { opacity: 1; }
+.brand-search-results { background: white; color: #222; padding: 16px; max-height: 45vh; overflow: auto; position: relative; z-index: 2; }
+.brand-search-results a { display: block; padding: 8px; text-decoration: underline; }
+.brand-pagination { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 32px 0; }
+.brand-pagination button { padding: 4px 10px; }
+.brand-pagination [aria-current] { background: var(--enquiry-color); color: white; border-radius: 20px; }
+@media (max-width: 600px) { .form-card .form-grid { grid-template-columns: 1fr; } }

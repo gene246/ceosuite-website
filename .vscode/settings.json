@@ -1,0 +1,8 @@
+{
+  "liveServer.settings.root": "/",
+  "liveServer.settings.host": "127.0.0.1",
+  "liveServer.settings.ignoreFiles": [
+    "**/.git/**", "**/node_modules/**", "**/reports/**", "**/mirror/**",
+    "**/dist/**", "**/dist-reference/**", "**/.playwright-mcp/**"
+  ]
+}

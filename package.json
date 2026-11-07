@@ -1,0 +1,21 @@
+{
+  "name": "ceosuite-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One static workspace website with CEO SUITE and Work Wise sections, built with HTML, CSS and JavaScript.",
+  "type": "module",
+  "scripts": {
+    "env": "node scripts/env.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "recover": "node scripts/recover.mjs",
+    "check:mirror": "node scripts/check-mirror.mjs",
+    "localize:mirror": "node scripts/localize-mirror.mjs",
+    "build:mirror": "node scripts/build-mirror.mjs",
+    "test:recovery": "node --test scripts/mirror.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

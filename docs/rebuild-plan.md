@@ -1,0 +1,44 @@
+# Rebuild from the recovered brand sites
+
+## Project-root Live Server verification
+
+The root opens CEO SUITE. The shared header links to both sections from every public page, including the legacy and error templates. The VS Code Live Server extension backend served all 166 pages at 320, 390, 768, 1024 and 1440 pixels. All 830 renders passed the viewport, visible brand navigation and browser error checks. The HTTP audit covers the entry point as well as the brand pages. Its results are in `reports/rebuild/live-server-links.json`.
+
+The interactive checks covered brand switching, mobile menus, office search and the Work Wise booking enquiry. Live-reload WebSocket connections were also verified in landscape and widescreen layouts. The local raw reference downloads and private configuration are excluded from the initial Git snapshot.
+
+## Wireframe redesign and full comparison
+
+Use the two concept boards in `wireframes/` to restyle the English sites. Keep the source copy, regional inventory, legacy routes and local enquiry behaviour. Generate shared template changes through the importer so a recovery refresh can reproduce the redesign.
+
+- [x] Identify the 159 source-to-rebuild routes and render the reference at 390 and 1440 pixels.
+- [x] Adapt the home, directory, detail, solutions and enquiry layouts for each brand.
+- [x] Compare all rebuilt pages at both widths, check link destinations, fix regressions and package the result.
+
+### Wireframe verification
+
+All 159 paired routes rendered at 390 × 844 and 1440 × 900. The final rebuild had zero navigation errors, page-level horizontal overflow, uncaught browser errors or local HTTP errors in those runs. All 11,461 local anchor occurrences resolved, including fragment targets. The seven additional legacy and error templates opened at both widths. The comparison uses the recovered English staging pages as its baseline.
+
+The paired measurements are in `reports/rebuild/layout-comparison.json`. The per-page destination differences are in `reports/rebuild/link-comparison.json`. The interior contact sheets in the same directory cover the location lists, location details, solutions and enquiry pages for both brands. Desktop and mobile checks included the region finder, mobile menus, photo controls, solution selection, office section navigation and Work Wise booking handoff. Hosted map imagery and external destinations require network access. The checks did not send enquiries or make bookings.
+
+## Purpose and existing system
+The existing plain HTML rebuild has working enquiry templates and simplified page layouts. The Singapore and Hong Kong captures contain the original responsive templates, theme styles, motion, media and localized content. The normal brand URLs and static build must expose the restored layouts.
+
+## Constraints and decisions
+Use the two English staging sites as the design sources. Keep browser-delivered assets local. Integrate the existing contact engine for enquiries that otherwise require WordPress or WooCommerce. Preserve deep links, source snapshots and the separate reference export.
+
+## Milestones and progress
+- [x] Inventory page families, existing enquiry forms, route parameters and recovery files.
+- [x] Import editable HTML and theme assets into the existing brand directories and connect local routes.
+- [x] Adapt search, location browsing, article listings and enquiry flows for static hosting.
+- [x] Check desktop/mobile layouts against the captures and test built output independently.
+
+## Risks and validation
+Some source routes redirect to other locales. Source AJAX, payment and form endpoints require replacements in a static site. Check representative interior pages as well as homepages, verify every local generated dependency, and exercise both brands' menus and forms.
+
+## Results
+
+The importer produced 130 CEO SUITE pages and 29 Work Wise pages. The office directory combines 25 recovered cards. The original English listing points to two career descriptions outside the capture, so those links still open the source. The production site and other captured locales remain available in the reference archive.
+
+Checked homepage heading placement and representative interior banners at 390px and 1440px, both mobile menus, site search, office filtering and comparison, article search and pagination, legacy office links and a three-step Work Wise enquiry. The Work Wise tour banner matches at both widths. Its adapted mobile enquiry form is taller than the source form.
+
+The local reference scan covered 44,273 HTML and stylesheet references. The independent static-host browser check found a dynamically loaded missing map icon. That original SVG is now included with the theme assets and all 22 rendered map markers loaded in the directory retest. Maps and third-party embeds can require internet access. Both brands' public contact destinations still need configuration before enquiries can be handed off.

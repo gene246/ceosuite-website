@@ -1,0 +1,160 @@
+@font-face{font-family:Inter;src:url("../fonts/Inter-Latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+.brand-switcher {display:flex;align-items:stretch;gap:18px;padding:0 max(5%,calc((100% - 1420px)/2));background:#f4f1ed;color:#352d2f;border-bottom:1px solid #dcd5ce}
+.brand-switcher a {display:inline-flex;align-items:center;min-height:32px;font:550 12px/1.3 Inter,Arial,sans-serif;text-decoration:none;color:inherit}
+.brand-switcher a[aria-current] {box-shadow:inset 0 -2px currentColor}
+.brand-switcher a:hover {text-decoration:underline}
+@font-face{font-family:"Playfair Display";src:url("../fonts/PlayfairDisplay-Latin.woff2") format("woff2");font-weight:400 900;font-display:swap}
+
+html[data-site] {
+  --ink:#301d20; --brand:#690e22; --brand-dark:#470b17; --paper:#fcf9f4; --wash:#f1eae1; --line:#dcd1c5;
+  --display:"Playfair Display",Georgia,serif; --ui:Inter,Arial,sans-serif; --enquiry-color:var(--brand);
+  scroll-padding-top:5rem;
+}
+html[data-site="workwise"] {
+  --ink:#10273e; --brand:#102e4f; --brand-dark:#0d243b; --paper:#fafcfe; --wash:#e7eff5; --line:#cbd6df;
+}
+html[data-site] body,html[data-site] .font-primary,html[data-site] .font-tertiary {font-family:var(--ui)}
+html[data-site] body {color:var(--ink);background:var(--paper)}
+html[data-site] main :is(h1,h2,h3,h4,.heading1,.heading2,.heading3,.heading4) {font-family:var(--display);letter-spacing:-.035em;line-height:1.12;font-weight:500}
+html[data-site] main :is(h5,h6) {letter-spacing:-.02em}
+html[data-site] main :is(.text-eyebrow,.text-label) {letter-spacing:.065em}
+html[data-site] :focus-visible {outline:3px solid #ab721b;outline-offset:3px}
+html[data-site] header.custom-header {background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+html[data-site] header.custom-header .transparent-logo {display:none!important}
+html[data-site] header.custom-header .default-logo {display:block!important}
+html[data-site] header.custom-header :is(.desktop-menu,.tab-menu) {color:var(--ink)}
+html[data-site] header.custom-header nav>ul>li>a {color:var(--ink);font-family:var(--ui);font-weight:550}
+html[data-site] header.custom-header :is(.header-menu-btn,.header-search-btn,.language-button) {color:var(--ink)}
+html[data-site] :is(.bg-beige,.bg-white-smoke,.bg-ghost-white1) {background-color:var(--wash)}
+html[data-site] :is(.bg-red,.bg-turquoise,.brand-pagination [aria-current]) {background-color:var(--brand)}
+html[data-site] .text-turquoise {color:var(--brand)}
+html[data-site] main .scroll-up {opacity:1!important;transform:none!important}
+html[data-site] .concept-kicker {font:600 .71rem/1.5 var(--ui);letter-spacing:.17em;text-transform:uppercase}
+.concept-hero {position:relative;isolation:isolate;min-height:clamp(510px,42vw,680px);display:grid;align-items:center;overflow:hidden;background:var(--wash)}
+.concept-photos,.concept-photos img,.concept-hero::after {position:absolute;inset:0;width:100%;height:100%}
+.concept-photos {z-index:-2}
+.concept-photos img {object-fit:cover;object-position:62% 53%}
+.concept-photos img[hidden] {display:none}
+.concept-hero::after {content:"";z-index:-1;background:linear-gradient(90deg,#f6efe6 0%,#f6efe6fa 27%,#f6efe6db 42%,#efdec158 62%,transparent 79%)}
+.concept-intro {width:min(88%,1480px);margin:0 auto;padding:70px 0 90px;color:var(--brand-dark)}
+.concept-intro .concept-kicker {margin:0 0 20px}
+html[data-site] main .concept-intro h1 {font:500 clamp(3.5rem,5.1vw,5.7rem)/1.015 var(--display);letter-spacing:-.062em;max-width:12ch;text-wrap:balance;margin:0}
+.concept-deck {font:400 clamp(.98rem,1.25vw,1.15rem)/1.55 var(--ui);max-width:35ch;margin:22px 0;color:var(--ink)}
+.concept-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:27px}
+.concept-actions a,.concept-finder button,.enquiry-action,.form-card [data-channel] {border-radius:3px}
+.concept-actions a,.concept-finder button {display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:13px 20px;font:600 .86rem/1.3 var(--ui);background:var(--brand);border:1px solid var(--brand);color:white;text-decoration:none}
+.concept-actions a:first-child::after {content:"→";font-size:1.12em}
+.concept-actions a+a {background:transparent;color:inherit;border-color:currentColor}
+.concept-actions a:hover,.concept-finder button:hover {background:var(--brand-dark);color:white}
+.concept-gallery {position:absolute;bottom:26px;right:6%;display:flex;align-items:center;color:#fff;background:#162128d9;backdrop-filter:blur(8px);padding:4px 6px 4px 12px;border-radius:3px}
+.concept-gallery span {font:500 .71rem/1.35 var(--ui);margin-right:12px}
+.concept-gallery button {width:34px;height:34px;border-left:1px solid #ffffff42;background:none;color:white}
+.concept-finder {position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr 1fr auto;gap:20px;align-items:end;width:min(88%,1400px);margin:-19px auto 0;padding:24px 32px;background:var(--paper);box-shadow:0 9px 28px #43231d16;border:1px solid var(--line);border-radius:4px}
+html[data-site] .concept-finder h2 {align-self:center;font-family:var(--display);font-size:clamp(1.15rem,1.55vw,1.8rem);color:var(--ink)}
+.concept-finder label {display:grid;gap:5px;font:600 .72rem/1.4 var(--ui);color:var(--ink)}
+.concept-finder select {width:100%;min-width:0;border:1px solid var(--line);background:white;color:var(--ink);padding:9px 10px;border-radius:2px;font:400 .9rem/1.5 var(--ui)}
+.concept-finder button {min-height:40px}
+[data-site="workwise"] .concept-hero {background:var(--brand-dark)}
+[data-site="workwise"] .concept-hero::after,.concept-contact-banner::after {background:linear-gradient(90deg,#091f36f2 0%,#102e4fd9 32%,#102e4f55 62%,transparent 90%)}
+[data-site="workwise"] .concept-intro,[data-site="workwise"] .concept-deck {color:white}
+[data-site="workwise"] .concept-actions a:first-child {color:var(--brand);background:white;border-color:white}
+.concept-contact-banner {position:relative;isolation:isolate;min-height:260px;display:grid;align-items:center;background:var(--brand);color:white}
+.concept-contact-banner img,.concept-contact-banner::after {position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-1;content:""}
+.concept-contact-banner::after {z-index:-1}
+[data-site="ceosuite"] .concept-contact-banner::after {background:linear-gradient(100deg,#380c17ed,#471822aa 42%,transparent 87%)}
+.concept-contact-banner>div {width:88%;margin:auto}
+.concept-contact-banner h1 {font-size:clamp(2.8rem,5vw,5rem);margin-top:.5rem}
+.concept-section-nav {display:flex;gap:clamp(18px,4vw,65px);padding:0 6%;border-block:1px solid var(--line);background:var(--paper);overflow-x:auto;scrollbar-width:thin}
+.concept-section-nav a {padding:19px 0;white-space:nowrap;color:var(--ink);font:550 .87rem var(--ui);text-decoration:none}
+.concept-section-nav a:hover {color:var(--brand);box-shadow:inset 0 -2px var(--brand)}
+html[data-site] main :is(.ceo-premium-workspace,.wise-service-spaces-card-v3,.ceo-text-and-image,.wise-space-listing,.wise-available-locations-card) {background:var(--paper)}
+.ceo-premium-workspace a.group {display:block;background:white;border:1px solid var(--line);border-radius:4px}
+.ceo-premium-workspace a.group>div.absolute {position:static;padding:18px 16px}
+.ceo-premium-workspace a.group>div:first-child img {aspect-ratio:1.45;mix-blend-mode:normal}
+.ceo-premium-workspace a.group :is(h6,button) {color:var(--ink)}
+.ceo-premium-workspace a.group h6,.wise-service-spaces-card-v3 h6 {font-family:var(--display);font-weight:550}
+html[data-site] .ceo-location-list .js-location-results>div {box-shadow:none;border-radius:3px;border-bottom:1px solid var(--line)}
+html[data-site] .form-card[data-contact-form] {border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 22px #18283b09}
+html[data-site] .form-card :is(input,select,textarea) {border-color:var(--line);border-radius:2px}
+html[data-site] .form-grid>* {min-width:0}
+html[data-site] footer {border-top:1px solid var(--line)}
+html[data-site] header.custom-header {position:sticky!important;top:0}
+html[data-site] header.custom-header nav>ul>.header-booknow-btn>a,
+html[data-site] a.bg-turquoise, html[data-site] button.bg-turquoise {color:white;background-color:var(--brand);border-radius:3px}
+html[data-site] .bg-turquoise img[src*="right-arrow"] {filter:brightness(0) invert(1)}
+html[data-site] .fix-buttons {bottom:18px}
+html[data-site] .desktop-menu :is(nav>ul>li>a,.header-search-btn img,.language-button) {filter:none}
+html[data-site] main :is(.heading5-small,.wise-available-locations-card h6,.wise-space-listing h6) {font-family:var(--display)}
+html[data-site] main .concept-table {max-width:100%;overflow:auto;margin:1.4em 0}
+html[data-site="workwise"] :is(.bg-blue,.bg-navy) {background-color:var(--brand-dark)}
+html[data-site="workwise"] .text-blue {color:var(--ink)}
+html[data-site="workwise"] :is(a,button).bg-turquoise {color:white}
+html[data-site="workwise"] .wise-common-banner>.grid {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;background:var(--brand-dark)}
+html[data-site="workwise"] .wise-common-banner>.grid>div:last-child {position:absolute;inset:0;z-index:-2}
+html[data-site="workwise"] .wise-common-banner>.grid::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c263eef,#102d49c9 38%,#102d4933 77%);z-index:-1}
+html[data-site="workwise"] .wise-common-banner .bg-blue {background:transparent;padding:0 6%}
+html[data-site="workwise"] .wise-common-banner .bg-blue>div {min-height:clamp(280px,27vw,420px);height:auto;max-width:36rem;padding:40px 0}
+html[data-site="workwise"] .wise-common-banner .display2 {font:500 clamp(2.4rem,4.4vw,4.8rem)/1.05 var(--display);letter-spacing:-.045em}
+html[data-site="workwise"] .wise-common-banner .display2 :is(code,span) {font:inherit;color:inherit}
+html[data-site="workwise"] .wise-common-banner .scroll-up {line-height:1.55}
+html[data-page="get-in-touch"] .wise-book-a-tour-form .grid.lg\:grid-cols-2 {align-items:start;gap:clamp(24px,4vw,64px)}
+html[data-page="get-in-touch"] .wise-book-a-tour-form .grid.lg\:grid-cols-2>div:last-child {grid-row:1;padding-left:0}
+@media(min-width:1024px) {
+  html[data-page="get-in-touch"] .wise-book-a-tour-form .grid.lg\:grid-cols-2>div:first-child {grid-column:2}
+}
+html[data-site] .concept-table table {width:100%;height:auto!important;border-collapse:collapse}
+html[data-site] .concept-table :is(td,th) {min-width:8em;width:auto!important;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);padding:.55em .8em;vertical-align:top}
+html[data-page^="news/"] main [style*="width:"],html[data-page^="blog/"] main [style*="width:"] {max-width:100%;box-sizing:border-box}
+html[data-page^="news/"] main img {max-width:100%;height:auto}
+html[data-page^="news/"] main p,html[data-page^="blog/"] main p {overflow-wrap:anywhere}
+html[data-site] .ceo-faq :is(h4,p),html[data-site] .ceo-faq :is(button,li) {overflow-wrap:break-word}
+html[data-site] [data-directory-rows],html[data-site] [data-space-rows] {display:grid;grid-template-columns:1fr;gap:0;max-width:1040px;margin-inline:auto}
+html[data-site] [data-directory-row],html[data-site] [data-space-rows]>div {max-width:none;margin:0;padding:16px 0;background:none;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
+html[data-site] [data-directory-row]>div {display:grid;grid-template-columns:minmax(160px,32%) 1fr;align-items:center;max-width:none;gap:clamp(18px,3.5vw,48px);border-radius:0;background:none}
+html[data-site] [data-directory-row]>div>div:first-child {background:none}
+html[data-site] [data-directory-row]>div>div:first-child img {aspect-ratio:1.85;width:100%;height:auto;object-fit:cover;mix-blend-mode:normal;border-radius:3px}
+html[data-site] [data-directory-copy] {position:static;padding:0}
+html[data-site] [data-directory-copy] :is(h6,.text-white) {color:var(--ink)}
+html[data-site] [data-space-rows]>div>div>div:first-child {display:grid;grid-template-columns:minmax(180px,32%) 1fr;gap:clamp(14px,3vw,38px);align-items:center}
+html[data-site] [data-space-rows]>div>div>div:first-child>div:nth-child(2) {padding:0}
+html[data-site] [data-space-rows]>div>div>div:last-child {justify-content:flex-end;margin:0;padding:8px 0}
+html[data-site] .ceo-location-list .js-location-results>div {background:var(--paper)}
+html[data-site] .ceo-location-list .js-location-results>div>div:first-child img {border-radius:3px}
+html[data-site] [data-solution-index] {display:block;max-width:960px;padding:0;margin:28px auto 0}
+html[data-site] [data-solution-index] .tab-container {background:none;border-radius:0;padding:0}
+html[data-site] [data-solution-index] .tab-container>div {display:grid;grid-template-columns:1fr}
+html[data-site] [data-solution-choice] {display:grid;grid-template-columns:clamp(90px,17vw,190px) 1fr auto;gap:clamp(12px,3vw,32px);align-items:center;width:100%;text-align:left;margin:0;padding:12px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink)}
+html[data-site] [data-solution-choice]:is(.active,:hover) {color:var(--brand);background:var(--wash)}
+html[data-site] [data-solution-choice]>img {width:100%;height:auto;aspect-ratio:1.9;object-fit:cover;border-radius:2px;filter:none!important}
+html[data-site] [data-solution-choice] strong {font:500 clamp(1.12rem,2vw,1.6rem)/1.2 var(--display)}
+html[data-site] [data-solution-choice] small {display:block;font-size:.86rem;line-height:1.4;margin-top:5px}
+html[data-page="office-services"] .office-tabs-mobile-nav {display:none}
+@media(max-width:640px) {
+  html[data-site] [data-directory-row]>div {grid-template-columns:38% 1fr;gap:12px}
+  html[data-site] [data-directory-row] [data-directory-copy] div {margin-top:5px}
+  html[data-site] [data-space-rows]>div>div>div:first-child {grid-template-columns:1fr}
+  html[data-site] [data-space-rows]>div>div>div:last-child {justify-content:flex-start}
+}
+@media(max-width:900px) {
+  .concept-finder {grid-template-columns:1fr 1fr auto;gap:12px;padding:18px 22px}
+  .concept-finder h2 {grid-column:1/-1}
+}
+@media(max-width:640px) {
+  .concept-hero {min-height:0;display:flex;flex-direction:column;align-items:stretch}
+  .concept-photos {position:relative;height:clamp(190px,55vw,290px);order:2;z-index:0}
+  .concept-hero::after {display:none}
+  .concept-intro {padding:35px 0 29px}
+  html[data-site] main .concept-intro h1 {font-size:clamp(2.8rem,10.2vw,4rem);max-width:17ch}
+  .concept-intro .concept-kicker {margin-bottom:14px;letter-spacing:.12em;font-size:.65rem}
+  .concept-deck {font-size:.95rem;margin:14px 0;max-width:39ch}
+  .concept-actions {margin-top:19px}
+  .concept-actions a {padding:11px 14px}
+  .concept-gallery {z-index:2;right:4%;bottom:12px}
+  .concept-finder {width:92%;margin:12px auto 0;grid-template-columns:1fr 1fr;padding:15px;gap:9px}
+  .concept-finder select {font-size:.83rem;padding:9px 3px}
+  .concept-finder button {grid-column:1/-1}
+  .concept-gallery button {width:38px;height:38px}
+  .concept-section-nav {gap:20px}
+  .concept-section-nav a {font-size:.78rem}
+  .concept-contact-banner {min-height:210px}
+}

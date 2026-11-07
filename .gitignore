@@ -1,0 +1,25 @@
+# Local contact settings (keep .env.example committed, .env stays local)
+.env
+
+# Optional local recovery archive, intermediate reports and development screenshots
+/mirror/*
+!/mirror/_manifest.json
+!/mirror/_failures.json
+!/mirror/index.html
+/reports/recovery/
+/reports/rebuild/original-pages/
+/ref-*.jpg
+/t-*.jpg
+
+# Build output
+/dist/
+/dist-reference/
+.serena/
+reports/recovery/source/
+
+# Tooling noise
+__pycache__/
+node_modules/
+.playwright-mcp/
+.DS_Store
+Thumbs.db

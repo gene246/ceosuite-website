@@ -1,0 +1,52 @@
+# CEO SUITE and Work Wise
+
+One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/`. The project root opens CEO SUITE. Both sections share brand navigation and assets. Their designs follow the two concept boards in `wireframes/`.
+
+## Preview
+
+Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). Use the brand names at the top of any page to move between sections. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. The committed contact defaults are empty.
+
+Alternatively, run `npm run dev` and open [the website on port 8080](http://localhost:8080/). The [reference chooser](http://localhost:8080/mirror/) is available when the local archive has been downloaded. Git includes the recovery manifest and scripts. To recreate missing reference files in a fresh clone, run `npm run recover` and `npm run localize:mirror`.
+
+| Source | Local reference |
+| --- | --- |
+| Singapore staging | `/mirror/prelive.ceosuite.com/en-sg/` |
+| Work Wise Hong Kong staging | `/mirror/prelive.ceosuite.com/workwise/en-hk/` |
+| Existing production | `/mirror/www.ceosuite.com/` |
+
+The archive keeps staging and production separate. Work Wise retains its `/workwise/` directory and separate WordPress assets. In the local reference, brand-root links open the supplied English locales; the source Work Wise root currently redirects to Chinese Hong Kong. The dev server binds to localhost, blocks hidden/configuration files and POST requests, and applies `form-action 'none'; connect-src 'self'` to reference pages. This prevents form submission and cross-origin fetch/XHR from those pages; external embeds can still use their own services.
+
+## Editing the rebuild
+
+Edit the brand HTML pages directly. The local search, directory filters, article lists and Work Wise booking steps live in `shared/js/brand-pages.js`. Enquiry buttons open email or WhatsApp using the public destinations configured in the local `.env`. See `.env.example` for the available settings. The booking flow collects preferences for an enquiry. Availability, payment and delivery require a backend or an operator.
+
+The wireframe styling is in `shared/css/brand-design.css`. Shared layout changes live in `scripts/brand_design.py`. The fonts and their licenses are in `shared/fonts/`. Published regional WhatsApp links keep the original destination when a brand-wide override is empty.
+
+To repeat the offline import, run `python scripts/import-design.py` with Python 3.9+ and `lxml` installed. This overwrites the 159 imported HTML pages and both generated page indexes. Make reusable template changes in the importer and the brand `partials/` folders before regenerating. The original hand-built pages replaced during import were backed up in `reports/rebuild/original-pages/`. Normal editing, preview and build require only Node.
+
+With the dev server running on port 8080, `python scripts/compare-design.py` uses Python Playwright and Chromium to compare every imported route at 390px and 1440px. The paired layout measurements, changed link destinations and local anchor checks are in `reports/rebuild/`. Pass `rebuild` to rerun against the saved reference measurements.
+
+## Recovery commands
+
+1. `npm run recover`: refresh the three entry pages, reuse existing downloads, and discover missing resources.
+2. `npm run recover -- --refresh-staging`: refresh the supplied staging locales. `--refresh` refreshes all previously captured in-scope pages; `--retry-404` retries historical 404s.
+3. `npm run localize:mirror`: reapply link rewriting without network requests, using raw source responses where available.
+4. `npm run check:mirror`: check saved files and local references; report remote source dependencies separately.
+
+The crawler uses built-in Node APIs with three concurrent GET requests by default. Options: `--concurrency=2` (maximum four), `--max-downloads=2500`. Exit code 2 means the cap was reached; deferred URLs are recorded. Failed refreshes preserve cached files. Newly fetched text responses are saved before rewriting in `reports/recovery/source/` (ignored by Git). Original manifest/failure snapshots are retained in `reports/recovery/*-before.json`.
+
+Scope is English Singapore and Work Wise English Hong Kong on prelive, plus linked public production pages. Previously captured other-language pages are retained. Other staging locales remain source links. Cart, checkout, account, administration, and mutation URLs are excluded. Uncaptured destinations remain absolute source URLs rather than broken localhost paths. A completed crawl does not imply that every upstream resource exists.
+
+## Validation and export
+
+With Live Server running on port 5500, `python scripts/compare-design.py live` tests every public page at 320, 390, 768, 1024 and 1440 pixels. Run `python scripts/check-live-links.py` to check local HTTP destinations, including responsive images, fonts, stylesheet dependencies and page fragments. These checks use Python Playwright, Chromium and lxml.
+
+- `npm run test:recovery`: parser, URL scope, query handling, and cross-brand rewriting regression tests.
+- `npm run build:mirror`: export the recovered frontend to `dist-reference/`, with a source chooser. Serve at a host root and retain its `/mirror/` namespace. No `.env`, scraper, raw responses, or rebuild files are copied. Rewritten HTML also carries the reference form/connect CSP so that policy survives a plain static export.
+- `npm run check` validates local references. `npm run build` packages both editable sites and their shared assets into `dist/`. Serve this folder at the host root.
+
+## Limits and reports
+
+Scraping recovers browser-delivered HTML, CSS, JavaScript, fonts, and media. It cannot recover original WordPress PHP, theme/plugin source, the database, or CMS access. Compiled browser bundles remain compiled. Booking availability, form delivery, newsletter signup, accounts/payments, server-backed search/filtering, and chatbot services need their own implementation or authorized backend access. Third-party tours, videos, maps, and other embeds may still need internet access. Do not submit customer data through the reference copy.
+
+`mirror/_manifest.json` maps source URLs to files. `_failures.json` retains historical unresolved attempts, including malformed URLs from the previous scraper. `reports/recovery/latest.json` records the latest crawl; `integrity.json` records local and remote dependencies. Raw source responses are retained separately to make rewriting repeatable.

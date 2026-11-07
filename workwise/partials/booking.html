@@ -1,0 +1,17 @@
+<form class="form-card" data-contact-form data-template="booking"><div class="form-grid">
+        <label class="field"><span>Space <em>*</em></span><select name="space" data-fill="spaces" data-placeholder="Choose a space" required></select></label>
+        <label class="field"><span>Location</span><select name="location" data-fill="locations" data-placeholder="Choose a location"></select></label>
+        <label class="field"><span>Duration</span><select name="duration"><option>Hourly</option><option>Full Day</option><option>Weekly</option><option>Monthly</option></select></label>
+        <label class="field"><span>Date <em>*</em></span><input name="date" type="date" required></label>
+        <label class="field"><span>Time (access 7 AM – 11 PM)</span><input name="time" type="time" min="07:00" max="23:00"></label>
+        <label class="field"><span>Name <em>*</em></span><input name="name" required autocomplete="name"></label>
+        <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="field"><span>Email <em>*</em></span><input name="email" type="email" required autocomplete="email"></label>
+        <label class="field full"><span>Notes</span><textarea name="notes"></textarea></label>
+      </div>
+          <div class="form-actions">
+            <button class="btn btn--whatsapp" type="button" data-channel="whatsapp">Send via WhatsApp</button>
+            <button class="btn btn--outline-navy" type="button" data-channel="email">Send via Email</button>
+          </div>
+          <p class="form-hint">Your WhatsApp / email app opens with this message already written - just press send. No long forms, no hard sell.</p>
+      </form>

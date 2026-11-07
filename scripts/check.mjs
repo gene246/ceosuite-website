@@ -1,0 +1,53 @@
+/**
+ * scripts/check.mjs  -  find broken links and missing images
+ * ---------------------------------------------------------------------------
+ *   npm run check
+ *
+ * Scans every .html / .js / .css file inside ceosuite/ and workwise/ for
+ *   - local image / media paths  (img/..., ../shared/fonts/...)
+ *   - local page links           (something.html, location.html?slug=x)
+ * and reports any that point to a file which does not exist.
+ * Exit code 1 if something is broken (handy for CI).
+ * ---------------------------------------------------------------------------
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITES = ['ceosuite', 'workwise'];
+const problems = [];
+
+const walk = (dir, out = []) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== 'img') walk(f, out); } // skip the (huge) image folder itself
+    else if (/\.(html|js|css)$/.test(e.name)) out.push(f);
+  }
+  return out;
+};
+
+for (const site of SITES) {
+  const siteDir = path.join(ROOT, site);
+  for (const file of walk(siteDir)) {
+    const text = fs.readFileSync(file, 'utf8');
+    // CSS files resolve relative to themselves; HTML/JS resolve relative to the site root or the page.
+    const base = file.endsWith('.css') ? path.dirname(file) : (file.endsWith('.html') ? path.dirname(file) : siteDir);
+    const refs = new Set();
+    for (const m of text.matchAll(/["'(]((?:\.\.\/)*(?:img|shared)\/[^"'()\s?#<>]+\.(?:png|jpe?g|svg|webp|gif|mp4|ttf|woff2?|ico))/gi)) refs.add(m[1]);
+    for (const m of text.matchAll(/(?:href|src)="((?!https?:|mailto:|tel:|#|data:)[^"#?]+\.html)(?:[?#][^"]*)?"/gi)) refs.add(m[1]);
+    for (const ref of refs) {
+      if (/['+]/.test(ref)) continue; // fragment of a JavaScript string being assembled (e.g. '...' + type + '.html')
+      const resolved = path.resolve(file.endsWith('.js') && !ref.startsWith('.') ? siteDir : base, ref);
+      if (!fs.existsSync(resolved)) problems.push(`${path.relative(ROOT, file)}  →  ${ref}`);
+    }
+  }
+}
+
+if (problems.length) {
+  console.log(`\n✗ ${problems.length} broken reference(s):\n`);
+  problems.forEach(p => console.log('  ' + p));
+  process.exitCode = 1;
+} else {
+  console.log('✓ no broken local links or images found');
+}
