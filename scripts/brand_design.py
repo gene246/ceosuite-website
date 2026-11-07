@@ -319,12 +319,12 @@ def public_ceo_menu(header, site_root):
             continue
         location.text = "Locations"
         compare = etree.Element("li", {"class": "menu-item"})
-        etree.SubElement(compare, "a", href="https://www.ceosuite.com/compare-plans/").text = "Compare plans"
+        etree.SubElement(compare, "a", href=site_root+"compare-plans.html").text = "Compare Plans"
         partners.getparent().addprevious(compare)
         groups = company.getparent().find("ul")
         groups.find("li/ul").append(partners.getparent())
         enquiry = etree.Element("li", {"class": "menu-item"})
-        etree.SubElement(enquiry, "a", href=site_root+"contact-us.html#enquiry").text = "Enquire now"
+        etree.SubElement(enquiry, "a", href=site_root+"contact-us.html#enquiry").text = "Enquire Now"
         booking_item = booking.getparent()
         booking_item.addprevious(enquiry)
         bookings = booking_item.find("ul")
@@ -334,15 +334,115 @@ def public_ceo_menu(header, site_root):
         group.append(bookings)
         booking_item.set("class", "header-booknow-btn book-a-tour-button-common menu-item")
         booking.set("href", site_root+"contact-us.html#gf_2")
-        booking.text = "Book a tour"
+        booking.text = "Book a Tour"
+
+
+def design_footer(doc, brand):
+    for credit in doc.xpath('//footer//a[@href="https://visibleone.com/my/services/website-design/"]'):
+        parent = credit.getparent()
+        parent.text = (parent.text or "").rstrip().removesuffix("※").rstrip()
+        credit.drop_tree()
+
+    for menu in doc.xpath('//footer//div[contains(concat(" ",@class," "), " footer-menu ")]'):
+        directory = menu.getparent()
+        row = directory.getparent()
+        layout = row.getparent()
+        layout.classes.add("footer-layout")
+        row.classes.add("footer-directory")
+        directory.classes.add("footer-groups")
+        logo = row[0]
+        logo.classes.add("footer-identity")
+        legal = layout[-1]
+        legal.classes.add("footer-legal")
+        if brand == "workwise":
+            masthead = row.getnext()
+            masthead.classes.add("footer-masthead")
+            masthead.insert(0, logo)
+            row.addprevious(masthead)
+            row[-1].classes.add("footer-community")
+        for heading in menu.xpath("./ul/li/a[@href='#']"):
+            heading.tag = "span"
+            heading.attrib.pop("href")
+
+
+def comparison_page(doc):
+    source = html.parse(str(ARCHIVE / "www.ceosuite.com/compare-plans/index.html"))
+    main = doc.find(".//main")
+    main.clear()
+    main.set("class", "plan-comparison")
+    etree.SubElement(main, "h1").text = "Compare Plans"
+    etree.SubElement(main, "p").text = source.xpath('string(//*[@id="overview"]//h2/following-sibling::p[1])').strip()
+    grid = etree.SubElement(main, "div", {"class": "plan-grid"})
+    for plan in source.xpath('//*[@id="overview"]//li/div[h3]'):
+        card = etree.SubElement(grid, "article")
+        etree.SubElement(card, "h2").text = plan.findtext("h3").strip()
+        features = etree.SubElement(card, "ul")
+        for feature in plan.findall("ul/li"):
+            etree.SubElement(features, "li").text = feature.text_content().strip()
+        etree.SubElement(card, "a", href="contact-us.html#enquiry").text = "Get a Quote"
+    faq = etree.SubElement(main, "section", {"class": "plan-faq"})
+    etree.SubElement(faq, "h2").text = "Frequently Asked Questions"
+    for question in source.xpath('//*[@id="faq"]//h4'):
+        details = etree.SubElement(faq, "details")
+        etree.SubElement(details, "summary").text = question.text_content().strip()
+        for paragraph in question.getnext().findall("p"):
+            details.append(paragraph)
+    title = "Compare Plans | CEO SUITE"
+    doc.find(".//title").text = title
+    for metadata in doc.xpath('//script[@type="application/ld+json"]|//meta[starts-with(@property,"article:") or @property="og:updated_time" or @property="og:image:alt"]'):
+        metadata.drop_tree()
+    for meta in doc.xpath('//meta[@property="og:title" or @name="twitter:title"]'):
+        meta.set("content", title)
+    for meta in doc.xpath('//link[@rel="canonical"]|//meta[@property="og:url"]'):
+        meta.set("href" if meta.tag == "link" else "content", "https://www.ceosuite.com/compare-plans/")
+    for item in doc.xpath('//header//li[contains(@class,"current")]'):
+        item.set("class"," ".join(c for c in item.classes if not c.startswith("current")))
+        for link in item.xpath('./a[@aria-current]'):
+            link.attrib.pop("aria-current")
+    for link in doc.xpath('//header//a[contains(@href,"compare-plans.html")]'):
+        link.set("aria-current", "page")
+        link.getparent().classes.add("current-menu-item")
+
+
+def floating_whatsapp(doc):
+    for previous in doc.xpath('//a[contains(@class,"footer-whatsapp-btn")]'):
+        previous.getparent().remove(previous)
+    link = etree.SubElement(doc.find("body"), "a", {
+        "class": "workspace-whatsapp", "href": "https://wa.me/6580837723",
+        "aria-label": "Chat on WhatsApp", "target": "_blank", "rel": "noopener noreferrer"})
+    icon = "../shared/site-assets/prelive.ceosuite.com/workwise/wp-content/uploads/sites/2/2026/06/ic_baseline-whatsapp.svg"
+    etree.SubElement(link, "img", src=doc.get("data-site-root")+icon, alt="")
+
+
+def title_case_labels(doc):
+    if not doc.get("lang","en").lower().startswith("en"):
+        return
+    minor = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
+    labels = doc.xpath('//header//a[not(.//img)] | //footer//a[not(.//img)] | //label | //button | //main//a[not(.//img or .//p or .//h2 or .//h3)]')
+    for label in labels:
+        value = " ".join(label.text_content().split())
+        if not value or len(value)>60 or any(c in value for c in ("@", "://", "?", "{")):
+            continue
+        for node in label.xpath('.//text()[not(ancestor::svg or ancestor::option or ancestor::textarea or ancestor::script or ancestor::style)]'):
+            def capitalize(match):
+                word = match[0]
+                if not word.islower() or word.lower() in minor and word != value.split()[0]:
+                    return word
+                return word[0].upper()+word[1:]
+            result = re.sub(r"[A-Za-z][A-Za-z’']*", capitalize, str(node))
+            if result != node:
+                setattr(node.getparent(), "tail" if node.is_tail else "text", result)
 
 
 def apply_design(doc, brand, slug, stylesheet):
     etree.SubElement(doc.find("head"), "link", rel="stylesheet", href=stylesheet)
     doc.set("data-page", slug)
+    design_footer(doc, brand)
+    floating_whatsapp(doc)
     for header in doc.xpath('//header[contains(@class,"main-header") or contains(@class,"workwise-header")]'):
         classes = header.get("class").split()
         header.set("class", " ".join(c for c in classes if c not in ("common-header-transparent","home-header")))
+        header.classes.add("workspace-header")
         if brand == "ceosuite":
             public_ceo_menu(header, doc.get("data-site-root"))
     if brand == "ceosuite" and slug == "contact-us":

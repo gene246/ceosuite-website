@@ -203,29 +203,52 @@ def header_after_scroll(page):
             # The recovered handler sets the transparent-header class on the way back up.
             page.evaluate("window.scrollTo({top:240, behavior:'instant'})")
             page.wait_for_function("scrollY >= 50")
-            page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
             header = page.locator("header")
+            surface = "rgb(25, 21, 24)" if brand == "ceosuite" else "rgb(11, 25, 34)"
+            expect(header).to_have_css("background-color", surface)
+            page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
             expect(header).to_have_class(re.compile("common-header-transparent"))
+            expect(header).to_have_css("background-color", surface)
             if width == 390:
                 menu = header.locator(".header-menu-btn:visible")
-                expect(menu).to_have_css("color", re.compile(r"rgb\((35, 30, 32|23, 43, 61)\)"))
+                expect(menu).to_have_css("color", "rgb(250, 247, 245)")
                 if brand == "ceosuite":
-                    expect(menu.locator(".buger-black")).to_be_visible()
-                    expect(menu.locator(".buger-white")).to_be_hidden()
+                    expect(menu.locator(".buger-black")).to_be_hidden()
+                    expect(menu.locator(".buger-white")).to_be_visible()
                 menu.click()
                 expect(header.locator(".mobile-menu.active")).to_be_visible()
             else:
                 nav = header.locator(".desktop-menu nav>.nav-menu>li:not(.header-booknow-btn)>a").first
-                expect(nav).to_have_css("color", re.compile(r"rgb\((35, 30, 32|23, 43, 61|132, 35, 61|35, 78, 109)\)"))
+                expect(nav).to_have_css("color", "rgb(250, 247, 245)")
                 if brand == "ceosuite":
                     for icon in (".header-phone-icon", ".header-search-btn"):
-                        expect(header.locator(".desktop-menu " + icon).first).to_have_css("filter", "none")
-                    expect(header.locator(".desktop-menu .header-phone-icon+span")).to_have_css("color", "rgb(35, 30, 32)")
+                        expect(header.locator(".desktop-menu " + icon).first).to_have_css("filter", "brightness(0) invert(1)")
+                    expect(header.locator(".desktop-menu .header-phone-icon+span")).to_have_css("color", "rgb(250, 247, 245)")
+
+
+def brand_footers(page):
+    for brand in ("ceosuite", "workwise"):
+        for width in (390, 1440):
+            page.set_viewport_size({"width": width, "height": 850})
+            page.goto(BASE + brand + "/")
+            footer = page.locator("footer")
+            footer.scroll_into_view_if_needed()
+            expect(footer.locator('a[href*="visibleone.com"]')).to_have_count(0)
+            for group in footer.locator(".footer-menu .menu > li").all():
+                expect(group.locator(".sub-menu a").first).to_be_visible()
+            expect(footer.get_by_role("link", name="Privacy Policy")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            if brand == "ceosuite":
+                expect(footer.locator(".footer-our-locations-menu .sub-menu a")).to_have_count(12)
+                footer.get_by_role("button", name="Subscribe Now").click()
+                expect(page.get_by_role("link", name="Subscribe by email")).to_be_visible()
+            else:
+                expect(footer.get_by_role("link", name="CEO Suite Website")).to_be_visible()
 
 
 def public_menu(page):
-    labels = ["Locations", "Office & Services", "Compare plans", "About Us", "Enquire now", "Book a tour"]
-    for width in (390, 1440):
+    labels = ["Locations", "Office & Services", "Compare Plans", "About Us", "Enquire Now", "Book a Tour"]
+    for width in (390, 1024, 1280, 1536, 1920):
         page.set_viewport_size({"width": width, "height": 850})
         page.goto(BASE + "ceosuite/location/centennial-tower.html")
         if width == 390:
@@ -233,14 +256,44 @@ def public_menu(page):
             menu = page.locator("header .mobile-menu.active .primary-menu > ul")
         else:
             menu = page.locator("header .desktop-menu nav > ul")
+        if width >= 1024:
+            cta = menu.get_by_role("link", name="Book a Tour").bounding_box()
+            phone = page.locator('.desktop-menu a[href^="tel:"]').bounding_box()
+            assert phone["x"] - (cta["x"] + cta["width"]) >= 12
+            assert cta["height"] <= 44
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         expect(menu.locator(":scope > li > a")).to_have_text(labels)
-        expect(menu.get_by_role("link", name="Compare plans")).to_have_attribute("href", "https://www.ceosuite.com/compare-plans/")
-        menu.get_by_role("link", name="Enquire now").click()
+        expect(menu.get_by_role("link", name="Compare Plans")).to_have_attribute("href", "../compare-plans.html")
+        menu.get_by_role("link", name="Enquire Now").click()
         expect(page.locator('form#enquiry')).to_be_in_viewport()
         if width == 390:
             page.locator("header .header-menu-btn:visible").click()
-        menu.get_by_role("link", name="Book a tour", exact=True).click()
+        menu.get_by_role("link", name="Book a Tour", exact=True).click()
         expect(page.locator('.ceo-book-tour-popup:visible form[data-template="tourRequest"]')).to_be_visible()
+
+
+def comparison_and_chat(page):
+    page.set_viewport_size({"width":1440,"height":850})
+    page.goto(BASE + "ceosuite/location/centennial-tower.html")
+    mark(page)
+    page.locator("header .desktop-menu").get_by_role("link", name="Compare Plans").click()
+    expect(page).to_have_url(BASE + "ceosuite/compare-plans.html")
+    same_document(page)
+    expect(page.locator(".plan-grid article")).to_have_count(4)
+    page.locator(".plan-faq summary").first.click()
+    expect(page.locator(".plan-faq details[open] p").first).to_be_visible()
+    page.get_by_role("link", name="Get a Quote").first.click()
+    expect(page.locator("form#enquiry")).to_be_in_viewport()
+    for width in (390, 1440):
+        page.set_viewport_size({"width":width,"height":850})
+        for brand in ("ceosuite","workwise"):
+            page.goto(BASE + brand + "/")
+            chat = page.locator(".workspace-whatsapp")
+            expect(chat).to_have_attribute("href","https://wa.me/6580837723")
+            expect(page.get_by_role("link", name="Chat on WhatsApp", exact=True)).to_have_count(1)
+            expect(chat).to_have_text("")
+            expect(chat).to_have_css("position","fixed")
+            expect(chat).to_be_in_viewport()
 
 
 def office_walkthroughs(page):
@@ -258,7 +311,7 @@ def office_walkthroughs(page):
             expect(tours.get_by_role("link", name="Open tour in Matterport")).to_have_attribute("href", url)
         for slug in ("centennial-tower", "k11-atelier-victoria-dockside", "lujiazui-finance-plaza"):
             page.goto(BASE + "ceosuite/location/" + slug + ".html")
-            page.get_by_role("link", name="3D tour", exact=True).click()
+            page.get_by_role("link", name="3D Tour", exact=True).click()
             expect(page.locator("#virtual-tour iframe")).to_be_in_viewport()
 
 
@@ -280,7 +333,9 @@ if __name__ == "__main__":
         filters_and_article(page)
         workspace_galleries(page)
         header_after_scroll(page)
+        brand_footers(page)
         public_menu(page)
+        comparison_and_chat(page)
         office_walkthroughs(page)
         assert not errors, errors
         print("Filters, clipboard, history and persistent document checks passed")

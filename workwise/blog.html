@@ -141,7 +141,7 @@ var wpApiSettings = {"root":"https://prelive.ceosuite.com/workwise/zh-hk/wp-json
 		   <header id="header" x-header x-data="{ isRegionModalOpen: false, isLangOpen: false, isLangOpenMob: false }" :class="[
         $store.header.isScrollDown ? 'scrolled-down' : 'scrolled-up',
         !isRegionModalOpen ? ' ' : '!translate-y-0'
-    ]" class="workwise-header font-tertiary top-0 left-0 w-full z-[9] default-header shadow-[0_0_8px_0_rgba(0,0,0,0.25)]">
+    ]" class="workwise-header font-tertiary top-0 left-0 w-full z-[9] default-header shadow-[0_0_8px_0_rgba(0,0,0,0.25)] workspace-header">
       <div data-rocket-location-hash="b535ef53dd89fca3b818a77ed0b58a8c" class="relative">
          <div class="container desktop-menu">
             <div class="container-md">
@@ -555,16 +555,21 @@ var wpApiSettings = {"root":"https://prelive.ceosuite.com/workwise/zh-hk/wp-json
     <footer data-rocket-location-hash="97d9b52ee4e7ae79c5a2dcc28a805400" class="bg-black workwise-footer">
         <div class="container">
             <div class="container-sm">
-                <div class="md:pt-16 pt-10 pb-[22px]">
-                    <div class="flex md:flex-row flex-col justify-between 4xl:mb-12 mb-7">
-                        <div class="md:pr-5 md:mb-0 mb-5 4xl:max-w-[220px] md:max-w-[180px] min-w-[150px]">
+                <div class="md:pt-16 pt-10 pb-[22px] footer-layout">
+                    <div class="mt-12 pb-4 footer-masthead">
+                                                    <div class="md:pr-5 md:mb-0 mb-5 4xl:max-w-[220px] md:max-w-[180px] min-w-[150px] footer-identity">
                             <a href="https://prelive.ceosuite.com/workwise/zh-hk/">
                                 <img src="../shared/site-assets/prelive.ceosuite.com/workwise/wp-content/uploads/sites/2/2026/06/Work-Wise-White-1.svg" alt="" class="aspect-[100/59] object-contain max-w-[100px] inline-block scroll-up" loading="lazy"><noscript><img src="../shared/site-assets/prelive.ceosuite.com/workwise/wp-content/uploads/sites/2/2026/06/Work-Wise-White-1.svg" alt="" class="aspect-[100/59] object-contain max-w-[100px] inline-block scroll-up"></noscript>
                             </a>
                             
                         </div>
-                        <div class="w-full 5xl:pl-[30px] md:pr-[23px]">
-                            <div class="footer-menu w-full"><ul id="menu-footer-menu-zh-hk" class="menu flex lg:justify-end md:justify-between w-full md:flex-row flex-col scroll-up"><li id="menu-item-3313" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-3313"><a href="#">關於我們</a>
+                        <a href="./../ceosuite/" target="" class="font-tertiary text-body-extra-small font-normal leading-[160%] text-white opacity-70 hover:opacity-100
+                             inline-block transition-all duration-300">
+                                CEO Suite Website                            </a>
+                                            </div>
+                    <div class="flex md:flex-row flex-col justify-between 4xl:mb-12 mb-7 footer-directory">
+                        <div class="w-full 5xl:pl-[30px] md:pr-[23px] footer-groups">
+                            <div class="footer-menu w-full"><ul id="menu-footer-menu-zh-hk" class="menu flex lg:justify-end md:justify-between w-full md:flex-row flex-col scroll-up"><li id="menu-item-3313" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-3313"><span>關於我們</span>
 <ul class="sub-menu">
 	<li id="menu-item-3323" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3323"><a href="https://prelive.ceosuite.com/workwise/zh-hk/why-choose-us/">爲何選擇我們</a></li>
 	<li id="menu-item-3316" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-2750 current_page_item menu-item-3316"><a href="https://prelive.ceosuite.com/workwise/zh-hk/blogs/" aria-current="page">部落格</a></li>
@@ -585,18 +590,18 @@ var wpApiSettings = {"root":"https://prelive.ceosuite.com/workwise/zh-hk/wp-json
 	<li id="menu-item-7688" class="menu-item menu-item-type-post_type menu-item-object-location menu-item-7688"><a href="https://prelive.ceosuite.com/workwise/zh-hk/location/nan-fung-tower/">南豐大厦</a></li>
 </ul>
 </li>
-<li id="menu-item-3327" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-3327"><a href="#">合作夥伴</a>
+<li id="menu-item-3327" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-3327"><span>合作夥伴</span>
 <ul class="sub-menu">
 	<li id="menu-item-3318" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3318"><a href="https://prelive.ceosuite.com/workwise/zh-hk/property-owner/">業主</a></li>
 </ul>
 </li>
-<li id="menu-item-3328" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-3328"><a href="#">聯絡我們</a>
+<li id="menu-item-3328" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-3328"><span>聯絡我們</span>
 <ul class="sub-menu">
 	<li id="menu-item-3314" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3314"><a href="https://prelive.ceosuite.com/workwise/zh-hk/get-in-touch/">聯絡我們</a></li>
 </ul>
 </li>
 </ul></div>                        </div>
-                        <div class="6xl:pl-[17px] 3xl:max-w-[212px] md:max-w-[170px] w-full">
+                        <div class="6xl:pl-[17px] 3xl:max-w-[212px] md:max-w-[170px] w-full footer-community">
                             <span class="inline-block mb-[15px] text-body-small font-normal leading-[160%] text-white font-tertiary scroll-up">Connect With Us</span>
                             <div class="flex items-center flex-wrap justify-start mb-4">
                                                                                                                                                         <a href="https://www.facebook.com/ceosuitegroup/" target="" class="mx-[5px] scroll-up first:ml-0 last:mr-0
@@ -627,12 +632,7 @@ var wpApiSettings = {"root":"https://prelive.ceosuite.com/workwise/zh-hk/wp-json
                                                             </div>
                         </div>
                     </div>
-                    <div class="mt-12 pb-4">
-                                                    <a href="./../ceosuite/" target="" class="font-tertiary text-body-extra-small font-normal leading-[160%] text-white opacity-70 hover:opacity-100
-                             inline-block transition-all duration-300">
-                                CEO Suite Website                            </a>
-                                            </div>
-                    <div class="flex items-center flex-wrap lg:justify-between justify-center border-t border-t-white border-opacity-10">
+                    <div class="flex items-center flex-wrap lg:justify-between justify-center border-t border-t-white border-opacity-10 footer-legal">
                         <div class=" mt-[22px]">
                             <div class="text-label font-normal leading-[160%] text-white font-tertiary">
                                 <p>© 2026 Work Wise by CEO SUITE. All rights reserved.</p>
@@ -779,5 +779,5 @@ var wpmlCalendarTimeData = {"hours":["\u4e0a\u53487\u9ede","\u4e0a\u53488\u9ede"
 if(typeof mutation.addedNodes[i].getElementsByClassName!=='function'){continue}
 images=mutation.addedNodes[i].getElementsByTagName('img');is_image=mutation.addedNodes[i].tagName=="IMG";iframes=mutation.addedNodes[i].getElementsByTagName('iframe');is_iframe=mutation.addedNodes[i].tagName=="IFRAME";rocket_lazy=mutation.addedNodes[i].getElementsByClassName('rocket-lazyload');image_count+=images.length;iframe_count+=iframes.length;rocketlazy_count+=rocket_lazy.length;if(is_image){image_count+=1}
 if(is_iframe){iframe_count+=1}}});if(image_count>0||iframe_count>0||rocketlazy_count>0){lazyLoadInstance.update()}});var b=document.getElementsByTagName("body")[0];var config={childList:!0,subtree:!0};observer.observe(b,config)}},!1)</script><script data-no-minify="1" async src="../shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js"></script>
-<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/workwise\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/workwise\/zh-hk\/blogs","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script src="../shared/js/env.generated.js"></script><script src="data/site.js"></script><script src="data/locations.js"></script><script src="data/contact-templates.js"></script><script src="js/components.js"></script><script src="data/spaces.js"></script><script src="js/pages/forms.js"></script><script src="data/page-index.js"></script><script src="data/blogs.js"></script><script src="../shared/js/contact.js"></script><script src="../shared/js/brand-pages.js"></script><script src="../shared/js/navigation.js"></script></body>
+<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/workwise\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/workwise\/zh-hk\/blogs","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><a class="workspace-whatsapp" href="https://wa.me/6580837723" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><img src="./../shared/site-assets/prelive.ceosuite.com/workwise/wp-content/uploads/sites/2/2026/06/ic_baseline-whatsapp.svg" alt=""></a><script src="../shared/js/env.generated.js"></script><script src="data/site.js"></script><script src="data/locations.js"></script><script src="data/contact-templates.js"></script><script src="js/components.js"></script><script src="data/spaces.js"></script><script src="js/pages/forms.js"></script><script src="data/page-index.js"></script><script src="data/blogs.js"></script><script src="../shared/js/contact.js"></script><script src="../shared/js/brand-pages.js"></script><script src="../shared/js/navigation.js"></script></body>
 </html>

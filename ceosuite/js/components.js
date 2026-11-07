@@ -128,13 +128,13 @@
         '<nav class="site-nav" aria-label="Main"><ul>' +
           '<li data-dropdown><a href="locations.html" data-dropdown-trigger class="chevron" aria-expanded="false">Locations</a><div class="dropdown dropdown--mega">' + megaMenu() + '</div></li>' +
           '<li data-dropdown><a href="office-services.html" data-dropdown-trigger class="chevron" aria-expanded="false">Office &amp; Services</a><div class="dropdown">' + svc + '</div></li>' +
-          '<li><a href="https://www.ceosuite.com/compare-plans/">Compare plans</a></li>' +
+          '<li><a href="compare-plans.html">Compare Plans</a></li>' +
           '<li data-dropdown><a href="about-us.html" data-dropdown-trigger class="chevron" aria-expanded="false">About Us</a><div class="dropdown">' +
             '<a href="about-us.html">About CEO SUITE</a><a href="our-brands.html">Our Brands</a><a href="frequently-asked-questions.html">FAQ</a><a href="careers.html">Careers</a>' +
             '<a href="partner-page.html">Partners</a><div class="dropdown__label">Resources</div><a href="blog.html">Blog</a><a href="news.html">News</a>' +
             '<div class="dropdown__label">Bookings</div><a href="book-a-meeting-room.html">Book a Meeting Room</a><a href="service-booking.html">Service Booking</a></div></li>' +
-          '<li><a href="contact-us.html#enquiry">Enquire now</a></li>' +
-          '<li><a href="#" class="btn btn--primary" data-contact="whatsapp" data-template="tourAny">Book a tour</a></li>' +
+          '<li><a href="contact-us.html#enquiry">Enquire Now</a></li>' +
+          '<li><a href="#" class="btn btn--primary" data-contact="whatsapp" data-template="tourAny">Book a Tour</a></li>' +
           '<li><a class="nav-phone" href="' + esc(SITE.phoneHref) + '">' + ICON_PHONE + esc(SITE.phone) + '</a></li>' +
         '</ul></nav>' +
       '</div></header>';
@@ -169,7 +169,7 @@
         '</div>' +
       '</div></footer>' +
       /* floating WhatsApp bubble - opens WhatsApp with the "general" template */
-      '<a class="whatsapp-float" href="#" data-contact="whatsapp" data-template="general" aria-label="Chat on WhatsApp"><span class="whatsapp-float__icon">' + ICON_WA + '</span><span>Whatsapp</span></a>';
+      '<a class="workspace-whatsapp" href="https://wa.me/6580837723" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' + ICON_WA + '</a>';
   }
 
   /* ---------- Mount ------------------------------------------------------------ */

@@ -51,19 +51,25 @@
   }
   window.addEventListener('blur',releasePress);
 
-  function openWorkspaceIntro(photo) {
-    if (window !== window.top || reducedMotion.matches || location.hash || document.hidden ||
-        performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
-    try {
-      if (sessionStorage.getItem('workspace-intro-seen')) return;
-      sessionStorage.setItem('workspace-intro-seen','1');
-    } catch { return; }
+  function openWorkspaceIntro() {
+    if (window !== window.top || reducedMotion.matches) return;
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (navigation?.type === 'back_forward' || navigation?.type === 'prerender') return;
+    if (navigation?.type !== 'reload' && document.referrer) {
+      const from = new URL(document.referrer);
+      const internal = ['ceosuite','workwise'].some(brand =>
+        from.origin === location.origin && from.pathname.startsWith(new URL('../'+brand+'/',base).pathname));
+      if (internal) return;
+    }
+    const photo = document.querySelector('.concept-photos img,main > :first-child img.js-hero-image,main > .concept-contact-banner > img,main > .wise-common-banner img[class*="object-cover"]');
+    const fallback = site === 'workwise' ? 'img/uploads/sites/2/2026/06/1-2-scaled.png' :
+      '../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/10-Centennial-Tower-Singapore-scaled.jpg';
     const intro = document.createElement('div');
     intro.className = 'workspace-intro';
     const scene = document.createElement('div');
     scene.className = 'intro-perspective';
     scene.setAttribute('aria-hidden','true');
-    scene.style.backgroundImage = 'url('+JSON.stringify(photo.src)+')';
+    scene.style.backgroundImage = 'url('+JSON.stringify(photo?.currentSrc || photo?.src || local(fallback))+')';
     for (let i=0;i<3;i++) {
       const plane = document.createElement('i');
       plane.style.setProperty('--depth',String(i));
@@ -78,7 +84,7 @@
     }
     const skip = document.createElement('button');
     skip.type = 'button';
-    skip.textContent = 'Skip intro';
+    skip.textContent = 'Skip Intro';
     intro.append(scene,skip);
     document.body.prepend(intro);
     const events = new AbortController();
@@ -99,6 +105,8 @@
     skip.addEventListener('click',dismiss,options);
     reducedMotion.addEventListener('change',dismiss,options);
   }
+
+  openWorkspaceIntro();
 
   const gallery = document.querySelector('.concept-hero');
   if (gallery) {
@@ -142,7 +150,6 @@
     }
     if (photos.length) {
       selectPhoto(0);
-      openWorkspaceIntro(photos[0]);
       if (window.IntersectionObserver) {
         const toggle = document.createElement('button');
         toggle.type = 'button';
@@ -230,12 +237,92 @@
     }
   }
 
+  const masthead = document.querySelector('header.workspace-header,header.site-header');
+  if (masthead) {
+    let lift = 0;
+    let lastY = scrollY;
+    let lastTime = performance.now();
+    let scheduled = false;
+    function paintHeader(offset) {
+      lift = offset;
+      root.style.setProperty('--nav-lift',offset+'px');
+      masthead.style.setProperty('--nav-opacity',String(1-offset/Math.max(1,masthead.offsetHeight)));
+      masthead.toggleAttribute('data-nav-moving',offset > 0);
+    }
+    function resetHeader() {
+      lastY = scrollY;
+      lastTime = performance.now();
+      paintHeader(0);
+    }
+    function followScroll(now) {
+      scheduled = false;
+      const height = masthead.offsetHeight;
+      const y = Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+      const dy = y-lastY;
+      const elapsed = Math.max(8,now-lastTime);
+      lastY = y;
+      lastTime = now;
+      if (reducedMotion.matches || y <= height || masthead.querySelector(':focus-visible,.mobile-menu.active') ||
+          masthead.querySelector('.search-box')?.getClientRects().length || document.body.classList.contains('nav-open')) {
+        if (lift) paintHeader(0);
+        return;
+      }
+      const sharpRise = dy < -28 && (-dy/elapsed > 1.35 || -dy >= height);
+      const next = sharpRise ? 0 : Math.max(0,Math.min(height,lift + dy*(dy < 0 ? 2 : 1)));
+      if (next !== lift) paintHeader(next);
+    }
+    window.addEventListener('scroll',()=>{
+      if (!scheduled) { scheduled = true; requestAnimationFrame(followScroll); }
+    },{passive:true});
+    for (const type of ['resize','pageshow','brand:visit','brand:visibility']) window.addEventListener(type,resetHeader);
+    masthead.addEventListener('focusin',resetHeader);
+    masthead.addEventListener('pointerdown',resetHeader,{passive:true});
+    reducedMotion.addEventListener('change',resetHeader);
+  }
+
   // Reveal each heading or card once, including content introduced by a partial visit.
   // Start from readable content so an interrupted transition cannot leave it hidden.
   if (window.IntersectionObserver && Element.prototype.animate) {
     const seen = new WeakSet();
     const running = new Set();
     const cards = '.ceo-two-columns-card-with-image .grid>div,.wise-service-spaces-card-v3 .grid>.group,[data-directory-row],[data-solution-choice]';
+    const text = 'main :is(h2,h3,h4,h5,p)';
+    const excluded = '.swiper,.concept-hero,form,dialog,[role="dialog"],.office-tour-controls,button,details';
+    const photos = 'main img[class*="object-cover"],main .blog-content img,main .concept-contact-banner>img';
+    // Use the viewport: many of the recovered photo cards have a non-scrolling
+    // overflow:hidden wrapper, which would own a CSS view() timeline.
+    const nearby = new Set();
+    let photoFrame = 0;
+    function paintPhotos() {
+      photoFrame = 0;
+      if (reducedMotion.matches || document.hidden || window.frameElement?.inert) return;
+      const viewport = innerHeight;
+      const samples = Array.from(nearby,image=>{
+        const rect = image.getBoundingClientRect();
+        const progress = (viewport-rect.top)/(viewport+rect.height);
+        const entering = Math.max(0,Math.min(1,1-progress/.25));
+        const leaving = Math.max(0,Math.min(1,(progress-.78)/.22));
+        return [image,1-.48*entering-.36*leaving,10*entering-6*leaving];
+      });
+      for (const [image,opacity,shift] of samples) {
+        image.style.setProperty('--scroll-opacity',opacity.toFixed(3));
+        image.style.setProperty('--scroll-shift',shift.toFixed(1)+'px');
+      }
+    }
+    function queuePhotos() {
+      if (!photoFrame && nearby.size && !reducedMotion.matches) photoFrame = requestAnimationFrame(paintPhotos);
+    }
+    const photoObserver = new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if (entry.isIntersecting) nearby.add(entry.target);
+        else nearby.delete(entry.target);
+      }
+      queuePhotos();
+    },{rootMargin:'64px 0px'});
+    window.addEventListener('scroll',queuePhotos,{passive:true});
+    window.addEventListener('resize',queuePhotos);
+    window.addEventListener('brand:visibility',queuePhotos);
+    reducedMotion.addEventListener('change',queuePhotos);
     const reveal = new IntersectionObserver(entries=>{
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -244,8 +331,9 @@
         seen.add(el);
         if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement)) continue;
         const index = el.matches(cards) ? Array.prototype.indexOf.call(el.parentElement.children,el) : 0;
-        const animation = el.animate([{opacity:.7,translate:'0 9px'},{opacity:1,translate:'0 0'}],
-          {duration:320,delay:Math.min(index,3)*25,easing:motionEase,fill:'backwards'});
+        const distance = el.tagName === 'IMG' ? 12 : 9;
+        const animation = el.animate([{opacity:.62,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}],
+          {duration:420,delay:Math.min(index,3)*25,easing:motionEase,fill:'backwards'});
         animation.id = 'workspace-reveal';
         running.add(animation);
         animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
@@ -253,9 +341,17 @@
     },{threshold:0.08});
     function watchSections() {
       reveal.disconnect();
-      for (const el of document.querySelectorAll(cards+',main [block-name] :is(h2,h3,h4,h5):first-of-type')) {
-        if (seen.has(el) || el.closest('.swiper,.concept-hero')) continue;
+      photoObserver.disconnect();
+      nearby.clear();
+      for (const image of document.querySelectorAll(photos)) {
+        if (image.closest(excluded) || image.closest('main > :first-child')) continue;
+        image.classList.add('scroll-photograph');
+        photoObserver.observe(image);
+      }
+      for (const el of document.querySelectorAll(cards+','+text)) {
+        if (seen.has(el) || el.closest(excluded)) continue;
         if (!el.matches(cards) && el.parentElement.closest(cards+',a,button')) continue;
+        if (el.tagName === 'P' && (el.closest('h1,h2,h3,h4,h5,label') || el.textContent.trim().length < 18)) continue;
         reveal.observe(el);
       }
     }
@@ -314,7 +410,9 @@
       if (!sectionNav.isConnected) return;
       const headerHeight = header?.getBoundingClientRect().height || 0;
       sectionNav.style.setProperty('--header-height',headerHeight+'px');
-      const top = headerHeight+sectionNav.offsetHeight+12;
+      const offset = headerHeight+sectionNav.offsetHeight;
+      sectionNav.parentElement.style.setProperty('--section-anchor-offset',offset+'px');
+      const top = offset+12;
       let active = 0;
       sections.forEach((section,i)=>{
         if (section && section.getBoundingClientRect().top<=top) active = i;

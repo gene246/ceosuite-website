@@ -71,7 +71,7 @@
   const directory = path => site === 'ceosuite' && /^(locations\.html|location-listing\/index--[\w-]+\.html)$/.test(path);
   const relative = url => url.pathname.slice(base.pathname.length);
   const simple = new Set(['privacy-policy.html', 'terms-of-use.html', ...(site === 'ceosuite'
-    ? ['our-brands.html'] : ['why-choose-us.html','spaces.html','locations.html','get-in-touch.html',
+    ? ['our-brands.html','compare-plans.html'] : ['why-choose-us.html','spaces.html','locations.html','get-in-touch.html',
       'book-a-tour.html','property-owner.html','booking.html'])]);
   const routes = new Set((window.BRAND_PAGES || []).map(row => row.path));
   // Keep the starting page's initialized sliders, search results and controls for Back.

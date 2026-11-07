@@ -18,7 +18,7 @@ The archive keeps staging and production separate. Work Wise retains its `/workw
 
 ## Editing the rebuild
 
-Edit the brand HTML pages directly. The local search, directory filters, article lists and Work Wise booking steps live in `shared/js/brand-pages.js`. Enquiry buttons open email or WhatsApp using the public destinations configured in the local `.env`. See `.env.example` for the available settings. The booking flow collects preferences for an enquiry. Availability, payment and delivery require a backend or an operator.
+Edit the brand HTML pages directly. The local search, directory filters, article lists and Work Wise booking steps live in `shared/js/brand-pages.js`. Enquiry buttons open email or WhatsApp using the public destinations configured in the local `.env`. The circular WhatsApp shortcut opens the separate direct chat at +65 8083 7723. See `.env.example` for the form settings. The booking flow collects preferences for an enquiry. Availability, payment and delivery require a backend or an operator.
 
 The wireframe styling is in `shared/css/brand-design.css`. Shared layout changes live in `scripts/brand_design.py`. The fonts and their licenses are in `shared/fonts/`. The enquiry defaults are drawn from the [CEO SUITE Singapore contact directory](https://prelive.ceosuite.com/en-sg/contact-us/) and the [Work Wise Hong Kong enquiry page](https://prelive.ceosuite.com/workwise/en-hk/get-in-touch/).
 

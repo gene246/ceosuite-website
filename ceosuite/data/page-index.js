@@ -376,6 +376,11 @@ window.BRAND_PAGES = [
     "city": ""
   },
   {
+    "path": "compare-plans.html",
+    "title": "Compare Plans",
+    "city": ""
+  },
+  {
     "path": "privacy-policy.html",
     "title": "Privacy Policy",
     "city": ""

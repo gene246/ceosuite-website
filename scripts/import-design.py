@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 from lxml import etree, html
 from copy import deepcopy
-from brand_design import apply_design
+from brand_design import apply_design, comparison_page, title_case_labels
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "mirror"
@@ -324,6 +324,9 @@ def page(source, output):
     etree.SubElement(head, "meta", {"http-equiv": "Content-Security-Policy", "content": "connect-src 'self'; form-action 'self'"})
     etree.SubElement(head, "link", rel="stylesheet", href=rel("shared/css/brand-forms.css", output))
     apply_design(doc, brand, slug, rel("shared/css/brand-design.css", output))
+    if slug == "compare-plans":
+        comparison_page(doc)
+    title_case_labels(doc)
     # Some recovered English articles served Malaysian chrome at Singapore URLs.
     # Keep their ordinary navigation on the rebuilt site and preserve locale choices.
     locale = doc.get("lang", "").lower()
@@ -355,7 +358,10 @@ def page(source, output):
     if out.exists() and not (BACKUP/output).exists() and 'data-site-root=' not in read(out):
         (BACKUP/output).parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(out, BACKUP/output)
-    write(output, "<!doctype html>\n" + serialized(doc) + "\n")
+    markup = serialized(doc)
+    if slug == "compare-plans":
+        markup = re.sub(r"[ \t]+(?=[\r\n])", "", markup)
+    write(output, "<!doctype html>\n" + markup + "\n")
 
 
 def copy_assets():
@@ -389,6 +395,8 @@ if __name__ == "__main__":
     for source, output in mapping.items():
         if entries[source]["kind"] == "page":
             page(source, output)
+            if output == "ceosuite/office-services.html":
+                page(source, "ceosuite/compare-plans.html")
     for brand, rows in catalog.items():
         write(f"{brand}/data/page-index.js", "window.BRAND_PAGES = " + json.dumps(rows, ensure_ascii=False, indent=2) + ";\n")
         for name in ("post","blog-post","location","career"):

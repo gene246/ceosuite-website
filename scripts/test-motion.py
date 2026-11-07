@@ -10,15 +10,14 @@ PHOTO = ".concept-photos img:not([hidden])"
 
 def slideshow(page, brand):
     path = "ceosuite/home.html" if brand == "ceosuite" else "workwise/workplace-solution-landing-page.html"
-    page.goto(BASE + path)
-    page.evaluate("sessionStorage.clear()")
-    page.reload(wait_until="domcontentloaded")
+    page.goto(BASE + path, wait_until="domcontentloaded")
     intro = page.locator(".workspace-intro")
-    expect(intro.locator(".intro-perspective img")).to_be_visible()
-    intro.get_by_role("button", name="Skip intro").click()
-    expect(intro).to_have_count(0)
-    page.reload()
-    expect(intro).to_have_count(0)
+    for visit in ("arrival", "reload", "second reload"):
+        if visit != "arrival":
+            page.reload(wait_until="domcontentloaded")
+        expect(intro.locator(".intro-perspective img")).to_be_visible()
+        intro.get_by_role("button", name="Skip intro").click()
+        expect(intro).to_have_count(0)
     page.mouse.move(0, 0)
     count = page.locator(".gallery-count")
     total = "07" if brand == "ceosuite" else "03"
@@ -36,7 +35,16 @@ def slideshow(page, brand):
     expect(caption).to_have_attribute("aria-live", "polite")
     caption.click()
     expect(page).to_have_url(re.compile("k11-atelier-victoria-dockside.html$|meeting-room.html$"))
-    page.evaluate("sessionStorage.clear()")
+    page.wait_for_load_state("domcontentloaded")
+    expect(intro).to_have_count(0)
+    assert "workspace-intro-out" not in page.evaluate("motionStarts")
+    page.reload(wait_until="domcontentloaded")
+    expect(intro).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(intro).to_have_count(0)
+    page.go_back()
+    expect(intro).to_have_count(0)
+    page.evaluate("sessionStorage.removeItem('workspace-photo-paused')")
     page.emulate_media(reduced_motion="reduce")
     page.goto(BASE + path)
     expect(intro).to_have_count(0)
@@ -104,6 +112,34 @@ def gallery(page, brand, touch):
     page.emulate_media(reduced_motion="no-preference")
 
 
+def scroll_header(page):
+    header = page.locator("header")
+    page.keyboard.press("Escape")
+    page.evaluate("document.fonts.ready")
+    page.evaluate("window.scrollTo({top:600,behavior:'instant'})")
+    page.wait_for_function("document.querySelector('header').getBoundingClientRect().bottom < 1")
+    page.evaluate("window.scrollBy({top:-4,behavior:'instant'})")
+    page.wait_for_function("""() => {const r=document.querySelector('header').getBoundingClientRect();
+      return r.bottom > 1 && r.bottom < r.height}""")
+    page.evaluate("window.scrollBy({top:-160,behavior:'instant'})")
+    expect(header).not_to_have_attribute("data-nav-moving", "")
+    expect(header).to_have_css("opacity","1")
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+
+
+def photo_pass(page):
+    image = next(photo for photo in page.locator(".scroll-photograph").all()
+                 if photo.evaluate("e=>e.offsetWidth>120 && e.offsetHeight>80"))
+    for progress, centered in ((.04, False), (.53, True), (.96, False)):
+        image.evaluate("""(e,p)=>{const r=e.getBoundingClientRect();
+          scrollTo({top:scrollY+r.top-innerHeight+(r.height+innerHeight)*p,behavior:'instant'})}""",progress)
+        page.wait_for_function("""([e,centered])=>{const v=Number(getComputedStyle(e).opacity);
+          return centered ? v===1 : v<.9}""",arg=[image.element_handle(),centered])
+    page.emulate_media(reduced_motion="reduce")
+    expect(image).to_have_css("opacity","1")
+    page.emulate_media(reduced_motion="no-preference")
+
+
 def content(page):
     page.goto(BASE + "workwise/")
     card = page.locator(".wise-service-spaces-card-v3 .grid>.group").last
@@ -164,6 +200,9 @@ if __name__ == "__main__":
             for brand in ("ceosuite", "workwise"):
                 slideshow(page, brand)
                 gallery(page, brand, touch)
+                page.goto(BASE + brand + "/")
+                scroll_header(page)
+                photo_pass(page)
             content(page)
             brand_return(page)
             assert not errors, errors
