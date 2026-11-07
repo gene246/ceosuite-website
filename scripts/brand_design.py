@@ -33,23 +33,28 @@ def home(main, brand):
         actions = '<a href="booking.html">Book your space</a><a href="get-in-touch.html">Get in touch</a>'
         eyebrow = "Book workspace by the hour, day or month"
     photos = list(dict.fromkeys(photos))
+    accent = "Serviced Offices" if ceo else "Differently"
+    headline = escape(title).replace(accent, "<em>"+accent+"</em>", 1)
     hero = html.fragment_fromstring(f'''<section class="concept-hero" aria-labelledby="home-title">
-      <div class="concept-photos"></div>
       <div class="concept-intro"><p class="concept-kicker">{eyebrow}</p>
-      <h1 id="home-title">{escape(title)}</h1><p class="concept-deck">{description}</p>
+      <h1 id="home-title">{headline}</h1><p class="concept-deck">{description}</p>
       <div class="concept-actions">{actions}</div></div>
-      <div class="concept-gallery"><span aria-live="polite"></span>
+      <figure class="workspace-gallery" aria-label="Workspace photographs" aria-roledescription="carousel">
+      <div class="gallery-stage"><div class="concept-photos"></div></div>
+      <figcaption class="concept-gallery"><span class="gallery-count" aria-hidden="true">01 / {len(photos):02}</span>
+      <span aria-live="polite" aria-atomic="true"></span>
       <button type="button" data-shift="-1" aria-label="Previous workspace photograph">←</button>
-      <button type="button" data-shift="1" aria-label="Next workspace photograph">→</button></div>
+      <button type="button" data-shift="1" aria-label="Next workspace photograph">→</button></figcaption></figure>
       </section>''')
+    photo_strip = hero.find('.//*[@class="concept-photos"]')
     for index, (src, caption) in enumerate(photos):
-        img = etree.SubElement(hero[0], "img", src=src, alt=caption)
+        img = etree.SubElement(photo_strip, "img", src=src, alt=caption)
         if index:
             img.set("hidden", "")
             img.set("loading", "lazy")
         else:
             img.set("fetchpriority", "high")
-            hero[-1][0].text = caption
+            hero.find('.//*[@aria-live="polite"]').text = caption
     original.getparent().replace(original, hero)
     if ceo:
         finder = html.fragment_fromstring('''<form class="concept-finder js-banner-location-filter-form" action="locations.html">
@@ -168,6 +173,16 @@ def apply_design(doc, brand, slug, stylesheet):
     main = doc.find(".//main")
     if main is None:
         return
+    banner = block(main, "ceo-text-and-image-banner")
+    if banner is not None:
+        background = banner.xpath('.//*[@style and contains(@style,"background-image")]/@style')
+        photo = re.search(r"""url\(['"]?([^'")]+)""", background[0]) if background else None
+        title = " ".join(banner.text_content().split())
+        if photo and title and not banner.xpath(".//a | .//button"):
+            spread = etree.Element("section", {"class":"concept-contact-banner brand-spread"})
+            etree.SubElement(spread, "img", src=photo[1], alt="")
+            etree.SubElement(etree.SubElement(spread, "div"), "h1").text = title
+            banner.getparent().replace(banner, spread)
     # Some CMS excerpts display their escaped paragraph and emphasis tags as copy.
     for node in main.xpath('.//*[not(*) and contains(text(),"<p>")]'):
         if node.tag not in ("p","div","span","blockquote"):

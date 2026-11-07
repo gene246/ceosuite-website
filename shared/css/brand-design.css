@@ -2,12 +2,12 @@
 @font-face{font-family:"Playfair Display";src:url("../fonts/PlayfairDisplay-Latin.woff2") format("woff2");font-weight:400 900;font-display:swap}
 
 html[data-site] {
-  --ink:#301d20; --brand:#690e22; --brand-dark:#470b17; --paper:#fcf9f4; --wash:#f1eae1; --line:#dcd1c5;
+  --ink:#231e20; --brand:#84233d; --brand-dark:#541529; --paper:#fff; --wash:#f8f6f5; --line:#dfdcda;
   --display:"Playfair Display",Georgia,serif; --ui:Inter,Arial,sans-serif; --enquiry-color:var(--brand);
   scroll-padding-top:5rem;
 }
 html[data-site="workwise"] {
-  --ink:#10273e; --brand:#102e4f; --brand-dark:#0d243b; --paper:#fafcfe; --wash:#e7eff5; --line:#cbd6df;
+  --ink:#172b3d; --brand:#234e6d; --brand-dark:#17364c; --paper:#fff; --wash:#f3f7f8; --line:#d9e2e5;
 }
 html[data-site] body,html[data-site] .font-primary,html[data-site] .font-tertiary {font-family:var(--ui)}
 html[data-site] body {color:var(--ink);background:var(--paper)}
@@ -25,49 +25,100 @@ html[data-site] header.custom-header .transparent-logo {display:none!important}
 html[data-site] header.custom-header .default-logo {display:block!important}
 html[data-site] header.custom-header :is(.desktop-menu,.tab-menu) {color:var(--ink)}
 html[data-site] header.custom-header nav>ul>li>a {color:var(--ink);font-family:var(--ui);font-weight:550}
+html[data-site] header .desktop-menu nav>ul>li.current-menu-item:not(.header-booknow-btn)>a:not(.bg-turquoise) {
+  color:var(--brand);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;
+}
 html[data-site] header.custom-header :is(.header-menu-btn,.header-search-btn,.language-button) {color:var(--ink)}
 html[data-site] :is(.bg-beige,.bg-white-smoke,.bg-ghost-white1) {background-color:var(--wash)}
 html[data-site] :is(.bg-red,.bg-turquoise,.brand-pagination [aria-current]) {background-color:var(--brand)}
 html[data-site] .text-turquoise {color:var(--brand)}
 html[data-site] main .scroll-up {opacity:1!important;transform:none!important}
 html[data-site] .concept-kicker {font:600 .71rem/1.5 var(--ui);letter-spacing:.17em;text-transform:uppercase}
-.concept-hero {position:relative;isolation:isolate;min-height:clamp(510px,42vw,680px);display:grid;align-items:center;overflow:hidden;background:var(--wash)}
-.concept-photos,.concept-photos img,.concept-hero::after {position:absolute;inset:0;width:100%;height:100%}
-.concept-photos {z-index:-2}
-.concept-photos img {object-fit:cover;object-position:62% 53%}
+/* Workspace photography shares the first fold with the editorial headline. */
+.concept-hero,.concept-finder {
+  width:min(91%,1540px);margin-inline:auto;
+}
+.concept-hero {
+  display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+  gap:clamp(24px,3vw,70px);align-items:center;background:var(--paper);
+  padding-block:clamp(36px,4vw,72px) clamp(26px,3vw,48px);
+}
+.concept-intro {min-width:0;padding-bottom:16px}
+.concept-intro .concept-kicker {
+  display:flex;align-items:center;gap:12px;margin:0 0 clamp(18px,2vw,32px);color:var(--brand);
+}
+.concept-intro .concept-kicker::before {content:"";width:32px;height:2px;background:currentColor;flex:none}
+html[data-site] main .concept-intro h1 {
+  font:500 clamp(3.15rem,4.75vw,5.5rem)/1.055 var(--display);
+  letter-spacing:-.055em;margin:0;color:var(--ink);text-wrap:balance;
+}
+.concept-intro h1 em {display:block;font-weight:400;color:var(--brand)}
+.concept-deck {font:400 clamp(.96rem,1.14vw,1.15rem)/1.65 var(--ui);color:var(--ink);max-width:39ch;margin:22px 0 0}
+.concept-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:clamp(22px,2.5vw,40px)}
+.concept-actions a,.concept-finder button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;gap:16px;
+  padding:12px 20px;background:var(--brand);border:1px solid var(--brand);border-radius:999px;
+  color:white;text-decoration:none;font:600 .86rem/1.3 var(--ui);
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+.concept-actions a:first-child {position:relative;isolation:isolate;overflow:hidden;padding-right:13px}
+.concept-actions a:first-child::before {
+  content:"";position:absolute;z-index:-1;right:7px;top:50%;width:30px;height:30px;
+  border-radius:50%;background:var(--brand-dark);transform:translateY(-50%);transition:transform .36s ease;
+}
+.concept-actions a:first-child:is(:hover,:focus-visible)::before {transform:translateY(-50%) scale(16)}
+.concept-actions a:first-child::after {content:"→";font:400 1.12rem/1 var(--ui);transition:transform .23s ease}
+.concept-actions a:first-child:is(:hover,:focus-visible)::after {transform:translateX(3px)}
+.concept-finder button:hover {background:var(--brand-dark);border-color:var(--brand-dark)}
+.concept-actions a+a {background:transparent;color:var(--ink);border:0;border-radius:0;padding-inline:0;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--line)}
+.concept-actions a+a:is(:hover,:focus-visible) {color:var(--brand);text-decoration-color:currentColor}
+.workspace-gallery {min-width:0;margin:0}
+.gallery-stage {
+  display:flex;gap:7px;height:clamp(330px,34vw,565px);
+  --gallery-radius:5px;
+}
+.concept-photos {position:relative;min-width:0;flex:1;overflow:hidden;border-radius:var(--gallery-radius);background:var(--wash);touch-action:pan-y pinch-zoom}
+.concept-photos img,.gallery-preview img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .concept-photos img[hidden] {display:none}
-.concept-hero::after {content:"";z-index:-1;background:linear-gradient(90deg,#f6efe6 0%,#f6efe6fa 27%,#f6efe6db 42%,#efdec158 62%,transparent 79%)}
-.concept-intro {width:min(88%,1480px);margin:0 auto;padding:70px 0 90px;color:var(--brand-dark)}
-.concept-intro .concept-kicker {margin:0 0 20px}
-html[data-site] main .concept-intro h1 {font:500 clamp(3.5rem,5.1vw,5.7rem)/1.015 var(--display);letter-spacing:-.062em;max-width:12ch;text-wrap:balance;margin:0}
-.concept-deck {font:400 clamp(.98rem,1.25vw,1.15rem)/1.55 var(--ui);max-width:35ch;margin:22px 0;color:var(--ink)}
-.concept-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:27px}
-.concept-actions a,.concept-finder button,.enquiry-action,.form-card [data-channel] {border-radius:3px}
-.concept-actions a,.concept-finder button {display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:13px 20px;font:600 .86rem/1.3 var(--ui);background:var(--brand);border:1px solid var(--brand);color:white;text-decoration:none}
-.concept-actions a:first-child::after {content:"→";font-size:1.12em}
-.concept-actions a+a {background:transparent;color:inherit;border-color:currentColor}
-.concept-actions a:hover,.concept-finder button:hover {background:var(--brand-dark);color:white}
-.concept-gallery {position:absolute;bottom:26px;right:6%;display:flex;align-items:center;color:#fff;background:#162128d9;backdrop-filter:blur(8px);padding:4px 6px 4px 12px;border-radius:3px}
-.concept-gallery span {font:500 .71rem/1.35 var(--ui);margin-right:12px}
-.concept-gallery button {width:34px;height:34px;border-left:1px solid #ffffff42;background:none;color:white}
-.concept-finder {position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr 1fr auto;gap:20px;align-items:end;width:min(88%,1400px);margin:-19px auto 0;padding:24px 32px;background:var(--paper);box-shadow:0 9px 28px #43231d16;border:1px solid var(--line);border-radius:4px}
-html[data-site] .concept-finder h2 {align-self:center;font-family:var(--display);font-size:clamp(1.15rem,1.55vw,1.8rem);color:var(--ink)}
-.concept-finder label {display:grid;gap:5px;font:600 .72rem/1.4 var(--ui);color:var(--ink)}
-.concept-finder select {width:100%;min-width:0;border:1px solid var(--line);background:white;color:var(--ink);padding:9px 10px;border-radius:2px;font:400 .9rem/1.5 var(--ui)}
-.concept-finder button {min-height:40px}
-[data-site="workwise"] .concept-hero {background:var(--brand-dark)}
-[data-site="workwise"] .concept-hero::after,.concept-contact-banner::after {background:linear-gradient(90deg,#091f36f2 0%,#102e4fd9 32%,#102e4f55 62%,transparent 90%)}
-[data-site="workwise"] .concept-intro,[data-site="workwise"] .concept-deck {color:white}
-[data-site="workwise"] .concept-actions a:first-child {color:var(--brand);background:white;border-color:white}
-.concept-contact-banner {position:relative;isolation:isolate;min-height:260px;display:grid;align-items:center;background:var(--brand);color:white}
-.concept-contact-banner img,.concept-contact-banner::after {position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-1;content:""}
-.concept-contact-banner::after {z-index:-1}
-[data-site="ceosuite"] .concept-contact-banner::after {background:linear-gradient(100deg,#380c17ed,#471822aa 42%,transparent 87%)}
-.concept-contact-banner>div {width:88%;margin:auto}
-.concept-contact-banner h1 {font-size:clamp(2.8rem,5vw,5rem);margin-top:.5rem}
+.gallery-preview {
+  position:relative;overflow:hidden;flex:0 0 clamp(44px,3.75vw,70px);min-width:0;
+  padding:0;border:0;border-radius:var(--gallery-radius);background:var(--wash);cursor:pointer;
+}
+.gallery-preview img {filter:saturate(.76);transition:transform .35s ease,filter .3s ease}
+.gallery-preview::after {
+  content:"↗";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:white;color:var(--ink);
+}
+.gallery-preview:is(:hover,:focus-visible) img {filter:none;transform:scale(1.05)}
+.concept-gallery {display:flex;align-items:center;gap:8px;min-height:56px;color:var(--ink);border-bottom:1px solid var(--line)}
+.concept-gallery .gallery-count {font:600 .68rem/1 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.06em;color:var(--brand);margin-left:4px;padding-right:12px;border-right:1px solid var(--line)}
+.concept-gallery [aria-live] {flex:1;min-width:0;font:500 .77rem/1.4 var(--ui)}
+.concept-gallery button {order:-1;width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--ink);border-radius:50%;font:400 1.2rem var(--ui)}
+.concept-gallery button:is(:hover,:focus-visible) {background:var(--wash);color:var(--brand)}
+.concept-finder {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) minmax(0,1.05fr) auto;
+  gap:clamp(14px,2.3vw,40px);align-items:center;padding:24px clamp(16px,2vw,36px);
+  border:1px solid var(--line);border-radius:7px;background:var(--wash);
+}
+html[data-site] main .concept-finder h2 {font:500 clamp(1.45rem,2.1vw,2.3rem)/1.1 var(--display);letter-spacing:-.04em}
+.concept-finder label {display:grid;gap:2px;min-width:0;font:600 .71rem/1.4 var(--ui);color:var(--brand)}
+.concept-finder select {min-width:0;width:100%;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:500 .91rem/1.5 var(--ui)}
+.concept-contact-banner {
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;
+  width:min(91%,1540px);margin-inline:auto;gap:5%;padding-block:clamp(24px,3vw,48px);color:var(--ink);
+}
+.concept-contact-banner>div {grid-area:1/1}
+.concept-contact-banner img {grid-area:1/2;width:100%;height:clamp(180px,20vw,350px);object-fit:cover;border-radius:5px}
+.concept-contact-banner .concept-kicker {color:var(--brand)}
+.concept-contact-banner h1 {font-size:clamp(2.5rem,4.7vw,5rem);margin-top:.6rem;text-wrap:balance}
+.brand-spread h1::before {content:"";display:block;width:40px;height:2px;background:var(--brand);margin-bottom:20px}
+html[data-page="partner-page"] .brand-spread h1 {font-size:clamp(2.1rem,3.4vw,3.8rem)}
 .concept-section-nav {display:flex;gap:clamp(18px,4vw,65px);padding:0 6%;border-block:1px solid var(--line);background:var(--paper);overflow-x:auto;scrollbar-width:thin}
 .concept-section-nav a {padding:19px 0;white-space:nowrap;color:var(--ink);font:550 .87rem var(--ui);text-decoration:none}
 .concept-section-nav a:hover {color:var(--brand);box-shadow:inset 0 -2px var(--brand)}
+.concept-section-nav {position:sticky;top:var(--header-height,0);z-index:4;padding-inline:4.5%;scrollbar-width:thin}
+.concept-section-nav a[aria-current="location"] {color:var(--brand);box-shadow:inset 0 -3px var(--brand)}
+main:has(>.concept-section-nav)>[id] {scroll-margin-top:68px}
 html[data-site] main :is(.ceo-premium-workspace,.wise-service-spaces-card-v3,.ceo-text-and-image,.wise-space-listing,.wise-available-locations-card) {background:var(--paper)}
 .ceo-premium-workspace a.group {display:block;background:white;border:1px solid var(--line);border-radius:4px}
 .ceo-premium-workspace a.group>div.absolute {position:static;padding:18px 16px}
@@ -96,14 +147,17 @@ html[data-site] main .concept-table {max-width:100%;overflow:auto;margin:1.4em 0
 html[data-site="workwise"] :is(.bg-blue,.bg-navy) {background-color:var(--brand-dark)}
 html[data-site="workwise"] .text-blue {color:var(--ink)}
 html[data-site="workwise"] :is(a,button).bg-turquoise {color:white}
-html[data-site="workwise"] .wise-common-banner>.grid {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;background:var(--brand-dark)}
-html[data-site="workwise"] .wise-common-banner>.grid>div:last-child {position:absolute;inset:0;z-index:-2}
-html[data-site="workwise"] .wise-common-banner>.grid::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c263eef,#102d49c9 38%,#102d4933 77%);z-index:-1}
-html[data-site="workwise"] .wise-common-banner .bg-blue {background:transparent;padding:0 6%}
-html[data-site="workwise"] .wise-common-banner .bg-blue>div {min-height:clamp(280px,27vw,420px);height:auto;max-width:36rem;padding:40px 0}
-html[data-site="workwise"] .wise-common-banner .display2 {font:500 clamp(2.4rem,4.4vw,4.8rem)/1.05 var(--display);letter-spacing:-.045em}
-html[data-site="workwise"] .wise-common-banner .display2 :is(code,span) {font:inherit;color:inherit}
-html[data-site="workwise"] .wise-common-banner .scroll-up {line-height:1.55}
+html[data-site="workwise"] .wise-common-banner>.grid {
+  width:min(91%,1540px);margin-inline:auto;padding-block:clamp(24px,3vw,50px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(26px,4vw,72px);align-items:center;
+}
+html[data-site="workwise"] .wise-common-banner .bg-blue {background:white;padding:0}
+html[data-site="workwise"] .wise-common-banner .bg-blue>div {min-height:0;max-width:37rem;padding:12px 0}
+html[data-site="workwise"] .wise-common-banner .text-white {color:var(--ink)}
+html[data-site="workwise"] .wise-common-banner .display2 {font:500 clamp(2.4rem,4.4vw,4.8rem)/1.06 var(--display);letter-spacing:-.05em}
+html[data-site="workwise"] .wise-common-banner .display2 :is(code,span) {font:inherit;color:var(--brand);font-style:italic}
+html[data-site="workwise"] .wise-common-banner .grid>div:last-child>img {width:100%;height:clamp(255px,26vw,450px);object-fit:cover;border-radius:5px}
+html[data-site="workwise"] .wise-common-banner .text-body-medium {font:400 clamp(.95rem,1.1vw,1.1rem)/1.55 var(--ui)}
 html[data-page="get-in-touch"] .wise-book-a-tour-form .grid.lg\:grid-cols-2 {align-items:start;gap:clamp(24px,4vw,64px)}
 html[data-page="get-in-touch"] .wise-book-a-tour-form .grid.lg\:grid-cols-2>div:last-child {grid-row:1;padding-left:0}
 @media(min-width:1024px) {
@@ -142,26 +196,86 @@ html[data-page="office-services"] .office-tabs-mobile-nav {display:none}
   html[data-site] [data-space-rows]>div>div>div:first-child {grid-template-columns:1fr}
   html[data-site] [data-space-rows]>div>div>div:last-child {justify-content:flex-start}
 }
-@media(max-width:900px) {
-  .concept-finder {grid-template-columns:1fr 1fr auto;gap:12px;padding:18px 22px}
+@media(max-width:970px) {
+  .concept-hero {grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+  .gallery-preview:nth-of-type(2) {display:none}
+  .concept-finder {grid-template-columns:1fr 1fr auto}
   .concept-finder h2 {grid-column:1/-1}
 }
-@media(max-width:640px) {
-  .concept-hero {min-height:0;display:flex;flex-direction:column;align-items:stretch}
-  .concept-photos {position:relative;height:clamp(190px,55vw,290px);order:2;z-index:0}
-  .concept-hero::after {display:none}
-  .concept-intro {padding:35px 0 29px}
-  html[data-site] main .concept-intro h1 {font-size:clamp(2.8rem,10.2vw,4rem);max-width:17ch}
-  .concept-intro .concept-kicker {margin-bottom:14px;letter-spacing:.12em;font-size:.65rem}
-  .concept-deck {font-size:.95rem;margin:14px 0;max-width:39ch}
-  .concept-actions {margin-top:19px}
-  .concept-actions a {padding:11px 14px}
-  .concept-gallery {z-index:2;right:4%;bottom:12px}
-  .concept-finder {width:92%;margin:12px auto 0;grid-template-columns:1fr 1fr;padding:15px;gap:9px}
-  .concept-finder select {font-size:.83rem;padding:9px 3px}
+@media(max-width:740px) {
+  .concept-hero {grid-template-columns:minmax(0,1fr);gap:24px;padding-block:30px 18px}
+  .concept-intro {padding-bottom:0}
+  .concept-intro .concept-kicker {margin-bottom:12px}
+  html[data-site] main .concept-intro h1 {font-size:clamp(2.45rem,8.8vw,3.75rem)}
+  [data-site="workwise"] .concept-intro h1 em {display:inline}
+  .concept-deck {margin-top:14px;max-width:44ch}
+  .concept-actions {margin-top:18px}
+  .gallery-stage {height:clamp(185px,55vw,330px);gap:5px}
+  .concept-gallery {min-height:49px;gap:5px}
+  .concept-gallery .gallery-count {padding-right:8px}
+  .concept-finder {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
   .concept-finder button {grid-column:1/-1}
-  .concept-gallery button {width:38px;height:38px}
   .concept-section-nav {gap:20px}
   .concept-section-nav a {font-size:.78rem}
-  .concept-contact-banner {min-height:210px}
+  .concept-contact-banner,
+  html[data-site="workwise"] .wise-common-banner>.grid {grid-template-columns:minmax(0,1fr);gap:18px}
+  .concept-contact-banner img {grid-area:2/1}
+  html[data-site="workwise"] .wise-common-banner .grid>div:last-child>img {height:clamp(170px,47vw,285px)}
+  html[data-site] .fix-buttons {padding-right:8px;bottom:max(12px,env(safe-area-inset-bottom))}
+  html[data-site] .footer-whatsapp-btn {min-width:44px;width:44px;height:44px;padding:4px}
+  html[data-site] .footer-whatsapp-btn span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* Shared surfaces for browsing, comparing and enquiring about workspaces. */
+html[data-site] .form-card[data-contact-form] {
+  background:var(--paper);border-top:3px solid var(--brand);border-radius:8px;
+  box-shadow:0 12px 40px rgb(25 36 46 / 6%);
+}
+html[data-site] .form-card :is(input,select,textarea) {border-radius:5px}
+html[data-site] .form-card :is(input,select,textarea):focus-visible {outline:2px solid var(--brand);outline-offset:2px}
+html[data-site] .ceo-two-columns-card-with-image .grid>div {padding-bottom:22px;border-bottom:1px solid var(--line)}
+html[data-site] .ceo-two-columns-card-with-image .grid .group {border-radius:5px}
+html[data-site] .ceo-two-columns-card-with-image .grid .group>div:first-child img {border-radius:5px;aspect-ratio:1.7;object-fit:cover}
+html[data-site] .ceo-two-columns-card-with-image .grid .group+div {padding-inline:0}
+html[data-site] .ceo-two-columns-card-with-image .grid a {border-radius:999px}
+html[data-site] [data-directory-row],html[data-site] [data-solution-choice] {transition:background-color .22s}
+html[data-site] [data-directory-row]:is(:hover,:focus-visible) {background:var(--wash)}
+html[data-site] [data-directory-copy] h6 {text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px}
+html[data-site] [data-directory-row]:is(:hover,:focus-visible) h6 {text-decoration-color:currentColor}
+html[data-site] .wise-service-spaces-card-v3 .grid>.group>div {border-radius:6px;box-shadow:none;overflow:hidden}
+html[data-site] .wise-service-spaces-card-v3 .grid>.group:is(:hover,:focus-within)>div {border-color:var(--brand)}
+html[data-site] :is(.ceo-blogs_list,.ceo-news,.ceo-blog-detail) a.group:has(h6) {
+  display:block;overflow:hidden;background:var(--paper);border-radius:6px;
+  border:1px solid var(--line);box-shadow:none;
+}
+html[data-site] :is(.ceo-blogs_list,.ceo-news,.ceo-blog-detail) a.group:has(h6):is(:hover,:focus-visible) {
+  border-color:var(--brand);
+}
+html[data-site] :is(.ceo-blogs_list,.ceo-news,.ceo-blog-detail) a.group h6 {
+  font:500 clamp(1.2rem,1.55vw,1.65rem)/1.22 var(--display);color:var(--ink);
+}
+html[data-site] .ceo-blog-detail .blog-content {
+  width:100%;max-width:72ch;margin-inline:auto;font:400 clamp(1rem,1.15vw,1.12rem)/1.75 var(--ui);color:var(--ink);
+}
+html[data-site] .blog-content :is(h2,h3) {margin-block:1.35em .45em;text-wrap:balance}
+html[data-site] .blog-content a {color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+html[data-site] [data-solution-choice]>span:last-child {font:400 1.3rem var(--ui);transition:transform .22s}
+html[data-site] [data-solution-choice]:is(:hover,:focus-visible)>span:last-child {transform:translateX(3px)}
+@media(prefers-reduced-motion:no-preference) {
+  @media(hover:hover) and (min-width:971px) {
+    .gallery-preview {transition:flex-basis .3s ease}
+    .gallery-preview:is(:hover,:focus-visible) {flex-basis:clamp(68px,6.5vw,98px)}
+  }
+  .concept-intro>* {animation:workspace-enter .58s cubic-bezier(.2,.7,.2,1) backwards}
+  .concept-intro h1 {animation-delay:60ms}
+  .concept-deck {animation-delay:110ms}
+  .concept-actions {animation-delay:150ms}
+  .concept-photos img:not([hidden]) {animation:workspace-photo .52s cubic-bezier(.22,.7,.23,1) both}
+  .workspace-reveal {animation:workspace-enter .48s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes workspace-enter {from {opacity:.15;translate:0 12px} to {opacity:1;translate:0 0}}
+  @keyframes workspace-photo {from {clip-path:inset(0 6% 0 0);transform:scale(1.035)} to {clip-path:inset(0);transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce) {
+  .concept-actions a:first-child::before {transition:none}
+  .concept-actions a::after,.gallery-preview img,html[data-site] [data-solution-choice]>span:last-child {transition:none;transform:none}
 }

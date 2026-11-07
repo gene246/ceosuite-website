@@ -15,20 +15,121 @@
   const gallery = document.querySelector('.concept-hero');
   if (gallery) {
     const photos = [...gallery.querySelectorAll('.concept-photos img')];
-    gallery.addEventListener('click', event => {
-      const button = event.target.closest('button[data-shift]');
-      if (!button || !photos.length) return;
-      const current = photos.findIndex(photo => !photo.hidden);
-      const next = (current + Number(button.dataset.shift) + photos.length) % photos.length;
-      photos.forEach((photo,index) => { photo.hidden = index !== next; });
-      gallery.querySelector('[aria-live]').textContent = photos[next].alt;
-    });
+    const stage = gallery.querySelector('.gallery-stage');
+    const frame = gallery.querySelector('.concept-photos');
+    const previews = [];
+    let current = 0;
+    const format = value => String(value).padStart(2,'0');
+    if (stage) {
+      for (let offset=1; offset<=Math.min(2,photos.length-1); offset++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'gallery-preview';
+        button.dataset.shift = String(offset);
+        const image = new Image();
+        image.alt = '';
+        button.append(image);
+        stage.append(button);
+        previews.push(button);
+      }
+    }
+    function selectPhoto(offset) {
+      current = (current + offset + photos.length) % photos.length;
+      photos.forEach((photo,index)=>{ photo.hidden = index !== current; });
+      gallery.querySelector('[aria-live]').textContent = photos[current].alt;
+      const count = gallery.querySelector('.gallery-count');
+      if (count) count.textContent = format(current+1)+' / '+format(photos.length);
+      previews.forEach((button,i)=>{
+        const index = (current+i+1) % photos.length;
+        button.firstElementChild.src = photos[index].src;
+        button.setAttribute('aria-label','Show photograph '+(index+1)+': '+photos[index].alt);
+      });
+    }
+    if (photos.length) {
+      selectPhoto(0);
+      gallery.addEventListener('click',event=>{
+        const button = event.target.closest('button[data-shift]');
+        if (button) selectPhoto(Number(button.dataset.shift));
+      });
+      gallery.querySelector('.workspace-gallery')?.addEventListener('keydown',event=>{
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        selectPhoto(event.key === 'ArrowRight' ? 1 : -1);
+      });
+      let start;
+      frame.addEventListener('pointerdown',event=>{
+        if (event.isPrimary && event.pointerType !== 'mouse') start = {x:event.clientX,y:event.clientY};
+      });
+      frame.addEventListener('pointercancel',()=>{ start = null; });
+      frame.addEventListener('pointerup',event=>{
+        if (!start) return;
+        const dx = event.clientX-start.x, dy = event.clientY-start.y;
+        start = null;
+        if (Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.4) selectPhoto(dx<0 ? 1 : -1);
+      });
+    }
+  }
+
+  // Observe fresh main content on partial visits. Sections remain readable before
+  // observation and when scripts or motion are disabled.
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reveal = new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('workspace-reveal');
+        reveal.unobserve(entry.target);
+      }
+    },{threshold:0.1});
+    function watchSections() {
+      reveal.disconnect();
+      for (const title of document.querySelectorAll('main [block-name] :is(h2,h3,h4,h5):first-of-type')) {
+        if (!title.closest('a,button,.swiper,.concept-hero') && !title.classList.contains('workspace-reveal')) reveal.observe(title);
+      }
+    }
+    watchSections();
+    window.addEventListener('brand:visit',watchSections);
   }
 
   function detailPath(kind, slug) {
     const name = site === 'workwise' && slug === 'chinachem-tower' ? 'work-wise-hong-kong-2' : slug;
     const path = kind + '/' + name + '.html';
     return pages.some(item => item.path === path) ? path : null;
+  }
+
+  const sectionNav = document.querySelector('.concept-section-nav');
+  if (sectionNav) {
+    const links = [...sectionNav.querySelectorAll('a[href^="#"]')];
+    const sections = links.map(link=>document.getElementById(link.hash.slice(1)));
+    const header = document.querySelector('header');
+    let queued = false;
+    function updateSection() {
+      queued = false;
+      if (!sectionNav.isConnected) return;
+      const headerHeight = header?.getBoundingClientRect().height || 0;
+      sectionNav.style.setProperty('--header-height',headerHeight+'px');
+      const top = headerHeight+sectionNav.offsetHeight+12;
+      let active = 0;
+      sections.forEach((section,i)=>{
+        if (section && section.getBoundingClientRect().top<=top) active = i;
+      });
+      links.forEach((link,i)=>{
+        if (i===active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+      const link = links[active];
+      if (link && sectionNav.scrollWidth>sectionNav.clientWidth) {
+        const box = link.getBoundingClientRect();
+        const bounds = sectionNav.getBoundingClientRect();
+        if (box.right>bounds.right || box.left<bounds.left) sectionNav.scrollLeft += box.left-bounds.left-12;
+      }
+    }
+    function scheduleSection() {
+      if (!queued && sectionNav.isConnected) { queued = true; requestAnimationFrame(updateSection); }
+    }
+    window.addEventListener('scroll',scheduleSection,{passive:true});
+    window.addEventListener('resize',scheduleSection);
+    window.addEventListener('brand:visit',scheduleSection);
+    updateSection();
   }
 
   // Older bookmarks retain the existing renderer when the source page wasn't captured.
@@ -181,7 +282,10 @@
       stop(event);
       const url = new URL(location.href);
       url.searchParams.set('loc_filter',option.dataset.value);
-      if (url.href !== location.href) history.pushState(history.state,'',url);
+      if (url.href !== location.href) {
+        if (window.BrandNavigation) window.BrandNavigation.push(history.state,url);
+        else history.pushState(history.state,'',url);
+      }
       window.dispatchEvent(new Event('brand:region'));
       localOffices(option);
       option.closest('.custom-dropdown')?.classList.remove('active','open');

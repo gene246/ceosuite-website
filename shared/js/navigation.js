@@ -3,9 +3,71 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  if (!root.dataset.siteRoot || !window.fetch || !window.AbortController) return;
-  const base = new URL(root.dataset.siteRoot, location.href);
+  const base = new URL(root.dataset.siteRoot || './', location.href);
   const site = root.dataset.site;
+  const other = site === 'ceosuite' ? 'workwise' : 'ceosuite';
+  const otherHome = new URL('../' + other + '/',base);
+  const moduleUrl = new URL('brand-view.js',document.currentScript.src);
+  const frame = window.frameElement;
+  const shell = frame?.hasAttribute('data-brand-view') ? parent.BrandView : null;
+  let loadingShell;
+  let selection = 0;
+
+  function otherBrandHome(url) {
+    return url.origin === otherHome.origin &&
+      (url.pathname === otherHome.pathname || url.pathname === otherHome.pathname+'index.html');
+  }
+
+  function switchBrand(url) {
+    if (shell) return shell.open(url.href,other);
+    const selected = ++selection;
+    loadingShell ||= import(moduleUrl.href).then(module=>window.BrandView = module.createBrandView());
+    loadingShell.then(view=>{
+      if (selection === selected) view.open(url.href,other);
+    }).catch(()=>{ if (selection === selected) location.assign(url); });
+    return true;
+  }
+
+  // This also runs on legacy detail and error pages with the Work Wise footer.
+  document.addEventListener('click',event=>{
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+    const a = event.target.closest('a[href]');
+    if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self') || a.hasAttribute('data-contact')) return;
+    if (!/^https?:$/.test(a.protocol)) return;
+    const url = new URL(a.href);
+    if (otherBrandHome(url)) {
+      event.preventDefault();
+      pending?.abort();
+      switchBrand(url);
+    } else {
+      selection++;
+      (shell || window.BrandView)?.cancel();
+      if (shell && (url.origin !== location.origin || !url.pathname.startsWith(base.pathname) || !/(\/|\.html)$/.test(url.pathname))) {
+        event.preventDefault();
+        parent.location.assign(url.href);
+      } else if (shell && url.pathname === location.pathname && url.search === location.search && url.hash) {
+        event.preventDefault();
+        if (url.href !== location.href) {
+          history.replaceState(history.state,'',url);
+          shell.push(frame,url.href);
+        }
+        focusPage(url);
+      } else if (shell && !root.dataset.siteRoot && a.getAttribute('href') !== '#') {
+        event.preventDefault();
+        shell.open(url.href,site);
+      }
+    }
+  });
+  let pending;
+  window.addEventListener('popstate',event=>{
+    selection++;
+    if (window.BrandView?.traverse(event.state)) event.stopImmediatePropagation();
+  });
+  if (shell) {
+    window.addEventListener('DOMContentLoaded',()=>shell.ready(frame),{once:true});
+    window.addEventListener('brand:visit',()=>shell.updated(frame));
+  }
+  if (!root.dataset.siteRoot || !window.fetch || !window.AbortController) return;
   const directory = path => site === 'ceosuite' && /^(locations\.html|location-listing\/index--[\w-]+\.html)$/.test(path);
   const relative = url => url.pathname.slice(base.pathname.length);
   const simple = new Set(['privacy-policy.html', 'terms-of-use.html', ...(site === 'ceosuite'
@@ -16,7 +78,6 @@
   const entryMain = document.querySelector('main');
   let entryUrl = new URL(location.href);
   let rendered = new URL(location.href);
-  let pending;
   const previousScroll = new Map();
   let chromeReady = false;
   const matchesEntry = url => !entryMain.isConnected && url.pathname === entryUrl.pathname && url.search === entryUrl.search;
@@ -91,6 +152,11 @@
       }
       if (other.hasAttribute('aria-current')) a.setAttribute('aria-current',other.getAttribute('aria-current'));
       else a.removeAttribute('aria-current');
+      if (a.parentElement.tagName === 'LI' && other.parentElement.tagName === 'LI') {
+        for (const name of ['current-menu-item','current-menu-parent','current-menu-ancestor','current_page_item']) {
+          a.parentElement.classList.toggle(name,other.parentElement.classList.contains(name));
+        }
+      }
     });
     header.className = doc.querySelector('header').className;
     document.body.className = doc.body.className;
@@ -146,7 +212,7 @@
       ensureStyles(doc,url);
       if (!traverse) {
         previousScroll.set(rendered.href,window.scrollY);
-        history.pushState({brandVisit:true,from:location.href},'',url);
+        push({brandVisit:true,from:rendered.href},url);
       }
       syncChrome(doc,url);
       if (listing) {
@@ -173,6 +239,7 @@
       if (!request.signal.aborted) {
         console.warn('Opening the page with a document navigation.',error);
         if (traverse || location.href === url.href) location.replace(url);
+        else if (shell) shell.open(url.href,site);
         else location.assign(url);
       }
     } finally {
@@ -182,11 +249,26 @@
 
   function visit(value) {
     const url = new URL(value,location.href);
-    if (!eligible(url)) return false;
+    if (!eligible(url)) return !!(shell && url.origin === location.origin && url.pathname.startsWith(base.pathname) && shell.open(url.href,site));
     if (url.href !== location.href) load(url,false);
     return true;
   }
-  window.BrandNavigation = {visit};
+  function push(state,url) {
+    if (shell) {
+      history.replaceState(state,'',url);
+      shell.push(frame,url.href);
+    } else history.pushState(state,'',url);
+  }
+  function restore(url) {
+    if (!shell || url.origin !== location.origin || !url.pathname.startsWith(base.pathname)) return false;
+    const inPage = url.pathname === rendered.pathname && (url.search === rendered.search || document.querySelector('.ceo-location-near-you'));
+    if (!inPage && !eligible(url)) return false;
+    history.replaceState({},'',url);
+    window.dispatchEvent(new PopStateEvent('popstate',{state:history.state}));
+    if (inPage && url.hash) focusPage(url);
+    return true;
+  }
+  window.BrandNavigation = {visit,push,restore,cancel:()=>pending?.abort()};
   window.addEventListener('brand:region',()=>{ rendered = new URL(location.href); });
   document.addEventListener('click',async event=>{
     if (!event.target.closest('[data-copy-page]')) return;
@@ -214,7 +296,7 @@
     if (a.hasAttribute('data-article-back') && (history.state?.from ||
         (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1))) {
       event.preventDefault();
-      history.back();
+      (shell ? parent.history : history).back();
       return;
     }
     if (url.pathname === location.pathname && url.search === location.search && url.hash) return;

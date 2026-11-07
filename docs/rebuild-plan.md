@@ -4,11 +4,15 @@
 
 The root opens CEO SUITE. Its About Us menu leads to Our Company → Our Brands. The Work Wise card opens the Work Wise section, whose footer links back to CEO SUITE. Both links use the current tab.
 
-Compatible routes fetch their main content and keep the current document. The starting page's initialized controls are retained for browser Back. Switching brand themes and first visits to pages with document-initialized widgets use native navigation. Validate the original menu path and history with `scripts/test-navigation.py`. Run `scripts/compare-design.py live` to check all 166 pages at 320, 390, 768, 1024 and 1440 pixels. The HTTP audit includes the root entry point and saves its results in `reports/rebuild/live-server-links.json`.
+Compatible routes fetch their main content and keep the current document. The starting page's initialized controls are retained for browser Back. The two cross-brand links keep the top-level document open. Each destination theme runs in a same-origin iframe so its menus, sliders and forms initialize normally. The address bar follows the visible page, and refreshing or sharing the URL opens its standalone HTML. Static hosting must allow same-origin framing for this enhancement. Ordinary links provide the fallback.
+
+Validate the original menu path, brand switching and history with `scripts/test-navigation.py`. Run `scripts/compare-design.py live` to check all 166 pages at 320, 390, 768, 1024 and 1440 pixels. The HTTP audit includes the root entry point and saves its results in `reports/rebuild/live-server-links.json`.
 
 The interactive checks covered brand switching, mobile menus, office search and the Work Wise booking enquiry. Live-reload WebSocket connections were also verified in landscape and widescreen layouts. The local raw reference downloads and private configuration are excluded from the initial Git snapshot.
 
 ## Wireframe redesign and full comparison
+
+The white-theme update keeps the two brand accents and local office photographs. Edit the homepage gallery in `scripts/brand_design.py` and regenerate its four homepage routes after changing the markup. The shared CSS and interactions also serve the interior pages. Design references and motion decisions live in `.21st/DESIGN.md`. The navigation test exercises the gallery controls and the location section links in addition to the cross-brand journey.
 
 Use the two concept boards in `wireframes/` to restyle the English sites. Keep the source copy, regional inventory, legacy routes and local enquiry behaviour. Generate shared template changes through the importer so a recovery refresh can reproduce the redesign.
 

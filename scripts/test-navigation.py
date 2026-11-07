@@ -14,6 +14,17 @@ def same_document(page):
     assert page.evaluate("window.originalHeader === document.querySelector('header')")
 
 
+def current_view(page, brand):
+    view = page.locator(f'iframe[data-brand-view="{brand}"]:visible')
+    expect(view).to_have_count(1)
+    assert view.evaluate("""el => {
+      const box = el.getBoundingClientRect();
+      return box.left === 0 && box.top === 0 && Math.abs(box.width-innerWidth)<1
+        && Math.abs(box.height-innerHeight)<1 && document.elementFromPoint(innerWidth/2,innerHeight/2) === el;
+    }""")
+    return view.element_handle().content_frame()
+
+
 def brand_journey(page, width):
     page.set_viewport_size({"width": width, "height": 850})
     page.goto(BASE)
@@ -36,28 +47,79 @@ def brand_journey(page, width):
     page.go_forward()
     card = page.locator("main a[href*='workwise/']")
     expect(card).to_be_visible()
+    page.evaluate("window.journeyDocument = document")
     card.click()
     expect(page).to_have_url(re.compile(r"/workwise/(index.html)?$"))
-    mark(page)
-    page.locator('.concept-actions a[href$="booking.html"]').click()
-    expect(page.locator("#booking-step1")).to_be_visible()
-    same_document(page)
-    page.locator('label[for="private-office"]').click()
-    expect(page.locator("#loc-nan-fung-tower")).to_be_disabled()
-    page.locator('label[for="coworking-zone"]').click()
-    page.locator('label[for="loc-nan-fung-tower"]').click()
-    page.locator("#booking-step1 .booking-step-next-btn").click()
-    page.locator('#booking-step2 [name="date"]').fill("2027-12-10")
-    page.locator("[data-wizard-next]").click()
-    expect(page.locator("#booking-step3")).to_be_visible()
-    expect(page.locator('#booking-step3 [name="location"]')).to_have_value("Nan Fung Tower")
-    same_document(page)
-    page.locator("footer").get_by_role("link", name="CEO Suite Website").click()
+    assert page.evaluate("window.journeyDocument === document")
+    ww = current_view(page, "workwise")
+    assert page.title() == ww.title()
+    assert ww.evaluate("document.documentElement.scrollWidth === innerWidth")
+    ww.evaluate("window.journeyHeader = document.querySelector('header')")
+    ww.locator('.concept-actions a[href$="booking.html"]').click()
+    expect(page).to_have_url(re.compile(r"/workwise/booking.html$"))
+    expect(ww.locator("#booking-step1")).to_be_visible()
+    ww.locator('label[for="private-office"]').click()
+    expect(ww.locator("#loc-nan-fung-tower")).to_be_disabled()
+    ww.locator('label[for="coworking-zone"]').click()
+    ww.locator('label[for="loc-nan-fung-tower"]').click()
+    ww.locator("#booking-step1 .booking-step-next-btn").click()
+    ww.locator('#booking-step2 [name="date"]').fill("2027-12-10")
+    ww.locator("[data-wizard-next]").click()
+    expect(ww.locator("#booking-step3")).to_be_visible()
+    expect(ww.locator('#booking-step3 [name="location"]')).to_have_value("Nan Fung Tower")
+    assert ww.evaluate("window.journeyHeader === document.querySelector('header')")
+    ww.locator("footer").get_by_role("link", name="CEO Suite Website").click()
     expect(page).to_have_url(BASE + "ceosuite/")
+    ceo = current_view(page, "ceosuite")
+    expect(ceo.locator(".concept-hero")).to_be_visible()
+    page.go_back()
+    expect(page).to_have_url(re.compile(r"/workwise/booking.html$"))
+    expect(current_view(page, "workwise").locator("#booking-step3")).to_be_visible()
+    page.go_back()
+    expect(current_view(page, "workwise").locator(".concept-hero")).to_be_visible()
+    page.go_back()
+    expect(card).to_be_visible()
+    expect(page.locator("iframe[data-brand-view]:visible")).to_have_count(0)
+    page.go_forward()
+    expect(current_view(page, "workwise").locator(".concept-hero")).to_be_visible()
+    assert page.evaluate("window.journeyDocument === document")
     assert len(page.context.pages) == 1
 
 
+def direct_brand_links(page):
+    for start in ("workwise/blog/future-of-flexible-work-asia.html", "workwise/404.html"):
+        page.goto(BASE + start)
+        page.evaluate("window.journeyDocument = document")
+        page.locator("footer").get_by_role("link", name="CEO Suite Website").click()
+        expect(page).to_have_url(BASE + "ceosuite/")
+        ceo = current_view(page, "ceosuite")
+        expect(ceo.locator(".concept-hero")).to_be_visible()
+        assert ceo.title() == page.title()
+        page.go_back()
+        expect(page).to_have_url(BASE + start)
+        expect(page.locator("iframe[data-brand-view]:visible")).to_have_count(0)
+        assert page.evaluate("window.journeyDocument === document")
+        page.go_forward()
+        expect(current_view(page, "ceosuite").locator(".concept-hero")).to_be_visible()
+        page.reload()
+        expect(page.locator("html")).to_have_attribute("data-site", "ceosuite")
+        expect(page.locator("iframe[data-brand-view]")).to_have_count(0)
+
+
+def frame_policy_fallback(page):
+    page.goto(BASE + "ceosuite/our-brands.html")
+    target = BASE + "workwise/index.html"
+    # Some static hosts forbid framing. Only the staged response gets that policy.
+    page.route(target, lambda route: route.fulfill(status=200, content_type="text/html",
+               headers={"Content-Security-Policy": "frame-ancestors 'none'"}, body="<main></main>"), times=1)
+    page.locator("main a[href*='workwise/']").click()
+    expect(page).to_have_url(target)
+    expect(page.locator("html")).to_have_attribute("data-site", "workwise")
+    expect(page.locator(".concept-hero")).to_be_visible()
+
+
 def filters_and_article(page):
+    page.goto(BASE + "ceosuite/")
     mark(page)
     region = page.locator(".ceo-location-near-you")
     region.locator(".custom-dropdown .selected-text").click()
@@ -108,6 +170,31 @@ def filters_and_article(page):
     same_document(page)
 
 
+def workspace_galleries(page):
+    for width in (320, 1440):
+        page.set_viewport_size({"width": width, "height": 850})
+        for brand, total in (("ceosuite", 7), ("workwise", 3)):
+            page.goto(BASE + brand + "/")
+            gallery = page.locator(".workspace-gallery")
+            count = gallery.locator(".gallery-count")
+            gallery.locator(".gallery-preview").first.click()
+            expect(count).to_have_text(f"02 / {total:02}")
+            previous = gallery.get_by_role("button", name="Previous workspace photograph")
+            previous.focus()
+            previous.press("ArrowLeft")
+            expect(count).to_have_text(f"01 / {total:02}")
+            previous.click()
+            expect(count).to_have_text(f"{total:02} / {total:02}")
+            photo = gallery.locator(".concept-photos img:not([hidden])")
+            expect(gallery.locator("[aria-live]")).to_have_text(photo.get_attribute("alt"))
+            assert photo.evaluate("el => getComputedStyle(el).animationName === 'none'")
+    page.goto(BASE + "ceosuite/location/centennial-tower.html")
+    nav = page.get_by_role("navigation", name="On this page")
+    amenities = nav.get_by_role("link", name="Amenities")
+    amenities.click()
+    expect(amenities).to_have_attribute("aria-current", "location")
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -121,7 +208,10 @@ if __name__ == "__main__":
         for width in (320, 390, 768, 1024, 1440):
             brand_journey(page, width)
             print(f"{width}px menu, booking and return link passed", flush=True)
+        direct_brand_links(page)
+        frame_policy_fallback(page)
         filters_and_article(page)
+        workspace_galleries(page)
         assert not errors, errors
         print("Filters, clipboard, history and persistent document checks passed")
         browser.close()

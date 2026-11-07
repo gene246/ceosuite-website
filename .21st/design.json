@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "project": {
+    "name": "ceosuite-website",
+    "productType": "Workspace marketing website",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "shared/css/brand-design.css"
+    ],
+    "components": [
+      "scripts/brand_design.py",
+      "shared/js/brand-pages.js"
+    ],
+    "assets": [
+      "shared/fonts",
+      "shared/site-assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "CEO SUITE": "#84233d",
+      "Work Wise": "#234e6d"
+    },
+    "typography": {
+      "display": "Playfair Display",
+      "body": "Inter"
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "editorial"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": [
+      "Photo gallery with next-image previews",
+      "Workspace finder",
+      "Sticky location section navigation"
+    ]
+  },
+  "constraints": {
+    "must": [
+      "Serve directly from the project root with Live Server.",
+      "Keep motion optional and core content readable without JavaScript."
+    ],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "id": "workspace-palette",
+      "decision": "Use white surfaces and real workspace photography across both brands. Burgundy identifies CEO SUITE and ink blue identifies Work Wise.",
+      "source": "Client direction and existing brand assets"
+    },
+    {
+      "id": "workspace-motion",
+      "decision": "Use manual gallery controls, a short image reveal and staggered editorial text. Preserve native scrolling.",
+      "source": "Matcha Marketing demo and 21st.dev Squeeze Carousel"
+    }
+  ],
+  "evidence": [],
+  "generatedAt": "2026-11-07T06:48:26.390Z"
+}
