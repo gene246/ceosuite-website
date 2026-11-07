@@ -1,8 +1,4 @@
 @font-face{font-family:Inter;src:url("../fonts/Inter-Latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
-.brand-switcher {display:flex;align-items:stretch;gap:18px;padding:0 max(5%,calc((100% - 1420px)/2));background:#f4f1ed;color:#352d2f;border-bottom:1px solid #dcd5ce}
-.brand-switcher a {display:inline-flex;align-items:center;min-height:32px;font:550 12px/1.3 Inter,Arial,sans-serif;text-decoration:none;color:inherit}
-.brand-switcher a[aria-current] {box-shadow:inset 0 -2px currentColor}
-.brand-switcher a:hover {text-decoration:underline}
 @font-face{font-family:"Playfair Display";src:url("../fonts/PlayfairDisplay-Latin.woff2") format("woff2");font-weight:400 900;font-display:swap}
 
 html[data-site] {
@@ -19,6 +15,11 @@ html[data-site] main :is(h1,h2,h3,h4,.heading1,.heading2,.heading3,.heading4) {f
 html[data-site] main :is(h5,h6) {letter-spacing:-.02em}
 html[data-site] main :is(.text-eyebrow,.text-label) {letter-spacing:.065em}
 html[data-site] :focus-visible {outline:3px solid #ab721b;outline-offset:3px}
+html[data-site] main[tabindex="-1"]:focus {outline:none}
+@view-transition {navigation:auto}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-old(root),::view-transition-new(root) {animation:none}
+}
 html[data-site] header.custom-header {background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
 html[data-site] header.custom-header .transparent-logo {display:none!important}
 html[data-site] header.custom-header .default-logo {display:block!important}
@@ -79,6 +80,12 @@ html[data-site] .form-card :is(input,select,textarea) {border-color:var(--line);
 html[data-site] .form-grid>* {min-width:0}
 html[data-site] footer {border-top:1px solid var(--line)}
 html[data-site] header.custom-header {position:sticky!important;top:0}
+html[data-site] header .mobile-menu li:has(> .brand-menu-toggle) {position:relative}
+html[data-site] header .mobile-menu li:has(> .brand-menu-toggle)>a {padding-right:48px}
+html[data-site] header .mobile-menu li:has(> .brand-menu-toggle)>a::before {display:none}
+.brand-menu-toggle {position:absolute;right:0;top:0;display:grid;place-items:center;width:48px;height:44px;background:none;border:0;color:inherit}
+.brand-menu-toggle::after {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.brand-menu-toggle[aria-expanded="true"]::after {transform:rotate(225deg)}
 html[data-site] header.custom-header nav>ul>.header-booknow-btn>a,
 html[data-site] a.bg-turquoise, html[data-site] button.bg-turquoise {color:white;background-color:var(--brand);border-radius:3px}
 html[data-site] .bg-turquoise img[src*="right-arrow"] {filter:brightness(0) invert(1)}

@@ -1,7 +1,7 @@
 {
   "server": "http://127.0.0.1:5500/",
   "pages": 167,
-  "references": 51998,
+  "references": 53498,
   "uniqueLocalPaths": 1069,
   "missingFragments": [],
   "httpFailures": []

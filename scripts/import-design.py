@@ -110,6 +110,27 @@ def serialized(node):
     return html.tostring(node, encoding="unicode", method="html", with_tail=False)
 
 
+def local_page_alias(href, output):
+    """Resolve unprefixed English links and recovered production-host paths."""
+    u = urlsplit(href)
+    if u.hostname != HOST:
+        return href
+    path = u.path.removesuffix("index.html").strip("/")
+    production = path == "www.ceosuite.com" or path.startswith("www.ceosuite.com/")
+    if production:
+        path = path.removeprefix("www.ceosuite.com").strip("/")
+    brand = "workwise" if path.startswith("workwise/") else "ceosuite"
+    slug = path.removeprefix("workwise/").strip("/")
+    if production:
+        slug = {"virtual-office": "virtual-offices", "locations": "location-listing"}.get(slug, slug)
+    source = posixpath.join(HOST, BRANDS[brand], slug, "index.html")
+    if source in mapping:
+        return u._replace(scheme="", netloc="", path=rel(mapping[source], output)).geturl()
+    if production:
+        return u._replace(scheme="https", netloc="www.ceosuite.com", path="/"+path+"/").geturl()
+    return href
+
+
 def localize(node, source, output):
     for el in node.iter():
         if not isinstance(el.tag, str):
@@ -131,6 +152,12 @@ def localize(node, source, output):
                 el.set(attr, entities.escape(fragment.text or "") + "".join(serialized(ch) for ch in fragment))
         if el.tag == "style" and el.text:
             el.text = css_urls(el.text, source, output)
+        if el.tag == "a" and el.get("href","").startswith("https://"+HOST+"/"):
+            target = local_page_alias(el.get("href"), output)
+            if target != el.get("href"):
+                el.set("href", target)
+                if "class" in el.attrib:
+                    el.set("class", re.sub(r"[ \t]+(?=\r?\n)", "", el.get("class")))
 
 
 def fragment(markup):
@@ -283,6 +310,17 @@ def page(source, output):
     etree.SubElement(head, "meta", {"http-equiv": "Content-Security-Policy", "content": "connect-src 'self'; form-action 'self'"})
     etree.SubElement(head, "link", rel="stylesheet", href=rel("shared/css/brand-forms.css", output))
     apply_design(doc, brand, slug, rel("shared/css/brand-design.css", output))
+    # Some recovered English articles served Malaysian chrome at Singapore URLs.
+    # Keep their ordinary navigation on the rebuilt site and preserve locale choices.
+    locale = doc.get("lang", "").lower()
+    if brand == "ceosuite" and locale.startswith("en-") and locale != BRANDS[brand]:
+        prefix = "https://"+HOST+"/"+locale+"/"
+        for a in doc.xpath('//header//a[@href] | //footer//a[@href]'):
+            href = a.get("href")
+            if href.startswith(prefix) and not a.xpath('ancestor-or-self::*[contains(@class,"language") or @data-lang-switch-base]'):
+                target = local_page_alias(href.replace(prefix, "https://"+HOST+"/", 1), output)
+                if not urlsplit(target).netloc:
+                    a.set("href", target)
     if not doc.xpath('//*[@id="main"]') and doc.find(".//main") is not None:
         doc.find(".//main").set("id","main")
     brand_scripts = ["data/site.js", "data/locations.js", "data/contact-templates.js", "js/components.js"]
@@ -291,7 +329,7 @@ def page(source, output):
     brand_scripts += ["js/pages/forms.js", "data/page-index.js"]
     if slug in ("blog", "news", "blogs"):
         brand_scripts.append("data/" + ("blogs" if brand=="workwise" else slug) + ".js")
-    for filename in ["shared/js/env.generated.js"] + [brand+"/"+f for f in brand_scripts] + ["shared/js/contact.js", "shared/js/brand-pages.js"]:
+    for filename in ["shared/js/env.generated.js"] + [brand+"/"+f for f in brand_scripts] + ["shared/js/contact.js", "shared/js/brand-pages.js", "shared/js/navigation.js"]:
         etree.SubElement(body, "script", src=rel(filename, output))
     title = (doc.findtext(".//title") or slug).split("|")[0].strip()
     city = parse_qs(urlsplit(entries[source]["finalUrl"]).query).get("ceo_loc", [""])[0]

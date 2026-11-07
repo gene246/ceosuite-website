@@ -2,7 +2,9 @@
 
 ## Project-root Live Server verification
 
-The root opens CEO SUITE. The shared header links to both sections from every public page, including the legacy and error templates. The VS Code Live Server extension backend served all 166 pages at 320, 390, 768, 1024 and 1440 pixels. All 830 renders passed the viewport, visible brand navigation and browser error checks. The HTTP audit covers the entry point as well as the brand pages. Its results are in `reports/rebuild/live-server-links.json`.
+The root opens CEO SUITE. Its About Us menu leads to Our Company → Our Brands. The Work Wise card opens the Work Wise section, whose footer links back to CEO SUITE. Both links use the current tab.
+
+Compatible routes fetch their main content and keep the current document. The starting page's initialized controls are retained for browser Back. Switching brand themes and first visits to pages with document-initialized widgets use native navigation. Validate the original menu path and history with `scripts/test-navigation.py`. Run `scripts/compare-design.py live` to check all 166 pages at 320, 390, 768, 1024 and 1440 pixels. The HTTP audit includes the root entry point and saves its results in `reports/rebuild/live-server-links.json`.
 
 The interactive checks covered brand switching, mobile menus, office search and the Work Wise booking enquiry. Live-reload WebSocket connections were also verified in landscape and widescreen layouts. The local raw reference downloads and private configuration are excluded from the initial Git snapshot.
 

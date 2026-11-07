@@ -145,14 +145,9 @@ def apply_design(doc, brand, slug, stylesheet):
     for header in doc.xpath('//header[contains(@class,"main-header") or contains(@class,"workwise-header")]'):
         classes = header.get("class").split()
         header.set("class", " ".join(c for c in classes if c not in ("common-header-transparent","home-header")))
-        base = doc.get("data-site-root")
-        nav = etree.Element("nav", {"class":"brand-switcher", "aria-label":"Our workspace brands"})
-        for directory, name in (("ceosuite", "CEO SUITE"), ("workwise", "Work Wise")):
-            link = etree.SubElement(nav, "a", href=base+"../"+directory+"/")
-            link.text = name
-            if directory == brand:
-                link.set("aria-current", "true")
-        header.insert(0, nav)
+    if brand == "workwise":
+        for link in doc.xpath('//footer//a[normalize-space(.)="CEO Suite Website"]'):
+            link.set("href", doc.get("data-site-root")+"../ceosuite/")
     for image in doc.xpath('//img[@data-lazy-src]'):
         image.set("src", image.attrib.pop("data-lazy-src"))
         if "data-lazy-srcset" in image.attrib:
@@ -183,6 +178,20 @@ def apply_design(doc, brand, slug, stylesheet):
     if tabs is not None and not doc.xpath('//*[@id="services"]'):
         tabs.set("id", "services")
     if slug.startswith(("blog/", "news/")):
+        for link in main.xpath('.//*[@onclick="copyLink()"]'):
+            link.tag = "button"
+            link.attrib.pop("onclick")
+            link.attrib.pop("href", None)
+            link.set("type", "button")
+            link.set("aria-label", "Copy page link")
+            link.set("data-copy-page", "")
+        for script in main.xpath('.//script[contains(.,"function copyLink(")]'):
+            script.getparent().remove(script)
+        for link in main.xpath('.//a[contains(@onclick,"window.history.back")]'):
+            link.attrib.pop("onclick")
+            link.set("data-article-back", "")
+            listing = "blogs" if brand == "workwise" else slug.split("/")[0]
+            link.set("href", doc.get("data-site-root")+listing+".html")
         for table in main.xpath(".//table"):
             wrapper = etree.Element("div", {"class":"concept-table", "role":"region", "tabindex":"0",
                                            "aria-label":"Article table"})

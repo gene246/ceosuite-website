@@ -163,7 +163,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 		
 		
 <header id="header" x-header x-data="{ isRegionModalOpen: false, isLangOpen: false, isLangOpenMob: false }" :class="$store.header.isScrollDown ? 'scrolled-down' : 'scrolled-up'" class="main-header top-0 left-0 w-full z-[99] default-header shadow-[0_0_4px_0_rgba(0,0,0,0.25)]">
-   <nav class="brand-switcher" aria-label="Our workspace brands"><a href="../../ceosuite/" aria-current="true">CEO SUITE</a><a href="../../workwise/">Work Wise</a></nav><div data-rocket-location-hash="b535ef53dd89fca3b818a77ed0b58a8c" class="relative">
+   <div data-rocket-location-hash="b535ef53dd89fca3b818a77ed0b58a8c" class="relative">
       <div class="container desktop-menu ">
          <div class="container-md">
             <div class="5xl:px-5 3xl:py-[21px] py-5">
@@ -573,7 +573,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
     <div class="container">
         <div class="container-xs">
             <div class="mb-[21px]">
-                <a href="https://prelive.ceosuite.com/news/" target="" onclick="if (document.referrer &amp;&amp; document.referrer.includes(window.location.hostname)) { window.history.back(); return false; }" class="inline-flex text-body-small font-normal leading-[150%] text-black">
+                <a href="../news.html" target="" class="inline-flex text-body-small font-normal leading-[150%] text-black" data-article-back="">
                     <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/icons/back.svg" alt="back" class="object-contain mr-2">
                     <span>Back</span>
                 </a>
@@ -591,9 +591,9 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
                         <a href="https://www.instagram.com/" target="_blank" class="w-9 h-9 min-w-9 inline-flex items-center justify-center aspect-square md:mr-4 mr-2 last:mr-0" rel="noopener">
                             <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/blog/mdi_instagram.svg" alt="mdi_instagram" class="object-contain">
                         </a>
-                        <a href="javascript:void(0)" onclick="copyLink()" class="w-9 h-9 min-w-9 inline-flex items-center justify-center aspect-square md:mr-4 mr-2 last:mr-0">
+                        <button class="w-9 h-9 min-w-9 inline-flex items-center justify-center aspect-square md:mr-4 mr-2 last:mr-0" type="button" aria-label="Copy page link" data-copy-page="">
                             <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/blog/link.svg" alt="link" class="object-contain">
-                        </a>
+                        </button>
                     </div>
                     <div>
                         <span class="text-eyebrow font-medium leading-[160%] text-grey inline-block uppercase">Apr 26, 2013</span>
@@ -702,32 +702,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
         </div>
     </div>
 </div>
-<script>
-    function copyLink() {
-        const url = window.location.href;
-
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(url)
-                .then(() => 1)
-                .catch(err => console.error('Copy failed:', err));
-        } else {
-            fallbackCopy(url);
-        }
-    }
-
-    function fallbackCopy(text) {
-        const input = document.createElement('input');
-        input.value = text;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-    }
-</script>
-			 
-		
-	
-  </main>
+</main>
 
 
 </div>
@@ -826,11 +801,11 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
                     </div>
                     <div class="flex items-center flex-wrap">
                         <div class="inline-flex items-center mt-5 flex-wrap">
-                                                                                                                                        <a href="https://prelive.ceosuite.com/terms-of-use/index.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
+                                                                                                                                        <a href="../terms-of-use.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
                                         after:relative xs:after:-right-3 after:-right-2 after:block after:content-normal after:w-[1px] after:h-5 after:bg-black
                                         last:after:hidden last:pr-0 last:mr-0">
                                             Terms Of Use</a>
-                                                                                                                                                <a href="https://prelive.ceosuite.com/privacy-policy/index.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
+                                                                                                                                                <a href="../privacy-policy.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
                                         after:relative xs:after:-right-3 after:-right-2 after:block after:content-normal after:w-[1px] after:h-5 after:bg-black
                                         last:after:hidden last:pr-0 last:mr-0">
                                             Privacy Policy</a>
@@ -1023,5 +998,5 @@ subscribing to our newsletter.</p>
 
 
 
-<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/en-sg\/news\/virtual-office-a-promising-business","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script src="../../shared/js/env.generated.js"></script><script src="../data/site.js"></script><script src="../data/locations.js"></script><script src="../data/contact-templates.js"></script><script src="../js/components.js"></script><script src="../js/pages/forms.js"></script><script src="../data/page-index.js"></script><script src="../../shared/js/contact.js"></script><script src="../../shared/js/brand-pages.js"></script></body>
+<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/en-sg\/news\/virtual-office-a-promising-business","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script src="../../shared/js/env.generated.js"></script><script src="../data/site.js"></script><script src="../data/locations.js"></script><script src="../data/contact-templates.js"></script><script src="../js/components.js"></script><script src="../js/pages/forms.js"></script><script src="../data/page-index.js"></script><script src="../../shared/js/contact.js"></script><script src="../../shared/js/brand-pages.js"></script><script src="../../shared/js/navigation.js"></script></body>
 </html>

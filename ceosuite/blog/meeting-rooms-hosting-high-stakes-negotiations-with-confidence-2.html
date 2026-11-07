@@ -163,7 +163,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 		
 		
 <header id="header" x-header x-data="{ isRegionModalOpen: false, isLangOpen: false, isLangOpenMob: false }" :class="$store.header.isScrollDown ? 'scrolled-down' : 'scrolled-up'" class="main-header top-0 left-0 w-full z-[99] default-header shadow-[0_0_4px_0_rgba(0,0,0,0.25)]">
-   <nav class="brand-switcher" aria-label="Our workspace brands"><a href="../../ceosuite/" aria-current="true">CEO SUITE</a><a href="../../workwise/">Work Wise</a></nav><div data-rocket-location-hash="b535ef53dd89fca3b818a77ed0b58a8c" class="relative">
+   <div data-rocket-location-hash="b535ef53dd89fca3b818a77ed0b58a8c" class="relative">
       <div class="container desktop-menu ">
          <div class="container-md">
             <div class="5xl:px-5 3xl:py-[21px] py-5">
@@ -573,7 +573,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
     <div class="container">
         <div class="container-xs">
             <div class="mb-[21px]">
-                <a href="../blog.html" onclick="if (document.referrer &amp;&amp; document.referrer.includes(window.location.hostname)) { window.history.back(); return false; }" class="inline-flex text-body-small font-normal leading-[150%] text-black group">
+                <a href="../blog.html" class="inline-flex text-body-small font-normal leading-[150%] text-black group" data-article-back="">
                     <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/icons/back.svg" alt="back" class="object-contain mr-2 group-hover:-translate-x-1 transition-transform">
                     <span>Back</span>
                 </a>
@@ -594,9 +594,9 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
                                 <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/blog/mdi_instagram.svg" alt="mdi_instagram" class="object-contain">
                             </a>
                         
-                                                    <a href="javascript:void(0)" onclick="copyLink()" class="w-9 h-9 min-w-9 inline-flex items-center justify-center aspect-square md:mr-4 mr-2 last:mr-0">
+                                                    <button class="w-9 h-9 min-w-9 inline-flex items-center justify-center aspect-square md:mr-4 mr-2 last:mr-0" type="button" aria-label="Copy page link" data-copy-page="">
                                 <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/blog/link.svg" alt="link" class="object-contain">
-                            </a>
+                            </button>
                                             </div>
                     <div>
                         <span class="text-eyebrow font-medium leading-[160%]  inline-block uppercase text-grey-dark">May 20, 2026</span>
@@ -619,7 +619,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 <p> </p>
 <h2><span style="font-weight: 400">Why the Meeting Environment Matters</span></h2>
 <p><span style="font-weight: 400">High-stakes discussions require focus, privacy, and professionalism. Conducting important negotiations in noisy or unstructured environments can create distractions and weaken the overall experience.</span></p>
-<p><span style="font-weight: 400">A professionally managed</span><a href="https://prelive.ceosuite.com/www.ceosuite.com/conference-facilities/index.html" target="_blank" rel="noopener"> <span style="font-weight: 400">meeting room rental</span></a><span style="font-weight: 400"> provides businesses with a controlled environment that supports serious discussions and presentations.</span></p>
+<p><span style="font-weight: 400">A professionally managed</span><a href="../conference-facilities.html" target="_blank" rel="noopener"> <span style="font-weight: 400">meeting room rental</span></a><span style="font-weight: 400"> provides businesses with a controlled environment that supports serious discussions and presentations.</span></p>
 <p><span style="font-weight: 400">This allows teams to focus entirely on strategy and communication rather than operational concerns.</span></p>
 <p> </p>
 <h2><span style="font-weight: 400">First Impressions Influence Negotiations</span></h2>
@@ -653,12 +653,12 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 <li style="font-weight: 400"><span style="font-weight: 400">video conferencing tools</span></li>
 <li style="font-weight: 400"><span style="font-weight: 400">reliable technical infrastructure</span></li>
 </ul>
-<p><span style="font-weight: 400">Businesses operating from a</span><a href="https://prelive.ceosuite.com/www.ceosuite.com/index.html" target="_blank" rel="noopener"> <span style="font-weight: 400">flexible workspace</span></a><span style="font-weight: 400"> benefit from immediate access to these facilities without managing the technology internally.</span></p>
+<p><span style="font-weight: 400">Businesses operating from a</span><a href="../index.html" target="_blank" rel="noopener"> <span style="font-weight: 400">flexible workspace</span></a><span style="font-weight: 400"> benefit from immediate access to these facilities without managing the technology internally.</span></p>
 <p> </p>
 <h2><span style="font-weight: 400">Flexibility for Growing Businesses</span></h2>
 <p><span style="font-weight: 400">Not every company requires permanent boardrooms or large conference facilities. Flexible meeting solutions allow businesses to access professional environments only when needed.</span></p>
 <p><span style="font-weight: 400">This reduces unnecessary operational costs while maintaining a strong professional image during important meetings.</span></p>
-<p><span style="font-weight: 400">For companies requiring additional workspace support, a</span><a href="https://prelive.ceosuite.com/www.ceosuite.com/serviced-office/index.html" target="_blank" rel="noopener"> <span style="font-weight: 400">serviced office</span></a><span style="font-weight: 400"> can provide integrated office and meeting solutions within the same location.</span></p>
+<p><span style="font-weight: 400">For companies requiring additional workspace support, a</span><a href="../serviced-office.html" target="_blank" rel="noopener"> <span style="font-weight: 400">serviced office</span></a><span style="font-weight: 400"> can provide integrated office and meeting solutions within the same location.</span></p>
 <p> </p>
 <h2><span style="font-weight: 400">Confidence Comes From Preparation</span></h2>
 <p><span style="font-weight: 400">A professional environment helps teams feel more prepared and confident during important discussions.</span></p>
@@ -845,32 +845,7 @@ Business Setup: Your Gateway to the World’s Fastest-Growing Markets</h6>
                     </div>
     </div>
 </div>
-<script>
-    function copyLink() {
-        const url = window.location.href;
-
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(url)
-                .then(() => 1)
-                .catch(err => console.error('Copy failed:', err));
-        } else {
-            fallbackCopy(url);
-        }
-    }
-
-    function fallbackCopy(text) {
-        const input = document.createElement('input');
-        input.value = text;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-    }
-</script>
-			 
-		
-	
-  </main>
+</main>
 
 
 </div>
@@ -969,11 +944,11 @@ Business Setup: Your Gateway to the World’s Fastest-Growing Markets</h6>
                     </div>
                     <div class="flex items-center flex-wrap">
                         <div class="inline-flex items-center mt-5 flex-wrap">
-                                                                                                                                        <a href="https://prelive.ceosuite.com/terms-of-use/index.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
+                                                                                                                                        <a href="../terms-of-use.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
                                         after:relative xs:after:-right-3 after:-right-2 after:block after:content-normal after:w-[1px] after:h-5 after:bg-black
                                         last:after:hidden last:pr-0 last:mr-0">
                                             Terms Of Use</a>
-                                                                                                                                                <a href="https://prelive.ceosuite.com/privacy-policy/index.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
+                                                                                                                                                <a href="../privacy-policy.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
                                         after:relative xs:after:-right-3 after:-right-2 after:block after:content-normal after:w-[1px] after:h-5 after:bg-black
                                         last:after:hidden last:pr-0 last:mr-0">
                                             Privacy Policy</a>
@@ -1166,5 +1141,5 @@ subscribing to our newsletter.</p>
 
 
 
-<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/en-sg\/blog\/meeting-rooms-hosting-high-stakes-negotiations-with-confidence-2","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script src="../../shared/js/env.generated.js"></script><script src="../data/site.js"></script><script src="../data/locations.js"></script><script src="../data/contact-templates.js"></script><script src="../js/components.js"></script><script src="../js/pages/forms.js"></script><script src="../data/page-index.js"></script><script src="../../shared/js/contact.js"></script><script src="../../shared/js/brand-pages.js"></script></body>
+<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/en-sg\/blog\/meeting-rooms-hosting-high-stakes-negotiations-with-confidence-2","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script src="../../shared/js/env.generated.js"></script><script src="../data/site.js"></script><script src="../data/locations.js"></script><script src="../data/contact-templates.js"></script><script src="../js/components.js"></script><script src="../js/pages/forms.js"></script><script src="../data/page-index.js"></script><script src="../../shared/js/contact.js"></script><script src="../../shared/js/brand-pages.js"></script><script src="../../shared/js/navigation.js"></script></body>
 </html>

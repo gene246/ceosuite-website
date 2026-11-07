@@ -13,7 +13,7 @@
  * Also builds the office list on contact-us.html (#offices) if present.
  * ---------------------------------------------------------------------------
  */
-(function () {
+(function fillEnquiryFields() {
   'use strict';
   var E = CEO.esc, locs = CEO.locations();
 
@@ -50,4 +50,5 @@
       }).join('') + (cities[key][0].email ? '<p>' + E(cities[key][0].email) + '</p>' : '') + '</div>';
     }).join('');
   }
+  window.fillEnquiryFields = fillEnquiryFields;
 })();

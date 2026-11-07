@@ -7,7 +7,7 @@
  * Pre-selection from the URL:  ?location=Nan%20Fung%20Tower   ?space=Coworking
  * ---------------------------------------------------------------------------
  */
-(function () {
+(function fillEnquiryFields() {
   'use strict';
   var E = WW.esc;
   Array.prototype.forEach.call(document.querySelectorAll('select[data-fill]'), function (sel) {
@@ -21,4 +21,5 @@
     }
     sel.innerHTML = html;
   });
+  window.fillEnquiryFields = fillEnquiryFields;
 })();

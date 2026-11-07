@@ -5,8 +5,9 @@
   const pages = window.BRAND_PAGES || [];
   const site = root.dataset.site;
   const base = new URL(root.dataset.siteRoot || './', location.href);
-  const params = new URLSearchParams(location.search);
-  const page = location.pathname.split('/').pop();
+  let params = new URLSearchParams(location.search);
+  let page = location.pathname.split('/').pop();
+  const visit = url => window.BrandNavigation?.visit(url) || location.assign(url);
   const local = path => new URL(path, base).href;
   const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
@@ -77,7 +78,7 @@
       stop(event); search(form);
     } else if (form.matches('.js-banner-location-filter-form')) {
       stop(event);
-      location.assign(cityUrl(form.elements.ceo_loc.value, new FormData(form).get('ceo_svc')));
+      visit(cityUrl(form.elements.ceo_loc.value, new FormData(form).get('ceo_svc')));
     }
   }, true);
 
@@ -100,12 +101,14 @@
       reset.dataset.slug = '';
       if (name === 'location') reset.dataset.parentId = '';
       reset.textContent = all;
-      first.parentElement.prepend(reset);
+      if (!dropdown.querySelector('li[data-slug=""]')) first.parentElement.prepend(reset);
       for (const option of dropdown.querySelectorAll('li[data-slug]')) {
         const active = option.getAttribute('aria-disabled') !== 'true' && serviceKey(option.dataset.slug) === serviceKey(value);
         option.classList.toggle('active',active);
         if (active) dropdown.querySelector('.selected-text').textContent = option.textContent.trim();
       }
+      dropdown.classList.remove('active');
+      dropdown.querySelector('input[name="'+name+'"]').value = value || '';
     }
     window.ceoLocationListSettings.themeUrl = local('../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite');
     const products = [];
@@ -154,13 +157,17 @@
     }
     const label = region.querySelector('.custom-dropdown .selected-text');
     if (label) label.textContent = option.textContent.trim();
+    const dropdown = option.closest('.custom-dropdown');
+    const input = dropdown?.querySelector('input');
+    if (input) input.value = option.dataset.value;
+    dropdown?.querySelectorAll('li[data-value]').forEach(el=>el.classList.toggle('active',el===option));
   }
   function restoreRegion() {
-    const value = new URLSearchParams(location.search).get('loc_filter');
+    const value = new URLSearchParams(location.search).get('loc_filter') || region?.querySelector('li[data-value]')?.dataset.value;
     const option = [...(region?.querySelectorAll('li[data-value]') || [])].find(el=>el.dataset.value===value);
     if (option) localOffices(option);
   }
-  document.addEventListener('DOMContentLoaded',restoreRegion);
+  document.addEventListener('DOMContentLoaded',()=>{ if (params.has('loc_filter')) restoreRegion(); });
   document.addEventListener('click', event => {
     const solution = event.target.closest('[data-solution-choice]');
     if (solution) {
@@ -168,20 +175,24 @@
       if (panel) requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}));
     }
     const city = event.target.closest('.ceo-location-list li[data-parent-id]:not([aria-disabled="true"])');
-    if (city) { stop(event); location.assign(cityUrl(city.dataset.slug, params.get('service') || params.get('ceo_svc'))); return; }
+    if (city) { stop(event); visit(cityUrl(city.dataset.slug, params.get('service') || params.get('ceo_svc'))); return; }
     const option = event.target.closest('.ceo-location-near-you li[data-value]');
     if (option) {
       stop(event);
       const url = new URL(location.href);
       url.searchParams.set('loc_filter',option.dataset.value);
-      location.assign(url);
+      if (url.href !== location.href) history.pushState(history.state,'',url);
+      window.dispatchEvent(new Event('brand:region'));
+      localOffices(option);
+      option.closest('.custom-dropdown')?.classList.remove('active','open');
+      option.closest('.custom-dropdown-option')?.classList.remove('active','open');
       return;
     }
     const service = event.target.closest('.ceo-location-list li[data-slug]:not([data-parent-id])');
     if (service) {
       stop(event);
       const city = params.get('ceo_loc') || pages.find(item => item.path === 'location-listing/'+page)?.city;
-      location.assign(cityUrl(city, service.dataset.slug));
+      visit(cityUrl(city, service.dataset.slug));
     }
     const room = event.target.closest('[data-enquire-room]');
     if (room) {
@@ -272,6 +283,16 @@
     }
     function selected(name) { return first.querySelector('input[name="'+name+'"]:checked')?.value || ''; }
     function refresh() {
+      const sku = first.querySelector('[name="space-type"]:checked')?.dataset.sku;
+      const offices = [...first.querySelectorAll('[name="location"]')];
+      for (const radio of offices) {
+        const unavailable = Boolean(sku && radio.dataset.spaces && !JSON.parse(radio.dataset.spaces).includes(sku));
+        radio.disabled = unavailable;
+        if (unavailable) radio.checked = false;
+        for (const label of radio.labels) label.classList.toggle('opacity-40',unavailable);
+      }
+      const available = offices.find(radio=>!radio.disabled);
+      if (available && !selected('location')) available.checked = true;
       const values = {space:selected('space-type'),location:selected('location'),
         date:second.querySelector('[name=date]').value,time:second.querySelector('[name=time]').value,
         duration:second.querySelector('[name=duration]').value};
@@ -290,7 +311,7 @@
       return values;
     }
     for (const name of ['space','location']) {
-      const value=params.get(name);
+      const value=params.get(name) || params.get('booking_'+name);
       if (!value) continue;
       const input=[...first.querySelectorAll('input[name="'+(name==='space'?'space-type':'location')+'"]')]
         .find(el=>slugify(el.value).includes(slugify(value)) || slugify(value).includes(slugify(el.value)));
@@ -308,7 +329,7 @@
     }
     second.querySelector('[name=date]').required=true;
     first.addEventListener('change',refresh); second.addEventListener('change',refresh);
-    document.addEventListener('click',event=>{
+    first.closest('.workwise-booking-step').addEventListener('click',event=>{
       const button=event.target.closest('button[data-step],[data-wizard-next],[data-wizard-back]');
       if (!button) return;
       stop(event);
@@ -317,4 +338,14 @@
     go(1);
   }
   bookingSteps();
+  window.addEventListener('brand:visit', event => {
+    params = new URLSearchParams(location.search);
+    page = location.pathname.split('/').pop();
+    filterLocations();
+    if (!event.detail.restoring) bookingSteps();
+  });
+  window.addEventListener('popstate', () => {
+    params = new URLSearchParams(location.search);
+    if (region?.isConnected) restoreRegion();
+  });
 })();

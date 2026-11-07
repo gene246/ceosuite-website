@@ -4,7 +4,7 @@ One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/
 
 ## Preview
 
-Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). Use the brand names at the top of any page to move between sections. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. The committed contact defaults are empty.
+Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). From CEO SUITE, follow **About Us → Our Company → Our Brands**, then select **Learn More** on the Work Wise card. The **CEO Suite Website** link in the Work Wise footer returns to CEO SUITE. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. The committed contact defaults are empty.
 
 Alternatively, run `npm run dev` and open [the website on port 8080](http://localhost:8080/). The [reference chooser](http://localhost:8080/mirror/) is available when the local archive has been downloaded. Git includes the recovery manifest and scripts. To recreate missing reference files in a fresh clone, run `npm run recover` and `npm run localize:mirror`.
 

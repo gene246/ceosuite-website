@@ -164,7 +164,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 		
 		
 <header id="header" x-header x-data="{ isRegionModalOpen: false, isLangOpen: false, isLangOpenMob: false }" :class="$store.header.isScrollDown ? 'scrolled-down' : 'scrolled-up'" class="main-header top-0 left-0 w-full z-[99] default-header shadow-[0_0_4px_0_rgba(0,0,0,0.25)]">
-   <nav class="brand-switcher" aria-label="Our workspace brands"><a href="../../ceosuite/" aria-current="true">CEO SUITE</a><a href="../../workwise/">Work Wise</a></nav><div data-rocket-location-hash="b535ef53dd89fca3b818a77ed0b58a8c" class="relative">
+   <div data-rocket-location-hash="b535ef53dd89fca3b818a77ed0b58a8c" class="relative">
       <div class="container desktop-menu ">
          <div class="container-md">
             <div class="5xl:px-5 3xl:py-[21px] py-5">
@@ -574,7 +574,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
     <div class="container">
         <div class="container-xs">
             <div class="mb-[21px]">
-                <a href="../blog.html" onclick="if (document.referrer &amp;&amp; document.referrer.includes(window.location.hostname)) { window.history.back(); return false; }" class="inline-flex text-body-small font-normal leading-[150%] text-black group">
+                <a href="../blog.html" class="inline-flex text-body-small font-normal leading-[150%] text-black group" data-article-back="">
                     <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/icons/back.svg" alt="back" class="object-contain mr-2 group-hover:-translate-x-1 transition-transform">
                     <span>Back</span>
                 </a>
@@ -595,9 +595,9 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
                                 <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/blog/mdi_instagram.svg" alt="mdi_instagram" class="object-contain">
                             </a>
                         
-                                                    <a href="javascript:void(0)" onclick="copyLink()" class="w-9 h-9 min-w-9 inline-flex items-center justify-center aspect-square md:mr-4 mr-2 last:mr-0">
+                                                    <button class="w-9 h-9 min-w-9 inline-flex items-center justify-center aspect-square md:mr-4 mr-2 last:mr-0" type="button" aria-label="Copy page link" data-copy-page="">
                                 <img decoding="async" src="../../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/images/blog/link.svg" alt="link" class="object-contain">
-                            </a>
+                            </button>
                                             </div>
                     <div>
                         <span class="text-eyebrow font-medium leading-[160%]  inline-block uppercase text-grey-dark">Mar 03, 2014</span>
@@ -607,8 +607,8 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
                                     </div>
                 <div class="text-body-extra-small font-normal leading-[160%] text-grey blog-content">
                     <p>Today marks a momentous event as CEO SUITE launches its own blog which will give our readers an in depth information of CEO SUITE’s history, locations, products, services and upcoming promotions.</p>
-<p>CEO SUITE, the Region’s Finest Serviced Office, offers 600 ready-to-occupy executive suites in 14 locations which ensure one’s prominent presence in Asia’s 8 most vibrant capital cities in <a title="CEO SUITE Jakarta" href="https://prelive.ceosuite.com/www.ceosuite.com/locations/jakarta-iv/index.html" target="_blank" rel="noopener">Jakarta</a>, <a title="CEO SUITE Singapore" href="http://www.ceosuite.com/locations/singapore" target="_blank" rel="noopener">Singapore</a>, <a title="CEO SUITE Kuala Lumpur" href="https://prelive.ceosuite.com/www.ceosuite.com/locations/kuala-lumpur-i/index.html" target="_blank" rel="noopener">Kuala Lumpur</a>, <a title="CEO SUITE Shanghai" href="https://prelive.ceosuite.com/www.ceosuite.com/locations/shanghai-puxi/index.html" target="_blank" rel="noopener">Shanghai</a>, <a title="CEO SUITE Beijing" href="https://prelive.ceosuite.com/www.ceosuite.com/locations/beijing/index.html" target="_blank" rel="noopener">Beijing</a>, <a title="CEO SUITE Manila" href="https://prelive.ceosuite.com/www.ceosuite.com/locations/manila/index.html" target="_blank" rel="noopener">Manila</a>, <a title="CEO SUITE Bangkok" href="https://prelive.ceosuite.com/www.ceosuite.com/locations/bangkok/index.html" target="_blank" rel="noopener">Bangkok</a> and <a title="CEO SUITE Seoul" href="https://prelive.ceosuite.com/www.ceosuite.com/locations/seoul/index.html" target="_blank" rel="noopener">Seoul</a>. Boasting the city’s best address, each center is of close proximity to deluxe-class business hotels, international restaurants and major financial institutions in each country’s Central Business Districts. With decades of intimate industry knowledge, managed by top-calibre, multilingual management team, CEO SUITE offers a one stop serviced office tailored to all your business requirements. CEO SUITE is definitely the most efficient and prestigious means of establishing your business in Asia.</p>
-<p>One central feature of CEO SUITE is its offer of a complete <a title="Virtual Office" href="https://prelive.ceosuite.com/www.ceosuite.com/virtual-office/index.html" target="_blank" rel="noopener">Virtual Office</a> package. This is patterned on the requirements of the modern business era. With the advent of technological innovations, everyone is always on the go. Business owners are always travelling from one location to another, giving them no sense of permanency. Since they do not have an established office, more often than not, they end up conducting their meetings in restaurants, hotels and even coffee shops. This scenario is not only informal and detrimental to the image of the company but is also wasteful of their resources.</p>
+<p>CEO SUITE, the Region’s Finest Serviced Office, offers 600 ready-to-occupy executive suites in 14 locations which ensure one’s prominent presence in Asia’s 8 most vibrant capital cities in <a title="CEO SUITE Jakarta" href="https://www.ceosuite.com/locations/jakarta-iv/" target="_blank" rel="noopener">Jakarta</a>, <a title="CEO SUITE Singapore" href="http://www.ceosuite.com/locations/singapore" target="_blank" rel="noopener">Singapore</a>, <a title="CEO SUITE Kuala Lumpur" href="https://www.ceosuite.com/locations/kuala-lumpur-i/" target="_blank" rel="noopener">Kuala Lumpur</a>, <a title="CEO SUITE Shanghai" href="https://www.ceosuite.com/locations/shanghai-puxi/" target="_blank" rel="noopener">Shanghai</a>, <a title="CEO SUITE Beijing" href="https://www.ceosuite.com/locations/beijing/" target="_blank" rel="noopener">Beijing</a>, <a title="CEO SUITE Manila" href="https://www.ceosuite.com/locations/manila/" target="_blank" rel="noopener">Manila</a>, <a title="CEO SUITE Bangkok" href="https://www.ceosuite.com/locations/bangkok/" target="_blank" rel="noopener">Bangkok</a> and <a title="CEO SUITE Seoul" href="https://www.ceosuite.com/locations/seoul/" target="_blank" rel="noopener">Seoul</a>. Boasting the city’s best address, each center is of close proximity to deluxe-class business hotels, international restaurants and major financial institutions in each country’s Central Business Districts. With decades of intimate industry knowledge, managed by top-calibre, multilingual management team, CEO SUITE offers a one stop serviced office tailored to all your business requirements. CEO SUITE is definitely the most efficient and prestigious means of establishing your business in Asia.</p>
+<p>One central feature of CEO SUITE is its offer of a complete <a title="Virtual Office" href="../virtual-offices.html" target="_blank" rel="noopener">Virtual Office</a> package. This is patterned on the requirements of the modern business era. With the advent of technological innovations, everyone is always on the go. Business owners are always travelling from one location to another, giving them no sense of permanency. Since they do not have an established office, more often than not, they end up conducting their meetings in restaurants, hotels and even coffee shops. This scenario is not only informal and detrimental to the image of the company but is also wasteful of their resources.</p>
 <p><strong>CEO SUITE’s virtual office</strong> package includes the finest business address giving you unsurpassed presence in Asia’s best locations. The package is equipped with multilingual professional telephone answering service in up to 5 languages, dedicated, trustworthy secretaries who work like your own hire, unlimited lounge access with free WIFI, unlimited free invitations to CEO SUITE’s networking events and functions and most importantly, it provides you with an instant access to CEO SUITE’s multinational networks in Asia. <strong>CEO SUITE’s Virtual Office</strong> is unquestionably the way to establish business in a non-capital intensive, management-free model.</p>
 <p>In conclusion, immediate business set up, zero capital investment, flexible lease terms minus long term commitment, new and unfamiliar markets are now instantly accessible through CEO SUITE, Region’s Finest Serviced Office. Indisputably, WE are your instant bridge to successful business in Asia.</p>
                 </div>
@@ -685,32 +685,7 @@ Business Setup: Your Gateway to the World’s Fastest-Growing Markets</h6>
                     </div>
     </div>
 </div>
-<script>
-    function copyLink() {
-        const url = window.location.href;
-
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(url)
-                .then(() => 1)
-                .catch(err => console.error('Copy failed:', err));
-        } else {
-            fallbackCopy(url);
-        }
-    }
-
-    function fallbackCopy(text) {
-        const input = document.createElement('input');
-        input.value = text;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-    }
-</script>
-			 
-		
-	
-  </main>
+</main>
 
 
 </div>
@@ -809,11 +784,11 @@ Business Setup: Your Gateway to the World’s Fastest-Growing Markets</h6>
                     </div>
                     <div class="flex items-center flex-wrap">
                         <div class="inline-flex items-center mt-5 flex-wrap">
-                                                                                                                                        <a href="https://prelive.ceosuite.com/terms-of-use/index.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
+                                                                                                                                        <a href="../terms-of-use.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
                                         after:relative xs:after:-right-3 after:-right-2 after:block after:content-normal after:w-[1px] after:h-5 after:bg-black
                                         last:after:hidden last:pr-0 last:mr-0">
                                             Terms Of Use</a>
-                                                                                                                                                <a href="https://prelive.ceosuite.com/privacy-policy/index.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
+                                                                                                                                                <a href="../privacy-policy.html" target="" class="text-body-extra-small font-normal leading-[160%] text-black xs:mr-3 mr-2 xs:pr-3 pr-2 relative inline-flex items-center
                                         after:relative xs:after:-right-3 after:-right-2 after:block after:content-normal after:w-[1px] after:h-5 after:bg-black
                                         last:after:hidden last:pr-0 last:mr-0">
                                             Privacy Policy</a>
@@ -1006,5 +981,5 @@ subscribing to our newsletter.</p>
 
 
 
-<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/en-sg\/blog\/ceo-suite-launches-its-blog-3","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script src="../../shared/js/env.generated.js"></script><script src="../data/site.js"></script><script src="../data/locations.js"></script><script src="../data/contact-templates.js"></script><script src="../js/components.js"></script><script src="../js/pages/forms.js"></script><script src="../data/page-index.js"></script><script src="../../shared/js/contact.js"></script><script src="../../shared/js/brand-pages.js"></script></body>
+<script>var rocket_beacon_data = {"ajax_url":"https:\/\/prelive.ceosuite.com\/wp-admin\/admin-ajax.php","nonce":"","url":"https:\/\/prelive.ceosuite.com\/en-sg\/blog\/ceo-suite-launches-its-blog-3","is_mobile":false,"width_threshold":1600,"height_threshold":700,"delay":500,"debug":null,"status":{"atf":true,"lrc":true,"preconnect_external_domain":true},"elements":"img, video, picture, p, main, div, li, svg, section, header, span","lrc_threshold":1800,"preconnect_external_domain_elements":["link","script","iframe"],"preconnect_external_domain_exclusions":["static.cloudflareinsights.com","rel=\"profile\"","rel=\"preconnect\"","rel=\"dns-prefetch\"","rel=\"icon\""]}</script><script src="../../shared/js/env.generated.js"></script><script src="../data/site.js"></script><script src="../data/locations.js"></script><script src="../data/contact-templates.js"></script><script src="../js/components.js"></script><script src="../js/pages/forms.js"></script><script src="../data/page-index.js"></script><script src="../../shared/js/contact.js"></script><script src="../../shared/js/brand-pages.js"></script><script src="../../shared/js/navigation.js"></script></body>
 </html>

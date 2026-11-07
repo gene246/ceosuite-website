@@ -72,10 +72,12 @@ async def audit(side):
                     row["status"] = response.status
                     row.update(await page.evaluate(MEASURE))
                     if side == "live":
-                        destinations = await page.locator(".brand-switcher a:visible").evaluate_all(
-                            "links => links.map(a => new URL(a.href).pathname)")
-                        if destinations != ["/ceosuite/", "/workwise/"]:
-                            issues.add("Brand navigation is missing or points outside the website")
+                        is_ceo = dst.startswith("ceosuite/")
+                        selector = "header a" if is_ceo else "footer a"
+                        target = "/ceosuite/our-brands.html" if is_ceo else "/ceosuite/"
+                        if not await page.locator(selector).evaluate_all(
+                            "(links,path) => links.some(a => a.origin === location.origin && a.pathname === path)", target):
+                            issues.add("Missing local brand navigation")
                     row["issues"] = sorted(issues)
                 except Exception as exc:
                     row["error"] = str(exc)[:250]
