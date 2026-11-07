@@ -309,9 +309,10 @@ def office_walkthroughs(page):
         page.get_by_role("link", name="Take a 3D tour").click()
         tours = page.locator("#virtual-tour")
         offices = tours.get_by_role("combobox", name="Choose an office")
-        for option in offices.locator("option").all():
+        for option in tours.locator("select option").all():
             url = option.get_attribute("value")
-            offices.select_option(url)
+            offices.click()
+            page.get_by_role("option",name=option.inner_text(),exact=True).click()
             expect(tours.locator("iframe")).to_have_attribute("src", url)
             expect(tours.locator("iframe")).to_have_attribute("title", "3D virtual tour · " + option.inner_text())
             expect(tours.get_by_role("link", name="Open tour in Matterport")).to_have_attribute("href", url)

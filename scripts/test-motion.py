@@ -18,6 +18,7 @@ def slideshow(page, brand):
         expect(intro.locator(".intro-perspective img")).to_be_visible()
         intro.get_by_role("button", name="Skip intro").click()
         expect(intro).to_have_count(0)
+    assert page.locator(".concept-photos").evaluate("e=>getComputedStyle(e,'::before').content") == "none"
     page.mouse.move(0, 0)
     count = page.locator(".gallery-count")
     total = "07" if brand == "ceosuite" else "03"
@@ -253,6 +254,34 @@ def brand_return(page):
     expect(view.locator(".concept-photos")).not_to_have_class(re.compile("photo-moving"))
 
 
+def check_heading_wrap(page):
+    heading = page.get_by_role("heading", name="Offices with On-Site Support", exact=True)
+    page.evaluate("document.fonts.ready")
+    # Character positions catch a hyphen moving to a different line even if height is unchanged.
+    positions = """heading => {
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        const range = document.createRange(), left = heading.getBoundingClientRect().left;
+        const result = [heading.offsetHeight];
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            for (let i=0; i<node.length; i++) {
+                if (!node.data[i].trim()) continue;
+                range.setStart(node,i);
+                range.setEnd(node,i+1);
+                result.push(Math.round(range.getBoundingClientRect().left-left));
+            }
+        }
+        return result;
+    }"""
+    original = heading.evaluate(positions)
+    heading.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    words = heading.locator(".workspace-motion-word")
+    expect(words.first).to_be_attached()
+    assert heading.evaluate(positions) == original
+    expect(words).to_have_count(0)
+    assert heading.evaluate(positions) == original
+
+
 def typography(context):
     page = context.new_page()
     page.add_init_script("""window.entries = [];
@@ -329,6 +358,7 @@ def typography(context):
         assert abs(before - page.evaluate("scrollY") - 137) < 2
     page.goto(BASE + "ceosuite/", wait_until="domcontentloaded")
     page.keyboard.press("Escape")
+    check_heading_wrap(page)
     offices = page.locator("select[data-tour-office]")
     values = offices.locator("option").all_text_contents()
     offices.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")

@@ -85,6 +85,23 @@
   // The original mobile header shares one tap target between the page and its submenu.
   // Preserve the page link and give the disclosure its own keyboard/touch target.
   const mobileItems = [...document.querySelectorAll('header .mobile-menu .primary-menu > .menu > .menu-item-has-children')];
+  const menuAnimations = new WeakMap();
+  function setSubmenu(item, open) {
+    if (item.classList.contains('active') === open) return;
+    const list = item.querySelector(':scope > ul');
+    if (!list || !list.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      item.classList.toggle('active',open);
+      return;
+    }
+    const measure = ()=>{
+      const style = getComputedStyle(list);
+      return {maxHeight:list.getBoundingClientRect().height+'px',opacity:style.opacity,marginBottom:style.marginBottom};
+    };
+    const from = measure();
+    menuAnimations.get(list)?.cancel();
+    item.classList.toggle('active',open);
+    menuAnimations.set(list,list.animate([from,measure()],{duration:280,easing:'cubic-bezier(.25,.7,.25,1)'}));
+  }
   mobileItems.forEach((item,i)=>{
     const link = item.querySelector(':scope > a'), list = item.querySelector(':scope > ul');
     if (!link || !list) return;
@@ -104,7 +121,7 @@
     toggle.addEventListener('click',event=>{
       event.stopPropagation();
       const open = !item.classList.contains('active');
-      mobileItems.forEach(other=>other.classList.toggle('active',other===item && open));
+      mobileItems.forEach(other=>setSubmenu(other,other===item && open));
     });
     new MutationObserver(syncDisclosure).observe(item,{attributes:true,attributeFilter:['class']});
   });

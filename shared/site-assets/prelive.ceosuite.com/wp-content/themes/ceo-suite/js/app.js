@@ -7893,6 +7893,7 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
         var iti = window.intlTelInput(input, {
+          useFullscreenPopup: false,
           hiddenInput: function hiddenInput(telInputName) {
             return {
               phone: telInputName,
@@ -11576,6 +11577,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.available-service-button-collpase .button-collpase').forEach(function (button) {
+    if (button.parentElement.hasAttribute('data-disclosure')) return;
     button.addEventListener('click', function () {
       button.closest('.available-service-button-collpase').classList.toggle('active');
     });
@@ -11789,15 +11791,19 @@ document.addEventListener("DOMContentLoaded", function () {
       e.stopPropagation();
       var parent = apply_btn.closest(".position-list, .career-detail");
       var position_name = parent === null || parent === void 0 || (_parent$querySelector = parent.querySelector(".position-title")) === null || _parent$querySelector === void 0 ? void 0 : _parent$querySelector.textContent.trim();
-      if (position) {
-        position.setAttribute("value", position_name);
-        if (career_form) {
-          if (career_form.querySelector("#career-position")) {
-            career_form.querySelector("#career-position").textContent = position_name;
+      if (position) position.value = position_name;
+      if (career_form) {
+        var label = career_form.querySelector("#career-position");
+        var email = career_form.querySelector('[data-template="career"]');
+        if (label) label.textContent = position_name;
+        if (email) {
+          email.dataset.varJob = position_name;
+          if (window.Contact && window.Contact.isConfigured('email')) {
+            email.href = window.Contact.urlFor('email', 'career', {job: position_name});
           }
-          career_form.classList.remove("hidden");
-          document.querySelector("body").classList.add("overflow-hidden");
         }
+        career_form.classList.remove("hidden");
+        document.body.classList.add("overflow-hidden");
       }
     });
   });

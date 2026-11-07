@@ -14,7 +14,9 @@ def booking(page):
     products = page.locator("main ul.products .woocommerce-loop-product__title")
     for key, first in (("date","Meeting Room"), ("popularity","Private Office"), ("rating","Private Office"),
                        ("price","Coworking Zone"), ("price-desc","Meeting Room"), ("menu_order","Coworking Zone")):
-        page.get_by_label("Shop order").select_option(key)
+        label = page.locator(f'select.orderby option[value="{key}"]').inner_text()
+        page.get_by_role("combobox",name="Shop order").click()
+        page.get_by_role("option",name=label,exact=True).click()
         expect(products.first).to_have_text(first)
     search = page.locator("main .wp-block-search input[name=s]")
     search.fill("coworking")

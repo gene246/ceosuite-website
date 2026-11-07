@@ -13,43 +13,145 @@
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionEase = 'cubic-bezier(.23,1,.32,1)';
-  const profileAnimations = new Map();
+  const detailAnimations = new Map();
   document.addEventListener('click',event=>{
-    const summary = event.target.closest('.company-profile > summary');
+    const summary = event.target.closest('main details > summary');
     if (!summary || event.defaultPrevented || reducedMotion.matches || !summary.animate) return;
     event.preventDefault();
     const details = summary.parentElement;
     const expanding = details.dataset.moving ? details.dataset.moving === 'close' : !details.open;
     const from = details.getBoundingClientRect().height;
-    profileAnimations.get(details)?.cancel();
-    // Keep the native content in layout until the closing animation finishes.
+    detailAnimations.get(details)?.cancel();
+    // Measure both native states, including the article border and FAQ padding.
+    details.open = expanding;
+    const to = details.getBoundingClientRect().height;
     details.open = true;
     details.dataset.moving = expanding ? 'open' : 'close';
-    const to = expanding ? details.getBoundingClientRect().height : summary.getBoundingClientRect().height;
     const animation = details.animate([{height:from+'px'},{height:to+'px'}],{
       duration:280,easing:'cubic-bezier(.25,.7,.25,1)'
     });
-    profileAnimations.set(details,animation);
+    detailAnimations.set(details,animation);
     animation.onfinish = ()=>{
-      if (profileAnimations.get(details) !== animation) return;
+      if (detailAnimations.get(details) !== animation) return;
       details.open = expanding;
       delete details.dataset.moving;
-      profileAnimations.delete(details);
+      detailAnimations.delete(details);
     };
   });
   reducedMotion.addEventListener('change',()=>{
-    if (reducedMotion.matches) profileAnimations.forEach(animation=>animation.finish());
+    if (reducedMotion.matches) detailAnimations.forEach(animation=>animation.finish());
   });
-  const faq = site === 'workwise' && document.querySelector('main .ceo-faq');
-  if (faq) {
-    new MutationObserver(changes=>{
-      for (const {target} of changes) {
-        if (target.classList.contains('faq-content')) {
-          target.querySelector('.faq-question')?.setAttribute('aria-expanded',String(target.classList.contains('active')));
-        }
-      }
-    }).observe(faq,{subtree:true,attributes:true,attributeFilter:['class']});
+  // The recovered themes toggle max-height between zero and max-content, which
+  // snaps. A one-row grid can interpolate the full panel at any text size.
+  let disclosureId = 0;
+  function wrapDisclosure(panel) {
+    const track = document.createElement('div');
+    const clip = document.createElement('div');
+    track.className = 'disclosure-track';
+    clip.className = 'disclosure-clip';
+    panel.before(track);
+    track.append(clip);
+    clip.append(panel);
+    panel.id ||= 'workspace-disclosure-' + ++disclosureId;
+    return track;
   }
+  let anchorController;
+  function holdDisclosurePosition(header, closingTrack, top) {
+    anchorController?.abort();
+    const controller = new AbortController();
+    anchorController = controller;
+    // Only compensate for the sibling folding above the selected question.
+    // Yield immediately if the visitor starts scrolling or using another control.
+    for (const type of ['wheel','touchmove','pointerdown','keydown','brand:visit']) {
+      window.addEventListener(type,()=>controller.abort(),{capture:true,passive:true,signal:controller.signal});
+    }
+    function follow() {
+      if (controller.signal.aborted) return;
+      const shift = header.getBoundingClientRect().top - top;
+      if (Math.abs(shift) > .5) window.scrollBy({top:shift,behavior:'instant'});
+      if (header.isConnected && closingTrack.getAnimations().length) requestAnimationFrame(follow);
+      else controller.abort();
+    }
+    follow();
+  }
+  function setupDisclosures() {
+    // The recovered search reads innerText, including answers in inactive tabs.
+    // Inert keeps their controls out of the tab order while preserving search.
+    for (const tab of document.querySelectorAll('.faq-tab-content:not([data-disclosure-tab])')) {
+      tab.dataset.disclosureTab = '';
+      const syncTab = ()=>{ tab.inert = !tab.classList.contains('active'); };
+      syncTab();
+      new MutationObserver(syncTab).observe(tab,{attributes:true,attributeFilter:['class']});
+    }
+    const headers = document.querySelectorAll('main .faq-question,main .postition-title,main .button-collpase');
+    for (const header of headers) {
+      const item = header.parentElement;
+      const panel = header.nextElementSibling;
+      if (item.hasAttribute('data-disclosure') || !panel?.matches('.faq-answer,.position-content,.available-service-button-collpase-content')) continue;
+      wrapDisclosure(panel);
+      const title = header.querySelector('.position-title') || (header.matches('.button-collpase') && header.querySelector('p')) || header;
+      let button = title;
+      if (title.tagName !== 'BUTTON') {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'disclosure-button';
+        button.textContent = title.textContent.trim() || 'Plan Details';
+        title.replaceChildren(button);
+      }
+      button.setAttribute('aria-controls',panel.id);
+      item.dataset.disclosure = '';
+      const sync = open=>{
+        item.classList.toggle('active',open);
+        panel.inert = !open;
+        button.setAttribute('aria-expanded',String(open));
+      };
+      sync(item.classList.contains('active'));
+      header.addEventListener('click',event=>{
+        // Leave the Apply and Book links inside the same header to their own handlers.
+        const action = event.target.closest('a,button');
+        if (action && action !== button) return;
+        event.stopImmediatePropagation();
+        const open = !item.classList.contains('active');
+        const top = header.getBoundingClientRect().top;
+        let closingAbove;
+        if (!header.matches('.button-collpase')) {
+          for (const sibling of item.parentElement.children) {
+            if (sibling === item || !sibling.hasAttribute('data-disclosure')) continue;
+            const track = sibling.querySelector('.disclosure-track');
+            const close = open && sibling.classList.contains('active');
+            const above = sibling.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING;
+            if (above && (close || track.getAnimations().length)) {
+              closingAbove = track;
+            }
+            if (close) sibling.dispatchEvent(new Event('disclosure:close'));
+          }
+        }
+        sync(open);
+        if (closingAbove) holdDisclosurePosition(header,closingAbove,top);
+      },true);
+      item.addEventListener('disclosure:close',()=>sync(false));
+    }
+    for (const bar of document.querySelectorAll('.js-compare-mobile:not([data-disclosure])')) {
+      const button = bar.querySelector('.show-location-compare-list');
+      const panel = bar.querySelector('.location-compare-list');
+      if (!button || !panel) continue;
+      wrapDisclosure(panel);
+      bar.dataset.disclosure = '';
+      button.setAttribute('aria-label','Selected locations');
+      button.setAttribute('aria-controls',panel.id);
+      button.setAttribute('aria-expanded','false');
+      panel.inert = true;
+      button.addEventListener('click',event=>{
+        event.stopImmediatePropagation();
+        const open = bar.classList.toggle('active');
+        button.classList.toggle('active',open);
+        button.setAttribute('aria-expanded',String(open));
+        panel.inert = !open;
+      },true);
+    }
+  }
+  setupDisclosures();
+  window.addEventListener('brand:visit',setupDisclosures);
 
   document.addEventListener('change',event=>{
     if (!event.target.matches('[data-tour-office]')) return;
@@ -78,6 +180,63 @@
   }
   window.addEventListener('blur',releasePress);
 
+  function mountInteriorHero() {
+    const main = document.querySelector('main');
+    const first = main?.firstElementChild;
+    if (!first || main.querySelector('.interior-hero')) return;
+    const story = first.matches('.ceo-blog-detail,.ceo-news-detail');
+    const job = first.matches('.ceo-career-detail');
+    const bookingDetail = first.matches('.ceo-booking-form-and-image-slider');
+    const bookingSteps = main.querySelector(':scope > .workwise-booking-step');
+    const catalog = first.querySelector('.woocommerce-products-header__title');
+    const fallback = !root.dataset.siteRoot && first.matches('.section') && !first.querySelector('.loc-hero');
+    if (!(story || job || bookingDetail || bookingSteps || catalog || fallback || main.matches('.plan-comparison') ||
+        first.matches('.ceo-faq,.ceo-news,.ceo-blogs_list,.ceo-common-content,.workwise-common-content'))) return;
+
+    let title = main.querySelector('h1') || first.querySelector('.js-booking-heading,h3,h5');
+    if (bookingSteps) {
+      title = document.createElement('h1');
+      title.textContent = 'Book Your Workspace';
+    }
+    if (!title || !title.textContent.trim()) return;
+    const hero = document.createElement('section');
+    hero.className = 'interior-hero';
+    const lead = story && title.parentElement.querySelector(':scope > .mb-5 > img:only-child');
+    const photo = lead || document.createElement('img');
+    if (lead) {
+      hero.classList.add('interior-hero--feature');
+      const holder = lead.parentElement;
+      lead.remove();
+      if (!holder.textContent.trim()) holder.remove();
+    } else {
+      const meeting = bookingSteps || bookingDetail || main.matches('.plan-comparison');
+      const asset = site === 'workwise'
+        ? (meeting ? 'sites/2/2026/07/Meeting-Room-1024x572.png' : 'sites/2/2026/06/Private-Office-1024x576.jpeg')
+        : (meeting ? '2026/08/Kuala-Lumpur-Maxis-Meeting-room-1.jpg' : story || job ? '2026/06/Business-Lounge.jpg' : '2026/06/Reception.jpg');
+      photo.src = local('img/uploads/'+asset);
+      photo.alt = '';
+    }
+    photo.loading = 'eager';
+    photo.decoding = 'async';
+    // Keep booking callbacks and career applications scoped to their original section.
+    if (job) (title.closest('.bg-ghost-white1') || title).before(hero);
+    else if (story || bookingDetail) title.before(hero);
+    else main.prepend(hero);
+    if (title.tagName !== 'H1') {
+      const heading = document.createElement('h1');
+      for (const attr of title.attributes) heading.setAttribute(attr.name,attr.value);
+      heading.append(...title.childNodes);
+      title.replaceWith(heading);
+      title = heading;
+    }
+    title.id ||= 'interior-title';
+    hero.setAttribute('aria-labelledby',title.id);
+    hero.append(title,photo);
+  }
+  mountInteriorHero();
+  window.addEventListener('brand:visit',mountInteriorHero);
+  document.addEventListener('DOMContentLoaded',mountInteriorHero,{once:true});
+
   function openWorkspaceIntro() {
     if (window !== window.top || reducedMotion.matches || root.dataset.page === '404') return;
     const navigation = performance.getEntriesByType('navigation')[0];
@@ -88,7 +247,7 @@
         from.origin === location.origin && from.pathname.startsWith(new URL('../'+brand+'/',base).pathname));
       if (internal) return;
     }
-    const photo = document.querySelector('.concept-photos img,main > :first-child img.js-hero-image,main > .concept-contact-banner > img,main > .wise-common-banner img[class*="object-cover"]');
+    const photo = document.querySelector('.concept-photos img,.interior-hero > img,main > :first-child img.js-hero-image,main > .concept-contact-banner > img,main > .wise-common-banner img[class*="object-cover"]');
     const fallback = site === 'workwise' ? 'img/uploads/sites/2/2026/06/1-2-scaled.png' :
       '../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/10-Centennial-Tower-Singapore-scaled.jpg';
     const intro = document.createElement('div');
@@ -378,11 +537,11 @@
       const small = !hero && heading.matches('label,legend,dt,th,figcaption,.concept-kicker,.text-eyebrow,.text-label,.js-hero-subtitle');
       const stagger = Math.min(hero ? 76 : 60,(small ? 260 : 490)/Math.max(1,words.length-1));
       const frames = hero
-        ? [{filter:'blur(6px)',opacity:.35,translate:'0 .12em'},{filter:'blur(0)',opacity:1,translate:'0 0'}]
+        ? [{filter:'blur(6px)',opacity:.35,top:'.12em'},{filter:'blur(0)',opacity:1,top:'0'}]
         : small
-          ? [{opacity:.2,translate:'0 .26em'},{opacity:1,translate:'0 0'}]
-          : [{clipPath:'inset(0 -8% 90%)',translate:'0 .48em',opacity:.28},
-             {clipPath:'inset(-15% -8%)',translate:'0 0',opacity:1}];
+          ? [{opacity:.2,top:'.26em'},{opacity:1,top:'0'}]
+          : [{clipPath:'inset(0 -8% 90%)',top:'.48em',opacity:.28},
+             {clipPath:'inset(-15% -8%)',top:'0',opacity:1}];
       for (const [i,word] of words.entries()) {
         const animation = word.animate(frames,{id:hero ? 'hero-focus' : 'section-words',
           duration:small ? 420 : 620,delay:i*stagger,easing:motionEase,fill:'backwards'});
@@ -542,7 +701,7 @@
       syncTextMotion();
       main?.querySelectorAll(cards).forEach(observeCard);
       for (const image of document.querySelectorAll(photos)) {
-        if (image.closest(excluded) || image.closest('.concept-contact-banner,.ceo-location-banner,.wise-common-banner,.ceo-service-text-and-image:first-child')) continue;
+        if (image.closest(excluded) || image.closest('.interior-hero,.concept-contact-banner,.ceo-location-banner,.wise-common-banner,.ceo-service-text-and-image:first-child')) continue;
         image.classList.add('scroll-photograph');
         if (!image.closest(cards) && image.matches('.blog-content img,img[class*="aspect-"],.article__hero,.wp-post-image')) {
           image.classList.add('framed-photograph');
@@ -560,6 +719,7 @@
       if (reducedMotion.matches) running.forEach(animation=>animation.cancel());
     });
     watchSections();
+    if (!root.dataset.siteRoot) document.addEventListener('DOMContentLoaded',watchSections,{once:true});
     window.addEventListener('brand:visit',watchSections);
   }
 
@@ -1034,6 +1194,217 @@
     go(1);
   }
   bookingSteps();
+  installWorkspacePickers();
+
+  function installWorkspacePickers() {
+    const popup = document.createElement('div');
+    popup.id = 'workspace-options';
+    popup.className = 'workspace-options';
+    popup.setAttribute('role','listbox');
+    popup.hidden = true;
+    if (popup.showPopover) popup.setAttribute('popover','manual');
+    document.body.append(popup);
+    let field, trigger, highlighted, search = '', lastKey = 0, placementFrame = 0;
+
+    function sync(select) {
+      const control = select.closest('.workspace-picker');
+      if (!control) return;
+      control.querySelector('.picker-value').textContent = select.selectedOptions[0]?.label || '';
+      control.tabIndex = select.matches(':disabled') ? -1 : 0;
+      control.setAttribute('aria-disabled',String(select.matches(':disabled')));
+      control.setAttribute('aria-required',String(select.required));
+    }
+    function mount(select) {
+      if (select.multiple || select.size > 1 || select.closest('.workspace-picker')) return;
+      const label = select.labels?.[0]?.cloneNode(true);
+      label?.querySelectorAll('select').forEach(node=>node.remove());
+      const control = document.createElement('span');
+      control.className = 'workspace-picker';
+      control.setAttribute('role','combobox');
+      control.setAttribute('aria-label',select.getAttribute('aria-label') || label?.textContent.trim() || select.name);
+      control.setAttribute('aria-expanded','false');
+      control.setAttribute('aria-controls',popup.id);
+      if (select.hasAttribute('aria-labelledby')) control.setAttribute('aria-labelledby',select.getAttribute('aria-labelledby'));
+      const value = document.createElement('span');
+      value.className = 'picker-value sr-only';
+      select.before(control);
+      control.append(select,value);
+      // Keep the real field as the visible value and form control. The wrapper
+      // handles activation so mouse, touch and keyboard all get the same list.
+      select.setAttribute('aria-hidden','true');
+      select.tabIndex = -1;
+      select.addEventListener('focus',()=>control.focus({preventScroll:true}));
+      select.addEventListener('invalid',()=>control.setAttribute('aria-invalid','true'));
+      select.addEventListener('change',()=>{
+        control.removeAttribute('aria-invalid');
+        sync(select);
+      });
+      control.addEventListener('focus',()=>sync(select));
+      control.addEventListener('click',event=>{
+        event.preventDefault();
+        if (select.matches(':disabled')) return;
+        control.focus({preventScroll:true});
+        if (field === select) close();
+        else open(select);
+      });
+      sync(select);
+    }
+    function close() {
+      if (!field) return;
+      trigger.setAttribute('aria-expanded','false');
+      trigger.removeAttribute('aria-activedescendant');
+      if (popup.hidePopover && popup.matches(':popover-open')) popup.hidePopover();
+      popup.hidden = true;
+      cancelAnimationFrame(placementFrame);
+      field = trigger = null;
+      search = '';
+    }
+    function position() {
+      if (!field) return;
+      if (!trigger.isConnected || !trigger.getClientRects().length) return close();
+      const rect = trigger.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
+      const right = viewport ? viewport.offsetLeft + viewport.width : innerWidth;
+      const width = Math.min(Math.max(rect.width,185),right - (viewport?.offsetLeft || 0) - 16);
+      if (rect.bottom <= (viewport?.offsetTop || 0) || rect.bottom >= bottom) return close();
+      const bounds = {
+        left:Math.max(viewport?.offsetLeft || 0,Math.min(rect.left,right-width-8)),
+        top:rect.bottom+4,width,maxHeight:Math.max(0,Math.min(296,bottom-rect.bottom-12))
+      };
+      for (const [property,value] of Object.entries(bounds)) {
+        const pixels = value+'px';
+        if (popup.style[property] !== pixels) popup.style[property] = pixels;
+      }
+      // Scroll reveals and late-loading photos can move the field without a
+      // scroll or resize event. Follow the anchor only while its list is open.
+      placementFrame = requestAnimationFrame(position);
+    }
+    function roomBelow(anchor) {
+      const viewport = window.visualViewport;
+      const bottom = viewport ? viewport.offsetTop + viewport.height : innerHeight;
+      if (bottom-anchor.getBoundingClientRect().bottom < 150) anchor.scrollIntoView({block:'center',behavior:'instant'});
+      return Math.max(0,bottom-anchor.getBoundingClientRect().bottom-12);
+    }
+    // Keep the original searchable filters and dial-code widget, including their
+    // own selection handlers. Give them room below the field like the form lists.
+    function prepareExisting(event) {
+      // These phone widgets sit inside labels. A country click otherwise also
+      // activates the label's first button and immediately reopens the list.
+      if (event.type === 'click' && event.target.closest?.('label .iti__country')) event.preventDefault();
+      const anchor = event.target.closest?.('.custom-dropdown .selected-text,.iti__selected-country');
+      if (!anchor) return;
+      const container = anchor.closest('.custom-dropdown,.iti');
+      container.style.setProperty('--picker-room',roomBelow(container)+'px');
+    }
+    document.addEventListener('click',prepareExisting,true);
+    document.addEventListener('keydown',event=>{
+      if (['Enter',' ','ArrowDown'].includes(event.key)) prepareExisting(event);
+    },true);
+    function highlight(row) {
+      if (!row) return;
+      highlighted?.classList.remove('is-highlighted');
+      highlighted = row;
+      row.classList.add('is-highlighted');
+      trigger.setAttribute('aria-activedescendant',row.id);
+      if (row.offsetTop < popup.scrollTop) popup.scrollTop = row.offsetTop;
+      else if (row.offsetTop+row.offsetHeight > popup.scrollTop+popup.clientHeight) {
+        popup.scrollTop = row.offsetTop+row.offsetHeight-popup.clientHeight;
+      }
+    }
+    function render() {
+      popup.replaceChildren();
+      highlighted = null;
+      for (const option of field.options) {
+        if (option.hidden) continue;
+        const row = document.createElement('div');
+        row.id = 'workspace-option-'+option.index;
+        row.dataset.index = option.index;
+        row.setAttribute('role','option');
+        row.setAttribute('aria-selected',String(option.selected));
+        if (option.matches(':disabled')) row.setAttribute('aria-disabled','true');
+        row.textContent = option.label;
+        popup.append(row);
+      }
+      highlight(popup.querySelector('[aria-selected="true"]:not([aria-disabled])') || popup.querySelector('[role="option"]:not([aria-disabled])'));
+    }
+    function open(select) {
+      close();
+      field = select;
+      trigger = select.parentElement;
+      roomBelow(trigger);
+      trigger.setAttribute('aria-expanded','true');
+      popup.setAttribute('aria-label',trigger.getAttribute('aria-label'));
+      popup.hidden = false;
+      if (popup.showPopover) popup.showPopover();
+      position();
+      if (field) render();
+    }
+    function choose(row) {
+      if (!field || !row || row.hasAttribute('aria-disabled')) return;
+      const select = field;
+      const index = Number(row.dataset.index);
+      close();
+      if (select.selectedIndex === index) return;
+      select.selectedIndex = index;
+      select.dispatchEvent(new Event('input',{bubbles:true}));
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    popup.addEventListener('mousedown',event=>event.preventDefault());
+    popup.addEventListener('click',event=>choose(event.target.closest('[role="option"]')));
+    document.addEventListener('pointerdown',event=>{
+      if (field && !trigger.contains(event.target) && !popup.contains(event.target)) close();
+    },true);
+    document.addEventListener('focusin',event=>{ if (field && !trigger.contains(event.target)) close(); });
+    document.addEventListener('keydown',event=>{
+      const control = event.target.closest('.workspace-picker');
+      if (!control || event.ctrlKey || event.metaKey || control.querySelector('select').matches(':disabled')) return;
+      const key = event.key;
+      if (key === 'Tab') return close();
+      if (key === 'Escape' && field) {event.preventDefault();event.stopPropagation();return close();}
+      const typing = key.length === 1 && key !== ' ' && !event.altKey;
+      if (!typing && !['Enter',' ','ArrowDown','ArrowUp','Home','End'].includes(key)) return;
+      event.preventDefault();
+      const wasOpen = field === control.querySelector('select');
+      if (!wasOpen) open(control.querySelector('select'));
+      if (!field) return;
+      const rows = [...popup.querySelectorAll('[role="option"]:not([aria-disabled])')];
+      if (key === 'Enter' || key === ' ') {if (wasOpen) choose(highlighted);return;}
+      if (typing) {
+        const now = performance.now();
+        search = (now-lastKey < 700 ? search : '') + key.toLocaleLowerCase();
+        lastKey = now;
+        return highlight(rows.find(row=>row.textContent.trim().toLocaleLowerCase().startsWith(search)));
+      }
+      const index = rows.indexOf(highlighted);
+      if (key === 'Home') highlight(rows[0]);
+      else if (key === 'End') highlight(rows.at(-1));
+      else if (wasOpen) highlight(rows[Math.max(0,Math.min(rows.length-1,index+(key==='ArrowDown' ? 1 : -1)))]);
+    });
+    window.addEventListener('brand:visit',close);
+    window.addEventListener('brand:visibility',close);
+    window.addEventListener('pagehide',close);
+    document.addEventListener('reset',event=>requestAnimationFrame(()=>{
+      for (const select of event.target.querySelectorAll('.workspace-picker > select')) {
+        select.parentElement.removeAttribute('aria-invalid');
+        sync(select);
+      }
+    }));
+    document.querySelectorAll('select').forEach(mount);
+    new MutationObserver(records=>{
+      const changed = new Set();
+      for (const record of records) {
+        if (record.target.closest?.('select')) changed.add(record.target.closest('select'));
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1 || node.matches('.workspace-motion-word')) continue;
+          if (node.matches('select')) mount(node);
+          else node.querySelectorAll('select').forEach(mount);
+        }
+      }
+      for (const select of changed) {sync(select);if (select === field) render();}
+      if (field && !field.isConnected) close();
+    }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','required','selected']});
+  }
   window.addEventListener('brand:visit', event => {
     params = new URLSearchParams(location.search);
     page = location.pathname.split('/').pop();

@@ -12,6 +12,73 @@ html[data-site="workwise"] {
   --ink:#172b3d; --brand:#234e6d; --brand-dark:#17364c; --paper:#fff; --wash:#f3f7f8; --line:#d9e2e5;
   --section-tint:#e8f2ef; --section-rule:#b6cfc9; --section-muted:#415b5d;
 }
+/* Field values stay native to the form. All visible choice lists use the
+   brand palette, including inside the enquiry dialogs and the workspace finder. */
+.workspace-picker {
+  display:block;position:relative;min-width:0;width:100%;cursor:pointer;border-radius:6px;
+}
+html[data-site] .workspace-picker > select {
+  appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;min-height:44px;
+  margin:0;padding:10px 38px 10px 13px;border:1px solid var(--section-rule);border-radius:6px;
+  background:var(--paper);color:var(--ink);font:500 .9375rem/1.4 var(--ui);text-overflow:ellipsis;
+  pointer-events:none;
+}
+.workspace-picker::after {
+  content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;pointer-events:none;
+  border:solid var(--brand);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);
+}
+.workspace-picker[aria-expanded="true"]::after {transform:translateY(-30%) rotate(225deg)}
+html[data-site] .workspace-picker:is(:focus-visible,[aria-expanded="true"]) > select {border-color:var(--brand)}
+.workspace-picker[aria-disabled="true"] {opacity:.55;cursor:default}
+html[data-site] .workspace-picker[aria-invalid="true"] > select {border-color:#a42835}
+.workspace-picker > .picker-value {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+html[data-site] .workspace-options,html[data-site] .custom-dropdown .custom-dropdown-option {
+  box-sizing:border-box;border:1px solid var(--section-rule);border-radius:8px;background:var(--paper);
+  color:var(--ink);box-shadow:0 8px 28px rgb(22 25 28 / .14);padding:5px;
+}
+html[data-site] .workspace-options {
+  position:fixed;inset:auto;margin:0;z-index:2147483647;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--section-rule) transparent;font:500 .925rem/1.4 var(--ui);
+}
+.workspace-options[hidden] {display:none!important}
+html[data-site] .custom-dropdown .custom-dropdown-option,
+html[data-site] .custom-dropdown.active .custom-dropdown-option {top:calc(100% + 4px);bottom:auto;min-width:0}
+html[data-site] .workspace-options [role="option"],html[data-site] .custom-dropdown-option li {
+  position:relative;display:flex;align-items:center;min-height:40px;padding:8px 30px 8px 12px;
+  border-radius:4px;cursor:pointer;line-height:1.4;
+}
+html[data-site] .workspace-options [role="option"]:is(:hover,.is-highlighted),
+html[data-site] .custom-dropdown-option li:not(.is-disabled):hover {background:var(--wash);color:var(--brand-dark)}
+html[data-site] .workspace-options [aria-selected="true"],html[data-site] .custom-dropdown-option li.active {
+  background:var(--section-tint);color:var(--brand-dark);font-weight:600;
+}
+.workspace-options [aria-selected="true"]::after,html[data-site] .custom-dropdown-option li.active::after {
+  content:"";position:absolute;right:13px;top:50%;width:6px;height:10px;border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg);
+}
+html[data-site] .workspace-options [aria-disabled="true"] {opacity:.5;cursor:default}
+html[data-site] .custom-dropdown-option li:is([hidden],.is-search-hidden,.is-hidden,.hidden) {display:none}
+html[data-site] .custom-dropdown.active .custom-dropdown-option {
+  max-height:min(300px,var(--picker-room,45dvh));overflow-y:auto;overscroll-behavior:contain;
+}
+html[data-site] .iti .iti__dropdown-content {
+  top:calc(100% + 4px);bottom:auto;max-height:min(310px,var(--picker-room,45dvh));
+  border:1px solid var(--section-rule);border-radius:8px;background:var(--paper);color:var(--ink);
+  box-shadow:0 8px 28px rgb(22 25 28 / .14);overflow:auto;overscroll-behavior:contain;
+}
+html[data-site] .iti .iti__country {padding:8px 12px;font:500 .9rem/1.4 var(--ui)}
+html[data-site] .iti .iti__dropdown-content > .iti__country-list {
+  position:static;width:100%;max-height:min(240px,calc(var(--picker-room,45dvh) - 50px));
+  margin:0;padding:3px;border:0;box-shadow:none;overflow-y:auto;
+}
+html[data-site] .iti .iti__country.iti__highlight {background:var(--section-tint);color:var(--brand-dark)}
+@media(prefers-reduced-motion:no-preference) {
+  .workspace-picker::after {transition:transform .18s ease}
+  .workspace-options:not([hidden]) {animation:workspace-options-in .14s ease-out}
+  @keyframes workspace-options-in {from {opacity:0;transform:translateY(-3px)}}
+}
 html[data-site] body,html[data-site] .font-primary,html[data-site] .font-tertiary {font-family:var(--ui)}
 html[data-site] body {color:var(--ink);background:var(--paper)}
 html[data-site] main :is(h1,h2,h3,h4,.heading1,.heading2,.heading3,.heading4) {font-family:var(--display);letter-spacing:-.035em;line-height:1.12;font-weight:500}
@@ -156,7 +223,31 @@ html[data-site="workwise"] #booking-step2 [hidden] {display:none}
 .workspace-audience {list-style:disc;padding:12px 0 0 1.3rem;font-size:.92rem}
 .ceo-text-and-image .grid:has(.company-profile) {align-items:start}
 .company-profile {margin:14px 0;display:flow-root}
-.company-profile[data-moving] {overflow:clip}
+main details[data-moving] {box-sizing:border-box;overflow:clip}
+.disclosure-track {display:grid;grid-template-rows:0fr}
+.active > .disclosure-track {grid-template-rows:1fr}
+.disclosure-clip {min-height:0;overflow:hidden}
+.js-compare-mobile .disclosure-clip > .location-compare-list {
+  max-height:none;opacity:1;margin:0;padding-block:1.25rem 1rem;
+}
+.disclosure-button {font:inherit;text-align:inherit;color:inherit;cursor:pointer}
+.faq-question > .disclosure-button {width:100%}
+[data-disclosure] button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+main [data-disclosure] .disclosure-clip > .faq-answer {
+  max-height:none;opacity:1;padding-top:1.25rem;transition:none;
+}
+main [data-disclosure] .disclosure-clip > .position-content {
+  max-height:none;border-width:1px;padding-block:2rem;transition:none;
+}
+main .available-service-button-collpase > .disclosure-track {
+  position:absolute;inset:100% 0 auto;z-index:2;
+}
+main [data-disclosure] .disclosure-clip > .available-service-button-collpase-content {
+  position:static;max-height:none;opacity:1;transition:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .disclosure-track {transition:grid-template-rows 280ms cubic-bezier(.25,.7,.25,1)}
+}
 .company-profile summary {display:block;padding-block:10px;line-height:24px;cursor:pointer;color:var(--brand);font-weight:600}
 .company-profile summary::-webkit-details-marker {display:none}
 .company-profile summary::before {
@@ -329,6 +420,9 @@ html[data-site] header .mobile-menu li:has(> .brand-menu-toggle)>a::before {disp
 .brand-menu-toggle {position:absolute;right:0;top:0;display:grid;place-items:center;width:48px;height:44px;background:none;border:0;color:inherit}
 .brand-menu-toggle::after {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .brand-menu-toggle[aria-expanded="true"]::after {transform:rotate(225deg)}
+html[data-site] header .mobile-menu .primary-menu > .menu > li.menu-item-has-children:has(> .brand-menu-toggle) > ul.sub-menu {
+  transition:none!important; /* The toggle measures and animates the submenu's natural height. */
+}
 html[data-site] header.workspace-header nav>ul>.header-booknow-btn>a,
 html[data-site] a.bg-turquoise, html[data-site] button.bg-turquoise {color:white;background-color:var(--brand);border-radius:3px}
 html[data-site] .bg-turquoise img[src*="right-arrow"] {filter:brightness(0) invert(1)}
@@ -465,7 +559,8 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
   body:has(> .workspace-intro) [data-focus-title] {opacity:0}
   .concept-deck {animation-delay:80ms}
   .concept-actions {animation-delay:120ms}
-  .concept-contact-banner>img,.wise-common-banner .grid>div:last-child>img {animation:workspace-image-enter .44s var(--motion-out) backwards}
+  .concept-contact-banner>img,.wise-common-banner .grid>div:last-child>img,
+  body:not(:has(> .workspace-intro)) .interior-hero>img {animation:workspace-image-enter .44s var(--motion-out) backwards}
   .concept-photos img:not([hidden]) {
     animation:workspace-drift 12s ease-in-out infinite alternate;
     animation-play-state:paused;
@@ -489,7 +584,7 @@ html[data-site] {--motion-out:cubic-bezier(.23,1,.32,1)}
 
 /* Recovered themes colour descendant spans. Each word should keep the colour
    of its original parent, including an emphasised phrase inside a title. */
-html[data-site] .workspace-motion-word {display:inline-block;max-width:100%;color:inherit!important;pointer-events:none}
+html[data-site] .workspace-motion-word {display:inline;position:relative;color:inherit!important;pointer-events:none}
 
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   .concept-actions a:first-child::after,
@@ -623,7 +718,7 @@ html[data-site] .concept-hero .concept-intro :is(h1,em,.concept-kicker,.concept-
 .plan-faq h2 {margin-bottom:18px}
 .plan-faq details {padding:14px 0;border-bottom:1px solid var(--line)}
 .plan-faq summary {cursor:pointer;font-weight:600}
-.plan-faq details[open] summary {margin-bottom:12px}
+.plan-faq details > p {padding-top:12px}
 @media(prefers-reduced-motion:no-preference) {
   html[data-site] main img.scroll-photograph {
     opacity:var(--scroll-opacity,1)!important;translate:0 var(--scroll-shift,0px);
@@ -769,7 +864,7 @@ html[data-site] main.plan-comparison {box-sizing:border-box;width:100%;padding-i
 .plan-grid article {background:var(--paper)}
 .plan-faq {border-top:2px solid var(--brand);padding-top:1.75rem}
 html[data-site] main :is(.ceo-blog-detail,.ceo-news-detail,.ceo-common-content,.workwise-common-content,.ceo-career-detail)
-  :is(h1,.heading3):not(.blog-content *) {
+  :is(h1,.heading3):not(.blog-content *,.interior-hero > *) {
   color:var(--ink);font:500 clamp(2rem,4vw,4.25rem)/1.1 var(--display);letter-spacing:-.045em;text-wrap:balance;
 }
 html[data-site] main :is(.blog-content,.common-content) > :is(p,ol,ul) {max-width:72ch;line-height:1.72}
@@ -846,16 +941,6 @@ html[data-site="workwise"] {
   --edge-metal:#548d88;--edge-light:#b6ddd3;--edge-deep:#193941;
   --panel-shadow:rgba(22,62,66,.15);
 }
-.concept-hero .concept-photos::before {
-  content:"";position:absolute;z-index:3;inset:clamp(9px,1.25vw,22px);
-  border:1px solid rgb(255 255 255 / 36%);pointer-events:none;
-  background:
-    linear-gradient(var(--edge-light) 0 0) left top / 3rem 2px,
-    linear-gradient(var(--edge-light) 0 0) left top / 2px 1.6rem,
-    linear-gradient(var(--edge-light) 0 0) right bottom / 3rem 2px,
-    linear-gradient(var(--edge-light) 0 0) right bottom / 2px 1.6rem;
-  background-repeat:no-repeat;
-}
 html[data-site] .concept-hero .concept-gallery {
   background:var(--edge-deep);color:#fff;border-block:1px solid var(--edge-metal);gap:10px;
 }
@@ -883,7 +968,7 @@ html[data-site] main :is(img.framed-photograph,.concept-contact-banner>img,.wise
   .ceo-text-and-image img.object-cover,.ceo-partner-image-and-text img.object-cover) {
   box-sizing:border-box;border:1px solid var(--section-rule);
 }
-html[data-site] main :is(.ceo-blog-detail,.ceo-news-detail,.ceo-career-detail) [data-focus-title] {
+html[data-site] main :is(.ceo-blog-detail,.ceo-news-detail,.ceo-career-detail) [data-focus-title]:not(.interior-hero > *) {
   border-inline-start:3px solid var(--edge-metal);padding-inline-start:clamp(.75rem,1.5vw,1.5rem);
 }
 main :is(.plan-grid,.company-services) article {border-top:2px solid var(--edge-metal)}
@@ -894,10 +979,6 @@ html[data-site] main .concept-table {border:1px solid var(--section-rule);border
 @media(prefers-reduced-motion:no-preference) {
   main > [data-section-edge="drawn"]::before {animation:workspace-rule-draw .85s var(--motion-out) backwards}
   @keyframes workspace-rule-draw {from {transform:scaleX(.07);opacity:.4} to {transform:scaleX(1);opacity:1}}
-  body:not(:has(> .workspace-intro)) .concept-hero .concept-photos::before {
-    animation:workspace-frame-in .8s var(--motion-out) backwards;
-  }
-  @keyframes workspace-frame-in {from {clip-path:inset(0 38% 0 38%);opacity:.15} to {clip-path:inset(0);opacity:1}}
   html[data-site] main img.framed-photograph {
     scale:var(--photo-scale,1);
   }
@@ -926,5 +1007,55 @@ html[data-site] main [data-workspace-panel]:focus-within {
   box-shadow:inset 0 -3px var(--edge-metal);border-color:var(--edge-metal);
 }
 @media(forced-colors:active) {
-  main > [data-section-edge],.concept-hero .concept-photos::before {border-color:CanvasText}
+  main > [data-section-edge] {border-color:CanvasText}
+}
+
+/* A compact editorial opening for pages without a gallery or photo banner. */
+.interior-hero {
+  --hero-ink:#38232b;--hero-rule:#d7ad80;
+  position:relative;isolation:isolate;display:grid;align-items:center;
+  min-height:clamp(13rem,19vw,19rem);background:var(--hero-ink);overflow:hidden;
+  border-bottom:2px solid var(--hero-rule);
+}
+html[data-site="workwise"] .interior-hero {--hero-ink:#16384a;--hero-rule:#8fcbbd}
+html[data-site] main .interior-hero > img {
+  position:absolute;inset:0 0 0 auto;width:42%;height:100%;max-width:none;
+  object-fit:cover;object-position:center;border:0;border-radius:0;
+  clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);
+}
+html[data-site] main .interior-hero > h1 {
+  position:relative;z-index:1;box-sizing:border-box;width:58%;min-width:0;max-width:none;
+  margin:0;padding:clamp(1.5rem,3vw,3.5rem) clamp(1.25rem,3vw,3.5rem) clamp(1.8rem,3vw,3.5rem) clamp(1.5rem,4.5vw,5.5rem);
+  color:white;font:500 clamp(2rem,3.5vw,3.9rem)/1.08 var(--display);
+  letter-spacing:-.035em;text-align:start;text-wrap:balance;white-space:normal;overflow-wrap:anywhere;border:0;
+}
+.interior-hero > h1::before {
+  content:"";display:block;width:2.75rem;height:2px;margin-bottom:.45em;background:var(--hero-rule);
+}
+main :is(.ceo-news-detail,.ceo-blog-detail,.ceo-career-detail,.ceo-booking-form-and-image-slider) .interior-hero {
+  margin-bottom:clamp(1.25rem,2.5vw,2.5rem);
+}
+html[data-site] main:has(> .interior-hero) > :is(.ceo-common-content,.workwise-common-content) div:has(> .common-content,> .mt-8.workwise-common-content) {
+  display:block;max-width:76ch;margin-inline:auto;
+}
+html[data-site] main.plan-comparison:has(> .interior-hero) {padding-top:0}
+html[data-site] main.plan-comparison > .interior-hero {margin-inline:calc(-1 * max(4.5vw,(100vw - 1320px) / 2))}
+main > .interior-hero + :is(.ceo-faq,.ceo-news,.ceo-blogs_list) {padding-top:clamp(1.5rem,4vw,4rem)}
+@media(max-width:700px) {
+  .interior-hero {min-height:10.5rem}
+  html[data-site] main .interior-hero > img {
+    width:100%;clip-path:none;mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 45%,rgba(0,0,0,.34) 85%,rgba(0,0,0,.78));
+  }
+  html[data-site] main .interior-hero > h1 {width:87%;padding:1.75rem 1.2rem;font-size:clamp(1.9rem,7.8vw,2.65rem)}
+}
+/* Editorial images can include headlines and illustrations right up to their edges. */
+.interior-hero--feature {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+html[data-site] main .interior-hero--feature > h1 {width:100%}
+html[data-site] main .interior-hero--feature > img {
+  position:static;width:100%;height:auto;max-height:clamp(14rem,26vw,24rem);
+  object-fit:contain;clip-path:none;mask-image:none;
+}
+@media(max-width:700px) {
+  .interior-hero--feature {grid-template-columns:minmax(0,1fr)}
+  html[data-site] main .interior-hero--feature > img {max-height:17rem}
 }

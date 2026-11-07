@@ -574,6 +574,9 @@ def apply_design(doc, brand, slug, stylesheet):
         virtual_tours(main, slug)
     if brand == "workwise":
         directory_rows(main)
+        if slug in ("private-offices", "space/for-teams-who-need-focus-and-privacy"):
+            for image in main.xpath('.//*[contains(@class,"workwise-space-detail-banner-slider")]//img[not(@src) or @src=""]'):
+                image.set("src", doc.get("data-site-root") + "img/uploads/sites/2/2026/06/Private-Office-1024x576.jpeg")
         for index, question in enumerate(main.xpath('.//*[contains(concat(" ",@class," ")," faq-question ")]')):
             answer = question.xpath('../*[contains(@class,"faq-answer")]')[0]
             answer.set("id", "wise-faq-answer-"+str(index))
