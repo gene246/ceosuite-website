@@ -12,7 +12,7 @@ def check(page, mobile):
         Element.prototype.animate = function(frames, options) {
             if (options?.id === 'workspace-price-roll') rolls.push(this.textContent.split('\\n').at(-1));
             const animation = animate.call(this, frames, options);
-            if (this.matches('.ceo-premium-workspace a.group')) {
+            if (this.matches('.ceo-premium-workspace a.group,.plan-grid article')) {
                 queueMicrotask(() => {
                     if (animation.id === 'workspace-card') arrivals.push(this.getAttribute('href'));
                 });
@@ -100,6 +100,28 @@ def check_workwise(page, mobile):
             assert prices.last.evaluate("e=>getComputedStyle(e,'::after').animationName") == "wise-price-shine"
 
 
+def check_compare_plans(page, mobile):
+    page.goto(f"{BASE}/ceosuite/compare-plans.html")
+    page.keyboard.press("Escape")
+    cards = page.locator(".plan-grid article")
+    expect(cards).to_have_count(4)
+    for card in cards.all():
+        card.scroll_into_view_if_needed()
+        expect(card).not_to_have_attribute("data-price-enter", "")
+    page.wait_for_function("arrivals.length===4 && rolls.length===7")
+    expect(cards.locator(".plan-price")).to_have_text([
+        "Singapore from SGD 800/mo", "Singapore from SGD 54/mo",
+        "Singapore from SGD 75/day", "Price on enquiry"
+    ])
+    if not mobile:
+        cards.first.hover()
+        page.wait_for_function("shines===1")
+    for width, rows in ((1440, 1), (768, 2), (390, 4)):
+        page.set_viewport_size({"width": width, "height": 850})
+        assert cards.evaluate_all("cs=>new Set(cs.map(c=>c.offsetTop)).size") == rows
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -109,6 +131,7 @@ if __name__ == "__main__":
             page.route("https://**/*", lambda route: route.abort())
             check(page, mobile)
             check_workwise(page, mobile)
+            check_compare_plans(page, mobile)
             print(f"{width}px pricing motion passed", flush=True)
             page.close()
         browser.close()

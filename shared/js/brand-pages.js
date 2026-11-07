@@ -650,7 +650,7 @@
         if (!entry.isIntersecting) continue;
         const target = entry.target;
         const slide = target.matches('.ceo-premium-workspace .swiper-slide');
-        const premium = slide || target.matches(wiseCard);
+        const premium = slide || target.matches(wiseCard) || target.matches('.plan-grid > article');
         if (premium && entry.intersectionRatio < .12) continue;
         const el = slide ? target.querySelector(':scope > a.group') : target;
         reveal.unobserve(target);
@@ -684,7 +684,7 @@
         el.setAttribute('data-price-enter','');
         reveal.observe(el.parentElement);
       } else {
-        if (el.matches(wiseCard)) el.setAttribute('data-price-enter','');
+        if (el.matches(wiseCard) || el.matches('.plan-grid > article')) el.setAttribute('data-price-enter','');
         reveal.observe(el);
       }
     }

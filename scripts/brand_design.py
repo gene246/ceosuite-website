@@ -411,9 +411,22 @@ def comparison_page(doc):
     etree.SubElement(main, "h1").text = "Compare Plans"
     etree.SubElement(main, "p").text = source.xpath('string(//*[@id="overview"]//h2/following-sibling::p[1])').strip()
     grid = etree.SubElement(main, "div", {"class": "plan-grid"})
+    singapore = html.parse(str(ARCHIVE / "prelive.ceosuite.com/en-sg/index.html"))
+    rates = {a.get("href"): a.xpath("string(.//p)").strip()
+             for a in singapore.xpath('//*[@block-name="ceo-premium-workspace"]//a')}
+    services = {"Serviced Office":"serviced-office", "Virtual Office":"virtual-offices", "Co-working Space":"co-working"}
     for plan in source.xpath('//*[@id="overview"]//li/div[h3]'):
         card = etree.SubElement(grid, "article")
-        etree.SubElement(card, "h2").text = plan.findtext("h3").strip()
+        name = plan.findtext("h3").strip()
+        etree.SubElement(card, "h2").text = name
+        rate = re.fullmatch(r"From SGD (\d+)/(\w+)", rates.get(services.get(name,"") + "/index.html",""))
+        price = etree.SubElement(card, "p", {"class":"plan-price"})
+        if rate:
+            price.text = "Singapore from SGD "
+            amount = etree.SubElement(price, "span", {"class":"workspace-price"})
+            amount.text, amount.tail = rate[1], "/" + rate[2]
+        else:
+            price.text = "Price on enquiry"
         features = etree.SubElement(card, "ul")
         for feature in plan.findall("ul/li"):
             etree.SubElement(features, "li").text = feature.text_content().strip()
