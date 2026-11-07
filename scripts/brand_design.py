@@ -67,14 +67,28 @@ def restore_company_content(main):
     solutions = block(main, "ceo-premium-workspace")
     if solutions is None:
         return
+    for price in solutions.xpath(".//a//p[not(*)]"):
+        match = re.fullmatch(r"(From SGD\s+)([0-9][0-9,.]*)(/\w+)", price.text or "")
+        if match:
+            price.text = match[1]
+            amount = etree.SubElement(price, "span", {"class": "workspace-price"})
+            amount.text, amount.tail = match[2], match[3]
     for heading in source.xpath('//h4[normalize-space(.)="suitable for"]'):
         column = heading.getparent()
         slug = column.xpath("string(.//a/@href)").split("/")[0]
         for card in solutions.xpath(".//a[@href=$path]", path=slug+".html"):
-            listing = etree.Element("ul", {"class": "workspace-audience", "aria-label": "Suitable for"})
+            listing = etree.Element("ul", {"class": "workspace-audience", "aria-label": "Suitable for", "role": "list"})
             for item in column.xpath('./ul[1]/li'):
                 etree.SubElement(listing, "li").text = " ".join(item.text_content().split())
-            card.addnext(listing)
+            card.append(listing)
+            title = card.find(".//h6")
+            if title is not None:
+                title.set("id", "workspace-" + slug)
+                card.set("aria-labelledby", title.get("id"))
+            button = card.find(".//button")
+            price = card.find(".//button//p")
+            if price is not None:
+                button.getparent().replace(button, price)
     support = etree.Element("section", {"class": "company-services", "aria-labelledby": "business-support-title"})
     etree.SubElement(support, "h2", id="business-support-title").text = "Business support services"
     grid = etree.SubElement(support, "div")

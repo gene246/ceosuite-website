@@ -602,11 +602,58 @@
     document.addEventListener('visibilitychange',syncTextMotion);
     reducedMotion.addEventListener('change',syncTextMotion);
 
+    const priceObserver = new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if (entry.intersectionRatio < .5) continue;
+        const price = entry.target;
+        priceObserver.unobserve(price);
+        if (seen.has(price)) continue;
+        seen.add(price);
+        if (!reducedMotion.matches) rollPrice(price);
+      }
+    },{threshold:.5});
+
+    function rollPrice(price) {
+      const reels = document.createElement('span');
+      reels.className = 'price-reels';
+      reels.setAttribute('aria-hidden','true');
+      const animations = [];
+      for (const character of price.textContent) {
+        const strip = document.createElement('span');
+        reels.append(strip);
+        if (!/[0-9]/.test(character)) {
+          strip.textContent = character;
+          continue;
+        }
+        // Seven consecutive digits end at the published price, even for a trailing zero.
+        strip.textContent = Array.from({length:7},(_,i)=>(Number(character)+4+i)%10).join('\n');
+        const animation = strip.animate(
+          [{transform:'translateY(0)'},{transform:'translateY(calc(-100% + 1.15em))'}],
+          {id:'workspace-price-roll',duration:620,delay:animations.length*60,easing:motionEase,fill:'both'}
+        );
+        running.add(animation);
+        animations.push(animation);
+      }
+      price.append(reels);
+      Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{
+        reels.remove();
+        for (const animation of animations) {
+          running.delete(animation);
+          animation.cancel();
+        }
+      });
+    }
+
     const reveal = new IntersectionObserver(entries=>{
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        const el = entry.target;
-        reveal.unobserve(el);
+        const target = entry.target;
+        const premium = target.matches('.ceo-premium-workspace .swiper-slide');
+        if (premium && entry.intersectionRatio < .12) continue;
+        const el = premium ? target.querySelector(':scope > a.group') : target;
+        reveal.unobserve(target);
+        if (!el) continue;
+        if (premium) el.removeAttribute('data-price-enter');
         seen.add(el);
         if (el.hasAttribute('data-section-edge')) {
           el.dataset.sectionEdge = 'drawn';
@@ -614,21 +661,27 @@
         }
         if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement)) continue;
         const panel = el.hasAttribute('data-workspace-panel');
-        const item = el.matches(premiumCard) ? el.parentElement : el;
-        const index = panel ? Array.prototype.indexOf.call(item.parentElement.children,item) : 0;
-        const frames = panel
+        const index = panel ? Array.prototype.indexOf.call(target.parentElement.children,target) : 0;
+        const frames = premium
+          ? [{opacity:.08,transform:'var(--card-arrival)'},{opacity:1,transform:'none'}]
+          : panel
           ? [{opacity:.38,translate:'0 32px',scale:'.968',rotate:index%2 ? '.7deg' : '-.7deg'},
              {opacity:1,translate:'0 0',scale:'1',rotate:'0deg'}]
           : [{opacity:.62,translate:'0 9px'},{opacity:1,translate:'0 0'}];
-        const animation = el.animate(frames,{duration:panel ? 680 : 420,delay:Math.min(index,3)*70,easing:motionEase,fill:'backwards'});
+        const animation = el.animate(frames,{duration:premium ? 820 : panel ? 680 : 420,delay:Math.min(index,3)*70,easing:motionEase,fill:'backwards'});
         animation.id = panel ? 'workspace-card' : 'workspace-reveal';
         running.add(animation);
         animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
       }
-    },{threshold:0.08});
+    },{threshold:[.08,.12]});
     function observeCard(el) {
       el.setAttribute('data-workspace-panel','');
-      if (!seen.has(el)) reveal.observe(el);
+      if (seen.has(el)) return;
+      if (el.matches(premiumCard)) {
+        // Observe the stationary slide so the card's own movement cannot delay its entry.
+        el.setAttribute('data-price-enter','');
+        reveal.observe(el.parentElement);
+      } else reveal.observe(el);
     }
     const titles = [
       'h1,h2,h3,h4,h5,h6,[role="heading"],.display2,.heading1,.heading2,.heading3,.heading4,.heading5,.heading6',
@@ -669,6 +722,7 @@
       }
     });
     function watchSections() {
+      priceObserver.disconnect();
       reveal.disconnect();
       photoObserver.disconnect();
       nearby.clear();
@@ -700,6 +754,9 @@
       if (main) addedTitles.observe(main,{childList:true,subtree:true});
       syncTextMotion();
       main?.querySelectorAll(cards).forEach(observeCard);
+      main?.querySelectorAll('.workspace-price').forEach(price=>{
+        if (!seen.has(price)) priceObserver.observe(price);
+      });
       for (const image of document.querySelectorAll(photos)) {
         if (image.closest(excluded) || image.closest('.interior-hero,.concept-contact-banner,.ceo-location-banner,.wise-common-banner,.ceo-service-text-and-image:first-child')) continue;
         image.classList.add('scroll-photograph');

@@ -1,0 +1,95 @@
+"""Check the workspace pricing cards on project-root Live Server."""
+import sys
+from playwright.sync_api import expect, sync_playwright
+
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/")
+PRICES = ["800", "100", "54", "75"]
+
+
+def check(page, mobile):
+    page.add_init_script("""window.rolls = []; window.shines = 0; window.arrivals = [];
+        const animate = Element.prototype.animate;
+        Element.prototype.animate = function(frames, options) {
+            if (options?.id === 'workspace-price-roll') rolls.push(this.textContent.split('\\n').at(-1));
+            const animation = animate.call(this, frames, options);
+            if (this.matches('.ceo-premium-workspace a.group')) {
+                queueMicrotask(() => {
+                    if (animation.id === 'workspace-card') arrivals.push(this.getAttribute('href'));
+                });
+            }
+            return animation;
+        };
+        document.addEventListener('animationstart', event => {
+            if (event.animationName === 'workspace-price-shine') shines++;
+        });""")
+    page.goto(BASE + ("/ceosuite/home.html" if mobile else "/ceosuite/"))
+    page.keyboard.press("Escape")
+    prices = page.locator(".workspace-price")
+    assert prices.all_text_contents() == PRICES
+    cards = page.locator(".ceo-premium-workspace a.group")
+    layout = cards.evaluate_all("""cards=>cards.map(card=>{
+        const list=card.querySelector(':scope > ul');
+        return [card.offsetHeight,list.children.length,
+            list.lastElementChild.getBoundingClientRect().bottom <= card.getBoundingClientRect().bottom];
+    })""")
+    assert len({height for height, _, _ in layout}) == 1
+    assert [count for _, count, _ in layout] == [5, 5, 4, 4]
+    assert all(fits for _, _, fits in layout)
+    assert cards.first.evaluate("""e=>{
+        const start=new DOMMatrix(getComputedStyle(e).transform);
+        return start.m42 >= 56 && start.a < 1;
+    }""")
+    widths = prices.evaluate_all("es=>es.map(e=>e.offsetWidth)")
+    assert page.evaluate("rolls.length") == 0
+    for index, amount in enumerate(PRICES):
+        price = prices.nth(index)
+        if mobile:
+            price.evaluate("(e,i)=>e.closest('.swiper').swiper.slideTo(i,0)", index)
+        price.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        if index == 0:
+            reels = price.locator(".price-reels")
+            expect(reels).to_have_attribute("aria-hidden", "true")
+            # The overlay takes exactly the space reserved by the real digits.
+            assert reels.evaluate("r=>Math.abs(parseFloat(getComputedStyle(r).width) - [...r.children].reduce((w,s)=>w+parseFloat(getComputedStyle(s).width),0)) < 1")
+        page.wait_for_function("n=>rolls.length>=n", arg=sum(map(len, PRICES[:index+1])))
+        expect(price).to_have_text(amount)
+    assert page.evaluate("rolls.join('')") == "".join(PRICES)
+    assert page.evaluate("arrivals") == cards.evaluate_all("cs=>cs.map(c=>c.getAttribute('href'))")
+    page.wait_for_function("""[...document.querySelectorAll('.ceo-premium-workspace a.group')]
+        .every(c=>getComputedStyle(c).transform==='none')""")
+    assert prices.evaluate_all("es=>es.map(e=>e.offsetWidth)") == widths
+    card = page.locator(".ceo-premium-workspace a.group").last
+    if not mobile:
+        card.hover()
+        page.wait_for_function("shines===1")
+        page.wait_for_function("""!document.getAnimations().some(a=>a.animationName==='workspace-price-shine' && a.playState==='running')""")
+        assert page.evaluate("shines") == 1
+        page.mouse.move(0, 0)
+        card.hover()
+        page.wait_for_function("shines===2")
+    expect(card).to_have_attribute("href", "co-working.html")
+    page.evaluate("scrollTo({top:0,behavior:'instant'})")
+    prices.last.scroll_into_view_if_needed()
+    assert page.evaluate("rolls.length") == sum(map(len, PRICES))
+    page.emulate_media(reduced_motion="reduce")
+    page.reload()
+    prices.first.scroll_into_view_if_needed()
+    if not mobile:
+        page.locator(".ceo-premium-workspace a.group").first.hover()
+    page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+    assert prices.all_text_contents() == PRICES
+    assert page.evaluate("rolls.length===0 && shines===0 && arrivals.length===0")
+    assert cards.first.evaluate("e=>getComputedStyle(e).transform==='none' && getComputedStyle(e).opacity==='1'")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for width in (1440, 390):
+            mobile = width == 390
+            page = browser.new_page(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile)
+            page.route("https://**/*", lambda route: route.abort())
+            check(page, mobile)
+            print(f"{width}px pricing motion passed", flush=True)
+            page.close()
+        browser.close()

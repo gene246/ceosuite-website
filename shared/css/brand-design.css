@@ -219,8 +219,7 @@ html[data-site="workwise"] #booking-step2 [hidden] {display:none}
 .company-services>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:24px;margin:24px 0}
 .company-services article {border-top:1px solid var(--line);padding-top:16px}
 .company-services h3 {font-size:1.45rem;margin-bottom:12px}
-.company-services li,.workspace-audience li {line-height:1.55}
-.workspace-audience {list-style:disc;padding:12px 0 0 1.3rem;font-size:.92rem}
+.company-services li {line-height:1.55}
 .ceo-text-and-image .grid:has(.company-profile) {align-items:start}
 .company-profile {margin:14px 0;display:flow-root}
 main details[data-moving] {box-sizing:border-box;overflow:clip}
@@ -307,10 +306,53 @@ html[data-page="partner-page"] .brand-spread h1 {font-size:clamp(2.1rem,3.4vw,3.
 html:has(main>.concept-section-nav) {scroll-padding-top:0}
 main:has(>.concept-section-nav)>[id] {scroll-margin-top:var(--section-anchor-offset,8rem)}
 html[data-site] main .ceo-text-and-image {background:var(--paper)}
-.ceo-premium-workspace a.group {display:block;background:white;border:1px solid var(--line);border-radius:4px}
-.ceo-premium-workspace a.group>div.absolute {position:static;padding:18px 16px}
+.ceo-premium-workspace .swiper-wrapper {align-items:stretch}
+.ceo-premium-workspace .swiper-slide {display:flex;height:auto}
+.ceo-premium-workspace a.group {
+  --card-gutter:clamp(16px,1.45vw,24px);
+  --card-arrival:translateY(clamp(56px,10vh,96px)) scale(.91);
+  display:flex;flex:1;min-width:0;flex-direction:column;background:white;
+  border:1px solid var(--line);border-radius:6px;transform-origin:50% 80%;
+}
+.ceo-premium-workspace a.group>div.absolute {position:static;padding:18px var(--card-gutter) 14px}
+.ceo-premium-workspace .workspace-audience {
+  flex:1;margin:0 var(--card-gutter);padding:15px 0 20px;border-top:1px solid var(--section-rule);
+  list-style:none;display:flex;flex-direction:column;gap:.55rem;
+  color:var(--ink);font-size:.91rem;line-height:1.45;
+}
+.workspace-audience li {position:relative;padding-inline-start:1.35rem}
+.workspace-audience li::before {
+  content:"";position:absolute;left:0;top:.22em;width:.98em;height:.98em;
+  border-radius:50%;background:#f4e9e8;
+}
+.workspace-audience li::after {
+  content:"";position:absolute;left:.3em;top:.42em;width:.32em;height:.49em;
+  border:solid var(--brand);border-width:0 1.5px 1.5px 0;transform:rotate(42deg);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ceo-premium-workspace a[data-price-enter]:not(:focus-within) {opacity:.08;transform:var(--card-arrival)}
+}
 .ceo-premium-workspace a.group>div:first-child img {aspect-ratio:1.45;mix-blend-mode:normal}
 .ceo-premium-workspace a.group :is(h6,button) {color:var(--ink)}
+.workspace-price {
+  display:inline-block;position:relative;isolation:isolate;clip-path:inset(0);
+  font-family:Arial,monospace;font-size:1.3em;font-weight:700;font-variant-numeric:tabular-nums;
+  line-height:1.15;letter-spacing:0;color:var(--brand);background:var(--paper);
+}
+.workspace-price:has(.price-reels) {color:transparent}
+.price-reels {
+  position:absolute;inset:0;display:flex;align-items:flex-start;color:var(--brand);
+  pointer-events:none;user-select:none;
+}
+.price-reels > span {white-space:pre;text-align:center}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .ceo-premium-workspace a.group:hover .workspace-price::after {
+    content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+    background:linear-gradient(112deg,transparent 27%,rgb(255 233 190 / 88%) 50%,transparent 73%);
+    animation:workspace-price-shine .28s ease both;
+  }
+  @keyframes workspace-price-shine {from {transform:translateX(-100%)} to {transform:translateX(100%)}}
+}
 .ceo-premium-workspace a.group h6,.wise-service-spaces-card-v3 h6 {font-family:var(--display);font-weight:550}
 html[data-site] .ceo-location-list .js-location-results>div {box-shadow:none;border-radius:3px;border-bottom:1px solid var(--line)}
 html[data-site] .form-card[data-contact-form] {border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 22px #18283b09}
