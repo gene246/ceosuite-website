@@ -1,6 +1,6 @@
 # CEO SUITE and Work Wise
 
-White content surfaces frame the original office photography. Near-black headers frame both brands, with plum and navy footers for CEO SUITE and Work Wise respectively. Footer directories use compact headings, aligned link columns and a separate legal row. CEO SUITE uses burgundy and Work Wise uses ink blue. Playfair Display sets headlines and Inter sets navigation, controls and body copy.
+White editorial sections frame the original office photography. CEO SUITE uses warm stone for workspace collections and plum for its statistics. Work Wise pairs pale sea-glass collections with deep teal comparison sections. Wide collection layouts place introductory copy beside the title, and narrow layouts stack it above the cards. Near-black headers frame both brands, with plum and navy footers for CEO SUITE and Work Wise respectively. Footer directories use compact headings, aligned link columns and a separate legal row. Playfair Display sets headlines and Inter sets navigation, controls and body copy.
 
 The homepage gallery keeps neighbouring images visible as selectable previews. The motion references are the Matcha demo's staged text and manual carousel controls, [21st's Squeeze Carousel](https://21st.dev/@yura/components/carousel-squeeze), and the [Interactive Hover Button](https://21st.dev/@dillionverma/components/interactive-hover-button). The implementation uses the site's static HTML, CSS and JavaScript.
 

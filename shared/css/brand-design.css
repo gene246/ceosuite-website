@@ -3,11 +3,14 @@
 
 html[data-site] {
   --ink:#231e20; --brand:#84233d; --brand-dark:#541529; --paper:#fff; --wash:#f8f6f5; --line:#dfdcda;
+  --section-tint:#f3ede6; --section-rule:#d5c5b8; --section-muted:#65574f;
+  --section-space:clamp(2.75rem,5.8vw,6.25rem);
   --display:"Playfair Display",Georgia,serif; --ui:Inter,Arial,sans-serif; --enquiry-color:var(--brand);
   scroll-padding-top:5rem;
 }
 html[data-site="workwise"] {
   --ink:#172b3d; --brand:#234e6d; --brand-dark:#17364c; --paper:#fff; --wash:#f3f7f8; --line:#d9e2e5;
+  --section-tint:#e8f2ef; --section-rule:#b6cfc9; --section-muted:#415b5d;
 }
 html[data-site] body,html[data-site] .font-primary,html[data-site] .font-tertiary {font-family:var(--ui)}
 html[data-site] body {color:var(--ink);background:var(--paper)}
@@ -200,7 +203,7 @@ html[data-page="partner-page"] .brand-spread h1 {font-size:clamp(2.1rem,3.4vw,3.
 .concept-section-nav a[aria-current="location"] {color:var(--brand);box-shadow:inset 0 -3px var(--brand)}
 html:has(main>.concept-section-nav) {scroll-padding-top:0}
 main:has(>.concept-section-nav)>[id] {scroll-margin-top:var(--section-anchor-offset,8rem)}
-html[data-site] main :is(.ceo-premium-workspace,.wise-service-spaces-card-v3,.ceo-text-and-image,.wise-space-listing,.wise-available-locations-card) {background:var(--paper)}
+html[data-site] main .ceo-text-and-image {background:var(--paper)}
 .ceo-premium-workspace a.group {display:block;background:white;border:1px solid var(--line);border-radius:4px}
 .ceo-premium-workspace a.group>div.absolute {position:static;padding:18px 16px}
 .ceo-premium-workspace a.group>div:first-child img {aspect-ratio:1.45;mix-blend-mode:normal}
@@ -646,4 +649,122 @@ html[data-site] .concept-hero .concept-intro :is(h1,em,.concept-kicker,.concept-
     to {transform:translateZ(calc(740px - var(--depth) * 280px))}
   }
   @keyframes workspace-intro-out {0%,69% {opacity:1} 100% {opacity:0}}
+}
+
+/* Light collection grounds, inset reading areas and deeper feature bands give
+   each type of content a distinct place in both recovered themes. */
+html[data-site] main > :is(.ceo-premium-workspace,.wise-service-spaces-card-v3,
+  .ceo-service-benefit-list,.ceo-partnership-model-slider,.ceo-location-detail-workplace-highlights,
+  .ceo-location-enquiry,.ceo-contact-us-by-location,.ceo-social-responsibility,.ceo-open-position,
+  .wise-available-locations-card,.wise-space-listing,.workwise-inclusions,.workwise-location-map,
+  .wise-two-card-content,.ceo-faq,.ceo-faq-with-enquiry-button) {
+  background-color:var(--section-tint);
+  padding-block:var(--section-space);
+}
+html[data-site] main > :is(.ceo-location-list,.ceo-meeting-room-list,.ceo-serivce-room-list,
+  .ceo-blogs_list,.ceo-news,.ceo-booking-form-and-image-slider,.workwise-booking-step,
+  .wise-book-a-tour-form,.ceo-contact-us,.ceo-recent-post) {
+  background-color:var(--wash);
+}
+html[data-site] main > :is(.concept-contact-banner,.office-tour,.booking-enquiry) {
+  width:100%;max-width:none;margin-inline:0;box-sizing:border-box;
+  padding-inline:max(4.5%,calc((100% - 1320px)/2));
+  background-color:var(--wash);
+}
+html[data-site="workwise"] .wise-common-banner,
+html[data-site="workwise"] .wise-common-banner .bg-blue {background-color:var(--wash)}
+
+html[data-site] main :is(.ceo-premium-workspace .container-sm > h5,
+  .wise-service-spaces-card-v3 .container-md > div > h4,.ceo-text-and-image h5,
+  .ceo-partner-image-and-text h5,.ceo-location-near-you .container-sm > h5,
+  .office-tour > h2,.company-services > h2) {
+  color:var(--ink);font:500 clamp(2rem,3.6vw,3.9rem)/1.08 var(--display);
+  letter-spacing:-.045em;text-wrap:balance;
+}
+html[data-site] main :is(.ceo-premium-workspace .container-sm > h5,
+  .wise-service-spaces-card-v3 .container-md > div > h4) {margin:0;text-align:start}
+html[data-site] main :is(.ceo-premium-workspace .container-sm > h5,
+  .wise-service-spaces-card-v3 .container-md > div > h4) + div {
+  margin:1rem 0 0;text-align:start;color:var(--section-muted);max-width:37ch;line-height:1.55;
+}
+@media(min-width:960px) {
+  .ceo-premium-workspace .container-sm,
+  .wise-service-spaces-card-v3 .container-md > div:has(>h4) {
+    display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+    column-gap:clamp(2rem,6vw,6rem);align-items:end;
+  }
+  .ceo-premium-workspace .container-sm > :nth-child(n+3),
+  .wise-service-spaces-card-v3 .container-md > div:has(>h4) > :nth-child(n+3) {
+    grid-column:1/-1;min-width:0;
+  }
+  html[data-site] main :is(.ceo-premium-workspace .container-sm > h5,
+    .wise-service-spaces-card-v3 .container-md > div > h4) + div {
+    border-inline-start:1px solid var(--section-rule);padding-inline-start:1.5rem;margin:0;
+  }
+  .company-services {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem 5%}
+  .company-services > div {grid-column:2;grid-row:1/3;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+  .company-services > a {align-self:start;justify-self:start}
+  .company-services > h2 {align-self:end}
+}
+html[data-site] main > .ceo-trust-by-counter {
+  background:#482435;color:#fff;padding-block:var(--section-space);
+}
+.ceo-trust-by-counter .container-sm > div {max-width:60rem}
+html[data-site] main .ceo-trust-by-counter h5 {
+  color:#f9e9e5;max-width:27ch;margin:0 auto clamp(1.75rem,3vw,3rem);
+  font:500 clamp(1.65rem,3vw,3.2rem)/1.15 var(--display);text-wrap:balance;
+}
+html[data-site] main .ceo-trust-by-counter h4 {
+  color:white;font:500 clamp(2.3rem,5.5vw,6rem)/1 var(--display);font-variant-numeric:lining-nums tabular-nums;
+}
+.ceo-trust-by-counter .text-eyebrow {color:#f3dcd6;font-size:clamp(.65rem,1vw,.85rem);line-height:1.4}
+.ceo-trust-by-counter h5 + div {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr);column-gap:.5rem;
+}
+.ceo-trust-by-counter h5 + div > div {min-width:0;padding-inline:0}
+.ceo-trust-by-counter h5 + div > div::after {right:0;background-color:#795967}
+@media(max-width:550px) {
+  .ceo-trust-by-counter h5 + div {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.25rem}
+  .ceo-trust-by-counter h5 + div > div {margin-bottom:0}
+  .ceo-trust-by-counter h5 + div > div:nth-child(2)::after {display:none}
+  .ceo-trust-by-counter h5 + div > div:last-child {
+    grid-column:1/-1;border-top:1px solid #795967;padding-top:1.25rem;
+  }
+}
+
+html[data-site="workwise"] main .workwise-commitments-list {
+  background:#193d46;padding-block:var(--section-space);
+}
+html[data-site="workwise"] main .wise-blue-content {background-color:var(--section-tint)}
+html[data-site="workwise"] main .wise-content-card-with-icon.bg-turquoise h4,
+html[data-site="workwise"] main .wise-content-card-with-icon.bg-turquoise h4 + .text-body-medium {color:var(--paper)}
+html[data-site] main :is(.ceo-service-benefit-list,.ceo-ideal-for-card) h6.heading6:first-child {
+  font:500 clamp(1.65rem,2.5vw,2.75rem)/1.15 var(--display);letter-spacing:-.03em;
+}
+html[data-site] main :is(.ceo-text-and-image,.ceo-partner-image-and-text,.wise-text-image-card-small) p {
+  max-width:65ch;line-height:1.7;
+}
+
+/* Stories, policies, enquiries and standalone templates share the quieter
+   palette, with a clear opening and comfortable line lengths for reading. */
+html[data-site] main > :is(.ceo-blog-detail,.ceo-news-detail,.ceo-career-detail,
+  .ceo-common-content,.workwise-common-content,.content-area),
+html[data-site] main.plan-comparison,
+html[data-site] main > .section:first-child {
+  background:linear-gradient(to bottom,var(--section-tint),var(--paper) 23rem);
+}
+html[data-site] main.plan-comparison {box-sizing:border-box;width:100%;padding-inline:max(4.5%,calc((100% - 1320px)/2))}
+.plan-grid article {background:var(--paper)}
+.plan-faq {border-top:2px solid var(--brand);padding-top:1.75rem}
+html[data-site] main :is(.ceo-blog-detail,.ceo-news-detail,.ceo-common-content,.workwise-common-content,.ceo-career-detail)
+  :is(h1,.heading3):not(.blog-content *) {
+  color:var(--ink);font:500 clamp(2rem,4vw,4.25rem)/1.1 var(--display);letter-spacing:-.045em;text-wrap:balance;
+}
+html[data-site] main :is(.blog-content,.common-content) > :is(p,ol,ul) {max-width:72ch;line-height:1.72}
+html[data-site] main :is(.blog-content,.common-content) > h2 {
+  font-size:clamp(1.55rem,2.4vw,2.35rem);margin-block:1.5em .55em;text-wrap:balance;
+}
+html[data-site] main .blog-content blockquote {
+  border-inline-start:3px solid var(--brand);background:var(--wash);
+  padding:1rem clamp(1rem,3vw,2rem);margin-block:1.5rem;
 }
