@@ -1314,3 +1314,14 @@ html[data-site="ceosuite"] main > .ceo-location-enquiry {
  .squeeze-heading {align-items:flex-end}.squeeze-count {display:none}
  .squeeze-panel.expanded {flex-grow:5}.squeeze-track {height:320px}
 }
+html[data-site="workwise"] .office-squeeze {background:var(--section-tint);color:var(--brand-dark)}
+html[data-site="workwise"] .squeeze-heading {margin-bottom:.5rem}
+html[data-site="workwise"] .squeeze-heading + p {margin:0 0 1.25rem;color:var(--section-muted);max-width:65ch}
+html[data-site="workwise"] .squeeze-panel.expanded {flex-grow:3}
+html[data-site="workwise"] .squeeze-panel::before {background:linear-gradient(0deg,#0b2434f5,rgba(11,36,52,.72) 26%,transparent 75%)}
+html[data-site="workwise"] .squeeze-caption p {margin-bottom:.6rem;color:white}
+html[data-site="workwise"] .squeeze-caption a {color:#c6f3e9}
+@media(max-width:679px) {
+  html[data-site="workwise"] .squeeze-panel.expanded {flex-grow:5}
+  html[data-site="workwise"] .squeeze-panel:not(.expanded) {min-width:44px}
+}

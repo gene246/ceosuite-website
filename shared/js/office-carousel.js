@@ -5,6 +5,14 @@ export function mountOfficeCarousel(source,base) {
   const slides = [...source.querySelectorAll('.swiper-slide')].sort((a,b)=>
     Number(a.dataset.swiperSlideIndex || 0)-Number(b.dataset.swiperSlideIndex || 0));
   const places = new Map();
+  for (const card of source.querySelectorAll('a[data-directory-row]')) {
+    const name=card.querySelector('h6')?.textContent.trim();
+    const photo=card.querySelector('img');
+    if (name && photo) places.set(name,{
+      name,city:'Hong Kong',src:photo.getAttribute('src'),office:{href:card.href},
+      address:card.querySelector('[data-directory-copy] .text-body-small')?.textContent.trim()
+    });
+  }
   for (const slide of slides) {
     const photo = slide.querySelector('img');
     const name = slide.querySelector('.text-body-medium')?.textContent.trim();
@@ -23,7 +31,9 @@ export function mountOfficeCarousel(source,base) {
     <div class="squeeze-nav"><span class="squeeze-count" aria-hidden="true"></span>
     <button type="button" aria-label="Previous office">←</button><button type="button" aria-label="Next office">→</button></div>
     </header><div class="squeeze-track"></div><span class="sr-only" role="status"></span>`;
-  section.querySelector('h2').textContent=source.querySelector('h5').textContent.trim();
+  section.querySelector('h2').textContent=source.querySelector('h4,h5').textContent.trim();
+  const intro=source.querySelector('h4 + div > p');
+  if (intro) section.querySelector('.squeeze-heading').after(intro.cloneNode(true));
   const track=section.querySelector('.squeeze-track');
   const entries=[...places.values()];
   const panels=entries.map((place,index)=>{
@@ -36,7 +46,7 @@ export function mountOfficeCarousel(source,base) {
     opener.setAttribute('aria-label','Show '+place.name+', '+place.city);
     opener.title=place.name;
     const label=document.createElement('span');
-    label.textContent=place.city;
+    label.textContent=place.address ? place.name : place.city;
     opener.append(label);
     const caption=document.createElement('div');
     caption.className='squeeze-caption';
@@ -45,6 +55,11 @@ export function mountOfficeCarousel(source,base) {
     const title=document.createElement('h3');
     title.textContent=place.name;
     caption.append(city,title);
+    if (place.address) {
+      const address=document.createElement('p');
+      address.textContent=place.address;
+      caption.append(address);
+    }
     if (place.office) {
       const link=document.createElement('a');
       link.href=new URL(place.office.href,base);

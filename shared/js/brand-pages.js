@@ -21,8 +21,9 @@
   showOfficeGlobe();
   window.addEventListener('brand:visit',showOfficeGlobe);
   async function showOfficeCarousel() {
-    if (root.dataset.page !== 'office-services') return;
-    const source = document.querySelector('main .ceo-featured-workspace');
+    const source = site === 'workwise'
+      ? document.querySelector('main .wise-available-locations-card')
+      : root.dataset.page === 'office-services' && document.querySelector('main .ceo-featured-workspace');
     if (!source) return;
     const {mountOfficeCarousel} = await import('./office-carousel.js');
     if (source.isConnected) mountOfficeCarousel(source,base);
