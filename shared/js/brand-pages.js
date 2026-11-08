@@ -9,6 +9,17 @@
   let page = location.pathname.split('/').pop();
   const visit = url => window.BrandNavigation?.visit(url) || location.assign(url);
   const local = path => new URL(path, base).href;
+  let removeGlobe;
+  async function showOfficeGlobe() {
+    removeGlobe?.();
+    removeGlobe = null;
+    const anchor = document.querySelector('main:has(> .concept-hero) > :is(.company-services,.wise-service-spaces-card-v3)');
+    if (!anchor) return;
+    const {mountGlobe} = await import('./office-globe.js');
+    if (anchor.isConnected && !document.querySelector('.office-atlas')) removeGlobe = mountGlobe(anchor,site,base);
+  }
+  showOfficeGlobe();
+  window.addEventListener('brand:visit',showOfficeGlobe);
   const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

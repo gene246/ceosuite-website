@@ -1,0 +1,58 @@
+"""Exercise both office globes against project-root Live Server."""
+import sys
+
+from playwright.sync_api import expect, sync_playwright
+
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/")
+
+
+def check(page, brand, mobile):
+    page.goto(f"{BASE}/{brand}/", wait_until="domcontentloaded")
+    page.keyboard.press("Escape")
+    atlas = page.locator(".office-atlas")
+    choices = atlas.locator(".atlas-choices button")
+    expect(choices).to_have_count(12 if brand == "ceosuite" else 1)
+    pins = atlas.locator(".atlas-pin")
+    expect(pins).to_have_count(choices.count())
+    atlas.locator(".atlas-map").scroll_into_view_if_needed()
+    if not mobile:
+        page.mouse.move(0, 0)
+        initial = pins.first.evaluate("e=>e.style.left")
+        page.wait_for_function("x=>document.querySelector('.atlas-pin').style.left!==x", arg=initial)
+        atlas.locator(".atlas-map").hover()
+        pin = atlas.get_by_role("button", name="Hong Kong office details")
+        pin.hover()
+        expect(pin.locator("small")).to_be_visible()
+        expect(atlas.locator(".atlas-preview h3")).to_have_text("Hong Kong")
+        frozen = pin.evaluate("e=>e.style.left")
+        page.wait_for_timeout(200)
+        assert pin.evaluate("e=>e.style.left") == frozen
+    destinations = set()
+    for choice in choices.all():
+        choice.tap() if mobile else choice.click()
+        city = choice.inner_text()
+        atlas.get_by_role("button", name="View More").click()
+        heading = atlas.locator(".atlas-list h3")
+        expect(heading).to_have_text(city + " offices")
+        expect(heading).to_be_focused()
+        expect(heading).to_be_in_viewport()
+        for link in atlas.locator(".atlas-list a").all():
+            href = link.get_attribute("href")
+            assert page.request.get(href).ok, href
+            destinations.add(href)
+    assert len(destinations) == (25 if brand == "ceosuite" else 2)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for width in (1440, 390):
+            for brand in ("ceosuite", "workwise"):
+                mobile = width == 390
+                page = browser.new_page(viewport={"width": width, "height": 850}, is_mobile=mobile, has_touch=mobile)
+                page.route("https://**/*", lambda route: route.abort())
+                check(page, brand, mobile)
+                page.close()
+                print(f"{brand} at {width}px passed", flush=True)
+        browser.close()
