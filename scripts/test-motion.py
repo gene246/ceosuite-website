@@ -276,7 +276,7 @@ def check_heading_wrap(page):
     original = heading.evaluate(positions)
     heading.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
     words = heading.locator(".workspace-motion-word")
-    expect(words.first).to_be_attached()
+    page.wait_for_function("entries.some(e=>e.id==='section-title' && e.text==='Offices with On-Site Support')")
     assert heading.evaluate(positions) == original
     expect(words).to_have_count(0)
     assert heading.evaluate(positions) == original
@@ -336,13 +336,13 @@ def typography(context):
             assert original == title.text_content() and title.locator("em").count() == 1
         heading = page.locator(label).first
         heading.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
-        word = heading.inner_text().split()[0]
-        count = "(word)=>entries.filter(e=>e.id==='section-words' && e.text===word).length"
+        word = heading.text_content().strip()
+        count = "(word)=>entries.filter(e=>e.id==='section-title' && e.text===word).length"
         page.wait_for_function("word=>(" + count + ")(word)>0", arg=word)
         entered = page.evaluate(count, word)
         expect(heading.locator(".workspace-motion-word")).to_have_count(0)
         page.evaluate("replays.forEach(fn=>fn())")
-        assert page.evaluate(count, word) == entered + 1
+        assert page.evaluate(count, word) == entered
         if brand == "ceosuite":
             card = page.locator(".ceo-premium-workspace .swiper-slide > a.group").first
             card.scroll_into_view_if_needed()
@@ -359,14 +359,14 @@ def typography(context):
         page.emulate_media(reduced_motion="reduce")
         page.reload(wait_until="domcontentloaded")
         assert page.evaluate("replays.size") == 0
-        assert not page.evaluate("entries.some(e=>['hero-focus','section-words','workspace-card'].includes(e.id))")
+        assert not page.evaluate("entries.some(e=>['hero-focus','section-title','workspace-card'].includes(e.id))")
         page.emulate_media(reduced_motion="no-preference")
     for brand in ("ceosuite", "workwise"):
         page.goto(BASE + brand + "/terms-of-use.html", wait_until="domcontentloaded")
         page.keyboard.press("Escape")
         waiver = page.get_by_role("heading", name="Waiver", exact=True)
         waiver.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
-        page.wait_for_function("entries.some(e=>e.id==='section-words' && e.text==='Waiver')")
+        page.wait_for_function("entries.some(e=>e.id==='section-title' && e.text==='Waiver')")
         assert page.evaluate("getComputedStyle(document.scrollingElement).scrollSnapType") == "none"
         expect(waiver.locator(".workspace-motion-word")).to_have_count(0)
         before = page.evaluate("scrollY")
@@ -379,7 +379,7 @@ def typography(context):
     offices = page.locator("select[data-tour-office]")
     values = offices.locator("option").all_text_contents()
     offices.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
-    page.wait_for_function("entries.some(e=>e.id==='section-words' && e.text==='Choose')")
+    assert not page.evaluate("entries.some(e=>e.id==='section-title' && e.text==='Choose')")
     assert offices.locator("option").all_text_contents() == values
     assert offices.locator(".workspace-motion-word").count() == 0
     page.goto(BASE + "workwise/faqs.html", wait_until="domcontentloaded")

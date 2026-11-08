@@ -20,13 +20,22 @@
   }
   showOfficeGlobe();
   window.addEventListener('brand:visit',showOfficeGlobe);
+  async function showOfficeCarousel() {
+    if (root.dataset.page !== 'office-services') return;
+    const source = document.querySelector('main .ceo-featured-workspace');
+    if (!source) return;
+    const {mountOfficeCarousel} = await import('./office-carousel.js');
+    if (source.isConnected) mountOfficeCarousel(source,base);
+  }
+  showOfficeCarousel();
+  window.addEventListener('brand:visit',showOfficeCarousel);
   const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionEase = 'cubic-bezier(.23,1,.32,1)';
   const detailAnimations = new Map();
   document.addEventListener('click',event=>{
-    const summary = event.target.closest('main details > summary');
+    const summary = event.target.closest('main details:not(.atlas-filter) > summary');
     if (!summary || event.defaultPrevented || reducedMotion.matches || !summary.animate) return;
     event.preventDefault();
     const details = summary.parentElement;
@@ -526,7 +535,7 @@
     // Keep the original text, inline emphasis and line breaks. The temporary
     // word wrappers live only for the duration of a reveal.
     const shoneTitles = new WeakSet();
-    async function playWords(heading, hero) {
+    async function revealHero(heading) {
       if (heading.querySelector('.workspace-motion-word')) return;
       const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
       const nodes = [];
@@ -547,23 +556,17 @@
         }
         node.replaceWith(fragment);
       }
-      const small = !hero && heading.matches('label,legend,dt,th,figcaption,.concept-kicker,.text-eyebrow,.text-label,.js-hero-subtitle');
-      const stagger = Math.min(hero ? 100 : 82,(small ? 350 : 650)/Math.max(1,words.length-1));
-      const frames = hero
-        ? [{filter:'blur(6px)',opacity:.35,top:'.12em'},{filter:'blur(0)',opacity:1,top:'0'}]
-        : small
-          ? [{opacity:.2,top:'.26em'},{opacity:1,top:'0'}]
-          : [{clipPath:'inset(0 -8% 90%)',top:'.48em',opacity:.28},
-             {clipPath:'inset(-15% -8%)',top:'0',opacity:1}];
+      const stagger = Math.min(100,650/Math.max(1,words.length-1));
+      const frames = [{filter:'blur(6px)',opacity:.35,top:'.12em'},{filter:'blur(0)',opacity:1,top:'0'}];
       async function play(word,keyframes,options) {
         const animation = word.animate(keyframes,options);
         running.add(animation);
         try { await animation.finished; } finally { running.delete(animation); }
       }
       try {
-        await Promise.all(words.map((word,i)=>play(word,frames,{id:hero ? 'hero-focus' : 'section-words',
-          duration:small ? 590 : 850,delay:i*stagger,easing:motionEase,fill:'backwards'})));
-        if (!(hero || heading.matches('h1,h2,h3,h4,h5,h6,[role="heading"]')) || shoneTitles.has(heading) ||
+        await Promise.all(words.map((word,i)=>play(word,frames,{id:'hero-focus',
+          duration:850,delay:i*stagger,easing:motionEase,fill:'backwards'})));
+        if (shoneTitles.has(heading) ||
             !heading.isConnected || !motionVisible() || matchMedia('(forced-colors:active)').matches) return;
         const box = heading.getBoundingClientRect();
         if (!box.width || box.bottom<=0 || box.top>=innerHeight) return;
@@ -586,10 +589,8 @@
     }
 
     const labels = new Set();
-    const recurringLabels = new WeakSet();
     const visibleLabels = new Set();
     const playedLabels = new WeakSet();
-    const labelTimers = new Map();
     let heroTitle, heroPlayed;
     function motionVisible() {
       return !reducedMotion.matches && !document.hidden && !window.frameElement?.inert &&
@@ -599,22 +600,16 @@
       const active = motionVisible();
       if (active && heroTitle && !heroPlayed) {
         heroPlayed = true;
-        playWords(heroTitle,true);
-      }
-      for (const [label,timer] of labelTimers) {
-        if (!active || !visibleLabels.has(label)) {
-          clearInterval(timer);
-          labelTimers.delete(label);
-        }
+        revealHero(heroTitle);
       }
       if (!active) return;
       for (const label of visibleLabels) {
-        if (labelTimers.has(label)) continue;
-        if (!playedLabels.has(label)) {
-          playedLabels.add(label);
-          playWords(label,false);
-        }
-        if (recurringLabels.has(label)) labelTimers.set(label,setInterval(()=>playWords(label,false),30000));
+        if (playedLabels.has(label)) continue;
+        playedLabels.add(label);
+        const animation = label.animate([{opacity:.65,translate:'0 6px'},{opacity:1,translate:'0 0'}],
+          {id:'section-title',duration:620,easing:'ease-out'});
+        running.add(animation);
+        animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
       }
     }
     const labelObserver = new IntersectionObserver(entries=>{
@@ -622,7 +617,6 @@
         if (!labels.has(entry.target)) continue;
         if (entry.isIntersecting && entry.intersectionRatio >= .12) visibleLabels.add(entry.target);
         else visibleLabels.delete(entry.target);
-        if (!entry.isIntersecting) playedLabels.delete(entry.target);
       }
       syncTextMotion();
     },{threshold:[0,.12],rootMargin:'0px 0px -5% 0px'});
@@ -716,16 +710,9 @@
         reveal.observe(el);
       }
     }
-    const titles = [
-      'h1,h2,h3,h4,h5,h6,[role="heading"],.display2,.heading1,.heading2,.heading3,.heading4,.heading5,.heading6',
-      'label,legend,dt,summary,th,figcaption,[role="tab"],.faq-question,.concept-kicker,.text-eyebrow,.text-label,.js-hero-subtitle',
-      '.ceo-vision-mission span.text-body-medium,.ceo-vision-mission .text-dark-knight',
-      '.text-body-medium.font-medium.text-blue,[data-solution-choice] strong',
-      'div.text-body-extra-small.font-bold:not(:has(*)),div.text-body-small.font-semibold:not(:has(*))',
-      ':is(.ceo-career-detail,.common-content,.workwise-common-content,.blog-content) p > :is(strong,b):only-child'
-    ].join(',');
+    const titles = 'h1,h2,h3,h4,h5,h6,[role="heading"],.display2';
     function observeTitle(el) {
-      if (el.querySelector('.workspace-price')) return;
+      if (el.closest(premiumCard+','+wiseCard+',.plan-grid,form,dialog,.ceo-book-tour-popup,footer,.office-atlas,button,a')) return;
       if (el === heroTitle || labels.has(el) || el.closest('[data-focus-title],.counter-number,[aria-live],.screen-reader-text,.sr-only')) return;
       // Observe the outer title once when emphasis, links or labels are nested.
       if (el.parentElement?.closest(titles) || !el.textContent.trim()) return;
@@ -779,9 +766,6 @@
           section.dataset.sectionEdge = 'ready';
           reveal.observe(section);
         }
-        if (section === first || section.matches('form,script,nav')) continue;
-        const label = section.querySelector('h2,h3,h4,h5');
-        if (label && !label.closest(excluded+',a,'+cards)) recurringLabels.add(label);
       }
       for (const card of main?.querySelectorAll(wiseCard) || []) {
         card.classList.add('wise-workspace-card');
@@ -795,7 +779,6 @@
         heading.replaceChildren(match[1],amount,match[3]);
       }
       main?.querySelectorAll(titles).forEach(observeTitle);
-      document.querySelectorAll('footer :is(h2,h3,h4,h5,h6),footer .footer-menu > ul > li > a').forEach(observeTitle);
       if (main) addedTitles.observe(main,{childList:true,subtree:true});
       syncTextMotion();
       main?.querySelectorAll(cards).forEach(observeCard);

@@ -214,7 +214,8 @@ def header_after_scroll(page):
                 expect(logo).to_be_visible()
                 expect(logo).to_have_attribute("src", re.compile(r"Group-11\.svg$"))
                 expect(logo).to_have_css("filter", "none")
-                expect(header.locator(".desktop-menu .logo>a")).to_have_css("background-color", "rgb(255, 255, 255)")
+                expect(header.locator(".desktop-menu .logo>a")).to_have_css("background-color", "rgba(0, 0, 0, 0)")
+                assert "linear-gradient" in header.evaluate("e=>getComputedStyle(e).backgroundImage")
             if width == 390:
                 menu = header.locator(".header-menu-btn:visible")
                 expect(menu).to_have_css("color", "rgb(250, 247, 245)")

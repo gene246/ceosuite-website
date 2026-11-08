@@ -1,0 +1,101 @@
+import {cities} from './office-globe-data.js';
+
+export function mountOfficeCarousel(source,base) {
+  const offices = new Map(cities.flatMap(city=>city.offices.map(office=>[office.name,office])));
+  const slides = [...source.querySelectorAll('.swiper-slide')].sort((a,b)=>
+    Number(a.dataset.swiperSlideIndex || 0)-Number(b.dataset.swiperSlideIndex || 0));
+  const places = new Map();
+  for (const slide of slides) {
+    const photo = slide.querySelector('img');
+    const name = slide.querySelector('.text-body-medium')?.textContent.trim();
+    if (photo && name && !places.has(name)) places.set(name,{
+      name, city:slide.querySelector('.text-label')?.textContent.trim(),
+      src:photo.getAttribute('src'), office:offices.get(name)
+    });
+  }
+  if (!places.size) return;
+  const section = document.createElement('section');
+  section.id = 'office-locations';
+  section.className = 'office-squeeze';
+  section.setAttribute('aria-labelledby','office-carousel-title');
+  section.setAttribute('aria-roledescription','carousel');
+  section.innerHTML = `<header class="squeeze-heading"><h2 id="office-carousel-title"></h2>
+    <div class="squeeze-nav"><span class="squeeze-count" aria-hidden="true"></span>
+    <button type="button" aria-label="Previous office">←</button><button type="button" aria-label="Next office">→</button></div>
+    </header><div class="squeeze-track"></div><span class="sr-only" role="status"></span>`;
+  section.querySelector('h2').textContent=source.querySelector('h5').textContent.trim();
+  const track=section.querySelector('.squeeze-track');
+  const entries=[...places.values()];
+  const panels=entries.map((place,index)=>{
+    const panel=document.createElement('div');
+    panel.className='squeeze-panel';
+    const image=new Image();
+    image.alt='';image.loading='lazy';image.src=place.src;
+    const opener=document.createElement('button');
+    opener.type='button';opener.className='squeeze-strip';
+    opener.setAttribute('aria-label','Show '+place.name+', '+place.city);
+    opener.title=place.name;
+    const label=document.createElement('span');
+    label.textContent=place.city;
+    opener.append(label);
+    const caption=document.createElement('div');
+    caption.className='squeeze-caption';
+    const city=document.createElement('span');
+    city.textContent=place.city;
+    const title=document.createElement('h3');
+    title.textContent=place.name;
+    caption.append(city,title);
+    if (place.office) {
+      const link=document.createElement('a');
+      link.href=new URL(place.office.href,base);
+      link.textContent='View Office ↗';
+      link.setAttribute('aria-label','View office at '+place.name);
+      caption.append(link);
+    }
+    opener.onclick=()=>activate(index,true);
+    panel.append(image,opener,caption);
+    track.append(panel);
+    return panel;
+  });
+  let active=0;
+  function activate(index,focusPanel=false) {
+    active=(index+panels.length)%panels.length;
+    const size=section.clientWidth<680 ? 3 : 6;
+    const start=Math.min(Math.floor(active/size)*size,Math.max(0,panels.length-size));
+    panels.forEach((panel,i)=>{
+      panel.hidden=i<start || i>=start+size;
+      panel.classList.toggle('expanded',i===active);
+      panel.querySelector('button').hidden=i===active;
+      panel.lastElementChild.hidden=i!==active;
+    });
+    section.querySelector('.squeeze-count').textContent=String(active+1).padStart(2,'0')+' / '+panels.length;
+    section.querySelector('[role=status]').textContent=entries[active].name+', '+entries[active].city;
+    if (focusPanel) panels[active].querySelector('a')?.focus({preventScroll:true});
+  }
+  const [prev,next]=section.querySelectorAll('.squeeze-nav button');
+  prev.onclick=()=>activate(active-1);
+  next.onclick=()=>activate(active+1);
+  section.onkeydown=e=>{
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const index=e.key==='Home'?0:e.key==='End'?panels.length-1:active+(e.key==='ArrowRight'?1:-1);
+    activate(index,track.contains(document.activeElement));
+  };
+  let touch;
+  track.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null;};
+  track.ontouchend=e=>{
+    if (!touch) return;
+    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if (Math.abs(dx)>50 && Math.abs(dx)>2*Math.abs(dy)) {
+      if(e.cancelable) e.preventDefault();
+      activate(active+(dx<0?1:-1));
+    }
+  };
+  source.querySelector('.swiper')?.swiper?.destroy();
+  source.replaceWith(section);
+  activate(0);
+  const resize=new ResizeObserver(()=>activate(active));
+  resize.observe(track);
+  window.addEventListener('brand:visit',()=>resize.disconnect(),{once:true});
+}
