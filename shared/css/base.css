@@ -31,7 +31,7 @@ h1, h2, h3, h4, h5, h6, p, figure, blockquote { margin: 0; }
 [hidden] { display: none !important; }
 
 /* Keyboard focus ring (mouse users don't see it) */
-:focus-visible { outline: 3px solid var(--focus, #2563eb); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus, #606060); outline-offset: 2px; }
 
 /* ---------- 3. Layout helpers ---------------------------------------------- */
 .container { width: min(var(--container, 1150px), calc(100% - 2 * var(--gutter, 24px))); margin-inline: auto; }

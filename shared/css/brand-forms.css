@@ -1,6 +1,6 @@
 /* Enquiry controls shared by the recovered themes and the static contact engine. */
-html[data-site="ceosuite"] { --enquiry-color: #810d10; }
-html[data-site="workwise"] { --enquiry-color: #29246a; }
+html[data-site="ceosuite"] { --enquiry-color: var(--brand, #4f4f4f); }
+html[data-site="workwise"] { --enquiry-color: var(--brand, #515151); }
 .booking-enquiry { max-width: 840px; padding: 52px 24px; margin: auto; }
 .booking-enquiry h2 { font-size: clamp(26px, 4vw, 42px); margin-bottom: 24px; }
 .form-card[data-contact-form] { background: #fff; color: #222; border-radius: 12px; padding: clamp(16px, 3vw, 36px); }
@@ -27,3 +27,7 @@ html[data-site="workwise"] { --enquiry-color: #29246a; }
 .brand-pagination button { padding: 4px 10px; }
 .brand-pagination [aria-current] { background: var(--enquiry-color); color: white; border-radius: 20px; }
 @media (max-width: 600px) { .form-card .form-grid { grid-template-columns: 1fr; } }
+
+[data-enquiry-options] {width:100%;min-width:0;scroll-margin-top:6rem}
+[data-enquiry-options] .enquiry-type {display:grid;gap:.5rem;margin-bottom:1rem;font-weight:600}
+[data-enquiry-options] [data-enquiry-panel][hidden] {display:none!important}

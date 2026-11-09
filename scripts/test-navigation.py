@@ -177,6 +177,10 @@ def workspace_galleries(page):
             page.goto(BASE + brand + "/")
             gallery = page.locator(".workspace-gallery")
             count = gallery.locator(".gallery-count")
+            if brand == "ceosuite":
+                expect(gallery.get_by_role("button")).to_have_count(0)
+                expect(gallery.get_by_role("link",name="Visit Centennial Tower Singapore")).to_have_attribute("href",re.compile("location/centennial-tower.html$"))
+                continue
             gallery.locator(".gallery-preview").first.click()
             expect(count).to_have_text(f"02 / {total:02}")
             previous = gallery.get_by_role("button", name="Previous workspace photograph")
@@ -204,7 +208,7 @@ def header_after_scroll(page):
             page.evaluate("window.scrollTo({top:240, behavior:'instant'})")
             page.wait_for_function("scrollY >= 50")
             header = page.locator("header")
-            surface = "rgb(25, 21, 24)" if brand == "ceosuite" else "rgb(11, 25, 34)"
+            surface = "rgb(255, 255, 255)" if brand == "ceosuite" else "rgb(37, 37, 37)"
             expect(header).to_have_css("background-color", surface)
             page.evaluate("window.scrollTo({top:0, behavior:'instant'})")
             expect(header).to_have_class(re.compile("common-header-transparent"))
@@ -215,22 +219,26 @@ def header_after_scroll(page):
                 expect(logo).to_have_attribute("src", re.compile(r"Group-11\.svg$"))
                 expect(logo).to_have_css("filter", "none")
                 expect(header.locator(".desktop-menu .logo>a")).to_have_css("background-color", "rgba(0, 0, 0, 0)")
-                assert "linear-gradient" in header.evaluate("e=>getComputedStyle(e).backgroundImage")
+                expect(header).to_have_css("background-image", "none")
             if width == 390:
                 menu = header.locator(".header-menu-btn:visible")
-                expect(menu).to_have_css("color", "rgb(250, 247, 245)")
+                expect(menu).to_have_css("color", "rgb(34, 34, 34)" if brand == "ceosuite" else "rgb(247, 247, 247)")
                 if brand == "ceosuite":
-                    expect(menu.locator(".buger-black")).to_be_hidden()
-                    expect(menu.locator(".buger-white")).to_be_visible()
+                    expect(menu.locator(".buger-black")).to_be_visible()
+                    expect(menu.locator(".buger-white")).to_be_hidden()
                 menu.click()
                 expect(header.locator(".mobile-menu.active")).to_be_visible()
             else:
                 nav = header.locator(".desktop-menu nav>.nav-menu>li:not(.header-booknow-btn)>a").first
-                expect(nav).to_have_css("color", "rgb(250, 247, 245)")
+                expect(nav).to_have_css("color", "rgb(34, 34, 34)" if brand == "ceosuite" else "rgb(247, 247, 247)")
                 if brand == "ceosuite":
+                    locations = header.get_by_role("button", name="Locations", exact=True)
+                    expect(locations).to_have_css("color", "rgb(34, 34, 34)")
+                    locations.hover()
+                    expect(header.locator(".regional-menu-options:visible a")).to_have_text(["Southeast Asia", "East Asia"])
                     for icon in (".header-phone-icon", ".header-search-btn"):
-                        expect(header.locator(".desktop-menu " + icon).first).to_have_css("filter", "brightness(0) invert(1)")
-                    expect(header.locator(".desktop-menu .header-phone-icon+span")).to_have_css("color", "rgb(250, 247, 245)")
+                        expect(header.locator(".desktop-menu " + icon).first).to_have_css("filter", "brightness(0)")
+                    expect(header.locator(".desktop-menu .header-phone-icon+span")).to_have_css("color", "rgb(34, 34, 34)" if brand == "ceosuite" else "rgb(247, 247, 247)")
 
 
 def brand_footers(page):
@@ -254,7 +262,7 @@ def brand_footers(page):
 
 
 def public_menu(page):
-    labels = ["Locations", "Office & Services", "Compare Plans", "About Us", "Enquire Now", "Book a Tour"]
+    labels = ["Locations", "Office & Services", "Compare Plans", "About Us", "Enquire Now"]
     for width in (390, 1024, 1280, 1536, 1920):
         page.set_viewport_size({"width": width, "height": 850})
         page.goto(BASE + "ceosuite/location/centennial-tower.html")
@@ -264,19 +272,18 @@ def public_menu(page):
         else:
             menu = page.locator("header .desktop-menu nav > ul")
         if width >= 1024:
-            cta = menu.get_by_role("link", name="Book a Tour").bounding_box()
+            cta = menu.get_by_role("link", name="Enquire Now").bounding_box()
             phone = page.locator('.desktop-menu a[href^="tel:"]').bounding_box()
             assert phone["x"] - (cta["x"] + cta["width"]) >= 12
             assert cta["height"] <= 44
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
-        expect(menu.locator(":scope > li > a")).to_have_text(labels)
+        expect(menu.locator(":scope > li > a, :scope > .regional-menu-item > button")).to_have_text(labels)
         expect(menu.get_by_role("link", name="Compare Plans")).to_have_attribute("href", "../compare-plans.html")
         menu.get_by_role("link", name="Enquire Now").click()
-        expect(page.locator('form#enquiry')).to_be_in_viewport()
-        if width == 390:
-            page.locator("header .header-menu-btn:visible").click()
-        menu.get_by_role("link", name="Book a Tour", exact=True).click()
-        expect(page.locator('.ceo-book-tour-popup:visible form[data-template="tourRequest"]')).to_be_visible()
+        expect(page.locator('#enquiry [name=enquiryType]')).to_be_attached()
+        page.locator('#enquiry [name=enquiryType]').select_option('tour',force=True)
+        expect(page.locator('#enquiry form[data-template="tourRequest"]')).to_be_visible()
+
 
 
 def comparison_and_chat(page):
@@ -290,7 +297,7 @@ def comparison_and_chat(page):
     page.locator(".plan-faq summary").first.click()
     expect(page.locator(".plan-faq details[open] p").first).to_be_visible()
     page.get_by_role("link", name="Get a Quote").first.click()
-    expect(page.locator("form#enquiry")).to_be_in_viewport()
+    expect(page.locator("#enquiry")).to_be_in_viewport()
     for width in (390, 1440):
         page.set_viewport_size({"width":width,"height":850})
         for brand in ("ceosuite","workwise"):

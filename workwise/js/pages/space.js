@@ -26,7 +26,7 @@
     (S.priceNote ? '<p class="price-note">' + E(S.priceNote) + '</p>' : '') +
     '<div class="btn-row" style="margin-top:24px">' +
       '<a class="btn btn--mint" href="booking.html?space=' + encodeURIComponent(S.title) + '">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
-      '<a class="btn btn--outline-navy" href="book-a-tour.html">Book a Tour</a>' +
+      '<a class="btn btn--outline-navy" href="get-in-touch.html?type=tour#enquiry">Enquire Now</a>' +
       '<a class="btn btn--whatsapp" href="#" data-contact="whatsapp" data-template="space" data-var-space="' + E(S.title) + '">' + WA + 'WhatsApp Now</a></div></div>' +
     '<div class="space-hero__imgs">' + S.images.map(function (i) { return '<img src="' + E(i) + '" alt="' + E(S.title) + '">'; }).join('') + '</div></div></section>';
 
@@ -45,7 +45,7 @@
 
   /* 5. CTA */
   html += '<section class="section"><div class="container"><div class="cta-band"><h2>Let’s get you set up</h2><p>Come see what Work Wise feels like.</p>' +
-    '<div class="btn-row"><a class="btn btn--mint" href="book-a-tour.html">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
+    '<div class="btn-row"><a class="btn btn--mint" href="get-in-touch.html?type=tour#enquiry">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
     '<a class="btn btn--outline" href="get-in-touch.html">Get in Touch <img src="img/theme/wise/right-arrow-green.svg" alt=""></a></div></div></div></section>';
 
   main.innerHTML = html;

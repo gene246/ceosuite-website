@@ -3,6 +3,31 @@ import sys
 from playwright.sync_api import expect, sync_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/")
+
+
+def homepage(page, mobile):
+    page.goto(BASE + "/ceosuite/home.html?loc_filter=hong-kong")
+    region = page.locator(".ceo-location-near-you")
+    gallery = region.locator(".office-squeeze")
+    expect(region.locator(".custom-dropdown")).to_have_count(0)
+    expect(gallery.locator(".squeeze-panel")).to_have_count(25)
+    if mobile:
+        track = gallery.locator(".squeeze-track")
+        track.scroll_into_view_if_needed()
+        box = track.bounding_box()
+        x, y = box["x"] + box["width"] * .55, box["y"] + 45
+        touch = page.context.new_cdp_session(page)
+        for action, points in (("touchStart", [{"x":x, "y":y}]),
+                               ("touchMove", [{"x":x-85, "y":y+4}]), ("touchEnd", [])):
+            touch.send("Input.dispatchTouchEvent", {"type":action, "touchPoints":points})
+        touch.detach()
+        expect(gallery.locator(".squeeze-count")).to_have_text("02 / 25")
+    links = gallery.locator(".squeeze-panel a").evaluate_all("els=>els.map(el=>el.href)")
+    assert len(set(links)) == 25
+    assert all(page.request.get(url).ok for url in links)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for width in (1440, 390):
@@ -39,6 +64,7 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         gallery.get_by_role("button", name="Next office").click()
         expect(active.locator("h3")).to_have_text("Nan Fung Tower")
+        homepage(page, width == 390)
         print(f"{width}px CEO SUITE and Work Wise office carousels passed", flush=True)
         page.close()
     browser.close()

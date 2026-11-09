@@ -15,10 +15,10 @@ FORMS = [
     ("ceosuite/partner-page.html", "partner", "Partnership enquiry - {property}"),
     ("ceosuite/book-a-meeting-room.html", "meetingRoom", "Meeting room booking - {location}"),
     ("ceosuite/service-booking.html", "serviceBooking", "{service} booking - {location}"),
-    ("ceosuite/location/centennial-tower.html", "tourRequest", "Tour request - {location}"),
+    ("ceosuite/contact-us.html?type=tour#enquiry", "tourRequest", "Tour request - {location}"),
     ("workwise/get-in-touch.html", "contact", "Enquiry - {interest}"),
     ("workwise/property-owner.html", "partner", "Partnership enquiry - {property}"),
-    ("workwise/book-a-tour.html", "tour", "Tour request - {location}"),
+    ("workwise/get-in-touch.html?type=tour#enquiry", "tour", "Tour request - {location}"),
     ("workwise/booking.html", "booking", "{space} booking request"),
 ]
 DAY = (date.today() + timedelta(days=30)).isoformat()
@@ -74,8 +74,6 @@ def exercise(page, context, case, touch):
     path, template, subject = case
     phone, inbox, brand = CONTACTS[path.split("/")[0]]
     page.goto(BASE + path)
-    if template == "tourRequest":
-        page.locator("main a").get_by_text("Book a Tour",exact=True).first.click()
     if template == "booking":
         page.locator("label[for=coworking-zone]").click()
         page.locator("label[for=loc-nan-fung-tower]").click()

@@ -18,16 +18,16 @@
 
 /* ---------- 1. Design tokens --------------------------------------------- */
 :root {
-  --accent: #810d10;         /* CEO SUITE red */
-  --accent-dark: #5f090c;
-  --accent-light: #a01114;
+  --accent: #4f4f4f;         /* CEO SUITE red */
+  --accent-dark: #363636;
+  --accent-light: #626262;
   --text: #1f1f1f;
   --muted: #555;
   --bg: #fff;
   --bg-soft: #f8f8f8;        /* alternating section background */
-  --bg-warm: #faf6f4;        /* testimonial cards */
+  --bg-warm: #ececec;        /* testimonial cards */
   --line: #e6e6e6;
-  --focus: #810d10;
+  --focus: #4f4f4f;
   --radius: 18px;            /* cards */
   --radius-sm: 12px;         /* inputs */
   --container: 1150px;
@@ -129,7 +129,7 @@ p + p { margin-top: 1em; }
   background: #fff; border-radius: 999px; box-shadow: 0 6px 22px rgb(0 0 0 / .18); font-weight: 500; transition: transform .2s;
 }
 .whatsapp-float:hover { transform: translateY(-2px); }
-.whatsapp-float__icon { width: 40px; height: 40px; border-radius: 50%; background: #25d366; display: grid; place-items: center; }
+.whatsapp-float__icon { width: 40px; height: 40px; border-radius: 50%; background: #a6a6a6; display: grid; place-items: center; }
 .whatsapp-float__icon svg { width: 24px; height: 24px; fill: #fff; }
 
 /* ---------- 5. Sections & headings ----------------------------------------------- */
@@ -313,8 +313,8 @@ p + p { margin-top: 1em; }
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .form-grid .full { grid-column: 1 / -1; }
 .form-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
-.btn--whatsapp { background: #25d366; color: #fff; }
-.btn--whatsapp:hover { background: #1ebe5b; }
+.btn--whatsapp { background: #a6a6a6; color: #fff; }
+.btn--whatsapp:hover { background: #959595; }
 .form-hint { font-size: 14px; color: var(--muted); margin-top: 14px; }
 .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
 .contact-list { display: grid; gap: 22px; }

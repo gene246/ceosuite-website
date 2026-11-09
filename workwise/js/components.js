@@ -64,9 +64,8 @@
             '<a href="spaces.html">All Spaces</a><a href="coworking.html">Coworking</a><a href="virtual-office.html">Virtual Office</a><a href="private-offices.html">Private Offices</a><a href="meeting-room.html">Meeting Room</a></div></li>' +
           '<li data-dropdown><a href="locations.html" data-dropdown-trigger class="chevron" aria-expanded="false">Locations</a><div class="dropdown">' + locationLinks() + '</div></li>' +
           '<li><a href="property-owner.html">Partnerships</a></li>' +
-          '<li><a href="get-in-touch.html">Contact Us</a></li>' +
+          '<li><a href="get-in-touch.html#enquiry">Enquire Now</a></li>' +
           '<li><span class="nav-lang">EN</span></li>' +
-          '<li><a class="btn btn--mint" href="book-a-tour.html">Book a Tour ' + ARROW.replace('right-arrow.svg', 'right-arrow.svg') + '</a></li>' +
         '</ul></nav>' +
       '</div></header>';
   }
@@ -84,7 +83,7 @@
           '<div class="footer__col"><h4>Spaces</h4><ul><li><a href="spaces.html">All Spaces</a></li><li><a href="coworking.html">Coworking</a></li><li><a href="private-offices.html">Private Offices</a></li><li><a href="meeting-room.html">Meeting Rooms</a></li><li><a href="virtual-office.html">Virtual Office</a></li></ul></div>' +
           '<div class="footer__col"><h4>Locations</h4><ul><li><a href="locations.html">All Locations</a></li>' +
             (window.WW_LOCATIONS || []).map(function (l) { return '<li><a href="location.html?slug=' + esc(l.slug) + '">' + esc(l.name) + '</a></li>'; }).join('') + '</ul></div>' +
-          '<div class="footer__col"><h4>Contact</h4><ul><li><a href="property-owner.html">Business Partnerships</a></li><li><a href="get-in-touch.html">Get In Touch</a></li><li><a href="book-a-tour.html">Book a Tour</a></li><li><a href="' + esc(SITE.parentSite) + '">CEO Suite Website</a></li></ul></div>' +
+          '<div class="footer__col"><h4>Contact</h4><ul><li><a href="property-owner.html">Business Partnerships</a></li><li><a href="get-in-touch.html">Get In Touch</a></li><li><a href="' + esc(SITE.parentSite) + '">CEO Suite Website</a></li></ul></div>' +
         '</div>' +
         '<div class="footer__bottom">' +
           '<div class="footer__legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms Of Use</a><span>© <span data-year></span> Work Wise by CEO SUITE</span></div>' +

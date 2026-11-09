@@ -20,6 +20,7 @@ export const cities = [
     "offices": [
       {
         "name": "Hyundai I-Park Tower",
+        "cover": "img/uploads/2026/10/Banner-2-IPark.jpg",
         "address": "Hyundai I-Park Tower 15F, 520 Yeongdong-daero, Gangnam-gu, Seoul 06170, Korea",
         "href": "../ceosuite/location/hyundai-i-park-tower.html"
       },

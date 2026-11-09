@@ -273,8 +273,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 </ul>
 </li></ul>
 </li>
-<li class="menu-item"><a href="./contact-us.html#enquiry">Enquire Now</a></li><li id="menu-item-8474" class="header-booknow-btn book-a-tour-button-common menu-item"><a href="./contact-us.html#gf_2">Book a Tour</a>
-</li>
+<li class="menu-item"><a href="./contact-us.html#enquiry">Enquire Now</a></li>
 </ul>                        </nav>
                         
                         <a href="tel:6591829667" class="text-body-extra-small font-medium leading-[normal] text-black inline-flex whitespace-nowrap items-center">
@@ -448,8 +447,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 </ul>
 </li></ul>
 </li>
-<li class="menu-item"><a href="./contact-us.html#enquiry">Enquire Now</a></li><li class="header-booknow-btn book-a-tour-button-common menu-item"><a href="./contact-us.html#gf_2">Book a Tour</a>
-</li>
+<li class="menu-item"><a href="./contact-us.html#enquiry">Enquire Now</a></li>
 </ul></div>                     <div class="px-5 pt-5 pb-10">
                         <div class="grid grid-cols-1 gap-3">
                            
@@ -1006,7 +1004,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
                                                 <div>
                             <div class="common-gravity-from">
                                 
-                <form class="form-card" data-contact-form data-template="contact" id="enquiry">
+                <div id="enquiry" data-enquiry-options><label class="field enquiry-type"><span>Enquiry Type</span><select name="enquiryType"><option value="general">General Enquiry</option><option value="tour">Book a Tour</option></select></label><div data-enquiry-panel="general"><form class="form-card" data-contact-form data-template="contact">
           <h2 style="margin-bottom:6px">Send us a message</h2>
           <p class="muted" style="margin-bottom:22px">Have a question or need assistance? We’d love to hear from you.</p>
           <div class="form-grid">
@@ -1024,7 +1022,24 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
             <button class="btn btn--outline" type="button" data-channel="email">Send Via Email</button>
           </div>
           <p class="form-hint">Your WhatsApp / email app opens with this message already written - just press send.</p>
-        </form></div>
+        </form></div><div data-enquiry-panel="tour" hidden><form class="form-card" data-contact-form data-template="tourRequest">
+          <div class="form-grid">
+            <label class="field full"><span>Location <em>*</em></span><select name="location" data-fill="locations" required></select></label>
+            <label class="field"><span>Date <em>*</em></span><input name="date" type="date" required></label>
+            <label class="field"><span>Time</span><input name="time" type="time"></label>
+
+            <label class="field"><span>Full Name <em>*</em></span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span>Company Name</span><input name="company" autocomplete="organization"></label>
+            <label class="field"><span>Email <em>*</em></span><input name="email" type="email" required autocomplete="email"></label>
+            <label class="field"><span>Phone Number</span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="field full"><span>Message</span><textarea name="remark"></textarea></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--whatsapp" type="button" data-channel="whatsapp">Send Via WhatsApp</button>
+            <button class="btn btn--outline" type="button" data-channel="email">Send Via Email</button>
+          </div>
+          <p class="form-hint">Your WhatsApp / email app opens with this message already written - just press send. Our team will confirm availability and pricing.</p>
+        </form></div></div></div>
                         </div>
                     </div>
                 </div>

@@ -418,7 +418,7 @@ video {
   --tw-ring-inset:  ;
   --tw-ring-offset-width: 0px;
   --tw-ring-offset-color: #fff;
-  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-color: rgb(123 123 123 / 0.5);
   --tw-ring-offset-shadow: 0 0 #0000;
   --tw-ring-shadow: 0 0 #0000;
   --tw-shadow: 0 0 #0000;
@@ -467,7 +467,7 @@ video {
   --tw-ring-inset:  ;
   --tw-ring-offset-width: 0px;
   --tw-ring-offset-color: #fff;
-  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-color: rgb(123 123 123 / 0.5);
   --tw-ring-offset-shadow: 0 0 #0000;
   --tw-ring-shadow: 0 0 #0000;
   --tw-shadow: 0 0 #0000;
@@ -1984,7 +1984,7 @@ video {
   border-color: rgb(0 0 0 / var(--tw-border-opacity))}
 .border-blue{
   --tw-border-opacity: 1;
-  border-color: rgb(41 36 106 / var(--tw-border-opacity))}
+  border-color: rgb(42 42 42 / var(--tw-border-opacity))}
 .border-charcoal{
   --tw-border-opacity: 1;
   border-color: rgb(42 42 42 / var(--tw-border-opacity))}
@@ -1993,10 +1993,10 @@ video {
   border-color: rgb(249 249 249 / var(--tw-border-opacity))}
 .border-gray-200{
   --tw-border-opacity: 1;
-  border-color: rgb(229 231 235 / var(--tw-border-opacity))}
+  border-color: rgb(231 231 231 / var(--tw-border-opacity))}
 .border-grey-dark{
   --tw-border-opacity: 1;
-  border-color: rgb(74 85 101 / var(--tw-border-opacity))}
+  border-color: rgb(84 84 84 / var(--tw-border-opacity))}
 .border-light-gray{
   --tw-border-opacity: 1;
   border-color: rgb(239 239 239 / var(--tw-border-opacity))}
@@ -2005,10 +2005,10 @@ video {
   border-color: rgb(209 209 209 / var(--tw-border-opacity))}
 .border-neutral-light-gray{
   --tw-border-opacity: 1;
-  border-color: rgb(225 225 226 / var(--tw-border-opacity))}
+  border-color: rgb(225 225 225 / var(--tw-border-opacity))}
 .border-red{
   --tw-border-opacity: 1;
-  border-color: rgb(129 13 16 / var(--tw-border-opacity))}
+  border-color: rgb(38 38 38 / var(--tw-border-opacity))}
 .border-silver{
   --tw-border-opacity: 1;
   border-color: rgb(202 202 202 / var(--tw-border-opacity))}
@@ -2017,10 +2017,10 @@ video {
   border-color: rgb(228 228 228 / var(--tw-border-opacity))}
 .border-turquoise{
   --tw-border-opacity: 1;
-  border-color: rgb(130 205 190 / var(--tw-border-opacity))}
+  border-color: rgb(188 188 188 / var(--tw-border-opacity))}
 .border-turquoise-03{
   --tw-border-opacity: 1;
-  border-color: rgb(109 197 179 / var(--tw-border-opacity))}
+  border-color: rgb(177 177 177 / var(--tw-border-opacity))}
 .border-white{
   --tw-border-opacity: 1;
   border-color: rgb(255 255 255 / var(--tw-border-opacity))}
@@ -2038,7 +2038,7 @@ video {
   border-bottom-color: rgb(221 221 221 / var(--tw-border-opacity))}
 .border-b-grey-dark{
   --tw-border-opacity: 1;
-  border-bottom-color: rgb(74 85 101 / var(--tw-border-opacity))}
+  border-bottom-color: rgb(84 84 84 / var(--tw-border-opacity))}
 .border-b-light-gray-1{
   --tw-border-opacity: 1;
   border-bottom-color: rgb(237 237 237 / var(--tw-border-opacity))}
@@ -2047,7 +2047,7 @@ video {
   border-bottom-color: rgb(209 209 209 / var(--tw-border-opacity))}
 .border-b-off-white{
   --tw-border-opacity: 1;
-  border-bottom-color: rgb(243 244 246 / var(--tw-border-opacity))}
+  border-bottom-color: rgb(244 244 244 / var(--tw-border-opacity))}
 .border-b-stroke{
   --tw-border-opacity: 1;
   border-bottom-color: rgb(228 228 228 / var(--tw-border-opacity))}
@@ -2059,7 +2059,7 @@ video {
   border-top-color: rgb(221 221 221 / var(--tw-border-opacity))}
 .border-t-grey-dark{
   --tw-border-opacity: 1;
-  border-top-color: rgb(74 85 101 / var(--tw-border-opacity))}
+  border-top-color: rgb(84 84 84 / var(--tw-border-opacity))}
 .border-t-stroke{
   --tw-border-opacity: 1;
   border-top-color: rgb(228 228 228 / var(--tw-border-opacity))}
@@ -2072,13 +2072,13 @@ video {
   --tw-border-opacity: 0.2}
 .\!bg-red{
   --tw-bg-opacity: 1 !important;
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity)) !important}
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity)) !important}
 .bg-1F{
   --tw-bg-opacity: 1;
   background-color: rgb(31 31 31 / var(--tw-bg-opacity))}
 .bg-beige{
   --tw-bg-opacity: 1;
-  background-color: rgb(250 247 244 / var(--tw-bg-opacity))}
+  background-color: rgb(247 247 247 / var(--tw-bg-opacity))}
 .bg-black{
   --tw-bg-opacity: 1;
   background-color: rgb(0 0 0 / var(--tw-bg-opacity))}
@@ -2088,19 +2088,19 @@ video {
   background-color: rgb(0 0 0 / 0.6)}
 .bg-blue{
   --tw-bg-opacity: 1;
-  background-color: rgb(41 36 106 / var(--tw-bg-opacity))}
+  background-color: rgb(42 42 42 / var(--tw-bg-opacity))}
 .bg-ghost-white{
   --tw-bg-opacity: 1;
-  background-color: rgb(248 249 251 / var(--tw-bg-opacity))}
+  background-color: rgb(249 249 249 / var(--tw-bg-opacity))}
 .bg-ghost-white1{
   --tw-bg-opacity: 1;
   background-color: rgb(249 249 249 / var(--tw-bg-opacity))}
 .bg-gray-200{
   --tw-bg-opacity: 1;
-  background-color: rgb(229 231 235 / var(--tw-bg-opacity))}
+  background-color: rgb(231 231 231 / var(--tw-bg-opacity))}
 .bg-light-green{
   --tw-bg-opacity: 1;
-  background-color: rgb(240 250 247 / var(--tw-bg-opacity))}
+  background-color: rgb(248 248 248 / var(--tw-bg-opacity))}
 .bg-light-silver{
   --tw-bg-opacity: 1;
   background-color: rgb(217 217 217 / var(--tw-bg-opacity))}
@@ -2112,10 +2112,10 @@ video {
   background-color: rgb(248 248 248 / var(--tw-bg-opacity))}
 .bg-primary{
   --tw-bg-opacity: 1;
-  background-color: rgb(117 133 146 / var(--tw-bg-opacity))}
+  background-color: rgb(131 131 131 / var(--tw-bg-opacity))}
 .bg-red{
   --tw-bg-opacity: 1;
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity))}
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity))}
 .bg-stroke{
   --tw-bg-opacity: 1;
   background-color: rgb(228 228 228 / var(--tw-bg-opacity))}
@@ -2123,16 +2123,16 @@ video {
   background-color: transparent}
 .bg-turquoise{
   --tw-bg-opacity: 1;
-  background-color: rgb(130 205 190 / var(--tw-bg-opacity))}
+  background-color: rgb(188 188 188 / var(--tw-bg-opacity))}
 .bg-turquoise-03{
   --tw-bg-opacity: 1;
-  background-color: rgb(109 197 179 / var(--tw-bg-opacity))}
+  background-color: rgb(177 177 177 / var(--tw-bg-opacity))}
 .bg-white{
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity))}
 .bg-white-smoke{
   --tw-bg-opacity: 1;
-  background-color: rgb(249 250 251 / var(--tw-bg-opacity))}
+  background-color: rgb(250 250 250 / var(--tw-bg-opacity))}
 .bg-opacity-10{
   --tw-bg-opacity: 0.1}
 .bg-opacity-100{
@@ -2174,8 +2174,8 @@ video {
 .bg-gradient-to-t{
   background-image: linear-gradient(to top, var(--tw-gradient-stops))}
 .from-\[\#810D10\]{
-  --tw-gradient-from: #810D10 var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(129 13 16 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-from: #262626 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(38 38 38 / 0) var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)}
 .from-\[\#F8F8F8\]{
   --tw-gradient-from: #F8F8F8 var(--tw-gradient-from-position);
@@ -2195,7 +2195,7 @@ video {
   --tw-gradient-to: rgb(0 0 0 / 0)  var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}
 .to-\[\#A01114\]{
-  --tw-gradient-to: #A01114 var(--tw-gradient-to-position)}
+  --tw-gradient-to: #303030 var(--tw-gradient-to-position)}
 .to-\[\#F0F0F0\]{
   --tw-gradient-to: #F0F0F0 var(--tw-gradient-to-position)}
 .to-black\/70{
@@ -2555,31 +2555,31 @@ video {
   line-height: normal}
 .text-\[\#797B86\]{
   --tw-text-opacity: 1;
-  color: rgb(121 123 134 / var(--tw-text-opacity))}
+  color: rgb(123 123 123 / var(--tw-text-opacity))}
 .text-\[\#a00\]{
   --tw-text-opacity: 1;
-  color: rgb(170 0 0 / var(--tw-text-opacity))}
+  color: rgb(36 36 36 / var(--tw-text-opacity))}
 .text-black{
   --tw-text-opacity: 1;
   color: rgb(0 0 0 / var(--tw-text-opacity))}
 .text-blue{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .text-dark-knight{
   --tw-text-opacity: 1;
-  color: rgb(15 23 43 / var(--tw-text-opacity))}
+  color: rgb(23 23 23 / var(--tw-text-opacity))}
 .text-dark-turquoise{
   --tw-text-opacity: 1;
-  color: rgb(10 158 128 / var(--tw-text-opacity))}
+  color: rgb(124 124 124 / var(--tw-text-opacity))}
 .text-gray-500{
   --tw-text-opacity: 1;
-  color: rgb(107 114 128 / var(--tw-text-opacity))}
+  color: rgb(114 114 114 / var(--tw-text-opacity))}
 .text-grey{
   --tw-text-opacity: 1;
   color: rgb(51 51 51 / var(--tw-text-opacity))}
 .text-grey-dark{
   --tw-text-opacity: 1;
-  color: rgb(74 85 101 / var(--tw-text-opacity))}
+  color: rgb(84 84 84 / var(--tw-text-opacity))}
 .text-grey-dark1{
   --tw-text-opacity: 1;
   color: rgb(132 132 132 / var(--tw-text-opacity))}
@@ -2588,13 +2588,13 @@ video {
   color: rgb(239 239 239 / var(--tw-text-opacity))}
 .text-red{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 .text-trolley-grey{
   --tw-text-opacity: 1;
   color: rgb(129 129 129 / var(--tw-text-opacity))}
 .text-turquoise{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .text-white{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
@@ -2603,7 +2603,7 @@ video {
 .line-through{
   text-decoration-line: line-through}
 .accent-blue{
-  accent-color: #29246A}
+  accent-color: #2a2a2a}
 .opacity-0{
   opacity: 0}
 .opacity-100{
@@ -2685,7 +2685,7 @@ video {
   --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -1px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .shadow-\[0_5px_20px_0_rgba\(80\2c 57\2c 24\2c 0\.15\)\]{
-  --tw-shadow: 0 5px 20px 0 rgba(80,57,24,0.15);
+  --tw-shadow: 0 5px 20px 0 rgba(60,60,60,0.15);
   --tw-shadow-colored: 0 5px 20px 0 var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .shadow-\[0px_4px_12px_0px_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{
@@ -2714,7 +2714,7 @@ video {
 .outline-offset-\[-1px\]{
   outline-offset: -1px}
 .outline-\[\#03636D\]{
-  outline-color: #03636D}
+  outline-color: #4f4f4f}
 .blur{
   --tw-blur: blur(8px);
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}
@@ -2782,7 +2782,7 @@ video {
  * Released on: February 27, 2024
  */
 @font-face{font-family:swiper-icons;src:url('data:application/font-woff;charset=utf-8;base64, d09GRgABAAAAAAZgABAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGRlRNAAAGRAAAABoAAAAci6qHkUdERUYAAAWgAAAAIwAAACQAYABXR1BPUwAABhQAAAAuAAAANuAY7+xHU1VCAAAFxAAAAFAAAABm2fPczU9TLzIAAAHcAAAASgAAAGBP9V5RY21hcAAAAkQAAACIAAABYt6F0cBjdnQgAAACzAAAAAQAAAAEABEBRGdhc3AAAAWYAAAACAAAAAj//wADZ2x5ZgAAAywAAADMAAAD2MHtryVoZWFkAAABbAAAADAAAAA2E2+eoWhoZWEAAAGcAAAAHwAAACQC9gDzaG10eAAAAigAAAAZAAAArgJkABFsb2NhAAAC0AAAAFoAAABaFQAUGG1heHAAAAG8AAAAHwAAACAAcABAbmFtZQAAA/gAAAE5AAACXvFdBwlwb3N0AAAFNAAAAGIAAACE5s74hXjaY2BkYGAAYpf5Hu/j+W2+MnAzMYDAzaX6QjD6/4//Bxj5GA8AuRwMYGkAPywL13jaY2BkYGA88P8Agx4j+/8fQDYfA1AEBWgDAIB2BOoAeNpjYGRgYNBh4GdgYgABEMnIABJzYNADCQAACWgAsQB42mNgYfzCOIGBlYGB0YcxjYGBwR1Kf2WQZGhhYGBiYGVmgAFGBiQQkOaawtDAoMBQxXjg/wEGPcYDDA4wNUA2CCgwsAAAO4EL6gAAeNpj2M0gyAACqxgGNWBkZ2D4/wMA+xkDdgAAAHjaY2BgYGaAYBkGRgYQiAHyGMF8FgYHIM3DwMHABGQrMOgyWDLEM1T9/w8UBfEMgLzE////P/5//f/V/xv+r4eaAAeMbAxwIUYmIMHEgKYAYjUcsDAwsLKxc3BycfPw8jEQA/gZBASFhEVExcQlJKWkZWTl5BUUlZRVVNXUNTQZBgMAAMR+E+gAEQFEAAAAKgAqACoANAA+AEgAUgBcAGYAcAB6AIQAjgCYAKIArAC2AMAAygDUAN4A6ADyAPwBBgEQARoBJAEuATgBQgFMAVYBYAFqAXQBfgGIAZIBnAGmAbIBzgHsAAB42u2NMQ6CUAyGW568x9AneYYgm4MJbhKFaExIOAVX8ApewSt4Bic4AfeAid3VOBixDxfPYEza5O+Xfi04YADggiUIULCuEJK8VhO4bSvpdnktHI5QCYtdi2sl8ZnXaHlqUrNKzdKcT8cjlq+rwZSvIVczNiezsfnP/uznmfPFBNODM2K7MTQ45YEAZqGP81AmGGcF3iPqOop0r1SPTaTbVkfUe4HXj97wYE+yNwWYxwWu4v1ugWHgo3S1XdZEVqWM7ET0cfnLGxWfkgR42o2PvWrDMBSFj/IHLaF0zKjRgdiVMwScNRAoWUoH78Y2icB/yIY09An6AH2Bdu/UB+yxopYshQiEvnvu0dURgDt8QeC8PDw7Fpji3fEA4z/PEJ6YOB5hKh4dj3EvXhxPqH/SKUY3rJ7srZ4FZnh1PMAtPhwP6fl2PMJMPDgeQ4rY8YT6Gzao0eAEA409DuggmTnFnOcSCiEiLMgxCiTI6Cq5DZUd3Qmp10vO0LaLTd2cjN4fOumlc7lUYbSQcZFkutRG7g6JKZKy0RmdLY680CDnEJ+UMkpFFe1RN7nxdVpXrC4aTtnaurOnYercZg2YVmLN/d/gczfEimrE/fs/bOuq29Zmn8tloORaXgZgGa78yO9/cnXm2BpaGvq25Dv9S4E9+5SIc9PqupJKhYFSSl47+Qcr1mYNAAAAeNptw0cKwkAAAMDZJA8Q7OUJvkLsPfZ6zFVERPy8qHh2YER+3i/BP83vIBLLySsoKimrqKqpa2hp6+jq6RsYGhmbmJqZSy0sraxtbO3sHRydnEMU4uR6yx7JJXveP7WrDycAAAAAAAH//wACeNpjYGRgYOABYhkgZgJCZgZNBkYGLQZtIJsFLMYAAAw3ALgAeNolizEKgDAQBCchRbC2sFER0YD6qVQiBCv/H9ezGI6Z5XBAw8CBK/m5iQQVauVbXLnOrMZv2oLdKFa8Pjuru2hJzGabmOSLzNMzvutpB3N42mNgZGBg4GKQYzBhYMxJLMlj4GBgAYow/P/PAJJhLM6sSoWKfWCAAwDAjgbRAAB42mNgYGBkAIIbCZo5IPrmUn0hGA0AO8EFTQAA');font-weight:400;font-style:normal}
-:root{--swiper-theme-color:#007aff}
+:root{--swiper-theme-color:#6a6a6a}
 :host{position:relative;display:block;margin-left:auto;margin-right:auto;z-index:1}
 .swiper{margin-left:auto;margin-right:auto;position:relative;overflow:hidden;list-style:none;padding:0;z-index:1;display:block}
 .swiper-vertical>.swiper-wrapper{flex-direction:column}
@@ -3236,7 +3236,7 @@ html[lang="ja-jp"] .font-tertiary {
     --min-fs: var(--text-body-small-min);
     font-weight: 500;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 .custom-dropdown.active .custom-dropdown-option{
   pointer-events: auto;
@@ -3263,7 +3263,7 @@ html[lang="ja-jp"] .font-tertiary {
     font-weight: 500;
     line-height: normal;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 .custom-list-checked-style li::before{
   position: relative;
@@ -3346,7 +3346,7 @@ html[lang="ja-jp"] .font-tertiary {
   border-radius: 9999px;
   content: var(--tw-content);
   --tw-bg-opacity: 1;
-  background-color: rgb(130 205 190 / var(--tw-bg-opacity))}
+  background-color: rgb(188 188 188 / var(--tw-bg-opacity))}
 .custom-list-green-dot-style li:last-child{
   margin-bottom: 0px}
 @media (min-width: 1024px){
@@ -3356,7 +3356,7 @@ html[lang="ja-jp"] .font-tertiary {
 .custom-list-green-dot-style li b{
   font-weight: 500;
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .custom-list-green-dot-style li strong{
   margin-bottom: 0.5rem;
   display: inline-block;
@@ -3377,7 +3377,7 @@ html[lang="ja-jp"] .font-tertiary {
   border-radius: 9999px;
   content: var(--tw-content);
   --tw-bg-opacity: 1;
-  background-color: rgb(130 205 190 / var(--tw-bg-opacity))}
+  background-color: rgb(188 188 188 / var(--tw-bg-opacity))}
 .wise-text-image-card-v2 .custom-list-green-dot-style li:last-child{
   margin-bottom: 0px}
 @media (min-width: 1024px){
@@ -3387,7 +3387,7 @@ html[lang="ja-jp"] .font-tertiary {
 .wise-text-image-card-v2 .custom-list-green-dot-style li b{
   font-weight: 500;
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .wise-text-image-card-v2 .custom-list-green-dot-style li strong{
   margin-bottom: 0.5rem;
   display: inline-block;
@@ -3397,19 +3397,19 @@ html[lang="ja-jp"] .font-tertiary {
   margin-bottom: 18px;
   border-left-width: 4px;
   --tw-border-opacity: 1;
-  border-left-color: rgb(130 205 190 / var(--tw-border-opacity));
+  border-left-color: rgb(188 188 188 / var(--tw-border-opacity));
   padding-left: 1.5rem}
 .custom-list-green-bar-style li:last-child{
   margin-bottom: 0px}
 .custom-list-green-bar-style li b{
   font-weight: 500;
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .custom-list-green-bar-style li span,
     .custom-list-green-bar-style li code {
     font-family: "Albert Sans", sans-serif !important;
     --tw-text-opacity: 1;
-    color: rgb(41 36 106 / var(--tw-text-opacity));
+    color: rgb(42 42 42 / var(--tw-text-opacity));
   }
 .wise-space-listing .custom-list-green-dot-style.show-two-columns ul{
   display: grid}
@@ -3473,7 +3473,7 @@ html[lang="ja-jp"] .font-tertiary {
 .datepicker-cell.focused:not(.selected){
   border-radius: 10px;
   --tw-bg-opacity: 1 !important;
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity)) !important;
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity)) !important;
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
 .datepicker-header .datepicker-controls .button.prev-button{
@@ -3525,7 +3525,7 @@ html[lang="ja-jp"] .font-tertiary {
     font-weight: 700;
     text-transform: uppercase;
     --tw-text-opacity: 1;
-    color: rgb(121 123 134 / var(--tw-text-opacity));
+    color: rgb(123 123 123 / var(--tw-text-opacity));
   }
 .location-text{
   display: inline-block;
@@ -3562,7 +3562,7 @@ html[lang="ja-jp"] .font-tertiary {
 }
 /* Style the scrollbar track */
 .custom-popup-scrollbar::-webkit-scrollbar-track {
-  background: #e9ebf8;
+  background: #ececec;
   border-radius: 0px;
   box-shadow: none;
   border: 0;
@@ -3574,7 +3574,7 @@ html[lang="ja-jp"] .font-tertiary {
 }
 /* Style the scrollbar thumb on hover */
 .custom-popup-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #e9ebf8;
+  background: #ececec;
 }
 .custom-location-scrollbar::-webkit-scrollbar {
   width: 5px; /* for vertical scrollbar */
@@ -3582,18 +3582,18 @@ html[lang="ja-jp"] .font-tertiary {
 }
 /* Style the scrollbar track */
 .custom-location-scrollbar::-webkit-scrollbar-track {
-  background: #e9ebf8;
+  background: #ececec;
   box-shadow: none;
   border-radius: 5px;
 }
 /* Style the scrollbar thumb */
 .custom-location-scrollbar::-webkit-scrollbar-thumb {
-  background: #810D10;
+  background: #262626;
   border-radius: 5px;
 }
 /* Style the scrollbar thumb on hover */
 .custom-location-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #810D10;
+  background: #262626;
 }
 .workwise-common-content ul li{
   list-style-type: none}
@@ -3640,7 +3640,7 @@ html[lang="ja-jp"] .font-tertiary {
     width: 0.75rem;
     font-weight: 500;
     --tw-text-opacity: 1;
-    color: rgb(41 36 106 / var(--tw-text-opacity));
+    color: rgb(42 42 42 / var(--tw-text-opacity));
 }
 @media (min-width: 1024px){
 
@@ -3767,7 +3767,7 @@ html[lang="ja-jp"] .font-tertiary {
 /* Leaflet map (product lat/lng from ACF) */
 .leaflet-map-wrap .leaflet-container {
     font-family: inherit;
-    background: #e8eef3;
+    background: #ededed;
 }
 .leaflet-map-wrap .leaflet-popup-content-wrapper {
     border-radius: 10px;
@@ -3798,7 +3798,7 @@ html[lang="ja-jp"] .font-tertiary {
     position: relative;
     width: 28px;
     height: 28px;
-    background: #2d6ef7;
+    background: #6a6a6a;
     border-radius: 50% 50% 50% 0;
     transform: rotate(-45deg);
     border: 2px solid #fff;
@@ -3984,7 +3984,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform-theme--fou
     text-transform: none !important;
     line-height: 160%;
     --tw-text-opacity: 1;
-    color: rgb(74 85 101 / var(--tw-text-opacity));
+    color: rgb(84 84 84 / var(--tw-text-opacity));
     --tw-shadow: 0 0 #0000;
     --tw-shadow-colored: 0 0 #0000;
     box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
@@ -4161,7 +4161,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform-theme--fou
     --min-fs: var(--text-body-extra-small-min);
     border-radius: 50px;
     --tw-bg-opacity: 1;
-    background-color: rgb(129 13 16 / var(--tw-bg-opacity));
+    background-color: rgb(38 38 38 / var(--tw-bg-opacity));
     padding-left: 2rem;
     padding-right: 2rem;
     padding-top: 0.5rem;
@@ -4177,7 +4177,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform-theme--fou
 .ceo-book-tour-popup .common-gravity-from form .gform-body .gform_page .gform-page-footer.gform_page_footer.top_label .button:hover,
 .common-gravity-from .gform-theme.gform-theme--framework.gform_wrapper .gform-footer.gform_footer.top_label .button:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(149 28 30 / var(--tw-bg-opacity))}
+  background-color: rgb(54 54 54 / var(--tw-bg-opacity))}
 .ceo-book-tour-popup .common-gravity-from form .gform-body .gform_page .gform-page-footer.gform_page_footer.top_label .button:focus,
 .common-gravity-from .gform-theme.gform-theme--framework.gform_wrapper .gform-footer.gform_footer.top_label .button:focus{
   outline: 2px solid transparent;
@@ -4214,7 +4214,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform-theme--fou
     width: 100% !important;
     border-radius: 50px;
     --tw-bg-opacity: 1;
-    background-color: rgb(41 36 106 / var(--tw-bg-opacity));
+    background-color: rgb(42 42 42 / var(--tw-bg-opacity));
     padding-left: 1.25rem;
     padding-right: 1.25rem;
     padding-top: 13px;
@@ -4229,7 +4229,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform-theme--fou
   }
 .wise-book-a-tour-form .common-gravity-from .gform-theme.gform-theme--framework.gform_wrapper .gform-footer.gform_footer.top_label .button:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(149 28 30 / var(--tw-bg-opacity))}
+  background-color: rgb(54 54 54 / var(--tw-bg-opacity))}
 .wise-book-a-tour-form .common-gravity-from .gform-theme.gform-theme--framework.gform_wrapper .gform-footer.gform_footer.top_label .button:focus{
   outline: 2px solid transparent;
   outline-offset: 2px}
@@ -4314,7 +4314,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform-theme--fou
   }
 .custom-pagination a.active{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity));
+  color: rgb(188 188 188 / var(--tw-text-opacity));
   text-decoration-line: underline;
   text-underline-offset: 7px}
 .position-list .position-content{
@@ -4464,7 +4464,7 @@ header .nav-menu>li{
 header .nav-menu>li.current_page_item>a{
   font-weight: 700;
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .nav-menu > li > a {
     --max-fs: var(--text-base);
     --min-fs: var(--text-base-min);
@@ -4580,7 +4580,7 @@ header .nav-menu > li.header-dropdown > ul.sub-menu li:last-child{
   margin-bottom: 0px}
 header .nav-menu > li.header-dropdown > ul.sub-menu li:hover{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 header .nav-menu > li.common-text-content-menu > ul.sub-menu{
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -4598,7 +4598,7 @@ header
   > li
   > a:hover{
   --tw-text-opacity: 1 !important;
-  color: rgb(129 13 16 / var(--tw-text-opacity)) !important}
+  color: rgb(38 38 38 / var(--tw-text-opacity)) !important}
 header .nav-menu .header-booknow-btn.common-text-content-menu{
   display: flex;
   align-items: center;
@@ -4609,7 +4609,7 @@ header .nav-menu .header-booknow-btn.common-text-content-menu{
     padding-right: 15px}}
 header .nav-menu .header-booknow-btn.common-text-content-menu ul li:hover a{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 header .nav-menu .header-booknow-btn > a {
     --max-fs: var(--text-base);
     --min-fs: var(--text-base-min);
@@ -4631,9 +4631,9 @@ header .nav-menu .header-booknow-btn > a {
     border-radius: 50px;
     border-width: 1px;
     --tw-border-opacity: 1;
-    border-color: rgb(129 13 16 / var(--tw-border-opacity));
+    border-color: rgb(38 38 38 / var(--tw-border-opacity));
     --tw-bg-opacity: 1;
-    background-color: rgb(129 13 16 / var(--tw-bg-opacity));
+    background-color: rgb(38 38 38 / var(--tw-bg-opacity));
     padding-left: 0.75rem;
     padding-right: 0.75rem;
     padding-top: 10px;
@@ -4649,9 +4649,9 @@ header .nav-menu .header-booknow-btn > a {
   }
 header .nav-menu .header-booknow-btn > a:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(149 28 30 / var(--tw-border-opacity));
+  border-color: rgb(54 54 54 / var(--tw-border-opacity));
   --tw-bg-opacity: 1;
-  background-color: rgb(149 28 30 / var(--tw-bg-opacity));
+  background-color: rgb(54 54 54 / var(--tw-bg-opacity));
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
 @media (min-width: 1280px){
@@ -4710,7 +4710,7 @@ header
     font-weight: 500;
     line-height: normal;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 header
   .nav-menu
@@ -4738,7 +4738,7 @@ header
     font-weight: 500;
     line-height: normal;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 header
   .nav-menu
@@ -4801,7 +4801,7 @@ header .header-country-image ul.sub-menu > li > a {
   }
 header .header-country-image ul.sub-menu > li > a:hover{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 header .header-country-image ul.sub-menu > li:not(:first-child) a{
   text-transform: uppercase}
 header .header-country-image ul.sub-menu > li:first-child{
@@ -4826,7 +4826,7 @@ header .header-country-image ul.sub-menu > li:first-child a {
     font-weight: 500;
     line-height: normal;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 header .nav-menu > li.header-office-and-services-menu > ul.sub-menu{
   gap: 22px}
@@ -4868,10 +4868,10 @@ header .nav-menu > li.header-office-and-services-menu > ul.sub-menu > li a{
   display: block}
 header .nav-menu > li.header-office-and-services-menu > ul.sub-menu > li a:hover{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 header .nav-menu > li.header-office-and-services-menu > ul.sub-menu > li a:hover span{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 @media (min-width: 1024px){
 
   header .nav-menu > li.header-dropdown > ul.sub-menu{
@@ -4909,7 +4909,7 @@ header
     font-weight: 500;
     line-height: normal;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 header.workwise-header .mobile-menu{
   z-index: 10}
@@ -5124,9 +5124,9 @@ header.main-header.common-header-transparent .desktop-menu .enquiry-now-btn:hove
     border-radius: 50px;
     border-width: 1px;
     --tw-border-opacity: 1;
-    border-color: rgb(129 13 16 / var(--tw-border-opacity));
+    border-color: rgb(38 38 38 / var(--tw-border-opacity));
     --tw-bg-opacity: 1;
-    background-color: rgb(129 13 16 / var(--tw-bg-opacity));
+    background-color: rgb(38 38 38 / var(--tw-bg-opacity));
     padding-left: 0.75rem;
     padding-right: 0.75rem;
     padding-top: 10px;
@@ -5139,9 +5139,9 @@ header.main-header.common-header-transparent .desktop-menu .enquiry-now-btn:hove
   }
 .desktop-menu .header-book-now-btn:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(149 28 30 / var(--tw-border-opacity));
+  border-color: rgb(54 54 54 / var(--tw-border-opacity));
   --tw-bg-opacity: 1;
-  background-color: rgb(149 28 30 / var(--tw-bg-opacity))}
+  background-color: rgb(54 54 54 / var(--tw-bg-opacity))}
 @media (min-width: 1280px){
 
   .desktop-menu .header-book-now-btn{
@@ -5235,7 +5235,7 @@ header.main-header
   a{
   margin-bottom: 0.5rem;
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 header.main-header
   .mobile-menu
   .primary-menu
@@ -5319,7 +5319,7 @@ header.workwise-header .desktop-menu .nav-menu > li > ul.sub-menu::before{
 header.workwise-header .desktop-menu .nav-menu > li:hover>a{
   font-weight: 700;
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 header.workwise-header .desktop-menu .nav-menu > li:hover>ul.sub-menu{
   pointer-events: auto;
   z-index: 1;
@@ -5331,7 +5331,7 @@ header.workwise-header .desktop-menu .nav-menu > li > ul.sub-menu li{
   margin-bottom: 10px;
   font-weight: 400;
   --tw-text-opacity: 1;
-  color: rgb(74 85 101 / var(--tw-text-opacity))}
+  color: rgb(84 84 84 / var(--tw-text-opacity))}
 header.workwise-header .desktop-menu .nav-menu > li > ul.sub-menu li:last-child{
   margin-bottom: 0px}
 header.workwise-header .desktop-menu .nav-menu > li > ul.sub-menu li a{
@@ -5343,7 +5343,7 @@ header.workwise-header .desktop-menu .nav-menu > li > ul.sub-menu li>a:hover{
   display: block;
   font-weight: 700;
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .workwise-header
   .desktop-menu
   nav
@@ -5373,7 +5373,7 @@ header.workwise-header .desktop-menu .nav-menu > li > ul.sub-menu li>a:hover{
   > li
   > a:hover{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .workwise-header.common-header-transparent .desktop-menu .header-menu-btn{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
@@ -5461,11 +5461,11 @@ html[lang="ja-jp"] .workwise-header.common-header-transparent .wpml-ls-legacy-li
   }
 .workwise-header.common-header-transparent .desktop-menu .wpml-ls-legacy-list-horizontal .wpml-ls-current-language a span{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .workwise-header.common-header-transparent .desktop-menu .wpml-ls-legacy-list-horizontal .wpml-ls-current-language a{
   border-bottom-width: 1px;
   --tw-border-opacity: 1;
-  border-bottom-color: rgb(130 205 190 / var(--tw-border-opacity))}
+  border-bottom-color: rgb(188 188 188 / var(--tw-border-opacity))}
 .workwise-header .mobile-menu .wpml-ls-legacy-list-horizontal a span,
 .workwise-header .wpml-ls-legacy-list-horizontal a span {
     font-family: "Albert Sans", sans-serif;
@@ -5528,7 +5528,7 @@ html[lang="ja-jp"] .workwise-header .mobile-menu .wpml-ls-legacy-list-horizontal
 .workwise-header .mobile-menu .wpml-ls-legacy-list-horizontal .wpml-ls-current-language a span,
 .workwise-header .wpml-ls-legacy-list-horizontal .wpml-ls-current-language a span{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 header .mobile-menu .primary-menu>.menu>li.menu-item-has-children{
   position: relative;
   padding-right: 1.25rem}
@@ -5585,7 +5585,7 @@ header .mobile-menu .primary-menu > .menu > li.menu-item-has-children > a::befor
   }
 .footer-menu>.menu>li.menu-item-has-children>ul.sub-menu>li>a:hover{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 .footer-menu>.menu>li.menu-item-has-children.footer-our-locations-menu>ul.sub-menu{
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5873,7 +5873,7 @@ box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
 }
 .datepicker-cell.selected,
 .datepicker-cell.selected:hover {
-  background-color: #1779ba;
+  background-color: #696969;
   color: #fefefe;
   font-weight: semibold;
 }
@@ -5899,13 +5899,13 @@ box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
   background-color: #f1f1f1;
 }
 .datepicker-cell.today:not(.selected) {
-  background-color: #d7ecfa;
+  background-color: #e9e9e9;
 }
 .datepicker-cell.today:not(.selected):not(.disabled) {
   color: #8a8a8a;
 }
 .datepicker-cell.today.focused:not(.selected) {
-  background-color: #cce7f9;
+  background-color: #e3e3e3;
 }
 .datepicker-cell.range-end:not(.selected),
 .datepicker-cell.range-start:not(.selected) {
@@ -5934,7 +5934,7 @@ box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
   background-color: #dbdbdb;
 }
 .datepicker-cell.range.today {
-  background-color: #b6dcf6;
+  background-color: #d6d6d6;
 }
 .datepicker-input.in-edit {
   border-color: #acacac;
@@ -6104,14 +6104,14 @@ box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
   border-radius: 6px;
   border-width: 1px;
   --tw-border-opacity: 1;
-  border-color: rgb(129 13 16 / var(--tw-border-opacity));
-        border: 1px solid #810D10}
+  border-color: rgb(38 38 38 / var(--tw-border-opacity));
+        border: 1px solid #262626}
 .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio .gchoice{
   display: block;
   width: 50%;
   text-align: center}
 .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio .gchoice:first-child{
-                border-right: 1px solid #810D10;
+                border-right: 1px solid #262626;
             }
 .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio input[type=radio]{
   position: absolute;
@@ -6140,10 +6140,10 @@ box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
     padding-bottom: 1px;
     font-weight: 600;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio input[type=radio]:checked~label{
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity));
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity));
   --tw-bg-opacity: 0.2}
 .common-gravity-from .hidden-time{
   position: absolute;
@@ -6297,13 +6297,13 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform-theme--fou
   opacity: 1}
 .wise-book-a-tour-form .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio{
   --tw-border-opacity: 1;
-  border-color: rgb(41 36 106 / var(--tw-border-opacity))}
+  border-color: rgb(42 42 42 / var(--tw-border-opacity))}
 .wise-book-a-tour-form .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio input[type=radio]~label {
     font-family: "Albert Sans", sans-serif;
     width: 100%;
     line-height: 160%;
     --tw-text-opacity: 1;
-    color: rgb(41 36 106 / var(--tw-text-opacity));
+    color: rgb(42 42 42 / var(--tw-text-opacity));
   }
 html[lang="zh-hk"] .wise-book-a-tour-form .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio input[type=radio]~label {
     font-family: "Noto Sans TC", sans-serif;
@@ -6321,7 +6321,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .hidden-time-opti
     font-family: "Noto Sans JP", sans-serif;
   }
 .wise-book-a-tour-form .common-gravity-from .hidden-time-option .ginput_container_radio .gfield_radio input[type=radio]:checked~label{
-  background-color: rgb(41 36 106 / var(--tw-bg-opacity));
+  background-color: rgb(42 42 42 / var(--tw-bg-opacity));
   --tw-bg-opacity: 0.2}
 .wise-book-a-tour-form .common-gravity-from .iti--allow-dropdown .iti__flag-container:hover .iti__selected-flag{
   background-color: transparent !important}
@@ -6369,7 +6369,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .hidden-time-opti
   border-radius: 6px;
   border-width: 0px;
   --tw-border-opacity: 1;
-  border-color: rgb(129 13 16 / var(--tw-border-opacity));
+  border-color: rgb(38 38 38 / var(--tw-border-opacity));
   padding-top: 0px;
   padding-bottom: 0px;
     appearance: none;
@@ -6399,16 +6399,16 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .hidden-time-opti
     transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
     border-width: 1px;
     --tw-border-opacity: 1;
-    border-color: rgb(129 13 16 / var(--tw-border-opacity));
+    border-color: rgb(38 38 38 / var(--tw-border-opacity));
     padding-left: 0.75rem;
     padding-right: 0.75rem;
     text-align: center;
     font-weight: 700;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 .ceo-book-tour-popup .common-gravity-from .gform-theme--foundation .hidden-time  .gfield_time_ampm.ginput_container select option:checked{
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity));
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity));
   --tw-bg-opacity: 0.2}
 .ceo-book-tour-popup .common-gravity-from .gform-theme--foundation .hidden-time  .gfield_time_ampm.ginput_container select option:nth-child(2){
   position: absolute;
@@ -6491,7 +6491,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .hidden-time-opti
     --min-fs: var(--text-body-small-min);
     text-align: center;
     --tw-text-opacity: 1;
-    color: rgb(74 85 101 / var(--tw-text-opacity));
+    color: rgb(84 84 84 / var(--tw-text-opacity));
   }
 html[lang="zh-hk"] .wise-book-a-tour-form .common-gravity-from .gform_confirmation_message {
     font-family: "Noto Sans TC", sans-serif;
@@ -6531,7 +6531,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
     --min-fs: var(--text-label-min);
     font-weight: 400;
     --tw-text-opacity: 1;
-    color: rgb(129 13 16 / var(--tw-text-opacity));
+    color: rgb(38 38 38 / var(--tw-text-opacity));
   }
 .ceo-booking-form-and-image-slider .common-gravity-from .gform-theme--foundation .gfield input {
     --max-fs: var(--text-base);
@@ -6736,7 +6736,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
     font-weight: 500;
     line-height: normal;
     --tw-text-opacity: 1;
-    color: rgb(74 85 101 / var(--tw-text-opacity));
+    color: rgb(84 84 84 / var(--tw-text-opacity));
   }
 .workwise-booking-step .cal-table td{
   width: 12.5%}
@@ -6762,7 +6762,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
     background-color: rgb(255 255 255 / var(--tw-bg-opacity));
     font-weight: 500;
     --tw-text-opacity: 1;
-    color: rgb(74 85 101 / var(--tw-text-opacity));
+    color: rgb(84 84 84 / var(--tw-text-opacity));
     opacity: 0.4;
   }
 .workwise-booking-step .cal-table td.monthly-day,
@@ -6775,7 +6775,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
 .workwise-booking-step .cal-table td.selected{
   border-radius: 10px;
   --tw-bg-opacity: 1;
-  background-color: rgb(41 36 106 / var(--tw-bg-opacity));
+  background-color: rgb(42 42 42 / var(--tw-bg-opacity));
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity));
   opacity: 1}
@@ -6803,7 +6803,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
     border-radius: 10px;
     border-width: 1px;
     --tw-border-opacity: 1;
-    border-color: rgb(74 85 101 / var(--tw-border-opacity));
+    border-color: rgb(84 84 84 / var(--tw-border-opacity));
     --tw-bg-opacity: 1;
     background-color: rgb(255 255 255 / var(--tw-bg-opacity));
     padding-left: 1.25rem;
@@ -6814,7 +6814,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
     font-weight: 700;
     line-height: normal;
     --tw-text-opacity: 1;
-    color: rgb(74 85 101 / var(--tw-text-opacity));
+    color: rgb(84 84 84 / var(--tw-text-opacity));
   }
 .workwise-booking-step .hour-grid .hour-slot:last-child,
 .workwise-booking-step .duration-list button:last-child{
@@ -6842,20 +6842,20 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   vertical-align: top}
 .booking-steps button.selected>span:nth-child(1){
   --tw-bg-opacity: 1;
-  background-color: rgb(41 36 106 / var(--tw-bg-opacity));
+  background-color: rgb(42 42 42 / var(--tw-bg-opacity));
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
 .workwise-booking-confirmed table td{
   width: 50%;
   border-bottom-width: 1px;
-  border-bottom-color: rgb(74 85 101 / var(--tw-border-opacity));
+  border-bottom-color: rgb(84 84 84 / var(--tw-border-opacity));
   --tw-border-opacity: 0.2;
   padding-top: 1rem;
   padding-bottom: 1rem}
 .workwise-booking-confirmed table td:last-child{
   text-align: right;
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .workwise-booking-confirmed table tr:first-child td{
   padding-top: 0px}
 .workwise-booking-confirmed table tr:last-child td{
@@ -8115,10 +8115,10 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   color: rgb(51 51 51 / var(--tw-text-opacity))}
 .placeholder\:text-grey-dark::-moz-placeholder{
   --tw-text-opacity: 1;
-  color: rgb(74 85 101 / var(--tw-text-opacity))}
+  color: rgb(84 84 84 / var(--tw-text-opacity))}
 .placeholder\:text-grey-dark::placeholder{
   --tw-text-opacity: 1;
-  color: rgb(74 85 101 / var(--tw-text-opacity))}
+  color: rgb(84 84 84 / var(--tw-text-opacity))}
 .placeholder\:opacity-50::-moz-placeholder{
   opacity: 0.5}
 .placeholder\:opacity-50::placeholder{
@@ -8239,11 +8239,11 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
 .before\:bg-grey-dark::before{
   content: var(--tw-content);
   --tw-bg-opacity: 1;
-  background-color: rgb(74 85 101 / var(--tw-bg-opacity))}
+  background-color: rgb(84 84 84 / var(--tw-bg-opacity))}
 .before\:bg-turquoise::before{
   content: var(--tw-content);
   --tw-bg-opacity: 1;
-  background-color: rgb(130 205 190 / var(--tw-bg-opacity))}
+  background-color: rgb(188 188 188 / var(--tw-bg-opacity))}
 .before\:bg-white::before{
   content: var(--tw-content);
   --tw-bg-opacity: 1;
@@ -8386,7 +8386,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
 .after\:bg-grey-dark::after{
   content: var(--tw-content);
   --tw-bg-opacity: 1;
-  background-color: rgb(74 85 101 / var(--tw-bg-opacity))}
+  background-color: rgb(84 84 84 / var(--tw-bg-opacity))}
 .after\:bg-stroke::after{
   content: var(--tw-content);
   --tw-bg-opacity: 1;
@@ -8437,7 +8437,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   display: none}
 .checked\:bg-red:checked{
   --tw-bg-opacity: 1;
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity))}
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity))}
 .checked\:bg-opacity-20:checked{
   --tw-bg-opacity: 0.2}
 .hover\:border-black:hover{
@@ -8445,16 +8445,16 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   border-color: rgb(0 0 0 / var(--tw-border-opacity))}
 .hover\:border-blue:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(41 36 106 / var(--tw-border-opacity))}
+  border-color: rgb(42 42 42 / var(--tw-border-opacity))}
 .hover\:border-red:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(129 13 16 / var(--tw-border-opacity))}
+  border-color: rgb(38 38 38 / var(--tw-border-opacity))}
 .hover\:border-red-light:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(149 28 30 / var(--tw-border-opacity))}
+  border-color: rgb(54 54 54 / var(--tw-border-opacity))}
 .hover\:border-turquoise-03:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(109 197 179 / var(--tw-border-opacity))}
+  border-color: rgb(177 177 177 / var(--tw-border-opacity))}
 .hover\:border-white:hover{
   --tw-border-opacity: 1;
   border-color: rgb(255 255 255 / var(--tw-border-opacity))}
@@ -8463,24 +8463,24 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   background-color: rgb(0 0 0 / var(--tw-bg-opacity))}
 .hover\:bg-blue:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(41 36 106 / var(--tw-bg-opacity))}
+  background-color: rgb(42 42 42 / var(--tw-bg-opacity))}
 .hover\:bg-blue\/90:hover{
-  background-color: rgb(41 36 106 / 0.9)}
+  background-color: rgb(42 42 42 / 0.9)}
 .hover\:bg-gray-100:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(243 244 246 / var(--tw-bg-opacity))}
+  background-color: rgb(244 244 244 / var(--tw-bg-opacity))}
 .hover\:bg-neutral-100:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(245 245 245 / var(--tw-bg-opacity))}
 .hover\:bg-red:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity))}
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity))}
 .hover\:bg-red-light:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(149 28 30 / var(--tw-bg-opacity))}
+  background-color: rgb(54 54 54 / var(--tw-bg-opacity))}
 .hover\:bg-turquoise-03:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(109 197 179 / var(--tw-bg-opacity))}
+  background-color: rgb(177 177 177 / var(--tw-bg-opacity))}
 .hover\:bg-white:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity))}
@@ -8497,13 +8497,13 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   color: rgb(0 0 0 / var(--tw-text-opacity))}
 .hover\:text-blue:hover{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .hover\:text-red:hover{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 .hover\:text-turquoise:hover{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .hover\:text-white:hover{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
@@ -8533,7 +8533,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}
 .focus\:border-blue:focus{
   --tw-border-opacity: 1;
-  border-color: rgb(41 36 106 / var(--tw-border-opacity))}
+  border-color: rgb(42 42 42 / var(--tw-border-opacity))}
 .focus\:outline-none:focus{
   outline: 2px solid transparent;
   outline-offset: 2px}
@@ -8542,7 +8542,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   outline-offset: 2px}
 .active\:text-blue:active{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .disabled\:cursor-not-allowed:disabled{
   cursor: not-allowed}
 .disabled\:opacity-60:disabled{
@@ -8578,21 +8578,21 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}
 .group:hover .group-hover\:bg-turquoise-02{
   --tw-bg-opacity: 1;
-  background-color: rgb(37 226 188 / var(--tw-bg-opacity))}
+  background-color: rgb(183 183 183 / var(--tw-bg-opacity))}
 .group:hover .group-hover\:bg-turquoise-03{
   --tw-bg-opacity: 1;
-  background-color: rgb(109 197 179 / var(--tw-bg-opacity))}
+  background-color: rgb(177 177 177 / var(--tw-bg-opacity))}
 .group:hover .group-hover\:bg-\[linear-gradient\(180deg\2c rgba\(0\2c 0\2c 0\2c 0\)_59\.4\%\2c rgba\(0\2c 0\2c 0\2c 0\.7\)_89\.5\%\)\]{
   background-image: linear-gradient(180deg,rgba(0,0,0,0) 59.4%,rgba(0,0,0,0.7) 89.5%)}
 .group:hover .group-hover\:text-blue{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .group:hover .group-hover\:text-light-blue{
   --tw-text-opacity: 1;
-  color: rgb(43 47 160 / var(--tw-text-opacity))}
+  color: rgb(54 54 54 / var(--tw-text-opacity))}
 .group:hover .group-hover\:text-turquoise{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .group:hover .group-hover\:opacity-0{
   opacity: 0}
 .group:hover .group-hover\:opacity-100{
@@ -8611,15 +8611,15 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   background-color: rgb(255 255 255 / var(--tw-bg-opacity))}
 .group.active .group-\[\.active\]\:border-blue{
   --tw-border-opacity: 1;
-  border-color: rgb(41 36 106 / var(--tw-border-opacity))}
+  border-color: rgb(42 42 42 / var(--tw-border-opacity))}
 .peer:checked ~ .peer-checked\:border-\[1\.5px\]{
   border-width: 1.5px}
 .peer:checked ~ .peer-checked\:border-blue{
   --tw-border-opacity: 1;
-  border-color: rgb(41 36 106 / var(--tw-border-opacity))}
+  border-color: rgb(42 42 42 / var(--tw-border-opacity))}
 .peer:checked ~ .peer-checked\:bg-blue{
   --tw-bg-opacity: 1;
-  background-color: rgb(41 36 106 / var(--tw-bg-opacity))}
+  background-color: rgb(42 42 42 / var(--tw-bg-opacity))}
 .peer:checked ~ .peer-checked\:text-white{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
@@ -10597,20 +10597,20 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   max-height: max-content}
 .\[\&\.active\]\:bg-red.active{
   --tw-bg-opacity: 1;
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity))}
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity))}
 .\[\&\.active\]\:font-bold.active{
   font-weight: 700}
 .\[\&\.active\]\:font-medium.active{
   font-weight: 500}
 .\[\&\.active\]\:text-blue.active{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .\[\&\.active\]\:text-red.active{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 .\[\&\.active\]\:text-turquoise.active{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .\[\&\.active\]\:text-white.active{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
@@ -10624,7 +10624,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   opacity: 1}
 .\[\&\.active_span\]\:text-blue.active span{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 @media (min-width: 1024px){
 
   .\[\&\.swiper-slide-active\]\:lg\:\!ml-4.swiper-slide-active{
@@ -10717,7 +10717,7 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   line-height: normal}
 .\[\&_a\]\:text-red a{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 .\[\&_a\]\:underline a{
   text-decoration-line: underline}
 .\[\&_a\]\:underline-offset-1 a{
@@ -10751,16 +10751,16 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   color: rgb(0 0 0 / var(--tw-text-opacity))}
 .\[\&_b\]\:text-blue b{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .\[\&_b\]\:text-turquoise b{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .\[\&_code\]\:bg-red code{
   --tw-bg-opacity: 1;
-  background-color: rgb(129 13 16 / var(--tw-bg-opacity))}
+  background-color: rgb(38 38 38 / var(--tw-bg-opacity))}
 .\[\&_code\]\:bg-turquoise code{
   --tw-bg-opacity: 1;
-  background-color: rgb(130 205 190 / var(--tw-bg-opacity))}
+  background-color: rgb(188 188 188 / var(--tw-bg-opacity))}
 .\[\&_code\]\:px-2 code{
   padding-left: 0.5rem;
   padding-right: 0.5rem}
@@ -10772,13 +10772,13 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   font-style: italic}
 .\[\&_code\]\:text-blue code{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .\[\&_code\]\:text-red code{
   --tw-text-opacity: 1;
-  color: rgb(129 13 16 / var(--tw-text-opacity))}
+  color: rgb(38 38 38 / var(--tw-text-opacity))}
 .\[\&_code\]\:text-turquoise code{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .\[\&_code\]\:text-white code{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
@@ -10847,13 +10847,13 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   color: rgb(0 0 0 / var(--tw-text-opacity))}
 .\[\&_li\]\:text-blue li{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .\[\&_li\]\:text-grey li{
   --tw-text-opacity: 1;
   color: rgb(51 51 51 / var(--tw-text-opacity))}
 .\[\&_li\]\:text-grey-dark li{
   --tw-text-opacity: 1;
-  color: rgb(74 85 101 / var(--tw-text-opacity))}
+  color: rgb(84 84 84 / var(--tw-text-opacity))}
 .\[\&_li\]\:text-white li{
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity))}
@@ -10865,14 +10865,14 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   height: 100%}
 .\[\&_p\]\:text-blue p{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .\[\&_span\]\:hidden span{
   display: none}
 .\[\&_span\]\:font-bold span{
   font-weight: 700}
 .\[\&_span\]\:text-turquoise span{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .\[\&_strong\]\:mb-2 strong{
   margin-bottom: 0.5rem}
 .\[\&_strong\]\:mb-3 strong{
@@ -10894,10 +10894,10 @@ html[lang="ja-jp"] .wise-book-a-tour-form .common-gravity-from .gform_confirmati
   color: rgb(0 0 0 / var(--tw-text-opacity))}
 .\[\&_strong\]\:text-blue strong{
   --tw-text-opacity: 1;
-  color: rgb(41 36 106 / var(--tw-text-opacity))}
+  color: rgb(42 42 42 / var(--tw-text-opacity))}
 .\[\&_strong\]\:text-turquoise strong{
   --tw-text-opacity: 1;
-  color: rgb(130 205 190 / var(--tw-text-opacity))}
+  color: rgb(188 188 188 / var(--tw-text-opacity))}
 .\[\&_ul\]\:mb-5 ul{
   margin-bottom: 1.25rem}
 .\[\&_ul\]\:mt-2 ul{

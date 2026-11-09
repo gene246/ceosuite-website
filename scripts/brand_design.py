@@ -180,6 +180,9 @@ def home(main, brand):
       <button type="button" data-shift="-1" aria-label="Previous workspace photograph">←</button>
       <button type="button" data-shift="1" aria-label="Next workspace photograph">→</button></figcaption></figure>
       </section>''')
+    if ceo:
+        for control in hero.xpath('.//button[@data-shift]'):
+            control.getparent().remove(control)
     photo_strip = hero.find('.//*[@class="concept-photos"]')
     space_pages = ("coworking.html", "private-offices.html", "meeting-room.html")
     for index, (src, caption) in enumerate(photos):
@@ -198,7 +201,7 @@ def home(main, brand):
             link = hero.find('.//*[@aria-live="polite"]')
             link.tag = "a"
             link.set("href", destination)
-            link.text = caption
+            link.text = "Visit "+caption if ceo else caption
     original.getparent().replace(original, hero)
     if ceo:
         finder = html.fragment_fromstring('''<form class="concept-finder js-banner-location-filter-form" action="locations.html">
@@ -370,9 +373,7 @@ def public_ceo_menu(header, site_root):
         group = etree.SubElement(groups, "li", {"class": "menu-item menu-item-has-children"})
         etree.SubElement(group, "a", href="#").text = "Bookings"
         group.append(bookings)
-        booking_item.set("class", "header-booknow-btn book-a-tour-button-common menu-item")
-        booking.set("href", site_root+"contact-us.html#gf_2")
-        booking.text = "Book a Tour"
+        booking_item.getparent().remove(booking_item)
 
 
 def design_footer(doc, brand):

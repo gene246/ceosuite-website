@@ -32,16 +32,20 @@ def check(page, brand, mobile):
         assert pin.evaluate("e=>e.style.left") == frozen
         page.mouse.move(0,0)
         page.wait_for_function("x=>document.querySelector('.atlas-pin.inspected')===null && document.querySelector('[aria-label=\"Hong Kong office details\"]').style.left!==x",arg=frozen)
+    pin = atlas.get_by_role("button", name="Hong Kong office details")
+    pin.evaluate("el=>el.click()")
+    expect(atlas).to_have_attribute("data-phase","details")
+    expect(atlas.locator(".atlas-plan text")).to_have_text("Hong Kong")
+    atlas.get_by_role("button",name="Back to Globe").click()
+    page.emulate_media(reduced_motion="reduce")
     destinations = set()
     for choice in choices.all():
         atlas.locator("summary").click()
         choice.tap() if mobile else choice.click()
         city = choice.text_content()
-        atlas.get_by_role("button", name="View More").click()
-        heading = atlas.locator(".atlas-list h3")
-        expect(heading).to_have_text((city if brand=="ceosuite" else "Hong Kong") + " offices")
-        expect(heading).to_be_focused()
-        expect(heading).to_be_in_viewport()
+        expect(atlas).to_have_attribute("data-phase","details")
+        expect(atlas.locator(".atlas-plan svg")).to_be_visible()
+        expect(atlas.locator(".atlas-list h3")).to_have_text((city if brand=="ceosuite" else "Hong Kong") + " offices")
         for link in atlas.locator(".atlas-list a").all():
             href = link.get_attribute("href")
             assert page.request.get(href).ok, href

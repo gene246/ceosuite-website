@@ -24,8 +24,11 @@ def slideshow(page, brand):
     total = "07" if brand == "ceosuite" else "03"
     expect(page.get_by_role("button", name=re.compile(r"(Pause|Resume) photo motion"))).to_have_count(0)
     next_photo = page.get_by_role("button", name="Next workspace photograph")
-    next_photo.hover()
-    next_photo.focus()
+    if brand == "workwise":
+        next_photo.hover()
+        next_photo.focus()
+    else:
+        expect(next_photo).to_have_count(0)
     expect(count).to_have_text("02 / " + total, timeout=5000)
     caption = page.locator(".concept-gallery a")
     expect(caption).to_have_attribute("aria-live", "off")
@@ -41,11 +44,12 @@ def slideshow(page, brand):
         Number(getComputedStyle(next).opacity)<1;
     }""",timeout=4500)
     expect(count).to_have_text("03 / " + total, timeout=5000)
-    page.get_by_role("button", name="Previous workspace photograph").click()
-    expect(count).to_have_text("02 / " + total)
-    page.get_by_role("button", name="Next workspace photograph").click()
-    expect(count).to_have_text("03 / " + total)
-    expect(caption).to_have_attribute("aria-live", "polite")
+    if brand == "workwise":
+        page.get_by_role("button", name="Previous workspace photograph").click()
+        expect(count).to_have_text("02 / " + total)
+        page.get_by_role("button", name="Next workspace photograph").click()
+        expect(count).to_have_text("03 / " + total)
+        expect(caption).to_have_attribute("aria-live", "polite")
     caption.click()
     expect(page).to_have_url(re.compile("k11-atelier-victoria-dockside.html$|meeting-room.html$"))
     page.wait_for_load_state("domcontentloaded")
@@ -109,7 +113,7 @@ def gallery(page, brand, touch):
     expect(page.locator(PHOTO)).to_have_css("animation-name", "none")
     page.reload()
     expect(page.locator(".concept-intro h1")).to_have_css("animation-name", "none")
-    expect(page.locator(".gallery-preview").first).to_be_visible()
+    expect(page.locator(".gallery-preview")).to_have_count(0 if brand == "ceosuite" else 2)
     page.emulate_media(reduced_motion="no-preference")
 
 

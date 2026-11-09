@@ -110,15 +110,6 @@
 
   function currentPage() { return (location.pathname.split('/').pop() || 'index.html'); }
 
-  /** Mega menu: one column group per country → its cities (link to locations.html?city=...). */
-  function megaMenu() {
-    return SITE.regions.map(function (r) {
-      return '<div><div class="mega__country">' + esc(r.country) + '</div>' + r.cities.map(function (c) {
-        return '<div class="mega__city"><a href="locations.html?city=' + encodeURIComponent(c) + '">' + esc(c) + '</a></div>';
-      }).join('') + '</div>';
-    }).join('');
-  }
-
   function headerHtml() {
     var svc = SITE.services.map(function (s) { return '<a href="' + s.href + '">' + esc(s.label) + '</a>'; }).join('');
     return '' +
@@ -126,7 +117,7 @@
         '<a class="site-logo" href="index.html" aria-label="' + esc(SITE.name) + ' home"><img src="' + esc(SITE.logo) + '" alt="' + esc(SITE.name) + '"></a>' +
         '<button class="nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
         '<nav class="site-nav" aria-label="Main"><ul>' +
-          '<li data-dropdown><a href="locations.html" data-dropdown-trigger class="chevron" aria-expanded="false">Locations</a><div class="dropdown dropdown--mega">' + megaMenu() + '</div></li>' +
+          '<li data-dropdown><a href="locations.html" data-dropdown-trigger class="chevron" aria-expanded="false">Locations</a><div class="dropdown"><a href="southeast-asia.html">Southeast Asia</a><a href="east-asia.html">East Asia</a></div></li>' +
           '<li data-dropdown><a href="office-services.html" data-dropdown-trigger class="chevron" aria-expanded="false">Office &amp; Services</a><div class="dropdown">' + svc + '</div></li>' +
           '<li><a href="compare-plans.html">Compare Plans</a></li>' +
           '<li data-dropdown><a href="about-us.html" data-dropdown-trigger class="chevron" aria-expanded="false">About Us</a><div class="dropdown">' +
@@ -134,7 +125,6 @@
             '<a href="partner-page.html">Partners</a><div class="dropdown__label">Resources</div><a href="blog.html">Blog</a><a href="news.html">News</a>' +
             '<div class="dropdown__label">Bookings</div><a href="book-a-meeting-room.html">Book a Meeting Room</a><a href="service-booking.html">Service Booking</a></div></li>' +
           '<li><a href="contact-us.html#enquiry">Enquire Now</a></li>' +
-          '<li><a href="#" class="btn btn--primary" data-contact="whatsapp" data-template="tourAny">Book a Tour</a></li>' +
           '<li><a class="nav-phone" href="' + esc(SITE.phoneHref) + '">' + ICON_PHONE + esc(SITE.phone) + '</a></li>' +
         '</ul></nav>' +
       '</div></header>';

@@ -1,7 +1,18 @@
 import {cities} from './office-globe-data.js';
 
+const directory = new Map(cities.flatMap(city=>city.offices.map(office=>[office.name,office])));
+const cleanups = new WeakMap();
+
+export function mountHomeCarousel(source,base,offices) {
+  const records = new Map(offices.map(office=>[office.name,office]));
+  const entries = cities.flatMap(city=>city.offices.map(office=>({
+    name:office.name, city:city.name, office,
+    src:new URL(office.cover || records.get(office.name).cover,base).href
+  })));
+  renderCarousel(source,base,entries);
+}
+
 export function mountOfficeCarousel(source,base) {
-  const offices = new Map(cities.flatMap(city=>city.offices.map(office=>[office.name,office])));
   const slides = [...source.querySelectorAll('.swiper-slide')].sort((a,b)=>
     Number(a.dataset.swiperSlideIndex || 0)-Number(b.dataset.swiperSlideIndex || 0));
   const places = new Map();
@@ -18,10 +29,15 @@ export function mountOfficeCarousel(source,base) {
     const name = slide.querySelector('.text-body-medium')?.textContent.trim();
     if (photo && name && !places.has(name)) places.set(name,{
       name, city:slide.querySelector('.text-label')?.textContent.trim(),
-      src:photo.getAttribute('src'), office:offices.get(name)
+      src:photo.getAttribute('src'), office:directory.get(name)
     });
   }
   if (!places.size) return;
+  renderCarousel(source,base,[...places.values()]);
+}
+
+function renderCarousel(source,base,entries) {
+  const home = source.closest('.ceo-location-near-you');
   const section = document.createElement('section');
   section.id = 'office-locations';
   section.className = 'office-squeeze';
@@ -31,11 +47,16 @@ export function mountOfficeCarousel(source,base) {
     <div class="squeeze-nav"><span class="squeeze-count" aria-hidden="true"></span>
     <button type="button" aria-label="Previous office">←</button><button type="button" aria-label="Next office">→</button></div>
     </header><div class="squeeze-track"></div><span class="sr-only" role="status"></span>`;
-  section.querySelector('h2').textContent=source.querySelector('h4,h5').textContent.trim();
+  if (home) {
+    const title=source.closest('.ceo-location-near-you').querySelector('h5');
+    title.id='home-offices-title';
+    section.setAttribute('aria-labelledby',title.id);
+    section.querySelector('h2').remove();
+    section.querySelector('.squeeze-nav').hidden=entries.length===1;
+  } else section.querySelector('h2').textContent=source.querySelector('h4,h5').textContent.trim();
   const intro=source.querySelector('h4 + div > p');
   if (intro) section.querySelector('.squeeze-heading').after(intro.cloneNode(true));
   const track=section.querySelector('.squeeze-track');
-  const entries=[...places.values()];
   const panels=entries.map((place,index)=>{
     const panel=document.createElement('div');
     panel.className='squeeze-panel';
@@ -46,7 +67,7 @@ export function mountOfficeCarousel(source,base) {
     opener.setAttribute('aria-label','Show '+place.name+', '+place.city);
     opener.title=place.name;
     const label=document.createElement('span');
-    label.textContent=place.address ? place.name : place.city;
+    label.textContent=place.address || home ? place.name : place.city;
     opener.append(label);
     const caption=document.createElement('div');
     caption.className='squeeze-caption';
@@ -108,9 +129,16 @@ export function mountOfficeCarousel(source,base) {
     }
   };
   source.querySelector('.swiper')?.swiper?.destroy();
+  cleanups.get(source)?.();
   source.replaceWith(section);
   activate(0);
   const resize=new ResizeObserver(()=>activate(active));
   resize.observe(track);
-  window.addEventListener('brand:visit',()=>resize.disconnect(),{once:true});
+  const cleanup=()=>{
+    resize.disconnect();
+    window.removeEventListener('brand:visit',cleanup);
+    cleanups.delete(section);
+  };
+  cleanups.set(section,cleanup);
+  window.addEventListener('brand:visit',cleanup,{once:true});
 }

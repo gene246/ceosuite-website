@@ -38,7 +38,7 @@
       (loc.email ? '<span>' + ICON_MAIL + E(loc.email) + '</span>' : '') +
     '</div>' +
     '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
-      '<a class="btn btn--primary" href="#" data-contact="whatsapp" data-template="tour" data-var-location="' + E(loc.name) + '">Book a Tour</a>' +
+      '<a class="btn btn--primary" href="contact-us.html?type=tour&amp;location=' + encodeURIComponent(loc.slug) + '#enquiry">Enquire Now</a>' +
       '<a class="btn btn--outline" href="#" data-contact="email" data-template="tour" data-var-location="' + E(loc.name) + '">Email us</a>' +
     '</div></div></section>';
 

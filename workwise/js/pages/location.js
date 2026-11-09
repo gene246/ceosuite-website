@@ -24,7 +24,7 @@
     (L.status ? '<p class="accent" style="font-weight:700;color:var(--mint-dark)">' + E(L.status) + '</p>' : '') +
     (L.description ? '<p class="muted" style="margin-top:14px">' + E(L.description) + '</p>' : '') +
     '<div class="contact-mini"><span>' + E(L.phone) + '</span><span>' + E(L.email) + '</span></div>' +
-    '<div class="btn-row" style="margin-top:24px"><a class="btn btn--mint" href="book-a-tour.html?location=' + encodeURIComponent(L.name) + '">Book a Tour <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
+    '<div class="btn-row" style="margin-top:24px"><a class="btn btn--mint" href="get-in-touch.html?type=tour&amp;location=' + encodeURIComponent(L.name) + '">Enquire Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
     '<a class="btn btn--whatsapp" href="#" data-contact="whatsapp" data-template="location" data-var-location="' + E(L.name) + '"><img src="img/theme/icons/whatsapp-white.svg" alt="">WhatsApp</a></div></div>' +
     '<img src="' + E(L.heroImage) + '" alt="' + E(L.name) + '"></div></section>';
 
@@ -36,7 +36,7 @@
   html += '<section class="section"><div class="container"><div class="section__head section__head--center"><h2>Office Solutions</h2></div><div class="solutions">' +
     L.solutions.map(function (s) {
       return '<article class="solution reveal"><img src="' + E(s.image) + '" alt="" loading="lazy"><div><h3>' + E(s.title) + '</h3><p>' + E(s.text) + '</p>' +
-        (s.cta ? '<a class="btn btn--outline-navy btn--sm" href="book-a-tour.html?location=' + encodeURIComponent(L.name) + '">Book a Tour</a>' : '') + '</div></article>';
+        (s.cta ? '<a class="btn btn--outline-navy btn--sm" href="get-in-touch.html?type=tour&amp;location=' + encodeURIComponent(L.name) + '">Enquire Now</a>' : '') + '</div></article>';
     }).join('') + '</div></div></section>';
 
   /* Location details */
@@ -46,7 +46,7 @@
 
   /* CTA */
   html += '<section class="section"><div class="container"><div class="cta-band"><h2>Let’s get you set up</h2><p>Come see what Work Wise feels like.</p>' +
-    '<div class="btn-row"><a class="btn btn--mint" href="book-a-tour.html?location=' + encodeURIComponent(L.name) + '">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
+    '<div class="btn-row"><a class="btn btn--mint" href="get-in-touch.html?type=tour&amp;location=' + encodeURIComponent(L.name) + '">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
     '<a class="btn btn--outline" href="get-in-touch.html">Get in Touch <img src="img/theme/wise/right-arrow-green.svg" alt=""></a></div></div></div></section>';
 
   main.innerHTML = html;
