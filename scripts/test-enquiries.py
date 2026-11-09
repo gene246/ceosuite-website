@@ -74,7 +74,11 @@ def exercise(page, context, case, touch):
     path, template, subject = case
     phone, inbox, brand = CONTACTS[path.split("/")[0]]
     page.goto(BASE + path)
+    if template in ("partner","meetingRoom","serviceBooking"):
+        expect(page.locator("form[data-contact-form]")).to_have_count(0)
+        page.locator('main a.enquiry-action[href*="type="]').first.click()
     if template == "booking":
+        expect(page).to_have_url(re.compile(r"get-in-touch.html\?type=booking"))
         page.locator("label[for=coworking-zone]").click()
         page.locator("label[for=loc-nan-fung-tower]").click()
         page.locator("#booking-step1 .booking-step-next-btn").click()

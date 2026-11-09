@@ -5,7 +5,8 @@ const cleanups = new WeakMap();
 
 export function mountHomeCarousel(source,base,offices) {
   const records = new Map(offices.map(office=>[office.name,office]));
-  const entries = cities.flatMap(city=>city.offices.map(office=>({
+  const featured = new Set(['Centennial Tower','Parnas Tower','K11 Atelier Victoria Dockside','One Pacific Place']);
+  const entries = cities.flatMap(city=>city.offices.filter(office=>featured.has(office.name)).map(office=>({
     name:office.name, city:city.name, office,
     src:new URL(office.cover || records.get(office.name).cover,base).href
   })));
@@ -48,10 +49,10 @@ function renderCarousel(source,base,entries) {
     <button type="button" aria-label="Previous office">←</button><button type="button" aria-label="Next office">→</button></div>
     </header><div class="squeeze-track"></div><span class="sr-only" role="status"></span>`;
   if (home) {
-    const title=source.closest('.ceo-location-near-you').querySelector('h5');
+    const title=home.querySelector('h5');
     title.id='home-offices-title';
     section.setAttribute('aria-labelledby',title.id);
-    section.querySelector('h2').remove();
+    section.querySelector('h2').replaceWith(title.parentElement);
     section.querySelector('.squeeze-nav').hidden=entries.length===1;
   } else section.querySelector('h2').textContent=source.querySelector('h4,h5').textContent.trim();
   const intro=source.querySelector('h4 + div > p');

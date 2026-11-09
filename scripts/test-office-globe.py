@@ -15,6 +15,10 @@ def check(page, brand, mobile):
     pins = atlas.locator(".atlas-pin")
     expect(pins).to_have_count(12 if brand == "ceosuite" else 1)
     atlas.locator(".atlas-map").scroll_into_view_if_needed()
+    stage = atlas.locator(".atlas-stage").bounding_box()
+    globe = atlas.locator(".atlas-map").bounding_box()
+    assert globe["width"] <= 860 and globe["width"] < stage["width"]
+    assert globe["y"] - stage["y"] >= (64 if mobile else 144) - 1
     if not mobile:
         page.mouse.move(0, 0)
         initial = pins.first.evaluate("e=>e.style.left")

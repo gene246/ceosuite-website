@@ -6,7 +6,7 @@
  * choose" cards → "how to get started" steps → call-to-action.
  *
  * Buttons:
- *   Book Now      → booking.html?space=<title>   (enquiry form → WhatsApp/email)
+ *   Book Now      → Workspace Booking on the enquiry page
  *   Book a Tour   → book-a-tour.html
  *   WhatsApp Now  → opens WhatsApp with the "space" template (data/contact-templates.js)
  * ---------------------------------------------------------------------------
@@ -25,7 +25,7 @@
     '<div class="price-box">' + S.prices.map(function (p) { return '<div><small>' + E(p.label) + '</small><strong>' + E(p.value) + '</strong></div>'; }).join('') + '</div>' +
     (S.priceNote ? '<p class="price-note">' + E(S.priceNote) + '</p>' : '') +
     '<div class="btn-row" style="margin-top:24px">' +
-      '<a class="btn btn--mint" href="booking.html?space=' + encodeURIComponent(S.title) + '">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
+      '<a class="btn btn--mint" href="get-in-touch.html?type=booking&amp;space=' + encodeURIComponent(S.title) + '#workspace-booking">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
       '<a class="btn btn--outline-navy" href="get-in-touch.html?type=tour#enquiry">Enquire Now</a>' +
       '<a class="btn btn--whatsapp" href="#" data-contact="whatsapp" data-template="space" data-var-space="' + E(S.title) + '">' + WA + 'WhatsApp Now</a></div></div>' +
     '<div class="space-hero__imgs">' + S.images.map(function (i) { return '<img src="' + E(i) + '" alt="' + E(S.title) + '">'; }).join('') + '</div></div></section>';

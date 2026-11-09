@@ -118,7 +118,7 @@ def gallery(page, brand, touch):
 
 
 def scroll_header(page):
-    header = page.locator("header")
+    header = page.locator("header.workspace-header")
     page.keyboard.press("Escape")
     page.evaluate("document.fonts.ready")
     page.evaluate("window.scrollTo({top:600,behavior:'instant'})")
@@ -165,7 +165,7 @@ def content(page):
     panel = page.locator("#booking-step2")
     expect(panel).to_be_visible()
     expect(panel).to_have_css("animation-name", "workspace-step")
-    page.locator("button[data-step='1']:visible").first.press("Enter")
+    panel.get_by_role("button", name="Back", exact=True).press("Enter")
     expect(page.locator("#booking-step1")).to_have_css("animation-name", "none")
     page.goto(BASE + "workwise/blog/future-of-flexible-work-asia.html")
     line = page.locator(".article-reading-line")
@@ -288,21 +288,15 @@ def check_heading_wrap(page):
 
 def typography(context):
     page = context.new_page()
-    page.goto(BASE + "ceosuite/contact-us.html#gf_2")
-    page.keyboard.press("Escape")
-    popup = page.locator(".ceo-book-tour-popup")
-    panel = popup.locator(":scope > div")
+    page.goto(BASE + "ceosuite/contact-us.html?type=tour#enquiry")
+    form = page.locator('[data-enquiry-panel="tour"] form')
     viewport = page.viewport_size
     for width, height in ((1536,695),(390,844),(320,568),(740,320)):
         page.set_viewport_size({"width":width,"height":height})
-        box = panel.bounding_box()
-        assert box and box["y"] >= 0 and box["y"] + box["height"] <= height + 1
-        assert panel.locator(":scope > .relative").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
-        for action in popup.locator("[data-channel]").all():
+        expect(form).to_be_visible()
+        assert form.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        for action in form.locator("[data-channel]").all():
             action.click(trial=True)
-        popup.locator(".close-button").click(trial=True)
-    popup.locator(".close-button").click()
-    expect(popup).to_be_hidden()
     page.set_viewport_size(viewport)
     page.add_init_script("""window.entries = [];
         window.replays = new Map();

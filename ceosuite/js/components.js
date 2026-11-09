@@ -121,9 +121,9 @@
           '<li data-dropdown><a href="office-services.html" data-dropdown-trigger class="chevron" aria-expanded="false">Office &amp; Services</a><div class="dropdown">' + svc + '</div></li>' +
           '<li><a href="compare-plans.html">Compare Plans</a></li>' +
           '<li data-dropdown><a href="about-us.html" data-dropdown-trigger class="chevron" aria-expanded="false">About Us</a><div class="dropdown">' +
-            '<a href="about-us.html">About CEO SUITE</a><a href="our-brands.html">Our Brands</a><a href="frequently-asked-questions.html">FAQ</a><a href="careers.html">Careers</a>' +
-            '<a href="partner-page.html">Partners</a><div class="dropdown__label">Resources</div><a href="blog.html">Blog</a><a href="news.html">News</a>' +
-            '<div class="dropdown__label">Bookings</div><a href="book-a-meeting-room.html">Book a Meeting Room</a><a href="service-booking.html">Service Booking</a></div></li>' +
+            '<div class="dropdown__label">Our Company</div><a href="about-us.html">About CEO SUITE</a><a href="our-brands.html">Our Brands</a><a href="careers.html">Careers</a>' +
+            '<a href="partner-page.html">Partners</a><div class="dropdown__label">Resources</div><a href="frequently-asked-questions.html">FAQ</a><a href="blog.html">Blog</a><a href="news.html">News</a>' +
+            '</div></li>' +
           '<li><a href="contact-us.html#enquiry">Enquire Now</a></li>' +
           '<li><a class="nav-phone" href="' + esc(SITE.phoneHref) + '">' + ICON_PHONE + esc(SITE.phone) + '</a></li>' +
         '</ul></nav>' +

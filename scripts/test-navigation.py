@@ -55,8 +55,8 @@ def brand_journey(page, width):
     assert page.title() == ww.title()
     assert ww.evaluate("document.documentElement.scrollWidth === innerWidth")
     ww.evaluate("window.journeyHeader = document.querySelector('header')")
-    ww.locator('.concept-actions a[href$="booking.html"]').click()
-    expect(page).to_have_url(re.compile(r"/workwise/booking.html$"))
+    ww.locator('.concept-actions a[href*="type=booking"]').click()
+    expect(page).to_have_url(re.compile(r"/workwise/get-in-touch.html\?type=booking#workspace-booking$"))
     expect(ww.locator("#booking-step1")).to_be_visible()
     ww.locator('label[for="private-office"]').click()
     expect(ww.locator("#loc-nan-fung-tower")).to_be_disabled()
@@ -73,7 +73,7 @@ def brand_journey(page, width):
     ceo = current_view(page, "ceosuite")
     expect(ceo.locator(".concept-hero")).to_be_visible()
     page.go_back()
-    expect(page).to_have_url(re.compile(r"/workwise/booking.html$"))
+    expect(page).to_have_url(re.compile(r"/workwise/get-in-touch.html\?type=booking#workspace-booking$"))
     expect(current_view(page, "workwise").locator("#booking-step3")).to_be_visible()
     page.go_back()
     expect(current_view(page, "workwise").locator(".concept-hero")).to_be_visible()
@@ -119,16 +119,13 @@ def frame_policy_fallback(page):
 
 
 def filters_and_article(page):
-    page.goto(BASE + "ceosuite/")
-    mark(page)
-    region = page.locator(".ceo-location-near-you")
-    region.locator(".custom-dropdown .selected-text").click()
-    region.locator('li[data-value="hong-kong"]').click()
-    expect(region.locator(".selected-text").first).to_have_text("Hong Kong")
-    expect(region.locator("a[data-location]").first).to_have_attribute("data-location", "hong-kong")
-    page.go_back()
-    expect(region.locator(".selected-text").first).to_have_text("Singapore")
-    same_document(page)
+    page.goto(BASE + "ceosuite/book-a-meeting-room.html")
+    room = page.locator('[data-enquire-room][href*="centennial-tower"]').first
+    room.click()
+    enquiry = page.locator('form[data-template="meetingRoom"]')
+    expect(enquiry).to_be_visible()
+    expect(enquiry.locator('[name=location]')).to_have_value("Centennial Tower")
+    expect(enquiry.locator('[name=message]')).to_have_value(re.compile("Centennial Tower"))
 
     page.goto(BASE + "ceosuite/locations.html")
     mark(page)
@@ -278,6 +275,16 @@ def public_menu(page):
             assert cta["height"] <= 44
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         expect(menu.locator(":scope > li > a, :scope > .regional-menu-item > button")).to_have_text(labels)
+        about = menu.locator(".about-us-menu")
+        if width == 390:
+            about.locator(".brand-menu-toggle").click()
+        else:
+            about.locator(":scope > a").hover()
+        groups = about.locator(".about-links-panel > li")
+        expect(groups.locator(".about-group-label")).to_have_text(["Our Company", "Resources"])
+        expect(groups.nth(0).locator("a")).to_have_text(["Our Brands", "Careers", "Partners"])
+        expect(groups.nth(1).locator("a")).to_have_text(["FAQ", "Blog", "News"])
+        expect(groups.nth(1).get_by_role("link", name="News")).to_be_visible()
         expect(menu.get_by_role("link", name="Compare Plans")).to_have_attribute("href", "../compare-plans.html")
         menu.get_by_role("link", name="Enquire Now").click()
         expect(page.locator('#enquiry [name=enquiryType]')).to_be_attached()

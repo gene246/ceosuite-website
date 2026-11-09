@@ -10,7 +10,8 @@ def homepage(page, mobile):
     region = page.locator(".ceo-location-near-you")
     gallery = region.locator(".office-squeeze")
     expect(region.locator(".custom-dropdown")).to_have_count(0)
-    expect(gallery.locator(".squeeze-panel")).to_have_count(25)
+    expect(gallery.locator(".squeeze-panel")).to_have_count(4)
+    expect(gallery.locator(".squeeze-heading h5")).to_be_visible()
     if mobile:
         track = gallery.locator(".squeeze-track")
         track.scroll_into_view_if_needed()
@@ -21,9 +22,9 @@ def homepage(page, mobile):
                                ("touchMove", [{"x":x-85, "y":y+4}]), ("touchEnd", [])):
             touch.send("Input.dispatchTouchEvent", {"type":action, "touchPoints":points})
         touch.detach()
-        expect(gallery.locator(".squeeze-count")).to_have_text("02 / 25")
+        expect(gallery.locator(".squeeze-count")).to_have_text("02 / 4")
     links = gallery.locator(".squeeze-panel a").evaluate_all("els=>els.map(el=>el.href)")
-    assert len(set(links)) == 25
+    assert len(set(links)) == 4
     assert all(page.request.get(url).ok for url in links)
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
 

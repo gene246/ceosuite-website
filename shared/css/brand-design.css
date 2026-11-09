@@ -518,6 +518,27 @@ html[data-site] header .mobile-menu li:has(> .brand-menu-toggle)>a::before {disp
 .brand-menu-toggle {position:absolute;right:0;top:0;display:grid;place-items:center;width:48px;height:44px;background:none;border:0;color:inherit}
 .brand-menu-toggle::after {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .brand-menu-toggle[aria-expanded="true"]::after {transform:rotate(225deg)}
+html[data-site] header .desktop-menu .nav-menu > .about-us-menu > .about-links-panel {
+  left:auto;right:0;width:20rem;min-width:0;grid-template-columns:1fr 1fr;
+  gap:1rem;padding:1rem;border:1px solid #dedede;border-radius:10px;
+  box-shadow:0 10px 26px #14141412;visibility:hidden;
+}
+html[data-site] header .desktop-menu .about-us-menu:is(:hover,:focus-within,.active) > .about-links-panel {
+  visibility:visible;pointer-events:auto;max-height:none;opacity:1;z-index:10;
+}
+html[data-site] header .about-us-menu .about-links-panel li {margin:0}
+html[data-site] header .about-links-panel > li + li {border-inline-start:1px solid #dedede;padding-inline-start:1rem}
+html[data-site] header .about-links-panel .about-group-label {
+  display:block;padding:0 .4rem .4rem;font:600 .75rem/1.4 var(--ui);
+  letter-spacing:.04em;color:#646464;
+}
+html[data-site] header .about-links-panel > li > ul {margin:0;padding:0}
+html[data-site] header .about-links-panel > li > ul > li > a {
+  display:flex;align-items:center;min-height:36px;padding:.35rem .4rem;
+  border-radius:4px;font:500 .94rem/1.35 var(--ui);color:#202020;
+}
+html[data-site] header .about-links-panel > li > ul > li > a:is(:hover,:focus-visible) {background:#f1f1f1}
+html[data-site] header .mobile-menu .about-links-panel > li > ul > li > a {min-height:44px}
 html[data-site] header .mobile-menu .primary-menu > .menu > li.menu-item-has-children:has(> .brand-menu-toggle) > ul.sub-menu {
   transition:none!important; /* The toggle measures and animates the submenu's natural height. */
 }
@@ -1322,9 +1343,10 @@ html[data-site="workwise"] .squeeze-caption a {color:#e5e5e5}
   html[data-site="workwise"] .squeeze-panel:not(.expanded) {min-width:44px}
 }
 
-.ceo-location-near-you .office-squeeze {padding:0;margin-top:1rem;background:transparent}
-.ceo-location-near-you .squeeze-heading {justify-content:flex-end;margin-bottom:.6rem}
-.ceo-location-near-you .squeeze-heading:has(.squeeze-nav[hidden]) {display:none}
+.ceo-location-near-you .office-squeeze {padding:0;margin:0;background:transparent}
+.ceo-location-near-you .squeeze-heading {align-items:flex-end;gap:.5rem;margin-bottom:.75rem}
+.ceo-location-near-you .squeeze-heading > div:first-child {margin:0;padding:0}
+.ceo-location-near-you .squeeze-nav {flex-shrink:0}
 .ceo-location-near-you .squeeze-track {touch-action:pan-y pinch-zoom}
 @media(max-width:679px) {.ceo-location-near-you .squeeze-panel:not(.expanded) {min-width:44px}}
 /* Regional destinations use the same masthead slot on every CEO SUITE page. */
@@ -1403,8 +1425,8 @@ html[data-site] .office-atlas {padding-inline:0}
 .office-atlas .atlas-top {display:flex;flex-direction:column;border-inline:0}
 .office-atlas .atlas-copy {width:100%;padding:20px 5%;display:grid;grid-template-columns:1fr minmax(180px,280px);column-gap:2rem;align-items:center}
 .atlas-copy h2 {grid-row:1/3;margin:0;font-size:clamp(1.8rem,4vw,3.6rem)}
-.atlas-stage {position:relative;display:block;overflow:hidden}
-.office-atlas .atlas-map {width:100%;aspect-ratio:2;transition:transform .65s cubic-bezier(.32,.05,.25,1),opacity .42s}
+.atlas-stage {position:relative;display:block;overflow:hidden;padding-top:clamp(64px,10vw,144px)}
+.office-atlas .atlas-map {width:min(92%,860px);margin-inline:auto;aspect-ratio:2;transition:transform .65s cubic-bezier(.32,.05,.25,1),opacity .42s}
 .atlas-map::before {inset:2% 1% auto;width:98%;height:196%}
 .atlas-map canvas {height:100%}
 .atlas-plan {position:absolute;inset:0;opacity:0;background:#ececec;transform:scale(.93);transition:opacity .48s,transform .7s;pointer-events:none}
@@ -1431,7 +1453,6 @@ html[data-site] .office-atlas {padding-inline:0}
   .atlas-list>div {grid-template-columns:1fr}
 }
 @media(max-width:700px){
-  .atlas-plan {bottom:auto;aspect-ratio:2}
   .office-atlas[data-phase="details"] .atlas-list {position:relative;background:var(--paper)}
 }
 
@@ -1488,3 +1509,100 @@ html[data-site] .workspace-motion-word.hero-rolling {-webkit-text-fill-color:tra
 .stagger-controls button {width:44px;height:44px;border:1px solid #999;border-radius:50%;font-size:20px;color:#222;background:white}
 .stagger-controls button:is(:hover,:focus-visible) {background:#222;color:white}
 @media(prefers-reduced-motion:reduce){.stagger-ready figure {transition:none}}
+
+/* Monochrome glass. Large cards use lit edges; live blur is limited to
+   surfaces that actually overlap a photograph, a map or scrolling content. */
+html[data-site] {
+  --glass-paper:#fafafa;
+  --glass-night:#262626;
+  --glass-light:linear-gradient(145deg,#ffffffd9,transparent 42%,#ffffff30 75%,#ffffff85);
+  --glass-smoke:linear-gradient(135deg,#ffffff24,transparent 48%,#ffffff09 78%,#ffffff19);
+  --glass-rim:inset 0 1px 0 #fffffff0,inset 1px 0 0 #ffffff80,inset 0 -1px 0 #00000014;
+  --glass-dark-rim:inset 0 1px 0 #ffffff61,inset 1px 0 0 #ffffff26,inset 0 -1px 0 #ffffff16;
+  --glass-shadow:0 5px 18px -10px #00000032;
+  --glass-blur:none;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media not (prefers-reduced-transparency:reduce) {
+    html[data-site] {--glass-paper:rgb(250 250 250 / 84%);--glass-night:rgb(22 22 22 / 76%);--glass-blur:blur(14px) saturate(.78)}
+  }
+}
+
+/* Frost the join between the image and the copy. The list and price remain
+   on a continuous light surface, including when cards stretch to equal height. */
+html[data-site] main :is(.ceo-premium-workspace a.group,.wise-service-spaces-card-v3 .grid>.group>div,.plan-grid>article,.ceo-blogs_list .grid>a,.ceo-news .grid>a,.regional-cards article) {
+  background:var(--glass-light),#f4f4f4;border:1px solid #cecece;border-radius:13px;
+  box-shadow:var(--glass-rim),var(--glass-shadow);
+}
+html[data-site] main :is(.ceo-premium-workspace a.group,.wise-service-spaces-card-v3 .grid>.group>div,.ceo-blogs_list .grid>a,.ceo-news .grid>a,.regional-cards article) {overflow:hidden}
+html[data-site] main :is(.ceo-premium-workspace a.group>div.absolute,.wise-service-spaces-card-v3 .grid>.group>div>div:first-child>div:nth-child(2),.ceo-blogs_list .grid>a>div.bg-white,.ceo-news .grid>a>div.bg-white) {
+  position:relative;inset:auto;margin-top:-16px;border-radius:12px 12px 0 0;
+  background:var(--glass-light),var(--glass-paper);box-shadow:inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+
+/* Keep the boardroom portraits in colour; give the charcoal panels a curved
+   reflection and the smaller value tiles a quieter, pearl finish. */
+html[data-site] .ceo-vision-mission .common-card {
+  overflow:hidden;
+  min-height:clamp(165px,15vw,225px);
+  background:radial-gradient(ellipse at 8% -65%,#ffffff52,transparent 62%),var(--glass-smoke),#222;
+  border:1px solid #414141;box-shadow:var(--glass-dark-rim),var(--glass-shadow);
+}
+.ceo-vision-mission .value-art {
+  position:relative;
+  align-self:stretch;
+  flex:0 1 41%;
+  min-width:0;
+  margin-top:12px;
+}
+.ceo-vision-mission .value-art-building {flex-basis:20%}
+.ceo-vision-mission .value-art img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:right bottom;
+  border:0;
+  box-shadow:none;
+}
+html[data-site] .ceo-vision-mission .grid>.bg-beige {
+  border:1px solid #d8d8d8;background:var(--glass-light),#ededed;box-shadow:var(--glass-rim),var(--glass-shadow);
+}
+html[data-site] .ceo-vision-mission :is(.bg-beige>.bg-red,.common-card .rounded-full:has(>img)) {
+  background:var(--glass-smoke),#373737;border:1px solid #ffffff30;box-shadow:var(--glass-dark-rim);
+}
+
+/* Contextual controls over photographs and maps use the same polished edge. */
+html[data-site] :is(.atlas-back,.regional-pin,.squeeze-nav button,.stagger-controls button,.concept-section-nav) {
+  background:var(--glass-light),var(--glass-paper);color:#222;
+  box-shadow:var(--glass-rim),var(--glass-shadow);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+html[data-site] :is(.atlas-back,.regional-pin,.squeeze-nav button,.stagger-controls button):is(:hover,:focus-visible),
+html[data-site] .regional-pin[aria-expanded="true"] {
+  background:var(--glass-smoke),#252525;color:white;box-shadow:var(--glass-dark-rim);
+}
+html[data-site] .squeeze-caption a {
+  padding:4px 15px;border-radius:24px;border:1px solid #ffffff5c;
+  color:white;text-decoration:none;background:var(--glass-smoke),var(--glass-night);box-shadow:var(--glass-dark-rim);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+html[data-site] .squeeze-caption a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+@media(forced-colors:active){
+  html[data-site] :is(.squeeze-caption a,.regional-pin,.atlas-back,.squeeze-nav button,.stagger-controls button){border:1px solid ButtonText}
+}
+
+/* Walkthrough labels remain attached to their photograph at every crop. */
+html[data-site] .tour-photographs>a>span {
+  right:auto;max-width:calc(100% - 32px);padding:9px 14px;border-radius:10px;
+  background:var(--glass-smoke),var(--glass-night);border:1px solid #ffffff47;
+  box-shadow:var(--glass-dark-rim);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+html[data-site] .form-card button[data-channel] {
+  background-image:var(--glass-smoke);box-shadow:var(--glass-dark-rim),var(--glass-shadow);
+}
+html[data-site] .form-card button[data-channel="email"] {
+  background-image:var(--glass-light);box-shadow:var(--glass-rim),var(--glass-shadow);
+}

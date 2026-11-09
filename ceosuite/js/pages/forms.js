@@ -23,10 +23,13 @@
       wanted = CEO.qs('city') || '';
       html = CEO.cityOptions(wanted, sel.getAttribute('data-placeholder') || 'Select a location');
     } else if (kind === 'locations') {
-      var slug = CEO.qs('location'); var hit = locs.filter(function (l) { return l.slug === slug; })[0];
+      // The Seoul meeting-room catalogue also includes Hyundai I-Park.
+      var centers = locs.some(function (l) { return l.slug === 'hyundai-i-park-tower'; }) ? locs :
+        locs.concat({slug:'hyundai-i-park-tower', name:'Hyundai I-Park Tower', city:'Seoul', country:'Korea'});
+      var slug = CEO.qs('location'); var hit = centers.filter(function (l) { return l.slug === slug; })[0];
       html = '<option value="">' + E(sel.getAttribute('data-placeholder') || 'Select a business center') + '</option>' +
         CEO_SITE.regions.map(function (r) {
-          var group = locs.filter(function (l) { return l.country === r.country; });
+          var group = centers.filter(function (l) { return l.country === r.country; });
           return group.length ? '<optgroup label="' + E(r.country) + '">' + group.map(function (l) {
             return '<option value="' + E(l.name) + '"' + (hit && hit.slug === l.slug ? ' selected' : '') + '>' + E(l.name) + ' – ' + E(l.city) + '</option>';
           }).join('') + '</optgroup>' : '';

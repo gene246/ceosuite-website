@@ -11,6 +11,22 @@
   const local = path => new URL(path, base).href;
   // Keep the two regional entrances inside the existing Locations menu.
   if (site === 'ceosuite') {
+    for (const menu of document.querySelectorAll('header .about-us-menu > .sub-menu')) {
+      const [company, resources] = menu.children;
+      const resourceLinks = resources?.querySelector(':scope > ul');
+      if (!resourceLinks) continue;
+      const faq = company.querySelector('a[href$="frequently-asked-questions.html"]')?.closest('li');
+      if (faq) resourceLinks.prepend(faq);
+      for (const group of [company,resources]) {
+        const heading = group.querySelector(':scope > a[href="#"]');
+        if (!heading) continue;
+        const label = document.createElement('span');
+        label.className = 'about-group-label';
+        label.textContent = heading.textContent.trim();
+        heading.replaceWith(label);
+      }
+      menu.classList.add('about-links-panel');
+    }
     const triggers = document.querySelectorAll('header.workspace-header :is(.nav-menu,.primary-menu > .menu) > li > a');
     for (const anchor of triggers) {
       if (anchor.textContent.trim().toLowerCase() !== 'locations') continue;
@@ -65,12 +81,19 @@
     if (!container || container.dataset.ready) return;
     const select = container.querySelector('[name="enquiryType"]');
     function showPanel() {
-      for (const panel of container.querySelectorAll('[data-enquiry-panel]')) {
+      for (const panel of container.closest('main').querySelectorAll('[data-enquiry-panel]')) {
         panel.hidden = panel.dataset.enquiryPanel !== select.value;
       }
     }
-    if (new URLSearchParams(location.search).get('type') === 'tour') select.value = 'tour';
-    select.addEventListener('change',showPanel);
+    const query = new URLSearchParams(location.search);
+    const type = query.get('type');
+    if ([...select.options].some(option=>option.value===type)) select.value = type;
+    const message = container.querySelector('[data-enquiry-panel="'+select.value+'"] textarea[name="message"]');
+    if (message && query.has('room')) message.value = query.get('room');
+    select.addEventListener('change',()=>{
+      showPanel();
+      if (select.value==='booking') document.getElementById('workspace-booking')?.scrollIntoView();
+    });
     container.dataset.ready = 'true';
     showPanel();
   }
@@ -1160,16 +1183,6 @@
       stop(event);
       const city = params.get('ceo_loc') || pages.find(item => item.path === 'location-listing/'+page)?.city;
       visit(cityUrl(city, service.dataset.slug));
-    }
-    const room = event.target.closest('[data-enquire-room]');
-    if (room) {
-      stop(event);
-      const enquiry = document.getElementById('enquiry');
-      const title = room.closest('.js-room-list-item')?.innerText || '';
-      const office = (window.CEO_LOCATIONS || []).find(o=>title.toLowerCase().includes(o.name.toLowerCase()));
-      if (office && enquiry?.elements.location) enquiry.elements.location.value=office.name;
-      if (enquiry?.elements.message) enquiry.elements.message.value=title.trim().split('\n')[0];
-      enquiry?.scrollIntoView({behavior:'smooth'}); enquiry?.querySelector('select,input')?.focus({preventScroll:true});
     }
   }, true);
 
