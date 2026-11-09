@@ -12,6 +12,46 @@ const parallels = [-60,-30,0,30,60].map(lat=>
 const meridians = Array.from({length:12},(_,i)=>
   Array.from({length:46},(_,j)=>vector(i*30,j*4-90)));
 const graticule = [...parallels,...meridians];
+// Keep subpixel shoreline vertices out of the rotating canvas pass.
+const coastlines = boundaries.filter(ring=>ring.length>16).map(ring=>{
+  let last;
+  return ring.filter(([lon,lat],i)=>{
+    if (last && i<ring.length-1 && Math.hypot(lon-last[0],lat-last[1])<.55) return false;
+    last=[lon,lat];
+    return true;
+  }).map(([lon,lat])=>vector(lon,lat));
+});
+
+function cityMap(city,{rivers,towns,provinces}) {
+  const k = 48*Math.cos(city.lat*rad);
+  const project = ([lon,lat])=>[(lon-city.lon)*k,(city.lat-lat)*48];
+  const path = (line,closed)=>'M'+line.map(point=>project(point).map(n=>n.toFixed(1)).join(',')).join('L')+(closed?'Z':'');
+  const nearby = line=>line.some(([lon,lat])=>Math.abs(lon-city.lon)*k<760 && Math.abs(lat-city.lat)*48<240);
+  const land = boundaries.filter(nearby).map(ring=>'<path d="'+path(ring,true)+'"/>').join('');
+  const water = rivers.filter(nearby).map(line=>'<path d="'+path(line,false)+'"/>').join('');
+  const districts = provinces.filter(nearby).map(line=>'<path d="'+path(line,false)+'"/>').join('');
+  const grid = [];
+  for (let lon=Math.ceil(city.lon-760/k);lon<=city.lon+760/k;lon+=1) {
+    const [x]=project([lon,city.lat]);grid.push('M'+x.toFixed(1)+',-240v480');
+  }
+  for (let lat=Math.ceil(city.lat-5);lat<=city.lat+5;lat+=1) {
+    const [,y]=project([city.lon,lat]);grid.push('M-760,'+y.toFixed(1)+'h1520');
+  }
+  const occupied=[[-24,-19,city.name.length*10+18,19]];
+  const labels=[];
+  for (const [name,lon,lat] of towns) {
+    const [x,y]=project([lon,lat]);
+    if (Math.abs(x)>700 || Math.abs(y)>205 || name===city.name) continue;
+    const box=[x-5,y-13,x+name.length*6.2+10,y+6];
+    if (occupied.some(([l,t,r,b])=>box[0]<r+12 && box[2]>l-12 && box[1]<b+8 && box[3]>t-8)) continue;
+    occupied.push(box);
+    labels.push('<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="1.8"/><text x="6" y="3">'+name.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</text></g>');
+  }
+  return `<svg viewBox="-400 -200 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Regional map around ${city.name}">
+    <g class="atlas-land">${land}</g><path class="atlas-grid" d="${grid.join('')}"/>
+    <g class="atlas-provinces">${districts}</g><g class="atlas-rivers">${water}</g><g class="atlas-towns">${labels.join('')}</g>
+    <circle class="atlas-halo" r="11"/><circle r="4.5"/><text class="atlas-city" x="15" y="5">${city.name}</text></svg>`;
+}
 
 export function mountGlobe(after, brand, base) {
   const wise = brand === 'workwise';
@@ -82,11 +122,9 @@ export function mountGlobe(after, brand, base) {
     pins.forEach((pin,j)=>pin.classList.toggle('inspected',j===i));
     draw();
     sync();
-    // Project geographic boundaries onto a local plane centred on the city.
-    const k = 36*Math.cos(city.lat*rad);
-    const paths = boundaries.filter(ring=>ring.some(([x,y])=>Math.abs(x-city.lon)<24 && Math.abs(y-city.lat)<12))
-      .map(ring=>'<path d="M'+ring.map(([x,y])=>((x-city.lon)*k).toFixed(1)+','+((city.lat-y)*36).toFixed(1)).join('L')+'Z"/>').join('');
-    plan.innerHTML = `<svg viewBox="-400 -200 800 400" role="img" aria-label="Map centred on ${city.name}">${paths}<circle r="5"/><text x="12" y="5">${city.name}</text></svg>`;
+    const detail = await import('./atlas-detail.js');
+    if (!section.isConnected || token!==sequence) return;
+    plan.innerHTML = cityMap(city,detail);
     for (const [delay,phase] of [[300,'zoom'],[620,'map'],[400,'details']]) {
       if (!motion.matches) await new Promise(resolve=>setTimeout(resolve,delay));
       if (!section.isConnected || token!==sequence) return;
@@ -154,25 +192,29 @@ export function mountGlobe(after, brand, base) {
     if (ctx) {
       ctx.setTransform(pixels,0,0,pixels,0,0);
       ctx.clearRect(0,0,1,1);
-      ctx.beginPath();
-      ctx.strokeStyle = 'rgba(255,255,255,.10)';
-      ctx.lineWidth = .0014;
-      for (const line of graticule) {
-        let started=false;
-        for (const point of line) {
-          const [x,y,depth]=project(point);
-          if (depth<0) {started=false;continue;}
-          if (started) ctx.lineTo(x,y); else ctx.moveTo(x,y);
-          started=true;
+      function strokeLines(lines,colour,width) {
+        ctx.beginPath();
+        ctx.strokeStyle = colour;
+        ctx.lineWidth = width;
+        for (const line of lines) {
+          let started=false;
+          for (const point of line) {
+            const [x,y,depth]=project(point);
+            if (depth<0) {started=false;continue;}
+            if (started) ctx.lineTo(x,y); else ctx.moveTo(x,y);
+            started=true;
+          }
         }
+        ctx.stroke();
       }
-      ctx.stroke();
-      ctx.fillStyle = '#ccc';
+      strokeLines(graticule,'rgba(255,255,255,.13)',.001);
+      strokeLines(coastlines,'rgba(255,255,255,.84)',.001);
+      ctx.fillStyle = '#fff';
       ctx.beginPath();
       for (const point of dots) {
         const [x,y,depth]=project(point);
         if (depth<=0) continue;
-        const r=.0018+.0012*depth;
+        const r=.0012+.0009*depth;
         ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2);
       }
       ctx.fill();

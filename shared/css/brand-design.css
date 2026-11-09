@@ -1190,10 +1190,9 @@ html[data-site] main .interior-hero--feature > img {
 
 /* Office directory: the globe and city selector share a single editorial spread. */
 .office-atlas {
-  --atlas-ocean:#4e4e4e;--atlas-depth:#313131;--atlas-light:#848484;
+  --atlas-pin-red:#df2935;--atlas-ocean:#141414;--atlas-depth:#030303;--atlas-light:#484848;
   background:#f8f8f8;color:var(--ink);padding:clamp(2rem,5vw,5rem) max(5%,calc((100% - 1240px)/2));
 }
-html[data-site="workwise"] .office-atlas {--atlas-ocean:#404040;--atlas-depth:#262626;--atlas-light:#6c6c6c;background:#f8f8f8}
 .office-atlas {overflow-anchor:none}
 .atlas-top {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1px solid var(--section-rule);background:var(--paper)}
 .atlas-copy {padding:clamp(1.4rem,3.7vw,3.5rem);align-self:center;min-width:0}
@@ -1215,7 +1214,7 @@ html[data-site="workwise"] .office-atlas {--atlas-ocean:#404040;--atlas-depth:#2
 .atlas-map {position:relative;isolation:isolate;width:min(100%,460px);aspect-ratio:1}
 .atlas-map::before {content:"";position:absolute;inset:5.7%;border-radius:50%;background:radial-gradient(circle at 32% 26%,var(--atlas-light),var(--atlas-ocean) 62%,var(--atlas-depth));border:1px solid #ffffff45;box-shadow:8px 12px 32px #0004}
 .atlas-map canvas {position:absolute;inset:0;width:100%;height:100%}
-.atlas-pin {position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;border:2px solid white;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px #15151566}
+.atlas-pin {position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;border:2px solid white;border-radius:50%;background:var(--atlas-pin-red);box-shadow:0 0 0 2px #15151566}
 .atlas-pin.inspected {z-index:2;outline:3px solid #ffffff66}
 .atlas-pin span {display:none;position:absolute;bottom:15px;left:var(--tip-offset);width:188px;padding:.7rem .8rem;background:white;color:var(--ink);border-top:2px solid var(--edge-metal);border-radius:4px;text-align:left;font-weight:650;box-shadow:0 6px 24px #0003;pointer-events:none}
 .atlas-pin.inspected span {display:block;animation:atlas-pin-detail .16s ease-out}
@@ -1422,18 +1421,42 @@ html[data-site] body {
 
 /* Homepage hemisphere and city map share the same full-width stage. */
 html[data-site] .office-atlas {padding-inline:0}
-.office-atlas .atlas-top {display:flex;flex-direction:column;border-inline:0}
-.office-atlas .atlas-copy {width:100%;padding:20px 5%;display:grid;grid-template-columns:1fr minmax(180px,280px);column-gap:2rem;align-items:center}
+.office-atlas .atlas-top {position:relative;display:flex;flex-direction:column;border:0;background:var(--atlas-depth)}
+.office-atlas .atlas-copy {position:relative;z-index:2;width:100%;padding:clamp(36px,4.5vw,68px) 5% 20px;display:grid;grid-template-columns:1fr minmax(180px,280px);column-gap:2rem;align-items:center;color:#fff}
+.atlas-copy h2 {color:inherit}
+.atlas-copy .atlas-field-label {color:#ccc}
+.atlas-filter summary {background:#171717;color:#fff;border-color:#777}
+.atlas-filter summary::after {border-color:currentColor}
+.atlas-filter .atlas-choices {background:#171717;color:#fff;border-color:#777}
+.atlas-filter .atlas-choices button:is(:hover,:focus-visible,[aria-pressed=true]) {background:#fff;color:#111}
 .atlas-copy h2 {grid-row:1/3;margin:0;font-size:clamp(1.8rem,4vw,3.6rem)}
-.atlas-stage {position:relative;display:block;overflow:hidden;padding-top:clamp(64px,10vw,144px)}
+.atlas-stage {position:relative;isolation:isolate;display:block;overflow:hidden;padding-top:clamp(64px,10vw,144px)}
+.atlas-top::before,.atlas-stage::after {
+  content:"";position:absolute;inset-inline:0;height:clamp(22px,3.6vw,54px);
+  z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 58% 100% at 18% -12%,var(--wave-edge) 30%,#aaa9 62%,transparent 100%),
+    radial-gradient(ellipse 48% 88% at 92% -12%,var(--wave-edge) 25%,#9998 62%,transparent 100%),
+    linear-gradient(to bottom,var(--wave-edge),transparent 52%);
+}
+.atlas-top::before {top:0;--wave-edge:#f8f8f8}
+.atlas-stage::after {bottom:0;--wave-edge:#f8f8f8;transform:rotate(180deg)}
+.atlas-stage :is(.atlas-back,.atlas-list) {z-index:2}
 .office-atlas .atlas-map {width:min(92%,860px);margin-inline:auto;aspect-ratio:2;transition:transform .65s cubic-bezier(.32,.05,.25,1),opacity .42s}
 .atlas-map::before {inset:2% 1% auto;width:98%;height:196%}
 .atlas-map canvas {height:100%}
-.atlas-plan {position:absolute;inset:0;opacity:0;background:#ececec;transform:scale(.93);transition:opacity .48s,transform .7s;pointer-events:none}
+.atlas-plan {position:absolute;inset:0;opacity:0;background:#080808;transform:scale(.93);transition:opacity .48s,transform .7s;pointer-events:none}
 .atlas-plan svg {width:100%;height:100%}
 .atlas-plan path {fill:#fafafa;stroke:#aaa;stroke-width:.8}
-.atlas-plan circle {fill:#161616;stroke:white;stroke-width:2}
+.atlas-plan circle {fill:var(--atlas-pin-red);stroke:white;stroke-width:2}
 .atlas-plan text {fill:#171717;paint-order:stroke;stroke:#fafafa;stroke-width:3;font:600 16px var(--ui)}
+.atlas-plan .atlas-land path {fill:#fff;stroke:#ccc;stroke-width:.7}
+.atlas-plan .atlas-grid {fill:none;stroke:#888;stroke-width:.35;opacity:.34}
+.atlas-plan .atlas-rivers path {fill:none;stroke:#646464;stroke-width:.8;stroke-linecap:round}
+.atlas-plan .atlas-provinces path {fill:none;stroke:#aaa;stroke-width:.52;stroke-linejoin:round}
+.atlas-plan .atlas-towns text {fill:#333;stroke:#fff;stroke-width:2.4;font:500 9px var(--ui)}
+.atlas-plan .atlas-towns circle {fill:#333;stroke:white;stroke-width:.8}
+.atlas-plan .atlas-halo {fill:#8884;stroke:#777;stroke-width:.8}
 .atlas-back {display:none;position:absolute;top:12px;left:4%;background:white;color:#222;padding:8px 14px;border:1px solid #bbb;border-radius:4px}
 .office-atlas[data-phase] .atlas-back {display:block}
 .office-atlas[data-phase] .atlas-map {pointer-events:none}
