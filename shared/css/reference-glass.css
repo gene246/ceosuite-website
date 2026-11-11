@@ -261,3 +261,22 @@ html[data-site] .glass-button-wrap>.glass-button-shadow {transform:none!importan
 @media(prefers-reduced-motion:reduce) {
   html[data-site] .glass-button-wrap,html[data-site] .glass-button-wrap>.glass-button {transition:none!important;transform:none!important}
 }
+
+/* Keep navigation glyphs legible through the legacy flow hover animation. */
+html[data-site] main :is(.orbit-controls,.country-stack-controls,.stagger-controls) button:is(button,:hover,:focus-visible,:active),
+html[data-site] main :is(.orbit-controls,.country-stack-controls,.stagger-controls) button .glass-button-text {
+  --foreground:#171717;color:#171717!important;-webkit-text-fill-color:#171717!important;opacity:1!important;
+}
+/* FAQ triggers use the same optical layers as the supplied glass button. */
+html[data-site] main .glass-disclosure:has(.faq-question) {padding:0;border-radius:20px;background:linear-gradient(125deg,#ffffffb8,#dce3e57a);box-shadow:inset 0 1px 0 #fff,0 8px 24px #27313a0d;overflow:visible}
+html[data-site] main .glass-disclosure:has(.faq-question)::before {display:none!important}
+html[data-site] main .glass-disclosure .faq-question {padding:0;margin:0;border-radius:20px;color:#202528}
+html[data-site] main .glass-disclosure .faq-question::before {display:none}
+html[data-site] main .glass-disclosure .faq-question::after {right:24px;z-index:3;color:#202528}
+html[data-site] main :is(.faq-question>.disclosure-button,button.faq-question).glass-button-wrap {--glass-padding:22px 56px 22px 24px!important;--foreground:#202528;display:block;width:100%;border-radius:20px;color:#202528!important}
+html[data-site] main .faq-question .glass-button-text {justify-content:flex-start;text-align:left;white-space:normal;text-shadow:none}
+html[data-site] main .faq-question .glass-button-shadow {opacity:.35}
+html[data-site] main .faq-question .glass-button-text::after {opacity:.3}
+html[data-site] main .glass-disclosure:has(.faq-question) .disclosure-clip {padding-inline:24px}
+html[data-site] main .squeeze-caption a.glass-button-wrap {--foreground:#fff;--glass-padding:10px 18px!important;color:#fff!important;display:inline-flex;max-width:100%;text-decoration:none}
+html[data-site] main .squeeze-caption a.glass-button-wrap:is(:hover,:focus-visible,:active) {color:#fff!important}

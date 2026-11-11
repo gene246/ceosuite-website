@@ -460,3 +460,216 @@ html[data-ambient-paused] [data-ambient]>.architectural-backdrop i {animation-pl
 @media(prefers-reduced-transparency:reduce), (forced-colors:active) {
  [data-ambient]>.architectural-backdrop {display:none}
 }
+
+/* Fluid architectural glass: clear edges, curved reflections, readable ink. */
+html[data-site] main [data-fluid-hero] {position:relative;isolation:isolate;overflow:clip}
+html[data-site] main [data-fluid-hero]::after {
+ content:"";position:absolute;z-index:2;pointer-events:none;left:-10%;right:-10%;bottom:-85px;height:130px;
+ border-radius:50% 50% 0 0/65% 65% 0 0;border-top:1px solid #ffffffb3;
+ background:linear-gradient(180deg,#ffffff65,#f5f5f315 60%,transparent);
+ box-shadow:0 -8px 30px #ffffff12,inset 0 2px 10px #fff5;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+ animation:hero-glass-tide 14s ease-in-out infinite alternate;
+}
+html[data-site] main [data-fluid-hero] h1 {text-wrap:balance;letter-spacing:-.035em;line-height:1.08}
+html[data-site] main .interior-hero:not(.interior-hero--feature) {
+ min-height:clamp(300px,52svh,620px);grid-template-columns:1fr;border:0;background:#20252a;
+}
+html[data-site] main .interior-hero:not(.interior-hero--feature)>img {
+ width:100%;height:100%;inset:0;clip-path:none;mask-image:none;object-fit:cover;opacity:.72;
+}
+html[data-site] main .interior-hero:not(.interior-hero--feature)::before {
+ content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0d151ddd,#10182066 62%,#10182018);pointer-events:none;
+}
+html[data-site] main .interior-hero:not(.interior-hero--feature)>h1 {
+ width:min(78%,1100px);padding:clamp(32px,6vw,88px);font-size:clamp(2.2rem,4.8vw,5rem);
+ color:#fff;text-shadow:0 2px 22px #0003;
+}
+html[data-site] main .interior-hero>h1::before {width:56px;height:1px;background:#fff9;margin-bottom:24px}
+html[data-site] main .regional-hero {background:linear-gradient(135deg,#f6f6f4,#dce1e5 70%,#f7f7f5)}
+html[data-site] main .regional-hero-photos {gap:12px}
+html[data-site] main .concept-hero .concept-deck {max-width:48ch;line-height:1.6}
+@keyframes hero-glass-tide {from{transform:translate3d(-2%,0,0) rotate(-1deg)}to{transform:translate3d(2%,-12px,0) rotate(1deg)}}
+
+/* All recovered FAQ, service and native disclosures share the same material. */
+html[data-site] main .glass-disclosure:not(.available-service-button-collpase) {
+ border:1px solid #ffffffd9;border-radius:22px;
+ background:linear-gradient(125deg,#ffffffbf,#edf1f478 46%,#ffffffb3);
+ backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);
+ box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #71839230,0 7px 24px #23344210;
+ color:#202a32;
+}
+html[data-site] main .glass-disclosure:is(:hover,:focus-within,.active,[open]):not(.available-service-button-collpase) {
+ border-color:#fff;background:linear-gradient(125deg,#ffffffeb,#dfe8eea6 55%,#ffffffd6);
+ box-shadow:inset 0 2px 3px #fff,inset 0 -1px 2px #71839230,0 12px 32px #2334421a;
+}
+html[data-site] main .glass-disclosure .faq-question::before {background:linear-gradient(135deg,#fff,#d5dfe680);border-color:#fff}
+html[data-site] main .glass-disclosure :is(.faq-answer,.position-content,.accordion__panel) {color:#384650}
+html[data-site] main .glass-disclosure>summary {cursor:pointer;min-height:52px}
+html[data-site] main .glass-disclosure :is(button,summary):focus-visible {outline:2px solid #526a7a;outline-offset:4px;border-radius:8px}
+
+/* Increase the visible refraction, not the speed of every foreground element. */
+[data-ambient]>.architectural-backdrop {opacity:1}
+[data-ambient]>.architectural-backdrop i {animation-duration:20s}
+[data-ambient]>.architectural-backdrop i+i {opacity:.85;animation-duration:27s}
+[data-ambient="beams"]>.architectural-backdrop i {
+ background:linear-gradient(116deg,transparent 10%,rgba(var(--ambient-ink),.22) 23%,rgba(var(--ambient-light),.65) 27%,transparent 37%,transparent 55%,rgba(var(--ambient-ink),.19) 68%,transparent 80%);
+}
+[data-ambient="waves"]>.architectural-backdrop i {
+ border-color:rgba(var(--ambient-ink),.28);
+ background:radial-gradient(ellipse at 12% 55%,rgba(var(--ambient-ink),.26),transparent 56%),linear-gradient(155deg,transparent 35%,rgba(var(--ambient-light),.5) 55%,transparent 72%);
+ box-shadow:inset 0 2px 15px rgba(var(--ambient-light),.4),0 -12px 40px rgba(var(--ambient-ink),.08);
+}
+[data-ambient="grid"]>.architectural-backdrop i+i {background:radial-gradient(ellipse at 85% 50%,rgba(var(--ambient-ink),.28),transparent 65%)}
+@media(max-width:700px) {
+ html[data-site] main .interior-hero:not(.interior-hero--feature) {min-height:38svh}
+ html[data-site] main .interior-hero:not(.interior-hero--feature)>h1 {width:100%;padding:40px 24px 58px;font-size:clamp(2rem,8vw,3rem)}
+ html[data-site] main [data-fluid-hero]::after {height:100px;bottom:-65px}
+}
+@media(prefers-reduced-motion:reduce) {
+ html[data-site] main [data-fluid-hero]::after {animation:none}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+ html[data-site] main [data-fluid-hero]::after {display:none}
+ html[data-site] main .glass-disclosure:not(.available-service-button-collpase) {background:#f1f3f4;backdrop-filter:none}
+}
+
+/* Split service heroes retain every paragraph with a floating optical text pane. */
+html[data-site] main .ceo-service-text-and-image[data-fluid-hero] {padding-block:clamp(28px,5vw,80px);background:linear-gradient(135deg,#f8f9fa,#dce3e8 60%,#f5f4f0)}
+html[data-site] main .ceo-service-text-and-image[data-fluid-hero] .flex>div:first-child>div {
+ padding:clamp(22px,2.8vw,40px);border-radius:26px;background:linear-gradient(125deg,#ffffffc9,#ffffff55);
+ border:1px solid #ffffffed;box-shadow:inset 0 1px 2px #fff,0 16px 40px #26384412;
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-width:100%;
+}
+html[data-site] main .ceo-service-text-and-image[data-fluid-hero] h1 {font-size:clamp(2.25rem,4vw,4.6rem);margin-bottom:22px}
+html[data-site] main .ceo-service-text-and-image[data-fluid-hero] h5 {color:#3e4a52}
+html[data-site] main .ceo-service-text-and-image[data-fluid-hero] .flex>div:last-child img {border-radius:22px}
+html[data-site] main .wise-common-banner[data-fluid-hero] {background:linear-gradient(125deg,#eef3f7,#d4e1eb,#f8f9fa)}
+html[data-site] main .wise-common-banner[data-fluid-hero] h1 {font-size:clamp(2.25rem,4.5vw,5rem)}
+
+/* Liquid pool expands from the disclosure control and drains on close. */
+html[data-site] main .glass-disclosure:not(.available-service-button-collpase)::before {
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse at 95% 12%,#fff,#d5e4ee88 40%,#ffffff45 78%);
+ box-shadow:inset 0 1px 3px #fff;opacity:0;transform:scale(.08,.04);
+ transform-origin:calc(100% - 40px) 36px;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s;
+}
+html[data-site] main .glass-disclosure:is(.active,.is-open,[open])::before {transform:scale(1);opacity:1}
+@media(prefers-reduced-motion:reduce) {
+ html[data-site] main .glass-disclosure::before {transition:none!important;transform:none!important}
+}
+
+/* Location service cards: photographic top, readable frosted body and uniform actions. */
+html[data-site] main .ceo-location-detail-available-services {
+ background:linear-gradient(140deg,#d9e0e5,#eef0f1 50%,#d5dde3);color:#202932;
+}
+html[data-site] main .ceo-location-detail-available-services .service-glass-card {
+ position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
+ border:0;border-radius:24px;background:linear-gradient(135deg,#ffffffe6,#ffffff75);
+ box-shadow:inset 0 1px 2px #fff,inset 0 -1px 2px #8393a052,0 14px 36px #20334624;
+ backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);
+ transition:box-shadow .35s,translate .35s;
+}
+html[data-site] main .service-glass-card>div:first-child>img {border-radius:24px 24px 0 0;aspect-ratio:1.75;object-fit:cover}
+html[data-site] main .service-glass-card .bg-pale-grey {background:transparent}
+html[data-site] main .service-glass-card>div:first-child>div {padding:24px}
+html[data-site] main .service-glass-card .text-grey {color:#42505c}
+html[data-site] main .service-glass-card .text-body-medium {font-weight:600;font-size:1.15rem}
+html[data-site] main .service-glass-card .text-body-extra-small {font-size:.9rem;line-height:1.65}
+html[data-site] main .service-glass-card .available-service-button-collpase {margin:0 16px 18px}
+html[data-site] main .service-glass-card .available-service-button-collpase .button-collpase {
+ padding:16px;background:linear-gradient(125deg,#d8e2e9b8,#ffffffbc);border:0;border-radius:16px;
+ box-shadow:inset 0 1px 2px #fff,0 5px 16px #23344212;color:#202932;
+}
+html[data-site] main .service-glass-card .button-collpase>.flex {padding:0;align-items:center}
+html[data-site] main .service-glass-card .button-collpase>.flex>img {filter:brightness(0);margin-top:0}
+html[data-site] main .service-glass-card .button-collpase>.flex>div {flex-wrap:wrap;gap:12px}
+html[data-site] main .service-glass-card .button-collpase .text-white {color:#202932!important}
+html[data-site] main .service-glass-card .button-collpase .mb-\[13px\] {margin-bottom:0}
+html[data-site] main .service-glass-card .available-service-button-collpase-content {padding:18px;background:#edf2f5ed;border:0;color:#202932}
+html[data-site] main .service-glass-card a.glass-button-wrap:is(a,:hover,:focus-visible,:active) {
+ --foreground:#202932;--background:#fff;--glass-padding:12px 20px;
+ display:inline-flex;align-self:flex-start;min-height:44px;max-width:100%;width:auto;
+ color:#202932!important;-webkit-text-fill-color:#202932!important;font-weight:600;white-space:normal;
+}
+html[data-site] main .service-glass-card a.glass-button-wrap .glass-button-text {color:#202932!important;line-height:1.35}
+html[data-site] main .service-glass-card a.glass-button-wrap .glass-button {background:linear-gradient(130deg,#ffffffd9,#e1e8eda6)}
+@media(hover:hover) and (pointer:fine) {
+ html[data-site] main .service-glass-card:hover {translate:0 -3px;box-shadow:inset 0 1px 2px #fff,0 18px 44px #20334630}
+}
+
+/* Soft, moving brand refraction replaces hairline geometry. */
+[data-ambient] {--ambient-accent:126,17,33}
+html[data-site="workwise"] [data-ambient] {--ambient-accent:34,86,137}
+[data-ambient]>.architectural-backdrop {
+ inset:0;transform:none;
+ transition:transform 650ms cubic-bezier(.2,.7,.2,1);
+}
+[data-ambient]>.architectural-backdrop i {border:0!important}
+[data-ambient]>.architectural-backdrop i+i {
+ background:radial-gradient(ellipse at 78% 65%,rgba(var(--ambient-accent),.12),transparent 58%),linear-gradient(135deg,transparent 35%,rgba(var(--ambient-light),.5) 55%,transparent 75%);
+}
+[data-ambient="grid"]>.architectural-backdrop i {
+ background:radial-gradient(ellipse at 15% 45%,rgba(var(--ambient-ink),.28),transparent 60%),linear-gradient(120deg,transparent 30%,#ffffff60 50%,transparent 70%);
+ background-size:auto;mask-image:none;
+}
+@media(max-width:700px) {
+ html[data-site] main .service-glass-card>div:first-child>div {padding:20px}
+ html[data-site] main .service-glass-card .button-collpase>.flex>div {align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-ambient]>.architectural-backdrop {transform:none!important;transition:none!important}
+ html[data-site] main .service-glass-card {translate:none!important;transition:none!important}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+ html[data-site] main .service-glass-card {background:#f4f6f7;backdrop-filter:none}
+}
+
+[data-ambient]>.architectural-backdrop i {translate:var(--ambient-x,0px) calc(var(--ambient-y,0px) + var(--glass-depth,0px));transition:translate 650ms cubic-bezier(.2,.7,.2,1)}
+html[data-site] main .service-glass-card button.book-a-tour-button.glass-button-wrap:is(button,:hover,:focus-visible,:active) {
+ --foreground:#202932;--background:#fff;--glass-padding:12px 20px;display:inline-flex;min-height:44px;max-width:100%;width:auto;color:#202932!important;-webkit-text-fill-color:#202932!important;font-weight:600;
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-ambient]>.architectural-backdrop i {translate:none!important;transition:none!important}
+}
+
+html[data-site] main .service-glass-card>div:first-child {display:flex;flex-direction:column;flex:1}
+html[data-site] main .service-glass-card>div:first-child>div {display:flex;flex-direction:column;flex:1}
+html[data-site] main .service-glass-card>div:first-child>div>div:has(>a,>button) {margin-top:auto;padding-top:20px;padding-left:0}
+html[data-site] main .service-glass-card>div:first-child>div>div:has(>a,>button)>.glass-button-wrap {margin-top:0}
+
+/* One continuous ambient scene behind the office rail, never a nested shader. */
+html[data-site] main .ceo-location-near-you .office-expanding>.architectural-backdrop {display:none}
+html[data-site] main .office-expanding .squeeze-panel {isolation:isolate;overflow:hidden;border:1px solid #ffffffb8;box-shadow:inset 0 1px 0 #fff,0 8px 24px #17212a14}
+html[data-site] main .office-expanding .squeeze-panel>.liquid-card-surface {border-radius:inherit;overflow:hidden;inset:0;pointer-events:none}
+html[data-site] main .office-expanding .squeeze-caption {border:1px solid #ffffff80;background:linear-gradient(125deg,#ffffff40,#ffffff0a 45%,#151a20a8);backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%);box-shadow:inset 0 1px 0 #ffffffc4,inset 0 -1px 1px #ffffff42,0 8px 26px #0002;color:#fff}
+html[data-site] main .office-expanding .squeeze-caption :is(h2,h3,p) {color:#fff;text-shadow:0 1px 8px #0008}
+
+/* Globe overlays share one smoked-glass material across both brands and regions.
+   Do not transform the surface: the pin positioning code owns its bounds. */
+html[data-site] .office-atlas .atlas-tooltip,
+html[data-site] .office-atlas[data-phase="details"] .atlas-list {
+  background:linear-gradient(135deg,#ffffff24 0%,#ffffff08 42%,#18232bd9 100%),#202b36b8;
+  backdrop-filter:blur(22px) saturate(130%);
+  -webkit-backdrop-filter:blur(22px) saturate(130%);
+  border:1px solid #ffffff66;border-radius:18px;
+  box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -1px 1px #ffffff26,0 12px 32px #00000030;
+  color:#f8fafc;
+}
+html[data-site] .office-atlas .atlas-tooltip {padding:16px;column-gap:12px}
+html[data-site] .office-atlas .atlas-tooltip img {border-radius:10px;box-shadow:none;border:0}
+html[data-site] .office-atlas .atlas-tooltip :is(strong,b),
+html[data-site] .office-atlas .atlas-list :is(h3,strong) {color:#fff}
+html[data-site] .office-atlas .atlas-tooltip small,
+html[data-site] .office-atlas .atlas-list a span {color:#e1e7ed}
+html[data-site] .office-atlas .atlas-tooltip b,
+html[data-site] .office-atlas .atlas-list a {border-color:#ffffff29}
+html[data-site] .office-atlas .atlas-list a:focus-visible {outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+@supports not (backdrop-filter:blur(1px)) {
+ html[data-site] .office-atlas .atlas-tooltip,
+ html[data-site] .office-atlas[data-phase="details"] .atlas-list {background:#26323d}
+}
+@media(prefers-reduced-transparency:reduce) {
+ html[data-site] .office-atlas .atlas-tooltip,
+ html[data-site] .office-atlas[data-phase="details"] .atlas-list {background:#26323d;backdrop-filter:none;-webkit-backdrop-filter:none}
+}

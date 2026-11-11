@@ -3,7 +3,7 @@ const sheet = document.createElement('link');
 sheet.rel='stylesheet';sheet.href=new URL('../css/reference-glass.css',import.meta.url).href;
 document.head.append(sheet);
 const navSelector='header.workspace-header :is(.nav-menu,.primary-menu > .menu) > li > :is(a,button)';
-const selector=`${navSelector},[data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button:not(.orbit-pause)`;
+const selector=`${navSelector},[data-flow-glass],.ceo-location-detail-available-services .grid a[href],.ceo-location-detail-available-services .grid button.book-a-tour-button,.workspace-learn,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.faq-question > .disclosure-button,button.faq-question,.squeeze-caption a`;
 function enhance(el) {
   if(el.classList.contains('glass-button-wrap')) return;
   const style=getComputedStyle(el);

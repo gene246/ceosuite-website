@@ -2013,28 +2013,52 @@ html[data-site="workwise"] .liquid-card {--liquid-accent:#3266bf;--liquid-soft:#
 }
 @media(forced-colors:active) {.liquid-card > .liquid-card-surface {display:none}}
 
-/* Pixel Perfect Hero reference: an eight-second sheen confined to the lettering. */
+/* Tinted optical lettering: preserve real text, emphasis and entrance geometry.
+   A narrow reflection crosses once per ten seconds, with a long quiet interval. */
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
-  @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-    html[data-site] main .hero-resting-shimmer {
-      background-image:linear-gradient(135deg,
-        var(--hero-shimmer-ink) 0%,
-        color-mix(in srgb,var(--hero-shimmer-ink) 65%,transparent) 25%,
-        color-mix(in srgb,var(--hero-shimmer-ink) 55%,transparent) 45%,
-        var(--hero-shimmer-ink) 55%,
-        color-mix(in srgb,var(--hero-shimmer-ink) 65%,transparent) 75%,
-        var(--hero-shimmer-ink) 100%);
-      background-size:200% auto;background-clip:text;-webkit-background-clip:text;
+  @media (forced-colors:none) {
+    html[data-site] main [data-focus-title] {
+      --hero-glass-ink:currentColor;
+      background-image:
+        linear-gradient(112deg,transparent 41%,#ffffff08 44%,#ffffffed 48%,#ffffff40 51%,transparent 55%),
+        linear-gradient(168deg,
+          color-mix(in srgb,var(--hero-glass-ink) 97%,#fff) 0%,
+          color-mix(in srgb,var(--hero-glass-ink) 80%,transparent) 26%,
+          color-mix(in srgb,var(--hero-glass-ink) 58%,#7b8d9c) 48%,
+          color-mix(in srgb,var(--hero-glass-ink) 94%,#fff) 50%,
+          color-mix(in srgb,var(--hero-glass-ink) 76%,transparent) 74%,
+          var(--hero-glass-ink) 100%);
+      background-size:250% 100%,100% 100%;
+      background-position:140% center,center;
+      background-repeat:no-repeat;
+      background-clip:text;-webkit-background-clip:text;
       -webkit-text-fill-color:transparent;
-      -webkit-text-stroke:.35px color-mix(in srgb,var(--hero-shimmer-ink) 35%,transparent);
-      animation:hero-resting-shine 8s linear infinite;animation-play-state:paused;
+      -webkit-text-stroke:.45px color-mix(in srgb,var(--hero-glass-ink) 70%,transparent);
+      text-shadow:0 1px 1px #ffffff20,0 3px 12px #00000016;
     }
-    html[data-site] main .hero-resting-shimmer * {-webkit-text-fill-color:transparent}
+    html[data-site] main [data-focus-title] * {-webkit-text-fill-color:transparent}
+    html[data-site] main .hero-resting-shimmer {
+      --hero-glass-ink:var(--hero-shimmer-ink);
+      animation:hero-resting-shine 10s ease-in-out infinite;
+      animation-play-state:paused;
+    }
     html[data-site] main .hero-resting-shimmer.hero-shimmer-visible {animation-play-state:running}
     html[data-site].hero-motion-paused main .hero-resting-shimmer {animation-play-state:paused}
   }
 }
-@keyframes hero-resting-shine {from {background-position:200% center} to {background-position:0% center}}
+@keyframes hero-resting-shine {
+  0%,65% {background-position:140% center,center}
+  90%,100% {background-position:-140% center,center}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-site] main .hero-resting-shimmer {animation:none}
+  html[data-site] main [data-focus-title],html[data-site] main [data-focus-title] * {background:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;text-shadow:none}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  html[data-site] main [data-focus-title],html[data-site] main [data-focus-title] * {
+    background:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;text-shadow:none;animation:none;
+  }
+}
 
 /* Architectural glass introduction: droplet, broad lens, crisp red mark, then zoom. */
 @media(prefers-reduced-motion:no-preference) {

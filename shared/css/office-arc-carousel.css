@@ -1,0 +1,24 @@
+.office-arc {position:relative;isolation:isolate;width:100%;padding-block:20px 36px;overflow:visible}
+.arc-heading {display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}
+.arc-heading h2:empty {display:none}
+.arc-heading h2 {font:500 clamp(1.8rem,3vw,2.7rem)/1.15 var(--display)}
+.arc-controls {display:flex;align-items:center;gap:14px;margin-left:auto;color:#303b43}
+.arc-controls button {width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffffffe6,#dce5eb99);box-shadow:inset 0 1px 2px #fff,0 5px 14px #263c4820;font-size:22px}
+.arc-controls button:disabled {opacity:.35;cursor:default}
+.arc-stage {position:relative;max-width:none;overflow:clip;height:clamp(430px,40vw,590px);touch-action:pan-y pinch-zoom;cursor:grab;outline-offset:-3px}
+.arc-stage:active {cursor:grabbing}
+.arc-card {position:absolute;left:50%;top:18px;height:calc(100% - 105px);border-radius:26px;overflow:hidden;box-shadow:0 22px 48px #1d2d3b30;background:#39464f;transform-origin:50% 110%;will-change:transform}
+html[data-site] main .arc-card>img {width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none}
+.arc-select {position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(0deg,#101a2855,transparent 75%)}
+.arc-caption {position:absolute;bottom:16px;left:16px;right:16px;padding:20px;border-radius:20px;background:linear-gradient(130deg,#25313ce0,#27343b80);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);box-shadow:inset 0 1px 1px #ffffff80,0 8px 22px #0002;color:white;pointer-events:none}
+.arc-caption>span {font:600 11px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.12em;color:#e6edf1}
+html[data-site] main .arc-caption h3 {font:500 clamp(1.4rem,2.5vw,2.3rem)/1.1 var(--display);margin:10px 0 18px;color:white}
+.arc-caption a {pointer-events:auto;display:inline-flex;padding:11px 18px;background:#eef3f8;color:#202932;border-radius:40px;font:600 13px/1.3 var(--ui)}
+html[data-site] main .arc-caption a.glass-button-wrap:is(a,:hover,:focus-visible) {--foreground:#202932;--glass-padding:11px 18px;color:#202932!important;background:#e8eff5cc!important}
+.arc-card:not(.arc-active) .arc-caption a {visibility:hidden;pointer-events:none}
+.arc-stage:focus-visible,.arc-controls button:focus-visible,.arc-select:focus-visible {outline:2px solid #9a1b2d;outline-offset:-3px}
+@media(max-width:699px){.arc-stage{height:440px}.arc-caption{padding:16px;bottom:12px;left:12px;right:12px}.arc-card{border-radius:22px}.arc-heading{padding-inline:4px}}
+@media(prefers-reduced-transparency:reduce){.arc-caption{background:#25313c;backdrop-filter:none}}
+
+html[data-site] main .arc-caption a.glass-button-wrap {--glass-padding:11px 18px!important;min-height:44px;min-width:130px}
+.arc-stage:focus-visible {outline:none;box-shadow:inset 0 0 24px #30485c18;border-radius:24px}

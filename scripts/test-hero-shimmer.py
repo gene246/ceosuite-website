@@ -17,9 +17,10 @@ with sync_playwright() as p:
             page.wait_for_timeout(150)
             assert not page.evaluate('shineDuringEntrance'), path
             state = title.evaluate('''el=>{const s=getComputedStyle(el);return {name:s.animationName,duration:s.animationDuration,state:s.animationPlayState,text:el.textContent,position:s.backgroundPosition}}''')
-            assert state['name']=='hero-resting-shine' and state['duration']=='8s' and state['state']=='running', (path,state)
+            assert state['name']=='hero-resting-shine' and state['duration']=='10s' and state['state']=='running', (path,state)
             bounds = title.bounding_box()
-            page.wait_for_timeout(250)
+            title.evaluate("el=>{el.getAnimations().find(a=>a.animationName==='hero-resting-shine').currentTime=7800}")
+            page.wait_for_timeout(100)
             assert title.evaluate('el=>getComputedStyle(el).backgroundPosition') != state['position'], path
             assert title.bounding_box()==bounds and title.text_content()==state['text'], path
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), path

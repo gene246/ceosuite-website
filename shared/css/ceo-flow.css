@@ -92,7 +92,7 @@ html[data-site] main.ceo-home-flow > .stagger-stories {padding-top:12px;padding-
 #regional-globe-anchor {height:0}
 .regional-flow .office-atlas {padding:0;margin:0;background:#080808}
 .regional-flow .atlas-top::before {--wave-edge:#fff;height:12px;filter:none}
-.regional-flow .atlas-stage::after {--wave-edge:#fff;height:12px;filter:none}
+.regional-flow .atlas-stage::after {display:none}
 .regional-flow .atlas-copy {padding:48px var(--flow-gutter) 16px}
 .regional-flow .atlas-copy h2 {font-size:clamp(2rem,3.5vw,3.3rem);max-width:24ch}
 .regional-flow .atlas-stage {min-height:0;height:clamp(420px,42vw,600px)}
@@ -271,5 +271,5 @@ html[data-site] main.regional-flow .country-details article {background:transpar
 /* Homepage explorer belongs between services and the featured-office chapter. */
 html[data-site] main.ceo-home-flow>.office-atlas {padding:0;margin:0;background:#080808;color:#fff}
 .ceo-home-flow>.office-atlas .atlas-top::before {display:none}
-.ceo-home-flow>.office-atlas .atlas-stage::after {--wave-edge:#fff;height:12px;filter:none}
+.ceo-home-flow>.office-atlas .atlas-stage::after {display:none}
 .ceo-home-flow>.office-atlas .atlas-copy {padding:40px var(--flow-gutter) 20px}

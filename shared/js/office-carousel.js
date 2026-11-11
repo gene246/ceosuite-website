@@ -1,4 +1,5 @@
 import {cities} from './office-globe-data.js';
+import {mountArcCarousel} from './office-arc-carousel.js';
 
 const directory = new Map(cities.flatMap(city=>city.offices.map(office=>[office.name,office])));
 const cleanups = new WeakMap();
@@ -39,6 +40,10 @@ export function mountOfficeCarousel(source,base) {
 
 function renderCarousel(source,base,entries) {
   const home = source.closest('.ceo-location-near-you');
+  if(document.documentElement.dataset.site==='ceosuite' && !source.closest('.ceo-home-flow')) {
+    mountArcCarousel(source,base,entries,home);
+    return;
+  }
   const section = document.createElement('section');
   section.id = 'office-locations';
   section.className = 'office-squeeze office-expanding';

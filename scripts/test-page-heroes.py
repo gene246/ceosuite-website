@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parents[1]
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5500").rstrip("/") + "/"
 EXISTING = ",".join((
-    ".concept-hero", ".concept-contact-banner", ".ceo-banner-slider", ".ceo-booking-banner-filter",
+    ".regional-hero", ".concept-hero", ".concept-contact-banner", ".ceo-banner-slider", ".ceo-booking-banner-filter",
     ".ceo-service-text-and-image", ".ceo-location-banner", ".ceo-office-banner-slider",
     ".wise-common-banner", ".workwise-space-detail-banner-slider", ".workwise-location-detail-banner-slider",
     ".content-area:has(.product_title)", ".loc-top", ".loc-hero",
@@ -16,8 +16,15 @@ EXISTING = ",".join((
 
 
 async def inspect(page, path):
-    response = await page.goto(BASE + path,wait_until="domcontentloaded")
-    assert response.ok, path
+    try:
+        response = await page.goto(BASE + path,wait_until="domcontentloaded")
+        assert response.ok, path
+    except Exception as error:
+        if "ERR_ABORTED" not in str(error):
+            raise
+        # Legacy aliases immediately redirect to the retained canonical page.
+        await page.wait_for_load_state("domcontentloaded")
+        await page.wait_for_timeout(500)
     return await page.evaluate("""async existing=>{
       const main=document.querySelector('main');
       const hero=main.querySelector('.interior-hero') || main.querySelector(existing);

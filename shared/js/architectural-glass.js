@@ -17,7 +17,7 @@ if(!document.getElementById('architectural-logo-ink')) {
 const sceneSelector = [
   '.ceo-home-flow > .ceo-premium-workspace', '.ceo-home-flow > .company-services',
   '.ceo-home-flow > .ceo-trust-by-counter', '.ceo-home-flow > .flow-next',
-  '.regional-hero', '.regional-country', '.glass-stories', '.office-expanding',
+  '.regional-hero', '.regional-country', '.glass-stories',
   '.ceo-office-banner-with-tabs'
 ].join(',');
 const cardSelector = '.ceo-premium-workspace a.group,.country-photo,.country-details,.glass-stories figure';
@@ -33,6 +33,12 @@ let scheduled=0;
 function mount() {
   scheduled=0;
   mountClientLogos();
+  document.querySelectorAll('.ceo-location-detail-available-services .container-sm > .grid > div').forEach(card=>card.classList.add('service-glass-card'));
+  // Decorate the existing opening composition, without moving its content.
+  const main=document.querySelector('main');
+  const heading=main?.querySelector('h1');
+  const hero=main?.querySelector(':scope > .concept-hero,:scope > .ceo-office-banner-slider,:scope > .ceo-banner-slider,:scope > .regional-hero,:scope > .wise-common-banner,:scope > .interior-hero') || heading?.closest('.interior-hero,.concept-hero,.regional-hero,.ceo-service-text-and-image,.wise-common-banner,.concept-contact-banner,.ceo-location-banner,.ceo-office-banner-slider,.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider') || main?.firstElementChild;
+  if(hero && !hero.matches('.office-atlas') && (hero.querySelector('h1,h2,.display2,.heading3') || hero.matches('.concept-hero'))) hero.setAttribute('data-fluid-hero','');
   const candidates=new Set(document.querySelectorAll(sceneSelector+',main > section,main > div'));
   let ambientIndex=0;
   candidates.forEach(section=>{
@@ -67,7 +73,7 @@ function mount() {
     reflection.className='architectural-reflection';reflection.setAttribute('aria-hidden','true');
     card.append(reflection);
   });
-  document.querySelectorAll('main [data-disclosure]:not(.js-compare-mobile),main .accordion:has(.accordion__trigger),main details:not(.atlas-filter)').forEach(item=>{
+  document.querySelectorAll('main [data-disclosure]:not(.js-compare-mobile),main .faq-content:has(.faq-question),main .position-list:has(.postition-title),main .available-service-button-collpase,main .accordion:has(.accordion__trigger),main details:not(.atlas-filter)').forEach(item=>{
     if(item.closest('.office-atlas,form,.workspace-picker')) return;
     item.classList.add('glass-disclosure');
   });
@@ -136,3 +142,22 @@ function mountClientLogos() {
     ribbon.append(track);slider.replaceWith(ribbon);
   });
 }
+
+// Broad surface parallax: no cursor-centred glow, no interaction on touch devices.
+let ambientFrame=0, ambientTarget=null, ambientX=0, ambientY=0;
+document.addEventListener('pointermove',event=>{
+  if(motion.matches || event.pointerType!=='mouse')return;
+  const scene=event.target.closest('[data-ambient]');
+  if(!scene)return;
+  ambientTarget=scene;
+  const box=scene.getBoundingClientRect();
+  ambientX=((event.clientX-box.left)/box.width-.5)*24;
+  ambientY=((event.clientY-box.top)/box.height-.5)*16;
+  if(ambientFrame)return;
+  ambientFrame=requestAnimationFrame(()=>{
+    ambientFrame=0;
+    if(!ambientTarget?.isConnected)return;
+    ambientTarget.style.setProperty('--ambient-x',ambientX.toFixed(2)+'px');
+    ambientTarget.style.setProperty('--ambient-y',ambientY.toFixed(2)+'px');
+  });
+},{passive:true});

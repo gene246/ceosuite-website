@@ -126,7 +126,7 @@
   async function showOfficeCarousel() {
     const source = site === 'workwise'
       ? document.querySelector('main .wise-available-locations-card')
-      : root.dataset.page === 'office-services' && document.querySelector('main .ceo-featured-workspace');
+      : document.querySelector('main:not(.ceo-home-flow) .ceo-featured-workspace');
     if (!source) return;
     const {mountOfficeCarousel} = await import('./office-carousel.js');
     if (source.isConnected) mountOfficeCarousel(source,base);
@@ -299,6 +299,7 @@
       }
       button.setAttribute('aria-controls',panel.id);
       item.dataset.disclosure = '';
+      item.classList.add('glass-disclosure');
       const sync = open=>{
         item.classList.toggle('active',open);
         panel.inert = !open;
@@ -687,7 +688,7 @@
       '.ceo-blogs_list,.ceo-news,.ceo-faq,.ceo-open-position,.office-tour,.booking-enquiry,.ceo-location-list,.wise-available-locations-card'
     ].join(',');
     const text = 'main p';
-    const excluded = '.swiper,.concept-hero,form,dialog,[role="dialog"],.office-tour-controls,button,details';
+    const excluded = '.office-arc,.swiper,.concept-hero,form,dialog,[role="dialog"],.office-tour-controls,button,details';
     const photos = 'main .flow-photo-mosaic img,main img[class*="object-cover"],main .blog-content img,main .article__hero,main .wp-post-image';
     // Use the viewport: many of the recovered photo cards have a non-scrolling
     // overflow:hidden wrapper, which would own a CSS view() timeline.
@@ -702,8 +703,9 @@
         // Measure the resting photograph, not the position animated last frame.
         const shift = parseFloat(image.style.getPropertyValue('--scroll-shift')) || 0;
         const top = rect.top-shift;
-        const distance = viewport/2+rect.height/2+64;
-        const progress = Math.max(0,Math.min(1,(viewport+64-top)/distance));
+        // Fully open after the first 15% of viewport travel, regardless of image height.
+        const distance = viewport * .15;
+        const progress = Math.max(0,Math.min(1,(viewport-top)/distance));
         const eased = progress*progress*(3-2*progress);
         return [image,eased];
       });

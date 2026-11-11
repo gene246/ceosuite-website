@@ -12,10 +12,10 @@ function mount() {
   orbit.setAttribute('aria-label','CEO SUITE office photographs');
   const controls = document.createElement('div');
   controls.className = 'orbit-controls';
-  controls.innerHTML = '<button type="button" aria-label="Previous office photo">←</button><span class="orbit-counter" aria-hidden="true"></span><button type="button" aria-label="Next office photo">→</button><button type="button" class="orbit-pause" aria-label="Pause photo rotation">Pause</button>';
+  controls.innerHTML = '<button type="button" aria-label="Previous office photo">←</button><span class="orbit-counter" aria-hidden="true"></span><button type="button" aria-label="Next office photo">→</button>';
   orbit.append(controls);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, timer, visible = false, paused = false, hovered = false;
+  let current = 0, timer, visible = false, hovered = false;
   function select(index) {
     current = (index+photos.length)%photos.length;
     photos.forEach((photo,i)=>{
@@ -26,15 +26,11 @@ function mount() {
   }
   function sync() {
     clearInterval(timer);
-    if (visible && !paused && !hovered && !motion.matches && !document.hidden && orbit.isConnected && !window.frameElement?.inert)
+    if (visible && !hovered && !motion.matches && !document.hidden && orbit.isConnected && !window.frameElement?.inert)
       timer = setInterval(()=>select(current+1),5000);
-    controls.lastElementChild.textContent = paused ? 'Play' : 'Pause';
-    controls.lastElementChild.setAttribute('aria-label',`${paused?'Resume':'Pause'} photo rotation`);
-    controls.lastElementChild.hidden = motion.matches;
   }
   controls.firstElementChild.onclick = ()=>{select(current-1);sync()};
   controls.children[2].onclick = ()=>{select(current+1);sync()};
-  controls.lastElementChild.onclick = ()=>{paused=!paused;sync()};
   const enter = ()=>{hovered=true;sync()};
   const leave = ()=>{hovered=false;sync()};
   orbit.addEventListener('mouseenter',enter);

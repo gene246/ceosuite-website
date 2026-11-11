@@ -33,7 +33,7 @@ export function mountRegionalStacks(directory) {
     });
     let active=0,timer,visible=false,paused=false,inside=false,start=null,dragged=false;
     const controls=document.createElement('div');controls.className='country-stack-controls';
-    controls.innerHTML='<button type="button" aria-label="Previous office">←</button><span role="status"></span><button type="button" aria-label="Next office">→</button><button type="button" class="country-pause">Pause</button>';
+    controls.innerHTML='<button type="button" aria-label="Previous office">←</button><span role="status"></span><button type="button" aria-label="Next office">→</button>';
     const dots=document.createElement('div');dots.className='country-stack-dots';
     const dotButtons=articles.map((card,i)=>{
       const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Show '+card.dataset.officeName);button.onclick=()=>{select(i);sync()};dots.append(button);return button;
@@ -62,12 +62,10 @@ export function mountRegionalStacks(directory) {
     function sync() {
       clearInterval(timer);
       if(articles.length>1&&visible&&!paused&&!inside&&!motion.matches&&!document.hidden&&!window.frameElement?.inert) timer=setInterval(()=>select(active+1),5000);
-      controls.lastElementChild.textContent=paused?'Play':'Pause';controls.lastElementChild.hidden=motion.matches;
       if(motion.matches&&articles.length===1) panels[0].style.transform='';
     }
     controls.firstElementChild.onclick=()=>{select(active-1);sync()};
     controls.children[2].onclick=()=>{select(active+1);sync()};
-    controls.lastElementChild.onclick=()=>{paused=!paused;sync()};
     layout.onmouseenter=()=>{inside=true;sync()};layout.onmouseleave=()=>{inside=false;sync();if(articles.length===1) panels[0].style.transform=''};
     layout.onfocusin=()=>{inside=true;sync()};layout.onfocusout=e=>{if(!layout.contains(e.relatedTarget)){inside=false;sync()}};
     stage.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));sync()}};
