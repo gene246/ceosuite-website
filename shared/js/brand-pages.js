@@ -111,10 +111,15 @@
   async function showOfficeGlobe() {
     removeGlobe?.();
     removeGlobe = null;
-    const anchor = document.querySelector('main:not(.ceo-home-flow):has(> .concept-hero) > :is(.company-services,.wise-service-spaces-card-v3)');
+    const home = document.querySelector('main.ceo-home-flow');
+    const anchor = home?.querySelector(':scope > .company-services') || document.querySelector('main:not(.ceo-home-flow):has(> .concept-hero) > :is(.company-services,.wise-service-spaces-card-v3)');
     if (!anchor) return;
     const {mountGlobe} = await import('./office-globe.js');
-    if (anchor.isConnected && !document.querySelector('.office-atlas')) removeGlobe = mountGlobe(anchor,site,base);
+    if (anchor.isConnected && !document.querySelector('.office-atlas')) {
+      const east = new Set(['Hong Kong','Seoul','Beijing','Shanghai','Hangzhou']);
+      const options = home ? {cityTarget:name=>(east.has(name)?'east-asia.html':'southeast-asia.html')+'#city-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')} : {};
+      removeGlobe = mountGlobe(anchor,site,base,options);
+    }
   }
   showOfficeGlobe();
   window.addEventListener('brand:visit',showOfficeGlobe);
@@ -444,27 +449,20 @@
         from.origin === location.origin && from.pathname.startsWith(new URL('../'+brand+'/',base).pathname));
       if (internal) return;
     }
-    const photo = document.querySelector('.concept-photos img,.interior-hero > img,main > :first-child img.js-hero-image,main > .concept-contact-banner > img,main > .wise-common-banner img[class*="object-cover"]');
-    const fallback = site === 'workwise' ? 'img/uploads/sites/2/2026/06/1-2-scaled.png' :
-      '../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/10-Centennial-Tower-Singapore-scaled.jpg';
     const intro = document.createElement('div');
-    intro.className = 'workspace-intro';
+    intro.className = 'workspace-intro glass-intro';
     const scene = document.createElement('div');
-    scene.className = 'intro-perspective';
+    scene.className = 'glass-intro-scene';
     scene.setAttribute('aria-hidden','true');
-    scene.style.backgroundImage = 'url('+JSON.stringify(photo?.currentSrc || photo?.src || local(fallback))+')';
-    for (let i=0;i<3;i++) {
-      const plane = document.createElement('i');
-      plane.style.setProperty('--depth',String(i));
-      scene.append(plane);
-    }
+    scene.innerHTML = '<div class="glass-intro-grid"></div><div class="glass-intro-pane pane-left"></div><div class="glass-intro-pane pane-right"></div><div class="glass-intro-drop"></div><div class="glass-intro-ripple"></div><div class="glass-intro-brand"><div class="glass-intro-wordmark"></div><p>Exceptional Spaces. Endless Possibilities.</p></div>';
     const logo = document.querySelector('header .logo .default-logo,header .logo img[src*="Blue"]');
+    const wordmark = scene.querySelector('.glass-intro-wordmark');
+    let mark;
     if (logo) {
-      const mark = new Image();
-      mark.alt = '';
-      mark.src = logo.src;
-      scene.append(mark);
-    }
+      mark = new Image();mark.alt = '';mark.src = logo.src;
+      wordmark.append(mark);
+      mark.onerror = ()=>{wordmark.textContent=site==='workwise'?'Work Wise':'CEO SUITE'};
+    } else wordmark.textContent=site==='workwise'?'Work Wise':'CEO SUITE';
     const skip = document.createElement('button');
     skip.type = 'button';
     skip.textContent = 'Skip Intro';
@@ -477,7 +475,14 @@
       intro.remove();
       window.dispatchEvent(new Event('workspace:intro-end'));
     }
-    const deadline = setTimeout(dismiss,1800);
+    let deadline = setTimeout(dismiss,5000);
+    // Decode first so the logo is fully present before the final zoom begins.
+    Promise.race([mark?.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,800))]).then(()=>{
+      if (!intro.isConnected) return;
+      intro.classList.add('intro-ready');
+      clearTimeout(deadline);
+      deadline=setTimeout(dismiss,3300);
+    });
     const options = {capture:true,passive:true,signal:events.signal};
     for (const type of ['wheel','pagehide','brand:visit']) {
       window.addEventListener(type,dismiss,options);

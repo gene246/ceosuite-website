@@ -268,3 +268,8 @@ html[data-site] main.regional-flow .country-details article[data-active="true"] 
 @media(prefers-reduced-motion:reduce) {.country-photo{transition:none}}
 .country-details article>.liquid-card-surface {display:none!important}
 html[data-site] main.regional-flow .country-details article {background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;color:inherit!important;overflow:visible!important}
+/* Homepage explorer belongs between services and the featured-office chapter. */
+html[data-site] main.ceo-home-flow>.office-atlas {padding:0;margin:0;background:#080808;color:#fff}
+.ceo-home-flow>.office-atlas .atlas-top::before {display:none}
+.ceo-home-flow>.office-atlas .atlas-stage::after {--wave-edge:#fff;height:12px;filter:none}
+.ceo-home-flow>.office-atlas .atlas-copy {padding:40px var(--flow-gutter) 20px}

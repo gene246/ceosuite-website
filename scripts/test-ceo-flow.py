@@ -58,7 +58,8 @@ with sync_playwright() as p:
                     assert (ROOT/urlparse(href).path.lstrip('/')).is_file()
                 assert page.locator('main form').count()==0
             else:
-                expect(page.locator('.office-atlas')).to_have_count(0)
+                expect(page.locator('.office-atlas')).to_have_count(1)
+                expect(page.locator('.concept-finder')).to_have_count(0)
                 expect(page.locator('.flow-region-links a')).to_have_count(2)
                 expect(page.locator('.squeeze-panel')).to_have_count(4)
                 order=page.locator('main > *').evaluate_all('es=>es.map(e=>e.className)')
