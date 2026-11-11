@@ -131,14 +131,76 @@
   const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  import('./title-lens.js');
+  import('./card-glass.js');
+  // Replay a short wordmark reveal on deliberate hover or keyboard focus.
+  const logoMotion = new WeakMap();
+  function revealBrandLogo(event) {
+    if (reducedMotion.matches || root.dataset.site !== 'ceosuite') return;
+    if (event.type === 'pointerover' && event.pointerType !== 'mouse') return;
+    const link = event.target.closest('header .logo > a,header .site-logo,footer .footer-identity > a');
+    if (!link || link.contains(event.relatedTarget)) return;
+    const logo = link.querySelector('img:not(.transparent-logo)');
+    if (!logo || logoMotion.get(logo)?.playState === 'running') return;
+    const motion = logo.animate([
+      {clipPath:'inset(0 100% 0 0)',opacity:.65},
+      {clipPath:'inset(0 0% 0 0)',opacity:1}
+    ],{id:'brand-logo-reveal',duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});
+    logoMotion.set(logo,motion);
+  }
+  document.addEventListener('pointerover',revealBrandLogo);
+  document.addEventListener('focusin',revealBrandLogo);
+  let stopCounters;
+  function setupCounters() {
+    stopCounters?.();
+    const frames = new Set(), animations = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const el = entry.target, end = Number(el.dataset.number);
+        const format = value => value.toLocaleString('en-US') + (el.dataset.sign || '');
+        if (reducedMotion.matches) { el.textContent = format(end); continue; }
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now-start)/700,1);
+          el.textContent = format(Math.round(end*(1-(1-progress)**3)));
+          if (progress < 1) {
+            const id = requestAnimationFrame(time => { frames.delete(id); step(time); });
+            frames.add(id);
+          } else {
+            el.classList.add('stat-complete');
+            const pop = el.animate([{transform:'scale(1)'},{transform:'scale(1.045)',offset:.4},{transform:'scale(1)'}],
+              {id:'stat-completion',duration:380,easing:'ease-out'});
+            animations.add(pop);
+            pop.finished.then(()=>animations.delete(pop),()=>animations.delete(pop));
+          }
+        }
+        step(start);
+      }
+    },{threshold:.6});
+    document.querySelectorAll('.counter-number').forEach(el => {
+      el.classList.remove('stat-complete');
+      observer.observe(el);
+    });
+    stopCounters = () => { observer.disconnect(); frames.forEach(cancelAnimationFrame); animations.forEach(a=>a.cancel()); };
+  }
+  setupCounters();
+  window.addEventListener('brand:visit',setupCounters);
   let stopStars;
+  let starGeneration = 0;
+  const heroMasthead = document.querySelector('header');
+  if (heroMasthead) new ResizeObserver(() => {
+    root.style.setProperty('--home-header-height',heroMasthead.getBoundingClientRect().height+'px');
+  }).observe(heroMasthead);
   async function setupPricingStars() {
+    const generation = ++starGeneration;
     stopStars?.();
-    const canvas = document.querySelector('.ceo-home .pricing-stars');
-    if (!canvas) return;
+    const canvases = [...document.querySelectorAll('.ceo-home .pricing-stars')];
+    if (!canvases.length) return;
     const {mountPricingStars} = await import('./pricing-stars.js');
-    if (canvas.isConnected) stopStars = mountPricingStars(canvas);
+    if (generation !== starGeneration) return;
+    const cleanups = canvases.filter(canvas=>canvas.isConnected).map(mountPricingStars);
+    stopStars = () => cleanups.forEach(stop=>stop?.());
   }
   setupPricingStars();
   window.addEventListener('brand:visit',setupPricingStars);
@@ -647,97 +709,50 @@
 
     // Keep the original text, inline emphasis and line breaks. The temporary
     // word wrappers live only for the duration of a reveal.
-    const shoneTitles = new WeakSet();
+    const shimmerObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('hero-shimmer-visible',entry.isIntersecting);
+    });
     async function revealHero(heading) {
-      if (heading.querySelector('.workspace-motion-word')) return;
-      const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        if (node.textContent.trim() && !node.parentElement.closest('script,style,svg,select,textarea,option,[hidden],[aria-hidden="true"],.sr-only,.screen-reader-text')) nodes.push(node);
-      }
-      const words = [];
-      for (const node of nodes) {
-        const fragment = document.createDocumentFragment();
-        for (const token of node.data.split(/(\s+)/)) {
-          if (!token.trim()) { fragment.append(token); continue; }
-          const word = document.createElement('span');
-          word.className = 'workspace-motion-word';
-          word.textContent = token;
-          words.push(word);
-          fragment.append(word);
-        }
-        node.replaceWith(fragment);
-      }
-      // Measure the original typeset glyphs. The animated layer is out of flow:
-      // the browser keeps its original line breaks, kerning and italic emphasis.
-      const glyphs = [];
-      const segmenter = typeof Intl.Segmenter === 'function'
-        ? new Intl.Segmenter(undefined,{granularity:'grapheme'}) : null;
-      for (const word of words) {
-        const node = word.firstChild;
-        const box = word.getBoundingClientRect();
-        if (word.getClientRects().length !== 1 || !box.width) continue;
-        const parts = segmenter ? [...segmenter.segment(node.data)].map(p=>p.segment) : Array.from(node.data);
-        const layer = document.createElement('span');
-        layer.className = 'hero-letter-layer';
-        layer.setAttribute('aria-hidden','true');
-        const range = document.createRange();
-        let offset = 0;
-        for (const part of parts) {
-          range.setStart(node,offset);
-          offset += part.length;
-          range.setEnd(node,offset);
-          const rect = range.getBoundingClientRect();
-          const mask = document.createElement('span');
-          mask.className = 'hero-letter-mask';
-          mask.style.left = (rect.left-box.left)+'px';
-          const letter = document.createElement('span');
-          letter.textContent = part;
-          mask.append(letter);
-          layer.append(mask);
-          glyphs.push(letter);
-        }
-        word.append(layer);
-        word.classList.add('hero-rolling');
-      }
-      const stagger = Math.min(32,650/Math.max(1,glyphs.length-1));
-      const frames = [{transform:'translateY(112%)'},{transform:'translateY(0)'}];
-      async function play(word,keyframes,options) {
-        const animation = word.animate(keyframes,options);
+      heading.classList.remove('hero-resting-shimmer','hero-shimmer-visible');
+      const main = heading.closest('main');
+      const hero = main?.firstElementChild;
+      if (!hero || !hero.contains(heading)) return;
+      const entrance = [];
+      function play(el, frames, options) {
+        const animation = el.animate(frames,options);
         running.add(animation);
-        try { await animation.finished; } finally { running.delete(animation); }
+        entrance.push(animation);
+        return animation.finished.finally(()=>running.delete(animation));
       }
+      // Animate existing elements rather than splitting letters or changing layout.
+      const options = {duration:1150,easing:'cubic-bezier(.22,.8,.22,1)',fill:'backwards'};
+      const cancel = () => entrance.forEach(animation=>animation.cancel());
+      const interrupts = ['wheel','touchmove','pointerdown','keydown','brand:visit'];
+      interrupts.forEach(type=>window.addEventListener(type,cancel,{once:true,passive:true}));
       try {
-        const companions = heading.closest('.concept-intro')?.querySelectorAll('.concept-kicker,.concept-deck,.concept-actions') || [];
-        await Promise.all([
-          ...glyphs.map((letter,i)=>play(letter,frames,{id:'hero-focus',duration:960,delay:i*stagger,
-            easing:'cubic-bezier(.16,.9,.18,1)',fill:'backwards'})),
-          ...Array.from(companions,(el,i)=>play(el,[{opacity:.3,translate:'0 8px'},{opacity:1,translate:'0 0'}],
-            {id:'hero-support',duration:550+i*100,delay:70+i*110,easing:motionEase,fill:'backwards'}))
-        ]);
-        for (const word of words) {
-          word.querySelector('.hero-letter-layer')?.remove();
-          word.classList.remove('hero-rolling');
-        }
-        if (shoneTitles.has(heading) ||
-            !heading.isConnected || !motionVisible() || matchMedia('(forced-colors:active)').matches) return;
-        const box = heading.getBoundingClientRect();
-        if (!box.width || box.bottom<=0 || box.top>=innerHeight) return;
-        shoneTitles.add(heading);
-        const positions = words.map(word=>(word.getBoundingClientRect().left-box.left)/box.width);
-        await Promise.all(words.map((word,i)=>{
-          word.classList.add('title-glint');
-          return play(word,[{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0'}],
-            {id:'title-shine',duration:380,delay:Math.max(0,positions[i])*460,easing:'linear',fill:'both'});
-        }));
+        const jobs = [];
+        if (hero !== heading) jobs.push(play(hero,[
+          {transform:'translateY(70px) scale(.92)',opacity:.4,borderRadius:'16px'},
+          {transform:'translateY(0) scale(.96)',opacity:1,borderRadius:'8px',offset:.45},
+          {transform:'none',opacity:1,borderRadius:getComputedStyle(hero).borderRadius}
+        ],{...options,id:'page-hero-entrance'}));
+        jobs.push(play(heading,[
+          {clipPath:'inset(100% 0 -10% 0)',translate:'0 36px',opacity:.3},
+          {clipPath:'inset(-10% -2% -10% -2%)',translate:'0 0',opacity:1}
+        ],{id:'hero-focus',duration:1050,delay:180,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
+        const companions = hero.querySelectorAll('.concept-kicker,.concept-deck,.concept-actions,.interior-hero p,.wise-hero p');
+        companions.forEach((el,i)=>jobs.push(play(el,[
+          {opacity:0,translate:'0 18px'}, {opacity:1,translate:'0 0'}
+        ],{...options,id:'hero-support',duration:750,delay:220+i*90})));
+        await Promise.all(jobs);
       } catch (error) {
         if (error.name !== 'AbortError') throw error;
       } finally {
-        for (const word of words) {
-          const parent = word.parentNode;
-          word.replaceWith(word.firstChild.textContent);
-          parent?.normalize();
+        interrupts.forEach(type=>window.removeEventListener(type,cancel));
+        if (heading.isConnected && !reducedMotion.matches) {
+          heading.style.setProperty('--hero-shimmer-ink',getComputedStyle(heading).color);
+          heading.classList.add('hero-resting-shimmer');
+          shimmerObserver.observe(heading);
         }
       }
     }
@@ -751,6 +766,7 @@
         !document.querySelector('main')?.closest('[inert]') && !document.querySelector('.workspace-intro');
     }
     function syncTextMotion() {
+      root.classList.toggle('hero-motion-paused',document.hidden || !!window.frameElement?.inert);
       const active = motionVisible();
       if (active && heroTitle && !heroPlayed) {
         heroPlayed = true;
@@ -903,6 +919,7 @@
       }
     });
     function watchSections() {
+      shimmerObserver.disconnect();
       priceObserver.disconnect();
       reveal.disconnect();
       photoObserver.disconnect();
@@ -921,6 +938,7 @@
         heroTitle?.setAttribute('data-focus-title','');
         heroPlayed = false;
       }
+      if (heroTitle?.classList.contains('hero-resting-shimmer')) shimmerObserver.observe(heroTitle);
       for (const section of main?.children || []) {
         if (section.matches(borderedSections) && !seen.has(section)) {
           section.dataset.sectionEdge = 'ready';

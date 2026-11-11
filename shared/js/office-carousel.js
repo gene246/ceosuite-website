@@ -103,7 +103,7 @@ function renderCarousel(source,base,entries) {
       panel.hidden=i<start || i>=start+size;
       panel.classList.toggle('expanded',i===active);
       panel.querySelector('button').hidden=i===active;
-      panel.lastElementChild.hidden=i!==active;
+      panel.querySelector('.squeeze-caption').hidden=i!==active;
     });
     section.querySelector('.squeeze-count').textContent=String(active+1).padStart(2,'0')+' / '+panels.length;
     section.querySelector('[role=status]').textContent=entries[active].name+', '+entries[active].city;

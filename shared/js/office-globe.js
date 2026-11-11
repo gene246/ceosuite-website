@@ -1,5 +1,6 @@
 import {boundaries} from './atlas-boundaries.js';
 import {cities,land} from './office-globe-data.js';
+import {mountPricingStars} from './pricing-stars.js';
 
 const rad = Math.PI/180;
 function vector(lon,lat) {
@@ -108,6 +109,12 @@ export function mountGlobe(after, brand, base) {
     draw();
   }
   const stage = map.parentElement;
+  const stars = document.createElement('canvas');
+  stars.className = 'atlas-stars';
+  stars.setAttribute('aria-hidden','true');
+  stage.prepend(stars);
+  const stopStars = mountPricingStars(stars);
+  let drag = null, suppressClick = false;
   const plan = document.createElement('div');
   plan.className = 'atlas-plan';
   const back = document.createElement('button');
@@ -189,12 +196,17 @@ export function mountGlobe(after, brand, base) {
     const address = document.createElement('small');
     const prefix = office.name+',';
     address.textContent = office.address.startsWith(prefix) ? office.address.slice(prefix.length).trim() : office.address;
-    label.append(heading,count,detail,address);
+    const photo = document.createElement('img');
+    if (office.image) photo.src = new URL(office.image,base);
+    photo.alt = office.name;
+    photo.loading = 'lazy';
+    photo.addEventListener('load',()=>{if(inspected===i) draw();});
+    label.append(photo,heading,count,detail,address);
     pin.append(label);
     pin.className = 'atlas-pin';
     pin.onpointerenter = e=>{if(e.pointerType==='mouse') inspect(i);};
     pin.onpointerleave = e=>{if(e.pointerType==='mouse') inspect(null);};
-    pin.onclick = ()=>explore(i);
+    pin.onclick = ()=>{if (!suppressClick) explore(i);};
     pins.push(pin);
     map.append(pin);
   });
@@ -269,7 +281,7 @@ export function mountGlobe(after, brand, base) {
     });
   }
   function inspect(i) {
-    if (section.dataset.phase) return;
+    if (section.dataset.phase || drag) return;
     inspected = i;
     pins.forEach((pin,j)=>pin.classList.toggle('inspected',i===j));
     if (i!==null) {
@@ -281,7 +293,7 @@ export function mountGlobe(after, brand, base) {
     }
     sync();
   }
-  const active = ()=>!section.dataset.phase && visible && !document.hidden && !window.frameElement?.inert && !motion.matches && inspected===null;
+  const active = ()=>!drag && !section.dataset.phase && visible && !document.hidden && !window.frameElement?.inert && !motion.matches && inspected===null;
   function tick(time) {
     frame=0;
     if (!active()) return;
@@ -294,6 +306,35 @@ export function mountGlobe(after, brand, base) {
   }
   const top=section.querySelector('.atlas-top');
   const events=new AbortController();
+  map.addEventListener('pointerdown',e=>{
+    if (section.dataset.phase || e.button!==0) return;
+    suppressClick=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,angle,moved:false};
+    sync();
+  },{signal:events.signal});
+  map.addEventListener('pointermove',e=>{
+    if (!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if (!drag.moved && Math.abs(dx)<7) return;
+    if (!drag.moved && Math.abs(dy)>Math.abs(dx)) {drag=null;sync();return;}
+    if (!drag.moved) {
+      drag.moved=true;map.setPointerCapture(e.pointerId);
+      inspected=null;pins.forEach(pin=>pin.classList.remove('inspected'));
+      map.classList.add('is-dragging');
+    }
+    angle=drag.angle-dx/map.clientWidth*Math.PI*1.6;
+    draw();
+  },{signal:events.signal});
+  function endDrag(e) {
+    if (!drag || drag.id!==e.pointerId) return;
+    suppressClick=drag.moved;
+    drag=null;map.classList.remove('is-dragging');
+    if (map.hasPointerCapture(e.pointerId)) map.releasePointerCapture(e.pointerId);
+    sync();
+  }
+  window.addEventListener('pointerup',endDrag,{signal:events.signal});
+  window.addEventListener('pointercancel',endDrag,{signal:events.signal});
+  map.addEventListener('lostpointercapture',endDrag,{signal:events.signal});
   document.addEventListener('pointerdown',e=>{
     if (!filter.contains(e.target)) filter.open=false;
     if (inspected!==null && !e.target.closest('.atlas-pin')) inspect(null);
@@ -314,5 +355,5 @@ export function mountGlobe(after, brand, base) {
   resize.observe(map);
   if (wise) select(0,false);
   else overview();
-  return ()=>{events.abort();cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
+  return ()=>{events.abort();stopStars?.();cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
 }

@@ -12022,45 +12022,7 @@ document.addEventListener("DOMContentLoaded", function () {
   \********************************************/
 /***/ (() => {
 
-document.addEventListener("DOMContentLoaded", function () {
-  function animateCounter(el, end) {
-    var signAfter = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "";
-    var range = end - 0;
-    var startTime = performance.now();
-    function step(currentTime) {
-      var elapsed = currentTime - startTime;
-      var progress = Math.min(elapsed / 2000, 1);
-      var value = Math.floor(0 + range * progress);
-      var formattedValue = value.toLocaleString();
-      el.textContent = "".concat(formattedValue).concat(signAfter);
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  document.querySelectorAll(".counter-number").forEach(function (counter) {
-    animateCounter(counter, counter.dataset.number, counter.dataset.sign);
-  });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        var _entry$target;
-        if ((_entry$target = entry.target) !== null && _entry$target !== void 0 && (_entry$target = _entry$target.classList) !== null && _entry$target !== void 0 && _entry$target.contains("ceo-trust-by-counter")) {
-          var _entry$target2;
-          if (!((_entry$target2 = entry.target) !== null && _entry$target2 !== void 0 && (_entry$target2 = _entry$target2.classList) !== null && _entry$target2 !== void 0 && _entry$target2.contains("active"))) {
-            document.querySelectorAll(".counter-number").forEach(function (counter) {
-              animateCounter(counter, counter.dataset.number, counter.dataset.sign);
-            });
-          }
-        }
-      }
-    });
-  }, {
-    threshold: 1
-  });
-  document.querySelectorAll(".ceo-trust-by-counter").forEach(function (el) {
-    observer.observe(el);
-  });
-});
+// Counter motion is managed by shared/js/brand-pages.js, including soft navigation.
 
 /***/ }),
 

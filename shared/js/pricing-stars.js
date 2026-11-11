@@ -3,6 +3,9 @@ export function mountPricingStars(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const section = canvas.parentElement;
+  const hero = canvas.classList.contains('hero-stars');
+  const atlas = canvas.closest('.office-atlas');
+  const mapView = () => atlas && ['map','details'].includes(atlas.dataset.phase);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const layers = Array.from({length:8}, (_,i)=>({alpha:.52+.48*i/7,delay:i*45,stars:[]}));
   const arrivalDuration = 1000;
@@ -24,7 +27,7 @@ export function mountPricingStars(canvas) {
       return seed / 4294967296;
     }
     for (const layer of layers) layer.stars.length = 0;
-    const count = Math.min(540, Math.ceil(width * height / 2400));
+    const count = Math.min(hero || atlas ? 150 : 420, Math.ceil(width * height / (hero || atlas ? 9500 : 3000)));
     for (let i=0;i<count;i++) {
       const star = {x:random()*width, y:random()*height, depth:random(), phase:random()*Math.PI*2, dx:0, dy:0};
       star.entryX = Math.cos(star.phase)*Math.min(width*.22,160);
@@ -36,6 +39,7 @@ export function mountPricingStars(canvas) {
 
   function draw(dt) {
     const ease = 1 - Math.exp(-dt/95);
+    const scrollOffset = reduced.matches ? 0 : Math.max(-30,Math.min(30,-section.getBoundingClientRect().top*.035));
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#fff';
     for (const layer of layers) {
@@ -45,17 +49,18 @@ export function mountPricingStars(canvas) {
       ctx.globalAlpha = layer.alpha*(1-remaining);
       ctx.beginPath();
       for (const star of layer.stars) {
-        const x = star.x + star.entryX*remaining + Math.sin(time/5100 + star.phase)*5*star.depth;
-        const y = star.y + star.entryY*remaining + Math.cos(time/6200 + star.phase)*6*star.depth;
+        const x = (star.x + time*(.0015+.002*star.depth)) % (width+20) - 10 + star.entryX*remaining + Math.sin(time/5100 + star.phase)*7*star.depth;
+        const y = (star.y + time*(.0008+.0015*star.depth)) % (height+20) - 10 + star.entryY*remaining + Math.cos(time/6200 + star.phase)*8*star.depth;
         let dx = 0, dy = 0;
         if (pointer) {
           const vx = x-pointer.x, vy = y-pointer.y;
           const distance = Math.max(1, Math.hypot(vx,vy));
-          const push = Math.max(0, 1-distance/185)**2 * (40 + 60*star.depth);
+          const push = Math.max(0, 1-distance/185)**2 * (hero ? 16 : 40 + 60*star.depth);
           dx = vx/distance*push + (pointer.x/width-.5)*48*star.depth;
           dy = vy/distance*push + (pointer.y/height-.5)*30*star.depth;
         }
         star.dx += (dx-star.dx)*ease;
+        dy += scrollOffset*star.depth;
         star.dy += (dy-star.dy)*ease;
         const radius = .55 + star.depth*1.05;
         ctx.moveTo(x+star.dx+radius,y+star.dy);
@@ -66,10 +71,12 @@ export function mountPricingStars(canvas) {
   }
 
   function tick(now) {
+    if (reduced.matches || !visible || document.hidden || mapView()) return;
     const dt = Math.max(0,Math.min(now-previous,64));
     time += dt;
     arrival = Math.min(arrivalEnd,arrival+dt);
     previous = now;
+    section.style.setProperty('--glass-drift', (Math.sin(time/8000)*12)+'%');
     draw(dt);
     frame = requestAnimationFrame(tick);
   }
@@ -83,7 +90,7 @@ export function mountPricingStars(canvas) {
         for (const star of layer.stars) star.dx = star.dy = 0;
       }
       draw(0);
-    } else if (visible && !document.hidden) {
+    } else if (visible && !document.hidden && !mapView()) {
       previous = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -101,6 +108,8 @@ export function mountPricingStars(canvas) {
     sync();
   },{threshold:[0,.1]});
   sizing.observe(canvas);
+  const phaseObserver = atlas ? new MutationObserver(sync) : null;
+  phaseObserver?.observe(atlas,{attributes:true,attributeFilter:['data-phase']});
   viewport.observe(section);
   section.addEventListener('pointermove',follow);
   section.addEventListener('pointerleave',reset);
@@ -109,6 +118,7 @@ export function mountPricingStars(canvas) {
   return ()=>{
     cancelAnimationFrame(frame);
     sizing.disconnect();
+    phaseObserver?.disconnect();
     viewport.disconnect();
     reduced.removeEventListener('change',sync);
     document.removeEventListener('visibilitychange',sync);
