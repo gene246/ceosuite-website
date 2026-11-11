@@ -11,7 +11,7 @@ def homepage(page, mobile):
     gallery = region.locator(".office-squeeze")
     expect(region.locator(".custom-dropdown")).to_have_count(0)
     expect(gallery.locator(".squeeze-panel")).to_have_count(4)
-    expect(gallery.locator(".squeeze-heading h5")).to_be_visible()
+    expect(gallery.locator(".squeeze-heading h2")).to_be_visible()
     if mobile:
         track = gallery.locator(".squeeze-track")
         track.scroll_into_view_if_needed()
@@ -39,10 +39,10 @@ with sync_playwright() as pw:
         gallery = page.locator(".office-squeeze")
         panels = gallery.locator(".squeeze-panel")
         expect(panels).to_have_count(25)
-        expect(gallery.locator(".squeeze-panel:visible")).to_have_count(6 if width == 1440 else 3)
+        expect(gallery.locator(".squeeze-panel:visible")).to_have_count(5 if width == 1440 else 3)
         for link in gallery.locator(".squeeze-caption a").all():
             assert page.request.get(link.get_attribute("href")).ok
-        opener = gallery.locator(".squeeze-strip:visible").first
+        opener = gallery.locator('.squeeze-strip[aria-expanded="false"]:visible').first
         opener.tap() if width == 390 else opener.click()
         active = gallery.locator(".expanded")
         expect(active.locator("h3")).to_have_text("Ping An Finance Center")

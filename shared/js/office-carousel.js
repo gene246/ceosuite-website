@@ -41,7 +41,7 @@ function renderCarousel(source,base,entries) {
   const home = source.closest('.ceo-location-near-you');
   const section = document.createElement('section');
   section.id = 'office-locations';
-  section.className = 'office-squeeze';
+  section.className = 'office-squeeze office-expanding';
   section.setAttribute('aria-labelledby','office-carousel-title');
   section.setAttribute('aria-roledescription','carousel');
   section.innerHTML = `<header class="squeeze-heading"><h2 id="office-carousel-title"></h2>
@@ -90,21 +90,34 @@ function renderCarousel(source,base,entries) {
       link.setAttribute('aria-label','View office at '+place.name);
       caption.append(link);
     }
+    caption.id='office-caption-'+index;
+    opener.setAttribute('aria-controls',caption.id);
     opener.onclick=()=>activate(index,true);
+    panel.onpointerenter=event=>{
+      if(event.pointerType!=='mouse' || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer=setTimeout(()=>activate(index),120);
+    };
+    panel.onpointerleave=()=>clearTimeout(hoverTimer);
+    opener.onfocus=()=>activate(index);
     panel.append(image,opener,caption);
     track.append(panel);
     return panel;
   });
-  let active=0;
+  let active=0,hoverTimer;
   function activate(index,focusPanel=false) {
     active=(index+panels.length)%panels.length;
-    const size=section.clientWidth<680 ? 3 : 6;
+    const size=section.clientWidth<680 ? 3 : 5;
     const start=Math.min(Math.floor(active/size)*size,Math.max(0,panels.length-size));
     panels.forEach((panel,i)=>{
       panel.hidden=i<start || i>=start+size;
       panel.classList.toggle('expanded',i===active);
-      panel.querySelector('button').hidden=i===active;
-      panel.querySelector('.squeeze-caption').hidden=i!==active;
+      const opener=panel.querySelector('button');
+      opener.setAttribute('aria-expanded',String(i===active));
+      // Keep the active trigger focusable; it occupies the photo above the link.
+      const caption=panel.querySelector('.squeeze-caption');
+      caption.inert=i!==active;
+      caption.setAttribute('aria-hidden',String(i!==active));
     });
     section.querySelector('.squeeze-count').textContent=String(active+1).padStart(2,'0')+' / '+panels.length;
     section.querySelector('[role=status]').textContent=entries[active].name+', '+entries[active].city;
@@ -138,6 +151,7 @@ function renderCarousel(source,base,entries) {
   resize.observe(track);
   const cleanup=()=>{
     resize.disconnect();
+    clearTimeout(hoverTimer);
     window.removeEventListener('brand:visit',cleanup);
     cleanups.delete(section);
   };

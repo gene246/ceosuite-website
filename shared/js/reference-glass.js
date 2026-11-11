@@ -35,3 +35,5 @@ const observer=new MutationObserver(records=>{
 });
 observer.observe(document.body,{childList:true,subtree:true});
 mount();window.addEventListener('brand:visit',mount);window.addEventListener('popstate',current);
+
+import './dropdown-navigation.js';

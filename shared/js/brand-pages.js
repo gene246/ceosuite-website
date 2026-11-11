@@ -112,7 +112,7 @@
     removeGlobe?.();
     removeGlobe = null;
     const home = document.querySelector('main.ceo-home-flow');
-    const anchor = home?.querySelector(':scope > .company-services') || document.querySelector('main:not(.ceo-home-flow):has(> .concept-hero) > :is(.company-services,.wise-service-spaces-card-v3)');
+    const anchor = home?.querySelector(':scope > .ceo-premium-workspace') || document.querySelector('main:not(.ceo-home-flow):has(> .concept-hero) > :is(.company-services,.wise-service-spaces-card-v3)');
     if (!anchor) return;
     const {mountGlobe} = await import('./office-globe.js');
     if (anchor.isConnected && !document.querySelector('.office-atlas')) {
@@ -477,11 +477,19 @@
     }
     let deadline = setTimeout(dismiss,5000);
     // Decode first so the logo is fully present before the final zoom begins.
-    Promise.race([mark?.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,800))]).then(()=>{
+    Promise.race([mark?.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,800))]).then(async ()=>{
       if (!intro.isConnected) return;
+      if(mark?.complete && mark.naturalWidth) {
+        try {
+          const {createLogoReveal}=await import(new URL('liquid-logo-reveal.js',document.querySelector('script[src*="brand-pages.js"]').src));
+          if(events.signal.aborted)return;
+          if(await createLogoReveal(scene,mark.src,events.signal)) intro.classList.add('shader-intro');
+        } catch (_) { /* The existing CSS reveal is the no-WebGL fallback. */ }
+      }
+      if(!intro.isConnected)return;
       intro.classList.add('intro-ready');
       clearTimeout(deadline);
-      deadline=setTimeout(dismiss,3300);
+      deadline=setTimeout(dismiss,intro.classList.contains('shader-intro')?3500:3300);
     });
     const options = {capture:true,passive:true,signal:events.signal};
     for (const type of ['wheel','pagehide','brand:visit']) {
@@ -1638,6 +1646,7 @@
     if (!event.detail.restoring) bookingSteps();
   });
   import('./reference-glass.js');
+  import('./architectural-glass.js');
   window.addEventListener('popstate', () => {
     params = new URLSearchParams(location.search);
   });

@@ -1,0 +1,5 @@
+{
+  "reason": "User explicitly requested replacing the CSS approximation with the original liquid glass renderer. Other protected content remains unchanged.",
+  "intro-function": "87ce657e03dc4bf1df1eeb88a1e5f6c17306f40f0a1861dbc27ab536b305e1d8",
+  "shared/css/brand-design.css": "82b079664970766b690442dea2054e15edfe12a1c66018da7a663b5e0ee8dead"
+}

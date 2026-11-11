@@ -11,7 +11,7 @@ with sync_playwright() as p:
   assert q.locator('.office-atlas').count()==1
   assert q.locator('.atlas-pin').count()==12
   assert q.locator('#atlas-value').inner_text()=='All'
-  assert q.locator('.office-atlas').evaluate('e=>e.previousElementSibling.classList.contains("company-services") && e.nextElementSibling.id==="explore-locations"')
+  assert q.locator('.office-atlas').evaluate('e=>e.previousElementSibling.classList.contains("ceo-premium-workspace") && e.nextElementSibling.id==="explore-locations"')
   q.locator('.atlas-filter summary').click()
   q.locator('.atlas-choices button').filter(has_text='Singapore').click()
   q.wait_for_function('document.querySelector(".office-atlas").dataset.phase==="details"')

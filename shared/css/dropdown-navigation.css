@@ -1,0 +1,36 @@
+/* Text-only menus on both brands; mobile keeps its touch disclosures. */
+html[data-site] header.workspace-header :is(.sub-menu,.regional-menu-options) a img {display:none!important}
+html[data-site] header.workspace-header .mobile-menu .sub-menu a {gap:0!important;min-height:44px;padding:10px 12px!important}
+
+@media(min-width:1024px) {
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown {position:relative}
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown>.animated-dropdown-panel {
+  display:grid!important;grid-template-columns:1fr;gap:2px;position:absolute!important;top:calc(100% + 12px)!important;right:auto!important;
+  min-width:0!important;max-width:calc(100vw - 32px);max-height:min(70vh,600px)!important;margin:0!important;padding:8px!important;
+  border:1px solid #ffffffbf!important;border-radius:16px!important;background:linear-gradient(120deg,#ffffffed,#edf0f2e6)!important;
+  backdrop-filter:blur(28px) saturate(125%);-webkit-backdrop-filter:blur(28px) saturate(125%);
+  box-shadow:inset 0 1px 0 #fff,0 18px 50px #18232c24!important;color:#202629!important;
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:translateY(8px) scale(.97);transform-origin:top center;
+  transition:opacity .18s,transform .22s,visibility .22s!important;z-index:100!important;
+ }
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown.dropdown-open>.animated-dropdown-panel {visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0) scale(1)}
+ .animated-dropdown-panel::before {content:"";position:absolute;inset:-16px 0 100%;background:transparent}
+ html[data-site] header.workspace-header .desktop-menu :is(.header-office-and-services-menu,.about-us-menu)>.animated-dropdown-panel {grid-template-columns:1fr!important;gap:2px!important}
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown-panel li {margin:0!important;min-width:0;list-style:none}
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown-panel a {display:flex!important;align-items:center;gap:0!important;min-height:44px;padding:10px 12px!important;border-radius:9px;color:#202629!important;font:500 14px/1.4 var(--ui);text-decoration:none;transition:background .2s,transform .2s}
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown-panel a:hover {background:#ffffffc9!important;transform:translateX(3px)}
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown-panel a:focus-visible {outline:2px solid #626d75;outline-offset:-2px;background:#fff}
+ html[data-site] header.workspace-header .desktop-menu .about-links-panel > li + li {border:0;padding:0}
+ html[data-site] header.workspace-header .desktop-menu .about-links-panel .about-group-label {padding:8px 12px 4px;font-size:11px;letter-spacing:.06em}
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown-panel a span {margin:0!important}
+
+ .animated-dropdown.dropdown-open .animated-dropdown-panel a {animation:nav-link-enter .32s both;animation-delay:calc(var(--nav-order,0)*25ms)}
+ .animated-dropdown>.glass-button-wrap .glass-button-text {gap:8px}
+ .animated-dropdown:not(.regional-menu-item)>.glass-button-wrap .glass-button-text::before {content:"";order:2;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .25s}
+ .animated-dropdown.dropdown-open>.glass-button-wrap .glass-button-text::before {transform:rotate(225deg)!important}
+ @keyframes nav-link-enter {from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce) {
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown>.animated-dropdown-panel,
+ .animated-dropdown-panel a {animation:none!important;transition:none!important}
+}

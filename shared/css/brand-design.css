@@ -2065,3 +2065,7 @@ html[data-site="workwise"] .liquid-card {--liquid-accent:#3266bf;--liquid-soft:#
  @keyframes glass-brand-zoom {to{transform:scale(2.7);opacity:0}}
  @keyframes glass-intro-exit {0%{opacity:1}100%{opacity:0;visibility:hidden}}
 }
+/* Optical renderer replaces the old circles/wipe only when WebGL is ready. */
+.glass-intro.shader-intro .liquid-logo-canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
+.glass-intro.shader-intro :is(.glass-intro-grid,.glass-intro-pane,.glass-intro-drop,.glass-intro-ripple,.glass-intro-brand) {display:none}
+.glass-intro.shader-intro.intro-ready {animation:glass-intro-exit 800ms 2700ms ease both}

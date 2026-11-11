@@ -109,9 +109,9 @@ def native_and_menu(page, touch):
         assert details.evaluate("""async d=>{
           const s=d.querySelector('summary');
           const initial=d.open, before=d.offsetHeight;
-          s.click();const a=d.getAnimations()[0];a.pause();a.currentTime=140;
+          s.click();const a=d.getAnimations().find(a=>a.effect.getKeyframes().some(k=>"height" in k));a.pause();a.currentTime=140;
           const mid=d.offsetHeight;a.finish();await new Promise(requestAnimationFrame);
-          const after=d.offsetHeight;s.click();d.getAnimations()[0].finish();await new Promise(requestAnimationFrame);
+          const after=d.offsetHeight;s.click();d.getAnimations().find(a=>a.effect.getKeyframes().some(k=>"height" in k)).finish();await new Promise(requestAnimationFrame);
           return Math.min(before,after)<mid && mid<Math.max(before,after) && d.open===initial && d.offsetHeight===before;
         }"""), path
     if not touch:

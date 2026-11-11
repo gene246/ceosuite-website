@@ -234,6 +234,8 @@ html[data-site] .glass-button-wrap:active {transform:rotateX(25deg)}
 .glass-button-wrap:active>.glass-button::after {--angle-1:-75deg}
 .glass-button-wrap:active .glass-button-text::after {--angle-2:-15deg;background-position:50% 15%}
 html[data-site] .glass-button-wrap:is(:hover,:focus-visible) {color:inherit!important}
+/* Glass replaces the old solid-red hover fill, so retain its dark foreground. */
+html[data-site] main a[data-flow-glass].glass-button-wrap:is(a,:hover,:focus-visible,:active) {color:var(--foreground)!important}
 html[data-site] .glass-button-wrap:focus-visible {outline:2px solid #a31024;outline-offset:5px}
 @media(prefers-reduced-motion:reduce) {
   html[data-site] .glass-button-wrap, .glass-button-wrap *, .glass-button-wrap *::after {transition:none!important;transform:none!important}

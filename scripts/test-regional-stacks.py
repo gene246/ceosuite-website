@@ -12,6 +12,11 @@ with sync_playwright() as p:
    assert q.locator('.country-photo .country-view').count()==count
    for section in q.locator('.country-presented').all():
     n=section.locator('.country-photo').count()
+    stack=section.locator('.country-stack').bounding_box()
+    photo=section.locator('.country-photo[data-active="true"]').bounding_box()
+    assert abs((photo['y']+photo['height']/2)-(stack['y']+stack['height']/2))<30,(route,width,stack,photo)
+    assert section.locator('.country-photo').first.evaluate('e=>getComputedStyle(e).position')=='absolute'
+
     assert section.locator('article[data-active="true"]').count()==1
     if n>1:
      for i in range(n):

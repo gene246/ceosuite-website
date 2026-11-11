@@ -1,0 +1,462 @@
+/* Architectural glass: homepage, regional chapters and shared optical components.
+   Globe and refresh-intro rendering remain owned by their original styles. */
+html[data-site] main#main.ceo-home-flow {
+  --flow-space:clamp(56px,6.5vw,104px);
+  --optical-line:rgb(255 255 255 / 42%);
+  --optical-ink:#20262c;
+  --optical-paper:#f3f5f6;
+}
+/* One content alignment across the recovered templates. */
+html[data-site] main#main.ceo-home-flow>:is(.ceo-premium-workspace,.ceo-location-near-you,.ceo-text-and-image,.ceo-trust-by-counter,.ceo-client)>.container {
+  width:100%;max-width:none;margin:0;padding-inline:var(--flow-gutter);
+}
+html[data-site] main#main.ceo-home-flow>:is(.ceo-premium-workspace,.ceo-location-near-you,.ceo-text-and-image,.ceo-trust-by-counter,.ceo-client)>.container>.container-sm {
+  width:100%;max-width:none;padding:0;margin-inline:0;
+}
+body:has(main.ceo-home-flow) header.workspace-header {
+  --nav-glass:linear-gradient(112deg,rgb(255 255 255 / 91%),rgb(241 245 248 / 80%) 55%,rgb(255 255 255 / 90%));
+}
+body:has(main.ceo-home-flow) header.workspace-header::before {
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffffab,0 3px 24px #0c1c2b0a;
+}
+
+/* Let the architecture fill the viewport; keep the photograph's right side open. */
+html[data-site] main#main.ceo-home-flow .concept-intro {
+  margin-left:max(6%,calc((100% - 1560px)/2));width:min(60%,820px);
+}
+html[data-site] main#main.ceo-home-flow .concept-intro h1 {
+  font-size:clamp(2.8rem,min(5.35vw,9.3svh),6.7rem);line-height:1.075;letter-spacing:-.045em;
+  max-width:11.8ch;text-wrap:initial;
+}
+html[data-site] main#main.ceo-home-flow .concept-photos::after {
+  background:linear-gradient(90deg,#10191fe0,#10191f66 44%,#10191f08 80%),linear-gradient(0deg,#10191f52,transparent 28%);
+}
+.ceo-home-flow .concept-deck {font-weight:400;max-width:37ch;line-height:1.65}
+html[data-site] main#main.ceo-home-flow .concept-actions {column-gap:22px;row-gap:16px;font-size:.88rem}
+.ceo-home-flow .concept-actions>a:first-child {
+  background:linear-gradient(135deg,#ffffffed,#e8eef2cc);color:#202b33;border-color:#ffffffb8;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff7a,0 6px 20px #0002;
+}
+.ceo-home-flow .concept-actions>a:first-child:is(:hover,:focus-visible) {background:linear-gradient(135deg,#ffffffb3,#d5e2eb7a);color:#17232d}
+.ceo-home-flow .concept-actions .flow-wise-link {border:1px solid #ffffff42;box-shadow:inset 0 1px 0 #ffffff40;border-radius:8px}
+html[data-site] main#main.ceo-home-flow .concept-gallery {
+  left:auto;right:max(4%,94px);bottom:26px;max-width:92%;padding:14px 20px;
+  background:linear-gradient(120deg,#ffffff24,#ffffff0a),#1a242d47;
+  border:1px solid #ffffff59;border-radius:14px;
+  backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%);
+  box-shadow:inset 0 1px 0 #ffffff75,0 8px 28px #0002;
+}
+.ceo-home-flow .concept-gallery a {font-weight:500}
+
+/* Clear pearl glass over moving architectural panes. Original office photos
+   remain crisp; no duplicated photograph behind the plan details. */
+html[data-site] main#main.ceo-home-flow>.ceo-premium-workspace {
+  background:#eae8e3;color:#202321;
+  padding-block:var(--flow-space);--flow-from:#1b1e1e;
+}
+html[data-site] main#main.ceo-home-flow>.ceo-premium-workspace::before {display:none}
+.ceo-home-flow .ceo-premium-workspace>.pricing-stars {opacity:.32;mix-blend-mode:difference}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .container-sm>h5 {
+  color:#202321;font-size:clamp(2.1rem,3.4vw,3.8rem);line-height:1.1;letter-spacing:-.035em;max-width:none;
+}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .container-sm>.text-body-small {color:#4b504e;font-size:.98rem}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .container-sm>.text-body-small p {color:#4b504e}
+/* Swiper already assigns each slide a gutter; a CSS gap would double it. */
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .swiper-wrapper {gap:0}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .swiper-slide>a.group {
+  --liquid-accent:#b1b8b6;--liquid-soft:#fff;
+  padding:10px;border:1px solid #ffffffb8;border-radius:24px;color:var(--optical-ink);
+  background:linear-gradient(135deg,#ffffffa6,#ffffff30 50%,#ffffff70);
+  backdrop-filter:blur(22px) saturate(115%);-webkit-backdrop-filter:blur(22px) saturate(115%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff80,0 16px 40px #30373012;
+  transition:box-shadow .45s ease,border-color .45s ease;
+}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group::before {display:none}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group>div:first-child {border-radius:16px;margin:0;overflow:hidden}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group>div:first-child img {
+  aspect-ratio:1.55;border:0;border-radius:0;mix-blend-mode:normal;transition:scale 1s cubic-bezier(.22,.7,.2,1);
+}
+html[data-site] main#main.ceo-home-flow .workspace-card-details {
+  position:relative;display:flex;flex-direction:column;flex:1;padding:24px 22px 22px;min-width:0;
+  background:linear-gradient(135deg,#ffffff80,#ffffff10 60%,#ffffff50);border-radius:0 0 16px 16px;
+  backdrop-filter:blur(22px) saturate(115%);-webkit-backdrop-filter:blur(22px) saturate(115%);
+  box-shadow:inset 0 1px 0 #ffffff80;
+}
+html[data-site] main#main.ceo-home-flow .workspace-card-details>div.absolute {
+  position:static;padding:0 0 20px;background:none;border:0;backdrop-filter:none;
+}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group h6 {
+  color:#1b2329;font:500 clamp(1.4rem,1.9vw,1.95rem)/1.15 var(--display);letter-spacing:-.025em;margin-bottom:14px;
+}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group p {color:#444f58;font-size:.86rem;font-weight:400}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price {
+  --brand:#202a32;color:#202a32;font:500 clamp(2.25rem,3vw,3rem)/1.1 var(--display);margin-inline:4px;
+}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price:has(.price-reels) {color:transparent}
+html[data-site] main#main.ceo-home-flow .workspace-audience {
+  border-color:#64748040;padding:20px 0 24px;margin:0;color:#303c46;font-size:.85rem;line-height:1.6;font-weight:400;
+}
+html[data-site] main#main.ceo-home-flow .workspace-audience li::before {background:#5062701f;border:1px solid #50627038}
+html[data-site] main#main.ceo-home-flow .workspace-audience li::after {border-color:#3c4e5b}
+html[data-site] main#main.ceo-home-flow .workspace-learn.glass-button-wrap {
+  --foreground:#25313b;--background:#fff;color:#25313b!important;
+  margin:auto 0 0;font-size:.86rem;--glass-padding:12px 18px!important;min-height:44px;
+}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .swiper-slide>a.group:is(:hover,:focus-visible) {
+  background:linear-gradient(135deg,#ffffffa6,#ffffff30 50%,#ffffff70);border-color:#fff;
+  box-shadow:inset 0 1px 0 #fff,0 24px 48px #30373024,0 0 0 1px #ffffff3d;
+}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) h6 {color:#1b2329}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) .workspace-price {--brand:#202a32;color:#202a32}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) .workspace-price:has(.price-reels) {color:transparent}
+html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group:focus-visible {outline:2px solid white;outline-offset:4px}
+
+/* Supporting services follow the company story as their own contrasting chapter. */
+html[data-site] main#main.ceo-home-flow>.company-services {background:#202524;padding-block:var(--flow-space);gap:24px}
+.ceo-home-flow .company-services>div {gap:0;border-block:1px solid #ffffff26}
+.ceo-home-flow .company-services article {border:0;padding:24px 22px}
+.ceo-home-flow .company-services article:first-child {padding-left:0}
+.ceo-home-flow .company-services article+article {border-left:1px solid #ffffff26}
+.ceo-home-flow .company-services article h3 {font-family:var(--ui);font-size:.95rem;font-weight:600;margin-bottom:10px}
+.ceo-home-flow .company-services article ul {font-size:.82rem;color:#b9c3cb}
+.ceo-home-flow .company-services>a {text-underline-offset:6px}
+
+/* Discovery remains photograph-led; secondary navigation sits in pearl glass. */
+html[data-site] main#main.ceo-home-flow>.ceo-location-near-you {background:#f4f6f7}
+.ceo-home-flow .ceo-location-near-you .squeeze-panel {--liquid-accent:#c7d7e1;--liquid-soft:#fff;border-radius:18px}
+.ceo-home-flow .flow-region-links {gap:20px}
+.ceo-home-flow .flow-region-links a {
+  padding:24px 26px;border:1px solid #fff;border-radius:16px;color:#20262c;
+  background:linear-gradient(125deg,#ffffffd9,#e6ecf16b);box-shadow:inset 0 1px 0 #fff,0 8px 24px #31405208;
+  transition:background .3s,box-shadow .3s;
+}
+.ceo-home-flow .flow-region-links a:is(:hover,:focus-visible) {color:#131b23;border-color:#fff;background:#fff;box-shadow:0 8px 24px #31405212}
+
+/* The tour gets a distinct stage without an oversized blank heading area. */
+html[data-site] main#main.ceo-home-flow>.office-tour {
+  background:linear-gradient(130deg,#26323c,#10161b 70%);display:grid;grid-template-columns:1fr auto;gap:24px 40px;
+}
+.ceo-home-flow .office-tour>h2 {align-self:center}
+.ceo-home-flow .office-tour>.office-tour-controls {margin:0;align-self:center;gap:14px}
+.ceo-home-flow .office-tour>.office-tour-controls label {font-size:.75rem;color:#ccd4db}
+.ceo-home-flow .office-tour>.office-tour-controls>a {font-size:.75rem;text-underline-offset:5px}
+.ceo-home-flow .office-tour>iframe {
+  grid-column:1/-1;border:1px solid #ffffff70;border-radius:20px;box-shadow:0 20px 60px #0005,inset 0 1px 0 #fff;
+  max-height:72svh;
+}
+.ceo-home-flow .office-tour>.flow-tour-caption {grid-column:1/-1;margin-top:0}
+
+/* Reading sections have a consistent measure and the original rotating photos. */
+html[data-site] main#main.ceo-home-flow>.ceo-text-and-image {background:#fff}
+.ceo-home-flow .ceo-text-and-image .grid {gap:clamp(36px,6vw,86px);align-items:center}
+html[data-site] main#main.ceo-home-flow .ceo-text-and-image h5 {
+  font-size:clamp(2.1rem,3.7vw,3.8rem);line-height:1.1;letter-spacing:-.035em;
+}
+.ceo-home-flow .company-profile-expanded {border-top:1px solid #26354326;padding-top:20px;margin-top:24px}
+.ceo-home-flow .company-profile-expanded h3 {font-family:var(--ui);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#53616b;margin-bottom:16px}
+.ceo-home-flow .company-profile-expanded p {font-size:.92rem;line-height:1.75;color:#4b555e}
+/* Achievements are the first chapter after the hero, with no blank spacer. */
+html[data-site] main#main.ceo-home-flow>.ceo-trust-by-counter {padding-block:clamp(28px,3.2vw,50px);background:#1b1e1e;color:#fff}
+.ceo-home-flow .ceo-trust-by-counter .container-sm {padding:0;border:0}
+.ceo-home-flow .ceo-trust-by-counter .container-sm>div {display:grid;grid-template-columns:1fr 1.7fr;gap:6%;align-items:center;max-width:none}
+html[data-site] main#main.ceo-home-flow .ceo-trust-by-counter h5 {font:400 clamp(1.2rem,1.7vw,1.65rem)/1.4 var(--display);text-align:left;color:#f2f1ed;margin:0;max-width:30ch}
+.ceo-home-flow .ceo-trust-by-counter .container-sm>div>div {display:grid;grid-template-columns:1fr .85fr 1.6fr;gap:20px}
+.ceo-home-flow .ceo-trust-by-counter .container-sm>div>div>div {min-width:0;margin:0;padding:0}
+.ceo-home-flow .ceo-trust-by-counter .container-sm>div>div>div::after {display:none}
+.ceo-home-flow .ceo-trust-by-counter .container-sm>div>div>div+div {border-left:1px solid #ffffff30;padding-left:20px}
+html[data-site] main#main.ceo-home-flow .ceo-trust-by-counter .counter-number {font-size:clamp(2.1rem,3.9vw,3.8rem);letter-spacing:-.045em;color:#fff}
+html[data-site] main#main.ceo-home-flow .ceo-trust-by-counter .text-eyebrow {font-size:.65rem;letter-spacing:.075em;color:#d1d5d3}
+
+/* The logo strip and testimonial cards form one light chapter. */
+html[data-site] main#main.ceo-home-flow>.ceo-client {padding-top:var(--flow-space);padding-bottom:20px;background:#ebeae5}
+html[data-site] main#main.ceo-home-flow>.stagger-stories {padding-top:24px;background:#ebeae5}
+
+/* A contained, balanced close. Keep enquiries centralized and Work Wise blue. */
+html[data-site] main#main.ceo-home-flow>.flow-next {background:#202524;color:#fff;--flow-from:#ebeae5}
+.ceo-home-flow .flow-next>div {padding:32px;border:1px solid #ffffff4d;border-radius:20px;background:linear-gradient(125deg,#ffffff1f,#ffffff06);backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 #ffffff80,0 8px 28px #0001}
+.ceo-home-flow .flow-next>div+div {padding-left:32px;border-color:#ffffff4d}
+.ceo-home-flow .flow-next h2 {font-size:clamp(2rem,3vw,3rem)}
+.ceo-home-flow .flow-next p:not(.flow-eyebrow) {color:#d1d5d3}
+.ceo-home-flow .flow-next a:not(.flow-wise-link) {color:#fff}
+.ceo-home-flow .flow-next .flow-button:not(.flow-wise-link):is(:hover,:focus-visible) {color:#fff;background:#263642;border-color:#263642}
+html[data-site] body:has(main.ceo-home-flow) footer {background:#111920;color:#e3e9ed}
+body:has(main.ceo-home-flow) footer {--brand:#b7c5cf;--edge-light:#e1e8ed}
+body:has(main.ceo-home-flow) footer .footer-directory :is(h5,h6) {color:#b7c5cf}
+
+@media(max-width:1100px) {
+  html[data-site] main#main.ceo-home-flow>.office-tour {grid-template-columns:1fr}
+  .ceo-home-flow .office-tour>.office-tour-controls {justify-content:space-between}
+  html[data-site] main#main.ceo-home-flow .workspace-card-details {padding:20px 18px}
+}
+@media(max-width:900px) {
+  .ceo-home-flow .company-services article:nth-child(3) {border-left:0;padding-left:0}
+  .ceo-home-flow .company-services article:nth-child(n+3) {border-top:1px solid #ffffff26}
+}
+@media(max-width:700px) {
+  html[data-site] main#main.ceo-home-flow .concept-intro {width:88%;margin-left:6%}
+  html[data-site] main#main.ceo-home-flow .concept-intro h1 {font-size:clamp(2.5rem,min(10vw,8svh),4rem)}
+  html[data-site] main#main.ceo-home-flow .concept-gallery {bottom:24px;left:6%;right:90px;font-size:.7rem;padding:12px 14px;max-width:88%;gap:8px}
+  .ceo-home-flow .concept-gallery a {white-space:normal}
+  html[data-site] main#main.ceo-home-flow .concept-actions {gap:14px;font-size:.8rem}
+  .ceo-home-flow .flow-region-links a {padding:20px}
+  .ceo-home-flow .company-services article {padding:20px 14px}
+  .ceo-home-flow .company-services article h3 {font-size:.85rem}
+  .ceo-home-flow .office-tour>.office-tour-controls {align-items:start;flex-direction:column}
+  .ceo-home-flow .office-tour>.office-tour-controls label {width:100%}
+  .ceo-home-flow .office-tour>iframe {min-height:300px;border-radius:14px}
+  .ceo-home-flow .flow-next>div,.ceo-home-flow .flow-next>div+div {padding:26px}
+  .ceo-home-flow .stagger-ready .stagger-track {--card:min(82vw,400px)}
+}
+@media(prefers-reduced-transparency:reduce) {
+  html[data-site] main#main.ceo-home-flow .workspace-card-details {background:#edf1f4;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-site] main#main.ceo-home-flow .concept-gallery {background:#222f39;backdrop-filter:none;-webkit-backdrop-filter:none}
+  body:has(main.ceo-home-flow) header.workspace-header {--nav-glass:#f4f6f8}
+}
+@supports not (backdrop-filter:blur(1px)) {
+  html[data-site] main#main.ceo-home-flow .workspace-card-details {background:#edf1f4}
+}
+
+/* Refractive architecture: broad panes with very slow movement, never a cursor
+   spotlight. This layer has no effect on layout, hit targets or the globe. */
+.architectural-scene {position:relative;isolation:isolate}
+.architectural-backdrop {position:absolute;inset:0;overflow:clip;z-index:-1;pointer-events:none;border-radius:inherit}
+.architectural-backdrop i {position:absolute;inset:-35%;border:1px solid #ffffff45;border-radius:38%;background:linear-gradient(116deg,transparent 27%,#ffffff42 45%,#ffffff05 52%,transparent 65%);transform:rotate(-24deg);animation:architectural-breathe 24s ease-in-out infinite alternate;animation-play-state:paused}
+.architectural-backdrop i+ i {inset:10% -25% -75%;border-radius:44%;opacity:.5;animation-duration:31s;animation-delay:-11s;background:linear-gradient(130deg,transparent 40%,#808a8a1c 52%,#ffffff4a 59%,transparent 70%)}
+.architectural-scene[data-glass-in-view]>.architectural-backdrop i {animation-play-state:running}
+@keyframes architectural-breathe {from{transform:translate3d(-2%,calc(-2% + var(--glass-depth,0px)),0) rotate(-24deg)}to{transform:translate3d(3%,calc(3% + var(--glass-depth,0px)),0) rotate(-19deg)}}
+.architectural-card {position:relative;isolation:isolate}
+.architectural-reflection {position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:4}
+.architectural-reflection::before {content:"";position:absolute;inset:-40%;background:linear-gradient(112deg,transparent 34%,#fff0 44%,#ffffff4d 49%,#ffffff08 54%,transparent 65%);opacity:0;transform:translateX(var(--glass-reflection-x,0%));transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@property --architectural-beam {syntax:"<angle>";inherits:false;initial-value:0deg}
+.architectural-reflection::after {content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:conic-gradient(from var(--architectural-beam),#ffffff24 0deg,#ffffff24 220deg,#b9c3c7 280deg,#fff 310deg,#ffffff24 350deg);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;animation:architectural-beam 14s linear infinite;animation-play-state:paused;opacity:.7}
+@keyframes architectural-beam {to{--architectural-beam:360deg}}
+.architectural-scene[data-glass-in-view] .architectural-reflection::after {animation-play-state:running}
+@media(hover:hover) and (pointer:fine) {
+  .architectural-card:hover>.architectural-reflection::before {opacity:.55}
+  .architectural-card:hover>.architectural-reflection::after {animation-duration:4s;opacity:1}
+  html[data-site] main#main.ceo-home-flow .ceo-premium-workspace a.group:hover>div:first-child img {scale:1.035}
+}
+.architectural-card:focus-within>.architectural-reflection::after {opacity:1}
+html[data-site="ceosuite"] main .liquid-card {--liquid-accent:#bdc5c6;--liquid-soft:#fff}
+.architectural-card>.liquid-card-surface {display:none!important}
+
+/* Regional country stacks keep their original photos, rotation and copy. The
+   details sit outside the photographs on their own readable glass surface. */
+html[data-site] main.regional-flow .regional-hero {background:#edece7}
+.regional-hero .regional-hero-photos {gap:16px}
+.regional-hero .regional-hero-photos img {border-radius:14px}
+html[data-site] main.regional-flow .regional-city-nav {background:linear-gradient(120deg,#ffffffeb,#e6e8e3bf);border-block:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 4px 20px #30373008;backdrop-filter:blur(20px)}
+.regional-flow .regional-city-nav a {color:#353c3a}
+.regional-flow .regional-city-nav a:is(:hover,:focus-visible) {color:#111;border-color:#727e7a}
+html[data-site] main.regional-flow .regional-country {background:#eeede8;color:#222826;--flow-line:#8c979336}
+html[data-site] main.regional-flow .regional-country:nth-child(even) {background:#202524;color:#f3f3ee;--flow-line:#ffffff36}
+.regional-flow .regional-country::before {height:14px;background:linear-gradient(#20252445,transparent)}
+.regional-flow .regional-country:nth-child(even)::before {background:linear-gradient(#eeede840,transparent)}
+html[data-site] main.regional-flow .country-details.regional-cards {position:relative;padding:clamp(24px,3vw,40px);border:1px solid #ffffffc9;border-radius:22px;background:linear-gradient(135deg,#ffffffb5,#ffffff33);box-shadow:inset 0 1px 0 #fff,0 18px 45px #1e292912;backdrop-filter:blur(22px) saturate(115%);-webkit-backdrop-filter:blur(22px) saturate(115%)}
+html[data-site] main.regional-flow .regional-country:nth-child(even) .country-details {border-color:#ffffff38;background:linear-gradient(125deg,#ffffff1c,#ffffff05);box-shadow:inset 0 1px 0 #ffffff5c,0 18px 45px #0002}
+.regional-flow .country-details .regional-card-copy {position:relative;z-index:1}
+html[data-site] main.regional-flow .country-details article {align-self:center}
+.regional-flow .country-photo {border-radius:22px;box-shadow:0 24px 48px #0003}
+.regional-flow .country-photo.architectural-card {position:absolute}
+.regional-flow .country-stack-controls button {border-color:#88979255;background:linear-gradient(135deg,#ffffff4d,#ffffff0d);box-shadow:inset 0 1px 0 #ffffff70;backdrop-filter:blur(12px)}
+.regional-flow .country-stack-controls .country-pause {border:0;box-shadow:none;background:none}
+.regional-flow .country-stack-dots button[aria-pressed="true"]::after {background:currentColor}
+.regional-flow .regional-amenities li::before {color:inherit;opacity:.6}
+.regional-flow .country-details .regional-card-actions .regional-tour-link {color:inherit}
+.regional-flow .country-details .flow-eyebrow {letter-spacing:.11em;font-weight:600}
+.regional-flow .country-photo-caption {border:1px solid #ffffff59;border-radius:16px;padding:18px;background:linear-gradient(120deg,#ffffff26,#10151538);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff55}
+.regional-flow .country-solitary .country-photo-caption {padding:0;border:0;background:none;backdrop-filter:none;box-shadow:none}
+
+/* No clipped duplicate testimonials. Hidden cards share the grid's first cell
+   so the tallest quote reserves height when paging, without a layout jump. */
+html[data-site] main .ceo-client {background:#ebeae5;color:#232826}
+html[data-site] main .ceo-client img {mix-blend-mode:multiply;background:transparent;border:0;box-shadow:none}
+html[data-site] main .ceo-client .swiper {mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+html[data-site] main :is(.ceo-client,.glass-stories) img {filter:url(#architectural-logo-ink)}
+html[data-site] main .glass-stories {background:#ebeae5;color:#232826;padding:24px max(5%,calc((100% - 1320px)/2)) clamp(48px,6vw,88px);overflow:clip}
+html[data-site] main .glass-stories .stagger-track {display:grid;grid-template-columns:repeat(var(--story-columns,3),minmax(0,1fr));gap:clamp(16px,2.3vw,30px);padding:4px 0 32px;isolation:isolate;align-items:stretch;justify-content:stretch;touch-action:pan-y pinch-zoom}
+html[data-site] main .glass-stories figure {grid-row:1;grid-column:1;min-width:0;min-height:380px;margin:0;padding:clamp(24px,2.5vw,36px);display:flex;flex-direction:column;gap:22px;border:1px solid #ffffffb3;border-radius:22px;clip-path:none;transform:none;visibility:hidden;opacity:0;color:#29312e;background:linear-gradient(125deg,#ffffff9c,#ffffff40 60%,#ffffff6b);box-shadow:inset 0 1px 0 #fff,0 12px 32px #23302c0c;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transition:opacity .5s ease,visibility .5s;cursor:default}
+html[data-site] main .glass-stories figure[data-visible="true"] {visibility:visible;opacity:1}
+html[data-site] main .glass-stories figure[hidden] {display:none}
+html[data-site] main .glass-stories figure::after {display:none}
+html[data-site] main .glass-stories figure>img {width:66px;height:52px;object-fit:contain;object-position:left center;padding:0;background:transparent;border-radius:0;mix-blend-mode:multiply;box-shadow:none}
+html[data-site] main .glass-stories blockquote {font:400 clamp(1.1rem,1.55vw,1.45rem)/1.5 var(--display);color:inherit}
+html[data-site] main .glass-stories figcaption {font-size:.8rem;line-height:1.55;border-top:1px solid #53645c26;padding-top:18px;width:100%}
+html[data-site] main .glass-stories figcaption strong {font-weight:600}
+.glass-stories .stagger-controls[hidden] {display:none}
+.glass-stories .stagger-controls {color:#404943;gap:18px}
+
+/* Expanding photo cards for independent office galleries. Regional country
+   stacks are intentionally separate and never receive these rules. */
+html[data-site] main .office-expanding {background:#eeede8;color:#252d29}
+html[data-site] main .ceo-location-near-you .office-expanding {background:transparent}
+html[data-site] main .office-expanding .squeeze-track {gap:12px;height:clamp(360px,32vw,500px)}
+html[data-site] main .office-expanding .squeeze-panel {flex:1 1 0;min-width:0;border-radius:20px;border:1px solid #ffffff80;box-shadow:inset 0 1px 0 #ffffff80;transition:flex-grow .8s cubic-bezier(.22,.75,.2,1)}
+html[data-site] main .office-expanding .squeeze-panel.expanded {flex-grow:3.5}
+.office-expanding .squeeze-panel[hidden] {display:none!important}
+.office-expanding .squeeze-strip {z-index:1;text-align:left;transition:background .5s}
+.office-expanding .squeeze-strip span {writing-mode:horizontal-tb;transform:none;left:18px;right:18px;bottom:24px;white-space:normal;line-height:1.35;font-size:.9rem;letter-spacing:0}
+.office-expanding .squeeze-panel.expanded .squeeze-strip {bottom:45%;height:55%;background:transparent}
+.office-expanding .squeeze-panel.expanded .squeeze-strip span {opacity:0}
+html[data-site] main .office-expanding .squeeze-caption {z-index:2;left:18px;right:18px;bottom:18px;padding:22px;border:1px solid #ffffff59;border-radius:16px;background:linear-gradient(120deg,#f4f5ed26,#10181585);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 #ffffff4d;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s,transform .55s cubic-bezier(.22,.75,.2,1),visibility .35s}
+html[data-site] main .office-expanding .expanded .squeeze-caption {opacity:1;visibility:visible;transform:translateY(0);transition-delay:.16s}
+.office-expanding .squeeze-caption h3 {font-size:clamp(1.4rem,2.7vw,2.8rem);color:#fff}
+.office-expanding .squeeze-caption>span {font-size:.68rem}
+.office-expanding .squeeze-caption p {font-size:.85rem;line-height:1.5}
+.office-expanding .squeeze-caption a {font-size:.82rem;color:#fff}
+.office-expanding .squeeze-nav button {color:inherit;border-color:#838e8955;background:#ffffff6b;box-shadow:inset 0 1px 0 #fff}
+.office-expanding .squeeze-nav button:is(:hover,:focus-visible) {background:#29322d;color:#fff}
+html[data-site="workwise"] main .office-expanding {background:#e9eff3;color:#214a70}
+
+/* Existing disclosure semantics, keyboard controls and height transitions stay
+   in charge. A reflective liquid well follows their open/closed state. */
+html[data-site] main .glass-disclosure:not(.available-service-button-collpase) {position:relative;isolation:isolate;border:1px solid #9ba9a24d;border-radius:18px;background:linear-gradient(120deg,#ffffffc9,#e7ece75c);box-shadow:inset 0 1px 0 #fff,0 4px 18px #23302c08;color:#29312e;margin-block:12px;padding:0 clamp(18px,2vw,28px);transition:background .45s,box-shadow .45s,border-color .45s}
+html[data-site] main .glass-disclosure:is(.active,.is-open,[open]):not(.available-service-button-collpase) {background:linear-gradient(120deg,#ffffffeb,#e1e8e3a6);border-color:#ffffffdb;box-shadow:inset 0 1px 0 #fff,0 12px 32px #23302c14}
+html[data-site] main .glass-disclosure :is(.faq-question,.postition-title) {color:inherit;background:none;border:0;padding:22px 0;margin:0;font:550 clamp(.95rem,1.3vw,1.1rem)/1.5 var(--ui)}
+html[data-site] main .glass-disclosure :is(.faq-question,.postition-title)>.disclosure-button {padding:0;background:none;color:inherit;min-height:28px}
+html[data-site] main .glass-disclosure .faq-question {position:relative;padding-right:48px}
+html[data-site] main .glass-disclosure .faq-question::before {content:"";position:absolute;right:0;top:50%;width:32px;height:32px;border:1px solid #ffffffdb;border-radius:50%;background:linear-gradient(145deg,#ffffffc9,#aebcb624);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px #23302c17,0 3px 8px #23302c0d;transform:translateY(-50%);transition:height .42s,border-radius .42s,box-shadow .42s;pointer-events:none}
+html[data-site] main .glass-disclosure.active .faq-question::before {height:38px;border-radius:14px;box-shadow:inset 0 1px 0 #fff,inset 0 -4px 8px #23302c14,0 3px 8px #23302c0d}
+html[data-site] main .glass-disclosure .faq-question::after {top:50%;right:10px;width:12px;height:12px;line-height:12px;transform:translateY(-50%);pointer-events:none}
+html[data-site] main .glass-disclosure .disclosure-clip>:is(.faq-answer,.position-content) {background:none;color:#4a554e;border:0;padding-top:0;padding-bottom:24px;font-size:.94rem;line-height:1.75}
+html[data-site] main .glass-disclosure .disclosure-track {border:0}
+html[data-site] main .glass-disclosure>summary {color:inherit;padding:18px 0;font-weight:550;background:none}
+html[data-site] main .glass-disclosure>summary~* {color:inherit}
+html[data-site] main .glass-disclosure .accordion__trigger {padding:20px 0;color:inherit;background:transparent}
+html[data-site] main .glass-disclosure .accordion__panel {color:#4a554e}
+html[data-site] main .available-service-button-collpase.glass-disclosure .button-collpase {background:linear-gradient(120deg,#ffffffb3,#e7ece780);border:1px solid #ffffffbd;box-shadow:inset 0 1px 0 #fff;backdrop-filter:blur(16px);border-radius:16px;color:#29312e}
+html[data-site] main .glass-disclosure .available-service-button-collpase-content {background:linear-gradient(120deg,#ffffffeb,#e7ece7e6);backdrop-filter:blur(22px);border:1px solid #fff;border-radius:0 0 16px 16px;box-shadow:0 16px 30px #23302c18;color:#29312e}
+/* Office Services uses a tabbed disclosure, not an accordion. Keep its original
+   selection behaviour and apply the same reflective well to the selected tab. */
+html[data-site] main .ceo-office-banner-with-tabs {background:#eeede8}
+html[data-site] main .office-service-tabs {border:1px solid #ffffffc2;border-radius:18px;background:linear-gradient(120deg,#ffffff70,#ffffff26);color:#29312e;box-shadow:inset 0 1px 0 #fff;backdrop-filter:blur(18px);transition:background .45s,box-shadow .45s,color .45s}
+html[data-site] main .office-service-tabs.active {background:linear-gradient(135deg,#313b36e6,#151d18d9);color:#fff;border-color:#ffffff80;box-shadow:inset 0 1px 0 #ffffffa6,0 10px 24px #23302c20}
+html[data-site] main .office-service-tabs:is(:hover,:focus-visible) {box-shadow:inset 0 1px 0 #fff,0 7px 20px #23302c20}
+@media(prefers-reduced-motion:no-preference) {
+  main .glass-disclosure>.disclosure-track {transition-duration:420ms;transition-timing-function:cubic-bezier(.25,.7,.25,1)}
+}
+
+/* Keep the Locations chevron inside its glass hit target. */
+header.workspace-header .regional-menu-item>button.glass-button-wrap {gap:0}
+header.workspace-header .regional-menu-item>button.glass-button-wrap::after {display:none}
+.regional-menu-item>button.glass-button-wrap .glass-button-text {display:flex;align-items:center;gap:9px}
+.regional-menu-item>button.glass-button-wrap .glass-button-text::before {content:"";order:2;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
+
+@media(max-width:900px) {
+ .ceo-home-flow .ceo-trust-by-counter .container-sm>div {grid-template-columns:1fr;gap:24px}
+ html[data-site] main#main.ceo-home-flow .ceo-trust-by-counter h5 {text-align:center;max-width:40ch;margin-inline:auto}
+ .regional-flow .country-presentation {gap:16px}
+}
+@media(max-width:699px) {
+ html[data-site] main .office-expanding .squeeze-track {flex-direction:column;height:520px;gap:10px}
+ html[data-site] main .office-expanding .squeeze-panel {flex:0 0 64px;min-height:0;transition:flex-basis .75s cubic-bezier(.22,.75,.2,1);border-radius:16px}
+ html[data-site] main .office-expanding .squeeze-panel.expanded {flex:1 0 0}
+ .office-expanding .squeeze-strip span {bottom:20px;left:20px;right:20px;font-size:.85rem}
+ html[data-site] main .office-expanding .squeeze-caption {left:12px;right:12px;bottom:12px;padding:18px;border-radius:12px}
+ .office-expanding .squeeze-caption h3 {font-size:1.75rem}
+ .office-expanding .squeeze-heading {align-items:center}
+ .office-expanding .squeeze-count {display:inline;font-size:.67rem}
+ html[data-site] main .office-expanding .squeeze-heading h2 {font-size:1.65rem}
+ html[data-site] main .ceo-location-near-you .squeeze-heading h2 {font-size:.8rem}
+ html[data-site] main .glass-stories figure {min-height:340px;padding:26px}
+ html[data-site] main .glass-stories blockquote {font-size:1.2rem}
+ html[data-site] main.regional-flow .country-details.regional-cards {padding:24px 22px;border-radius:18px}
+ .regional-flow .country-photo-caption {padding:14px;border-radius:12px}
+ .regional-flow .country-photo-caption p {font-size:1.15rem}
+ .ceo-home-flow .ceo-trust-by-counter .container-sm>div>div {gap:10px;grid-template-columns:1fr .75fr 1.6fr}
+ .ceo-home-flow .ceo-trust-by-counter .container-sm>div>div>div+div {padding-left:10px}
+ html[data-site] main#main.ceo-home-flow .ceo-trust-by-counter .counter-number {font-size:clamp(1.7rem,7vw,2.4rem)}
+ html[data-site] main#main.ceo-home-flow .ceo-trust-by-counter .text-eyebrow {font-size:.55rem;letter-spacing:.01em}
+}
+@media(prefers-reduced-motion:reduce) {
+ .architectural-backdrop i,.architectural-reflection::after {animation:none!important}
+ .architectural-reflection::before {display:none}
+ html[data-site] main .glass-disclosure .faq-question::before {transition:none}
+ html[data-site] main :is(.glass-stories figure,.office-expanding .squeeze-panel,.office-expanding .squeeze-caption,.glass-disclosure) {transition:none!important}
+}
+@media(prefers-reduced-transparency:reduce) {
+ html[data-site] main :is(.glass-stories figure,.glass-disclosure),html[data-site] main.regional-flow .country-details.regional-cards {background:#f1f2ee;backdrop-filter:none;color:#29312e}
+ html[data-site] main.regional-flow .regional-country:nth-child(even) .country-details {background:#343c38;color:#fff}
+ .architectural-backdrop {display:none}
+}
+@media(forced-colors:active) {
+ .architectural-backdrop,.architectural-reflection {display:none}
+ html[data-site] main :is(.glass-stories figure,.glass-disclosure,.country-details) {border:1px solid CanvasText;box-shadow:none}
+}
+/* Client marks remain beside the section heading, on one optical glass ribbon. */
+.client-glass-ribbon {position:relative;overflow:hidden;min-width:0;width:100%;border-block:1px solid #ffffffb0;border-radius:18px;background:linear-gradient(115deg,#ffffff66,#ffffff12 45%,#ffffff75);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff80;backdrop-filter:blur(18px);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.client-logo-track {display:flex;width:max-content;animation:client-logo-drift 32s linear infinite}
+.client-logo-group {display:flex;flex:none;align-items:center}
+.client-logo-cell {display:flex;align-items:center;justify-content:center;width:140px;height:104px;padding:12px 20px}
+html[data-site] main .client-logo-cell img {width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
+.client-glass-ribbon:is(:hover,:focus-within) .client-logo-track {animation-play-state:paused}
+@keyframes client-logo-drift {to{transform:translateX(-33.333333%)}}
+/* Inverted perspective: one readable front card and two receding neighbours. */
+html[data-site] main .perspective-stories .stagger-track {display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;perspective:1400px;padding:24px 0 40px;gap:0;overflow:visible}
+html[data-site] main .perspective-stories figure {width:44%;max-width:510px;grid-column:1;grid-row:1;transform-origin:center;backface-visibility:hidden;transition:transform .8s cubic-bezier(.22,.75,.2,1),opacity .65s,visibility .65s;transform:translateX(0) scale(.78);opacity:0;z-index:0;min-height:420px;background:linear-gradient(125deg,#fffffff0,#ffffff75 60%,#ffffffc2)}
+html[data-site] main .perspective-stories figure[data-side="0"] {transform:translateX(0) rotateY(0);opacity:1;z-index:3;box-shadow:inset 0 1px 0 #fff,0 22px 48px #23302c1c}
+html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-83%) rotateY(-20deg) scale(.84);opacity:.68;z-index:1;cursor:pointer}
+html[data-site] main .perspective-stories figure[data-side="1"] {transform:translateX(83%) rotateY(20deg) scale(.84);opacity:.68;z-index:1;cursor:pointer}
+html[data-site] main .perspective-stories figure[data-side="2"] {visibility:hidden;pointer-events:none}
+/* Old flow hover rules changed arrows to white on an equally white surface. */
+html[data-site] main .stagger-controls button:is(button,:hover,:focus-visible,:active),
+html[data-site] main .stagger-controls button .glass-button-text,
+html[data-site] main .stagger-controls button .flow-arrow {--foreground:#202623;color:#202623!important;-webkit-text-fill-color:#202623!important;opacity:1!important}
+@media(max-width:699px) {
+ html[data-site] main .perspective-stories figure {width:86%;max-width:none;min-height:390px;padding:24px}
+ html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-94%) rotateY(-16deg) scale(.86)}
+ html[data-site] main .perspective-stories figure[data-side="1"] {transform:translateX(94%) rotateY(16deg) scale(.86)}
+ .client-logo-cell {width:110px;height:88px;padding:12px 16px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .client-logo-track {animation:none}
+ .client-glass-ribbon {overflow-x:auto;mask-image:none}
+ .client-logo-group[aria-hidden] {display:none}
+ html[data-site] main .perspective-stories figure {transition:none}
+}
+/* Atmospheric glass chapters: neutral adaptations of beams, aurora and radial
+   backgrounds. Two painted layers, animated only with compositor transforms. */
+[data-ambient] {--ambient-ink:100,115,126;--ambient-light:255,255,255}
+html[data-site="workwise"] [data-ambient] {--ambient-ink:67,111,149}
+[data-ambient][data-ambient-tone="dark"] {--ambient-ink:198,210,217}
+[data-ambient]>.architectural-backdrop {mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+[data-ambient]>.architectural-backdrop i {inset:-15%;border:0;border-radius:0;opacity:1;transform:none;animation:ambient-drift 28s ease-in-out infinite alternate;animation-play-state:paused;background:none}
+[data-ambient]>.architectural-backdrop i+i {animation-duration:37s;animation-delay:-13s;opacity:.65}
+[data-ambient="beams"]>.architectural-backdrop i {
+ background:linear-gradient(116deg,transparent 12%,rgba(var(--ambient-ink),.12) 22%,rgba(var(--ambient-light),.18) 26%,transparent 36%,transparent 58%,rgba(var(--ambient-ink),.1) 67%,transparent 78%);
+}
+[data-ambient="beams"]>.architectural-backdrop i+i {
+ background:linear-gradient(116deg,transparent 35%,rgba(var(--ambient-light),.32) 45%,rgba(var(--ambient-ink),.06) 46%,transparent 60%);
+}
+[data-ambient="waves"]>.architectural-backdrop i {
+ inset:-35% -15%;border-radius:50%;border:1px solid rgba(var(--ambient-ink),.12);
+ background:radial-gradient(ellipse at 12% 55%,rgba(var(--ambient-ink),.16),transparent 52%),linear-gradient(155deg,transparent 35%,rgba(var(--ambient-light),.26) 55%,transparent 72%);
+ animation-name:ambient-wave;
+}
+[data-ambient="waves"]>.architectural-backdrop i+i {
+ inset:35% -30% -60%;border-radius:48%;border:1px solid rgba(var(--ambient-ink),.15);
+ background:linear-gradient(155deg,rgba(var(--ambient-ink),.09),transparent 55%);
+}
+[data-ambient="grid"]>.architectural-backdrop i {
+ background:linear-gradient(rgba(var(--ambient-ink),.075) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--ambient-ink),.075) 1px,transparent 1px);
+ background-size:88px 88px;mask-image:radial-gradient(ellipse at 85% 65%,#000,transparent 65%);
+ animation-duration:42s;
+}
+[data-ambient="grid"]>.architectural-backdrop i+i {
+ background:radial-gradient(ellipse at 85% 50%,rgba(var(--ambient-ink),.16),transparent 58%);mask-image:none;
+}
+[data-ambient][data-glass-in-view]>.architectural-backdrop i {animation-play-state:running}
+@keyframes ambient-drift {from{transform:translate3d(-3%,-2%,0) scale(1.02)}to{transform:translate3d(4%,3%,0) scale(1.06)}}
+@keyframes ambient-wave {from{transform:translate3d(-2%,-3%,0) rotate(-8deg)}to{transform:translate3d(3%,4%,0) rotate(3deg)}}
+html[data-ambient-paused] [data-ambient]>.architectural-backdrop i {animation-play-state:paused!important}
+@media(max-width:699px) {
+ [data-ambient]>.architectural-backdrop i+i {display:none}
+ [data-ambient="grid"]>.architectural-backdrop i {background-size:64px 64px}
+}
+@media(prefers-reduced-motion:reduce) {
+ [data-ambient]>.architectural-backdrop i {animation:none!important;transform:none!important}
+}
+@media(prefers-reduced-transparency:reduce), (forced-colors:active) {
+ [data-ambient]>.architectural-backdrop {display:none}
+}

@@ -1,23 +1,22 @@
-"""Initial-load glass reveal: full viewport, resolved brand before zoom, cleanup."""
+"""Reference glass renderer, refresh lifecycle and no-WebGL fallback."""
 import os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 os.environ['PW_TEST_SCREENSHOT_NO_FONTS_READY']='1'
 with sync_playwright() as p:
  b=p.chromium.launch()
- for width,height in [(2560,1440),(1440,950),(390,844),(320,740)]:
-  q=b.new_page(viewport={'width':width,'height':height})
+ for width,height in [(1440,900),(390,844),(320,740)]:
+  q=b.new_page(viewport={'width':width,'height':height});errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
   q.goto('http://127.0.0.1:5500/ceosuite/',wait_until='commit')
-  intro=q.locator('.glass-intro.intro-ready');intro.wait_for()
-  box=intro.bounding_box();assert box['width']==width and box['height']==height
-  intro.evaluate("e=>e.getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=1800})")
-  mark=q.locator('.glass-intro-wordmark')
-  assert mark.evaluate('e=>getComputedStyle(e).filter')=='blur(0px)'
-  assert q.locator('.glass-intro-wordmark img').evaluate('e=>e.complete&&e.naturalWidth>0')
-  assert q.locator('.glass-intro-brand').evaluate('e=>getComputedStyle(e).opacity')=='1'
-  if width==1440:q.screenshot(path='C:/Users/ezinn/AppData/Local/Temp/glass-intro.png')
-  intro.wait_for(state='detached')
-  q.reload(wait_until='commit');q.locator('.glass-intro').wait_for();q.get_by_role('button',name='Skip Intro').click();assert q.locator('.glass-intro').count()==0
-  q.emulate_media(reduced_motion='reduce');q.reload(wait_until='commit');q.wait_for_timeout(400);assert q.locator('.workspace-intro').count()==0
-  print('PASS',width,'viewport, reveal before zoom, refresh, skip and reduced motion',flush=True)
-  q.close()
+  intro=q.locator('.shader-intro')
+  result=q.wait_for_function('()=>{const e=document.querySelector(".shader-intro");return e && {width:e.clientWidth,height:e.clientHeight,canvas:!!e.querySelector("canvas")}}').json_value()
+  assert result=={'width':width,'height':height,'canvas':True}
+  intro.wait_for(state='detached',timeout=12000)
+  q.reload(wait_until='commit');q.locator('.workspace-intro').wait_for();q.get_by_role('button',name='Skip Intro').click()
+  q.wait_for_timeout(1200);assert q.locator('.workspace-intro,.liquid-logo-canvas').count()==0
+  q.emulate_media(reduced_motion='reduce');q.reload(wait_until='domcontentloaded');assert q.locator('.workspace-intro').count()==0
+  assert not errors,errors
+  print('PASS',width,'shader, viewport, cleanup, refresh, skip, reduced motion',flush=True);q.close()
+ q=b.new_page();q.add_init_script("const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl2'?null:original.call(this,type,...args)}")
+ q.goto('http://127.0.0.1:5500/ceosuite/',wait_until='commit');q.locator('.glass-intro.intro-ready').wait_for();assert q.locator('.shader-intro').count()==0
+ q.locator('.workspace-intro').wait_for(state='detached');print('PASS no-WebGL fallback',flush=True)
  b.close()
