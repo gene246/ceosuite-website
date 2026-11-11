@@ -11,7 +11,9 @@ def check(page, brand, mobile):
     page.keyboard.press("Escape")
     atlas = page.locator(".office-atlas")
     choices = atlas.locator(".atlas-choices button")
-    expect(choices).to_have_count(12 if brand == "ceosuite" else 3)
+    expect(choices).to_have_count(13 if brand == "ceosuite" else 3)
+    if brand == "ceosuite":
+        expect(atlas.locator("#atlas-value")).to_have_text("All")
     pins = atlas.locator(".atlas-pin")
     expect(pins).to_have_count(12 if brand == "ceosuite" else 1)
     atlas.locator(".atlas-map").scroll_into_view_if_needed()
@@ -46,6 +48,8 @@ def check(page, brand, mobile):
     page.emulate_media(reduced_motion="reduce")
     destinations = set()
     for choice in choices.all():
+        if brand == "ceosuite" and choice.text_content() == "All":
+            continue
         atlas.locator("summary").click()
         choice.tap() if mobile else choice.click()
         city = choice.text_content()
@@ -57,6 +61,11 @@ def check(page, brand, mobile):
             assert page.request.get(href).ok, href
             destinations.add(href)
     assert len(destinations) == (25 if brand == "ceosuite" else 2)
+    if brand == "ceosuite":
+        atlas.locator("summary").click()
+        atlas.get_by_role("button",name="All",exact=True).click()
+        expect(atlas.locator("#atlas-value")).to_have_text("All")
+        expect(atlas.locator(".atlas-list")).to_be_hidden()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
 
 

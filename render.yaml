@@ -1,0 +1,22 @@
+# One static site serves both brands and their shared assets.
+services:
+  - type: web
+    name: ceosuite-website
+    runtime: static
+    branch: main
+    buildCommand: npm run build
+    staticPublishPath: ./dist
+    routes:
+      # Compatibility with the original English landing-page URLs.
+      - type: redirect
+        source: /en-sg
+        destination: /ceosuite/
+      - type: redirect
+        source: /en-sg/
+        destination: /ceosuite/
+      - type: redirect
+        source: /workwise/en-hk
+        destination: /workwise/
+      - type: redirect
+        source: /workwise/en-hk/
+        destination: /workwise/

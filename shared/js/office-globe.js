@@ -76,12 +76,14 @@ export function mountGlobe(after, brand, base) {
   let selected, selectedOffice, frame, last, visible = false;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const pins = [], buttons = [];
+  const allCities = wise ? null : document.createElement('button');
   const coordinates = places.map(c=>vector(c.lon,c.lat));
   function select(i,turn,officeIndex=-1) {
     const city = places[i];
     if (turn) angle = city.lon*rad;
     if (selected !== i || selectedOffice !== officeIndex) {
       selectedOffice = officeIndex;
+      allCities?.setAttribute('aria-pressed','false');
       const offices = officeIndex<0 ? city.offices : [city.offices[officeIndex]];
       section.querySelector('#atlas-value').textContent = wise ? (officeIndex<0 ? 'All Hong Kong offices' : offices[0].name) : city.name;
       selected = i;
@@ -131,12 +133,30 @@ export function mountGlobe(after, brand, base) {
       section.dataset.phase = phase;
     }
   }
-  back.onclick = ()=>{
+  function overview() {
     sequence++;
     delete section.dataset.phase;
+    if (allCities) {
+      selected = undefined;
+      section.querySelector('#atlas-value').textContent = 'All';
+      allCities.setAttribute('aria-pressed','true');
+      buttons.forEach(button=>button.setAttribute('aria-pressed','false'));
+      pins.forEach(pin=>pin.classList.remove('selected'));
+    }
     inspect(null);
+    draw();
+  }
+  back.onclick = ()=>{
+    overview();
+    filter.open = false;
     filter.querySelector('summary').focus({preventScroll:true});
   };
+  if (allCities) {
+    allCities.type = 'button';
+    allCities.textContent = 'All';
+    allCities.onclick = back.onclick;
+    choices.append(allCities);
+  }
   places.forEach((city,i)=>{
     const options = wise ? ['All Hong Kong offices',...city.offices.map(o=>o.name)] : [city.name];
     options.forEach((name,j)=>{
@@ -158,12 +178,18 @@ export function mountGlobe(after, brand, base) {
     pin.tabIndex = -1; // The city buttons provide the same choices in a stable keyboard order.
     pin.setAttribute('aria-label',city.name+' office details');
     const label = document.createElement('span');
-    label.textContent = city.name;
-    const detail = document.createElement('small');
-    detail.textContent = city.offices[0].name + (city.offices.length>1 ? ' · +'+(city.offices.length-1)+' more' : '');
+    label.className = 'atlas-tooltip';
+    const heading = document.createElement('strong');
+    heading.textContent = city.name;
+    const count = document.createElement('small');
+    count.textContent = city.offices.length+' '+(city.offices.length===1 ? 'office' : 'offices');
+    const office = city.offices[0];
+    const detail = document.createElement('b');
+    detail.textContent = office.name;
     const address = document.createElement('small');
-    address.textContent = city.offices[0].address;
-    label.append(detail,address);
+    const prefix = office.name+',';
+    address.textContent = office.address.startsWith(prefix) ? office.address.slice(prefix.length).trim() : office.address;
+    label.append(heading,count,detail,address);
     pin.append(label);
     pin.className = 'atlas-pin';
     pin.onpointerenter = e=>{if(e.pointerType==='mouse') inspect(i);};
@@ -230,18 +256,29 @@ export function mountGlobe(after, brand, base) {
     pins.forEach((pin,i)=>{
       const [x,y,z]=project(coordinates[i]);
       pin.hidden=z<=0 || y>.5;
-      if (i===inspected) {
-        pin.style.setProperty('--tip-offset',Math.max(6-x*size,Math.min(-94,size-x*size-196))+'px');
-        pin.classList.toggle('tip-below',y*size<125);
-      }
       pin.style.left=(x*100)+'%';pin.style.top=(y*200)+'%';
+      if (i===inspected) {
+        const tip = pin.firstElementChild;
+        const point = pin.getBoundingClientRect(), bounds = stage.getBoundingClientRect();
+        const left = Math.max(bounds.left+8,Math.min(point.left+(point.width-tip.offsetWidth)/2,bounds.right-tip.offsetWidth-8));
+        pin.style.setProperty('--tip-offset',(left-point.left-pin.clientLeft)+'px');
+        const above = point.top-8-tip.offsetHeight;
+        const top = above>=bounds.top+8 ? above : Math.min(point.bottom+8,bounds.bottom-8-tip.offsetHeight);
+        pin.style.setProperty('--tip-top',(Math.max(bounds.top+8,top)-point.top-pin.clientTop)+'px');
+      }
     });
   }
   function inspect(i) {
     if (section.dataset.phase) return;
     inspected = i;
     pins.forEach((pin,j)=>pin.classList.toggle('inspected',i===j));
-    if (i!==null) select(i,false);
+    if (i!==null) {
+      if (wise) select(i,false);
+      else {
+        preview.querySelector('h3').textContent = places[i].name;
+        draw();
+      }
+    }
     sync();
   }
   const active = ()=>!section.dataset.phase && visible && !document.hidden && !window.frameElement?.inert && !motion.matches && inspected===null;
@@ -275,6 +312,7 @@ export function mountGlobe(after, brand, base) {
   viewport.observe(top);
   const resize=new ResizeObserver(draw);
   resize.observe(map);
-  select(0,false);
+  if (wise) select(0,false);
+  else overview();
   return ()=>{events.abort();cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
 }

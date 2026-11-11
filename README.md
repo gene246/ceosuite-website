@@ -47,6 +47,45 @@ With Live Server running on port 5500, `python scripts/compare-design.py live` t
 - `npm run build:mirror`: export the recovered frontend to `dist-reference/`, with a source chooser. Serve at a host root and retain its `/mirror/` namespace. No `.env`, scraper, raw responses, or rebuild files are copied. Rewritten HTML also carries the reference form/connect CSP so that policy survives a plain static export.
 - `npm run check` validates local references. `npm run build` packages both editable sites and their shared assets into `dist/`. Serve this folder at the host root.
 
+## Deploy to Render
+
+Create one **Static Site** for this repository, or use **New → Blueprint** to load
+the root `render.yaml`. Both brands are published together.
+
+| Render setting | Value |
+| --- | --- |
+| Branch | `main` |
+| Root Directory | Leave blank (repository root) |
+| Build Command | `npm run build` |
+| Publish Directory | `dist` |
+
+No start command or dependency installation is needed. The build creates
+`dist/index.html`, `dist/ceosuite/`, `dist/workwise/` and `dist/shared/`.
+Do not publish the repository root or `dist-reference`: these are not the production rebuild.
+Do not add a catch-all `/* → /index.html` rewrite: the site has real HTML pages.
+
+The root URL opens CEO SUITE at `/ceosuite/`; Work Wise stays at `/workwise/` on
+the same hostname. These are **paths**, not separate subdomains. The Blueprint
+also redirects the original English landing paths `/en-sg/` and `/workwise/en-hk/`
+to these rebuilt homepages. This does not migrate every original WordPress URL.
+When configuring a Static Site manually, add those four redirect entries from
+`render.yaml` under Redirects/Rewrites if the old landing URLs are needed.
+
+For a custom hostname such as `prelive.your-domain.com`, add it under the same
+service's **Settings → Custom Domains**, then apply the DNS records Render supplies.
+Both brands use that hostname; there is no second Work Wise service to create.
+Changing the client's existing production DNS is a separate deployment decision.
+
+Public contact defaults come from `.env.example`. Optional Render environment
+variables `CEOSUITE_WHATSAPP_NUMBER`, `CEOSUITE_CONTACT_EMAIL`,
+`WORKWISE_WHATSAPP_NUMBER`, and `WORKWISE_CONTACT_EMAIL` override them at build time.
+Rebuild after changing them. These four values are public browser configuration;
+secrets and the local `.env` file are not published.
+
+Commit and push the intended source changes before deploying from GitHub. `dist/`
+is ignored because Render builds it. Validate locally with `npm run build`,
+`node --test scripts/deploy.test.mjs` and `npm run check`.
+
 ## Limits and reports
 
 Scraping recovers browser-delivered HTML, CSS, JavaScript, fonts, and media. It cannot recover original WordPress PHP, theme/plugin source, the database, or CMS access. Compiled browser bundles remain compiled. Booking availability, form delivery, newsletter signup, accounts/payments, server-backed search/filtering, and chatbot services need their own implementation or authorized backend access. Third-party tours, videos, maps, and other embeds may still need internet access. Do not submit customer data through the reference copy.

@@ -131,6 +131,17 @@
   const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  import('./title-lens.js');
+  let stopStars;
+  async function setupPricingStars() {
+    stopStars?.();
+    const canvas = document.querySelector('.ceo-home .pricing-stars');
+    if (!canvas) return;
+    const {mountPricingStars} = await import('./pricing-stars.js');
+    if (canvas.isConnected) stopStars = mountPricingStars(canvas);
+  }
+  setupPricingStars();
+  window.addEventListener('brand:visit',setupPricingStars);
   const motionEase = 'cubic-bezier(.23,1,.32,1)';
   const detailAnimations = new Map();
   document.addEventListener('click',event=>{
@@ -272,22 +283,6 @@
   setupDisclosures();
   window.addEventListener('brand:visit',setupDisclosures);
 
-  document.addEventListener('click',event=>{
-    const link = event.target.closest('.tour-photographs a');
-    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const tour = link.closest('.office-tour');
-    const picker = tour.querySelector('[data-tour-office]');
-    const option = [...picker.options].find(o=>new URL(o.value).searchParams.get('m') === link.dataset.walkthrough);
-    if (!option) return;
-    event.preventDefault();
-    if (!option.selected) {
-      picker.value = option.value;
-      picker.dispatchEvent(new Event('change',{bubbles:true}));
-    }
-    const frame = tour.querySelector('iframe');
-    frame.focus({preventScroll:true});
-    frame.scrollIntoView({block:'center',behavior:reducedMotion.matches?'instant':'smooth'});
-  });
   document.addEventListener('change',event=>{
     if (!event.target.matches('[data-tour-office]')) return;
     const choice = event.target.selectedOptions[0];
@@ -795,7 +790,7 @@
       }
     },{threshold:.5});
 
-    function rollPrice(price) {
+    function rollPrice(price, arrivalDelay = 0) {
       const reels = document.createElement('span');
       reels.className = 'price-reels';
       reels.setAttribute('aria-hidden','true');
@@ -811,7 +806,7 @@
         strip.textContent = Array.from({length:7},(_,i)=>(Number(character)+4+i)%10).join('\n');
         const animation = strip.animate(
           [{transform:'translateY(0)'},{transform:'translateY(calc(-100% + 1.15em))'}],
-          {id:'workspace-price-roll',duration:620,delay:animations.length*60,easing:motionEase,fill:'both'}
+          {id:'workspace-price-roll',duration:620,delay:arrivalDelay+animations.length*60,easing:motionEase,fill:'both'}
         );
         running.add(animation);
         animations.push(animation);
@@ -832,7 +827,7 @@
         const target = entry.target;
         const slide = target.matches('.ceo-premium-workspace .swiper-slide');
         const premium = slide || target.matches(wiseCard) || target.matches('.plan-grid > article');
-        if (premium && entry.intersectionRatio < .12) continue;
+        if (premium && entry.intersectionRatio < (slide ? .35 : .12)) continue;
         const el = slide ? target.querySelector(':scope > a.group') : target;
         reveal.unobserve(target);
         if (!el) continue;
@@ -845,18 +840,24 @@
         if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement)) continue;
         const panel = el.hasAttribute('data-workspace-panel');
         const index = panel ? Array.prototype.indexOf.call(target.parentElement.children,target) : 0;
+        const delay = slide ? (index===1 || index===2 ? 70 : 0) : Math.min(index,3)*70;
+        const price = slide && el.querySelector('.workspace-price');
+        if (price && !seen.has(price)) {
+          seen.add(price);
+          rollPrice(price,delay+160);
+        }
         const frames = premium
           ? [{opacity:.08,transform:'var(--card-arrival)'},{opacity:1,transform:'none'}]
           : panel
           ? [{opacity:.38,translate:'0 32px',scale:'.968',rotate:index%2 ? '.7deg' : '-.7deg'},
              {opacity:1,translate:'0 0',scale:'1',rotate:'0deg'}]
           : [{opacity:.62,translate:'0 9px'},{opacity:1,translate:'0 0'}];
-        const animation = el.animate(frames,{duration:premium ? 820 : panel ? 680 : 420,delay:Math.min(index,3)*70,easing:motionEase,fill:'backwards'});
+        const animation = el.animate(frames,{duration:premium ? 820 : panel ? 680 : 420,delay,easing:motionEase,fill:'backwards'});
         animation.id = panel ? 'workspace-card' : 'workspace-reveal';
         running.add(animation);
         animation.finished.then(()=>running.delete(animation),()=>running.delete(animation));
       }
-    },{threshold:[.08,.12]});
+    },{threshold:[.08,.12,.35]});
     function observeCard(el) {
       el.setAttribute('data-workspace-panel','');
       if (seen.has(el)) return;
@@ -942,7 +943,7 @@
       syncTextMotion();
       main?.querySelectorAll(cards).forEach(observeCard);
       main?.querySelectorAll('.workspace-price').forEach(price=>{
-        if (!seen.has(price)) priceObserver.observe(price);
+        if (!seen.has(price) && !price.closest(premiumCard)) priceObserver.observe(price);
       });
       for (const image of document.querySelectorAll(photos)) {
         if (image.closest(excluded) || image.closest('.interior-hero,.concept-contact-banner,.ceo-location-banner,.wise-common-banner,.ceo-service-text-and-image:first-child')) continue;

@@ -35,10 +35,8 @@ def check(page, mobile):
     assert len({height for height, _, _ in layout}) == 1
     assert [count for _, count, _ in layout] == [5, 5, 4, 4]
     assert all(fits for _, _, fits in layout)
-    assert cards.first.evaluate("""e=>{
-        const start=new DOMMatrix(getComputedStyle(e).transform);
-        return start.m42 >= 56 && start.a < 1;
-    }""")
+    offsets = cards.evaluate_all("cards=>cards.map(c=>new DOMMatrix(getComputedStyle(c).transform).m41)")
+    assert all(x < 0 for x in offsets[:2]) and all(x > 0 for x in offsets[2:]), offsets
     widths = prices.evaluate_all("es=>es.map(e=>e.offsetWidth)")
     assert page.evaluate("rolls.length") == 0
     for index, amount in enumerate(PRICES):
@@ -61,6 +59,7 @@ def check(page, mobile):
     card = page.locator(".ceo-premium-workspace a.group").last
     if not mobile:
         card.hover()
+        expect(card.locator("h6")).to_have_css("color", "rgb(163, 16, 36)")
         page.wait_for_function("shines===1")
         page.wait_for_function("""!document.getAnimations().some(a=>a.animationName==='workspace-price-shine' && a.playState==='running')""")
         assert page.evaluate("shines") == 1

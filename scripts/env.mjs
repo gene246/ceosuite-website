@@ -48,7 +48,9 @@ const cleanEmail = v => (v || '').trim();
 export function buildEnvScript() {
   const defaults = parseEnv(fs.readFileSync(path.join(ROOT, '.env.example'), 'utf8'));
   const overrides = fs.existsSync(ENV_FILE) ? parseEnv(fs.readFileSync(ENV_FILE, 'utf8')) : {};
-  const env = { ...defaults, ...overrides };
+  // Hosting dashboard settings override local defaults at build time.
+  // Only the four public contact destinations below are emitted to the browser.
+  const env = { ...defaults, ...overrides, ...process.env };
   const config = {
     ceosuite: {
       whatsapp: cleanNumber(env.CEOSUITE_WHATSAPP_NUMBER),
