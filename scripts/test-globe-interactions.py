@@ -3,7 +3,7 @@ with sync_playwright() as p:
  b=p.chromium.launch()
  for brand in ['ceosuite','workwise']:
   page=b.new_page(viewport={'width':1440,'height':1000})
-  page.goto('http://127.0.0.1:5500/'+brand+'/',wait_until='domcontentloaded');page.keyboard.press('Escape')
+  page.goto('http://127.0.0.1:5500/'+brand+('/east-asia.html' if brand=='ceosuite' else '/'),wait_until='domcontentloaded');page.keyboard.press('Escape')
   globe=page.locator('.atlas-map');globe.scroll_into_view_if_needed();page.wait_for_timeout(500)
   box=globe.bounding_box(); pin=page.locator('.atlas-pin').first;before=pin.evaluate('(e)=>e.style.left')
   page.mouse.move(box['x']+box['width']*.6,box['y']+100);page.mouse.down();page.mouse.move(box['x']+box['width']*.6+100,box['y']+100,steps=10)
@@ -23,7 +23,7 @@ with sync_playwright() as p:
   page.close()
  for brand in ['ceosuite','workwise']:
   context=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
-  page=context.new_page();page.goto('http://127.0.0.1:5500/'+brand+'/',wait_until='domcontentloaded');page.keyboard.press('Escape')
+  page=context.new_page();page.goto('http://127.0.0.1:5500/'+brand+('/east-asia.html' if brand=='ceosuite' else '/'),wait_until='domcontentloaded');page.keyboard.press('Escape')
   globe=page.locator('.atlas-map');globe.scroll_into_view_if_needed();page.wait_for_timeout(300)
   box=globe.bounding_box();x=box['x']+box['width']*.5;y=box['y']+70
   client=context.new_cdp_session(page)

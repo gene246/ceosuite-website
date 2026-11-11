@@ -54,10 +54,10 @@ function cityMap(city,{rivers,towns,provinces}) {
     <circle class="atlas-halo" r="11"/><circle r="4.5"/><text class="atlas-city" x="15" y="5">${city.name}</text></svg>`;
 }
 
-export function mountGlobe(after, brand, base) {
+export function mountGlobe(after, brand, base, options = {}) {
   const wise = brand === 'workwise';
   const places = wise ? cities.filter(c=>c.name==='Hong Kong').map(c=>({...c,
-    offices:c.offices.filter(o=>o.href.startsWith('../workwise/'))})) : cities;
+    offices:c.offices.filter(o=>o.href.startsWith('../workwise/'))})) : cities.filter(c=>!options.cityNames || options.cityNames.includes(c.name));
   const section = document.createElement('section');
   section.className = 'office-atlas';
   section.setAttribute('aria-labelledby','atlas-heading');
@@ -69,7 +69,7 @@ export function mountGlobe(after, brand, base) {
   const choices = section.querySelector('.atlas-choices');
   const preview = section.querySelector('.atlas-preview');
   const list = section.querySelector('.atlas-list');
-  section.querySelector('h2').textContent = wise ? 'Our Hong Kong offices' : 'Our offices across Asia';
+  section.querySelector('h2').textContent = options.title || (wise ? 'Our Hong Kong offices' : 'Our offices across Asia');
   let angle = (wise ? 114 : 108)*rad;
   const filter = section.querySelector('.atlas-filter');
   section.querySelector('.atlas-field-label').textContent = wise ? 'Choose an office' : 'Choose a city';
@@ -103,6 +103,13 @@ export function mountGlobe(after, brand, base) {
         return link;
       });
       list.lastElementChild.replaceChildren(...links);
+      if (options.cityTarget) {
+        const browse = document.createElement('a');
+        browse.className = 'atlas-city-link';
+        browse.href = options.cityTarget(city.name);
+        browse.textContent = 'View Offices in '+city.name+' ↓';
+        list.lastElementChild.append(browse);
+      }
       buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(wise ? j===officeIndex+1 : i===j)));
       pins.forEach((pin,j)=>pin.classList.toggle('selected',i===j));
     }

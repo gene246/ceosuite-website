@@ -1,207 +1,101 @@
-import {cities, land} from './office-globe-data.js';
+import {mountRegionalStacks} from './regional-stacks.js';
+import {cities} from './office-globe-data.js';
+import {mountGlobe} from './office-globe.js';
 
-const regions = {
-  'southeast-asia': [
-    ['Singapore','Singapore'], ['Malaysia','Kuala Lumpur'], ['Indonesia','Jakarta'],
-    ['Philippines','Manila'], ['Thailand','Bangkok'], ['Vietnam','Hanoi','Ho Chi Minh City']
-  ],
-  'east-asia': [
-    ['Hong Kong (SAR, China)','Hong Kong'], ['South Korea','Seoul'], ['China','Beijing','Shanghai','Hangzhou']
-  ]
+const regions={
+  'southeast-asia':[['Singapore','Singapore'],['Malaysia','Kuala Lumpur'],['Indonesia','Jakarta'],['Philippines','Manila'],['Thailand','Bangkok'],['Vietnam','Hanoi','Ho Chi Minh City']],
+  'east-asia':[['Hong Kong (SAR, China)','Hong Kong'],['South Korea','Seoul'],['China','Beijing','Shanghai','Hangzhou']]
 };
-const tours = {
-  'Centennial Tower':'e3bMGyTM2Qo',
-  'K11 Atelier Victoria Dockside':'c6FjXuJ8DSp',
-  'Lujiazui Finance Plaza':'HbrPBka8Spz'
-};
-const groups = regions[document.documentElement.dataset.region];
-const byName = new Map(window.CEO_LOCATIONS.map(o=>[o.name,o]));
-const regionalCities = groups.flatMap(([, ...names])=>names.map(name=>cities.find(city=>city.name===name)));
-const directory = document.querySelector('#regional-directory');
-const preview = document.querySelector('#office-preview');
-const stage = document.querySelector('#hemisphere');
-const id = name=>'office-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-function element(tag, text, parent) {
-  const el = document.createElement(tag);
-  if (text) el.textContent = text;
-  parent.append(el);
-  return el;
+const tourNames=['Centennial Tower','K11 Atelier Victoria Dockside','Lujiazui Finance Plaza'];
+const slug=name=>name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function el(tag,text,parent,cls) {
+  const node=document.createElement(tag);
+  if(text) node.textContent=text;
+  if(cls) node.className=cls;
+  parent.append(node);return node;
 }
-function link(parent,text,href) {
-  const a = element('a',text,parent);
-  a.href = href;
-  return a;
+function link(parent,text,href,cls) {const node=el('a',text,parent,cls);node.href=href;return node;}
+function photo(parent,src,alt,eager=false) {
+  const img=el('img','',parent);img.src=src;img.alt=alt;
+  img.loading=eager?'eager':'lazy';img.decoding='async';
 }
-function photo(parent,src,alt) {
-  const img = element('img','',parent);
-  img.loading = 'lazy';
-  img.alt = alt;
-  img.src = src;
-}
-function details(office) {
-  return byName.get(office.name) || office;
-}
-
-for (const [country,...names] of groups) {
-  const section = element('section','',directory);
-  element('h2',country,section);
-  for (const name of names) {
-    const city = regionalCities.find(c=>c.name===name);
-    const group = element('div','',section);
-    if (name!==country) element('h3',name,group);
-    const cards = element('div','',group);
-    cards.className = 'regional-cards';
-    for (const office of city.offices) {
-      const data = details(office);
-      const card = element('article','',cards);
-      card.id = id(office.name);
-      card.tabIndex = -1;
-      photo(card,data.cover,office.name);
-      const copy = element('div','',card);
-      element('h4',office.name,copy);
-      element('p',office.address,copy);
-      if (data.phone) link(copy,data.phone,'tel:'+data.phone.replace(/[^+0-9]/g,''));
-      link(copy,'View Office →',office.href);
-      if (tours[office.name]) {
-        const tour = element('details','',copy);
-        element('summary','Take a 3D Tour',tour);
-        tour.ontoggle = ()=>{
-          if (!tour.open || tour.querySelector('iframe')) return;
-          const frame = element('iframe','',tour);
-          frame.title = office.name+' 3D walkthrough';
-          frame.allowFullscreen = true;
-          frame.src = 'https://my.matterport.com/show/?m='+tours[office.name];
-          link(tour,'Open Full Tour ↗',frame.src);
-        };
+let cleanup;
+function renderRegion() {
+  const main=document.querySelector('main.regional-flow');
+  if(!main) {cleanup?.();cleanup=null;return;}
+  if(main.dataset.regionalReady) return;
+  const groups=regions[document.documentElement.dataset.region];
+  if(!groups) return;
+  cleanup?.();main.dataset.regionalReady='true';
+  const byName=new Map((window.CEO_LOCATIONS||[]).map(o=>[o.name,o]));
+  const names=groups.flatMap(([, ...names])=>names);
+  const directory=main.querySelector('#regional-directory'),nav=main.querySelector('.regional-city-nav');
+  directory.replaceChildren();nav.replaceChildren();el('span','Jump to a City',nav);
+  names.forEach(name=>link(nav,name,'#city-'+slug(name)));
+  const title=main.querySelector('h1').textContent,photos=main.querySelector('.regional-hero-photos');
+  const heroNames=title==='East Asia'?['K11 Atelier Victoria Dockside','Lujiazui Finance Plaza','Parnas Tower']:['Centennial Tower','One Pacific Place','Athenee Tower'];
+  photos.replaceChildren();
+  heroNames.forEach((name,i)=>{const office=byName.get(name);if(office) photo(photos,office.cover,name,i===0);});
+  for(const [country,...cityNames] of groups) {
+    const section=el('section','',directory,'regional-country'),heading=el('header','',section,'regional-country-heading');
+    section.setAttribute('aria-labelledby','country-'+slug(country));
+    el('p',title,heading,'flow-eyebrow');el('h2',country,heading).id='country-'+slug(country);
+    for(const name of cityNames) {
+      const city=cities.find(c=>c.name===name),group=el('div','',section,'regional-city');
+      group.id='city-'+slug(name);
+      const label=el('div','',group,'regional-city-heading');
+      if(name!==country) el('h3',name,label);
+      el('p',city.offices.length+' '+(city.offices.length===1?'Office':'Offices'),label);
+      const brandGroups=[city.offices.filter(o=>!o.href.includes('../workwise/')),city.offices.filter(o=>o.href.includes('../workwise/'))];
+      for(const [brandIndex,offices] of brandGroups.entries()) {
+        if(!offices.length) continue;
+        if(brandIndex) {
+          const brand=el('div','',group,'regional-brand-heading');
+          el('h4','Work Wise',brand);link(brand,'Explore Our Hong Kong Brand ↗','../workwise/','flow-wise-link');
+        }
+        const cards=el('div','',group,'regional-cards'+(offices.length===1?' regional-single':''));
+        for(const office of offices) {
+          const data=byName.get(office.name)||office,card=el('article','',cards);
+          card.id='office-'+slug(office.name);card.tabIndex=-1;card.dataset.officeName=office.name;
+          if(brandIndex) card.classList.add('regional-wise');
+          const imageLink=link(card,'',office.href,'regional-card-photo');
+          imageLink.setAttribute('aria-label','View '+office.name);photo(imageLink,data.cover||office.image,office.name);
+          const copy=el('div','',card,'regional-card-copy');
+          el('p',(brandIndex?'Work Wise':'CEO SUITE')+' · '+name,copy,'flow-eyebrow');el('h4',office.name,copy);
+          if(data.headline && data.headline!==office.name) el('p',data.headline,copy,'regional-description');
+          el('p',office.address,copy,'regional-address');
+          if(data.phone) link(copy,data.phone,'tel:'+data.phone.replace(/[^+0-9]/g,''),'regional-phone');
+          if(data.highlights?.length) {
+            const amenities=el('ul','',copy,'regional-amenities');
+            data.highlights.slice(0,3).forEach(item=>el('li',item.label,amenities));
+          }
+          const actions=el('div','',copy,'regional-card-actions');
+          link(actions,'View Office ↗',office.href,'flow-button');
+          if(tourNames.includes(office.name)) link(actions,'Take a 3D Tour ↗',office.href+'#virtual-tour','regional-tour-link');
+          link(actions,'Enquire Now',(brandIndex?'../workwise/get-in-touch.html':'contact-us.html')+'?location='+encodeURIComponent(data.slug||slug(office.name)));
+        }
       }
     }
   }
-}
-
-// Orthographic projection, tilted south so the regional cities sit above the horizon.
-const rad = Math.PI/180;
-const centerLon = regionalCities.reduce((sum,c)=>sum+c.lon,0)/regionalCities.length;
-const tilt = (document.documentElement.dataset.region==='east-asia'? 1 : -23)*rad;
-function project(lon,lat) {
-  const a = lat*rad, b = (lon-centerLon)*rad;
-  const horizontal = Math.cos(a)*Math.cos(b);
-  return {
-    x:300+284*Math.cos(a)*Math.sin(b),
-    y:298-284*(Math.sin(a)*Math.cos(tilt)-horizontal*Math.sin(tilt)),
-    visible:Math.sin(a)*Math.sin(tilt)+horizontal*Math.cos(tilt)>0
-  };
-}
-const dots = land.map(([lon,lat])=>project(lon,lat)).filter(p=>p.visible && p.y<299)
-  .map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2"/>`).join('');
-stage.innerHTML = `<svg viewBox="0 0 600 300" aria-hidden="true"><defs><radialGradient id="ocean" cx=".38" cy=".28" r=".8"><stop stop-color="#555555"/><stop offset="1" stop-color="#282828"/></radialGradient><clipPath id="rim"><circle cx="300" cy="298" r="284"/></clipPath></defs><circle cx="300" cy="298" r="284" fill="url(#ocean)"/><g clip-path="url(#rim)"><g class="regional-land" fill="#a8a8a8">${dots}</g></g></svg>`;
-const surface = stage.querySelector('.regional-land');
-const pins = [];
-let selected, activeOffice;
-const callouts = [];
-function drawCallouts() {
-  const matrix = stage.querySelector('svg').getScreenCTM();
-  if (!matrix) return;
-  const origin = callouts.find(item=>item.pin===selected)?.pos;
-  for (const {pin,pos,line} of callouts) {
-    const rect = pin.getBoundingClientRect();
-    const nearEdge = rect.left < stage.getBoundingClientRect().left + stage.clientWidth/2 ? rect.right : rect.left;
-    const end = new DOMPoint(nearEdge,rect.top+rect.height/2).matrixTransform(matrix.inverse());
-    const x = origin ? origin.x+(pos.x-origin.x)*1.7 : pos.x;
-    const y = origin ? origin.y+(pos.y-origin.y)*1.7 : pos.y;
-    line.setAttribute('d',`M ${end.x} ${end.y} L ${x} ${y}`);
-    line.style.opacity = origin && selected!==pin ? '0' : '.55';
-  }
-}
-function showOffice(city,office) {
-  activeOffice = office;
-  preview.replaceChildren();
-  preview.hidden = false;
-  const data = details(office);
-  const gallery = element('div','',preview);
-  gallery.className = 'regional-photos';
-  photo(gallery,data.cover,office.name);
-  if (data.gallery?.length) photo(gallery,data.gallery[0],office.name+' interior');
-  const copy = element('div','',preview);
-  element('small',city.name,copy);
-  element('h2',office.name,copy);
-  element('p',data.headline || data.description?.[0] || office.address,copy);
-  if (city.offices.length>1) {
-    const label = element('label','Choose an Office',copy);
-    const select = element('select','',label);
-    city.offices.forEach(o=>element('option',o.name,select));
-    select.value = office.name;
-    select.onchange = ()=>{
-      showOffice(city,city.offices[select.selectedIndex]);
-      preview.querySelector('select').focus({preventScroll:true});
-    };
-  }
-  link(copy,'View Office Details ↓','#'+id(office.name));
-  const close = element('button','×',preview);
-  close.className = 'regional-close';
-  close.setAttribute('aria-label','Close office preview');
-  close.onclick = ()=>{
-    preview.hidden = true;
-    surface.style.transform = '';
-    pins.forEach(p=>p.setAttribute('aria-expanded','false'));
-    selected.focus({preventScroll:true});
-    selected = null;
-    surface.querySelector('[data-selected]')?.setAttribute('r',4);
-    drawCallouts();
-  };
-}
-// Route labels toward their nearest side and order each column north to south.
-const westToEast = [...regionalCities].sort((a,b)=>a.lon-b.lon);
-const split = Math.ceil(westToEast.length/2);
-const columns = [westToEast.slice(0,split),westToEast.slice(split)];
-columns.forEach(column=>column.sort((a,b)=>b.lat-a.lat));
-regionalCities.forEach(city=>{
-  const pos = project(city.lon,city.lat);
-  const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
-  circle.setAttribute('cx',pos.x);
-  circle.setAttribute('cy',pos.y);
-  circle.setAttribute('r',4);
-  circle.setAttribute('fill','#e9e9e9');
-  surface.append(circle);
-  const pin = element('button',city.name,stage);
-  pin.className = 'regional-pin';
-  const west = columns[0].includes(city);
-  const column = columns[west ? 0 : 1];
-  pin.style.setProperty('--side',west?'2%':'auto');
-  pin.style.setProperty('--end',west?'auto':'2%');
-  pin.style.top = (12+column.indexOf(city)*62/(column.length-1))+'%';
-  pin.setAttribute('aria-controls','office-preview');
-  pin.setAttribute('aria-expanded','false');
-  pins.push(pin);
-  const line = document.createElementNS(circle.namespaceURI,'path');
-  line.setAttribute('stroke','#adadad');
-  line.setAttribute('fill','none');
-  line.setAttribute('pointer-events','none');
-  stage.querySelector('svg').append(line);
-  callouts.push({pin,pos,line});
-  const activate = ()=>{
-    if (selected===pin) {
-      const target = document.getElementById(id(activeOffice.name));
-      target.focus({preventScroll:true});
-      target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-      return;
+  const removeStacks=mountRegionalStacks(directory);
+  const firstTour=directory.querySelector('.regional-tour-link');
+  if(firstTour) main.querySelector('.regional-tour-shortcut').href=firstTour.href;
+  const removeGlobe=mountGlobe(main.querySelector('#regional-globe-anchor'),'ceosuite',new URL(document.documentElement.dataset.siteRoot||'./',location.href),
+    {cityNames:names,title:'Our Offices in '+title,cityTarget:name=>'#city-'+slug(name)});
+  const motion=matchMedia('(prefers-reduced-motion:reduce)'),animations=new Set();
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if(!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);if(motion.matches) continue;
+      const a=entry.target.animate([{opacity:.45,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.22,.8,.22,1)'});
+      animations.add(a);a.finished.then(()=>animations.delete(a),()=>animations.delete(a));
     }
-    selected = pin;
-    pins.forEach(p=>p.setAttribute('aria-expanded',String(p===pin)));
-    surface.style.transformOrigin = pos.x+'px '+pos.y+'px';
-    surface.style.transform = 'scale(1.7)';
-    surface.querySelectorAll('[data-selected]').forEach(dot=>{dot.removeAttribute('data-selected');dot.setAttribute('r',4)});
-    circle.dataset.selected = '';
-    circle.setAttribute('r',6);
-    drawCallouts();
-    showOffice(city,city.offices[0]);
-  };
-  pin.onclick = activate;
-  circle.style.cursor = 'pointer';
-  circle.onclick = activate;
-});
-new ResizeObserver(drawCallouts).observe(stage);
-drawCallouts();
-const firstTour = directory.querySelector('details');
-const tourLink = link(document.querySelector('.regional-intro'),'Take a 3D Tour ↗','#'+firstTour.closest('article').id);
-tourLink.addEventListener('click',()=>{firstTour.open = true});
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  },{threshold:.08});
+  directory.querySelectorAll('.country-presentation').forEach(card=>observer.observe(card));
+  const stopMotion=()=>{if(motion.matches) animations.forEach(a=>a.cancel());};
+  motion.addEventListener('change',stopMotion);
+  cleanup=()=>{removeStacks();removeGlobe();observer.disconnect();animations.forEach(a=>a.cancel());motion.removeEventListener('change',stopMotion);delete main.dataset.regionalReady;};
+  if(location.hash) requestAnimationFrame(()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+}
+renderRegion();
+window.addEventListener('brand:visit',renderRegion);

@@ -5,7 +5,7 @@ export function mountTestimonials(section) {
   if (cards.length < 2) return;
   const controls = document.createElement('div');
   controls.className = 'stagger-controls';
-  controls.innerHTML = '<button type="button" aria-label="Previous testimonial">←</button><span role="status"></span><button type="button" aria-label="Next testimonial">→</button>';
+  controls.innerHTML = '<button type="button" aria-label="Previous testimonial"><span class="flow-arrow" aria-hidden="true">←</span></button><span role="status"></span><button type="button" aria-label="Next testimonial"><span class="flow-arrow" aria-hidden="true">→</span></button>';
   section.append(controls);
   section.classList.add('stagger-ready');
   section.tabIndex = 0;
@@ -19,7 +19,7 @@ export function mountTestimonials(section) {
       card.dataset.tier = offset===0?'front':Math.abs(offset)%2?'low':'high';
       card.setAttribute('aria-hidden',String(offset!==0));
     });
-    controls.querySelector('span').textContent = (current+1)+' / '+cards.length;
+    controls.querySelector('[role="status"]').textContent = (current+1)+' / '+cards.length;
   }
   controls.firstElementChild.onclick = ()=>select(current-1);
   controls.lastElementChild.onclick = ()=>select(current+1);

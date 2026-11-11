@@ -45,6 +45,8 @@ def brand_journey(page, width):
     expect(page.locator(".concept-hero")).to_be_visible()
     same_document(page)
     page.go_forward()
+    expect(page).to_have_url(re.compile(r"/ceosuite/our-brands.html$"))
+    expect(page.locator('main h1')).to_have_text('Our Brands')
     card = page.locator("main a[href*='workwise/']")
     expect(card).to_be_visible()
     page.evaluate("window.journeyDocument = document")

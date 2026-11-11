@@ -59,7 +59,7 @@ def check(page, mobile):
     card = page.locator(".ceo-premium-workspace a.group").last
     if not mobile:
         card.hover()
-        expect(card.locator("h6")).to_have_css("color", "rgb(163, 16, 36)")
+        expect(card.locator("h6")).to_have_css("color", "rgb(255, 255, 255)")
         page.wait_for_function("shines===1")
         page.wait_for_function("""!document.getAnimations().some(a=>a.animationName==='workspace-price-shine' && a.playState==='running')""")
         assert page.evaluate("shines") == 1

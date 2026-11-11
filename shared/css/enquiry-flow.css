@@ -1,0 +1,94 @@
+/* The guided flow owns only the two central enquiry pages. */
+.ef-source {display:none!important}
+main.has-enquiry-flow {background:#f7f8fa}
+main.has-enquiry-flow > :first-child {max-height:230px;min-height:0;overflow:hidden}
+main.has-enquiry-flow > :first-child img {max-height:230px;object-fit:cover}
+html[data-site] main.has-enquiry-flow > :first-child :is(h1,h2) {font-size:clamp(2rem,4vw,3.4rem);line-height:1.1}
+html[data-site] .enquiry-flow {--ef-accent:#a31024;--ef-tint:#a3102409;position:relative;max-width:1100px;margin:0 auto;padding:48px 40px 60px;min-height:calc(100svh - 100px);scroll-margin-top:90px;color:#1b1d21;font:16px/1.5 var(--ui);background:transparent}
+html[data-site=workwise] .enquiry-flow {--ef-accent:#20598b;--ef-tint:#20598b09}
+.enquiry-flow * {box-sizing:border-box}
+.ef-top {display:flex;justify-content:space-between;gap:16px;align-items:center}
+.ef-eyebrow {font-size:.72rem;font-weight:650;letter-spacing:.12em;color:var(--ef-accent)}
+.ef-progress {font-size:.8rem;color:#606671;white-space:nowrap}
+.ef-track {height:3px;background:#dddfe4;margin:22px 0 40px;overflow:hidden;border-radius:3px}
+.ef-track>span {height:100%;display:block;background:var(--ef-accent);transition:width .3s}
+.ef-body {min-height:350px}
+html[data-site] .enquiry-flow h2 {font:500 clamp(2rem,4.2vw,3.5rem)/1.12 var(--display);letter-spacing:-.025em;color:#191b1f;margin:0 0 22px;text-wrap:balance;max-width:850px}
+.enquiry-flow h2:focus {outline:none}
+.ef-intro {color:#606671;margin:0 0 30px;max-width:65ch}
+.ef-purpose-grid,.ef-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.enquiry-flow button {font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.enquiry-flow button:disabled {cursor:not-allowed;opacity:.4}
+.ef-purpose {position:relative;display:flex;flex-direction:column;text-align:left;gap:12px;min-height:148px;padding:26px 54px 26px 26px;border:1px solid #cfd3d9;border-radius:18px;background:linear-gradient(135deg,#fff,#ffffffa8);box-shadow:inset 0 1px 0 white,0 4px 18px #10182806;color:#181c22;transition:border-color .2s,background .2s,transform .2s}
+.ef-purpose>span {font-size:1.3rem;font-weight:600}
+.ef-purpose>small {font-size:.88rem;color:#606671;max-width:32ch}
+.ef-purpose>b {position:absolute;right:24px;top:26px;color:var(--ef-accent);font-size:1.3rem}
+.ef-purpose:hover {transform:translateY(-2px);border-color:var(--ef-accent);background:linear-gradient(135deg,#fff,var(--ef-tint))}
+.ef-choice {min-height:64px;text-align:left;padding:18px 22px;border:1px solid #cbd0d7;border-radius:12px;background:#ffffffb8;color:#222;font-weight:500!important;transition:border-color .2s,background .2s}
+.ef-choice[aria-pressed=true],.ef-day[aria-pressed=true] {border-color:var(--ef-accent);background:var(--ef-accent);color:#fff}
+.ef-choice:hover:not(:disabled):not([aria-pressed=true]) {border-color:var(--ef-accent);background:var(--ef-tint)}
+.enquiry-flow :is(button,input,textarea,summary):focus-visible {outline:3px solid var(--ef-accent);outline-offset:3px}
+.ef-field {margin:24px 0;max-width:100%}
+.ef-field>label {display:block;font-size:.88rem;font-weight:550;color:#555c67;margin:0 0 10px}
+.ef-field :is(input,textarea) {display:block;width:100%;min-height:58px;border:1px solid #bdc4ce;border-radius:12px;padding:16px 18px;font:inherit;background:#fff;color:#17191e;box-shadow:inset 0 2px 3px #00000003}
+.ef-field textarea {min-height:150px;resize:vertical}
+.ef-field:has(>input),.ef-field:has(>textarea),.ef-field:has(.ef-phone) {max-width:720px}
+.ef-footer {display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid #d7dbe0;margin-top:32px}
+.ef-button {min-height:48px;padding:12px 23px;border:1px solid #bbc1cb;border-radius:999px;background:transparent;color:#252b34;font-weight:550!important}
+.ef-primary {background:var(--ef-accent);border-color:var(--ef-accent);color:white}
+.ef-footer>.ef-primary {margin-left:auto}
+.ef-text-button {background:none;border:0;color:var(--ef-accent);padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-size:.88rem!important}
+.ef-help {font-size:.83rem;color:#646b76;margin:16px 0;max-width:70ch}
+.ef-error {padding:12px 16px;border-left:3px solid #a31024;background:#fff0f2;color:#8b0920}
+.ef-calendar {max-width:560px;border:1px solid #cbd1da;border-radius:18px;padding:22px;background:#fff}
+.ef-calendar-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.ef-calendar-head button {padding:8px 14px;min-height:44px}
+.ef-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ef-weekday {text-align:center;font-size:.7rem;color:#707782;padding-bottom:10px}
+.ef-day {border:1px solid transparent;background:#f4f5f7;border-radius:10px;min-height:48px;color:#272d36}
+.ef-day:disabled {background:transparent}
+.ef-selection {font-size:.85rem;font-weight:600;color:var(--ef-accent);overflow-wrap:anywhere;margin-top:16px}
+.ef-time .ef-choices {grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+.ef-periods {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ef-periods .ef-button {padding:10px 18px;font-size:.85rem}
+.ef-periods [aria-pressed=true] {background:#222;color:white;border-color:#222}
+.ef-stepper {display:flex;gap:18px;align-items:center}
+.ef-stepper output {min-width:80px;text-align:center;font-size:1.2rem}
+.ef-phone {display:flex;align-items:stretch;gap:12px}
+.ef-phone>input {min-width:0}
+.ef-country {position:relative;flex:none;align-self:stretch}
+.ef-country summary {height:100%;min-height:58px;display:flex;align-items:center;gap:8px;padding:12px;border:1px solid #bdc4ce;border-radius:12px;background:#fff;cursor:pointer;font-size:.83rem;list-style:none}
+.ef-country summary::after {content:'⌄';margin-left:3px}
+.ef-country-list {position:absolute;top:calc(100% + 8px);left:0;width:min(360px,80vw);padding:12px;background:white;border:1px solid #bdc4ce;border-radius:12px;box-shadow:0 12px 32px #1112;z-index:50}
+.ef-country-list>div {max-height:240px;overflow:auto;margin-top:10px}
+.ef-country-list input {min-height:44px;padding:10px;font-size:.88rem}
+.ef-country-option {display:flex;width:100%;text-align:left;gap:8px;align-items:center;border:0;background:none;min-height:44px;padding:10px;color:#272d36;font-size:.85rem!important}
+.ef-country-option:hover {background:#f2f4f7}
+.ef-country-option[hidden] {display:none}
+.ef-country .iti__flag {flex:none;background-size:auto!important}
+.ef-review {margin:24px 0;border-top:1px solid #cbd1da}
+.ef-review>div {position:relative;padding:18px 70px 18px 0;border-bottom:1px solid #dce0e6;display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:5px 20px}
+.ef-review dt {color:#636b77;font-size:.86rem}
+.ef-review dd {margin:0;color:#21262e;overflow-wrap:anywhere;white-space:pre-wrap}
+.ef-review button {position:absolute;right:0;top:12px}
+.ef-send {display:flex;gap:12px;flex-wrap:wrap}
+.ef-estimate {font-size:1rem;font-weight:600;margin:22px 0}
+.ef-direct-contact {max-width:1100px;margin:0 auto;padding:20px 40px 40px;border-top:1px solid #d9dce1}
+.ef-direct-contact>summary {cursor:pointer;font-weight:600;min-height:44px}
+.ef-direct-contact [block-name] {padding-block:24px!important}
+@media(max-width:600px) {
+  html[data-site] .enquiry-flow {padding:30px 20px 40px;scroll-margin-top:84px}
+  main.has-enquiry-flow>:first-child {max-height:160px}
+  .ef-purpose-grid {grid-template-columns:1fr;gap:12px}
+  .ef-purpose {min-height:112px;padding:20px 48px 20px 20px;gap:8px}
+  .ef-purpose>span {font-size:1.12rem}
+  .ef-choices {gap:10px}.ef-choice {font-size:.88rem!important;padding:14px;min-height:62px}
+  .ef-top {align-items:flex-start}.ef-eyebrow {font-size:.64rem}.ef-progress {font-size:.72rem}
+  .ef-calendar {padding:14px}.ef-days {gap:3px}.ef-day {min-height:38px}
+  .ef-phone {gap:8px}.ef-country summary {padding:8px;font-size:.75rem}
+  .ef-field input {padding:14px 12px;font-size:16px}
+  .ef-footer {gap:12px}.ef-footer>.ef-primary {margin-left:auto}.ef-footer>.ef-text-button {order:3;flex-basis:100%}
+  .ef-review>div {grid-template-columns:1fr;gap:5px;padding-right:60px}
+  .ef-direct-contact {padding:20px}.ef-track {margin-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce) {.enquiry-flow * {transition:none!important;scroll-behavior:auto!important}}

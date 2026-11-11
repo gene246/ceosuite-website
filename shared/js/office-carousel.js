@@ -52,7 +52,8 @@ function renderCarousel(source,base,entries) {
     const title=home.querySelector('h5');
     title.id='home-offices-title';
     section.setAttribute('aria-labelledby',title.id);
-    section.querySelector('h2').replaceWith(title.parentElement);
+    if (home.closest('.ceo-home-flow')) section.querySelector('h2').textContent='Featured Offices';
+    else section.querySelector('h2').replaceWith(title.parentElement);
     section.querySelector('.squeeze-nav').hidden=entries.length===1;
   } else section.querySelector('h2').textContent=source.querySelector('h4,h5').textContent.trim();
   const intro=source.querySelector('h4 + div > p');

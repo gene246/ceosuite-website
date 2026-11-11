@@ -111,7 +111,7 @@
   async function showOfficeGlobe() {
     removeGlobe?.();
     removeGlobe = null;
-    const anchor = document.querySelector('main:has(> .concept-hero) > :is(.company-services,.wise-service-spaces-card-v3)');
+    const anchor = document.querySelector('main:not(.ceo-home-flow):has(> .concept-hero) > :is(.company-services,.wise-service-spaces-card-v3)');
     if (!anchor) return;
     const {mountGlobe} = await import('./office-globe.js');
     if (anchor.isConnected && !document.querySelector('.office-atlas')) removeGlobe = mountGlobe(anchor,site,base);
@@ -132,6 +132,8 @@
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   import('./card-glass.js');
+  import('./enquiry-flow.js');
+  import('./company-photo-orbit.js');
   // Replay a short wordmark reveal on deliberate hover or keyboard focus.
   const logoMotion = new WeakMap();
   function revealBrandLogo(event) {
@@ -348,11 +350,14 @@
   document.addEventListener('change',event=>{
     if (!event.target.matches('[data-tour-office]')) return;
     const choice = event.target.selectedOptions[0];
+    if (!choice) return;
     const tour = event.target.closest('.office-tour');
     const frame = tour.querySelector('iframe');
     frame.title = '3D virtual tour · '+choice.text;
     frame.src = choice.value;
     tour.querySelector('.office-tour-controls a').href = choice.value;
+    const officeLink = tour.querySelector('[data-tour-location]');
+    if (officeLink && choice.dataset.officeHref) officeLink.href = choice.dataset.officeHref;
   });
 
   // Touch browsers can defer :active until they distinguish a tap from a scroll.
@@ -670,7 +675,7 @@
     ].join(',');
     const text = 'main p';
     const excluded = '.swiper,.concept-hero,form,dialog,[role="dialog"],.office-tour-controls,button,details';
-    const photos = 'main img[class*="object-cover"],main .blog-content img,main .article__hero,main .wp-post-image';
+    const photos = 'main .flow-photo-mosaic img,main img[class*="object-cover"],main .blog-content img,main .article__hero,main .wp-post-image';
     // Use the viewport: many of the recovered photo cards have a non-scrolling
     // overflow:hidden wrapper, which would own a CSS view() timeline.
     const nearby = new Set();
@@ -681,15 +686,21 @@
       const viewport = innerHeight;
       const samples = Array.from(nearby,image=>{
         const rect = image.getBoundingClientRect();
-        const progress = (viewport-rect.top)/(viewport+rect.height);
-        const entering = Math.max(0,Math.min(1,1-progress/.25));
-        const leaving = Math.max(0,Math.min(1,(progress-.78)/.22));
-        return [image,1-.48*entering-.36*leaving,22*entering-8*leaving,1-.036*entering-.012*leaving];
+        // Measure the resting photograph, not the position animated last frame.
+        const shift = parseFloat(image.style.getPropertyValue('--scroll-shift')) || 0;
+        const top = rect.top-shift;
+        const distance = viewport/2+rect.height/2+64;
+        const progress = Math.max(0,Math.min(1,(viewport+64-top)/distance));
+        const eased = progress*progress*(3-2*progress);
+        return [image,eased];
       });
-      for (const [image,opacity,shift,scale] of samples) {
-        image.style.setProperty('--scroll-opacity',opacity.toFixed(3));
-        image.style.setProperty('--scroll-shift',shift.toFixed(1)+'px');
-        image.style.setProperty('--photo-scale',scale.toFixed(3));
+      for (const [image,progress] of samples) {
+        const remaining = 1-progress;
+        image.style.setProperty('--scroll-opacity',(1-.18*remaining).toFixed(4));
+        image.style.setProperty('--scroll-shift',(28*remaining).toFixed(2)+'px');
+        image.style.setProperty('--photo-inset-x',(22*remaining).toFixed(4)+'%');
+        image.style.setProperty('--photo-inset-y',(10*remaining).toFixed(4)+'%');
+        image.style.setProperty('--photo-scale','1');
       }
     }
     function queuePhotos() {
@@ -964,7 +975,7 @@
         if (!seen.has(price) && !price.closest(premiumCard)) priceObserver.observe(price);
       });
       for (const image of document.querySelectorAll(photos)) {
-        if (image.closest(excluded) || image.closest('.interior-hero,.concept-contact-banner,.ceo-location-banner,.wise-common-banner,.ceo-service-text-and-image:first-child')) continue;
+        if (image.closest(excluded) || image.closest(cards) || image.closest('.interior-hero,.concept-contact-banner,.ceo-location-banner,.wise-common-banner,.ceo-service-text-and-image:first-child')) continue;
         image.classList.add('scroll-photograph');
         if (!image.closest(cards) && image.matches('.blog-content img,img[class*="aspect-"],.article__hero,.wp-post-image')) {
           image.classList.add('framed-photograph');
@@ -1621,6 +1632,7 @@
     filterLocations();
     if (!event.detail.restoring) bookingSteps();
   });
+  import('./reference-glass.js');
   window.addEventListener('popstate', () => {
     params = new URLSearchParams(location.search);
   });
