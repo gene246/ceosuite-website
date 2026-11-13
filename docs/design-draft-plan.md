@@ -1,46 +1,38 @@
-# Warm ivory design draft
+# Design draft, second pass
 
 ## Purpose
-Restyle both brands with the approved ivory/cream, charcoal, burgundy and brass palette. Preserve all content, routes, enquiry logic and office discovery. Use restrained frosted navigation and photographic overlays, quiet reading surfaces and useful motion.
+Address the user's rejection of the pale first draft: sharper globe, richer palette, clearly visible liquid glass, composed photographic heroes, clearer navigation, refined cards and dependable contrast. Remove the Southeast Asia and East Asia pages and entry points. Preserve all other content, office routes, enquiry templates and interactions.
 
 ## Existing System
-Static recovered HTML uses brand-design.css, ceo-flow.css and architectural-glass.css. Shared JavaScript enhances the original DOM and navigation.js retains the document during supported internal navigation. Both brands have independently editable data/contact-templates.js files. The existing carousel, globe and form modules remain the behaviour owners.
+The final shared layer is shared/css/ivory-theme.css. The existing DOM and widgets remain the foundation. The previous atlas-sphere.js capped its CPU canvas at 400 pixels, causing visible scaling artefacts. office-globe.js owns state pins, hit targets and map transitions. dropdown-navigation.js owns desktop menu placement; brand-pages.js builds country groups. Legacy page navigation uses the existing brand-view shell.
 
 ## Constraints
-Work and push only on GPT-Design-Draft (the existing user-created branch). No deployment. Preserve content, links, forms, map behaviour, templates and redirects. No new framework. Keep keyboard, touch, reduced motion and opaque fallbacks. Reuse locally hosted fonts and photos.
+Only GPT-Design-Draft. Preserve state-first discovery, cropped globe, rotating geographic grid, free-axis dragging, form and comparison flows, local assets and editable contact templates. No new dependencies or deployment. Respect reduced motion and transparency; provide a non-WebGL renderer.
 
 ## Implementation Plan
-1. Capture content and behaviour baseline; publish the clean starting branch.
-2. Add a shared semantic theme and apply it to all page families and the import template.
-3. Inspect desktop/mobile views, correct layout and contrast, verify navigation and enquiry flows.
-4. Build, review the scoped diff, document editing and push the completed draft branch.
+1. Replace the undersized globe renderer and preserve pin alignment; test high-DPI rendering, fallback, dragging and state maps.
+2. Rework the existing theme, hero, cards and navigation with a deeper palette and readable glass; visually inspect desktop, tablet, phone and open menu states.
+3. Remove the two regional pages, links and their exclusive code; verify remaining state/office routes and local references.
+4. Run targeted flows, responsive audit, final build and branch-only publication.
 
 ## Progress
-- [x] Baseline branch inspected and pushed
-- [x] Shared visual system and page treatments
-- [x] Responsive and behaviour validation
-- [x] Documentation, review and production build
-- [x] Final diff and GPT-Design-Draft branch scope verified
+- [x] Inspect rendering and conflicting visual layers
+- [x] Globe and visual implementation
+- [x] Regional page removal and reference checks
+- [x] Responsive, interaction and contrast validation
+- [x] Final review and build
 
 ## Validation
-- 177 source text/link inventories preserved. All 168 styled HTML diffs only add the theme attribute and stylesheet. Behaviour/data is unchanged except the intentional navigation extension; enquiry templates, data and widget implementations remain intact.
-- 169 public routes (including a redirect) at 320, 768 and 1440 pixels: 507 checks passed. Five service variants initially overflowed because padding displaced their full-width arc stage; moving the inset to the heading resolved all 15 failing viewports.
-- All 27 enquiry-purpose/viewport journeys and 12 state maps/25 office links passed. Clock interval/bounds, Back retention, email/WhatsApp template interpolation and desktop/mobile comparison columns passed. Handoffs were intercepted; no enquiries were delivered.
-- Real partial, legacy-office and cross-brand journeys, Back/Forward and touch menus/gallery controls passed. Additional enquiry widths: 390, 1024 and 1920. Normal-motion desktop/mobile screenshots reviewed, including original image loading and cropped/grid globe.
-- Local links/images, JavaScript syntax, Python compilation, Git whitespace check and production build passed. 21st CLI review passed with informational palette-literal findings only.
-- External tour playback was not certified. Frame-blocking hosts retain the existing full-page fallback.
+Passed 501 route/viewport checks across 167 public routes, plus partial/legacy/brand navigation and history. Passed 27 enquiry journeys, desktop/mobile office comparison, all 12 state maps and 25 office links, and clock dragging/retention. Passed country menu mouse/keyboard/touch checks at five widths, homepage content/image/tour checks, retina and limited-texture GPU rendering, software fallback, context loss/recovery and projection agreement. Screenshots reviewed at 320, 390, 768, 1024 and 1440px, including opaque reduced-transparency surfaces. npm run check, syntax checks and npm run build pass. Built files match source; retired routes and exclusive modules are absent, and .env is excluded. Touch dragging, state selection and office popups pass for both brands using a consistent CDP input session. 21st review reports informational hardcoded-colour notices in the theme; no automatic fixes were applied.
 
 ## Surprises and Discoveries
-Several historical CSS passes overlap. The new theme is a deliberately separate final stylesheet so styling can be maintained without rewriting recovered markup or widget behaviour. 21st CLI search requires sign-in; public previews provide inspiration only. The visual audit found inherited WebKit text-fill colours on service buttons and a mobile Work Wise caption overlapping its heading; the theme now resolves both. The existing router refreshed CEO SUITE enquiries and legacy pages. Contact now uses its existing brand:visit initializer; other registered legacy routes reuse the existing isolated brand-view window so their document-ready widgets remain intact without refreshing the outer page.
+The globe used a 400-pixel software rasterizer with nearest-neighbour texture sampling. Navigation dropdowns force every panel to 280px, squeezing the country list into a narrow column. The first theme largely suppressed the supplied glass layers, and its pale hero wash removed photographic contrast.
 
 ## Decision Log
-- Use the user-created GPT-Design-Draft; its starting tree is clean at 6f10509.
-- Use the same palette across both brands while keeping their logos, copy and routing.
-- Adapt existing components rather than introducing React for isolated effects.
-- References: https://preview.21st.dev/@gughigug/components/liquid-glass-navbar and https://preview.21st.dev/@dillionverma/components/interactive-hover-button. Independently authored CSS; no component source retrieved.
+Use a native WebGL texture renderer with linear sampling and device-pixel resolution, retaining a software fallback. Composite the earth and pin leader canvas as separate layers; a GPU-to-2D frame copy proved expensive under retina testing and was removed. Adapt the existing glass controls with restrained highlights and depth; reserve strong translucent treatment for navigation, image captions and actions. Use burgundy, stone and charcoal section surfaces rather than near-white throughout. Do not add a new UI framework. 21st CLI search still requires authentication; public previews and existing local components remain the reference.
 
 ## Risks
-Recovered templates have many local styles; representative screenshots and route-wide checks are required. External tours and map tiles can depend on network access.
+Renderer tests preserve projection and pin alignment, including all 12 states visible in the opening crop. External tours and tiles remain third-party services: Matterport displayed a human-verification page during automated inspection. Local tests establish navigation and embeds, not third-party service availability.
 
 ## Outcome
-The approved palette and restrained glass treatments are applied across both brands. Local build and functional/responsive validation are complete. The validated draft is ready for publication on GPT-Design-Draft; no deployment was performed.
+Second design pass complete and validated locally. Implementation and verification are complete. This revision is confined to GPT-Design-Draft; publication is recorded in that branch history. No deployment requested.

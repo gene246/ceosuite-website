@@ -4,7 +4,7 @@ with sync_playwright() as p:
  b=p.chromium.launch()
  for width in [1440,390]:
   page=b.new_page(viewport={'width':width,'height':950},reduced_motion='reduce')
-  for route in ['ceosuite/','ceosuite/frequently-asked-questions.html','workwise/faqs.html','ceosuite/southeast-asia.html']:
+  for route in ['ceosuite/','ceosuite/frequently-asked-questions.html','workwise/faqs.html']:
    response=page.goto('http://127.0.0.1:5500/'+route,wait_until='domcontentloaded');assert response.ok;page.wait_for_timeout(1300)
    if 'faq' in route or 'questions' in route: assert page.locator(':is(.faq-question>.disclosure-button,button.faq-question)').count()>0
    assert page.locator('.orbit-pause,.country-pause').count()==0

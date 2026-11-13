@@ -117,7 +117,7 @@
         '<a class="site-logo" href="index.html" aria-label="' + esc(SITE.name) + ' home"><img src="' + esc(SITE.logo) + '" alt="' + esc(SITE.name) + '"></a>' +
         '<button class="nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
         '<nav class="site-nav" aria-label="Main"><ul>' +
-          '<li data-dropdown><a href="locations.html" data-dropdown-trigger class="chevron" aria-expanded="false">Locations</a><div class="dropdown"><a href="southeast-asia.html">Southeast Asia</a><a href="east-asia.html">East Asia</a></div></li>' +
+          '<li><a href="locations.html">Locations</a></li>' +
           '<li data-dropdown><a href="office-services.html" data-dropdown-trigger class="chevron" aria-expanded="false">Office &amp; Services</a><div class="dropdown">' + svc + '</div></li>' +
           '<li><a href="compare-plans.html">Compare Plans</a></li>' +
           '<li data-dropdown><a href="about-us.html" data-dropdown-trigger class="chevron" aria-expanded="false">About Us</a><div class="dropdown">' +

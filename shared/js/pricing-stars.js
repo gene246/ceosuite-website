@@ -1,5 +1,6 @@
 // Each star has its own depth. Nearby stars bend away from the pointer.
 export function mountPricingStars(canvas) {
+  if(document.documentElement.dataset.theme==='ivory')return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const section = canvas.parentElement;

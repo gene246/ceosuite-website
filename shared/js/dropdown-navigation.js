@@ -13,6 +13,7 @@ function close() {
   active.item.classList.remove('dropdown-open');
   active.trigger.setAttribute('aria-expanded','false');
   active.panel.inert=true;
+  active.pinned=false;
   active=null;
 }
 function open(entry) {
@@ -24,7 +25,8 @@ function open(entry) {
   const {item,trigger,panel}=entry;
   panel.hidden=false;panel.inert=false;
   const box=item.getBoundingClientRect();
-  const width=Math.min(innerWidth-32,280);
+  const preferred=panel.classList.contains('regional-menu-options')?600:panel.classList.contains('about-links-panel')?420:300;
+  const width=Math.min(innerWidth-48,preferred);
   const left=Math.max(16,Math.min(innerWidth-width-16,box.left+box.width/2-width/2));
   panel.style.width=width+'px';panel.style.left=(left-box.left)+'px';
   item.classList.add('dropdown-open');trigger.setAttribute('aria-expanded','true');
@@ -49,9 +51,12 @@ function mount() {
   // Replace the regional menu's desktop property handlers, retaining mobile ones.
   item.onpointerenter=null;item.onpointerleave=null;item.onfocusout=null;item.onkeydown=null;
   trigger.onkeydown=null;
-  if(trigger.tagName==='BUTTON')trigger.onclick=()=>active===entry?close():open(entry);
+  if(trigger.tagName==='BUTTON')trigger.onclick=()=>{
+    if(active===entry&&entry.pinned)close();
+    else {open(entry);entry.pinned=true;}
+  };
   item.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(entry)});
-  item.addEventListener('pointerleave',()=>{closeTimer=setTimeout(()=>{if(!item.contains(document.activeElement))close()},180)});
+  item.addEventListener('pointerleave',()=>{closeTimer=setTimeout(()=>{if(active===entry&&!entry.pinned&&!item.contains(document.activeElement))close()},180)});
   item.addEventListener('focusout',e=>{if(!item.contains(e.relatedTarget))close()});
   item.addEventListener('keydown',e=>{
    if(e.key==='Escape'){e.preventDefault();close();trigger.focus()}

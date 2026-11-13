@@ -6,7 +6,7 @@ os.environ['PW_TEST_SCREENSHOT_NO_FONTS_READY']='1'
 runpy.run_path('scripts/test-glass-refinement.py')['verify_content']()
 with sync_playwright() as p:
  b=p.chromium.launch()
- for route in ['ceosuite/','ceosuite/about-us.html','ceosuite/services.html','ceosuite/southeast-asia.html','ceosuite/east-asia.html','workwise/','workwise/spaces.html']:
+ for route in ['ceosuite/','ceosuite/about-us.html','ceosuite/services.html','workwise/','workwise/spaces.html']:
   for width in [1440,390]:
    q=b.new_page(viewport={'width':width,'height':900},reduced_motion='reduce');errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
    q.goto('http://127.0.0.1:5500/'+route);q.wait_for_timeout(1200)

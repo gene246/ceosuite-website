@@ -19,7 +19,8 @@ export function mountGlobe(after,brand,base,options={}) {
   const stars=el('canvas',stage,'','atlas-stars');stars.setAttribute('aria-hidden','true');stage.prepend(stars);
   const stopStars=mountPricingStars(stars),renderSphere=sphereRenderer(map.querySelector('canvas'));
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController();
-  let yaw=(wise?114:108)*rad,pitch=20*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
+  // Keep the southern offices inside the cropped opening view.
+  let yaw=(wise?114:108)*rad,pitch=(wise?20:6)*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
   const pins=[],buttons=[];
   const all=el('button',choices,'All States');all.type='button';all.onclick=overview;
   for(const group of countryGroups(offices)) {
@@ -124,6 +125,6 @@ export function mountGlobe(after,brand,base,options={}) {
   for(const [target,type] of [[motion,'change'],[document,'visibilitychange'],[window,'brand:visibility']])target.addEventListener(type,()=>{if(inspected!==null)inspect(inspected);sync();},{signal:events.signal});
   const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});viewport.observe(stage);
   const resize=new ResizeObserver(draw);resize.observe(map);overview();
-  return ()=>{disposed=true;sequence++;events.abort();stopStars?.();removeMap?.();clearInterval(carousel);cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
+  return ()=>{disposed=true;sequence++;events.abort();stopStars?.();removeMap?.();renderSphere.dispose?.();clearInterval(carousel);cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
 }
 

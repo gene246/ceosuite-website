@@ -2,7 +2,7 @@ import os,json,hashlib
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 os.environ['PW_TEST_SCREENSHOT_NO_FONTS_READY']='1'
-paths=['ceosuite/','ceosuite/conference-facilities.html','ceosuite/office-services.html','ceosuite/frequently-asked-questions.html','ceosuite/southeast-asia.html','ceosuite/east-asia.html','ceosuite/compare-plans.html','workwise/','workwise/faqs.html']
+paths=['ceosuite/','ceosuite/conference-facilities.html','ceosuite/office-services.html','ceosuite/frequently-asked-questions.html','ceosuite/compare-plans.html','workwise/','workwise/faqs.html']
 with sync_playwright() as p:
  b=p.chromium.launch()
  for w in [1440,390]:

@@ -26,7 +26,7 @@ Internal navigation keeps the outer document alive. Compatible pages, including 
 
 With the dev server on port 8080 and Playwright Chromium installed, run `python scripts/test-content-functionality.py` to check all enquiry purposes, country/state ordering, responsive office comparison, and state-to-office map navigation. Set `TEST_BASE_URL` for another server. Email and WhatsApp handoffs are intercepted without delivery.
 
-The shared location directory is `shared/js/location-directory.js`; the existing city routes serve as state listings. Globe exterior photos and coordinates are in `shared/js/office-globe-data.js`. Cached administrative outlines live in `shared/data/atlas-geography.json` (OpenStreetMap, ODbL). State maps use the existing local Leaflet library and standard OpenStreetMap tiles; a local vector fallback remains available when tiles cannot load. `scripts/refresh-atlas-geography.py` refreshes missing cached boundaries. Exterior photo provenance is recorded in `shared/data/office-photo-sources.json` and `scripts/import-office-exteriors.py`.
+The shared location directory is `shared/js/location-directory.js`; the existing city routes serve as state listings. The Southeast Asia and East Asia landing pages are retired. Globe exterior photos and coordinates are in `shared/js/office-globe-data.js`. `shared/js/atlas-sphere.js` renders the cropped globe at device-pixel resolution using WebGL, with a bilinear software fallback. Cached administrative outlines live in `shared/data/atlas-geography.json` (OpenStreetMap, ODbL). State maps use the existing local Leaflet library and standard OpenStreetMap tiles; a local vector fallback remains available when tiles cannot load. `scripts/refresh-atlas-geography.py` refreshes missing cached boundaries. Exterior photo provenance is recorded in `shared/data/office-photo-sources.json` and `scripts/import-office-exteriors.py`.
 
 Edit the separate `email` and `whatsapp` entries in each brand's `data/contact-templates.js` to change enquiry wording. `shared/js/contact.js` only fills fields and builds the handoff URLs. The guided flow omits contact/notes screens, requests company only for partnerships, advances single choices immediately, and provides a keyboard/touch clock in 30-minute increments.
 
@@ -37,6 +37,8 @@ With the dev server running on port 8080, `python scripts/compare-design.py` use
 ## Design validation
 
 With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered.
+
+`python scripts/test-home-globe.py` checks country navigation and readable card actions at five viewport widths. `python scripts/test-globe-interactions.py` checks high-density rendering, limited texture sizes, the software fallback, projection consistency, cropping and free-axis dragging. `python scripts/test-ceo-flow.py` checks the retained homepage content, image loading and tour controls. Its content snapshot reflects the homepage before the second design pass, excluding the retired regional links.
 
 ## Recovery commands
 
