@@ -1,0 +1,257 @@
+/* Approved design draft. Loaded last on every public page.
+   Semantic colours and component skins only; content and interaction owners stay intact. */
+html[data-site][data-theme="ivory"] {
+  --paper:#fffcf7; --wash:#f6f1e9; --ink:#28231f;
+  --brand:#772b35; --brand-dark:#5d2029; --enquiry-color:var(--brand);
+  --line:#dfd4c5; --section-tint:#e9dfd2; --section-rule:#d3c5b2;
+  --section-muted:#665d54; --section-text:var(--ink); --accent:var(--brand);
+  --brass:#baa17b; --muted:#665d54; --night:#28231f;
+  --frost:rgba(255,252,247,.88); --frost-edge:rgba(255,255,255,.8);
+  --soft-shadow:0 12px 35px rgb(40 35 31 / 7%);
+  --chrome:var(--night); --chrome-text:#fffcf7; --chrome-muted:#ded3c3;
+  --chrome-accent:#e9dfd2; --chrome-rule:#ffffff26;
+  --glass-paper:var(--paper); --glass-night:var(--night);
+  --glass-shadow:var(--soft-shadow); --glass-rim:inset 0 1px 0 #fff;
+  --edge-light:var(--brass); --motion-out:cubic-bezier(.22,.7,.2,1);
+  color-scheme:light;
+}
+html[data-theme="ivory"] body {background:var(--paper);color:var(--ink)}
+html[data-theme="ivory"] ::selection {background:#772b3526;color:var(--ink)}
+html[data-theme="ivory"] :focus-visible {outline:2px solid var(--brand);outline-offset:4px}
+html[data-theme="ivory"] main :is(.text-red,.text-turquoise) {color:var(--brand)}
+html[data-theme="ivory"] main :is(.bg-white,.bg-pale-grey,.bg-white-smoke,.bg-beige,.bg-ghost-white1) {background-color:var(--wash)}
+html[data-theme="ivory"] main :is(.text-grey,.text-grey1) {color:var(--muted)}
+html[data-theme="ivory"] main :is(h1,h2,h3,h4,h5,h6) {text-wrap:balance}
+html[data-theme="ivory"] main p {text-wrap:pretty}
+
+/* Frosted chrome: one clear surface, with burgundy reserved for the main action. */
+html[data-site][data-theme="ivory"] header.workspace-header,
+html[data-site][data-theme="ivory"] header.site-header {
+  --nav-glass:var(--frost); --nav-edge:var(--frost-edge);
+  --chrome-text:var(--ink); --chrome-accent:var(--brand); --chrome-rule:var(--line);
+  --masthead:var(--paper); color:var(--ink);border-bottom:1px solid var(--line);
+}
+html[data-site][data-theme="ivory"] header.workspace-header::before {
+  background:var(--frost);backdrop-filter:blur(20px) saturate(110%);
+  -webkit-backdrop-filter:blur(20px) saturate(110%);box-shadow:inset 0 1px 0 #fff,0 4px 24px #28231f05;
+}
+html[data-site][data-theme="ivory"] header.workspace-header .default-logo,
+html[data-site][data-theme="ivory"] header.workspace-header :is(.header-phone-icon,.header-search-btn,.header-menu-btn svg) {filter:none}
+html[data-site][data-theme="ivory"] header.workspace-header .header-menu-btn .buger-black {display:block!important}
+html[data-site][data-theme="ivory"] header.workspace-header .header-menu-btn .buger-white {display:none!important}
+html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>:is(a,button) {
+  background:transparent;box-shadow:none;border-radius:6px;color:var(--ink);font-weight:550;
+}
+html[data-site][data-theme="ivory"] header.workspace-header .nav-glass-lens {
+  background:#e9dfd266;border:1px solid #ffffffa0;border-radius:6px;
+  box-shadow:inset 0 1px 0 #fff;backdrop-filter:blur(10px);
+}
+html[data-site][data-theme="ivory"] header.workspace-header :is(.sub-menu,.regional-menu-options,.mobile-menu,.language-menu) {
+  background:var(--paper)!important;color:var(--ink);border-color:var(--line);box-shadow:var(--soft-shadow);
+}
+html[data-site][data-theme="ivory"] header.workspace-header .mobile-menu :is(a,button,span),
+html[data-site][data-theme="ivory"] header.workspace-header .regional-menu-item>button {color:var(--ink)}
+html[data-site][data-theme="ivory"] header.workspace-header :is(.location-country-label,.about-group-label) {color:var(--brand)}
+html[data-site][data-theme="ivory"] header.workspace-header .header-booknow-btn>a,
+html[data-site][data-theme="ivory"] header.workspace-header a.bg-turquoise {
+  background:var(--brand)!important;color:var(--paper)!important;border-radius:6px;box-shadow:none;
+  padding-inline:18px!important;
+}
+html[data-site][data-theme="ivory"] header.workspace-header .glass-button {background:transparent;border:0;box-shadow:none}
+html[data-site][data-theme="ivory"] header.workspace-header a[href*="contact-us"],
+html[data-site][data-theme="ivory"] header.workspace-header a[href*="get-in-touch"] {background:var(--brand)!important;color:var(--paper)!important;border-radius:6px}
+html[data-site][data-theme="ivory"] header.workspace-header a:is([href*="contact-us"],[href*="get-in-touch"]) .glass-button-text {color:var(--paper)!important}
+
+/* Keep the hero's live photography and all existing actions. The warm wash
+   supplies contrast without dimming the architecture on the right. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-hero {background:var(--wash)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-photos::after {
+  background:linear-gradient(90deg,#f6f1e9 0%,#f6f1e9f5 23%,#f6f1e9d9 40%,#f6f1e94d 60%,transparent 78%);
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-intro {color:var(--ink);width:min(57%,760px)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-intro h1 {
+  color:var(--ink);font-size:clamp(2.8rem,4.8vw,5.6rem);line-height:1.08;letter-spacing:-.04em;max-width:13ch;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-intro h1 em {color:var(--brand);font-style:italic}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-kicker {color:var(--brand);font-size:.72rem;letter-spacing:.12em}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-deck {color:#4d4239;max-width:37ch;text-shadow:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-actions {gap:14px 20px}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-actions>a {color:var(--brand);text-decoration-color:#772b3540}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-actions>a:first-child,
+html[data-site][data-theme="ivory"] main:is(#main,main) .flow-button:not(.flow-wise-link) {
+  background:var(--brand);color:var(--paper);border:1px solid var(--brand);border-radius:6px;
+  box-shadow:none;backdrop-filter:none;padding:14px 22px;min-height:46px;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.flow-wise-link,.sister-brand) {
+  background:transparent!important;border:1px solid #772b3540;border-radius:6px;color:var(--brand)!important;
+  box-shadow:none;padding:12px 18px;text-decoration:none;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery {
+  background:var(--frost);color:var(--ink);border:1px solid var(--frost-edge);border-radius:8px;
+  backdrop-filter:blur(18px);box-shadow:var(--soft-shadow);
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery :is(a,span,button) {color:var(--ink)}
+/* Solid text avoids the previous metallic, intermittently transparent headings. */
+html[data-site][data-theme="ivory"] main [data-focus-title],
+html[data-site][data-theme="ivory"] main [data-focus-title] * {
+  background-image:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;text-shadow:none;animation:none;
+}
+
+/* Quiet architectural surfaces. Retain carousel/reveal geometry, remove only
+   decorative beams and waves which competed with the photographs. */
+html[data-site][data-theme="ivory"] main :is(.architectural-backdrop,.architectural-reflection,.liquid-card-surface) {display:none!important}
+html[data-site][data-theme="ivory"] main :is([data-fluid-hero],.flow-chapter,.concept-hero)::after,
+html[data-site][data-theme="ivory"] main .flow-chapter::before {display:none}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow {
+  --optical-ink:var(--ink);--optical-paper:var(--paper);--flow-dark:var(--night);
+  --flow-line:var(--line);--flow-space:clamp(56px,6vw,96px);
+}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>:is(.ceo-premium-workspace,.ceo-location-near-you,.ceo-text-and-image,.ceo-client,.stagger-stories) {background:var(--paper);color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>:is(.ceo-premium-workspace,.ceo-client,.stagger-stories) {background:var(--wash)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.ceo-trust-by-counter {background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow .ceo-trust-by-counter :is(h5,.counter-number) {color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow .ceo-trust-by-counter .text-eyebrow {color:var(--muted)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow .ceo-trust-by-counter .container-sm>div>div>div+div {border-color:var(--line)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-premium-workspace>.pricing-stars {display:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-premium-workspace .swiper-slide>a.group {
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0;
+  backdrop-filter:none;box-shadow:0 4px 16px #28231f04;overflow:hidden;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-premium-workspace a.group>div:first-child {border-radius:0}
+html[data-site][data-theme="ivory"] main:is(#main,main) .workspace-card-details {background:none;backdrop-filter:none;box-shadow:none;border-radius:0}
+html[data-site][data-theme="ivory"] main:is(#main,main) .workspace-price {--brand:var(--ink);color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .workspace-price:has(.price-reels) {color:transparent}
+html[data-site][data-theme="ivory"] main:is(#main,main) .workspace-audience {color:var(--muted);border-color:var(--line)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .flow-region-links a {background:var(--wash);border:1px solid var(--line);border-radius:8px;box-shadow:none;color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .flow-region-links span:first-child {color:var(--brand)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-panel {border-radius:10px;border-color:var(--line);box-shadow:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-caption {background:#28231fb8;border:1px solid #fffcf74d;border-radius:8px;backdrop-filter:blur(16px);box-shadow:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-caption a.glass-button-wrap,
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-caption a .glass-button-text {color:var(--ink)!important}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.office-tour {background:var(--wash);color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-tour :is(h2,label,a,.flow-tour-caption) {color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-tour iframe {border-radius:10px;box-shadow:none;border-color:var(--line)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .client-glass-ribbon {background:transparent;border:0;box-shadow:none;backdrop-filter:none;border-radius:0}
+html[data-site][data-theme="ivory"] main:is(#main,main) .perspective-stories figure {background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:10px;box-shadow:var(--soft-shadow)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.flow-next {background:var(--section-tint);color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .flow-next>div {background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:12px 0}
+html[data-site][data-theme="ivory"] main:is(#main,main) .flow-next>div+div {border-left:1px solid #baa17b80;padding-left:40px}
+html[data-site][data-theme="ivory"] main:is(#main,main) .flow-next :is(h2,h3,p,a) {color:var(--ink)}
+
+/* The geographic view remains the single dark chapter. */
+html[data-site][data-theme="ivory"] .office-atlas {--atlas-ocean:#28231f;--atlas-depth:#211d19;background:var(--night);color:var(--paper)}
+html[data-site][data-theme="ivory"] .office-atlas :is(.atlas-top,.atlas-copy,.atlas-stage) {background:var(--night);color:var(--paper)}
+html[data-site][data-theme="ivory"] .office-atlas :is(.atlas-top,.atlas-stage)::after,
+html[data-site][data-theme="ivory"] .office-atlas .atlas-top::before {display:none}
+html[data-site][data-theme="ivory"] .office-atlas .atlas-stars {opacity:.35}
+html[data-site][data-theme="ivory"] .office-atlas .atlas-filter summary {background:#fffcf712;color:var(--paper);border:1px solid #fffcf74d;backdrop-filter:blur(16px);border-radius:6px}
+html[data-site][data-theme="ivory"] .office-atlas .atlas-choices {background:var(--night);color:var(--paper);border-color:#fffcf74d}
+html[data-site][data-theme="ivory"] .office-atlas .atlas-tooltip {background:var(--frost);color:var(--ink);border:1px solid var(--frost-edge);border-radius:10px;box-shadow:var(--soft-shadow)}
+html[data-site][data-theme="ivory"] .office-atlas .atlas-tooltip :is(strong,b,small) {color:var(--ink)}
+html[data-site][data-theme="ivory"] .atlas-building-pin {background:var(--brand)}
+html[data-site][data-theme="ivory"] :is(.atlas-building-popup,.atlas-back,.atlas-state-link) {background:var(--paper);color:var(--ink);border-color:var(--line);border-radius:6px}
+
+/* Inner pages and both brands inherit the same materials. */
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.regional-hero,.regional-country,.regional-country:nth-child(even),.wise-common-banner,.ceo-service-text-and-image[data-fluid-hero],.ceo-location-detail-available-services) {background:var(--wash);color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .regional-country:nth-child(even) {background:var(--paper)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .regional-country::before {display:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .regional-country :is(h2,h3,p,.regional-country-intro,.regional-office-count) {color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.regional-city-nav,.building-nav,.location-tabs) {background:var(--frost);color:var(--ink);border-color:var(--line);box-shadow:none;backdrop-filter:blur(16px)}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.regional-city-nav,.building-nav,.location-tabs) a {color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.service-glass-card,.glass-disclosure,.regional-office-copy) {background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:none;backdrop-filter:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .glass-disclosure::before {display:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card>div:first-child>img {border-radius:8px 8px 0 0}
+html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card :is(.button-collpase,.available-service-button-collpase-content) {background:var(--wash);color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .interior-hero {background:var(--wash)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .interior-hero>h1 {
+  width:fit-content;max-width:88%;margin-inline:6%;justify-self:start;
+  background:var(--frost);color:var(--ink);border:1px solid var(--frost-edge);
+  backdrop-filter:blur(16px);border-radius:8px;padding:24px 32px;text-shadow:none;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .interior-hero>h1::before {background:var(--brass)}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.wise-service-spaces-card-v3,.wise-ready-to-work,.wise-available-locations-card,.company-services) {background:var(--wash);color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .company-services :is(h2,h3,ul,a) {color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .company-services article {border-color:var(--line)}
+
+/* Replace metallic bevels with clear, consistent controls. Existing wrappers
+   and event targets stay intact (including carousel and disclosure buttons). */
+html[data-site][data-theme="ivory"] .glass-button-wrap {
+  --foreground:var(--ink);--background:var(--paper);color:var(--ink)!important;
+  filter:none;box-shadow:none;border-radius:6px;
+}
+html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button {
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:none;backdrop-filter:none;
+}
+html[data-site][data-theme="ivory"] .glass-button-wrap :is(.glass-button-text,.flow-arrow) {color:inherit!important;-webkit-text-fill-color:currentColor!important;text-shadow:none}
+html[data-site][data-theme="ivory"] .glass-button-wrap :is(.glass-button-shadow,.glass-button-shine) {display:none}
+html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button::before,
+html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button::after {display:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(a,button).glass-button-wrap:is([href*="contact"],[href*="get-in-touch"],.book-a-tour-button) {--foreground:var(--paper);color:var(--paper)!important}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(a,button).glass-button-wrap:is([href*="contact"],[href*="get-in-touch"],.book-a-tour-button) .glass-button {background:var(--brand);border-color:var(--brand)}
+
+/* Forms and office comparison stay deliberately opaque and easy to scan. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card :is(a,button).glass-button-wrap .glass-button {background:var(--brand);border-color:var(--brand)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card :is(a,button).glass-button-wrap,
+html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card :is(a,button).glass-button-wrap .glass-button-text {color:var(--paper)!important}
+html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button-text::after {display:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-office-banner-with-tabs {background:var(--wash)}
+html[data-site][data-theme="ivory"] main [data-solution-choice] {background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:none;backdrop-filter:none;margin-bottom:10px}
+html[data-site][data-theme="ivory"] main [data-solution-choice]:is(.active,:hover) {background:var(--brand);color:var(--paper)}
+html[data-site][data-theme="ivory"] main .office-arc>.arc-heading {padding-inline:5%}
+html[data-site][data-theme="ivory"] main .arc-caption {background:#28231fb8;backdrop-filter:blur(16px)}
+html[data-site][data-theme="ivory"] main .workwise-commitments-list {background:var(--wash);color:var(--ink)}
+html[data-site][data-theme="ivory"] main .workwise-commitments-list :is(.text-white,h4,h5,p) {color:var(--ink)}
+html[data-site][data-theme="ivory"] main .workwise-commitments-list :is(td,th) {background:transparent;border-bottom:1px solid var(--line);border-radius:0}
+html[data-site][data-theme="ivory"] main .workwise-commitments-list th img {filter:brightness(0);opacity:.8}
+html[data-site][data-theme="ivory"] main .workwise-content-with-background {background-color:var(--night)}
+html[data-site][data-theme="ivory"] main .workwise-content-with-background>div>img {background:none!important;mix-blend-mode:luminosity;opacity:.45}
+html[data-site][data-theme="ivory"] main .workwise-content-with-background code {color:var(--brass)}
+html[data-site][data-theme="ivory"] main .workwise-content-with-background .bg-white img {filter:brightness(.3) saturate(.2)}
+html[data-site][data-theme="ivory"] header.workwise-header .nav-menu {gap:clamp(18px,2vw,32px)}
+html[data-site][data-theme="ivory"] main.has-enquiry-flow {background:var(--paper)}
+html[data-site][data-theme="ivory"] .enquiry-flow {--ef-accent:var(--brand);--ef-tint:#772b3508;color:var(--ink)}
+html[data-site][data-theme="ivory"] .enquiry-flow :is(h2,.ef-purpose,.ef-choice) {color:var(--ink)}
+html[data-site][data-theme="ivory"] .enquiry-flow :is(.ef-purpose,.ef-choice,.ef-clock-dial,.ef-review) {background:var(--wash);border-color:var(--line);border-radius:8px;box-shadow:none}
+html[data-site][data-theme="ivory"] .enquiry-flow .ef-clock-dial {border-radius:50%}
+html[data-site][data-theme="ivory"] .enquiry-flow :is(input,textarea,select) {background:var(--paper);border-color:var(--section-rule);color:var(--ink);border-radius:6px}
+html[data-site][data-theme="ivory"] .enquiry-flow .ef-track {background:var(--section-tint)}
+html[data-site][data-theme="ivory"] .office-comparison {color:var(--ink)}
+html[data-site][data-theme="ivory"] .oc-slot select {background:var(--paper);color:var(--ink);border-color:var(--section-rule);border-radius:6px}
+html[data-site][data-theme="ivory"] .oc-slot select:focus-visible {outline-color:var(--brand)}
+html[data-site][data-theme="ivory"] .oc-names a {color:var(--brand)}
+
+/* Warm, calm footer; original brand marks and complete directories remain. */
+html[data-site][data-theme="ivory"] body:has(main) footer {background:var(--night);color:var(--paper);--brand:var(--brass);--chrome:var(--night);--chrome-text:var(--paper);--chrome-muted:#ded3c3}
+html[data-site][data-theme="ivory"] footer .footer-directory :is(h5,h6) {color:var(--brass)}
+html[data-site][data-theme="ivory"] footer .footer-layout a {text-shadow:none}
+
+/* Small, useful feedback. Leave scroll native and never hide readable content. */
+@media(hover:hover) and (pointer:fine) {
+  html[data-theme="ivory"] :is(.flow-button,.ef-purpose,.ef-choice,.glass-button-wrap) {transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,translate .2s ease}
+  html[data-theme="ivory"] :is(.ef-purpose,.ef-choice,.glass-button-wrap):hover {border-color:var(--brand);translate:0 -2px}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-actions>a:first-child:hover {background:var(--brand-dark);border-color:var(--brand-dark)}
+}
+@media(max-width:700px) {
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-hero {min-height:0;display:flex;flex-direction:column;padding:0}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-hero>.workspace-gallery {position:static;order:0;width:100%;height:260px;flex:none}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-hero .gallery-stage {position:static;height:260px;min-height:0}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-photos {position:relative;inset:auto;order:0;flex:none;width:100%;height:260px;min-height:0;border-radius:0}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-photos::after {background:linear-gradient(0deg,#f6f1e9,transparent 32%)}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-intro {position:relative;order:1;width:100%;margin:0;padding:28px 6% 96px;transform:none}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-intro h1 {font-size:clamp(2.5rem,9.5vw,4rem);max-width:16ch}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery {position:absolute;z-index:4;bottom:20px;left:6%;right:6%;max-width:88%;width:auto;font-size:.72rem;padding:10px 12px;gap:8px}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-hero .gallery-preview {top:184px;bottom:auto;right:16px}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .flow-next>div+div {border-left:0;border-top:1px solid #baa17b80;padding:28px 0 0}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .interior-hero>h1 {padding:18px 20px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme="ivory"] :is(.flow-button,.ef-purpose,.ef-choice,.glass-button-wrap) {transition:none;translate:none}
+}
+@media(prefers-reduced-transparency:reduce) {
+  html[data-theme="ivory"] {--frost:var(--paper)}
+  html[data-site][data-theme="ivory"] header.workspace-header::before,
+  html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery {backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@supports not (backdrop-filter:blur(1px)) {
+  html[data-theme="ivory"] {--frost:var(--paper)}
+}

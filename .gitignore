@@ -9,6 +9,7 @@
 /reports/recovery/
 /reports/rebuild/original-pages/
 /reports/visual-references/
+/reports/design-draft/
 
 # Build output
 /dist/

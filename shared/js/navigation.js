@@ -18,12 +18,12 @@
       (url.pathname === otherHome.pathname || url.pathname === otherHome.pathname+'index.html');
   }
 
-  function switchBrand(url) {
-    if (shell) return shell.open(url.href,other);
+  function openView(url,brand = other) {
+    if (shell) return shell.open(url.href,brand);
     const selected = ++selection;
     loadingShell ||= import(moduleUrl.href).then(module=>window.BrandView = module.createBrandView());
     loadingShell.then(view=>{
-      if (selection === selected) view.open(url.href,other);
+      if (selection === selected) view.open(url.href,brand);
     }).catch(()=>{ if (selection === selected) location.assign(url); });
     return true;
   }
@@ -38,7 +38,7 @@
     if (otherBrandHome(url)) {
       event.preventDefault();
       pending?.abort();
-      switchBrand(url);
+      openView(url);
     } else {
       selection++;
       (shell || window.BrandView)?.cancel();
@@ -71,7 +71,7 @@
   const directory = path => site === 'ceosuite' && /^(locations\.html|location-listing\/index--[\w-]+\.html)$/.test(path);
   const relative = url => url.pathname.slice(base.pathname.length);
   const simple = new Set(['privacy-policy.html', 'terms-of-use.html', ...(site === 'ceosuite'
-    ? ['our-brands.html','compare-plans.html'] : ['why-choose-us.html','spaces.html','locations.html','get-in-touch.html',
+    ? ['our-brands.html','compare-plans.html','contact-us.html'] : ['why-choose-us.html','spaces.html','locations.html','get-in-touch.html',
       'book-a-tour.html','property-owner.html','booking.html'])]);
   const routes = new Set((window.BRAND_PAGES || []).map(row => row.path));
   // Keep the starting page's initialized sliders, search results and controls for Back.
@@ -266,7 +266,14 @@
 
   function visit(value) {
     const url = new URL(value,location.href);
-    if (!eligible(url)) return !!(shell && url.origin === location.origin && url.pathname.startsWith(base.pathname) && shell.open(url.href,site));
+    if (!eligible(url)) {
+      if (url.origin !== location.origin || !url.pathname.startsWith(base.pathname)) return false;
+      // Legacy widgets need a complete window. Reuse the existing brand view so
+      // they initialize normally while the outer document and history persist.
+      const path = relative(url);
+      if (!shell && !routes.has(path) && path !== '' && path !== 'index.html') return false;
+      return url.href === location.href || openView(url,site);
+    }
     if (url.href !== location.href) load(url,false);
     return true;
   }

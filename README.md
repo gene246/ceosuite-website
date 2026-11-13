@@ -1,6 +1,6 @@
 # CEO SUITE and Work Wise
 
-One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/`. The project root opens CEO SUITE. Both sections share brand navigation and assets. Their designs follow the two concept boards in `wireframes/`.
+One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/`. The project root opens CEO SUITE. Both sections share brand navigation and assets. The current design draft uses the approved warm ivory and burgundy palette with selective frosted glass. The older concept boards remain in `wireframes/`.
 
 ## Preview
 
@@ -20,7 +20,9 @@ The archive keeps staging and production separate. Work Wise retains its `/workw
 
 Edit the brand HTML pages directly. The local search, directory filters, article lists and Work Wise booking steps live in `shared/js/brand-pages.js`. Enquiry buttons open email or WhatsApp using the public destinations configured in the local `.env`. The circular WhatsApp shortcut opens the separate direct chat at +65 8083 7723. See `.env.example` for the form settings. The booking flow collects preferences for an enquiry. Availability, payment and delivery require a backend or an operator.
 
-The wireframe styling is in `shared/css/brand-design.css`. Shared layout changes live in `scripts/brand_design.py`. The fonts and their licenses are in `shared/fonts/`. The enquiry defaults are drawn from the [CEO SUITE Singapore contact directory](https://prelive.ceosuite.com/en-sg/contact-us/) and the [Work Wise Hong Kong enquiry page](https://prelive.ceosuite.com/workwise/en-hk/get-in-touch/).
+The final design theme is in `shared/css/ivory-theme.css`; edit its opening custom properties for palette changes. The existing layout foundation is in `shared/css/brand-design.css`. Shared layout changes live in `scripts/brand_design.py`. The fonts and their licenses are in `shared/fonts/`. The enquiry defaults are drawn from the [CEO SUITE Singapore contact directory](https://prelive.ceosuite.com/en-sg/contact-us/) and the [Work Wise Hong Kong enquiry page](https://prelive.ceosuite.com/workwise/en-hk/get-in-touch/).
+
+Internal navigation keeps the outer document alive. Compatible pages, including enquiries, replace the main content. Registered legacy pages reuse `shared/js/brand-view.js` to initialize their existing widgets in a same-origin view. History and direct links remain available; hosts that prohibit framing retain the existing full-page fallback.
 
 With the dev server on port 8080 and Playwright Chromium installed, run `python scripts/test-content-functionality.py` to check all enquiry purposes, country/state ordering, responsive office comparison, and state-to-office map navigation. Set `TEST_BASE_URL` for another server. Email and WhatsApp handoffs are intercepted without delivery.
 
@@ -31,6 +33,10 @@ Edit the separate `email` and `whatsapp` entries in each brand's `data/contact-t
 To repeat the offline import, run `python scripts/import-design.py` with Python 3.9+ and `lxml` installed. This overwrites the 159 imported HTML pages and both generated page indexes. Make reusable template changes in the importer and the brand `partials/` folders before regenerating. The original hand-built pages replaced during import were backed up in `reports/rebuild/original-pages/`. Normal editing, preview and build require only Node.
 
 With the dev server running on port 8080, `python scripts/compare-design.py` uses Python Playwright and Chromium to compare every imported route at 390px and 1440px. The paired layout measurements, changed link destinations and local anchor checks are in `reports/rebuild/`. Pass `rebuild` to rerun against the saved reference measurements.
+
+## Design validation
+
+With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered.
 
 ## Recovery commands
 

@@ -11,7 +11,8 @@
   },
   "sources": {
     "tokens": [
-      "shared/css/brand-design.css"
+      "shared/css/brand-design.css",
+      "shared/css/ivory-theme.css"
     ],
     "components": [
       "scripts/brand_design.py",
@@ -26,9 +27,12 @@
   "design": {
     "colorMode": "light",
     "colors": {
-      "paper": "#ffffff",
-      "CEO SUITE": "#84233d",
-      "Work Wise": "#234e6d"
+      "paper": "#FFFCF7",
+      "cream": "#F6F1E9",
+      "ink": "#28231F",
+      "burgundy": "#772B35",
+      "stone": "#E9DFD2",
+      "brass": "#BAA17B"
     },
     "typography": {
       "display": "Playfair Display",
@@ -59,13 +63,18 @@
   "decisions": [
     {
       "id": "workspace-palette",
-      "decision": "Use white surfaces and real workspace photography across both brands. Burgundy identifies CEO SUITE and ink blue identifies Work Wise.",
+      "decision": "Use warm ivory and cream surfaces with real workspace photography across both brands. Burgundy identifies primary actions; retain original CEO SUITE and Work Wise logos.",
       "source": "Client direction and existing brand assets"
     },
     {
       "id": "workspace-motion",
       "decision": "Open each brand on its own photographic slideshow. Show a skippable perspective entrance on direct arrivals and browser refreshes and keep rotation manual for reduced motion. Link each caption to the featured space.",
       "source": "Matcha Marketing demo, 21st.dev Perspective Tunnel Hero and Squeeze Carousel"
+    },
+    {
+      "id": "ivory-design-draft",
+      "decision": "Approved warm ivory and burgundy palette across both brands, selective frosted navigation and photographic overlays, dark cropped globe, quiet solid reading surfaces. Supersedes monochrome and metallic surfaces.",
+      "source": "User-approved palette 1 and multi-page reference, November 2026"
     }
   ],
   "evidence": [],

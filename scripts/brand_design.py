@@ -496,6 +496,8 @@ def apply_design(doc, brand, slug, stylesheet):
                     paragraph.addprevious(element)
                 paragraph.getparent().remove(paragraph)
     etree.SubElement(doc.find("head"), "link", rel="stylesheet", href=stylesheet)
+    etree.SubElement(doc.find("head"), "link", rel="stylesheet", href=stylesheet.replace("brand-design.css", "ivory-theme.css"))
+    doc.set("data-theme", "ivory")
     doc.set("data-page", slug)
     design_footer(doc, brand)
     floating_whatsapp(doc)
