@@ -8,8 +8,7 @@
 !/mirror/index.html
 /reports/recovery/
 /reports/rebuild/original-pages/
-/ref-*.jpg
-/t-*.jpg
+/reports/visual-references/
 
 # Build output
 /dist/

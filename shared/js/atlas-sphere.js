@@ -6,6 +6,11 @@ function landTexture() {
   const canvas=document.createElement('canvas');canvas.width=1440;canvas.height=720;
   const ctx=canvas.getContext('2d');ctx.fillStyle='#123e60';ctx.fillRect(0,0,1440,720);ctx.fillStyle='#276747';
   for(const ring of boundaries){ctx.beginPath();ring.forEach(([lon,lat],i)=>{const x=(lon+180)*4,y=(90-lat)*4;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.fill();}
+  // Geographic grid rotates with the earth, rather than sitting over the screen.
+  ctx.strokeStyle='rgba(191,211,211,.32)';ctx.lineWidth=1.4;ctx.beginPath();
+  for(let lon=-180;lon<=180;lon+=30){const x=(lon+180)*4;ctx.moveTo(x,0);ctx.lineTo(x,720);}
+  for(let lat=-60;lat<=60;lat+=30){const y=(90-lat)*4;ctx.moveTo(0,y);ctx.lineTo(1440,y);}
+  ctx.stroke();
   texture=ctx.getImageData(0,0,1440,720).data;return texture;
 }
 

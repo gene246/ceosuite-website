@@ -79,7 +79,7 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
       pin.dataset.lon=state.offices[i].lon;pin.dataset.lat=state.offices[i].lat;
       if(Math.hypot(px-x,py-y)>2)lines.push(`<path d="M${x},${y}L${px},${py}"/><circle cx="${x}" cy="${y}" r="2"/>`);
     });
-    svg.innerHTML='<g class="atlas-land">'+land+'</g><g class="atlas-state-outline">'+outline+'</g><g class="atlas-leaders">'+lines.join('')+'</g>';
+    svg.innerHTML='<g class="atlas-land">'+land+'</g><g class="atlas-state-halo">'+outline+'</g><g class="atlas-state-outline">'+outline+'</g><g class="atlas-leaders">'+lines.join('')+'</g>';
     position();
   }
   const observer=new ResizeObserver(draw);observer.observe(host);draw();
