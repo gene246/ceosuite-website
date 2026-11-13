@@ -1,4 +1,6 @@
 /* Progressive enquiry UI. Source forms remain the schema and no-script fallback. */
+import {countryGroups, directory} from './location-directory.js';
+import {mountClock} from './enquiry-clock.js';
 const sheet = new URL('../css/enquiry-flow.css', import.meta.url);
 if (!document.querySelector(`link[href="${sheet.href}"]`)) {
   const link=document.createElement('link');link.rel='stylesheet';link.href=sheet;document.head.append(link);
@@ -26,13 +28,19 @@ function mount() {
       options:e.options?[...e.options].filter(o=>o.value).map(o=>({value:o.value,label:o.label})):null,
       min:e.min,max:e.max,autocomplete:e.autocomplete,fill:e.dataset.fill
     }));
-    // Use separate email/phone fields for the original either-channel tour input.
-    const contact=fields.findIndex(f=>f.name==='contact');
-    if(contact>=0) fields.splice(contact,1,{name:'email',label:'Email',type:'email'}, {name:'phone',label:'Phone Number',type:'tel'});
-    const officeField=fields.find(f=>f.name==='location'&&f.fill==='locations'&&f.options?.length>15);
+    // The visitor replies through their chosen app; no separate contact or notes screen.
+    for(let i=fields.length-1;i>=0;i--) {
+      if(['email','phone','contact'].includes(fields[i].name)||fields[i].type==='textarea'||(fields[i].name==='company'&&option.value!=='partner'))fields.splice(i,1);
+    }
+    if(option.value==='partner'&&!fields.some(f=>f.name==='company'))fields.push({name:'company',label:'Company Name',type:'text',required:true,autocomplete:'organization'});
+    for(const f of fields) {
+      f.label=f.name==='company'?'Company Name':f.label.replace(/\b\w/g,c=>c.toUpperCase());
+      if(f.options)f.options=f.options.filter(o=>!/not sure yet/i.test(o.label));
+    }
+    const officeField=fields.find(f=>f.name==='location'&&f.fill==='locations');
     if(officeField) {
-      officeField.options.forEach(o=>{o.city=window.CEO_LOCATIONS?.find(l=>l.name===o.value)?.city||o.label.split(' – ')[1];});
-      if(officeField.options.every(o=>o.city))fields.unshift({name:'cityChoice',label:'City',type:'choice',required:true,
+      officeField.options.forEach(o=>{const office=directory.find(l=>l.name===o.value||l.name.replace(/^Work Wise /,'')===o.value);o.city=office?.city||o.label.split(' – ')[1];});
+      if(officeField.options.every(o=>o.city))fields.unshift({name:'cityChoice',label:'State',type:'choice',required:true,
         value:officeField.options.find(o=>o.value===officeField.value)?.city||'',options:[...new Set(officeField.options.map(o=>o.city))].map(c=>({label:c,value:c}))});
     }
     sources.set(option.value,{title:option.label,template:form.dataset.template,fields,hosted:form.querySelector('.workwise-source-link')?.href});
@@ -60,12 +68,8 @@ function mount() {
   main.firstElementChild.after(host);main.classList.add('has-enquiry-flow');
   source.hidden=true;source.classList.add('ef-source');
   const oldBooking=main.querySelector('#workspace-booking');if(oldBooking){oldBooking.hidden=true;oldBooking.classList.add('ef-source');}
-  // Preserve direct office/contact information in a separate, compact disclosure.
   const oldBlock=source.closest('[block-name]');
-  if(oldBlock && oldBlock.parentElement===main) {
-    const details=node('details',null,'','ef-direct-contact');node('summary',details,'Prefer to Contact an Office Directly?');
-    oldBlock.before(details);details.append(oldBlock);
-  }
+  if(oldBlock && oldBlock.parentElement===main){oldBlock.hidden=true;oldBlock.classList.add('ef-source');}
   let purpose=sources.has(query.get('type'))?query.get('type'):null,index=purpose?0:-1;
   let month=new Date();month.setDate(1);
   const top=node('div',host,'','ef-top');node('span',top,wise?'WORK WISE · ENQUIRE NOW':'CEO SUITE · ENQUIRE NOW','ef-eyebrow');
@@ -73,27 +77,23 @@ function mount() {
   const track=node('div',host,'','ef-track'),bar=node('span',track);
   const body=node('div',host,'','ef-body');
   const footer=node('div',host,'','ef-footer');
-  let currentInputs=[],currentChecks=[];
+  let currentInputs=[];
   const val=()=>answers.get(purpose);
   function steps() {
     const fields=sources.get(purpose).fields;
-    const identity=['name','firstName','lastName','company'],reach=['email','phone'];
+    const identity=['name','firstName','lastName','company'];
     const out=[];
     const ordered=[...fields].sort((a,b)=>{
       const priority=f=>['space','interest','service','cityChoice','location','duration','date','startDate','time','endTime','people'].indexOf(f.name);
       return (priority(a)<0?50:priority(a))-(priority(b)<0?50:priority(b));
     });
     for(const f of ordered) {
-      if(identity.includes(f.name)||reach.includes(f.name)||f.type==='textarea')continue;
+      if(identity.includes(f.name))continue;
       if(purpose==='booking' && ['time','endTime'].includes(f.name) && val().duration!=='Hourly')continue;
-      out.push({title:({space:'What Kind of Space Do You Need?',interest:'What Are You Interested In?',service:'How Can We Support You?',location:'Where Would You Like to Be?',date:'Choose Your Preferred Date',startDate:'When Would You Like to Start?',time:'Choose a Start Time',endTime:'Choose an End Time',people:'How Many People?',duration:'How Long Do You Need the Space?'})[f.name]||f.label,fields:[f]});
+      out.push({title:f.fill==='cities'?'Choose A State':({space:'What Kind of Space Do You Need?',interest:'What Are You Interested In?',service:'How Can We Support You?',cityChoice:'Choose A State',location:'Choose An Office',date:'Choose Your Preferred Date',startDate:'When Would You Like to Start?',time:'Choose a Start Time',endTime:'Choose an End Time',people:'How Many People?',duration:'How Long Do You Need the Space?'})[f.name]||f.label,fields:[f]});
     }
     const names=fields.filter(f=>identity.includes(f.name));
-    const company=names.filter(f=>f.name==='company'),personal=names.filter(f=>f.name!=='company');
-    if(personal.length)out.push({title:'What Should We Call You?',fields:personal});
-    if(company.length)out.push({title:'Which Company Are You With?',fields:company});
-    out.push({title:'How Can Our Team Reach You?',fields:fields.filter(f=>reach.includes(f.name))});
-    const notes=fields.filter(f=>f.type==='textarea');if(notes.length)out.push({title:'Anything Else We Should Know?',fields:notes});
+    if(names.length)out.push({title:purpose==='partner'?'Your Name And Company':'What Should We Call You?',fields:names});
     out.push({title:'Ready to Share Your Enquiry?',review:true,fields:[]});
     return out;
   }
@@ -107,18 +107,20 @@ function mount() {
       const rule=spaceRules.find(s=>s.value===value),office=officeRules.find(o=>o.value===val().location);
       if(office&&!office.spaces.includes(rule?.sku))val().location='';
     }
-    render(false);
+    if(f.name==='time')val().endTime='';
+    index++;render();
   }
   function choices(f,parent,options) {
-    const grid=node('div',parent,'','ef-choices');grid.setAttribute('role','group');grid.setAttribute('aria-label',f.label);
-    for(const item of options) {
-      const b=button(grid,item.label,()=>choose(f,item.value),'ef-choice');b.dataset.value=item.value;
-      b.setAttribute('aria-pressed',String(val()[f.name]===item.value));b.disabled=!!item.disabled;
+    const stateField=f.name==='cityChoice'||(f.name==='location'&&f.fill==='cities');
+    const groups=stateField?countryGroups().map(g=>({country:g.country,options:options.filter(o=>g.states.some(s=>s.name===o.value)).sort((a,b)=>a.label.localeCompare(b.label))})).filter(g=>g.options.length):[{options}];
+    for(const group of groups) {
+      if(group.country)node('h3',parent,group.country,'ef-country-heading');
+      const grid=node('div',parent,'','ef-choices');grid.setAttribute('role','group');grid.setAttribute('aria-label',group.country||f.label);
+      for(const item of group.options) {
+        const b=button(grid,item.label,()=>choose(f,item.value),'ef-choice');b.dataset.value=item.value;
+        b.setAttribute('aria-pressed',String(val()[f.name]===item.value));b.disabled=!!item.disabled;
+      }
     }
-    if(!f.required) {
-      const b=button(grid,'Not Sure Yet',()=>choose(f,''),'ef-choice');b.setAttribute('aria-pressed',String(!val()[f.name]));
-    }
-    currentChecks.push(()=>!f.required||!!val()[f.name]);
   }
   function calendar(f,parent) {
     const multiple=purpose==='booking'&&f.name==='date'&&['Hourly','Full Day'].includes(val().duration);
@@ -137,40 +139,25 @@ function mount() {
         if(multiple) {
           const next=new Set(dates);next.has(iso)?next.delete(iso):next.add(iso);
           val().dates=[...next].sort().join(', ');val().date=[...next].sort()[0]||'';
-        } else val()[f.name]=iso;
-        render(false);
+        } else {val()[f.name]=iso;index++;}
+        render(!multiple);
       },'ef-day');
       b.dataset.date=iso;b.setAttribute('aria-label',date.toLocaleDateString('en',{dateStyle:'full'}));b.setAttribute('aria-pressed',String(dates.includes(iso)));b.disabled=iso<today();
     }
-    node('p',cal,multiple?'Select one or more dates. Tap a selected date to remove it.':'Preferred date only — our team will confirm availability.','ef-help');
+    if(multiple)node('p',cal,'Select One Or More Dates','ef-help');
     node('p',cal,dates.length?dates.join(' · '):'No Date Selected','ef-selection');
-    if(!f.required)button(cal,'I’m Flexible',()=>{val()[f.name]='';render(false);},'ef-text-button');
-    currentChecks.push(()=>!f.required||!!val()[f.name]);
-  }
-  function phone(f,parent) {
-    const row=node('div',parent,'','ef-phone');
-    const countries=window.intlTelInput?.getCountryData?.()||[{iso2:'sg',name:'Singapore',dialCode:'65'},{iso2:'hk',name:'Hong Kong',dialCode:'852'}];
-    val().phoneCountry||=wise?'hk':'sg';
-    const selected=countries.find(c=>c.iso2===val().phoneCountry)||countries[0];
-    const details=node('details',row,'','ef-country'),summary=node('summary',details);
-    // Reuse the existing telephone flag sprite for consistent Windows rendering.
-    node('span',summary,'','iti__flag iti__'+selected.iso2);node('span',summary,selected.iso2.toUpperCase()+' +'+selected.dialCode);summary.setAttribute('aria-label','Phone Country Code');
-    const list=node('div',details,'','ef-country-list'),search=node('input',list);search.type='search';search.placeholder='Find Country';search.setAttribute('aria-label','Find Phone Country');
-    const rows=node('div',list);
-    for(const country of countries) {
-      const b=button(rows,'',()=>{val().phoneCountry=country.iso2;render(false);body.querySelector('[name=phone]')?.focus();},'ef-country-option');
-      node('span',b,'','iti__flag iti__'+country.iso2);node('span',b,`${country.name} +${country.dialCode}`);
-      b.dataset.search=(country.name+' '+country.dialCode).toLowerCase();
-    }
-    search.addEventListener('input',()=>{for(const b of rows.children)b.hidden=!b.dataset.search.includes(search.value.toLowerCase());});
-    const input=node('input',row);input.id='ef-'+f.name;input.name=f.name;input.type='tel';input.autocomplete='tel-national';input.placeholder='Your Phone Number';input.value=val()[f.name]||'';input.required=!!f.required;
-    input.title='Enter a phone number using digits, spaces, +, parentheses or hyphens.';
-    input.setAttribute('aria-label',f.label);input.addEventListener('input',()=>val()[f.name]=input.value);currentInputs.push(input);
-    node('p',parent,'Choose a country code, then enter your number.','ef-help');
+    if(!f.required)button(cal,'I’m Flexible',()=>{val()[f.name]='';index++;render();},'ef-text-button');
   }
   function field(f) {
-    const group=node('div',body,'','ef-field'),label=node('label',group,f.label+(f.required?' *':' · Optional'));
-    label.htmlFor='ef-'+f.name;
+    const group=node('div',body,'','ef-field');
+    if(!['choice','date','time','number'].includes(f.type)) {
+      const label=node('label',group,f.label+(f.required?' *':' · Optional'));label.htmlFor='ef-'+f.name;
+    }
+    if(f.type==='time'||f.name==='time'||f.name==='endTime') {
+      const min=f.min||f.options?.[0]?.value||'00:00',max=purpose==='booking'&&f.name==='time'?'22:30':f.max||f.options?.at(-1)?.value||'23:30';
+      mountClock(group,{label:f.label,value:val()[f.name],min,max,after:f.name==='endTime'?val().time:null,onChange:value=>{const changed=val()[f.name]!==value;val()[f.name]=value;if(f.name==='time'&&changed)val().endTime='';}});
+      return;
+    }
     if(f.type==='choice') {
       let options=f.options;
       if(f.name==='location'&&val().cityChoice)options=options.filter(o=>o.city===val().cityChoice);
@@ -182,24 +169,6 @@ function mount() {
       choices(f,group,options);return;
     }
     if(f.type==='date'){calendar(f,group);return;}
-    if(f.type==='time') {
-      group.classList.add('ef-time');
-      const options=[],from=Number((f.min||'00:00').split(':')[0]),to=Number((f.max||'23:30').split(':')[0]);
-      for(let h=from;h<=to;h++)for(const m of purpose==='booking'?[0]:[0,30]) {
-        const time=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-        if(f.max&&time>f.max)continue;
-        options.push({value:time,label:time,disabled:purpose==='booking'&&f.name==='endTime'&&time<=(val().time||'')});
-      }
-      const periods=[['Morning',6,12],['Afternoon',12,18],['Evening',18,24],['Overnight',0,6]].filter(([,a,b])=>options.some(o=>Number(o.value.slice(0,2))>=a&&Number(o.value.slice(0,2))<b));
-      const key='_period_'+f.name;
-      val()[key] ||= periods.find(([,a,b])=>val()[f.name]&&Number(val()[f.name].slice(0,2))>=a&&Number(val()[f.name].slice(0,2))<b)?.[0]||periods[0][0];
-      const tabs=node('div',group,'','ef-periods');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Time of Day');
-      for(const [name] of periods){const b=button(tabs,name,()=>{val()[key]=name;render(false);},'ef-button');b.setAttribute('aria-pressed',String(val()[key]===name));}
-      const [,a,b]=periods.find(p=>p[0]===val()[key])||periods[0];
-      choices({...f,required:purpose==='booking'||f.required},group,options.filter(o=>Number(o.value.slice(0,2))>=a&&Number(o.value.slice(0,2))<b));
-      node('p',group,'Times are local to your chosen office. Availability will be confirmed.','ef-help');return;
-    }
-    if(f.type==='tel'){phone(f,group);return;}
     if(f.type==='number') {
       choices(f,group,[1,2,4,6,8,10,12,20,50].map(n=>({value:String(n),label:String(n)})));
       const row=node('div',group,'','ef-stepper');
@@ -214,11 +183,8 @@ function mount() {
   }
   function variables() {
     const values={...val()};
-    if(values.phone?.trim()&&!/^(\+|00)/.test(values.phone.trim())) {
-      const country=window.intlTelInput?.getCountryData?.().find(c=>c.iso2===values.phoneCountry);
-      values.phone='+'+(country?.dialCode||(wise?'852':'65'))+' '+values.phone.trim();
-    }
-    if(wise&&purpose==='tour')values.contact=[values.email,values.phone].filter(Boolean).join(' / ');
+    const office=directory.find(o=>o.name===values.location),state=values.cityChoice||office?.city||values.location;
+    values.country=directory.find(o=>o.city===state)?.country||'';
     if(purpose==='booking') {
       const hourly=values.duration==='Hourly',multi=hourly||values.duration==='Full Day';
       const dates=multi?(values.dates||values.date):values.date;
@@ -229,10 +195,12 @@ function mount() {
         else{from.setDate(1);until.setMonth(until.getMonth()+1,0);}
         values.dates=(isoDate(from)<today()?today():isoDate(from))+' – '+isoDate(until);
       }
-      const hours=(Number(values.endTime?.slice(0,2))-Number(values.time?.slice(0,2)));
+      const minutes=time=>{const [h,m]=(time||'00:00').split(':').map(Number);return h*60+m;};
+      const hours=(minutes(values.endTime)-minutes(values.time))/60;
       const units=hourly?hours*(dates?.split(', ').length||0):values.duration==='Weekly'?40:values.duration==='Monthly'?176:8*(dates?.split(', ').length||0);
       const rate=spaceRules.find(s=>s.value===values.space)?.rate;
       values.timeRange=hourly?`${values.time} – ${values.endTime}`:'';
+      if(!hourly){delete values.time;delete values.endTime;}
       values.estimate=rate&&units>0?'HKD '+(rate*units).toLocaleString('en-HK'):'';
     }
     return values;
@@ -243,25 +211,19 @@ function mount() {
       if(input.type==='tel'&&input.value.trim()&&(!/^[+0-9() .-]+$/.test(input.value)||input.value.replace(/\D/g,'').length<6||input.value.replace(/\D/g,'').length>15))input.setCustomValidity('Enter a valid phone number with 6 to 15 digits.');
       if(!input.reportValidity())return false;
     }
-    const reach=steps()[index]?.fields.some(f=>f.name==='email');
-    if(wise&&purpose==='tour'&&reach&&!val().email.trim()&&!val().phone.trim()){error('Enter an email address or a phone number.');return false;}
-    if(currentChecks.some(check=>!check())){error('Choose an option to continue.');return false;}
-    if(purpose==='booking'&&steps()[index]?.fields[0]?.name==='endTime'&&val().endTime<=val().time){error('Choose an end time after your start time.');return false;}
     return true;
   }
-  function error(message){const e=body.querySelector('.ef-error')||node('p',body,'','ef-error');e.setAttribute('role','alert');e.textContent=message;}
   function render(focus=true) {
     const active=document.activeElement;
     const activeText=host.contains(active)?active.textContent:null;
     const activeLabel=host.contains(active)?active.getAttribute('aria-label'):null;
-    body.replaceChildren();footer.replaceChildren();currentInputs=[];currentChecks=[];
+    body.replaceChildren();footer.replaceChildren();currentInputs=[];
     const sequence=purpose?steps():[],step=sequence[index];
     progress.textContent=index<0?'Start Here':`Step ${index+1} of ${sequence.length}`;
     bar.style.width=index<0?'0%':((index+1)/sequence.length*100)+'%';
     host.dataset.purpose=purpose||'';host.dataset.step=index<0?'purpose':step.review?'review':step.fields.map(f=>f.name).join(',');
     const title=node('h2',body,index<0?'What Can We Help You With?':step.title);title.tabIndex=-1;
     if(index<0) {
-      node('p',body,'Choose one to get started. We’ll only ask what’s relevant.','ef-intro');
       const grid=node('div',body,'','ef-purpose-grid');
       for(const [key,schema] of sources) {
         const b=button(grid,'',()=>{purpose=key;index=0;render();},'ef-purpose');b.dataset.purpose=key;
@@ -269,7 +231,6 @@ function mount() {
       }
     } else {
       if(step.review) {
-        node('p',body,'Review your answers. Your chosen app will open with the message ready to send.','ef-intro');
         const list=node('dl',body,'','ef-review'),values=variables();
         sequence.forEach((s,i)=>{if(s.review)return;const entries=s.fields.filter(f=>values[f.name]);if(!entries.length)return;
           const row=node('div',list);for(const f of entries){node('dt',row,f.label);node('dd',row,f.name==='date'&&purpose==='booking'?values.dates:values[f.name]);}
@@ -280,13 +241,15 @@ function mount() {
         for(const channel of ['whatsapp','email'])button(send,channel==='whatsapp'?'Open WhatsApp':'Open Email',()=>{
           if(window.Contact.send(channel,sources.get(purpose).template,variables()))window.Contact.toast('Your app opens with the enquiry ready. Press Send there to share it.');
         },'ef-button ef-primary');
-        node('p',body,'This is an enquiry, not a confirmed booking. Our team will confirm availability and pricing.','ef-help');
         const hosted=sources.get(purpose).hosted;
         if(hosted){const link=node('a',body,purpose==='booking'?'Use the Original Online Booking Page ↗':'Use the Original Online Form ↗','ef-text-button');const url=new URL(hosted);if(purpose==='booking'){const id=spaceRules.find(s=>s.value===values.space)?.id;if(id)url.searchParams.set('booking_space',id);}link.href=url;link.target='_blank';link.rel='noopener';}
       } else step.fields.forEach(field);
       button(footer,'← Back',()=>{index--;render();},'ef-button');
-      button(footer,'Change Purpose',()=>{index=-1;render();},'ef-text-button');
-      if(!step.review)button(footer,'Continue →',()=>{if(valid()){index++;render();}},'ef-button ef-primary');
+      const multiDate=purpose==='booking'&&step.fields[0]?.name==='date'&&['Hourly','Full Day'].includes(val().duration);
+      if(!step.review&&(currentInputs.length||body.querySelector('.ef-clock')||multiDate)) {
+        const next=button(footer,'Continue →',()=>{if(valid()){index++;render();}},'ef-button ef-primary');
+        next.disabled=multiDate&&!val().date;
+      }
     }
     if(focus){title.focus({preventScroll:true});host.scrollIntoView({block:'start',behavior:'instant'});}
     else if(activeText||activeLabel) {

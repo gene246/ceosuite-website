@@ -1,4 +1,16 @@
 /* The guided flow owns only the two central enquiry pages. */
+.ef-country-heading {font-size:.85rem;font-weight:650;margin:28px 0 0;color:#606671}
+.ef-clock {max-width:340px;margin:24px auto;text-align:center}
+.ef-clock-value {display:block;font-size:2.4rem;font-variant-numeric:tabular-nums;color:var(--ef-accent);margin-bottom:18px}
+.ef-clock-dial {position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:1px solid #cbd1da;background:#fff;touch-action:none;cursor:grab;user-select:none}
+.ef-clock-dial:focus-visible {outline:3px solid var(--ef-accent);outline-offset:4px}
+.ef-clock-tick {position:absolute;top:3%;left:calc(50% - 1px);height:5%;width:2px;background:#707782;transform-origin:50% 940%;transform:rotate(var(--angle))}
+.ef-clock-tick.unavailable {opacity:.15}
+.ef-clock-hour {position:absolute;transform:translate(-50%,-50%);font-size:.85rem;pointer-events:none}
+.ef-clock-hand {position:absolute;width:3px;height:31%;left:calc(50% - 1.5px);top:19%;background:var(--ef-accent);transform-origin:50% 100%;pointer-events:none}
+.ef-clock-hand::before {content:'';position:absolute;width:15px;height:15px;border-radius:50%;background:var(--ef-accent);top:-7px;left:-6px}
+.ef-clock-hand::after {content:'';position:absolute;width:9px;height:9px;border-radius:50%;background:var(--ef-accent);bottom:-4px;left:-3px}
+
 .ef-source {display:none!important}
 main.has-enquiry-flow {background:#f7f8fa}
 main.has-enquiry-flow > :first-child {max-height:230px;min-height:0;overflow:hidden}

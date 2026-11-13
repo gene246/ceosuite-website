@@ -2416,7 +2416,7 @@ window.CEO_LOCATIONS = [
     ],
     "prices": [
       {
-        "service": "",
+        "service": "Day Pass",
         "price": "From VND 600,000 / Per Day"
       },
       {
@@ -2430,6 +2430,99 @@ window.CEO_LOCATIONS = [
       {
         "service": "Private Offices",
         "price": "From VND 8,000,000 / Per Month"
+      }
+    ]
+  },
+  {
+    "slug": "hyundai-i-park-tower",
+    "name": "Hyundai I-Park Tower",
+    "city": "Seoul",
+    "country": "Korea",
+    "brand": "ceosuite",
+    "badge": "SEOUL, KOREA",
+    "headline": "Flexible Offices At Hyundai I-Park Tower",
+    "address": "Hyundai I-Park Tower 15F, 520 Yeongdong-daero, Gangnam-gu, Seoul 06170, Korea",
+    "detailAddress": "",
+    "phone": "+82 (2) 2097 8288",
+    "email": "",
+    "hours": "Mon – Fri 9:00am – 6:00pm",
+    "map": "https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357ca5dadd7b5e41%3A0x2e1cb7a074339750!2sCEO%20SUITE%20I-Park%20Tower%20Seoul!5e0!3m2!1sen!2smy!4v1793089307869!5m2!1sen!2smy",
+    "cover": "img/uploads/2026/10/Banner-2-IPark.jpg",
+    "gallery": [],
+    "description": [],
+    "buildingInfo": [
+      "15 storeys above ground and 4 basement levels",
+      "Approximately 26,402 sqm gross floor area",
+      "4 passenger elevators",
+      "1 emergency/service elevator",
+      "Approximately 111 parking spaces",
+      "Central air-conditioning",
+      "Approximately 1–2 minutes’ walk to Bongeunsa Station, Line 9",
+      "Approximately 7 minutes’ walk to Samseong Station, Line 2",
+      "Convenient access to COEX Convention & Exhibition Center",
+      "Close proximity to World Trade Center Seoul and Starfield COEX Mall",
+      "Surrounded by international hotels, restaurants, cafés, banks and retail amenities",
+      "Convenient access to the 6103 Airport Limousine service to Incheon International Airport",
+      "Approximately 60 minutes by taxi to Incheon International Airport, depending on traffic conditions"
+    ],
+    "highlights": [
+      {
+        "label": "Phone Booth"
+      },
+      {
+        "label": "Interactive Screen/Projector"
+      },
+      {
+        "label": "Personal Lockers"
+      },
+      {
+        "label": "Colocation Rackspace"
+      },
+      {
+        "label": "Spacious Common Areas"
+      },
+      {
+        "label": "Business Lounge"
+      },
+      {
+        "label": "High-resolution Printing"
+      },
+      {
+        "label": "High Speed Internet"
+      },
+      {
+        "label": "City Skyline View"
+      },
+      {
+        "label": "Bicycle Docks"
+      },
+      {
+        "label": "Shopping Mall Connected"
+      },
+      {
+        "label": "Fengshui-designed"
+      }
+    ],
+    "prices": [
+      {
+        "service": "Day Pass",
+        "price": "From KRW 50,000 Per Person / Per Day"
+      },
+      {
+        "service": "Dedicated Workstation",
+        "price": "From KRW 650,000 Per Desk / Per Month"
+      },
+      {
+        "service": "Meeting Rooms",
+        "price": "From KRW 60,000 / Per hour"
+      },
+      {
+        "service": "Virtual Offices",
+        "price": "From KRW 190,000 / Per Month"
+      },
+      {
+        "service": "Private Offices",
+        "price": "From KRW 850,000 / Per Month"
       }
     ]
   }

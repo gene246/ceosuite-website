@@ -22,7 +22,11 @@ Edit the brand HTML pages directly. The local search, directory filters, article
 
 The wireframe styling is in `shared/css/brand-design.css`. Shared layout changes live in `scripts/brand_design.py`. The fonts and their licenses are in `shared/fonts/`. The enquiry defaults are drawn from the [CEO SUITE Singapore contact directory](https://prelive.ceosuite.com/en-sg/contact-us/) and the [Work Wise Hong Kong enquiry page](https://prelive.ceosuite.com/workwise/en-hk/get-in-touch/).
 
-With project-root Live Server on port 5500 and Playwright Chromium installed, run `python -B scripts/test-enquiries.py` to check the public recipients and prefilled drafts on desktop and emulated mobile. The test intercepts the email and WhatsApp handoffs before delivery.
+With the dev server on port 8080 and Playwright Chromium installed, run `python scripts/test-content-functionality.py` to check all enquiry purposes, country/state ordering, responsive office comparison, and state-to-office map navigation. Set `TEST_BASE_URL` for another server. Email and WhatsApp handoffs are intercepted without delivery.
+
+The shared location directory is `shared/js/location-directory.js`; the existing city routes serve as state listings. Globe exterior photos and coordinates are in `shared/js/office-globe-data.js`. Cached administrative outlines live in `shared/data/atlas-geography.json` (OpenStreetMap, ODbL). State maps use the existing local Leaflet library and standard OpenStreetMap tiles; a local vector fallback remains available when tiles cannot load. `scripts/refresh-atlas-geography.py` refreshes missing cached boundaries. Exterior photo provenance is recorded in `shared/data/office-photo-sources.json` and `scripts/import-office-exteriors.py`.
+
+Edit the separate `email` and `whatsapp` entries in each brand's `data/contact-templates.js` to change enquiry wording. `shared/js/contact.js` only fills fields and builds the handoff URLs. The guided flow omits contact/notes screens, requests company only for partnerships, advances single choices immediately, and provides a keyboard/touch clock in 30-minute increments.
 
 To repeat the offline import, run `python scripts/import-design.py` with Python 3.9+ and `lxml` installed. This overwrites the 159 imported HTML pages and both generated page indexes. Make reusable template changes in the importer and the brand `partials/` folders before regenerating. The original hand-built pages replaced during import were backed up in `reports/rebuild/original-pages/`. Normal editing, preview and build require only Node.
 

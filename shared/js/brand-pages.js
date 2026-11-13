@@ -9,8 +9,8 @@
   let page = location.pathname.split('/').pop();
   const visit = url => window.BrandNavigation?.visit(url) || location.assign(url);
   const local = path => new URL(path, base).href;
-  // Keep the two regional entrances inside the existing Locations menu.
-  if (site === 'ceosuite') {
+  // Country headings contain only states with available offices.
+  if (site === 'ceosuite' || site === 'workwise') {
     for (const menu of document.querySelectorAll('header .about-us-menu > .sub-menu')) {
       const [company, resources] = menu.children;
       const resourceLinks = resources?.querySelector(':scope > ul');
@@ -39,15 +39,20 @@
       menu.className = 'regional-menu-options';
       menu.id = 'region-options-' + (item.closest('.mobile-menu') ? 'mobile' : 'desktop');
       button.setAttribute('aria-controls',menu.id);
-      for (const [title,path] of [['Southeast Asia','southeast-asia.html'],['East Asia','east-asia.html']]) {
-        const link = document.createElement('a');
-        link.href = local(path);
-        link.textContent = title;
-        if (location.pathname === new URL(link.href).pathname) link.setAttribute('aria-current','page');
-        const row = document.createElement('li');
-        row.append(link);
-        menu.append(row);
-      }
+      import('./location-directory.js').then(({countryGroups,stateUrl,directory})=>{
+        for(const group of countryGroups(site==='workwise'?directory.filter(o=>o.href.includes('/workwise/')):directory)) {
+          const row=document.createElement('li');
+          const label=document.createElement('span');label.className='location-country-label';label.textContent=group.country;
+          const states=document.createElement('ul');
+          for(const state of group.states) {
+            const li=document.createElement('li'),link=document.createElement('a');
+            link.href=site==='workwise'?local('locations.html'):stateUrl(state.name);link.textContent=state.name;
+            if(location.pathname===new URL(link.href).pathname)link.setAttribute('aria-current','page');
+            li.append(link);states.append(li);
+          }
+          row.append(label,states);menu.append(row);
+        }
+      });
       item.replaceChildren(button,menu);
       function open(value) {
         menu.hidden = !value;
@@ -58,7 +63,7 @@
       item.onpointerleave = ()=>{if (!item.contains(document.activeElement)) open(false)};
       button.onclick = ()=>open(menu.hidden);
       button.onkeydown = event=>{
-        if (event.key==='ArrowDown') {event.preventDefault();open(true);menu.querySelector('a').focus();}
+        if (event.key==='ArrowDown') {event.preventDefault();open(true);menu.querySelector('a')?.focus();}
       };
       item.onkeydown = event=>{if (event.key==='Escape') {open(false);button.focus();}};
       item.onfocusout = event=>{if (!item.contains(event.relatedTarget)) open(false);};
@@ -116,9 +121,7 @@
     if (!anchor) return;
     const {mountGlobe} = await import('./office-globe.js');
     if (anchor.isConnected && !document.querySelector('.office-atlas')) {
-      const east = new Set(['Hong Kong','Seoul','Beijing','Shanghai','Hangzhou']);
-      const options = home ? {cityTarget:name=>(east.has(name)?'east-asia.html':'southeast-asia.html')+'#city-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')} : {};
-      removeGlobe = mountGlobe(anchor,site,base,options);
+      removeGlobe = mountGlobe(anchor,site,base);
     }
   }
   showOfficeGlobe();
@@ -138,6 +141,8 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   import('./card-glass.js');
   import('./enquiry-flow.js');
+  import('./office-comparison.js');
+  const atlasSheet=document.createElement('link');atlasSheet.rel='stylesheet';atlasSheet.href=local('../shared/css/atlas-navigation.css');document.head.append(atlasSheet);
   import('./company-photo-orbit.js');
   // Replay a short wordmark reveal on deliberate hover or keyboard focus.
   const logoMotion = new WeakMap();

@@ -1,0 +1,43 @@
+/* Keep the existing section and star backgrounds; colour only the map surfaces. */
+.office-atlas .atlas-stage {padding-top:24px;min-height:440px;padding-bottom:32px}
+.office-atlas .atlas-map {width:min(88%,620px);aspect-ratio:1;margin:auto;touch-action:none}
+.office-atlas .atlas-map::before {display:none}
+.office-atlas .atlas-map canvas {width:100%;height:100%}
+.office-atlas .atlas-pin {width:18px;height:18px;cursor:pointer;z-index:2}
+.office-atlas .atlas-pin[hidden] {display:none}
+.office-atlas .atlas-pin.inspected {z-index:5}
+.office-atlas .atlas-tooltip {width:min(270px,80vw)}
+.office-atlas .atlas-tooltip img {height:150px}
+.atlas-country-label {display:block;padding:18px 14px 4px;color:#b9c5cb;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.office-atlas .atlas-plan {inset:0;min-height:420px;background:#153d59;z-index:1;overflow:hidden}
+.office-atlas:is([data-phase=map],[data-phase=details]) .atlas-plan {pointer-events:auto}
+.office-atlas[data-phase] .atlas-stage {min-height:560px}
+.office-atlas .atlas-back {z-index:8;top:14px;left:16px}
+.atlas-plan .atlas-land path {fill:#285942;stroke:#5d8871;stroke-width:.7}
+.atlas-plan .atlas-state-outline path {fill:#4d916326;stroke:#b9cdbb;stroke-width:1.5;fill-rule:evenodd}
+.atlas-plan .atlas-leaders path {fill:none;stroke:white;stroke-width:1}
+.atlas-plan .atlas-leaders circle {fill:#fff;stroke:none}
+.atlas-tiles {position:absolute;inset:0;z-index:0;background:#153d59}
+.atlas-plan[data-tiles-ready=true]>svg .atlas-land {display:none}
+.atlas-plan>svg {position:absolute;inset:0;z-index:1;pointer-events:none}
+.atlas-plan .atlas-state-outline path {fill:none;stroke:#376647;stroke-width:2}
+.atlas-building-pins {z-index:7;
+position:absolute;inset:0;pointer-events:none}
+.atlas-building-pin {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border:2px solid #fff;border-radius:50%;background:#a31024;color:#fff;font:600 12px var(--ui);box-shadow:0 2px 8px #0005;cursor:pointer;pointer-events:auto}
+.atlas-building-pin:is(:focus-visible,[aria-expanded=true]) {outline:3px solid #fff9;outline-offset:2px}
+.atlas-building-popup {position:absolute;z-index:6;width:min(270px,calc(100% - 24px));padding:12px;background:#fff;color:#202124;border:1px solid #d3d9d8;border-radius:8px;box-shadow:0 8px 32px #0003;font:14px/1.4 var(--ui)}
+.atlas-building-popup[hidden] {display:none}
+.atlas-building-popup img {width:100%;height:145px;object-fit:cover;border-radius:4px;margin-bottom:10px}
+.atlas-building-popup strong {display:block;padding-right:12px}
+.atlas-building-popup p {font-size:12px;margin:8px 0;color:#5a6063}
+.atlas-building-popup>a:last-child {color:#9c1124;text-decoration:underline;text-underline-offset:3px}
+.atlas-photo-credit {display:block;margin:6px 0;font-size:10px!important;color:#626971!important}
+.atlas-popup-close {position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;border:1px solid #ccc;background:white;color:#222;font-size:20px;cursor:pointer}
+.atlas-state-link {z-index:3;position:absolute;bottom:34px;left:16px;padding:8px 12px;background:#fff;color:#182a22;font:500 12px var(--ui);border-radius:4px}
+.atlas-attribution {z-index:3;background:#153d59dd;padding:3px;position:absolute;bottom:7px;right:10px;color:#fff;font:10px var(--ui)}
+.atlas-map-status {padding:70px 20px 20px;color:white}
+.regional-menu-options {max-height:min(75vh,650px);overflow-y:auto;min-width:240px}
+.regional-menu-options ul {display:block!important;position:static!important;visibility:visible!important;opacity:1!important;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important}
+.regional-menu-options .location-country-label {display:block;padding:14px 16px 4px;font-size:.72rem;font-weight:650;letter-spacing:.04em;color:#636a70}
+.regional-menu-options li li a {padding-block:8px!important}
+@media(max-width:700px){.office-atlas[data-phase] .atlas-stage {min-height:530px}.office-atlas .atlas-stage {min-height:360px}.atlas-building-popup img {height:120px}}

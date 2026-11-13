@@ -1,0 +1,92 @@
+{
+  "Centennial Tower": {
+    "image": "../shared/img/office-exteriors/centennial-tower.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2023/01/Centennial-Tower_16Jan.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Kyobo Building": {
+    "image": "../shared/img/office-exteriors/kyobo-building.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Seoul-Kyobo-Building-Featured.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "K11 Atelier Victoria Dockside": {
+    "image": "../shared/img/office-exteriors/k11-atelier-victoria-dockside.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2019/04/CEOSUITE_Victoria_Dockside_K11_Atelier_by_Hong_Kong_Victoria_Harbour-2.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "One Pacific Place": {
+    "image": "../shared/img/office-exteriors/one-pacific-place.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Jakarta-One-Pacific-Place-Featured.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Indonesia Stock Exchange": {
+    "image": "../shared/img/office-exteriors/indonesia-stock-exchange.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Jakarta-IDX-Stock-Exchange-Building-Featured.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "AXA Tower": {
+    "image": "../shared/img/office-exteriors/axa-tower.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Jakarta-AXA-Tower-Featured.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Sahid Sudirman Center": {
+    "image": "../shared/img/office-exteriors/sahid-sudirman-center.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/jakarta-sahid-sudirman-centre-building.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "LKG Tower": {
+    "image": "../shared/img/office-exteriors/lkg-tower.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Manila-LKG-Tower.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Menara Maxis": {
+    "image": "../shared/img/office-exteriors/menara-maxis.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Kuala-Lumpur-Menara-Maxis-1.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Q Sentral": {
+    "image": "../shared/img/office-exteriors/q-sentral.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Kuala-Lumpur-Q-Sentral-Featured.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Axiata Tower": {
+    "image": "../shared/img/office-exteriors/axiata-tower.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Kuala-Lumpur-Axiata-Tower-Featured.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Athenee Tower": {
+    "image": "../shared/img/office-exteriors/athenee-tower.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Bangkok-Athenee-Tower-Building.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Shanghai World Financial": {
+    "image": "../shared/img/office-exteriors/shanghai-world-financial.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2017/10/Shanghai-World-Financial-Center-Featured.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Lujiazui Finance Plaza": {
+    "image": "../shared/img/office-exteriors/lujiazui-finance-plaza.jpg",
+    "source": "https://ceosuite.vn/wp-content/uploads/2018/05/Shanghai-Lujiazui-Finance-Plaza.jpg",
+    "sourcePage": "https://ceosuite.vn/locations/",
+    "credit": "CEO SUITE"
+  },
+  "Hyundai I-Park Tower": {
+    "image": "../shared/img/office-exteriors/hyundai-i-park-tower.webp",
+    "source": "https://libeskind.com/wp-content/uploads/1-c-kim-yong-wong-1140x650.jpg",
+    "sourcePage": "https://libeskind.com/work/tangent-facade-design-for-the-hyundai-development-company/",
+    "credit": "Kim Yong Kwan / Studio Libeskind"
+  }
+}

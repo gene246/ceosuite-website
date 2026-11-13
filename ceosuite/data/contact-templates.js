@@ -1,139 +1,114 @@
-/**
- * ceosuite/data/contact-templates.js  -  the PRE-FILLED MESSAGES
- * ---------------------------------------------------------------------------
- * Every WhatsApp / email button on the site picks one of these templates by
- * name (data-template="..."). Edit the wording freely.
- *
- *  - {placeholders} are replaced with form values / data-var-* values.
- *  - A line whose placeholders are all empty is removed automatically.
- *  - `subject` is used for email only (WhatsApp has no subject).
- *
- * The code that uses this file is shared/js/contact.js (read its header).
- * ---------------------------------------------------------------------------
+/* Purpose-specific templates: email is formal; WhatsApp is concise.
+ * Edit wording here. Contact fills {fields} and omits empty optional lines.
  */
 window.CONTACT_TEMPLATES = {
-
-  /* Generic "talk to us" button (floating WhatsApp bubble, header, footer) */
-  general: {
-    subject: 'Enquiry from the CEO SUITE website',
-    body: 'Hello CEO SUITE team,\n\nI found your website and would like to know more about your workspace solutions.\n\nThank you.',
+  "general": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like information about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Workspace Enquiry",
+      "body": "Dear CEO SUITE Team,\n\nI would like information about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease recommend suitable workspace options and share current availability, pricing, what is included, and the next steps.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* "Book a tour" buttons on a location page. data-var-location="Centennial Tower" */
-  tour: {
-    subject: 'Tour request - {location}',
-    body: 'Hello CEO SUITE team,\n\nI would like to book a tour of {location}.\n\nCould you please let me know the available times?\n\nThank you.',
+  "tour": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like to arrange a tour of your office.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Office Tour Request — {location}",
+      "body": "Dear CEO SUITE Team,\n\nI would like to arrange a tour of your office.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease advise whether my preferred date and time can be accommodated, or suggest alternatives. Kindly include the meeting point, the name of the person who will welcome me, and any information required before the visit.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* "Book a Tour" form on a location page (fields: name, company, email, phone, date, time, remark; var: location) */
-  tourRequest: {
-    subject: 'Tour request - {location}',
-    body:
-      'Hello CEO SUITE team,\n\n' +
-      'I would like to book a tour of {location}.\n\n' +
-      'Name: {name}\n' +
-      'Company: {company}\n' +
-      'Email: {email}\n' +
-      'Phone: {phone}\n' +
-      'Preferred date: {date}\n' +
-      'Preferred time: {time}\n\n' +
-      '{remark}\n\n' +
-      'Thank you.',
+  "tourRequest": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like to visit your office to assess its suitability for my workspace requirements.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Office Tour Request — {location}",
+      "body": "Dear CEO SUITE Team,\n\nI would like to visit your office to assess its suitability for my workspace requirements.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease confirm whether a tour can be arranged at my preferred date and time, or suggest alternatives. I would appreciate details of the facilities available to view, the meeting point, and any arrangements I should make before arriving.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Header "Book a Tour" (no specific location chosen yet) */
-  tourAny: {
-    subject: 'Tour request',
-    body: 'Hello CEO SUITE team,\n\nI would like to arrange a tour of one of your business centers.\n\nCould you please let me know the available locations and times?\n\nThank you.',
+  "tourAny": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like to arrange a tour of one of your business centres.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Office Tour Request",
+      "body": "Dear CEO SUITE Team,\n\nI would like to arrange a tour of one of your business centres.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease help me identify a suitable location and share the available appointment times. I would appreciate information about the workspace options that can be viewed, together with the meeting point and any requirements for attending.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Service "From $X" / "Book now" buttons on a location page.
-     data-var-service="Day Pass"  data-var-location="Centennial Tower" */
-  service: {
-    subject: '{service} enquiry - {location}',
-    body: 'Hello CEO SUITE team,\n\nI am interested in {service} at {location}.\n\nCould you share availability and the latest pricing?\n\nThank you.',
+  "service": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI am interested in the service and location indicated below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Service Enquiry — {service}",
+      "body": "Dear CEO SUITE Team,\n\nI am interested in the service and location indicated below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share the available options, latest pricing, facilities or support included, and any applicable minimum commitment. I would appreciate your recommendation on a suitable arrangement and the information needed to proceed.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Page-level "Enquire now" on a service page (no location chosen). data-var-service="Coworking" */
-  serviceGeneral: {
-    subject: '{service} enquiry',
-    body: 'Hello CEO SUITE team,\n\nI am interested in your {service} options.\n\nCould you please share availability and pricing?\n\nThank you.',
+  "serviceGeneral": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like further information about your business services.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Business Service Enquiry — {service}",
+      "body": "Dear CEO SUITE Team,\n\nI would like further information about your business services.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease provide an overview of the available arrangements, service inclusions, fees, and expected setup times. I would appreciate advice on selecting an appropriate option and the next steps for discussing my requirements.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Newsletter "Subscribe now" button in the footer */
-  newsletter: {
-    subject: 'Newsletter subscription',
-    body: 'Hello CEO SUITE team,\n\nPlease add me to your newsletter.\n\nThank you.',
+  "newsletter": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like to subscribe to your newsletter.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Newsletter Subscription Request",
+      "body": "Dear CEO SUITE Team,\n\nI would like to subscribe to your newsletter.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease advise how I can receive updates about your locations, services, and company news. Kindly confirm the subscription process and provide information about managing my communication preferences.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Contact Us page form (fields: company, firstName, lastName, email, phone, location, interest, message) */
-  contact: {
-    subject: 'Enquiry - {interest}',
-    body:
-      'Hello CEO SUITE team,\n\n' +
-      'My name is {firstName} {lastName}.\n' +
-      'Company: {company}\n' +
-      'Email: {email}\n' +
-      'Phone: {phone}\n' +
-      'Preferred location: {location}\n' +
-      'Interested in: {interest}\n\n' +
-      '{message}\n\n' +
-      'Thank you.',
+  "contact": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI am writing to enquire about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Workspace Enquiry — {interest}",
+      "body": "Dear CEO SUITE Team,\n\nI am writing to enquire about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease review my preferences and recommend the most appropriate locations and services. I would appreciate a proposal outlining availability, applicable pricing, included facilities, and any relevant minimum terms.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Book a meeting room page (fields: name, company, email, phone, location, date, time, people, message) */
-  meetingRoom: {
-    subject: 'Meeting room booking - {location}',
-    body:
-      'Hello CEO SUITE team,\n\n' +
-      'I would like to book a meeting room.\n\n' +
-      'Name: {name}\n' +
-      'Company: {company}\n' +
-      'Email: {email}\n' +
-      'Phone: {phone}\n' +
-      'Location: {location}\n' +
-      'Date: {date}\n' +
-      'Time: {time}\n' +
-      'Number of people: {people}\n\n' +
-      '{message}\n\n' +
-      'Please confirm availability and pricing. Thank you.',
+  "meetingRoom": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like to enquire about a meeting room for my planned meeting or event.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Meeting Room Enquiry — {location}",
+      "body": "Dear CEO SUITE Team,\n\nI would like to enquire about a meeting room for my planned meeting or event.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease review the proposed location, date, time and attendance below and advise which rooms would be suitable. Kindly provide availability, capacity, equipment included, catering options where available, and a quotation setting out applicable charges and booking terms.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Service booking page (fields: name, company, email, phone, location, service, startDate, message) */
-  serviceBooking: {
-    subject: '{service} booking - {location}',
-    body:
-      'Hello CEO SUITE team,\n\n' +
-      'I would like to book: {service}.\n\n' +
-      'Name: {name}\n' +
-      'Company: {company}\n' +
-      'Email: {email}\n' +
-      'Phone: {phone}\n' +
-      'Location: {location}\n' +
-      'Preferred start date: {startDate}\n\n' +
-      '{message}\n\n' +
-      'Thank you.',
+  "serviceBooking": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like to enquire about your business support services.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Business Service Enquiry — {service}",
+      "body": "Dear CEO SUITE Team,\n\nI would like to enquire about your business support services.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease advise on the scope of the selected service, the information needed to get started, and whether the preferred start date can be accommodated. I would appreciate a proposal outlining fees, inclusions, timelines, and any relevant service terms.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Partner page - property owners (fields: firstName, lastName, property, email, phone, location, askingRent, message) */
-  partner: {
-    subject: 'Partnership enquiry - {property}',
-    body:
-      'Hello CEO SUITE team,\n\n' +
-      'I am a property owner interested in partnering with CEO SUITE.\n\n' +
-      'Name: {firstName} {lastName}\n' +
-      'Property: {property}\n' +
-      'Location: {location}\n' +
-      'Asking rent: {askingRent}\n' +
-      'Email: {email}\n' +
-      'Phone: {phone}\n\n' +
-      '{message}\n\n' +
-      'Thank you.',
+  "partner": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI would like to explore a potential property partnership with your organisation.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease advise on the next steps for a partnership discussion."
+    },
+    "email": {
+      "subject": "Partnership Enquiry — {property}",
+      "body": "Dear CEO SUITE Team,\n\nI would like to explore a potential property partnership with your organisation.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease review the preliminary company and property information below and advise whether it aligns with your current partnership requirements. I would welcome an introductory discussion about suitable operating models, the assessment process, commercial considerations, and documentation required to evaluate this opportunity.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Career "Apply" buttons. data-var-job="Marketing Manager" */
-  career: {
-    subject: 'Job application - {job}',
-    body: 'Hello CEO SUITE HR team,\n\nI would like to apply for the position of {job}.\n\nI will attach my CV to this message.\n\nThank you.',
-  },
+  "career": {
+    "whatsapp": {
+      "body": "Hello CEO SUITE Team,\nI am writing to express my interest in the position indicated below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Application Enquiry — {job}",
+      "body": "Dear CEO SUITE Team,\n\nI am writing to express my interest in the position indicated below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease advise on the application process, documents required, and submission deadlines. I will provide my curriculum vitae and supporting information for your consideration and would welcome the opportunity to discuss my suitability for the role.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
+  }
 };
+

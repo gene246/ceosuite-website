@@ -9,8 +9,15 @@ export const cities = [
       {
         "name": "Centennial Tower",
         "address": "21st Floor, 3 Temasek Avenue, Singapore 039190",
-        "image": "../ceosuite/img/uploads/2026/06/SG-Centennial-Tower-scaled.jpg",
-        "href": "../ceosuite/location/centennial-tower.html"
+        "image": "../shared/img/office-exteriors/centennial-tower.jpg",
+        "href": "../ceosuite/location/centennial-tower.html",
+        "lon": 103.860142,
+        "lat": 1.293265,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/centennial-tower.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       }
     ]
   },
@@ -23,20 +30,39 @@ export const cities = [
         "name": "Hyundai I-Park Tower",
         "cover": "img/uploads/2026/10/Banner-2-IPark.jpg",
         "address": "Hyundai I-Park Tower 15F, 520 Yeongdong-daero, Gangnam-gu, Seoul 06170, Korea",
-        "image": "../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/3.png",
-        "href": "../ceosuite/location/hyundai-i-park-tower.html"
+        "image": "../shared/img/office-exteriors/hyundai-i-park-tower.webp",
+        "href": "../ceosuite/location/hyundai-i-park-tower.html",
+        "lat": 37.51374,
+        "lon": 127.06108,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/hyundai-i-park-tower.webp"
+        ],
+        "photoSource": "https://libeskind.com/work/tangent-facade-design-for-the-hyundai-development-company/",
+        "photoCredit": "Kim Yong Kwan / Studio Libeskind"
       },
       {
         "name": "Parnas Tower",
         "address": "Parnas Tower, 29th Floor, 521 Teheran-ro, Gangnam-gu, Seoul 06164, Korea",
         "image": "../ceosuite/img/uploads/2026/08/Seoul-Parnas-Tower-Gangnam-Featured.jpg",
-        "href": "../ceosuite/location/parnas-tower.html"
+        "href": "../ceosuite/location/parnas-tower.html",
+        "lat": 37.50957,
+        "lon": 127.06172,
+        "exteriorPhotos": [
+          "../ceosuite/img/uploads/2026/08/Seoul-Parnas-Tower-Gangnam-Featured.jpg"
+        ]
       },
       {
         "name": "Kyobo Building",
         "address": "Kyobo Building, 15th Floor, 1 Jongno, Jongno-gu, Seoul 03154, Korea",
-        "image": "../ceosuite/img/uploads/2026/10/KR-Kyobo-scaled.jpg",
-        "href": "../ceosuite/location/kyobo-building-2.html"
+        "image": "../shared/img/office-exteriors/kyobo-building.jpg",
+        "href": "../ceosuite/location/kyobo-building-2.html",
+        "lat": 37.571096,
+        "lon": 126.9777779,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/kyobo-building.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       }
     ]
   },
@@ -48,20 +74,37 @@ export const cities = [
       {
         "name": "K11 Atelier Victoria Dockside",
         "address": "K11 Atelier Victoria Dockside, Level 7, 18 Salisbury Road, Tsim Sha Tsui, Hong Kong",
-        "image": "../ceosuite/img/uploads/2026/06/HK-K11-Victoria-Dockside-scaled.jpg",
-        "href": "../ceosuite/location/k11-atelier-victoria-dockside.html"
+        "image": "../shared/img/office-exteriors/k11-atelier-victoria-dockside.jpg",
+        "href": "../ceosuite/location/k11-atelier-victoria-dockside.html",
+        "lon": 114.17577,
+        "lat": 22.29492,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/k11-atelier-victoria-dockside.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "Work Wise Chinachem Tower",
         "address": "Level 5-7 Chinachem Tower, 34-37 Connaught Rd, Central Hong Kong",
-        "image": "../workwise/img/uploads/sites/2/2026/06/1-Chinachem-Tower-scaled.jpg",
-        "href": "../workwise/location/work-wise-hong-kong-2.html"
+        "image": "../workwise/img/uploads/sites/2/2026/07/2-Chinachem.png",
+        "href": "../workwise/location/work-wise-hong-kong-2.html",
+        "lon": 114.15438642521725,
+        "lat": 22.283259793512944,
+        "exteriorPhotos": [
+          "../workwise/img/uploads/sites/2/2026/07/2-Chinachem.png"
+        ]
       },
       {
         "name": "Work Wise Nan Fung Tower",
         "address": "Level 21 & 23, 88 Connaught Road Central, Sheung Wan, Hong Kong",
-        "image": "../workwise/img/uploads/sites/2/2026/07/2-scaled.png",
-        "href": "../workwise/location/nan-fung-tower.html"
+        "image": "../workwise/img/uploads/sites/2/2026/07/3-Nan-Fung.jpg",
+        "href": "../workwise/location/nan-fung-tower.html",
+        "lon": 114.15177267521727,
+        "lat": 22.286035343412486,
+        "exteriorPhotos": [
+          "../workwise/img/uploads/sites/2/2026/07/3-Nan-Fung.jpg"
+        ]
       }
     ]
   },
@@ -73,26 +116,54 @@ export const cities = [
       {
         "name": "One Pacific Place",
         "address": "15th Floor, Jl. Jend. Sudirman Kav. 52-53, Jakarta 12190, Indonesia",
-        "image": "../ceosuite/img/uploads/2026/08/ID-One-Paciic.png",
-        "href": "../ceosuite/location/one-pacific-place.html"
+        "image": "../shared/img/office-exteriors/one-pacific-place.jpg",
+        "href": "../ceosuite/location/one-pacific-place.html",
+        "lon": 106.809768,
+        "lat": -6.224243,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/one-pacific-place.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "Indonesia Stock Exchange",
         "address": "Indonesia Stock Exchange, 17th Floor, Jl. Jend. Sudirman Kav. 52-53, Jakarta 12190, Indonesia",
-        "image": "../ceosuite/img/uploads/2026/06/ID-Indonesia-Stock-Exchane-scaled.jpg",
-        "href": "../ceosuite/location/indonesia-stock-exchange.html"
+        "image": "../shared/img/office-exteriors/indonesia-stock-exchange.jpg",
+        "href": "../ceosuite/location/indonesia-stock-exchange.html",
+        "lon": 106.80867,
+        "lat": -6.22402,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/indonesia-stock-exchange.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "AXA Tower",
         "address": "AXA Tower, 45th Floor, Jl. Prof. Dr. Satrio Kav. 18, Kuningan City, Jakarta 12940, Indonesia",
-        "image": "../ceosuite/img/uploads/2026/08/ID-AXA-Tower-scaled.jpg",
-        "href": "../ceosuite/location/axa-tower.html"
+        "image": "../shared/img/office-exteriors/axa-tower.jpg",
+        "href": "../ceosuite/location/axa-tower.html",
+        "lon": 106.828726,
+        "lat": -6.224568,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/axa-tower.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "Sahid Sudirman Center",
         "address": "56th floor, Jl. Jend. Sudirman No. 86, Jakarta 10220, Indonesia",
-        "image": "../ceosuite/img/uploads/2026/06/ID-Sahid-Sudirman-scaled.jpg",
-        "href": "../ceosuite/location/sahid-sudirman-center.html"
+        "image": "../shared/img/office-exteriors/sahid-sudirman-center.jpg",
+        "href": "../ceosuite/location/sahid-sudirman-center.html",
+        "lon": 106.818588,
+        "lat": -6.210879,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/sahid-sudirman-center.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       }
     ]
   },
@@ -104,8 +175,15 @@ export const cities = [
       {
         "name": "LKG Tower",
         "address": "LKG Tower, 37th Floor, 6801 Ayala Avenue, Makati City 1226, Philippines",
-        "image": "../ceosuite/img/uploads/2026/06/PH-LKG-Tower-scaled.jpg",
-        "href": "../ceosuite/location/lkg-tower.html"
+        "image": "../shared/img/office-exteriors/lkg-tower.jpg",
+        "href": "../ceosuite/location/lkg-tower.html",
+        "lon": 121.01797,
+        "lat": 14.55924,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/lkg-tower.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       }
     ]
   },
@@ -117,26 +195,54 @@ export const cities = [
       {
         "name": "Menara Maxis 36th",
         "address": "Menara Maxis, 36th Floor, Kuala Lumpur City Center, Kuala Lumpur 50088, Malaysia",
-        "image": "../ceosuite/img/uploads/2026/08/MY-Menara-36th-2-scaled.jpg",
-        "href": "../ceosuite/location/menara-maxis-36th.html"
+        "image": "../shared/img/office-exteriors/menara-maxis.jpg",
+        "href": "../ceosuite/location/menara-maxis-36th.html",
+        "lon": 101.71306,
+        "lat": 3.158,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/menara-maxis.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "Q Sentral",
         "address": "Q Sentral, Level 35-02 (East Wing), 2A, Jalan Stesen Sentral 2, Kuala Lumpur Sentral, Kuala Lumpur 50470, Malaysia",
-        "image": "../ceosuite/img/uploads/2026/06/MY-Q-Sentral-scaled.jpg",
-        "href": "../ceosuite/location/q-sentral.html"
+        "image": "../shared/img/office-exteriors/q-sentral.jpg",
+        "href": "../ceosuite/location/q-sentral.html",
+        "lon": 101.68752,
+        "lat": 3.13655,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/q-sentral.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "Axiata Tower",
         "address": "Axiata Tower, 27th Floor, Jalan Stesen Sentral 5, Kuala Lumpur Sentral, Kuala Lumpur 50470, Malaysia",
-        "image": "../ceosuite/img/uploads/2026/06/MY-QU7-Axiata-scaled.jpg",
-        "href": "../ceosuite/location/axiata-tower.html"
+        "image": "../shared/img/office-exteriors/axiata-tower.jpg",
+        "href": "../ceosuite/location/axiata-tower.html",
+        "lon": 101.684809,
+        "lat": 3.133879,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/axiata-tower.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "Menara Maxis 26th",
         "address": "Menara Maxis, 26th Floor, Kuala Lumpur City Center, Kuala Lumpur 50088, Malaysia",
-        "image": "../ceosuite/img/uploads/2026/06/MY-Menara-26th-scaled.jpg",
-        "href": "../ceosuite/location/menara-maxis-26th.html"
+        "image": "../shared/img/office-exteriors/menara-maxis.jpg",
+        "href": "../ceosuite/location/menara-maxis-26th.html",
+        "lon": 101.71295,
+        "lat": 3.15827,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/menara-maxis.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       }
     ]
   },
@@ -148,8 +254,13 @@ export const cities = [
       {
         "name": "Lotte Center",
         "address": "Lotte Center, 29th Floor, East Tower, 54 Lieu Giai Street, Cong Vi Ward, Ba Dinh District, Hanoi 100000, Vietnam",
-        "image": "../ceosuite/img/uploads/2026/06/VT-Lotte-Center.jpg",
-        "href": "../ceosuite/location/lotte-center.html"
+        "image": "../ceosuite/img/uploads/2026/08/VT_LCH_Exterior_06.jpg",
+        "href": "../ceosuite/location/lotte-center.html",
+        "lon": 105.81256,
+        "lat": 21.03211,
+        "exteriorPhotos": [
+          "../ceosuite/img/uploads/2026/08/VT_LCH_Exterior_06.jpg"
+        ]
       }
     ]
   },
@@ -161,8 +272,13 @@ export const cities = [
       {
         "name": "Vietcombank Tower",
         "address": "Vietcombank Tower, Level 21, No. 5 Mê Linh Square, Ben Nghe Ward, District 1, Ho Chi Minh City 70000, Vietnam",
-        "image": "../ceosuite/img/uploads/2026/06/VT-Vietcom-Bank.jpg",
-        "href": "../ceosuite/location/lotte-center-copy.html"
+        "image": "../ceosuite/img/uploads/2026/10/Vietcombank-Crop.png",
+        "href": "../ceosuite/location/lotte-center-copy.html",
+        "lon": 106.70553,
+        "lat": 10.77566,
+        "exteriorPhotos": [
+          "../ceosuite/img/uploads/2026/10/Vietcombank-Crop.png"
+        ]
       }
     ]
   },
@@ -174,8 +290,15 @@ export const cities = [
       {
         "name": "Athenee Tower",
         "address": "Athenee Tower, 23rd Floor, 63 Wireless Road, Lumpini, Pathumwan, Bangkok 10330, Thailand",
-        "image": "../ceosuite/img/uploads/2026/06/TH-Athenee-Tower-scaled.jpg",
-        "href": "../ceosuite/location/athenee-tower.html"
+        "image": "../shared/img/office-exteriors/athenee-tower.jpg",
+        "href": "../ceosuite/location/athenee-tower.html",
+        "lon": 100.548637,
+        "lat": 13.7410941,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/athenee-tower.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       }
     ]
   },
@@ -187,8 +310,13 @@ export const cities = [
       {
         "name": "Ping An Finance Center",
         "address": "Ping An Finance Center, 7th-9th Floor, Tower B, 159 Jiangjin Road, Shangcheng District, Hangzhou 310020, China",
-        "image": "../ceosuite/img/uploads/2026/08/CH_PFC_Office_02.png",
-        "href": "../ceosuite/location/ping-an-finance-center.html"
+        "image": "../ceosuite/img/uploads/2026/08/CH_PFC_Exterior_01-scaled.jpg",
+        "href": "../ceosuite/location/ping-an-finance-center.html",
+        "lon": 120.211809,
+        "lat": 30.251208,
+        "exteriorPhotos": [
+          "../ceosuite/img/uploads/2026/08/CH_PFC_Exterior_01-scaled.jpg"
+        ]
       }
     ]
   },
@@ -200,20 +328,39 @@ export const cities = [
       {
         "name": "Hong Kong New World",
         "address": "Hong Kong New World, 47th Floor, 300 Huaihai Zhong Road, Puxi, Shanghai 200021, China",
-        "image": "../ceosuite/img/uploads/2026/10/8-K11-Victoria-Dockside-Hong-Kong-scaled.jpg",
-        "href": "../ceosuite/location/shanghai-puxi-hong-kong-new-world.html"
+        "image": "../ceosuite/img/uploads/2026/06/CH_HKN_Exterior_03.jpg",
+        "href": "../ceosuite/location/shanghai-puxi-hong-kong-new-world.html",
+        "lon": 121.473931,
+        "lat": 31.223459,
+        "exteriorPhotos": [
+          "../ceosuite/img/uploads/2026/06/CH_HKN_Exterior_03.jpg"
+        ]
       },
       {
         "name": "Shanghai World Financial",
         "address": "Shanghai World Financial, 28th Floor, 100 Century Avenue, Pudong, Shanghai 200120, China",
-        "image": "../ceosuite/img/uploads/2026/06/CH-SH-Shanghai-World-Financial.jpg",
-        "href": "../ceosuite/location/shanghai-world-financial-centre.html"
+        "image": "../shared/img/office-exteriors/shanghai-world-financial.jpg",
+        "href": "../ceosuite/location/shanghai-world-financial-centre.html",
+        "lon": 121.507931,
+        "lat": 31.234801,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/shanghai-world-financial.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       },
       {
         "name": "Lujiazui Finance Plaza",
         "address": "Lujiazui Finance Plaza, 18th Floor, 826 Century Avenue, Pudong, Shanghai 200120, China",
-        "image": "../ceosuite/img/uploads/2026/06/CH-Luijiazui-1-scaled.jpeg",
-        "href": "../ceosuite/location/lujiazui-finance-plaza.html"
+        "image": "../shared/img/office-exteriors/lujiazui-finance-plaza.jpg",
+        "href": "../ceosuite/location/lujiazui-finance-plaza.html",
+        "lon": 121.515954,
+        "lat": 31.232607,
+        "exteriorPhotos": [
+          "../shared/img/office-exteriors/lujiazui-finance-plaza.jpg"
+        ],
+        "photoSource": "https://ceosuite.vn/locations/",
+        "photoCredit": "CEO SUITE"
       }
     ]
   },
@@ -226,13 +373,24 @@ export const cities = [
         "name": "The Exchange Twin Towers",
         "address": "The Exchange Twin Towers, 10th Floor, B-12 Jianguomenwai Avenue, Chaoyang District, Beijing 100022, China",
         "image": "../ceosuite/img/uploads/2026/08/Beijing-The-Exchange-Twin-Towers-1.jpg",
-        "href": "../ceosuite/location/the-exchange-twin-towers.html"
+        "href": "../ceosuite/location/the-exchange-twin-towers.html",
+        "lon": 116.449441,
+        "lat": 39.907555,
+        "exteriorPhotos": [
+          "../ceosuite/img/uploads/2026/08/Beijing-The-Exchange-Twin-Towers-1.jpg",
+          "../ceosuite/img/uploads/2026/08/CH_LGT_Exterior_02.jpg"
+        ]
       },
       {
         "name": "Sunshine Financial Center",
         "address": "Sunshine Financial Center, 31st Floor, No. 33 Jinghui Avenue, Chaoyang District, Beijing 100020, China",
-        "image": "../ceosuite/img/uploads/2026/08/CH-BJ-Sunshine-Financial-scaled.jpg",
-        "href": "../ceosuite/location/sunshine-financial-center.html"
+        "image": "../ceosuite/img/uploads/2026/08/CH_SUN_Exterior_04-1-scaled.jpg",
+        "href": "../ceosuite/location/sunshine-financial-center.html",
+        "lon": 116.457171,
+        "lat": 39.91083,
+        "exteriorPhotos": [
+          "../ceosuite/img/uploads/2026/08/CH_SUN_Exterior_04-1-scaled.jpg"
+        ]
       }
     ]
   }

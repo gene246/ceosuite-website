@@ -1,24 +1,13 @@
 # Guided enquiry flow
 
 ## Purpose
-Replace the overwhelming enquiry forms on CEO SUITE and Work Wise with one visible question or small related group at a time. Preserve original enquiry purposes, location context and WhatsApp/email handoff.
+Provide a concise purpose-first enquiry flow for CEO SUITE and Work Wise, with WhatsApp/email handoff. The November 2026 functionality update is recorded in `content-functionality-plan.md`.
 
 ## Architecture and constraints
-Static pages contain source forms and per-brand contact templates. Shared Contact builds messages and opens the visitor's app. The new shared enhancement reads these source fields rather than duplicating their labels/options/templates. Original forms remain as a no-JavaScript fallback. Work Wise booking has availability rules, date ranges and estimated pricing that must be retained. No server submission or confirmed booking is implied.
+`shared/js/enquiry-flow.js` reads the existing source forms, which remain hidden fallbacks. `shared/js/enquiry-clock.js` provides a 24-hour clock snapped to 30-minute intervals. `shared/js/location-directory.js` supplies country/state ordering, with Singapore first. Each brand's `data/contact-templates.js` contains separate purpose-specific email and WhatsApp templates; `shared/js/contact.js` fills the values. No server booking or automatic message delivery occurs.
 
-## Milestones
-- [x] Read source form schemas and booking rules; build purpose-first guided UI with retained answers and review.
-- [x] Style full-width choice tiles, calendar/time/people controls, flagged phone prefixes and responsive focus states.
-- [x] Validate all purposes, back/edit persistence, contextual links, channel payloads, booking restrictions, dates, keyboard use and mobile bounds.
+## Current behaviour
+Single-choice tiles and single-date calendars advance immediately. Back retains answers. Manual fields, the clock, and multi-date selections use Continue. Only manual input fields show validation errors; unavailable booking choices remain disabled. The contact-details, additional-notes and direct-office-contact sections are omitted. Company name is requested only for partnerships, alongside the visitor's name. Existing URL context and Work Wise space compatibility, date rules and estimates are retained; hourly estimates include half-hours.
 
-## Decisions
-Use existing Contact API and country metadata; no new dependencies. Keep answers in the current page only, never persistent browser storage. Do not send test enquiries. Keep ordinary scrolling and reduced motion support.
-
-## Validation and discoveries
-`scripts/test-enquiry-flow.py` passes all nine purpose paths at 1440, 390 and 320px on root Live Server. Checks cover step gating, source-form concealment, review/edit persistence, both generated handoff URLs, empty required dates, regional preselection, disabled incompatible offices/end times, multi-date hourly totals and weekly totals. No external messages were sent.
-
-An additional normal-motion mobile browser check verified phone-country search/change, retained email/phone values and invalid phone blocking. Desktop/mobile screenshots were inspected. Two legacy telephone stylesheets used incompatible sprite scaling; the guided prefix picker now uses the original sprite size. Time choices are grouped by day period to avoid an oversized list.
-
-`npm run check`, `npm run build`, JavaScript syntax and diff whitespace checks pass. Build output is `dist/`. Do not run a build during browser tests on Live Server: regenerating configuration triggers a page reload and interrupts the current wizard.
-
-The new test is the regression entry point for central enquiry UX; older form scripts that target the now-hidden original panels need to use this flow instead. The source forms and booking metadata are retained for progressive fallback, and original hosted Work Wise form/booking links are available at review.
+## Validation
+Run `python scripts/test-content-functionality.py` against the local dev server on port 8080. It exercises all nine purposes at 1440, 390 and 320px, generated channel payloads, responsive comparisons, and state/office navigation. Handoffs are intercepted. Older `test-enquiry-flow.py` expectations describe the superseded multi-step flow and are not the current regression entry point.

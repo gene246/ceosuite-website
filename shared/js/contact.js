@@ -77,10 +77,13 @@
   }
 
   /** Public: build {subject, body} for a template key + values. */
-  function buildMessage(templateKey, vars) {
-    var tpl = TEMPLATES[templateKey] || TEMPLATES.general || { subject: 'Enquiry', body: 'Hello, I would like to know more.' };
+  function buildMessage(templateKey, vars, channel = 'email') {
+    vars = { ...(vars || {}) };
+    vars.fullName = vars.name || [vars.firstName, vars.lastName].filter(Boolean).join(' ');
+    var entry = TEMPLATES[templateKey] || TEMPLATES.general || { subject: 'Enquiry', body: 'Hello, I would like to know more.' };
+    var tpl = entry[channel] || entry;
     return {
-      subject: fill(tpl.subject || '', vars).text.trim().replace(/\s+-$/, ''),
+      subject: fill(tpl.subject || '', vars).text.trim().replace(/\s+[-–—]$/, ''),
       body: fillMultiline(tpl.body || '', vars),
     };
   }
@@ -101,7 +104,7 @@
 
   /** Build the final URL for a channel + template + values. */
   function urlFor(channel, templateKey, vars) {
-    var msg = buildMessage(templateKey, vars || {});
+    var msg = buildMessage(templateKey, vars || {}, channel);
     return channel === 'whatsapp' ? whatsappUrl(msg.body) : mailtoUrl(msg.subject, msg.body);
   }
 

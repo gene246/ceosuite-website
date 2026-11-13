@@ -1831,7 +1831,7 @@ html[data-site] main#main.ceo-home .ceo-premium-workspace a.group:is(:hover,:foc
 /* Space belongs to the rotating globe; it clears sideways as the map opens. */
 .atlas-stars {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.38;transform-origin:50% 50%;transition:transform .85s cubic-bezier(.4,0,.2,1),opacity .7s;}
 .office-atlas:is([data-phase="zoom"],[data-phase="map"],[data-phase="details"]) .atlas-stars {transform:scaleX(4) scaleY(1.3);opacity:0}
-.office-atlas .atlas-map {touch-action:pan-y;cursor:grab;user-select:none}
+.office-atlas .atlas-map {touch-action:none;cursor:grab;user-select:none}
 .office-atlas .atlas-map.is-dragging {cursor:grabbing}
 .atlas-tooltip img {grid-column:1/-1;width:100%;height:96px;object-fit:cover;border-radius:5px;margin-bottom:10px;pointer-events:none}
 .atlas-tooltip {text-align:left}

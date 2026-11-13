@@ -1,99 +1,69 @@
-/**
- * workwise/data/contact-templates.js  -  the PRE-FILLED MESSAGES
- * ---------------------------------------------------------------------------
- * Every WhatsApp / email button on the site picks one of these templates by
- * name (data-template="..."). Edit the wording freely.
- *
- *  - {placeholders} are replaced with form values / data-var-* values.
- *  - A line whose placeholders are all empty is removed automatically.
- *  - `subject` is used for email only (WhatsApp has no subject).
- *
- * The code that uses this file is shared/js/contact.js (read its header).
- * ---------------------------------------------------------------------------
+/* Purpose-specific templates: email is formal; WhatsApp is concise.
+ * Edit wording here. Contact fills {fields} and omits empty optional lines.
  */
 window.CONTACT_TEMPLATES = {
-
-  /* Generic "talk to us" button (floating WhatsApp bubble, footer) */
-  general: {
-    subject: 'Enquiry from the Work Wise website',
-    body: 'Hello Work Wise team,\n\nI found your website and would like to know more about your flexible workspaces in Hong Kong.\n\nThank you.',
+  "general": {
+    "whatsapp": {
+      "body": "Hello Work Wise Team,\nI would like information about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Workspace Enquiry",
+      "body": "Dear Work Wise Team,\n\nI would like information about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease recommend suitable workspace options and share current availability, pricing, what is included, and the next steps.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* "WhatsApp now" buttons on a space page. data-var-space="Coworking" */
-  space: {
-    subject: '{space} enquiry',
-    body: 'Hello Work Wise team,\n\nI am interested in your {space} option.\n\nCould you please share availability and pricing?\n\nThank you.',
+  "space": {
+    "whatsapp": {
+      "body": "Hello Work Wise Team,\nI would like to learn more about your workspace options.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Workspace Enquiry — {space}",
+      "body": "Dear Work Wise Team,\n\nI would like to learn more about your workspace options.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease provide details of suitable locations, current availability, pricing, facilities included, and relevant membership terms. I would appreciate your recommendation on an appropriate option and information about arranging a viewing.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Location page buttons. data-var-location="Nan Fung Tower" */
-  location: {
-    subject: 'Enquiry - {location}',
-    body: 'Hello Work Wise team,\n\nI would like to know more about {location}.\n\nCould you please share availability and pricing?\n\nThank you.',
+  "location": {
+    "whatsapp": {
+      "body": "Hello Work Wise Team,\nI would like further information about the office indicated below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Office Enquiry — {location}",
+      "body": "Dear Work Wise Team,\n\nI would like further information about the office indicated below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share current availability, pricing, facilities, access arrangements, and relevant terms. I would also appreciate details of how to arrange a viewing and the information your team needs to prepare a suitable proposal.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Book a Tour page (fields: name, company, contact, location, date, hours, notes) */
-  tour: {
-    subject: 'Tour request - {location}',
-    body:
-      'Hello Work Wise team,\n\n' +
-      'I would like to book a tour.\n\n' +
-      'Name: {name}\n' +
-      'Company: {company}\n' +
-      'Email / WhatsApp: {contact}\n' +
-      'Preferred location: {location}\n' +
-      'Preferred date: {date}\n' +
-      'Preferred time: {time}\n\n' +
-      '{notes}\n\n' +
-      'Thank you.',
+  "tour": {
+    "whatsapp": {
+      "body": "Hello Work Wise Team,\nI would like to arrange a tour of your office.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Office Tour Request — {location}",
+      "body": "Dear Work Wise Team,\n\nI would like to arrange a tour of your office.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease advise whether my preferred date and time can be accommodated, or suggest alternatives. Kindly include the meeting point, the name of the person who will welcome me, and any information required before the visit.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Get in Touch page (fields: name, phone, email, company, location, interest, message) */
-  contact: {
-    subject: 'Enquiry - {interest}',
-    body:
-      'Hello Work Wise team,\n\n' +
-      'My name is {name}.\n' +
-      'Company: {company}\n' +
-      'Phone: {phone}\n' +
-      'Email: {email}\n' +
-      'Location: {location}\n' +
-      'Interested in: {interest}\n\n' +
-      '{message}\n\n' +
-      'Thank you.',
+  "contact": {
+    "whatsapp": {
+      "body": "Hello Work Wise Team,\nI am writing to enquire about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Workspace Enquiry — {interest}",
+      "body": "Dear Work Wise Team,\n\nI am writing to enquire about your workspace solutions.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease review my preferences and recommend the most appropriate locations and services. I would appreciate a proposal outlining availability, applicable pricing, included facilities, and any relevant minimum terms.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Booking page - replaces the original online checkout
-     (fields: space, location, duration, date, time, name, phone, email, notes) */
-  booking: {
-    subject: '{space} booking request',
-    body:
-      'Hello Work Wise team,\n\n' +
-      'I would like to book a space.\n\n' +
-      'Space: {space}\n' +
-      'Location: {location}\n' +
-      'Duration: {duration}\n' +
-      'Dates: {dates}\n' +
-      'Time: {timeRange}\n' +
-      'Estimated total: {estimate}\n\n' +
-      'Name: {name}\n' +
-      'Phone: {phone}\n' +
-      'Email: {email}\n\n' +
-      '{notes}\n\n' +
-      'Please confirm availability and the total price. Thank you.',
+  "booking": {
+    "whatsapp": {
+      "body": "Hello Work Wise Team,\nI would like to enquire about reserving workspace for the schedule outlined below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease share availability and the next steps. Thank you."
+    },
+    "email": {
+      "subject": "Workspace Booking Enquiry — {space}",
+      "body": "Dear Work Wise Team,\n\nI would like to enquire about reserving workspace for the schedule outlined below.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease confirm whether the selected workspace and location are available for the proposed dates and times. Kindly provide the final quotation, including applicable taxes or additional charges, together with the booking terms, access arrangements, and steps required to secure the reservation.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
   },
-
-  /* Property owners (Partnerships page form: name, company, property, email, phone, message) */
-  partner: {
-    subject: 'Partnership enquiry - {property}',
-    body:
-      'Hello Work Wise team,\n\n' +
-      'I am a property owner interested in a Work Wise partnership.\n\n' +
-      'Name: {name}\n' +
-      'Company: {company}\n' +
-      'Property: {property}\n' +
-      'Email: {email}\n' +
-      'Phone: {phone}\n\n' +
-      '{message}\n\n' +
-      'Thank you.',
-  },
+  "partner": {
+    "whatsapp": {
+      "body": "Hello Work Wise Team,\nI would like to explore a potential property partnership with your organisation.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease advise on the next steps for a partnership discussion."
+    },
+    "email": {
+      "subject": "Partnership Enquiry — {property}",
+      "body": "Dear Work Wise Team,\n\nI would like to explore a potential property partnership with your organisation.\n\nName: {fullName}\nCompany: {company}\nCountry: {country}\nState: {cityChoice}\nOffice / Location: {location}\nInterest: {interest}\nService: {service}\nSpace: {space}\nDuration: {duration}\nPreferred Date: {date}\nPreferred Start Date: {startDate}\nPreferred Time: {time}\nDates: {dates}\nTime Range: {timeRange}\nNumber Of People: {people}\nEstimated Total: {estimate}\nProperty: {property}\nAsking Rent: {askingRent}\nPosition: {job}\nEmail: {email}\nPhone: {phone}\nContact: {contact}\n{message}\n{remark}\n{notes}\n\nPlease review the preliminary company and property information below and advise whether it aligns with your current partnership requirements. I would welcome an introductory discussion about suitable operating models, the assessment process, commercial considerations, and documentation required to evaluate this opportunity.\n\nThank you for reviewing my enquiry. Please reply with your recommendations and let me know if any additional information would help your team prepare a response. I look forward to hearing from you.\n\nKind Regards,\n{fullName}"
+    }
+  }
 };
+
