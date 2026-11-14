@@ -5,8 +5,24 @@
   const pages = window.BRAND_PAGES || [];
   const site = root.dataset.site;
   if (site === 'ceosuite') {
+    // Language and region are separate: this site no longer offers region flags.
+    document.querySelectorAll('header .language-div button').forEach(button => {
+      if (button.querySelector('img')) button.remove();
+    });
+    document.getElementById('region-modal')?.remove();
+    // English only until translated local content is ready; remove legacy external links.
+    document.querySelectorAll('header .language-button').forEach(button => {
+      button.parentElement.querySelector('[x-show="isLangOpen"]')?.remove();
+      const label = document.createElement('span');
+      label.className = button.className;
+      label.textContent = 'EN';
+      label.setAttribute('aria-label', 'Language: English');
+      label.setAttribute('title', 'English');
+      button.replaceWith(label);
+    });
     import('./page-arrival.js');
     import('./service-design.js');
+    import('./chat-preview.js');
   }
   import('./section-flow.js');
   import('./photo-glass.js');
@@ -1630,7 +1646,7 @@
       control.setAttribute('aria-required',String(select.required));
     }
     function mount(select) {
-      if (select.multiple || select.size > 1 || select.closest('.workspace-picker')) return;
+      if (select.multiple || select.size > 1 || select.closest('.workspace-picker,dialog.ceo-chat')) return;
       const label = select.labels?.[0]?.cloneNode(true);
       label?.querySelectorAll('select').forEach(node=>node.remove());
       const control = document.createElement('span');
