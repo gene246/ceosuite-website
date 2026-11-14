@@ -219,7 +219,7 @@ function mount() {
     const activeLabel=host.contains(active)?active.getAttribute('aria-label'):null;
     body.replaceChildren();footer.replaceChildren();currentInputs=[];
     const sequence=purpose?steps():[],step=sequence[index];
-    progress.textContent=index<0?'Start Here':`Step ${index+1} of ${sequence.length}`;
+    progress.textContent=index<0?'':`Step ${index+1} of ${sequence.length}`;
     bar.style.width=index<0?'0%':((index+1)/sequence.length*100)+'%';
     host.dataset.purpose=purpose||'';host.dataset.step=index<0?'purpose':step.review?'review':step.fields.map(f=>f.name).join(',');
     const title=node('h2',body,index<0?'What Can We Help You With?':step.title);title.tabIndex=-1;

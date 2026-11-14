@@ -78,7 +78,7 @@ function mount(root,items){
   if(moving&&still&&!drops.length){moving=false;if(!reduced.matches&&openItem)ripples.push([target[0],target[1]-target[3]+22,0,split?1.1:.6]);}
   ripples=reduced.matches?[]:ripples.filter(r=>(r[2]+=dt)<2.4);
   current=head.p;
-  const thin=Math.max(0,Math.min(1,(gap+80)/70));
+  const thin=Math.max(0,Math.min(1,gap/70));
   const shape=(B,k)=>{const w=B.p[2]*(1-k*thin),h=B.p[3];return {box:[B.p[0],B.p[1],w>1&&h>1?w:0,h],r:Math.max(0,Math.min(20+(Math.min(w,h)-20)*thin,w,h))};};
   const hs=shape(head,.22),ts=shape(tail,.5);
   if(gl){

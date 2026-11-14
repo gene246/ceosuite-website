@@ -30,3 +30,8 @@ html[data-site] main .office-arc-dense .arc-caption h3 {font:500 clamp(17px,1.5v
 .office-arc-dense .arc-controls button {background:#fffcf7;color:#772b35;box-shadow:none;border:1px solid #baa17b80}
 @media(max-width:699px){.office-arc-dense .arc-stage {height:390px}}
 .arc-stage:focus-visible {outline:none;box-shadow:inset 0 0 24px #30485c18;border-radius:24px}
+/* Coverflow perspective inspired by Skiper UI Skiper49 (https://skiper-ui.com).
+   Unique result cards only: a single office never generates filler clones. */
+html[data-site] main .office-arc-dense .arc-stage {perspective:1200px;transform-style:preserve-3d;height:540px}
+html[data-site] main .office-arc-dense .arc-card {height:480px;transform-style:preserve-3d;backface-visibility:hidden}
+@media(max-width:600px){html[data-site] main .office-arc-dense .arc-stage {height:470px}html[data-site] main .office-arc-dense .arc-card {height:420px}}

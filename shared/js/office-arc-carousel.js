@@ -11,7 +11,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
  const counter=section.querySelector('.arc-count'),status=section.querySelector('[role=status]');let announced=-1;
  function geometry(){
   const width=stage.clientWidth;
-  if(dense) return {step:width*(width<700?.68:width<1000?.29:.185),cardWidth:width*(width<700?.64:width<1000?.27:.172)};
+  if(dense) return {step:Math.min(340,width*.72),cardWidth:Math.min(360,width*.78)};
   return {step:width*(width<700?.63:.26),cardWidth:width*(width<700?.76:.29)};
  }
  function fitViewport(){
@@ -20,7 +20,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
   draw();
  }
  function draw(){
-  const n=panels.length;if(!n)return;
+  const n=panels.length;if(!n){counter.textContent='0 / 0';return;}
   const {step,cardWidth}=geometry();
   const active=((Math.round(position)%n)+n)%n;
   panels.forEach((card,i)=>{
@@ -29,7 +29,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
    // Keep photos and type at native scale; translate the arc on device pixels.
    const pixel=value=>Math.round(value*devicePixelRatio)/devicePixelRatio;
    const width=pixel(cardWidth),x=pixel(d*step-width/2),y=pixel(Math.min(160,d*d*(dense?5:30)));
-   card.style.width=width+'px';card.style.transform=`translate(${x}px,${y}px)`;
+   card.style.width=width+'px';card.style.transform=dense?`translateX(${x}px) translateZ(${-Math.abs(d)*100}px) rotateY(${-d*40}deg)`:`translate(${x}px,${y}px)`;
    card.style.zIndex=String(10-Math.round(Math.abs(d)*2));card.style.opacity=visible?'1':'0';card.style.visibility=visible?'visible':'hidden';
    card.classList.toggle('arc-active',i===active);
    const onScreen=visible&&Math.abs(d*step)<(stage.clientWidth+cardWidth)/2;
@@ -49,10 +49,10 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
   }
   draw();if(inView&&!document.hidden&&!reduced.matches)wake();
  }
- function select(i,announce=true){target=i;if(reduced.matches)position=i;wake();draw();if(announce){const j=((Math.round(i)%entries.length)+entries.length)%entries.length;if(j!==announced){status.textContent=entries[j].name+', '+entries[j].city;announced=j}}}
+ function select(i,announce=true){if(entries.length<2)return;target=i;if(reduced.matches)position=i;wake();draw();if(announce){const j=((Math.round(i)%entries.length)+entries.length)%entries.length;if(j!==announced){status.textContent=entries[j].name+', '+entries[j].city;announced=j}}}
  function render(list){entries=list;position=target=velocity=0;panels=[];stage.replaceChildren();
   // Repeat whole sequences: the last office always leads back to the first.
-  const visibleList=dense&&list.length?Array.from({length:Math.max(1,Math.ceil(9/list.length))},()=>list).flat():list;
+  const visibleList=list;
   visibleList.forEach((place,i)=>{const card=document.createElement('article');card.className='arc-card';
    const image=new Image();image.src=place.src;image.alt='';image.loading='lazy';image.draggable=false;
    const button=document.createElement('button');button.type='button';button.className='arc-select';button.setAttribute('aria-label','Show '+place.name);button.onclick=()=>{if(!moved)select(i)};
@@ -80,7 +80,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
    picker.querySelector('.selected-text').textContent=option.textContent;picker.querySelector('input').value=key;picker.classList.remove('active');
    const names={singapore:['Singapore'],'hong-kong':['Hong Kong'],korea:['Seoul'],malaysia:['Kuala Lumpur'],indonesia:['Jakarta'],philippines:['Manila'],thailand:['Bangkok'],vietnam:['Hanoi','Ho Chi Minh City'],china:['Beijing','Shanghai','Hangzhou']};
    const list=key==='all'?initial:cities.filter(c=>names[key]?.includes(c.name)).flatMap(c=>c.offices.map(o=>({name:o.name,city:c.name,office:o,src:new URL(o.cover||o.image,base).href})));
-   if(list.length)render(list);
+   render(list);
   },true);
  }
  if(dense&&source.parentElement?.matches('main')){section.classList.add('service-chapter');section.dataset.chapterTone='stone'}

@@ -54,10 +54,6 @@ function mount() {
     }
     hero.replaceChildren(copy, gallery, ...controls);
     hero.classList.add('service-editorial-hero');
-    const pause = document.createElement('button');
-    pause.type = 'button'; pause.className = 'service-motion-toggle';
-    pause.textContent = 'Pause Motion'; pause.setAttribute('aria-pressed','false');
-    hero.append(pause);
     // The overview retains all three images and manual previous/next controls.
     gallery.querySelectorAll('.swiper').forEach(el => el.swiper?.autoplay?.stop());
     gallery.swiper?.autoplay?.stop();
@@ -72,7 +68,7 @@ function mount() {
     section.classList.add('service-chapter');
     section.dataset.chapterTone = section.matches('.service-tab-content') ? 'paper' : index % 2 ? 'paper' : 'stone';
   });
-  const pause = hero.querySelector('.service-motion-toggle');
+  hero.querySelector('.service-motion-toggle')?.remove();
   // Imported galleries can initialise after this module on direct loads.
   const freezeGallery = () => {
     hero.querySelectorAll('.swiper').forEach(el => el.swiper?.autoplay?.stop());
@@ -88,15 +84,10 @@ function mount() {
   const animations = [...hero.querySelectorAll('.service-hero-media .swiper-slide > img,.service-hero-media .swiper-slide > .relative > img')].map(img =>
     img.animate([{transform:'scale(1.025) translateX(-.4%)'},{transform:'scale(1.07) translateX(.4%)'}], {duration:18000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}));
   function sync() {
-    const playing = inView && !document.hidden && !window.frameElement?.inert && !reduced.matches && pause.getAttribute('aria-pressed') !== 'true';
+    const playing = inView && !document.hidden && !window.frameElement?.inert && !reduced.matches;
     animations.forEach(animation => playing ? animation.play() : animation.pause());
-    pause.hidden = reduced.matches;
   }
-  pause.onclick = () => {
-    const paused = pause.getAttribute('aria-pressed') !== 'true';
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.textContent = paused ? 'Play Motion' : 'Pause Motion'; sync();
-  };
+
   const observer = new IntersectionObserver(entries => { inView = entries[0].isIntersecting; sync(); });
   observer.observe(hero); sync();
   const refreshSeams = event => {

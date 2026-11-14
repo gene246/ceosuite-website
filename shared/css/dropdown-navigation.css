@@ -1,4 +1,12 @@
 /* Text-only menus on both brands; mobile keeps its touch disclosures. */
+@media(min-width:1024px) {
+ html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {gap:22px 20px!important;align-items:start;padding:24px!important}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li {display:grid;grid-template-rows:20px auto;gap:6px;align-self:start}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options .location-country-label {margin:0;padding:0 8px;font:600 11px/20px var(--ui);letter-spacing:.06em}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul {display:flex!important;flex-wrap:wrap;gap:0 2px;margin:0;padding:0}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul>li {width:auto!important;flex:0 0 auto}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul a {padding:8px!important;min-height:38px;font-size:13px;white-space:nowrap}
+}
 html[data-site] header.workspace-header .about-links-panel .sub-menu {
  position:static!important;display:block!important;visibility:visible!important;opacity:1!important;
  width:auto!important;min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;
@@ -46,3 +54,46 @@ html[data-site] header.workspace-header .mobile-menu .sub-menu a {gap:0!importan
  html[data-site] header.workspace-header .desktop-menu .animated-dropdown>.animated-dropdown-panel,
  .animated-dropdown-panel a {animation:none!important;transition:none!important}
 }
+
+/* Replace the recovered 50% black sheet with a light, panel-shaped surround. */
+@media(min-width:1024px) {
+ html[data-site] header.workspace-header .desktop-menu::before {display:none!important}
+ html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown.dropdown-open>.animated-dropdown-panel {
+  box-shadow:inset 0 1px 0 #fff,0 12px 32px #28231f1a,0 0 0 100vmax #28231f14!important;
+ }
+}
+
+/* Chetan Verma's compact dropdown proportions, adapted to the ivory palette.
+   Keep existing native values, search, grouping and keyboard handling. */
+html[data-site][data-theme="ivory"] :is(.workspace-options,.custom-dropdown .custom-dropdown-option,main .atlas-filter .atlas-choices) {
+ padding:8px;border:1px solid #baa17b45;border-radius:16px;background:#fffcf7;color:#28231f;
+ box-shadow:0 8px 24px #28231f26,0 2px 6px #28231f0d;scrollbar-width:thin;scrollbar-color:#baa17b80 transparent;
+ font:500 14px/1.45 var(--ui);overscroll-behavior:contain;
+}
+html[data-site][data-theme="ivory"] :is(.workspace-picker>select,main .custom-dropdown .selected-text,main .atlas-filter summary) {
+ border:1px solid #baa17b66;border-radius:12px;min-height:48px;padding:12px 40px 12px 16px;
+ background:#fffcf7;color:#28231f;box-shadow:0 2px 6px #28231f08;font:500 14px/1.45 var(--ui);
+}
+html[data-site][data-theme="ivory"] :is(.workspace-options [role="option"],.custom-dropdown-option li,main .atlas-filter .atlas-choices button) {
+ position:relative;display:flex;align-items:center;width:100%;min-height:44px;padding:11px 34px 11px 12px;
+ border:0;border-radius:9px;background:transparent;color:#28231f;text-align:left;font:500 14px/1.45 var(--ui);
+ transition:background .16s,color .16s;
+}
+html[data-site][data-theme="ivory"] :is(.workspace-options [role="option"],.custom-dropdown-option li,main .atlas-filter .atlas-choices button):is(:hover,:focus-visible,.is-highlighted) {background:#e9dfd273;color:#772b35}
+html[data-site][data-theme="ivory"] :is(.workspace-options [aria-selected="true"],.custom-dropdown-option li.active,main .atlas-filter .atlas-choices button[aria-pressed="true"]) {background:#e9dfd2a6;color:#772b35;font-weight:600}
+html[data-site][data-theme="ivory"] main .atlas-filter .atlas-choices button[aria-pressed="true"]::after {content:"✓";position:absolute;right:12px;font-size:14px}
+html[data-site][data-theme="ivory"] main .atlas-filter .atlas-country-label {display:block;padding:16px 12px 6px;color:#796d60;font:600 10px/1.4 var(--ui);letter-spacing:.09em;text-transform:uppercase}
+html[data-site][data-theme="ivory"] main .custom-dropdown .custom-dropdown-option input {width:100%;min-height:40px;padding:10px 12px;border:1px solid #baa17b40;border-radius:9px;outline-offset:1px;background:#f6f1e9;box-shadow:none;font:400 14px/1.4 var(--ui);margin:0 0 6px}
+html[data-site][data-theme="ivory"] main .custom-dropdown .custom-dropdown-option input:focus-visible {outline:2px solid #772b3566}
+html[data-site][data-theme="ivory"] .custom-dropdown-option li:is([hidden],.is-search-hidden,.is-hidden,.hidden) {display:none!important}
+html[data-site][data-theme="ivory"] main .atlas-filter .atlas-choices {top:calc(100% + 8px)}
+@media(prefers-reduced-motion:no-preference) {
+ .workspace-options:not([hidden]),.custom-dropdown.active .custom-dropdown-option,.atlas-filter[open] .atlas-choices {animation:picker-enter .18s cubic-bezier(.22,1,.36,1) both;transform-origin:top center}
+ @keyframes picker-enter {from {opacity:0;transform:translateY(-5px) scale(.98)} to {opacity:1;transform:none}}
+}
+html[data-site][data-theme="ivory"] main .office-tour-controls>a.glass-button-wrap {
+ --foreground:#582631;--background:#fffcf7;--glass-padding:14px 22px!important;
+ padding:0!important;border:0;border-radius:999px;background:transparent!important;box-shadow:none;text-decoration:none;color:#582631!important;
+}
+html[data-site] main .office-tour-controls>a.glass-button-wrap .glass-button {border-radius:999px;background:linear-gradient(-75deg,#fffcf799,#ffffffed,#fffcf799);min-height:48px}
+html[data-site] main .office-tour-controls>a.glass-button-wrap .glass-button-text {color:#582631!important;text-decoration:none}

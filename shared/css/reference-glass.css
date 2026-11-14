@@ -286,3 +286,9 @@ html[data-site] main .faq-question .glass-button-text::after {opacity:.3}
 html[data-site] main .glass-disclosure:has(.faq-question) .disclosure-clip {padding-inline:24px}
 html[data-site] main .squeeze-caption a.glass-button-wrap {--foreground:#fff;--glass-padding:10px 18px!important;color:#fff!important;display:inline-flex;max-width:100%;text-decoration:none}
 html[data-site] main .squeeze-caption a.glass-button-wrap:is(:hover,:focus-visible,:active) {color:#fff!important}
+html[data-site][data-theme="ivory"] main#main .ceo-service-enquiry-list a.glass-button-wrap {
+ --foreground:#582631;--background:#fffcf7;--glass-padding:14px 24px!important;
+ display:flex;padding:0!important;border:0!important;border-radius:999px;background:transparent!important;box-shadow:none!important;
+}
+html[data-site] main#main .ceo-service-enquiry-list a.glass-button-wrap .glass-button {border-radius:999px;min-height:48px;background:linear-gradient(-75deg,#ffffff55,#ffffffdd,#ffffff55)}
+html[data-site] main#main .ceo-service-enquiry-list a.glass-button-wrap .glass-button-text {color:#582631!important}
