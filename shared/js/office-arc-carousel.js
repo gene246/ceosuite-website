@@ -1,4 +1,5 @@
 import {cities} from './office-globe-data.js';
+import {countryGroups} from './location-directory.js';
 import {reflectPhotoGlass} from './photo-glass.js';
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/office-arc-carousel.css',import.meta.url);document.head.append(sheet);
 export function mountArcCarousel(source,base,initial,home,dense=false) {
@@ -25,14 +26,20 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
   const active=((Math.round(position)%n)+n)%n;
   panels.forEach((card,i)=>{
    let d=((i-position+n*20+n/2)%n+n)%n-n/2;if(n===1)d=0;
-   const visible=Math.abs(d)<(dense?3.8:2.65);
+   // Fade to zero before the modulo seam, then reposition while invisible.
+   // Position drives opacity directly so dragging and reversing stay in sync.
+   const edge=Math.min(n/2,dense?3.8:2.65);
+   const fadeEnd=Math.max(.5,edge-.06),fadeStart=Math.max(.25,fadeEnd-.65);
+   const progress=Math.max(0,Math.min(1,(fadeEnd-Math.abs(d))/(fadeEnd-fadeStart)));
+   const opacity=n===1?1:progress*progress*(3-2*progress);
+   const visible=opacity>.001;
    // Keep photos and type at native scale; translate the arc on device pixels.
    const pixel=value=>Math.round(value*devicePixelRatio)/devicePixelRatio;
    const width=pixel(cardWidth),x=pixel(d*step-width/2),y=pixel(Math.min(160,d*d*(dense?5:30)));
    card.style.width=width+'px';card.style.transform=dense?`translateX(${x}px) translateZ(${-Math.abs(d)*100}px) rotateY(${-d*40}deg)`:`translate(${x}px,${y}px)`;
-   card.style.zIndex=String(10-Math.round(Math.abs(d)*2));card.style.opacity=visible?'1':'0';card.style.visibility=visible?'visible':'hidden';
+   card.style.zIndex=String(10-Math.round(Math.abs(d)*2));card.style.opacity=String(opacity);card.style.visibility=visible?'visible':'hidden';card.style.pointerEvents=opacity>.15?'':'none';
    card.classList.toggle('arc-active',i===active);
-   const onScreen=visible&&Math.abs(d*step)<(stage.clientWidth+cardWidth)/2;
+   const onScreen=opacity>.15&&Math.abs(d*step)<(stage.clientWidth+cardWidth)/2;
    card.querySelector('a').tabIndex=onScreen?0:-1;
    if(visible)reflectPhotoGlass(card.querySelector('.arc-caption'),d/3);
    card.querySelector('button').tabIndex=(dense?i===active:visible)?0:-1;
@@ -55,7 +62,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
   const visibleList=list;
   visibleList.forEach((place,i)=>{const card=document.createElement('article');card.className='arc-card';
    const image=new Image();image.src=place.src;image.alt='';image.loading='lazy';image.draggable=false;
-   const button=document.createElement('button');button.type='button';button.className='arc-select';button.setAttribute('aria-label','Show '+place.name);button.onclick=()=>{if(!moved)select(i)};
+   const button=document.createElement('button');button.type='button';button.className='arc-select';button.setAttribute('aria-label','Show '+place.name);button.onclick=()=>{if(!moved)select(position+((i-position+panels.length*20+panels.length/2)%panels.length+panels.length)%panels.length-panels.length/2)};
    const caption=document.createElement('div');caption.className='arc-caption';const city=document.createElement('span');city.textContent=place.city;const title=document.createElement('h3');title.textContent=place.name;
    const a=document.createElement('a');a.href=new URL(place.office?.href||'#',base);a.textContent='View Office ↗';a.setAttribute('aria-label','View office at '+place.name);a.setAttribute('data-flow-glass','');
    caption.append(city,title,a);card.append(image,button,caption);stage.append(card);panels.push(card);
@@ -74,12 +81,19 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
  stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!e.shiftKey)return;e.preventDefault();target+=(e.deltaX||e.deltaY)/400;wake()},{passive:false});
  const picker=home?.querySelector('.custom-dropdown');
  if(picker){
-  const options=picker.querySelector('ul');if(options&&!options.querySelector('[data-value="all"]')){const li=document.createElement('li');li.dataset.value='all';li.textContent='All Locations';options.prepend(li)}
+  const options=picker.querySelector('ul');
+  if(options){
+   options.replaceChildren();
+   const all=document.createElement('li');all.dataset.value='all';all.textContent='All Locations';options.append(all);
+   for(const group of countryGroups()){
+    const label=document.createElement('li');label.className='office-country-label';label.textContent=group.country;label.setAttribute('role','presentation');options.append(label);
+    for(const state of group.states){const li=document.createElement('li');li.dataset.value=state.name;li.className='office-state-option';li.textContent=state.name;options.append(li);}
+   }
+  }
   picker.querySelector('.selected-text').textContent='All Locations';
   picker.addEventListener('click',e=>{const option=e.target.closest('li[data-value]');if(!option)return;e.preventDefault();e.stopImmediatePropagation();const key=option.dataset.value;
    picker.querySelector('.selected-text').textContent=option.textContent;picker.querySelector('input').value=key;picker.classList.remove('active');
-   const names={singapore:['Singapore'],'hong-kong':['Hong Kong'],korea:['Seoul'],malaysia:['Kuala Lumpur'],indonesia:['Jakarta'],philippines:['Manila'],thailand:['Bangkok'],vietnam:['Hanoi','Ho Chi Minh City'],china:['Beijing','Shanghai','Hangzhou']};
-   const list=key==='all'?initial:cities.filter(c=>names[key]?.includes(c.name)).flatMap(c=>c.offices.map(o=>({name:o.name,city:c.name,office:o,src:new URL(o.cover||o.image,base).href})));
+   const list=key==='all'?initial:cities.filter(c=>c.name===key).flatMap(c=>c.offices.map(o=>({name:o.name,city:c.name,office:o,src:new URL(o.cover||o.image,base).href})));
    render(list);
   },true);
  }

@@ -25,7 +25,7 @@ syncButtonMotion();
 function enhance(el) {
   if (/^View Office\b/i.test(el.textContent.trim()) && !el.matches('.squeeze-strip')) {mountLiquidMetal(el);return;}
   // Photo hit areas belong to carousel geometry, not the CTA button skin.
-  if(el.matches('.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger') || el.classList.contains('liquid-reference-link')) return;
+  if(el.matches('.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger,.listing-photo-controls button') || el.classList.contains('liquid-reference-link')) return;
   if(!el.matches('.workspace-learn,[data-brand-glass],.ceo-service-enquiry-list a,.ceo-choose-perfect-meeting-plan a,.service-hero-explore') && el.closest('.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption')) {
     el.classList.remove('glass-button-wrap');
     mountLiquidReference(el);opticalButtons.add(el);buttonVisibility.observe(el);return;

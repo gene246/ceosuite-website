@@ -2153,8 +2153,8 @@ html[data-site="ceosuite"] .ceo-location-list .js-location-results > div:not([hi
 html[data-site="ceosuite"] .ceo-location-list .js-location-results > div > .listing-photo {position:relative;height:190px;padding:0;margin:0;overflow:hidden}
 html[data-site="ceosuite"] .ceo-location-list .listing-photo > div:first-child {height:100%;background:none}
 html[data-site="ceosuite"] .ceo-location-list .listing-photo img {height:100%;width:100%;max-width:none;object-fit:cover;mix-blend-mode:normal;aspect-ratio:auto}
-html[data-site="ceosuite"] .ceo-location-list .listing-photo-controls {position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:12px;padding:4px;border:1px solid #ffffff80;border-radius:30px;background:#fffcf7d9;backdrop-filter:blur(12px);color:#28231f;font-size:12px}
-.listing-photo-controls button {width:32px;height:32px;border-radius:50%;font-size:24px;line-height:1;background:#ffffff70;transition:transform .2s,background .2s}
+html[data-site="ceosuite"] .ceo-location-list .listing-photo-controls {position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:8px;padding:3px;border:1px solid #ffffffa6;border-radius:22px;background:#fffcf7d9;backdrop-filter:blur(12px);color:#28231f;font-size:12px;box-shadow:0 2px 8px #28231f14}
+html[data-site] .listing-photo-controls button {display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;min-width:30px;padding:0;border:0;border-radius:50%;font-size:22px;line-height:1;background:#ffffff70;color:#772b35;box-shadow:inset 0 1px 0 #ffffffb3;transition:transform .2s,background .2s}
 .listing-photo-controls button:hover {background:white;transform:scale(1.08)}
 .listing-photo-controls button:active {transform:scale(.94)}
 html[data-site="ceosuite"] .ceo-location-list .listing-phone {display:flex;align-items:center;gap:8px}
@@ -2214,3 +2214,22 @@ html[data-site="ceosuite"] main .faq-directory-support a.glass-button-wrap:is(a,
 }
 html[data-site="ceosuite"] main .faq-directory-support a.glass-button-wrap .glass-button-text {color:#772b35!important}
 @media(prefers-reduced-motion:reduce){html[data-site="ceosuite"] .workspace-call > span {transition:none}}
+
+/* Reserve a separate close-button row above the map popup's scroll area. */
+html[data-site="ceosuite"] .ceo-location-list .ceo-leaflet-popup .leaflet-popup-content-wrapper {padding-top:30px}
+html[data-site="ceosuite"] .ceo-location-list .ceo-leaflet-popup .leaflet-popup-content {margin-top:0;scrollbar-gutter:stable}
+html[data-site="ceosuite"] .ceo-location-list .ceo-leaflet-popup a.leaflet-popup-close-button {
+ top:5px;right:8px;width:26px;height:26px;display:grid;place-items:center;
+ border-radius:50%;font:20px/1 var(--ui);color:#28231f;background:#fffcf7;
+}
+html[data-site="ceosuite"] .ceo-location-list .ceo-leaflet-popup a.leaflet-popup-close-button:hover {background:#e9dfd2;color:#772b35}
+
+/* Office workspace cards retain ordinary disclosures, without the floating bubble. */
+html[data-site="ceosuite"] .ceo-location-detail-available-services .available-service-button-collpase {
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+html[data-site="ceosuite"] .ceo-location-detail-available-services .available-service-button-collpase::before,
+html[data-site="ceosuite"] .ceo-location-detail-available-services .available-service-button-collpase::after {display:none!important}
+html[data-site="ceosuite"] .ceo-location-detail-available-services :is(.button-collpase,.available-service-button-collpase-content) {
+ background:transparent!important;box-shadow:none!important;border-radius:0!important;
+}
