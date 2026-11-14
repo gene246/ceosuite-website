@@ -59,14 +59,14 @@ html[data-site][data-theme="ivory"] main.ceo-services-design .ceo-office-banner-
 html[data-site][data-theme="ivory"] main.ceo-services-design .service-hero-media .swiper-slide > .relative > .absolute:last-child {bottom:26px;right:110px;padding:0}
 html[data-site][data-theme="ivory"] main.ceo-services-design .service-hero-media .swiper-slide > .relative > .absolute:last-child > div {background:#28231fbf;backdrop-filter:blur(14px);padding:10px 16px}
 @media(min-width:900px) {
-  html[data-site][data-theme="ivory"] main.ceo-services-design .ceo-office-banner-with-tabs .container-sm > div > .relative {display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:36px;align-items:stretch}
+  html[data-site][data-theme="ivory"] main.ceo-services-design .ceo-office-banner-with-tabs .container-sm > div > .relative {display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:36px;align-items:center}
   html[data-site][data-theme="ivory"] main.ceo-services-design .ceo-office-banner-with-tabs .container-sm > div > .relative > div:first-child {margin:0;min-width:0}
-  html[data-site][data-theme="ivory"] main.ceo-services-design .ceo-office-banner-with-tabs .container-sm > div > .relative > div:first-child > img {height:100%;aspect-ratio:auto;object-fit:cover;opacity:1;transform:none;clip-path:none}
+  html[data-site][data-theme="ivory"] main.ceo-services-design .ceo-office-banner-with-tabs .container-sm > div > .relative > div:first-child > img {height:auto;min-height:0;aspect-ratio:auto;object-fit:contain;opacity:1;transform:none;clip-path:none}
   html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-index] {margin:0;padding:0;max-width:none;width:100%}
   html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-index] .tab-container {padding:0}
   html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-index] .tab-container > div {gap:10px}
-  html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-choice] {grid-template-columns:100px 1fr 20px;gap:18px;padding:9px;margin:0;border-radius:8px;box-shadow:none}
-  html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-choice] > img {width:100px;height:74px;min-height:0}
+  html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-choice] {grid-template-columns:132px minmax(0,1fr) 20px;gap:18px;padding:9px;margin:0;border-radius:8px;box-shadow:none}
+  html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-choice] > img {width:132px;height:auto;min-height:0;aspect-ratio:auto;object-fit:contain}
   html[data-site][data-theme="ivory"] main.ceo-services-design [data-solution-choice] strong {font-size:24px}
 }
 @media(max-width:699px) {
@@ -77,4 +77,16 @@ html[data-site][data-theme="ivory"] main.ceo-services-design .service-hero-media
   html[data-site][data-theme="ivory"] main.ceo-services-design .service-hero-media {height:300px}
   html[data-site][data-theme="ivory"] main.ceo-services-design .service-motion-toggle {bottom:18px}
   html[data-site][data-theme="ivory"] main.ceo-services-design .service-hero-media .swiper-slide > .relative > .absolute:last-child {bottom:78px;right:20px;left:20px;width:max-content;max-width:calc(100% - 40px)}
+}
+
+/* Preserve the original compositions in the solutions directory at every width. */
+html[data-page="office-services"] .ceo-office-banner-with-tabs .container-sm > div > .relative > div:first-child > img {height:auto;min-height:0;aspect-ratio:auto;object-fit:contain;transform:none;clip-path:none}
+html[data-page="office-services"] [data-solution-choice] > img {height:auto;aspect-ratio:auto;object-fit:contain;border-radius:8px}
+@media(max-width:899px) {
+ html[data-page="office-services"] [data-solution-index] {margin-top:24px}
+}
+@media(max-width:599px) {
+ html[data-page="office-services"] [data-solution-choice] {grid-template-columns:96px minmax(0,1fr) 16px;gap:12px;padding:12px}
+ html[data-page="office-services"] [data-solution-choice] strong {font-size:18px}
+ html[data-page="office-services"] [data-solution-choice] small {font-size:12px}
 }
