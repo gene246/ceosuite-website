@@ -350,3 +350,23 @@ html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div
 @media(prefers-reduced-motion:reduce) {
  html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div {transition:none}
 }
+
+@media(max-width:1023px) {
+ html[data-site="ceosuite"] header .mobile-menu .primary-menu>.menu>li .glass-button {justify-content:flex-start!important;text-align:left!important}
+ html[data-site="ceosuite"] header .mobile-menu .primary-menu>.menu>li .glass-button-text {text-align:left!important}
+}
+/* Mobile navigation keeps each label and its disclosure in the same row. */
+@media(max-width:1023px) {
+ html[data-site="ceosuite"] header .mobile-menu-content {background:#f6f1e9;max-width:100%;width:100%}
+ html[data-site="ceosuite"] header .mobile-menu .primary-menu>.menu {display:block;margin:16px 0;padding:0 20px}
+ html[data-site="ceosuite"] header .mobile-menu .primary-menu>.menu>li {display:block;width:100%;margin:0 0 10px!important}
+ html[data-site="ceosuite"] header .mobile-menu .primary-menu>.menu>li>:is(a,button):not(.brand-menu-toggle) {display:flex;align-items:center;justify-content:flex-start;min-height:48px;width:100%;text-align:left!important;--glass-padding:12px 18px!important}
+ html[data-site="ceosuite"] header .mobile-menu li:has(>.brand-menu-toggle)>a {padding-right:48px;--glass-padding:12px 18px}
+ html[data-site="ceosuite"] header .mobile-menu .brand-menu-toggle {position:absolute;right:0;top:2px;width:44px;height:44px;z-index:3;background:transparent;border:0;border-radius:50%;padding:0;display:grid;place-items:center;color:#28231f}
+ html[data-site="ceosuite"] header .mobile-menu .brand-menu-toggle:focus-visible {outline:2px solid #772b35;outline-offset:-3px}
+ html[data-site="ceosuite"] header .mobile-menu .header-booknow-btn>a {justify-content:center;text-align:center}
+}
+@media(max-width:550px) {
+ html[data-site="ceosuite"] main .ceo-trust-by-counter h4 {font-size:clamp(24px,6.5vw,36px);white-space:nowrap}
+ html[data-site="ceosuite"] .ceo-trust-by-counter .text-eyebrow {font-size:clamp(8px,2.1vw,11px);letter-spacing:0;line-height:1.4}
+}

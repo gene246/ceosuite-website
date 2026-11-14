@@ -971,11 +971,11 @@ html[data-site] main .ceo-trust-by-counter h4 {
 .ceo-trust-by-counter h5 + div > div {min-width:0;padding-inline:0}
 .ceo-trust-by-counter h5 + div > div::after {right:0;background-color:#717171}
 @media(max-width:550px) {
-  .ceo-trust-by-counter h5 + div {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.25rem}
+  .ceo-trust-by-counter h5 + div {grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.55fr);gap:8px}
   .ceo-trust-by-counter h5 + div > div {margin-bottom:0}
   .ceo-trust-by-counter h5 + div > div:nth-child(2)::after {display:none}
   .ceo-trust-by-counter h5 + div > div:last-child {
-    grid-column:1/-1;border-top:1px solid #717171;padding-top:1.25rem;
+    grid-column:auto;border-top:0;padding-top:0;
   }
 }
 
