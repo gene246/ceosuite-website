@@ -6,7 +6,7 @@ const sheet = document.createElement('link');
 sheet.rel='stylesheet';sheet.href=new URL('../css/reference-glass.css',import.meta.url).href;
 document.head.append(sheet);
 const navSelector='header.workspace-header :is(.nav-menu,.primary-menu > .menu) > li > :is(a,button)';
-const selector=`${navSelector},[data-flow-glass],.flow-next .flow-button,.home-office-squeeze .squeeze-nav button,.oc-names a,.ceo-location-detail-available-services .grid a[href],.ceo-location-detail-available-services .grid button.book-a-tour-button,.workspace-learn,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.faq-question > .disclosure-button,button.faq-question,.squeeze-caption a`;
+const selector=`${navSelector},[data-brand-glass],[data-flow-glass],.flow-next .flow-button,.home-office-squeeze .squeeze-nav button,.oc-names a,.ceo-location-detail-available-services .grid a[href],.ceo-location-detail-available-services .grid button.book-a-tour-button,.workspace-learn,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.faq-question > .disclosure-button,button.faq-question,.squeeze-caption a`;
 const opticalButtons=new Set();
 const buttonVisibility=new IntersectionObserver(entries=>{
   for(const entry of entries){entry.target.toggleAttribute('data-optics-visible',entry.isIntersecting);entry.target.querySelector('.liquid-reference-host')?.toggleAttribute('data-paused',!entry.isIntersecting||document.hidden)}
@@ -26,7 +26,7 @@ function enhance(el) {
   if (/^View Office\b/i.test(el.textContent.trim()) && !el.matches('.squeeze-strip')) {mountLiquidMetal(el);return;}
   // Photo hit areas belong to carousel geometry, not the CTA button skin.
   if(el.matches('.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger') || el.classList.contains('liquid-reference-link')) return;
-  if(el.closest('.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption')) {
+  if(!el.matches('.workspace-learn,[data-brand-glass]') && el.closest('.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption')) {
     el.classList.remove('glass-button-wrap');
     mountLiquidReference(el);opticalButtons.add(el);buttonVisibility.observe(el);return;
   }

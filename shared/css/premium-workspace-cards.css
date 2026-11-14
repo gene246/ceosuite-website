@@ -1,0 +1,64 @@
+/* Continuous ivory card, a softly faded photograph, and a burgundy spotlight.
+   Scoped to the CEO SUITE homepage; service and location cards keep their skins. */
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .container-sm {display:block}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .container-sm>h5+div {
+ max-width:none;min-width:0;margin:0;border:0;padding:39px 0 0;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .swiper-slide>a.group {
+ --spotlight-x:50%;--spotlight-y:25%;position:relative;isolation:isolate;
+ padding:0;border:1px solid #772b3529;border-radius:22px;overflow:hidden;
+ background:#fffcf7!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+ box-shadow:0 6px 22px #28231f0a;translate:none!important;
+ transition:border-color .3s,box-shadow .3s;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group>div:first-child {
+ border-radius:21px 21px 0 0;height:190px;flex:none;overflow:hidden;
+ mask-image:linear-gradient(#000 45%,#000b 72%,transparent 100%);
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group>div:first-child img {
+ width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transform:none!important;scale:1!important;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-card-details {
+ padding:4px 20px 20px;margin:0;border:0;border-radius:0;
+ background:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+ overflow:visible;isolation:auto;position:relative;z-index:2;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group h6 {
+ color:#28231f;font-size:clamp(23px,1.8vw,29px);line-height:1.15;min-height:2.3em;margin:0 0 8px;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-card-details>div.absolute {padding-bottom:18px}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-audience {
+ border-top:1px solid #772b3526;padding:18px 0 22px;margin:0;gap:8px;font-size:13px;line-height:1.5;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price {
+ color:#772b35!important;background:transparent;clip-path:none;transform-origin:50% 70%;
+ transition:transform .32s cubic-bezier(.22,.75,.25,1);font-size:40px;margin-inline:5px;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price::after {display:none!important;animation:none!important}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) .workspace-price {transform:scale(1.08)}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group .workspace-learn {
+ --foreground:#582631;--background:#fff;--glass-padding:12px 18px!important;
+ color:#582631!important;width:100%;margin:auto 0 0;padding:0!important;min-height:46px;
+ border:0;border-radius:999px;background:transparent!important;box-shadow:none;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group .workspace-learn .glass-button {
+ background:linear-gradient(-75deg,#ffffff33,#ffffff99,#ffffff33)!important;
+ border:0;border-radius:999px;color:inherit;min-height:46px;
+ box-shadow:inset 0 1px 2px #fff,inset 0 -2px 3px #772b3526,0 3px 4px -2px #772b3533;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group .workspace-learn:is(:hover,:active) .glass-button {box-shadow:inset 0 1px 2px #fff,inset 0 -1px 2px #772b3533,0 1px 3px #772b3526}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .photo-glass-light,
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .liquid-card-surface {display:none}
+.ceo-home-flow .ceo-premium-workspace .premium-spotlight {
+ position:absolute;inset:0;border-radius:inherit;z-index:1;pointer-events:none;opacity:0;
+ background:radial-gradient(260px circle at var(--spotlight-x) var(--spotlight-y),#a3102426,transparent 72%);
+ transition:opacity .35s;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) {
+ border-color:#772b3573;box-shadow:0 8px 28px #772b3517,0 0 0 1px #772b3510;
+}
+.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) .premium-spotlight {opacity:1}
+@media(prefers-reduced-motion:reduce){
+ html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price {transition:none;transform:none!important}
+ .ceo-home-flow .ceo-premium-workspace .premium-spotlight {transition:none}
+}

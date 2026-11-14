@@ -152,6 +152,7 @@
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   import('./card-glass.js');
+  import('./premium-workspace-cards.js');
   import('./enquiry-flow.js');
   import('./office-comparison.js');
   const atlasSheet=document.createElement('link');atlasSheet.rel='stylesheet';atlasSheet.href=local('../shared/css/atlas-navigation.css');document.head.append(atlasSheet);
@@ -865,6 +866,7 @@
     },{threshold:.5});
 
     function rollPrice(price, arrivalDelay = 0) {
+      if(price.closest('main.ceo-home-flow .ceo-premium-workspace')) return;
       const reels = document.createElement('span');
       reels.className = 'price-reels';
       reels.setAttribute('aria-hidden','true');
