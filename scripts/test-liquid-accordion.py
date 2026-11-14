@@ -9,12 +9,14 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         if fallback:
             page.add_init_script("const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl'?null:original.call(this,type,...args)}")
-        for route in ['conference-facilities', 'serviced-office', 'frequently-asked-questions']:
+        for route in ['conference-facilities', 'serviced-office', 'frequently-asked-questions', 'compare-plans', 'blog/serviced-office-customizing-your-suite-to-reflect-your-brand-2']:
             page.goto(f'http://127.0.0.1:8080/ceosuite/{route}.html', wait_until='domcontentloaded')
             if route == 'frequently-asked-questions':
                 page.locator('#Service_Office').click()
             buttons = page.locator('.liquid-accordion:not([inert]) .faq-question .disclosure-button:visible')
             buttons.first.wait_for()
+            if buttons.first.get_attribute('aria-expanded') == 'true':
+                buttons.first.click()
             buttons.first.click()
             expect(buttons.first).to_have_attribute('aria-expanded', 'true')
             first_id = buttons.first.get_attribute('aria-controls')

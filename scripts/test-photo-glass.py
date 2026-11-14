@@ -29,7 +29,7 @@ with sync_playwright() as p:
                 })'''), (route,width)
             if page.locator('.office-squeeze').count():
                 assert page.locator('.squeeze-strip.liquid-reference-link').count() == 0, 'Carousel photo hit areas must not become glass CTAs'
-                assert page.locator('.squeeze-caption a.liquid-reference-link').count() > 0
+                assert page.locator('.squeeze-caption a.liquid-metal-link').count() > 0
                 page.locator('.office-squeeze').scroll_into_view_if_needed()
                 assert page.locator('.squeeze-caption').evaluate_all('(es)=>es.every(e=>!e.inert&&getComputedStyle(e).visibility==="visible"&&getComputedStyle(e).opacity==="1")')
                 for link in page.locator('.squeeze-caption a').all():

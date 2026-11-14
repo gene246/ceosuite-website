@@ -1,10 +1,11 @@
 import {mountLiquidReference} from './liquid-reference-button.js';
+import {mountLiquidMetal} from './liquid-metal-button.js';
 // Existing navigation uses its original glass treatment; photo links use Uiverse.
 const sheet = document.createElement('link');
 sheet.rel='stylesheet';sheet.href=new URL('../css/reference-glass.css',import.meta.url).href;
 document.head.append(sheet);
 const navSelector='header.workspace-header :is(.nav-menu,.primary-menu > .menu) > li > :is(a,button)';
-const selector=`${navSelector},[data-flow-glass],.ceo-location-detail-available-services .grid a[href],.ceo-location-detail-available-services .grid button.book-a-tour-button,.workspace-learn,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.faq-question > .disclosure-button,button.faq-question,.squeeze-caption a`;
+const selector=`${navSelector},[data-flow-glass],.flow-next .flow-button,.oc-names a,.ceo-location-detail-available-services .grid a[href],.ceo-location-detail-available-services .grid button.book-a-tour-button,.workspace-learn,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.faq-question > .disclosure-button,button.faq-question,.squeeze-caption a`;
 const opticalButtons=new Set();
 const buttonVisibility=new IntersectionObserver(entries=>{
   for(const entry of entries){entry.target.toggleAttribute('data-optics-visible',entry.isIntersecting);entry.target.querySelector('.liquid-reference-host')?.toggleAttribute('data-paused',!entry.isIntersecting||document.hidden)}
@@ -21,6 +22,7 @@ window.addEventListener('brand:visibility',syncButtonMotion);
 window.addEventListener('brand:visit',syncButtonMotion);
 syncButtonMotion();
 function enhance(el) {
+  if (/^View Office\b/i.test(el.textContent.trim()) && !el.matches('.squeeze-strip')) {mountLiquidMetal(el);return;}
   // Photo hit areas belong to carousel geometry, not the CTA button skin.
   if(el.matches('.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger') || el.classList.contains('liquid-reference-link')) return;
   if(el.closest('.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption')) {
@@ -55,10 +57,15 @@ function mountCardButtons() {
   });
 }
 window.addEventListener('cards:decorated',mountCardButtons);
-function mount() {document.querySelectorAll(selector).forEach(enhance);mountCardButtons();current()}
+function officeLinks(root) {
+  const links=[...(root.matches?.('a,button')?[root]:[]),...root.querySelectorAll('a,button')];
+  links.filter(el=>/^View Office\b/i.test(el.textContent.trim())&&!el.matches('.squeeze-strip')).forEach(mountLiquidMetal);
+}
+function mount() {document.querySelectorAll(selector).forEach(enhance);mountCardButtons();officeLinks(document);current()}
 const observer=new MutationObserver(records=>{
   for(const record of records) for(const node of record.addedNodes) {
     if(node.nodeType!==1||node.matches('.glass-button,.glass-button-shadow,.glass-button-text')) continue;
+    officeLinks(node);
     if(node.matches(selector)) enhance(node);
     node.querySelectorAll(selector).forEach(enhance);
   }

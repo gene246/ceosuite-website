@@ -35,20 +35,20 @@ html[data-site][data-theme="ivory"] header.site-header {
   position:sticky; height:76px;top:0!important;margin:0;width:100%;border-radius:0;border-width:0 0 1px;box-shadow:0 12px 40px #1d171526;
 }
 html[data-site][data-theme="ivory"] header.workspace-header::before {
-  background:var(--glass-surface);border-radius:inherit;backdrop-filter:blur(24px) saturate(135%);
-  -webkit-backdrop-filter:blur(24px) saturate(135%);box-shadow:var(--surface-depth);
+  background:var(--nav-glass);border-radius:inherit;backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:inset 0 1px 0 var(--nav-edge),inset 0 -1px 0 rgb(255 255 255 / 35%);
 }
 html[data-site][data-theme="ivory"] header.workspace-header .default-logo,
 html[data-site][data-theme="ivory"] header.workspace-header :is(.header-phone-icon,.header-search-btn,.header-menu-btn svg) {filter:none}
 html[data-site][data-theme="ivory"] header.workspace-header .header-menu-btn .buger-black {display:block!important}
 html[data-site][data-theme="ivory"] header.workspace-header .header-menu-btn .buger-white {display:none!important}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>:is(a,button) {
-  background:transparent;box-shadow:none;border-radius:10px;color:var(--ink);font-weight:550;
+  background:linear-gradient(155deg,#ffffff70,#d8dfe51c 55%,#ffffff45);box-shadow:inset 0 1px 0 #ffffffed,inset 0 -1px 0 #62708020,0 0 0 1px #65718018;border-radius:999px;color:var(--ink);font-weight:550;
   padding:12px 14px!important;font-size:13px!important;white-space:nowrap;--glass-padding:0px!important;
 }
 html[data-site][data-theme="ivory"] header.workspace-header .nav-glass-lens {
-  background:linear-gradient(135deg,#fff8,#fff2);border:1px solid #ffffffa0;border-radius:12px;
-  box-shadow:inset 0 1px 0 #fff,0 4px 10px #28231f14;backdrop-filter:blur(10px);
+  background:linear-gradient(155deg,#ffffffc7 0%,#ffffff42 38%,#b6c3d54d 65%,#ffffff8c 100%);border:1px solid #ffffffdf;border-radius:999px;
+  box-shadow:inset 0 2px 2px #fff,inset 1px 0 1px #fff9,inset 0 -3px 5px #52627c35,0 3px 9px #23374a24,0 0 0 1px #55657726;backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
 }
 html[data-site][data-theme="ivory"] header.workspace-header :is(.sub-menu,.regional-menu-options,.mobile-menu,.language-menu) {
   background:linear-gradient(130deg,#f6f1e9f5,#e9dfd2ee)!important;color:var(--ink);border-color:#fff9;box-shadow:var(--surface-depth);
@@ -61,7 +61,7 @@ html[data-site][data-theme="ivory"] header.workspace-header a.bg-turquoise {
   background:linear-gradient(135deg,#8a3b48,#63212d)!important;color:var(--cream)!important;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff59,0 5px 12px #772b3533;
   padding-inline:18px!important;
 }
-html[data-site][data-theme="ivory"] header.workspace-header .glass-button {background:transparent;border:0;box-shadow:none}
+/* Preserve main's optical button layers, including their hover refraction. */
 html[data-site][data-theme="ivory"] header.workspace-header a[href*="contact-us"],
 html[data-site][data-theme="ivory"] header.workspace-header a[href*="get-in-touch"] {background:linear-gradient(135deg,#8a3b48,#63212d)!important;color:var(--cream)!important;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff59,0 5px 12px #772b3533}
 html[data-site][data-theme="ivory"] header.workspace-header a:is([href*="contact-us"],[href*="get-in-touch"]) .glass-button-text {color:var(--paper)!important}
@@ -193,21 +193,7 @@ html[data-site][data-theme="ivory"] main:is(#main,main) :is(.wise-service-spaces
 html[data-site][data-theme="ivory"] main:is(#main,main) .company-services :is(h2,h3,ul,a) {color:var(--ink)}
 html[data-site][data-theme="ivory"] main:is(#main,main) .company-services article {border-color:var(--line)}
 
-/* Replace metallic bevels with clear, consistent controls. Existing wrappers
-   and event targets stay intact (including carousel and disclosure buttons). */
-html[data-site][data-theme="ivory"] .glass-button-wrap {
-  --foreground:var(--ink);--background:var(--paper);color:var(--ink)!important;
-  filter:none;box-shadow:none;border-radius:12px;
-}
-html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button {
-  background:var(--glass-surface);border:1px solid #fff9;border-radius:12px;box-shadow:var(--surface-depth);backdrop-filter:blur(12px);
-}
-html[data-site][data-theme="ivory"] .glass-button-wrap :is(.glass-button-text,.flow-arrow) {color:inherit!important;-webkit-text-fill-color:currentColor!important;text-shadow:none}
-html[data-site][data-theme="ivory"] .glass-button-wrap :is(.glass-button-shadow,.glass-button-shine) {display:none}
-html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button::before,
-html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button::after {display:none}
-html[data-site][data-theme="ivory"] main:is(#main,main) :is(a,button).glass-button-wrap:is([href*="contact"],[href*="get-in-touch"],.book-a-tour-button) {--foreground:var(--paper);color:var(--paper)!important}
-html[data-site][data-theme="ivory"] main:is(#main,main) :is(a,button).glass-button-wrap:is([href*="contact"],[href*="get-in-touch"],.book-a-tour-button) .glass-button {background:var(--brand);border-color:var(--brand)}
+/* Shared controls retain the original navbar glass material and interactions. */
 
 /* Light catches the rim of a surface, never the text inside it. */
 html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-premium-workspace a.group:is(:hover,:focus-visible) {background:var(--glass-surface);box-shadow:inset 0 1px 0 #fff,0 20px 36px #34271f26;translate:0 -4px}
@@ -220,8 +206,10 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-trust-by-counter .c
 html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.ceo-text-and-image {background:#542b34;color:var(--cream)}
 html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-text-and-image :is(h2,h3,h4,h5,p,a,code) {color:var(--cream)}
 html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-text-and-image .text-red {color:#e7d4b5}
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-text-and-image .glass-button-wrap,
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-text-and-image .glass-button-text {--foreground:#fffcf7;--background:#fffcf7;color:#fffcf7!important;-webkit-text-fill-color:currentColor!important}
 html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.stagger-stories {background:#d8c8b4}
-html[data-site][data-theme="ivory"] main:is(#main,main) .flow-next .flow-wise-link {color:var(--cream)!important;border-color:#fffcf766}
+html[data-site][data-theme="ivory"] main:is(#main,main) .flow-next .glass-button-wrap {--foreground:#fffcf7;--background:#fffcf7;color:#fffcf7!important;background:transparent!important;border:0;box-shadow:none;border-radius:999px}
 html[data-site][data-theme="ivory"] main:is(#main,main) .flow-assurance {border-color:#fffcf744}
 html[data-site][data-theme="ivory"] main:is(#main,main) .arc-caption {color:var(--cream)}
 html[data-site][data-theme="ivory"] main:is(#main,main) .arc-caption .glass-button {background:#f6f1e9e6}
@@ -247,7 +235,7 @@ html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-m
 html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card :is(a,button).glass-button-wrap .glass-button {background:var(--brand);border-color:var(--brand)}
 html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card :is(a,button).glass-button-wrap,
 html[data-site][data-theme="ivory"] main:is(#main,main) .service-glass-card :is(a,button).glass-button-wrap .glass-button-text {color:var(--paper)!important}
-html[data-site][data-theme="ivory"] .glass-button-wrap .glass-button-text::after {display:none}
+
 html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-office-banner-with-tabs {background:var(--wash)}
 html[data-site][data-theme="ivory"] main [data-solution-choice] {background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:none;backdrop-filter:none;margin-bottom:10px}
 html[data-site][data-theme="ivory"] main [data-solution-choice]:is(.active,:hover) {background:var(--brand);color:var(--paper)}
@@ -280,13 +268,14 @@ html[data-site][data-theme="ivory"] .oc-names a {color:var(--brand)}
 
 /* Warm, calm footer; original brand marks and complete directories remain. */
 html[data-site][data-theme="ivory"] body:has(main) footer {background:#351b22;color:var(--paper);--brand:var(--brass);--chrome:var(--night);--chrome-text:var(--paper);--chrome-muted:#ded3c3}
+html[data-site="ceosuite"][data-theme="ivory"] body:has(main) footer {background:#111;--chrome:#111}
 html[data-site][data-theme="ivory"] footer .footer-directory :is(h5,h6) {color:var(--brass)}
 html[data-site][data-theme="ivory"] footer .footer-layout a {text-shadow:none}
 
 /* Small, useful feedback. Leave scroll native and never hide readable content. */
 @media(hover:hover) and (pointer:fine) {
   html[data-theme="ivory"] :is(.flow-button,.ef-purpose,.ef-choice,.glass-button-wrap) {transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,translate .2s ease}
-  html[data-theme="ivory"] :is(.ef-purpose,.ef-choice,.glass-button-wrap):hover {border-color:var(--brand);translate:0 -2px}
+  html[data-theme="ivory"] :is(.ef-purpose,.ef-choice):hover {border-color:var(--brand);translate:0 -2px}
   html[data-site][data-theme="ivory"] main:is(#main,main) .concept-actions>a:first-child:hover {background:var(--brand-dark);border-color:var(--brand-dark)}
 }
 @media(max-width:1023px) {

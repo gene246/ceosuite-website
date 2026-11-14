@@ -7,9 +7,19 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'), groups=new Map();
 const selector='main [data-disclosure]:not(.js-compare-mobile),main .accordion';
 function mount(root,items){
  root.classList.add('liquid-accordion');
+ const faq=items.every(item=>item.querySelector('.faq-question'));
+ root.classList.toggle('liquid-accordion-faq',faq);
+ for(const item of items){
+  const button=item.querySelector('.disclosure-button,button.faq-question,.accordion__trigger');
+  if(button&&faq&&!button.querySelector('.accordion-drop')){
+   const label=document.createElement('span');label.className='accordion-label';label.append(...button.childNodes);
+   const icon=document.createElement('span');icon.className='accordion-drop';icon.setAttribute('aria-hidden','true');button.append(label,icon);
+  }
+ }
+ const glass=document.createElement('span');glass.className='accordion-glass';glass.setAttribute('aria-hidden','true');
  const pool=document.createElement('span'),canvas=document.createElement('canvas');
  pool.className='accordion-pool';canvas.className='accordion-water';
- pool.setAttribute('aria-hidden','true');canvas.setAttribute('aria-hidden','true');root.append(pool,canvas);
+ pool.setAttribute('aria-hidden','true');canvas.setAttribute('aria-hidden','true');root.append(glass,pool,canvas);
  let gl,program,buffer,shaders=[],uniforms={},frame=0,last=0,time=0,visible=false,target=null,current=null,mouse=[0,0,0],disposed=false,lastOpen=null;
  let bodies=null,lead=0,lagUntil=0,moving=false,split=false,drops=[],ripples=[],openItem=items.find(e=>e.matches('.active,.is-open,[open]'))||null;
  const body=values=>({p:[...values],v:[0,0,0,0]});
@@ -33,7 +43,7 @@ function mount(root,items){
   const r=root.getBoundingClientRect(),open=items.find(e=>e.matches('.active,.is-open,[open]'));
   if(open){lastOpen=open;const b=open.getBoundingClientRect();target=[b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,b.width/2-2,b.height/2-1];
    pool.style.cssText=`left:${b.left-r.left}px;top:${b.top-r.top}px;width:${b.width}px;height:${b.height}px;opacity:1`;
-  }else{const b=lastOpen?.querySelector('.faq-question,.postition-title,.button-collpase,.accordion__trigger')?.getBoundingClientRect();target=b?[b.right-r.left, b.top-r.top+b.height/2+14,0,0]:[14,14,0,0];pool.style.opacity='0';}
+  }else{const icon=lastOpen?.querySelector('.accordion-drop'),b=(icon||lastOpen?.querySelector('.faq-question,.postition-title,.button-collpase,.accordion__trigger'))?.getBoundingClientRect();target=b?[b.left-r.left+(icon?b.width/2:b.width)+14, b.top-r.top+b.height/2+14,0,0]:[14,14,0,0];pool.style.opacity='0';}
   current ||= [...target];bodies ||= [body(target),body(target)];
   const dpr=Math.min(devicePixelRatio,1.75),height=Math.ceil((r.height+28)/96)*96,w=Math.round((r.width+28)*dpr),h=Math.round(height*dpr);
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas.style.width=r.width+28+'px';canvas.style.height=height+'px';}
@@ -79,7 +89,7 @@ function mount(root,items){
    drops.slice(0,4).forEach((d,i)=>sats.set([d.x,d.y,d.r,0],i*4));ripples.slice(-6).forEach((r,i)=>rips.set(r,i*4));
    gl.uniform4fv(uniforms.uSat,sats);gl.uniform4fv(uniforms.uRip,rips);
    gl.uniform3fv(uniforms.uMouse,mouse);gl.uniform3f(uniforms.uFront,current[1]+current[3],reduced.matches?0:Math.min(Math.abs(head.v[3])*.012,4.5),0);
-   gl.uniform1f(uniforms.uDark,0);gl.uniform1f(uniforms.uAmb,reduced.matches?0:.45);gl.drawArrays(gl.TRIANGLES,0,3);
+   gl.uniform1f(uniforms.uDark,0);gl.uniform1f(uniforms.uAmb,reduced.matches?0:1);gl.drawArrays(gl.TRIANGLES,0,3);
   }
   if(gl&&!reduced.matches)frame=requestAnimationFrame(draw);
  }
@@ -88,17 +98,20 @@ function mount(root,items){
  const intersection=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else{cancelAnimationFrame(frame);frame=0;}});intersection.observe(root);
  const changes=new MutationObserver(()=>{
   const next=items.find(e=>e.matches('.active,.is-open,[open]'))||null;
-  if(next!==openItem){const previous=openItem;openItem=next;measure();lead=Math.abs(target[1]-bodies[0].p[1])<=Math.abs(target[1]-bodies[1].p[1])?0:1;lagUntil=performance.now()+(previous&&next?120:0);moving=true;split=false;}
+  if(next!==openItem){const previous=openItem;openItem=next;measure();
+   if(next&&!previous){const icon=next.querySelector('.accordion-drop'),r=root.getBoundingClientRect(),b=icon?.getBoundingClientRect();if(b)bodies=[body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0]),body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0])];}
+   lead=Math.abs(target[1]-bodies[0].p[1])<=Math.abs(target[1]-bodies[1].p[1])?0:1;lagUntil=performance.now()+(previous&&next?120:0);moving=true;split=false;}
   start();
  });
  items.forEach(item=>changes.observe(item,{attributes:true,attributeFilter:['class','open']}));
  const move=e=>{if(reduced.matches)return;const r=root.getBoundingClientRect();mouse=[e.clientX-r.left+14,e.clientY-r.top+14,1];start();};
+ const down=e=>{if(reduced.matches)return;const r=root.getBoundingClientRect();ripples.push([e.clientX-r.left+14,e.clientY-r.top+14,0,.7]);start();};root.addEventListener('pointerdown',down);
  const leave=()=>{mouse[2]=0;};root.addEventListener('pointermove',move);root.addEventListener('pointerleave',leave);
  const keys=e=>{const buttons=items.map(i=>i.querySelector('.disclosure-button,button.faq-question,.accordion__trigger')).filter(Boolean),index=buttons.indexOf(e.target);
   if(index<0||!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();
   buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(index+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus();};root.addEventListener('keydown',keys);
  const visibility=()=>{cancelAnimationFrame(frame);frame=0;start();};document.addEventListener('visibilitychange',visibility);window.addEventListener('brand:visibility',visibility);reduced.addEventListener('change',visibility);
- groups.set(root,()=>{disposed=true;cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();changes.disconnect();root.removeEventListener('pointermove',move);root.removeEventListener('pointerleave',leave);root.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('brand:visibility',visibility);reduced.removeEventListener('change',visibility);if(gl){gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s));}pool.remove();canvas.remove();});
+ groups.set(root,()=>{disposed=true;cancelAnimationFrame(frame);resize.disconnect();intersection.disconnect();changes.disconnect();root.removeEventListener('pointerdown',down);root.removeEventListener('pointermove',move);root.removeEventListener('pointerleave',leave);root.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('brand:visibility',visibility);reduced.removeEventListener('change',visibility);if(gl){gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s));}glass.remove();pool.remove();canvas.remove();});
 }
 function scan(){
  for(const [root,dispose] of groups)if(!root.isConnected){dispose();groups.delete(root);}

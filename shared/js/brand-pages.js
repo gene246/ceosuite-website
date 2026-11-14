@@ -17,6 +17,12 @@
   const local = path => new URL(path, base).href;
   // Country headings contain only states with available offices.
   if (site === 'ceosuite' || site === 'workwise') {
+    for (const menu of document.querySelectorAll('header.workspace-header .nav-menu,header.workspace-header .primary-menu > .menu')) {
+      if (menu.querySelector(':scope > .home-menu-item')) continue;
+      const item = document.createElement('li');item.className = 'menu-item home-menu-item';
+      const link = document.createElement('a');link.href = local('index.html');link.textContent = 'Home';
+      item.append(link);menu.prepend(item);
+    }
     for (const menu of document.querySelectorAll('header .about-us-menu > .sub-menu')) {
       const [company, resources] = menu.children;
       const resourceLinks = resources?.querySelector(':scope > ul');
@@ -285,6 +291,34 @@
     follow();
   }
   function setupDisclosures() {
+    // Normalize native FAQ rows into the same accessible, animated disclosure
+    // structure. Keep filter dropdowns native and leave headings outside the pool.
+    for (const first of document.querySelectorAll('main details:not(.atlas-filter)')) {
+      if (!first.isConnected || !first.querySelector(':scope > summary')) continue;
+      const group = document.createElement('div');
+      group.className = 'native-faq-group';
+      first.before(group);
+      let details = first;
+      while (details?.matches('details:not(.atlas-filter)')) {
+        const summary = details.querySelector(':scope > summary');
+        if (!summary) break;
+        const next = details.nextElementSibling;
+        const item = document.createElement('div');
+        item.className = 'faq-item' + (details.open ? ' active' : '');
+        if (details.id) item.id = details.id;
+        const header = document.createElement('div');
+        header.className = 'faq-question';
+        header.append(...summary.childNodes);
+        summary.remove();
+        const answer = document.createElement('div');
+        answer.className = 'faq-answer';
+        answer.append(...details.childNodes);
+        item.append(header, answer);
+        group.append(item);
+        details.remove();
+        details = next;
+      }
+    }
     // The recovered search reads innerText, including answers in inactive tabs.
     // Inert keeps their controls out of the tab order while preserving search.
     for (const tab of document.querySelectorAll('.faq-tab-content:not([data-disclosure-tab])')) {
