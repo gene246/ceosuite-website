@@ -4,7 +4,12 @@
   const root = document.documentElement;
   const pages = window.BRAND_PAGES || [];
   const site = root.dataset.site;
-  if (site === 'ceosuite') import('./page-arrival.js');
+  if (site === 'ceosuite') {
+    import('./page-arrival.js');
+    import('./service-design.js');
+  }
+  import('./section-flow.js');
+  import('./photo-glass.js');
   const base = new URL(root.dataset.siteRoot || './', location.href);
   let params = new URLSearchParams(location.search);
   let page = location.pathname.split('/').pop();
@@ -357,6 +362,7 @@
     }
   }
   setupDisclosures();
+  import('./liquid-accordion.js');
   window.addEventListener('brand:visit',setupDisclosures);
 
   document.addEventListener('change',event=>{

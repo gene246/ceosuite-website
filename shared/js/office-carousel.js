@@ -41,7 +41,8 @@ export function mountOfficeCarousel(source,base) {
 function renderCarousel(source,base,entries) {
   const home = source.closest('.ceo-location-near-you');
   if(document.documentElement.dataset.site==='ceosuite' && !source.closest('.ceo-home-flow')) {
-    mountArcCarousel(source,base,entries,home);
+    const servicePage = Boolean(source.closest('main')?.querySelector(':scope > .ceo-service-text-and-image,:scope > .ceo-office-banner-slider'));
+    mountArcCarousel(source,base,entries,home,servicePage);
     return;
   }
   const section = document.createElement('section');
@@ -109,24 +110,28 @@ function renderCarousel(source,base,entries) {
     track.append(panel);
     return panel;
   });
-  let active=0,hoverTimer;
-  function activate(index,focusPanel=false) {
+  let active=0,hoverTimer,scrollTimer;
+  function activate(index,focusPanel=false,reveal=true) {
     active=(index+panels.length)%panels.length;
-    const size=section.clientWidth<680 ? 3 : 5;
-    const start=Math.min(Math.floor(active/size)*size,Math.max(0,panels.length-size));
+    // All cards remain readable; controls scroll the rail instead of hiding captions.
     panels.forEach((panel,i)=>{
-      panel.hidden=i<start || i>=start+size;
+      panel.hidden=false;
       panel.classList.toggle('expanded',i===active);
       const opener=panel.querySelector('button');
-      opener.setAttribute('aria-expanded',String(i===active));
-      // Keep the active trigger focusable; it occupies the photo above the link.
+      opener.setAttribute('aria-pressed',String(i===active));
+      // Captions and links remain available on every card, including on touch.
       const caption=panel.querySelector('.squeeze-caption');
-      caption.inert=i!==active;
-      caption.setAttribute('aria-hidden',String(i!==active));
+      caption.inert=false;
+      caption.removeAttribute('aria-hidden');
     });
     section.querySelector('.squeeze-count').textContent=String(active+1).padStart(2,'0')+' / '+panels.length;
     section.querySelector('[role=status]').textContent=entries[active].name+', '+entries[active].city;
-    if (focusPanel) panels[active].querySelector('a')?.focus({preventScroll:true});
+    const current=panels[active], bounds=track.getBoundingClientRect(), cardBounds=current.getBoundingClientRect();
+    if(reveal && (cardBounds.left<bounds.left-1 || cardBounds.right>bounds.right+1)) {
+      track.scrollTo({left:track.scrollLeft+cardBounds.left-bounds.left-(track.clientWidth-current.clientWidth)/2,
+        behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+    if (focusPanel) current.querySelector('a')?.focus({preventScroll:true});
   }
   const [prev,next]=section.querySelectorAll('.squeeze-nav button');
   prev.onclick=()=>activate(active-1);
@@ -137,17 +142,18 @@ function renderCarousel(source,base,entries) {
     const index=e.key==='Home'?0:e.key==='End'?panels.length-1:active+(e.key==='ArrowRight'?1:-1);
     activate(index,track.contains(document.activeElement));
   };
-  let touch;
-  track.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null;};
-  track.ontouchend=e=>{
-    if (!touch) return;
-    const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
-    touch=null;
-    if (Math.abs(dx)>50 && Math.abs(dx)>2*Math.abs(dy)) {
-      if(e.cancelable) e.preventDefault();
-      activate(active+(dx<0?1:-1));
-    }
-  };
+  // Native touch scrolling keeps momentum and vertical page gestures intact.
+  track.addEventListener('scroll',()=>{
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(()=>{
+      const bounds=track.getBoundingClientRect(),center=bounds.left+bounds.width/2;
+      const nearest=panels.reduce((best,panel,index)=>{
+        const rect=panel.getBoundingClientRect(),distance=Math.abs(rect.left+rect.width/2-center);
+        return distance<best.distance?{index,distance}:best;
+      },{index:active,distance:Infinity});
+      activate(nearest.index,false,false);
+    },120);
+  },{passive:true});
   source.querySelector('.swiper')?.swiper?.destroy();
   cleanups.get(source)?.();
   source.replaceWith(section);
@@ -156,7 +162,7 @@ function renderCarousel(source,base,entries) {
   resize.observe(track);
   const cleanup=()=>{
     resize.disconnect();
-    clearTimeout(hoverTimer);
+    clearTimeout(hoverTimer);clearTimeout(scrollTimer);
     window.removeEventListener('brand:visit',cleanup);
     cleanups.delete(section);
   };

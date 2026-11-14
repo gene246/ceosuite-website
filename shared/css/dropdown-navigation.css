@@ -1,4 +1,16 @@
 /* Text-only menus on both brands; mobile keeps its touch disclosures. */
+html[data-site] header.workspace-header .about-links-panel .sub-menu {
+ position:static!important;display:block!important;visibility:visible!important;opacity:1!important;
+ width:auto!important;min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;transform:none!important;
+}
+html[data-site] header.workspace-header .about-links-panel > li {
+ background:transparent!important;border:0!important;box-shadow:none!important;padding:4px!important;
+}
+html[data-site] header.workspace-header .about-links-panel a {background:transparent!important;box-shadow:none!important}
+html[data-site] header.workspace-header .about-links-panel .about-group-label {display:block;color:#772b35;font-weight:600}
+
 html[data-site] header.workspace-header :is(.sub-menu,.regional-menu-options) a img {display:none!important}
 html[data-site] header.workspace-header .mobile-menu .sub-menu a {gap:0!important;min-height:44px;padding:10px 12px!important}
 

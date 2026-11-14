@@ -1,0 +1,108 @@
+/* Champagne glass: readable frost, translucent edges and a separate light layer.
+   This material intentionally wins over the imported dark photo-caption skins. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass {
+  isolation:isolate;overflow:hidden;
+  background:linear-gradient(135deg,#ffffffc2 0%,#fffaf08f 45%,#ffffffad 100%)!important;
+  border:1px solid #ffffffe6;border-radius:20px;
+  backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #ffffffb3,0 8px 28px #30201824;
+  color:#28231f;text-shadow:none;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(h2,h3,p,strong,b,small,span,a,button) {
+  color:#28231f!important;text-shadow:none;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass > :is(span:not(.photo-glass-light),small) {color:#772b35!important}
+/* Standalone cards share the same optical material without nested opaque skins. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass {position:relative}
+html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass > :is(.bg-white,.bg-beige,.bg-surface-card) {background:transparent!important;box-shadow:none!important}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.ceo-choose-perfect-meeting-plan,.ceo-service-enquiry-list) .liquid-card {display:flex;flex-direction:column}
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-choose-perfect-meeting-plan .liquid-card > div {flex:1}
+html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-service-enquiry-list .liquid-card {padding:24px}
+html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link {display:inline-flex;align-items:center;justify-content:center;max-width:100%;border-radius:999px!important;color:#582631!important}
+html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link.w-full {display:flex;width:100%}
+html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link.w-full > .liquid-reference-host {width:100%}
+html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass :is(h4,h5,h6,li,code) {color:#28231f!important}
+/* Former expanding rails keep every caption and destination available. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-track {
+  display:flex;flex-direction:row;gap:16px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:12px;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-panel,
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-panel:is(.expanded,:not(.expanded):hover) {
+  flex:1 0 clamp(240px,23%,360px);min-width:0;max-width:none;transition:none;scroll-snap-align:center;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-caption.photo-glass {
+  opacity:1;visibility:visible;transform:none;transition:none;left:12px;right:12px;bottom:18px;padding:16px;pointer-events:auto;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-caption h3 {font-size:clamp(21px,2vw,28px)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-strip > span {display:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-panel::before {background:linear-gradient(transparent 70%,#28231f20)}
+@media(max-width:679px) {
+  html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-track {height:400px}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-panel,
+  html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-panel:is(.expanded,:not(.expanded):hover) {flex:0 0 82%;min-width:0}
+}
+.service-hero-media .photo-glass {position:relative}
+.photo-glass > .photo-glass-light {
+  position:absolute;inset:-65% -55%;z-index:-1;pointer-events:none;border-radius:47% 53% 63% 37%;
+  background:radial-gradient(ellipse at 32% 34%,#fff9 0%,#fff5 12%,#fff0 34%),
+    linear-gradient(115deg,transparent 32%,#fff0 38%,#ffffff8c 46%,#fff0 56%,transparent 68%);
+  transform-origin:50% 50%;transition:transform 240ms var(--motion-out,ease-out);
+}
+.arc-caption > .photo-glass-light {transition:none}
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button):focus-visible {outline:2px solid #772b35;outline-offset:3px}
+html[data-site][data-theme="ivory"] main:is(#main,main) :is(.arc-caption,.squeeze-caption,.country-photo-caption).photo-glass a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;
+  background:linear-gradient(135deg,#ffffffd9,#fffcf766)!important;
+  border:1px solid #ffffffef;border-radius:999px;box-shadow:inset 0 1px 1px #fff,0 3px 10px #772b3514;
+  color:#772b35!important;text-decoration:none;backdrop-filter:blur(8px);pointer-events:auto;
+  --foreground:#772b35;--background:#fffcf7;
+}
+/* The reference's optical layers live in Shadow DOM to avoid legacy overrides. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button).liquid-reference-link {
+ background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none;
+ padding:0!important;min-width:0!important;min-height:44px;overflow:visible;transform:none!important;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button).liquid-reference-link::before,
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button).liquid-reference-link::after {display:none!important}
+html[data-site][data-theme="ivory"] main:is(#main,main) .arc-caption.photo-glass a {visibility:visible;opacity:1;pointer-events:auto}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-arc-dense .arc-caption.photo-glass {border-radius:18px}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-arc-dense .arc-caption h3 {font-family:var(--ui);font-size:clamp(17px,1.35vw,22px);font-weight:550;line-height:1.25;letter-spacing:-.025em}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-arc .arc-card::after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #fff5}
+html[data-site][data-theme="ivory"] main:is(#main,main) .country-photo-caption.photo-glass {padding:18px}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery.photo-glass {position:absolute}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery.photo-glass button {border-color:#772b3533}
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass img[alt="location"] {filter:brightness(.25)}
+@media(hover:hover) and (pointer:fine) {
+  html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass a:hover {border-color:#baa17b;box-shadow:inset 0 1px 1px #fff,0 5px 14px #772b3524}
+}
+/* Lift the surface, not the text raster; moving light stays behind content. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass {
+ transition:box-shadow .3s ease,border-color .3s ease,translate .3s ease;
+}
+.photo-glass > .photo-glass-light {opacity:.6;transition:transform .24s ease-out,opacity .3s ease}
+@media(hover:hover) and (pointer:fine) {
+ html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass:hover,
+ html[data-site][data-theme="ivory"] main:is(#main,main) :is(.arc-card,.squeeze-panel,.country-photo):hover .photo-glass {
+  border-color:#fff;box-shadow:inset 0 2px 2px #fff,inset 0 -2px 5px #baa17b55,0 16px 36px #30201830;
+ }
+ .photo-glass:hover > .photo-glass-light,
+ :is(.arc-card,.squeeze-panel,.country-photo):hover .photo-glass-light {opacity:1}
+ html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass:hover {translate:0 -5px}
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass:focus-within {border-color:#baa17b;box-shadow:inset 0 1px 2px #fff,0 10px 26px #30201830}
+@media(prefers-reduced-motion:reduce) {
+ html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass {translate:none!important;transition:none!important}
+}
+@media(prefers-reduced-motion:reduce) {.photo-glass > .photo-glass-light {transform:none!important;transition:none}}
+@media(prefers-reduced-transparency:reduce) {
+  html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass {background:#f6f1e9!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .photo-glass-light {display:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass {background:#f6f1e9!important}
+}
+@media(forced-colors:active) {
+  html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass {background:Canvas!important;border-color:CanvasText;box-shadow:none;backdrop-filter:none}
+  html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(h2,h3,p,strong,b,small,span,a,button) {color:CanvasText!important}
+  .photo-glass-light {display:none}
+}

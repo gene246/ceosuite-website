@@ -3,7 +3,14 @@ const selectors = [
   '[data-workspace-panel]:not(.concept-table)', '.regional-cards article',
   '.squeeze-panel', '.stagger-ready figure', '.ceo-vision-mission .common-card',
   '.ceo-vision-mission .grid > div', '.wise-available-locations-card .grid > a',
-  '.post-card', '.location-card', '.service-card', '.solution-card'
+  '.post-card', '.location-card', '.service-card', '.solution-card',
+  '.ceo-choose-perfect-meeting-plan .grid > div', '.ceo-service-enquiry-list .grid > div',
+  '.ceo-location-detail-available-services .container-sm > .grid > div',
+  '.ceo-available-services .container-sm > .grid > div', '.ceo-why-ceo-suite-card',
+  '.ceo-two-columns-card-with-image .grid > div', '.js-location-results > div',
+  '.ceo-premium-workspace a.group', '.work-card', '.wise-service-spaces-card-v3 .group > div',
+  '.wise-content-card-with-icon .grid > div', '.wise-two-card-content .grid > div',
+  '.wise-icon-card-with-blue .grid > div', '.grid > .rounded-xl', '.grid > article'
 ].join(',');
 let queued = 0;
 function decorate() {
@@ -20,6 +27,7 @@ function decorate() {
     surface.setAttribute('aria-hidden','true');
     card.append(surface);
   }
+  window.dispatchEvent(new Event('cards:decorated'));
 }
 function schedule() { if (!queued) queued = requestAnimationFrame(decorate); }
 new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});

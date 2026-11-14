@@ -1,0 +1,10 @@
+/* Continuous chapters: consistent breathing room and softer changes of tone. */
+html[data-site][data-theme="ivory"] main {--chapter-space:clamp(48px,6vw,88px);--chapter-curve:clamp(24px,4vw,56px)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow {--flow-space:var(--chapter-space)}
+html[data-site][data-theme="ivory"] main > :is(.ceo-premium-workspace,.ceo-location-near-you,.ceo-text-and-image,.ceo-client,.stagger-stories,.wise-service-spaces-card-v3,.wise-ready-to-work,.wise-available-locations-card,.ceo-service-benefit-list,.ceo-location-detail-workplace-highlights) {padding-block:var(--chapter-space);border-block:0}
+html[data-site][data-theme="ivory"] main > [data-section-edge] {border-top:0}
+html[data-site][data-theme="ivory"] main > [data-section-edge]::before {display:none}
+html[data-site][data-theme="ivory"] main > .section-flow-surface {position:relative}
+html[data-site][data-theme="ivory"] .section-seam {position:absolute;inset:0 0 auto;height:28px;display:block;pointer-events:none;background:var(--seam-from);z-index:0}
+html[data-site][data-theme="ivory"] .section-seam::after {content:"";position:absolute;inset:0;background:var(--seam-to);border-radius:var(--chapter-curve) var(--chapter-curve) 0 0}
+@media(prefers-reduced-motion:reduce){.section-seam {animation:none}}

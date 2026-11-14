@@ -1,7 +1,8 @@
 import {cities} from './office-globe-data.js';
+import {reflectPhotoGlass} from './photo-glass.js';
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/office-arc-carousel.css',import.meta.url);document.head.append(sheet);
-export function mountArcCarousel(source,base,initial,home) {
- const section=document.createElement('section');section.className='office-arc';section.setAttribute('aria-roledescription','carousel');section.setAttribute('aria-label','Office locations');
+export function mountArcCarousel(source,base,initial,home,dense=false) {
+ const section=document.createElement('section');section.className=dense?'office-arc office-arc-dense':'office-arc';section.setAttribute('aria-roledescription','carousel');section.setAttribute('aria-label','Office locations');
  const heading=source.querySelector('h4,h5')?.textContent.trim();
  section.innerHTML='<div class="arc-heading"><h2></h2><div class="arc-controls"><button type="button" aria-label="Previous office">←</button><span class="arc-count"></span><button type="button" aria-label="Next office">→</button></div></div><div class="arc-stage" tabindex="0" aria-label="Office photos. Drag horizontally or use arrow keys."></div><span class="sr-only" role="status"></span>';
  section.querySelector('h2').textContent=home?'':heading||'Find an Office Location';
@@ -10,6 +11,7 @@ export function mountArcCarousel(source,base,initial,home) {
  const counter=section.querySelector('.arc-count'),status=section.querySelector('[role=status]');let announced=-1;
  function geometry(){
   const width=stage.clientWidth;
+  if(dense) return {step:width*(width<700?.68:width<1000?.29:.185),cardWidth:width*(width<700?.64:width<1000?.27:.172)};
   return {step:width*(width<700?.63:.26),cardWidth:width*(width<700?.76:.29)};
  }
  function fitViewport(){
@@ -23,14 +25,20 @@ export function mountArcCarousel(source,base,initial,home) {
   const active=((Math.round(position)%n)+n)%n;
   panels.forEach((card,i)=>{
    let d=((i-position+n*20+n/2)%n+n)%n-n/2;if(n===1)d=0;
-   const visible=Math.abs(d)<2.65,angle=d*13;
-   card.style.width=cardWidth+'px';card.style.transform=`translate(-50%,${Math.min(160,d*d*30)}px) translateX(${d*step}px) rotate(${angle}deg) scale(${Math.max(.8,1-Math.abs(d)*.07)})`;
+   const visible=Math.abs(d)<(dense?3.8:2.65);
+   // Keep photos and type at native scale; translate the arc on device pixels.
+   const pixel=value=>Math.round(value*devicePixelRatio)/devicePixelRatio;
+   const width=pixel(cardWidth),x=pixel(d*step-width/2),y=pixel(Math.min(160,d*d*(dense?5:30)));
+   card.style.width=width+'px';card.style.transform=`translate(${x}px,${y}px)`;
    card.style.zIndex=String(10-Math.round(Math.abs(d)*2));card.style.opacity=visible?'1':'0';card.style.visibility=visible?'visible':'hidden';
-   card.classList.toggle('arc-active',i===active);card.querySelector('a').tabIndex=i===active?0:-1;
-   card.querySelector('button').tabIndex=visible?0:-1;
+   card.classList.toggle('arc-active',i===active);
+   const onScreen=visible&&Math.abs(d*step)<(stage.clientWidth+cardWidth)/2;
+   card.querySelector('a').tabIndex=onScreen?0:-1;
+   if(visible)reflectPhotoGlass(card.querySelector('.arc-caption'),d/3);
+   card.querySelector('button').tabIndex=(dense?i===active:visible)?0:-1;
    card.querySelector('button').setAttribute('aria-pressed',String(i===active));
   });
-  counter.textContent=(active+1)+' / '+n;
+  counter.textContent=(active%entries.length+1)+' / '+entries.length;
  }
  function wake(){if(!frame&&!disposed)frame=requestAnimationFrame(tick)}
  function tick(now){frame=0;if(disposed)return;const dt=Math.min((now-(last||now))/1000,.04);last=now;
@@ -43,7 +51,9 @@ export function mountArcCarousel(source,base,initial,home) {
  }
  function select(i,announce=true){target=i;if(reduced.matches)position=i;wake();draw();if(announce){const j=((Math.round(i)%entries.length)+entries.length)%entries.length;if(j!==announced){status.textContent=entries[j].name+', '+entries[j].city;announced=j}}}
  function render(list){entries=list;position=target=velocity=0;panels=[];stage.replaceChildren();
-  list.forEach((place,i)=>{const card=document.createElement('article');card.className='arc-card';
+  // Repeat whole sequences: the last office always leads back to the first.
+  const visibleList=dense&&list.length?Array.from({length:Math.max(1,Math.ceil(9/list.length))},()=>list).flat():list;
+  visibleList.forEach((place,i)=>{const card=document.createElement('article');card.className='arc-card';
    const image=new Image();image.src=place.src;image.alt='';image.loading='lazy';image.draggable=false;
    const button=document.createElement('button');button.type='button';button.className='arc-select';button.setAttribute('aria-label','Show '+place.name);button.onclick=()=>{if(!moved)select(i)};
    const caption=document.createElement('div');caption.className='arc-caption';const city=document.createElement('span');city.textContent=place.city;const title=document.createElement('h3');title.textContent=place.name;
@@ -73,7 +83,9 @@ export function mountArcCarousel(source,base,initial,home) {
    if(list.length)render(list);
   },true);
  }
+ if(dense&&source.parentElement?.matches('main')){section.classList.add('service-chapter');section.dataset.chapterTone='stone'}
  source.querySelector('.swiper')?.swiper?.destroy();source.replaceWith(section);render(initial);
+ if(dense)window.dispatchEvent(new Event('service:design-ready'));
  const observer=new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView){last=0;wake()}});observer.observe(section);
  const resize=new ResizeObserver(fitViewport);resize.observe(document.documentElement);resize.observe(section);fitViewport();
  function visibility(){last=0;if(!document.hidden)wake()}

@@ -36,6 +36,8 @@ With the dev server running on port 8080, `python scripts/compare-design.py` use
 
 CEO SUITE entrance timing lives in `shared/js/page-arrival.js`. It sequences the visible navbar, headings and existing actions after the intro, partial visits and legacy-view reveals. It never blocks navigation, settles on user input, honours reduced motion and leaves Work Wise unchanged. The motion reference is [Aurex Finance](https://ottermind.ai/explore/website/aurex-finance); its visual design and media are not copied.
 
+Section spacing and curved colour handoffs are shared across both brands through `shared/css/section-flow.css` and `shared/js/section-flow.js`. Handoffs sit inside existing section padding, leaving controls, anchors and reading order intact. They are decorative, ignore pointer input and respect reduced motion. The reference is [3D Portfolio](https://ottermind.ai/explore/website/3d-jack-portfolio-hero).
+
 ## Design validation
 
 With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered. Run `python scripts/test-page-arrival.py` for entrance sequencing, interruption, page history, office views and reduced-motion checks.
@@ -99,6 +101,10 @@ secrets and the local `.env` file are not published.
 Commit and push the intended source changes before deploying from GitHub. `dist/`
 is ignored because Render builds it. Validate locally with `npm run build`,
 `node --test scripts/deploy.test.mjs` and `npm run check`.
+
+The Office & Services family uses `shared/js/service-design.js` and `shared/css/service-design.css` for its centred photographic heroes, warm chapter backgrounds and motion controls. Existing page copy and galleries supply the content. Hero motion pauses offscreen, in hidden views, or on request; reduced motion disables it. The composition reference is [TrustFlow](https://ottermind.ai/explore/website/trustflow). The service carousel repeats complete office sequences when fewer than nine entries are available, while counters retain the distinct office total. Run `python scripts/test-service-design.py` for responsive layouts, loop ordering, filters, motion and enquiry navigation.
+
+Photo captions share the light frosted material in `shared/css/photo-glass.css`. `shared/js/photo-glass.js` moves a decorative reflection layer in response to scroll and pointer movement; arc carousels supply their position directly. Text and links do not move with the reflection. Every office card keeps its destination visible, including the older rails, which now use native horizontal scrolling on narrow screens. Reduced motion, reduced transparency and forced colours have explicit fallbacks. Run `python scripts/test-photo-glass.py` to check link visibility, reflection movement, both brands and office navigation.
 
 ## Limits and reports
 
