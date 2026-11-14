@@ -1,11 +1,12 @@
 import {mountLiquidReference} from './liquid-reference-button.js';
 import {mountLiquidMetal} from './liquid-metal-button.js';
+import {moveNavGlass} from './nav-glass-flow.js';
 // Existing navigation uses its original glass treatment; photo links use Uiverse.
 const sheet = document.createElement('link');
 sheet.rel='stylesheet';sheet.href=new URL('../css/reference-glass.css',import.meta.url).href;
 document.head.append(sheet);
 const navSelector='header.workspace-header :is(.nav-menu,.primary-menu > .menu) > li > :is(a,button)';
-const selector=`${navSelector},[data-flow-glass],.flow-next .flow-button,.oc-names a,.ceo-location-detail-available-services .grid a[href],.ceo-location-detail-available-services .grid button.book-a-tour-button,.workspace-learn,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.faq-question > .disclosure-button,button.faq-question,.squeeze-caption a`;
+const selector=`${navSelector},[data-flow-glass],.flow-next .flow-button,.home-office-squeeze .squeeze-nav button,.oc-names a,.ceo-location-detail-available-services .grid a[href],.ceo-location-detail-available-services .grid button.book-a-tour-button,.workspace-learn,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.faq-question > .disclosure-button,button.faq-question,.squeeze-caption a`;
 const opticalButtons=new Set();
 const buttonVisibility=new IntersectionObserver(entries=>{
   for(const entry of entries){entry.target.toggleAttribute('data-optics-visible',entry.isIntersecting);entry.target.querySelector('.liquid-reference-host')?.toggleAttribute('data-paused',!entry.isIntersecting||document.hidden)}
@@ -47,6 +48,7 @@ function current() {
     // Office detail routes belong to the Locations tab rather than a removed city submenu.
     if(/\/location\//.test(path)&&el.textContent.trim()==='Locations') selected=true;
     el.toggleAttribute('data-glass-current',selected);
+    if(selected)requestAnimationFrame(()=>moveNavGlass(el));
   });
 }
 function mountCardButtons() {

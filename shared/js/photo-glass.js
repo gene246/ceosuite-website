@@ -1,5 +1,6 @@
 /* Photo overlays share one material. Reflections move independently of content,
    with carousel geometry supplied directly to avoid per-frame layout reads. */
+import './office-caption-sizing.js';
 const sheet = document.createElement('link');
 sheet.rel = 'stylesheet'; sheet.href = new URL('../css/photo-glass.css', import.meta.url);
 document.head.append(sheet);

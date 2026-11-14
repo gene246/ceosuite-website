@@ -21,6 +21,7 @@ function mount(root,items){
  pool.className='accordion-pool';canvas.className='accordion-water';
  pool.setAttribute('aria-hidden','true');canvas.setAttribute('aria-hidden','true');root.append(glass,pool,canvas);
  let gl,program,buffer,shaders=[],uniforms={},frame=0,last=0,time=0,visible=false,target=null,current=null,mouse=[0,0,0],disposed=false,lastOpen=null;
+ let hoverItem=null;
  let bodies=null,lead=0,lagUntil=0,moving=false,split=false,drops=[],ripples=[],openItem=items.find(e=>e.matches('.active,.is-open,[open]'))||null;
  const body=values=>({p:[...values],v:[0,0,0,0]});
  try {
@@ -40,7 +41,7 @@ function mount(root,items){
  }catch{gl=null;}
  root.dataset.water=gl?'on':'off';
  function measure(){
-  const r=root.getBoundingClientRect(),open=items.find(e=>e.matches('.active,.is-open,[open]'));
+  const r=root.getBoundingClientRect(),open=items.find(e=>e.matches('.active,.is-open,[open]'))||hoverItem;
   if(open){lastOpen=open;const b=open.getBoundingClientRect();target=[b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,b.width/2-2,b.height/2-1];
    pool.style.cssText=`left:${b.left-r.left}px;top:${b.top-r.top}px;width:${b.width}px;height:${b.height}px;opacity:1`;
   }else{const icon=lastOpen?.querySelector('.accordion-drop'),b=(icon||lastOpen?.querySelector('.faq-question,.postition-title,.button-collpase,.accordion__trigger'))?.getBoundingClientRect();target=b?[b.left-r.left+(icon?b.width/2:b.width)+14, b.top-r.top+b.height/2+14,0,0]:[14,14,0,0];pool.style.opacity='0';}
@@ -99,14 +100,20 @@ function mount(root,items){
  const changes=new MutationObserver(()=>{
   const next=items.find(e=>e.matches('.active,.is-open,[open]'))||null;
   if(next!==openItem){const previous=openItem;openItem=next;measure();
-   if(next&&!previous){const icon=next.querySelector('.accordion-drop'),r=root.getBoundingClientRect(),b=icon?.getBoundingClientRect();if(b)bodies=[body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0]),body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0])];}
+   if(next&&!previous&&!hoverItem){const icon=next.querySelector('.accordion-drop'),r=root.getBoundingClientRect(),b=icon?.getBoundingClientRect();if(b)bodies=[body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0]),body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0])];}
    lead=Math.abs(target[1]-bodies[0].p[1])<=Math.abs(target[1]-bodies[1].p[1])?0:1;lagUntil=performance.now()+(previous&&next?120:0);moving=true;split=false;}
   start();
  });
  items.forEach(item=>changes.observe(item,{attributes:true,attributeFilter:['class','open']}));
- const move=e=>{if(reduced.matches)return;const r=root.getBoundingClientRect();mouse=[e.clientX-r.left+14,e.clientY-r.top+14,1];start();};
+ const move=e=>{
+  if(e.pointerType==='touch')return;
+  const next=items.find(item=>item.contains(e.target))||null;
+  if(!openItem&&next!==hoverItem){hoverItem=next;measure();lagUntil=performance.now()+100;moving=true;split=false;}
+  if(!reduced.matches){const r=root.getBoundingClientRect();mouse=[e.clientX-r.left+14,e.clientY-r.top+14,1];}
+  start();
+ };
  const down=e=>{if(reduced.matches)return;const r=root.getBoundingClientRect();ripples.push([e.clientX-r.left+14,e.clientY-r.top+14,0,.7]);start();};root.addEventListener('pointerdown',down);
- const leave=()=>{mouse[2]=0;};root.addEventListener('pointermove',move);root.addEventListener('pointerleave',leave);
+ const leave=()=>{mouse[2]=0;hoverItem=null;measure();start();};root.addEventListener('pointermove',move);root.addEventListener('pointerleave',leave);
  const keys=e=>{const buttons=items.map(i=>i.querySelector('.disclosure-button,button.faq-question,.accordion__trigger')).filter(Boolean),index=buttons.indexOf(e.target);
   if(index<0||!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();
   buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(index+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus();};root.addEventListener('keydown',keys);

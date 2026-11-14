@@ -1,5 +1,6 @@
 import {cities} from './office-globe-data.js';
 import {mountArcCarousel} from './office-arc-carousel.js';
+import {mountHomeSqueeze} from './home-office-squeeze.js';
 
 const directory = new Map(cities.flatMap(city=>city.offices.map(office=>[office.name,office])));
 const cleanups = new WeakMap();
@@ -11,7 +12,8 @@ export function mountHomeCarousel(source,base,offices) {
     name:office.name, city:city.name, office,
     src:new URL(office.cover || records.get(office.name).cover,base).href
   })));
-  renderCarousel(source,base,entries);
+  if (document.documentElement.dataset.site==='ceosuite' && source.closest('main.ceo-home-flow')) mountHomeSqueeze(source,base,entries);
+  else renderCarousel(source,base,entries);
 }
 
 export function mountOfficeCarousel(source,base) {

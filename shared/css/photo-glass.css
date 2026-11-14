@@ -22,6 +22,13 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link {
 html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link.w-full {display:flex;width:100%}
 html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link.w-full > .liquid-reference-host {width:100%}
 html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass :is(h4,h5,h6,li,code) {color:#28231f!important}
+/* One caption size per rail, measured after names wrap at the current width. */
+html[data-site][data-theme="ivory"] main:is(#main,main) .uniform-office-caption.photo-glass {
+ box-sizing:border-box;min-height:var(--office-caption-height,0px);padding:14px!important;
+ display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+}
+html[data-site][data-theme="ivory"] main:is(#main,main) .uniform-office-caption.photo-glass h3 {margin:0;line-height:1.25}
+html[data-site][data-theme="ivory"] main:is(#main,main) .uniform-office-caption.photo-glass > a {margin-top:auto}
 /* Former expanding rails keep every caption and destination available. */
 html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-track {
   display:flex;flex-direction:row;gap:16px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:12px;
@@ -44,8 +51,8 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squee
 .service-hero-media .photo-glass {position:relative}
 .photo-glass > .photo-glass-light {
   position:absolute;inset:-65% -55%;z-index:-1;pointer-events:none;border-radius:47% 53% 63% 37%;
-  background:radial-gradient(ellipse at 32% 34%,#fff9 0%,#fff5 12%,#fff0 34%),
-    linear-gradient(115deg,transparent 32%,#fff0 38%,#ffffff8c 46%,#fff0 56%,transparent 68%);
+  background:radial-gradient(ellipse at 40% 40%,#ffffff66 0%,#ffffff22 25%,#fff0 60%);
+  mask-image:radial-gradient(ellipse,#000 20%,transparent 70%);
   transform-origin:50% 50%;transition:transform 240ms var(--motion-out,ease-out);
 }
 .arc-caption > .photo-glass-light {transition:none}

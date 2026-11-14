@@ -156,23 +156,8 @@
   import('./office-comparison.js');
   const atlasSheet=document.createElement('link');atlasSheet.rel='stylesheet';atlasSheet.href=local('../shared/css/atlas-navigation.css');document.head.append(atlasSheet);
   import('./company-photo-orbit.js');
-  // Replay a short wordmark reveal on deliberate hover or keyboard focus.
-  const logoMotion = new WeakMap();
-  function revealBrandLogo(event) {
-    if (reducedMotion.matches || root.dataset.site !== 'ceosuite') return;
-    if (event.type === 'pointerover' && event.pointerType !== 'mouse') return;
-    const link = event.target.closest('header .logo > a,header .site-logo,footer .footer-identity > a');
-    if (!link || link.contains(event.relatedTarget)) return;
-    const logo = link.querySelector('img:not(.transparent-logo)');
-    if (!logo || logoMotion.get(logo)?.playState === 'running') return;
-    const motion = logo.animate([
-      {clipPath:'inset(0 100% 0 0)',opacity:.65},
-      {clipPath:'inset(0 0% 0 0)',opacity:1}
-    ],{id:'brand-logo-reveal',duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});
-    logoMotion.set(logo,motion);
-  }
-  document.addEventListener('pointerover',revealBrandLogo);
-  document.addEventListener('focusin',revealBrandLogo);
+  // Borderless wordmark diffusion; the existing home link remains interactive.
+  import('./brand-logo-hover.js');
   let stopCounters;
   function setupCounters() {
     stopCounters?.();
