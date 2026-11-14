@@ -222,7 +222,7 @@
     const generation = ++starGeneration;
     stopStars?.();
     const canvases = [...document.querySelectorAll('.ceo-home .pricing-stars')];
-    if (!canvases.length) return;
+    if (!canvases.length || root.dataset.theme==='ivory') return;
     const {mountPricingStars} = await import('./pricing-stars.js');
     if (generation !== starGeneration) return;
     const cleanups = canvases.filter(canvas=>canvas.isConnected).map(mountPricingStars);

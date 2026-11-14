@@ -20,7 +20,10 @@ const visibility=new IntersectionObserver(entries=>{
   }catch{state.surface.replaceChildren();}
  }
 });
-function sync(){for(const [el,state] of states){if(!el.isConnected){stop(state);clearTimeout(state.timer);visibility.unobserve(el);states.delete(el);}else speed(state);}}
+function prune(){for(const [el,state] of states)if(!el.isConnected){stop(state);clearTimeout(state.timer);visibility.unobserve(el);states.delete(el);}}
+function sync(){prune();for(const state of states.values())speed(state);}
+// Filters replace cards without a page visit; release their GPU resources too.
+new MutationObserver(records=>{if(records.some(r=>r.removedNodes.length))prune();}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('visibilitychange',sync);window.addEventListener('brand:visibility',sync);window.addEventListener('brand:visit',sync);motion.addEventListener('change',sync);
 export function mountLiquidMetal(el){
  if(el.classList.contains('liquid-metal-link'))return;

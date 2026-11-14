@@ -1,0 +1,84 @@
+/* CEO SUITE chapter backgrounds. Reuses architectural-glass visibility,
+   pointer and scroll scheduling; no canvas, extra loop or interactive overlay. */
+html[data-site="ceosuite"][data-theme="ivory"] main [data-ambient] > .architectural-backdrop {
+  display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;
+  overflow:clip;border-radius:inherit;opacity:1;transform:none;
+  mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);
+  --scene-light:255,252,247;--scene-tint:186,161,123;--scene-wine:119,43,53;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main [data-ambient-tone="dark"] > .architectural-backdrop {
+  --scene-light:233,223,210;--scene-tint:186,161,123;--scene-wine:186,128,138;
+  opacity:.38;
+}
+html[data-site="ceosuite"] main [data-ambient] > .architectural-backdrop i {
+  position:absolute;inset:-8%;border:0!important;border-radius:0;opacity:1;
+  background-size:auto;mask-image:none;filter:none;
+  animation:chapter-drift 32s ease-in-out infinite alternate;
+  animation-play-state:paused;transform-origin:50% 50%;
+  translate:var(--ambient-x,0px) calc(var(--ambient-y,0px) + var(--glass-depth,0px));
+  transition:translate 1.2s cubic-bezier(.2,.7,.2,1);
+}
+html[data-site="ceosuite"] main [data-ambient] > .architectural-backdrop i+i {
+  display:block;opacity:.65;animation-duration:43s;animation-delay:-19s;
+  animation-direction:alternate-reverse;
+}
+/* Wide frosted planes: edges dissolve rather than forming visible boxes. */
+html[data-site="ceosuite"] main [data-ambient="refraction"] > .architectural-backdrop i {
+  background:linear-gradient(114deg,transparent 18%,rgba(var(--scene-light),.48) 34%,rgba(var(--scene-tint),.09) 43%,transparent 53%),
+    radial-gradient(ellipse at 85% 68%,rgba(var(--scene-wine),.09),transparent 57%);
+}
+html[data-site="ceosuite"] main [data-ambient="refraction"] > .architectural-backdrop i+i {
+  background:linear-gradient(114deg,transparent 52%,rgba(var(--scene-light),.36) 66%,transparent 82%);
+}
+/* Silk-like, low-frequency folds; warm neutral colours, never rainbow glass. */
+html[data-site="ceosuite"] main [data-ambient="waves"] > .architectural-backdrop i {
+  background:radial-gradient(ellipse at 8% 110%,transparent 38%,rgba(var(--scene-light),.38) 49%,transparent 62%),
+    radial-gradient(ellipse at 95% -20%,rgba(var(--scene-tint),.24),transparent 65%);
+}
+html[data-site="ceosuite"] main [data-ambient="waves"] > .architectural-backdrop i+i {
+  background:radial-gradient(ellipse at 100% 85%,transparent 28%,rgba(var(--scene-light),.3) 42%,transparent 57%),
+    radial-gradient(ellipse at 10% 70%,rgba(var(--scene-wine),.08),transparent 48%);
+}
+/* Architectural contours for galleries/maps: sparse and very low contrast. */
+html[data-site="ceosuite"] main [data-ambient="contour"] > .architectural-backdrop i {
+  background:repeating-radial-gradient(ellipse at 110% 130%,transparent 0 78px,rgba(var(--scene-tint),.14) 79px,transparent 80px 145px),
+    radial-gradient(ellipse at 90% 100%,rgba(var(--scene-tint),.2),transparent 65%);
+}
+html[data-site="ceosuite"] main [data-ambient="contour"] > .architectural-backdrop i+i {
+  background:radial-gradient(ellipse at 5% 30%,rgba(var(--scene-light),.35),transparent 65%);
+}
+/* Reading and input surfaces remain calm; only the perimeter carries light. */
+html[data-site="ceosuite"] main [data-ambient="linen"] > .architectural-backdrop i {
+  background:radial-gradient(ellipse at -15% 35%,rgba(var(--scene-light),.6),transparent 48%),
+    radial-gradient(ellipse at 115% 75%,rgba(var(--scene-tint),.25),transparent 48%);
+  animation-duration:48s;
+}
+html[data-site="ceosuite"] main [data-ambient="linen"] > .architectural-backdrop i+i {
+  background:linear-gradient(120deg,transparent 35%,rgba(var(--scene-light),.16) 50%,transparent 65%);
+}
+/* A few soft points of reflected light, without flickering star particles. */
+html[data-site="ceosuite"] main [data-ambient="glints"] > .architectural-backdrop i {
+  background:radial-gradient(circle at 13% 32%,rgba(var(--scene-light),.6) 0 1px,transparent 3px),
+    radial-gradient(circle at 74% 70%,rgba(var(--scene-light),.7) 0 1px,transparent 4px),
+    radial-gradient(circle at 89% 24%,rgba(var(--scene-light),.5) 0 1px,transparent 3px),
+    radial-gradient(ellipse at 30% 40%,rgba(var(--scene-light),.35),transparent 60%);
+}
+html[data-site="ceosuite"] main [data-ambient="glints"] > .architectural-backdrop i+i {
+  background:radial-gradient(ellipse at 85% 20%,rgba(var(--scene-tint),.2),transparent 60%);
+}
+html[data-site="ceosuite"] main [data-ambient][data-glass-in-view] > .architectural-backdrop i {animation-play-state:running}
+html[data-site="ceosuite"][data-ambient-paused] main [data-ambient] > .architectural-backdrop i {animation-play-state:paused!important}
+@keyframes chapter-drift {
+  from {transform:translate3d(-1.5%,-1%,0) rotate(-1deg) scale(1.02)}
+  to {transform:translate3d(1.5%,1%,0) rotate(1deg) scale(1.05)}
+}
+@media(max-width:700px) {
+  html[data-site="ceosuite"][data-theme="ivory"] main [data-ambient-tone="light"] > .architectural-backdrop {opacity:.65}
+  html[data-site="ceosuite"] main [data-ambient] > .architectural-backdrop i+i {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-site="ceosuite"] main [data-ambient] > .architectural-backdrop i {animation:none!important;translate:none!important;transform:none!important;transition:none!important}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+  html[data-site="ceosuite"][data-theme="ivory"] main [data-ambient] > .architectural-backdrop {display:none!important}
+}

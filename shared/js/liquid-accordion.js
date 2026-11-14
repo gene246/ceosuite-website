@@ -21,9 +21,13 @@ function mount(root,items){
  pool.className='accordion-pool';canvas.className='accordion-water';
  pool.setAttribute('aria-hidden','true');canvas.setAttribute('aria-hidden','true');root.append(glass,pool,canvas);
  let gl,program,buffer,shaders=[],uniforms={},frame=0,last=0,time=0,visible=false,target=null,current=null,mouse=[0,0,0],disposed=false,lastOpen=null;
- let hoverItem=null;
+ let hoverItem=null,lastPaint=0,glFailed=false;
+ const canRender=()=>visible&&root.isConnected&&!document.hidden&&!window.frameElement?.inert&&!root.matches('.faq-tab-content:not(.active)')&&getComputedStyle(root).display!=='none'&&getComputedStyle(root).opacity!=='0';
+ function releaseGL(){if(gl){gl.deleteBuffer(buffer);gl.deleteProgram(program);shaders.forEach(s=>gl.deleteShader(s));gl.clear(gl.COLOR_BUFFER_BIT);}gl=null;program=null;buffer=null;shaders=[];root.dataset.water='off';}
  let bodies=null,lead=0,lagUntil=0,moving=false,split=false,drops=[],ripples=[],openItem=items.find(e=>e.matches('.active,.is-open,[open]'))||null;
  const body=values=>({p:[...values],v:[0,0,0,0]});
+ function initGL(){
+ if(gl||glFailed||reduced.matches||matchMedia('(forced-colors: active)').matches)return;
  try {
   gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
   if(gl){
@@ -38,8 +42,10 @@ function mount(root,items){
    const a=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
    for(const name of ['uRes','uDpr','uTime','uCard','uBox','uBoxR','uSat','uRip','uMouse','uFront','uDark','uAmb'])uniforms[name]=gl.getUniformLocation(program,name);
   }
- }catch{gl=null;}
+ }catch{releaseGL();glFailed=true;}
+ if(!gl)glFailed=true;
  root.dataset.water=gl?'on':'off';
+ }
  function measure(){
   const r=root.getBoundingClientRect(),open=items.find(e=>e.matches('.active,.is-open,[open]'))||hoverItem;
   if(open){lastOpen=open;const b=open.getBoundingClientRect();target=[b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,b.width/2-2,b.height/2-1];
@@ -50,7 +56,10 @@ function mount(root,items){
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas.style.width=r.width+28+'px';canvas.style.height=height+'px';}
  }
  function draw(now){
-  frame=0;if(disposed||!visible||document.hidden||window.frameElement?.inert)return;
+  frame=0;if(disposed||!canRender())return;
+  // Keep transitions fluid; steady visible water needs only 30 GPU draws/second.
+  const interval=moving||drops.length||ripples.length?1000/60:1000/30;
+  if(now-lastPaint<interval){frame=requestAnimationFrame(draw);return;}lastPaint=now;
   const dt=Math.min((now-last)/1000||.016,1/30);last=now;time+=dt;
   let still=true;
   for(let i=0;i<2;i++){
@@ -92,12 +101,14 @@ function mount(root,items){
    gl.uniform3fv(uniforms.uMouse,mouse);gl.uniform3f(uniforms.uFront,current[1]+current[3],reduced.matches?0:Math.min(Math.abs(head.v[3])*.012,4.5),0);
    gl.uniform1f(uniforms.uDark,0);gl.uniform1f(uniforms.uAmb,reduced.matches?0:1);gl.drawArrays(gl.TRIANGLES,0,3);
   }
-  if(gl&&!reduced.matches)frame=requestAnimationFrame(draw);
+  if(gl&&!reduced.matches&&(openItem||hoverItem||!still||moving||drops.length||ripples.length))frame=requestAnimationFrame(draw);
+  else if(gl&&!openItem&&!hoverItem)gl.clear(gl.COLOR_BUFFER_BIT);
  }
- function start(){if(!frame&&visible&&!disposed){measure();frame=requestAnimationFrame(draw);}}
- const resize=new ResizeObserver(()=>{measure();start();});resize.observe(root);items.forEach(item=>resize.observe(item));
- const intersection=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else{cancelAnimationFrame(frame);frame=0;}});intersection.observe(root);
+ function start(){if(frame||disposed||!canRender())return;measure();if(!openItem&&!hoverItem&&!moving&&!ripples.length&&!drops.length)return;initGL();last=performance.now();frame=requestAnimationFrame(draw);}
+ const resize=new ResizeObserver(()=>{if(canRender()){measure();start();}});resize.observe(root);items.forEach(item=>resize.observe(item));
+ const intersection=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else{cancelAnimationFrame(frame);frame=0;releaseGL();}});intersection.observe(root);
  const changes=new MutationObserver(()=>{
+  if(!canRender()){cancelAnimationFrame(frame);frame=0;hoverItem=null;releaseGL();return;}
   const next=items.find(e=>e.matches('.active,.is-open,[open]'))||null;
   if(next!==openItem){const previous=openItem;openItem=next;measure();
    if(next&&!previous&&!hoverItem){const icon=next.querySelector('.accordion-drop'),r=root.getBoundingClientRect(),b=icon?.getBoundingClientRect();if(b)bodies=[body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0]),body([b.left-r.left+b.width/2+14,b.top-r.top+b.height/2+14,0,0])];}
@@ -105,6 +116,7 @@ function mount(root,items){
   start();
  });
  items.forEach(item=>changes.observe(item,{attributes:true,attributeFilter:['class','open']}));
+ changes.observe(root,{attributes:true,attributeFilter:['class','hidden','style']});
  const move=e=>{
   if(e.pointerType==='touch')return;
   const next=items.find(item=>item.contains(e.target))||null;

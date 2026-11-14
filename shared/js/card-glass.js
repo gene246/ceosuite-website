@@ -16,18 +16,22 @@ let queued = 0;
 function decorate() {
   queued = 0;
   const cards = [...document.querySelectorAll('main :is('+selectors+')')];
+  let changed=false;
   for (const card of cards) {
-    if (card.querySelector(':scope > .liquid-card-surface') || card.matches('img,canvas,table') ||
+    if (card.classList.contains('liquid-card') || card.matches('img,canvas,table') ||
         card.closest('form,dialog') || card.parentElement.closest('.liquid-card') ||
         cards.some(other=>other!==card && other.contains(card))) continue;
     card.classList.add('liquid-card');
     if (getComputedStyle(card).position === 'static') card.classList.add('liquid-card-position');
+    changed=true;
+    // The ivory material is owned by photo-glass; the legacy surface is hidden.
+    if(document.documentElement.dataset.theme==='ivory')continue;
     const surface = document.createElement('span');
     surface.className = 'liquid-card-surface';
     surface.setAttribute('aria-hidden','true');
     card.append(surface);
   }
-  window.dispatchEvent(new Event('cards:decorated'));
+  if(changed)window.dispatchEvent(new Event('cards:decorated'));
 }
 function schedule() { if (!queued) queued = requestAnimationFrame(decorate); }
 new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});

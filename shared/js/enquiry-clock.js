@@ -7,7 +7,7 @@ const minutes=value=>{
 };
 const time=value=>String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
 
-export function mountClock(parent,{label,value,min='00:00',max='23:30',after,onChange}) {
+export function mountClock(parent,{label,value,min='00:00',max='23:30',after,emitInitial=true,onChange}) {
   const lower=Math.max(Number.isFinite(minutes(min))?minutes(min):0,after?minutes(after)+30:0);
   const upper=Number.isFinite(minutes(max))?minutes(max):1410;
   const slots=Array.from({length:48},(_,i)=>i*30).filter(n=>n>=lower&&n<=upper);
@@ -27,6 +27,7 @@ export function mountClock(parent,{label,value,min='00:00',max='23:30',after,onC
   const hint=document.createElement('p');hint.className='ef-help';hint.textContent='24-Hour Clock · Drag In 30-Minute Steps';host.append(hint);
   let selected;
   function set(raw) {
+    hand.hidden=false;
     selected=slots.reduce((best,n)=>Math.abs(n-raw)<Math.abs(best-raw)?n:best,slots[0]);
     output.value=time(selected);output.textContent=time(selected);
     dial.setAttribute('aria-valuenow',selected);dial.setAttribute('aria-valuetext',time(selected));
@@ -44,5 +45,6 @@ export function mountClock(parent,{label,value,min='00:00',max='23:30',after,onC
     const next={ArrowRight:selected+30,ArrowUp:selected+30,ArrowLeft:selected-30,ArrowDown:selected-30,Home:slots[0],End:slots.at(-1)}[e.key];
     if(next!==undefined){e.preventDefault();set(next);}
   });
-  set(Number.isFinite(minutes(value))?minutes(value):Math.max(lower,540));
+  if(emitInitial||Number.isFinite(minutes(value)))set(Number.isFinite(minutes(value))?minutes(value):Math.max(lower,540));
+  else {selected=Math.max(lower,540);output.textContent='Choose Time';hand.hidden=true;dial.setAttribute('aria-valuenow',selected);dial.setAttribute('aria-valuetext','No preferred time selected');}
 }

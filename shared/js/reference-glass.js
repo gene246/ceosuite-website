@@ -65,6 +65,7 @@ function officeLinks(root) {
 }
 function mount() {document.querySelectorAll(selector).forEach(enhance);mountCardButtons();officeLinks(document);current()}
 const observer=new MutationObserver(records=>{
+  if(records.some(record=>record.removedNodes.length))syncButtonMotion();
   for(const record of records) for(const node of record.addedNodes) {
     if(node.nodeType!==1||node.matches('.glass-button,.glass-button-shadow,.glass-button-text')) continue;
     officeLinks(node);

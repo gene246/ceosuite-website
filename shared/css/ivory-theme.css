@@ -86,7 +86,8 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .concept-intro h1 {
   color:var(--cream);font-family:var(--ui);font-weight:500;font-size:clamp(2.8rem,4.8vw,5.2rem);line-height:1.07;letter-spacing:-.055em;max-width:14ch;
 }
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-intro h1 em {color:var(--cream);font-style:normal;font-weight:400}
-html[data-site][data-theme="ivory"] main:is(#main,main) .concept-kicker {color:#e7d4b5;font-size:.7rem;letter-spacing:.16em}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-kicker {color:var(--brand);font-size:.7rem;letter-spacing:.16em}
+html[data-site][data-theme="ivory"] main:is(#main,main) .concept-hero .concept-kicker {color:#e7d4b5}
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-kicker::before {background:#baa17b}
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-deck {color:#f1e9df;max-width:36ch;text-shadow:none;font-size:1rem;line-height:1.7}
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-actions {gap:14px 22px}
@@ -149,7 +150,8 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squee
 html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-caption a.glass-button-wrap,
 html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squeeze-caption a .glass-button-text {color:var(--ink)!important}
 html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.office-tour {background:#302b27;color:var(--cream)}
-html[data-site][data-theme="ivory"] main:is(#main,main) .office-tour :is(h2,label,a,.flow-tour-caption) {color:var(--cream)}
+html[data-site][data-theme="ivory"] main:is(#main,main) .office-tour :is(h2,label,a,.flow-tour-caption) {color:var(--ink)}
+html[data-site][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.office-tour :is(h2,label,a,.flow-tour-caption) {color:var(--cream)}
 html[data-site][data-theme="ivory"] main:is(#main,main) .office-tour iframe {border-radius:24px;box-shadow:0 20px 40px #0003;border-color:#fff5}
 html[data-site][data-theme="ivory"] main:is(#main,main) .client-glass-ribbon {background:transparent;border:0;box-shadow:none;backdrop-filter:none;border-radius:0}
 html[data-site][data-theme="ivory"] main:is(#main,main) .perspective-stories figure {background:var(--glass-surface);border:1px solid #fff9;color:var(--ink);border-radius:24px;box-shadow:var(--surface-depth);backdrop-filter:blur(18px)}

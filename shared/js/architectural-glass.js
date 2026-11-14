@@ -22,6 +22,12 @@ const sceneSelector = [
 ].join(',');
 const cardSelector = '.ceo-premium-workspace a.group,.country-photo,.country-details,.glass-stories figure';
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+// Keep the scoped sheet available when seamless navigation switches brands.
+{
+  const sheet=document.createElement('link');
+  sheet.rel='stylesheet';sheet.href=new URL('../css/section-ambience.css',import.meta.url).href;
+  document.head.append(sheet);
+}
 const inView=new Set();
 const visible=new IntersectionObserver(entries=>{
   for (const entry of entries) {
@@ -40,6 +46,7 @@ function mount() {
   const hero=main?.querySelector(':scope > .concept-hero,:scope > .ceo-office-banner-slider,:scope > .ceo-banner-slider,:scope > .regional-hero,:scope > .wise-common-banner,:scope > .interior-hero') || heading?.closest('.interior-hero,.concept-hero,.regional-hero,.ceo-service-text-and-image,.wise-common-banner,.concept-contact-banner,.ceo-location-banner,.ceo-office-banner-slider,.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider') || main?.firstElementChild;
   if(hero && !hero.matches('.office-atlas') && (hero.querySelector('h1,h2,.display2,.heading3') || hero.matches('.concept-hero'))) hero.setAttribute('data-fluid-hero','');
   const candidates=new Set(document.querySelectorAll(sceneSelector+',main > section,main > div'));
+  const ceo=document.documentElement.dataset.site==='ceosuite';
   let ambientIndex=0;
   candidates.forEach(section=>{
     // Photo heroes, particles, maps, tours, overlays and input flows keep their
@@ -50,16 +57,35 @@ function mount() {
     const style=getComputedStyle(section);
     const eligible=!protectedScene && !style.backgroundImage.includes('url(') &&
       !['fixed','absolute'].includes(style.position) && section.children.length>0;
-    if(eligible) {
+    if(eligible && !ceo) {
       section.dataset.ambient=section.dataset.ambient || ['beams','waves','grid'][ambientIndex%3];
       const rgb=style.color.match(/[\d.]+/g)?.slice(0,3).map(Number)||[32,32,32];
       section.dataset.ambientTone=rgb.reduce((a,b)=>a+b,0)/3>165?'dark':'light';
       ambientIndex++;
     }
-    if(!eligible && !section.matches(sceneSelector))return;
+    if(ceo) {
+      // One layer per content chapter, never inside a card, dropdown or sticky bar.
+      if(section.parentElement!==main || section.hidden || section.matches('script,style,[role="dialog"],.ef-source,.regional-city-nav') ||
+         ['fixed','absolute','sticky'].includes(style.position) || section.offsetHeight<100)return;
+      let surface=section,colour=style.backgroundColor;
+      while(surface && (colour==='transparent'||colour==='rgba(0, 0, 0, 0)')) {
+        surface=surface.parentElement;colour=surface?getComputedStyle(surface).backgroundColor:'rgb(246,241,233)';
+      }
+      const rgb=colour.match(/[\d.]+/g)?.slice(0,3).map(Number)||[246,241,233];
+      section.dataset.ambientTone=(rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722)<110?'dark':'light';
+      const signature=section.className+' '+(section.getAttribute('block-name')||'');
+      const quiet=/enquiry|contact|faq|compare|listing|blog|news|post|article/.test(signature);
+      section.dataset.ambient=quiet?'linen':
+        /hero|banner/.test(signature)?'refraction':
+        /atlas|tour/.test(signature)?'contour':
+        /client|trust|counter/.test(signature)?'glints':
+        /text-and-image|flow-next|vision|mission/.test(signature)?'waves':
+        ['refraction','waves','contour'][ambientIndex++%3];
+      section.toggleAttribute('data-ambient-quiet',quiet);
+    } else if(document.documentElement.dataset.theme==='ivory'||(!eligible && !section.matches(sceneSelector)))return;
     // Navigation can restore the original, already decorated main element.
     visible.observe(section);
-    if(section.classList.contains('architectural-scene')) return;
+    if(section.querySelector(':scope > .architectural-backdrop')) return;
     section.classList.add('architectural-scene');
     const backdrop=document.createElement('span');
     backdrop.className='architectural-backdrop';backdrop.setAttribute('aria-hidden','true');
@@ -69,6 +95,7 @@ function mount() {
   document.querySelectorAll(cardSelector).forEach(card=>{
     if(card.classList.contains('architectural-card')) return;
     card.classList.add('architectural-card');
+    if(document.documentElement.dataset.theme==='ivory')return;
     const reflection=document.createElement('span');
     reflection.className='architectural-reflection';reflection.setAttribute('aria-hidden','true');
     card.append(reflection);
@@ -91,7 +118,7 @@ new MutationObserver(records=>{
 // A broad reflected band follows the surface, not a spotlight around the cursor.
 let pointerFrame=0, target, position;
 document.addEventListener('pointermove',event=>{
-  if(motion.matches || event.pointerType!=='mouse') return;
+  if(document.documentElement.dataset.theme==='ivory'||motion.matches || event.pointerType!=='mouse') return;
   const card=event.target.closest(cardSelector);
   if(!card) return;
   target=card;position=event.clientX;
