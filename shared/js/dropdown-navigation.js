@@ -25,7 +25,7 @@ function open(entry) {
   const {item,trigger,panel}=entry;
   panel.hidden=false;panel.inert=false;
   const box=item.getBoundingClientRect();
-  const preferred=panel.classList.contains('regional-menu-options')?900:panel.classList.contains('about-links-panel')?420:300;
+  const preferred=panel.classList.contains('regional-menu-options')?600:panel.classList.contains('about-links-panel')?420:300;
   const width=Math.min(innerWidth-48,preferred);
   const left=Math.max(16,Math.min(innerWidth-width-16,box.left+box.width/2-width/2));
   panel.style.width=width+'px';panel.style.left=(left-box.left)+'px';

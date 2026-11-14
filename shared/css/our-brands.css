@@ -13,9 +13,9 @@ html[data-site="ceosuite"] main.brands-page .brands-hero h1 {font:500 clamp(46px
 .brands-page .brands-hero-note {position:absolute;right:clamp(36px,6vw,88px);bottom:36px;text-align:right;color:#fffcf7;font:500 11px/1.8 var(--ui);letter-spacing:.08em;text-transform:uppercase}
 .brands-page .brands-hero-note span {opacity:.75;font-size:10px}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brand-card {
- display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid #ffffffdd;border-radius:24px;overflow:hidden;
+ display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid #baa17b45;border-radius:24px;overflow:hidden;
  background:linear-gradient(135deg,#fffaf0c2,#fffcf78f)!important;
- box-shadow:inset 0 1px 1px #fff,0 10px 30px #30201812;
+ box-shadow:inset 0 1px 0 #ffffff59,0 10px 30px #30201812;
 }
 html[data-site="ceosuite"] main#main.brands-page .brand-card .brand-card-media {flex:none;border-radius:0;margin:0;overflow:hidden}
 html[data-site="ceosuite"] main#main.brands-page .brand-card-media>div:first-child img {border-radius:0;aspect-ratio:1.65;object-fit:cover}
@@ -24,13 +24,13 @@ html[data-site="ceosuite"] main#main.brands-page .brand-card .brand-card-copy {d
 .brands-page .brand-card-copy p {margin:0;line-height:1.75}
 .brands-page .brand-card-copy>div:last-child {margin-top:auto;padding-top:16px}
 /* The highlight is a single clipped ring, independent of the photo's hover overlay. */
-.brands-page .brand-card::after {content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;padding:2px;opacity:0;
+.brands-page .brand-card::after {content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;padding:1px;opacity:0;
  background:linear-gradient(115deg,#fff 10%,#ffffff33 28%,#baa17b99 45%,#fff 60%,#ffffff44 78%,#fff);background-size:250% 250%;background-position:0% 0%;
  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
  transition:opacity .35s ease,background-position 1s ease;
 }
-.brands-page .brand-card:is(:hover,:focus-within)::after {opacity:1;background-position:100% 100%}
-html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brand-card:is(:hover,:focus-within) {border-color:#fff;box-shadow:inset 0 1px 2px #fff,0 16px 36px #30201826}
+.brands-page .brand-card:is(:hover,:focus-within)::after {opacity:.35;background-position:100% 100%}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brand-card:is(:hover,:focus-within) {border-color:#baa17b66;box-shadow:inset 0 1px 0 #ffffff59,0 16px 36px #30201826}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page [data-brand-glass] {
  --foreground:#582631;--background:#fffcf7;--glass-padding:15px 24px!important;
  display:inline-flex;align-items:center;justify-content:center;width:fit-content;min-height:48px;

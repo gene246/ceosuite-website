@@ -381,6 +381,38 @@
       },true);
     }
   }
+  function styleFaqPage() {
+    if(site!=='ceosuite')return;
+    const root=document.querySelector('.ceo-faq');
+    if(!root || !root.querySelector('#faqSearch') || root.classList.contains('faq-directory'))return;
+    root.classList.add('faq-directory');
+    const search=root.querySelector('#faqSearch');
+    const sidebar=search.parentElement.parentElement;
+    const layout=sidebar.parentElement;
+    layout.classList.add('faq-directory-layout');
+    sidebar.classList.add('faq-directory-sidebar');
+    sidebar.nextElementSibling.classList.add('faq-directory-answers');
+    const heading=sidebar.querySelector('h1');
+    const intro=document.createElement('div');intro.className='faq-directory-intro';
+    const eyebrow=document.createElement('p');eyebrow.className='faq-directory-eyebrow';eyebrow.textContent='CEO SUITE · YOUR QUESTIONS, ANSWERED';
+    const description=heading.nextElementSibling;
+    intro.append(eyebrow,heading,description);
+    layout.before(intro);
+    search.parentElement.classList.add('faq-directory-search');
+    search.setAttribute('aria-label','Search frequently asked questions');
+    search.placeholder='Search questions…';
+    search.parentElement.querySelector('button')?.setAttribute('aria-label','Search questions');
+    const tabs=root.querySelectorAll('.faq-tab');
+    tabs[0]?.parentElement.parentElement.classList.add('faq-directory-topics');
+    tabs.forEach(tab=>tab.setAttribute('data-brand-glass',''));
+    const support=root.querySelector('.faq-directory-answers > .faq-content');
+    if(support){
+      support.classList.add('faq-directory-support');
+      const link=support.querySelector('a');
+      if(link){link.href=local('contact-us.html');link.classList.add('workspace-learn');}
+    }
+  }
+  styleFaqPage();
   setupDisclosures();
   import('./liquid-accordion.js');
   window.addEventListener('brand:visit',setupDisclosures);
@@ -415,10 +447,30 @@
   }
   window.addEventListener('blur',releasePress);
 
+  function mountContactDock() {
+    if(site!=='ceosuite')return;
+    const source=document.querySelector('header a[href^="tel:"]');
+    const whatsapp=document.querySelector('.workspace-whatsapp');
+    if(!source||!whatsapp)return;
+    let call=document.querySelector('.workspace-call');
+    if(!call){
+      call=document.createElement('a');call.className='workspace-call';
+      call.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg><span></span>';
+      whatsapp.before(call);
+    }
+    call.href=source.href;
+    const number=source.textContent.trim().replace(/\s+/g,' ');
+    call.querySelector('span').textContent=number;
+    call.setAttribute('aria-label','Call CEO SUITE '+number);
+    whatsapp.title='Chat on WhatsApp';
+  }
+  mountContactDock();
+  window.addEventListener('brand:visit',mountContactDock);
+
   function mountInteriorHero() {
     const main = document.querySelector('main');
     const first = main?.firstElementChild;
-    if (!first || main.querySelector('.interior-hero')) return;
+    if (!first || main.querySelector('.interior-hero') || (site === 'ceosuite' && first.matches('.ceo-faq,.ceo-news,.ceo-blogs_list'))) return;
     const story = first.matches('.ceo-blog-detail,.ceo-news-detail');
     const job = first.matches('.ceo-career-detail');
     const bookingDetail = first.matches('.ceo-booking-form-and-image-slider');
@@ -1194,7 +1246,7 @@
   function serviceKey(value) {
     try { return slugify(decodeURIComponent(value || '')); } catch { return ''; }
   }
-  function filterLocations() {
+  async function filterLocations() {
     const listing = document.querySelector('.ceo-location-list');
     if (!listing) return;
     const service = params.get('service') || params.get('ceo_svc');
@@ -1220,23 +1272,57 @@
       dropdown.querySelector('input[name="'+name+'"]').value = value || '';
     }
     window.ceoLocationListSettings.themeUrl = local('../shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite');
+    const {directory} = await import('./location-directory.js');
+    const geography = await fetch(local('../shared/data/atlas-geography.json')).then(r=>r.json());
+    if (!listing.isConnected) return;
+    const state = directory.find(o=>slugify(o.city)===city)?.city;
     const products = [];
     window.ceoLocationProductCache = {};
     for (const checkbox of listing.querySelectorAll('input[data-product-permalink]')) {
       const permalink = new URL(checkbox.dataset.productPermalink,location.href).href;
       const title = checkbox.dataset.productTitle;
       const office = window.CEO_LOCATIONS.find(o => permalink.endsWith('/'+o.slug+'.html') || o.name===title);
-      const image = new URL(checkbox.dataset.productImage,location.href).href;
+      const originalImage = new URL(checkbox.dataset.productImage,location.href).href;
+      const entry = directory.find(o=>o.href===permalink || o.name===title);
+      const image = entry?.exteriorPhotos?.[0] || originalImage;
       const coords = office?.map?.match(/!2d(-?[\d.]+)!3d(-?[\d.]+)/);
-      const product = {title, image, permalink, address:office?.address, phone:office?.phone, lat:coords?.[2], lng:coords?.[1],
+      const product = {title, image, permalink, address:office?.address, phone:office?.phone, lat:entry?.lat ?? coords?.[2], lng:entry?.lon ?? coords?.[1],
         workspace:(office?.prices || []).map(row=>({type:row.service,information:row.price}))};
       window.ceoLocationProductCache[checkbox.dataset.productId] = product;
       const card = checkbox.closest('[class*="2xl:flex-row"]');
+      checkbox.closest('.common-checkbox').hidden = true;
+      if (!card.dataset.officeCard) {
+        card.dataset.officeCard = permalink;
+        card.tabIndex = 0;
+        card.setAttribute('aria-label', 'Show '+title+' on map');
+        card.setAttribute('aria-expanded','false');
+        const photo = card.firstElementChild;
+        photo.classList.add('listing-photo');
+        const img = photo.querySelector('img');
+        const photos = [...new Set([...(entry?.exteriorPhotos || []),originalImage])];
+        let photoIndex = 0;
+        img.src = photos[0]; img.alt = title+' exterior';
+        if (photos.length>1) {
+          const controls=document.createElement('div');controls.className='listing-photo-controls';
+          const count=document.createElement('span');count.textContent='1 / '+photos.length;count.setAttribute('aria-live','polite');
+          for (const [step,label] of [[-1,'Previous photo'],[1,'Next photo']]) {
+            const button=document.createElement('button');button.type='button';button.textContent=step<0?'‹':'›';
+            button.setAttribute('aria-label',label+' of '+title);
+            button.onclick=()=>{photoIndex=(photoIndex+step+photos.length)%photos.length;img.src=photos[photoIndex];img.alt=title+(photoIndex===0?' exterior':' office photo');count.textContent=(photoIndex+1)+' / '+photos.length;};
+            controls.append(button);
+          }
+          controls.insertBefore(count,controls.lastChild);photo.append(controls);
+        }
+        const focus=()=>window.ceoSuiteFocusLocation?.(permalink);
+        card.addEventListener('click',e=>{if(!e.target.closest('a,button,input,label'))focus();});
+        card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focus();}});
+        card.querySelector('a[href^="tel:"]')?.parentElement.classList.add('listing-phone');
+      }
       card.hidden = Boolean(pattern && office && !office.prices.some(price => pattern.test(price.service)));
       if (!card.hidden) products.push(product);
     }
     listing.querySelector('.js-location-showing').textContent = 'Showing '+products.length+' location'+(products.length===1?'':'s');
-    window.ceoSuiteUpdateLocationMapProducts?.(products);
+    window.ceoSuiteUpdateLocationMapProducts?.(products, geography[state]);
   }
   document.addEventListener('DOMContentLoaded',filterLocations);
 
@@ -1265,6 +1351,36 @@
     }
   }, true);
 
+  function styleArticleCards(cards) {
+    cards.forEach(card=>{
+      card.classList.add('article-card');
+      card.removeAttribute('data-premium-spotlight');
+      card.querySelectorAll('.premium-spotlight').forEach(el=>el.remove());
+      const button=card.querySelector('button');
+      if(button){const label=document.createElement('span');label.className='workspace-learn article-read-more';label.textContent='Read More ↗';button.replaceWith(label);}
+    });
+  }
+  function articleDetailDesign() {
+    if(site!=='ceosuite')return;
+    const detail=document.querySelector('.ceo-blog-detail,.ceo-news-detail');
+    if(!detail)return;
+    detail.classList.add('article-detail');
+    const href=local('../shared/css/article-list.css');
+    if(![...document.querySelectorAll('link[rel=stylesheet]')].some(link=>link.href===href)){
+      const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=href;document.head.append(sheet);
+    }
+    const cards=[...document.querySelectorAll('.article-detail a:has(h6),.ceo-recent-post a:has(h6)')];
+    styleArticleCards(cards);
+    cards.forEach(card=>{
+      const grid=card.closest('.grid');
+      grid?.classList.add('article-grid');
+      if(grid&&card.parentElement!==grid)card.parentElement.classList.add('article-card-holder');
+    });
+    window.dispatchEvent(new Event('articles:updated'));
+  }
+  articleDetailDesign();
+  window.addEventListener('brand:visit',articleDetailDesign);
+
   function articleList() {
     const form = document.querySelector('main form:has(input[name="blog_search"],input[name="news_search"])');
     if (!form) return;
@@ -1285,6 +1401,24 @@
     const available = new Set(pages.flatMap(p=>p.categories || []));
     for (const input of categoryOptions) {
       if (!available.has(input.value) && input.value !== 'all') input.closest('label')?.setAttribute('hidden','');
+    }
+    if (site === 'ceosuite') {
+      form.className = 'article-filters';
+      const makeSelect = (name, label, options) => {
+        const wrap = document.createElement('label'); wrap.className='article-filter';
+        const caption=document.createElement('span');caption.textContent=label;
+        const select=document.createElement('select');select.name=name;select.setAttribute('aria-label',label);
+        options.forEach(([value,text])=>select.add(new Option(text,value)));
+        wrap.append(caption,select);return wrap;
+      };
+      const categories=[['all','All Categories'],...categoryOptions.filter(i=>i.value!=='all'&&!i.closest('label')?.hidden).map(i=>[i.value,i.closest('label').textContent.trim()])];
+      const sorts=[...form.querySelectorAll('input[name="'+kind+'_sorting"]')].map(i=>[i.value,i.closest('label').textContent.trim()]);
+      const searchWrap=document.createElement('label');searchWrap.className='article-search';
+      const caption=document.createElement('span');caption.textContent='Search Articles';
+      const field=document.createElement('input');field.type='search';field.name=kind+'_search';field.placeholder='Search by keyword';field.setAttribute('aria-label','Search articles');
+      searchWrap.append(caption,field);
+      form.replaceChildren(makeSelect('selected_category','Category',categories),makeSelect(kind+'_sorting','Sort By',sorts),searchWrap);
+      grid.classList.add('article-grid');
     }
     function draw() {
       const query = new FormData(form);
@@ -1309,21 +1443,32 @@
         if (description) description.textContent = post.excerpt || '';
         return copy;
       });
+      if (site === 'ceosuite') styleArticleCards(cards);
       grid.replaceChildren(...cards);
-      if (!cards.length) grid.textContent = 'No matching articles.';
+      if (!cards.length) grid.textContent = 'No matching articles. Try another keyword or category.';
+      window.dispatchEvent(new Event('articles:updated'));
       pager.replaceChildren();
       if (count < 2) return;
       for (let i=1;i<=count;i++) {
         const button = document.createElement('button');
-        button.type='button'; button.textContent=String(i); button.setAttribute('aria-label','Page '+i);
+        button.type='button'; button.textContent=String(i); button.setAttribute('aria-label','Page '+i); if(site==='ceosuite') button.setAttribute('data-brand-glass','');
         if (i===current) button.setAttribute('aria-current','page');
         button.onclick=()=>{ current=i; draw(); grid.scrollIntoView({block:'start'}); };
         pager.append(button);
       }
+      if (site === 'ceosuite') {
+        for (const [delta,label,glyph] of [[-1,'Previous page','←'],[1,'Next page','→']]) {
+          const button=document.createElement('button');button.type='button';button.textContent=glyph;
+          button.setAttribute('aria-label',label);button.setAttribute('data-brand-glass','');
+          button.disabled=delta<0?current===1:current===count;
+          button.onclick=()=>{current+=delta;draw();grid.scrollIntoView({block:'start'});};
+          delta<0?pager.prepend(button):pager.append(button);
+        }
+      }
     }
     form.addEventListener('submit', e=>{stop(e);current=1;draw();},true);
     form.addEventListener('change', ()=>{current=1;draw();});
-    form.querySelector('input[type="text"]')?.addEventListener('input',()=>{current=1;draw();});
+    form.querySelector('input[name="'+kind+'_search"]')?.addEventListener('input',()=>{current=1;draw();});
     draw();
   }
   articleList();

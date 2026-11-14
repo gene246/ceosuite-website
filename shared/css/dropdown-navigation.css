@@ -1,10 +1,14 @@
 /* Text-only menus on both brands; mobile keeps its touch disclosures. */
 @media(min-width:1024px) {
- html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {gap:22px 20px!important;align-items:start;padding:24px!important}
+ html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {display:block!important;columns:2;column-gap:32px;padding:20px 24px!important}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li {break-inside:avoid;padding-bottom:10px;margin:0 0 16px!important}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li:first-child {column-span:all;display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:18px!important;border-bottom:1px solid #baa17b40}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li:first-child>ul {width:50%;padding-left:16px}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul a {min-height:32px!important;padding-block:6px!important}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li {display:grid;grid-template-rows:20px auto;gap:6px;align-self:start}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options .location-country-label {margin:0;padding:0 8px;font:600 11px/20px var(--ui);letter-spacing:.06em}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul {display:flex!important;flex-wrap:wrap;gap:0 2px;margin:0;padding:0}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul>li {width:auto!important;flex:0 0 auto}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul {display:flex!important;flex-direction:column;gap:0;margin:0;padding:0}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul>li {width:100%!important;flex:0 0 auto}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul a {padding:8px!important;min-height:38px;font-size:13px;white-space:nowrap}
 }
 html[data-site] header.workspace-header .about-links-panel .sub-menu {

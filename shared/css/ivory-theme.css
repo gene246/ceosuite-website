@@ -224,7 +224,7 @@ html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-m
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>.glass-button-wrap .glass-button-text {gap:8px}
 @media(min-width:1024px) {
   html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.animated-dropdown-panel {padding:20px!important;gap:12px!important;background:linear-gradient(140deg,#f6f1e9ed,#e9dfd2f5)!important;border-radius:20px!important;box-shadow:var(--surface-depth),0 20px 48px #20171033!important}
-  html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start;max-height:calc(100dvh - 128px)!important}
+  html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;max-height:calc(100dvh - 128px)!important}
   html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .about-us-menu>.about-links-panel {grid-template-columns:1fr 1fr!important;align-items:start}
   html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown-panel a {padding:9px 10px!important;min-height:40px;border-radius:8px;color:var(--ink)!important}
   html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown-panel a:is(:hover,:focus-visible,[aria-current=page]) {background:#772b3512!important;color:var(--brand)!important;transform:none}

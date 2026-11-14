@@ -17,17 +17,42 @@
   let map = null;
   let markersLayer = null;
   let markerIcon = null;
+  let stateBounds = null, outline = null, selected = null, markerByUrl = new Map();
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fitState(animate = false) {
+    if (!map || !stateBounds) return;
+    map.setMinZoom(0);
+    const zoom = map.getBoundsZoom(stateBounds, false, L.point(48,48));
+    map.setMinZoom(zoom);
+    map.setMaxBounds(stateBounds.pad(.15));
+    map.fitBounds(stateBounds,{padding:[24,24],animate:animate&&!reducedMotion(),duration:.7});
+  }
+  window.ceoSuiteFocusLocation = function(url) {
+    const marker=markerByUrl.get(url);
+    if (!marker) return;
+    map.stop();
+    if (selected===url) {selected=null;map.closePopup();fitState(true);}
+    else {
+      selected=url;
+      const zoom=Math.max(map.getMinZoom(),16);
+      map.flyTo(marker.getLatLng(),zoom,{animate:!reducedMotion(),duration:.8});
+      map.once('moveend',()=>{if(selected===url)marker.openPopup();});
+      if(reducedMotion())marker.openPopup();
+    }
+    document.querySelectorAll('[data-office-card]').forEach(card=>{
+      const active=card.dataset.officeCard===selected;
+      card.classList.toggle('is-map-selected',active);card.setAttribute('aria-expanded',String(active));
+    });
+  };
 
   function getMarkerIcon(Lref) {
     if (!markerIcon) {
-      // Round white badge with the CEO mark, centred on the location.
-      const logoUrl = `${(window.ceoLocationListSettings && window.ceoLocationListSettings.themeUrl) || ""}/resources/images/icons/ceo-map-marker.svg`;
       markerIcon = Lref.divIcon({
         className: "ceo-leaflet-marker-wrap",
-        html: `<div class="ceo-leaflet-marker-badge" aria-hidden="true"><img src="${escapeHtml(logoUrl)}" alt="" width="28" height="12"></div>`,
-        iconSize: [44, 44],
-        iconAnchor: [22, 22],
-        popupAnchor: [0, -24],
+        html: '<svg class="ceo-leaflet-pin" viewBox="0 0 32 44" aria-hidden="true"><path d="M16 42C13 34 2 23 2 15a14 14 0 0 1 28 0c0 8-11 19-14 27Z" fill="#a51d32" stroke="#fff" stroke-width="2"/><circle cx="16" cy="15" r="5" fill="#fff"/><path d="M7 13a9 9 0 0 1 9-8" fill="none" stroke="#ffffff80" stroke-width="2" stroke-linecap="round"/></svg>',
+        iconSize: [32, 44],
+        iconAnchor: [16, 43],
+        popupAnchor: [0, -38],
       });
     }
     return markerIcon;
@@ -37,6 +62,8 @@
     if (typeof L === "undefined" || !el) return null;
     const m = L.map(el, {
       scrollWheelZoom: true,
+      zoomSnap: 0.25,
+      maxBoundsViscosity: 1,
       attributionControl: true,
     }).setView([20, 0], 20);
 
@@ -85,7 +112,8 @@
     map = m;
 
     const fixSize = () => {
-      m.invalidateSize();
+      m.invalidateSize({pan:false});
+      if (!selected) fitState();
     };
     setTimeout(fixSize, 120);
     window.addEventListener("resize", fixSize);
@@ -134,20 +162,37 @@
     return h;
   }
 
-  function updateMapFromProducts(products) {
+  function updateMapFromProducts(products, state) {
     if (!map || !markersLayer || typeof L === "undefined") return;
     markersLayer.clearLayers();
+    markerByUrl.clear();selected=null;
+    if(outline){map.removeLayer(outline);outline=null;}
+    stateBounds=null;
+    map.setMaxBounds(null);map.setMinZoom(0);
+    if(state?.geometry) {
+      outline=L.geoJSON(state.geometry,{interactive:false,style:{color:'#772b35',weight:3,opacity:.9,fillColor:'#baa17b',fillOpacity:.07}}).addTo(map);
+      stateBounds=outline.getBounds();
+    }
     const bounds = [];
     (Array.isArray(products) ? products : []).forEach((p) => {
       const lat = parseCoord(p?.lat);
       const lng = parseCoord(p?.lng);
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
       bounds.push([lat, lng]);
-      const mk = L.marker([lat, lng], { icon: getMarkerIcon(L) });
-      mk.bindPopup(buildPopup(p), { minWidth: 260, maxWidth: 280, className: "ceo-leaflet-popup" });
+      const mk = L.marker([lat, lng], { icon: getMarkerIcon(L), title: p.title || "Office", alt: p.title || "Office" });
+      mk.bindPopup(buildPopup(p), { minWidth: 240, maxWidth: 268, maxHeight: 320, autoPanPadding: [20, 20], className: "ceo-leaflet-popup" });
+      // Keep the preview open when the pointer moves from the pin to its link.
+      mk.on("mouseover", () => mk.openPopup());
+      mk.on("popupopen", () => {
+        const popup = mk.getPopup().getElement();
+        popup?.addEventListener("mouseleave", () => mk.closePopup(), { once: true });
+      });
       mk.addTo(markersLayer);
+      markerByUrl.set(p.permalink || p.view_url,mk);
     });
-    if (bounds.length === 0) {
+    if (stateBounds) {
+      fitState();
+    } else if (bounds.length === 0) {
       map.setView([20, 0], 2);
     } else if (bounds.length === 1) {
       map.setView(bounds[0], 14);
@@ -157,8 +202,8 @@
     setTimeout(() => map.invalidateSize(), 60);
   }
 
-  window.ceoSuiteUpdateLocationMapProducts = function (products) {
-    updateMapFromProducts(products);
+  window.ceoSuiteUpdateLocationMapProducts = function (products, state) {
+    updateMapFromProducts(products, state);
   };
 
   document.addEventListener("DOMContentLoaded", () => {
