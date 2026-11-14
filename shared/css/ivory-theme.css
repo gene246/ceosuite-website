@@ -32,7 +32,7 @@ html[data-site][data-theme="ivory"] header.site-header {
   --nav-glass:var(--frost); --nav-edge:var(--frost-edge);
   --chrome-text:var(--ink); --chrome-accent:var(--brand); --chrome-rule:var(--line);
   --masthead:var(--paper); color:var(--ink);border:1px solid #fff9;
-  height:76px;top:16px!important;margin:16px 24px;width:calc(100% - 48px);border-radius:20px;box-shadow:0 12px 40px #1d171526;
+  position:sticky; height:76px;top:0!important;margin:0;width:100%;border-radius:0;border-width:0 0 1px;box-shadow:0 12px 40px #1d171526;
 }
 html[data-site][data-theme="ivory"] header.workspace-header::before {
   background:var(--glass-surface);border-radius:inherit;backdrop-filter:blur(24px) saturate(135%);
@@ -67,7 +67,7 @@ html[data-site][data-theme="ivory"] header.workspace-header a[href*="get-in-touc
 html[data-site][data-theme="ivory"] header.workspace-header a:is([href*="contact-us"],[href*="get-in-touch"]) .glass-button-text {color:var(--paper)!important}
 
 /* Photography carries the opening. Controlled shade supplies dependable contrast. */
-html[data-site][data-theme="ivory"] body:has(main>.concept-hero) header.workspace-header {margin-bottom:-92px}
+html[data-site][data-theme="ivory"] body:has(main>.concept-hero) header.workspace-header {margin-bottom:-76px}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu {height:74px;padding-inline:24px}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu {gap:4px!important;justify-content:center}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li {flex:none}
@@ -290,8 +290,8 @@ html[data-site][data-theme="ivory"] footer .footer-layout a {text-shadow:none}
   html[data-site][data-theme="ivory"] main:is(#main,main) .concept-actions>a:first-child:hover {background:var(--brand-dark);border-color:var(--brand-dark)}
 }
 @media(max-width:1023px) {
-  html[data-site][data-theme="ivory"] header.workspace-header {height:64px;top:12px!important;margin:12px;width:calc(100% - 24px);border-radius:18px}
-  html[data-site][data-theme="ivory"] body:has(main>.concept-hero) header.workspace-header {margin-bottom:-76px}
+  html[data-site][data-theme="ivory"] header.workspace-header {height:64px}
+  html[data-site][data-theme="ivory"] body:has(main>.concept-hero) header.workspace-header {margin-bottom:-64px}
   html[data-site][data-theme="ivory"] header.workspace-header .tab-menu {height:62px;padding-inline:18px}
   html[data-site][data-theme="ivory"] header.workspace-header .mobile-menu {background:#e9dfd2fa!important;backdrop-filter:blur(24px);overflow-y:auto}
 }

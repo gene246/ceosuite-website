@@ -34,9 +34,11 @@ To repeat the offline import, run `python scripts/import-design.py` with Python 
 
 With the dev server running on port 8080, `python scripts/compare-design.py` uses Python Playwright and Chromium to compare every imported route at 390px and 1440px. The paired layout measurements, changed link destinations and local anchor checks are in `reports/rebuild/`. Pass `rebuild` to rerun against the saved reference measurements.
 
+CEO SUITE entrance timing lives in `shared/js/page-arrival.js`. It sequences the visible navbar, headings and existing actions after the intro, partial visits and legacy-view reveals. It never blocks navigation, settles on user input, honours reduced motion and leaves Work Wise unchanged. The motion reference is [Aurex Finance](https://ottermind.ai/explore/website/aurex-finance); its visual design and media are not copied.
+
 ## Design validation
 
-With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered.
+With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered. Run `python scripts/test-page-arrival.py` for entrance sequencing, interruption, page history, office views and reduced-motion checks.
 
 `python scripts/test-home-globe.py` checks country navigation and readable card actions at five viewport widths. `python scripts/test-globe-interactions.py` checks high-density rendering, limited texture sizes, the software fallback, projection consistency, cropping and free-axis dragging. `python scripts/test-ceo-flow.py` checks the retained homepage content, image loading and tour controls. Its content snapshot reflects the homepage before the second design pass, excluding the retired regional links.
 

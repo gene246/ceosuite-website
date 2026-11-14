@@ -4,6 +4,7 @@
   const root = document.documentElement;
   const pages = window.BRAND_PAGES || [];
   const site = root.dataset.site;
+  if (site === 'ceosuite') import('./page-arrival.js');
   const base = new URL(root.dataset.siteRoot || './', location.href);
   let params = new URLSearchParams(location.search);
   let page = location.pathname.split('/').pop();
@@ -72,7 +73,7 @@
   }
   function addBrandLink() {
     const actions = document.querySelector('.concept-hero .concept-actions');
-    if (!actions || actions.querySelector('.sister-brand')) return;
+    if (site === 'ceosuite' || !actions || actions.querySelector('.sister-brand')) return;
     const link = document.createElement('a');
     link.className = 'sister-brand';
     link.href = local(site === 'ceosuite' ? '../workwise/' : '../ceosuite/');
@@ -656,7 +657,7 @@
       const elapsed = Math.max(8,now-lastTime);
       lastY = y;
       lastTime = now;
-      if (reducedMotion.matches || y <= height || masthead.querySelector(':focus-visible,.mobile-menu.active') ||
+      if (root.dataset.theme === 'ivory' || reducedMotion.matches || y <= height || masthead.querySelector(':focus-visible,.mobile-menu.active') ||
           masthead.querySelector('.search-box')?.getClientRects().length || document.body.classList.contains('nav-open')) {
         if (lift) paintHeader(0);
         return;
@@ -744,6 +745,7 @@
       for (const entry of entries) entry.target.classList.toggle('hero-shimmer-visible',entry.isIntersecting);
     });
     async function revealHero(heading) {
+      if (site === 'ceosuite') return; // The shared page arrival owns the opening sequence.
       heading.classList.remove('hero-resting-shimmer','hero-shimmer-visible');
       const main = heading.closest('main');
       const hero = main?.firstElementChild;
@@ -805,7 +807,7 @@
       }
       if (!active) return;
       for (const label of visibleLabels) {
-        if (playedLabels.has(label)) continue;
+        if (playedLabels.has(label) || label.closest('[data-page-arrival]')) continue;
         playedLabels.add(label);
         const animation = label.animate([{opacity:.65,translate:'0 6px'},{opacity:1,translate:'0 0'}],
           {id:'section-title',duration:620,easing:'ease-out'});
@@ -884,7 +886,7 @@
           el.dataset.sectionEdge = 'drawn';
           continue;
         }
-        if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement)) continue;
+        if (!el.isConnected || !el.parentElement || reducedMotion.matches || el.contains(document.activeElement) || el.closest('[data-page-arrival]')) continue;
         const panel = el.hasAttribute('data-workspace-panel');
         const index = panel ? Array.prototype.indexOf.call(target.parentElement.children,target) : 0;
         const delay = slide ? (index===1 || index===2 ? 70 : 0) : Math.min(index,3)*70;

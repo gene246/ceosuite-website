@@ -113,7 +113,7 @@ async def run():
         await office.wait_for_selector('.service-glass-card')
         await office.locator('.desktop-menu .logo a').first.click()
         await frame_element.wait_for(state='hidden')
-        await page.locator('.sister-brand').click()
+        await page.locator('.flow-wise-link').click()
         wise_element = page.locator('iframe[data-brand-view="workwise"]:visible')
         await wise_element.wait_for()
         wise = await (await wise_element.element_handle()).content_frame()
