@@ -312,3 +312,41 @@ html[data-site][data-theme="ivory"] footer .footer-layout a {text-shadow:none}
   html[data-theme="ivory"] {--frost:var(--paper);--glass-surface:var(--paper)}
   html[data-site][data-theme="ivory"] main:is(#main,main) :is(.concept-gallery,.sister-brand,.interior-hero>h1,.squeeze-caption) {background:var(--night)!important}
 }
+
+/* Serviced-office benefits: evenly spaced amenities, not compressed pills. */
+html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid {
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  gap:18px;min-height:142px;padding:24px;border-radius:18px;
+  border:1px solid #baa17b38;background:linear-gradient(135deg,#fffcf7b3,#fffcf74d);
+  color:#28231f;box-shadow:inset 0 1px 0 #ffffff73,0 5px 16px #28231f05;
+  font-size:15px;line-height:1.45;transition:background .25s,border-color .25s,box-shadow .25s;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div>div {
+  display:grid;place-items:center;width:38px;height:38px;flex:none;
+  border-radius:11px;background:#772b3508;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid img {
+  width:27px;height:27px;max-width:none;margin:0;object-fit:contain;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div>span:not([aria-hidden]) {
+  color:#28231f;font-weight:500;max-width:100%;overflow-wrap:break-word;
+}
+@media(hover:hover) {
+ html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div:hover {
+  border-color:#772b353d;background:linear-gradient(135deg,#fffcf7e6,#fffcf780);
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px #772b350a;
+ }
+}
+@media(max-width:1000px) {
+ html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+ html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div {padding:18px 14px;gap:14px;min-height:146px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+ html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div {transition:none}
+}
