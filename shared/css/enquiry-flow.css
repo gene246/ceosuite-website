@@ -198,3 +198,21 @@ html[data-site="ceosuite"] #guided-enquiry .ef-day {min-height:40px}
 html[data-site="ceosuite"] #guided-enquiry .ef-calendar-head {margin-bottom:14px}
 html[data-site="ceosuite"] #guided-enquiry .ef-calendar-head button {padding:8px 14px}
 html[data-site="ceosuite"] #guided-enquiry .ef-fields .ef-text-button {padding:8px 16px;font-size:.8rem!important}
+
+/* Enquire Now refinements; Work Wise keeps its existing flow. */
+html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html[data-site="ceosuite"] #guided-enquiry .ef-country-group {padding:16px;background:#fffcf780;border:1px solid #baa17b30;border-radius:16px;min-width:0}
+html[data-site="ceosuite"] #guided-enquiry .ef-country-heading {margin:0 0 10px}
+html[data-site="ceosuite"] #guided-enquiry .ef-country-group .ef-choices {grid-template-columns:1fr;gap:6px;margin:0}
+html[data-site="ceosuite"] #guided-enquiry .ef-country-group .ef-choice {min-height:44px;padding:10px 12px;text-align:left;font-size:14px}
+html[data-site="ceosuite"] #guided-enquiry .ef-time-select {max-width:360px;margin:0 auto;text-align:center}
+html[data-site="ceosuite"] #guided-enquiry .ef-time-panel {padding:20px 12px;background:#fffcf7b3;border:1px solid #baa17b45;border-radius:20px}
+html[data-site="ceosuite"] #guided-enquiry .ef-time-controls {display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #baa17b40;border-radius:30px;padding:5px;background:#fffaf2}
+html[data-site="ceosuite"] #guided-enquiry .ef-time-controls select {width:auto;min-width:0;flex:1;min-height:44px;padding:8px 4px;border:0;border-radius:20px;background:transparent;color:#582631;font:500 15px var(--ui);box-shadow:none}
+html[data-site="ceosuite"] #guided-enquiry .ef-time-select .ef-clock-value {font-size:15px;line-height:1.5;margin:14px 0 0}
+html[data-site="ceosuite"] #guided-enquiry .ef-time-presets {display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+html[data-site="ceosuite"] #guided-enquiry.enquiry-flow .ef-time-presets button {padding:8px 12px;min-height:40px;font-size:12px;border-radius:24px}
+html[data-site="ceosuite"][data-page="contact-us"] footer .footer-groups .footer-our-locations-menu>.sub-menu {grid-template-columns:repeat(2,max-content);gap:0 24px;justify-content:start}
+html[data-site="ceosuite"][data-page="contact-us"] footer .footer-our-locations-menu>.sub-menu a {padding-block:5px;min-height:36px}
+@media(max-width:800px) {html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px) {html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {grid-template-columns:1fr;gap:10px}}

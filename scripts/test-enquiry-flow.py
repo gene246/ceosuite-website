@@ -12,8 +12,11 @@ def finish(page):
             control.fill(VALUES.get(control.get_attribute('name'),'Example'))
         if flow.locator('.ef-calendar').count(): flow.locator('.ef-day:not(:disabled)').first.click()
         if flow.locator('.ef-clock').count():
-            flow.locator('.ef-clock-dial').focus()
-            page.keyboard.press('ArrowRight')
+            if flow.locator('.ef-time-select').count():
+                flow.get_by_role('button',name='Morning',exact=True).click()
+            else:
+                flow.locator('.ef-clock-dial').focus()
+                page.keyboard.press('ArrowRight')
         if flow.locator('[data-field=duration] .ef-choice').count():
             flow.locator('[data-field=duration] .ef-choice').filter(has_text='1 Hour').click()
         next_button=flow.locator('.ef-footer .ef-primary')

@@ -1,5 +1,10 @@
 /* CEO SUITE chapter backgrounds. Reuses architectural-glass visibility,
    pointer and scroll scheduling; no canvas, extra loop or interactive overlay. */
+/* Never paint a chapter-sized rectangle inside an inset content wrapper.
+   The wrapper remains transparent; actual cards keep their own surfaces. */
+html[data-site][data-theme] main [data-ambient][data-ambient-contained] > .architectural-backdrop {
+  display:none!important;
+}
 html[data-site="ceosuite"][data-theme="ivory"] main [data-ambient] > .architectural-backdrop {
   display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;
   overflow:clip;border-radius:inherit;opacity:1;transform:none;

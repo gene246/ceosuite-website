@@ -143,10 +143,12 @@ function mount() {
   }
   function choices(f,parent,options) {
     const stateField=f.name==='cityChoice'||(f.name==='location'&&f.fill==='cities');
+    if(stateField&&!wise)parent.classList.add('ef-state-groups');
     const groups=stateField?countryGroups().map(g=>({country:g.country,options:options.filter(o=>g.states.some(s=>s.name===o.value)).sort((a,b)=>a.label.localeCompare(b.label))})).filter(g=>g.options.length):[{options}];
     for(const group of groups) {
-      if(group.country)node('h3',parent,group.country,'ef-country-heading');
-      const grid=node('div',parent,'','ef-choices');grid.setAttribute('role','group');grid.setAttribute('aria-label',group.country||f.label);
+      const groupHost=stateField&&!wise?node('section',parent,'','ef-country-group'):parent;
+      if(group.country)node('h3',groupHost,group.country,'ef-country-heading');
+      const grid=node('div',groupHost,'','ef-choices');grid.setAttribute('role','group');grid.setAttribute('aria-label',group.country||f.label);
       for(const item of group.options) {
         const b=button(grid,item.label,()=>choose(f,item.value),'ef-choice');b.dataset.value=item.value;
         b.setAttribute('aria-pressed',String(val()[f.name]===item.value));b.disabled=!!item.disabled;
@@ -270,6 +272,7 @@ function mount() {
     bar.style.width=index<0?'0%':((index+1)/sequence.length*100)+'%';
     host.dataset.purpose=purpose||'';host.dataset.step=index<0?'purpose':step.review?'review':step.fields.map(f=>f.name).join(',');
     const title=node('h2',body,index<0?'What Can We Help You With?':step.title);title.tabIndex=-1;
+    if(!wise&&step?.review){title.textContent='Enquiry Details';title.classList.add('ef-visually-hidden');}
     if(index<0) {
       const grid=node('div',body,'','ef-purpose-grid');
       for(const [key,schema] of sources) {

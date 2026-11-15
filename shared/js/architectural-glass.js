@@ -29,6 +29,22 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
   document.head.append(sheet);
 }
 const inView=new Set();
+// Decorative chapter backgrounds belong to full-width sections, not centred
+// reading/form containers. Recheck geometry when responsive layouts change.
+const surfaceSections=new Set();
+function syncSurfaceBounds() {
+  const main=document.querySelector('main');
+  if(!main)return;
+  const bounds=main.getBoundingClientRect();
+  for(const section of surfaceSections) {
+    if(!section.isConnected){surfaceSize?.unobserve(section);surfaceSections.delete(section);continue;}
+    const rect=section.getBoundingClientRect();
+    const contained=rect.width>0&&(rect.left>bounds.left+3||rect.right<bounds.right-3);
+    section.toggleAttribute('data-ambient-contained',contained);
+  }
+}
+const surfaceSize=typeof ResizeObserver==='undefined'?null:new ResizeObserver(syncSurfaceBounds);
+window.addEventListener('resize',syncSurfaceBounds,{passive:true});
 const visible=new IntersectionObserver(entries=>{
   for (const entry of entries) {
     entry.target.toggleAttribute('data-glass-in-view',entry.isIntersecting);
@@ -42,6 +58,7 @@ function mount() {
   document.querySelectorAll('.ceo-location-detail-available-services .container-sm > .grid > div').forEach(card=>card.classList.add('service-glass-card'));
   // Decorate the existing opening composition, without moving its content.
   const main=document.querySelector('main');
+  if(main)surfaceSize?.observe(main);
   const heading=main?.querySelector('h1');
   const hero=main?.querySelector(':scope > .concept-hero,:scope > .ceo-office-banner-slider,:scope > .ceo-banner-slider,:scope > .regional-hero,:scope > .wise-common-banner,:scope > .interior-hero') || heading?.closest('.interior-hero,.concept-hero,.regional-hero,.ceo-service-text-and-image,.wise-common-banner,.concept-contact-banner,.ceo-location-banner,.ceo-office-banner-slider,.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider') || main?.firstElementChild;
   if(hero && !hero.matches('.office-atlas') && (hero.querySelector('h1,h2,.display2,.heading3') || hero.matches('.concept-hero'))) hero.setAttribute('data-fluid-hero','');
@@ -84,6 +101,7 @@ function mount() {
       section.toggleAttribute('data-ambient-quiet',quiet);
     } else if(document.documentElement.dataset.theme==='ivory'||(!eligible && !section.matches(sceneSelector)))return;
     // Navigation can restore the original, already decorated main element.
+    if(!surfaceSections.has(section)){surfaceSections.add(section);surfaceSize?.observe(section);}
     visible.observe(section);
     if(section.querySelector(':scope > .architectural-backdrop')) return;
     section.classList.add('architectural-scene');
@@ -92,6 +110,7 @@ function mount() {
     backdrop.innerHTML='<i></i><i></i>';
     section.append(backdrop);
   });
+  syncSurfaceBounds();
   document.querySelectorAll(cardSelector).forEach(card=>{
     if(card.classList.contains('architectural-card')) return;
     card.classList.add('architectural-card');

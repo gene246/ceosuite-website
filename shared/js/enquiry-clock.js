@@ -8,6 +8,7 @@ const minutes=value=>{
 const time=value=>String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
 
 export function mountClock(parent,{label,value,min='00:00',max='23:30',after,emitInitial=true,onChange}) {
+  if(document.documentElement.dataset.site==='ceosuite')return mountTimeSelect(parent,{label,value,min,max,onChange});
   const lower=Math.max(Number.isFinite(minutes(min))?minutes(min):0,after?minutes(after)+30:0);
   const upper=Number.isFinite(minutes(max))?minutes(max):1410;
   const slots=Array.from({length:48},(_,i)=>i*30).filter(n=>n>=lower&&n<=upper);
@@ -47,4 +48,53 @@ export function mountClock(parent,{label,value,min='00:00',max='23:30',after,emi
   });
   if(emitInitial||Number.isFinite(minutes(value)))set(Number.isFinite(minutes(value))?minutes(value):Math.max(lower,540));
   else {selected=Math.max(lower,540);output.textContent='Choose Time';hand.hidden=true;dial.setAttribute('aria-valuenow',selected);dial.setAttribute('aria-valuetext','No preferred time selected');}
+}
+
+// Select-10 by Shadcn Space: adapted to native controls without React dependencies.
+// https://shadcnspace.com/r/select-10.json
+function mountTimeSelect(parent,{label,value,min,max,onChange}) {
+  const slots=Array.from({length:48},(_,i)=>i*30).filter(n=>n>=minutes(min)&&n<=minutes(max));
+  const host=document.createElement('div');host.className='ef-clock ef-time-select';parent.append(host);
+  const panel=document.createElement('div');panel.className='ef-time-panel';host.append(panel);
+  const row=document.createElement('div');row.className='ef-time-controls';panel.append(row);
+  const controls={};
+  for(const [key,items] of [['hour',Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0'))],['minute',['00','30']],['period',['AM','PM']]]) {
+    const select=document.createElement('select');select.setAttribute('aria-label',label+' '+key);controls[key]=select;
+    select.add(new Option(key==='period'?'AM/PM':'--',''));
+    for(const item of items)select.add(new Option(item,item));
+    row.append(select);
+    if(key==='hour'){const colon=document.createElement('span');colon.textContent=':';colon.setAttribute('aria-hidden','true');row.append(colon);}
+    select.addEventListener('change',update);
+  }
+  const output=document.createElement('output');output.className='ef-clock-value';output.setAttribute('aria-live','polite');panel.append(output);
+  const hint=document.createElement('p');hint.className='ef-help';hint.textContent='Office local time · '+min+'–'+max+' · 30-minute intervals';host.append(hint);
+  const presets=document.createElement('div');presets.className='ef-time-presets';host.append(presets);
+  function parts(n){return {hour:String(Math.floor(n/60)%12||12).padStart(2,'0'),minute:String(n%60).padStart(2,'0'),period:n<720?'AM':'PM'};}
+  function update(event){
+    if(event?.target&&Object.values(controls).every(s=>s.value)) {
+      const raw=minutes(controls.hour.value+':'+controls.minute.value+' '+controls.period.value);
+      if(!slots.includes(raw)){
+        const changed=Object.keys(controls).find(key=>controls[key]===event.target);
+        const available=slots.filter(n=>parts(n).period===controls.period.value&&parts(n)[changed]===event.target.value);
+        const nearest=available.reduce((best,n)=>Math.abs(n-raw)<Math.abs(best-raw)?n:best,available[0]);
+        for(const [key,v] of Object.entries(parts(nearest)))controls[key].value=v;
+      }
+    }
+    const selected=Object.fromEntries(Object.entries(controls).map(([k,s])=>[k,s.value]));
+    for(const [key,select] of Object.entries(controls))for(const option of select.options){
+      option.disabled=!!option.value&&!slots.some(n=>{const p=parts(n);const dependencies=key==='period'?[]:key==='hour'?['period']:['hour','period'];return p[key]===option.value&&dependencies.every(k=>!selected[k]||p[k]===selected[k]);});
+    }
+    const complete=Object.values(selected).every(Boolean);
+    const n=complete?minutes(selected.hour+':'+selected.minute+' '+selected.period):NaN;
+    const valid=slots.includes(n);
+    output.textContent=valid?selected.hour+':'+selected.minute+' '+selected.period:'Choose Time';
+    onChange(valid?time(n):'');
+    for(const b of presets.children)b.setAttribute('aria-pressed',String(valid&&Number(b.dataset.time)===n));
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)output.animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
+  }
+  function set(n){for(const [key,v] of Object.entries(parts(n)))controls[key].value=v;update();}
+  for(const [name,n] of [['Morning',540],['Midday',720],['Afternoon',900]])if(slots.includes(n)){
+    const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.time=n;b.addEventListener('click',()=>set(n));presets.append(b);
+  }
+  if(slots.includes(minutes(value)))set(minutes(value));else update();
 }
