@@ -1,0 +1,199 @@
+/* Brand-specific chrome and interactions. Shared enquiry and booking logic stays intact. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const moduleBase = new URL('.',document.currentScript.src);
+  if (root.dataset.site !== 'workwise') return;
+  // This brand arrives directly; stop the inherited luxury intro before WebGL mounts.
+  document.querySelector('.workspace-intro')?.remove();
+  window.dispatchEvent(new Event('workspace:intro-end'));
+  const base = new URL(root.dataset.siteRoot || './', location.href);
+  const local = path => new URL(path, base).href;
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const link = (path, label, className = '') => `<a href="${local(path)}"${className ? ` class="${className}"` : ''}>${label}</a>`;
+  const logo = `<img src="${local('img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg')}" alt="Work Wise by CEO SUITE" width="96" height="58">`;
+  const header = document.querySelector('header') || document.getElementById('ww-header');
+  if (header) {
+    header.outerHTML = `<header class="ww-header"><div class="ww-wrap ww-header-inner">
+      ${link('index.html', logo, 'ww-logo')}
+      <button class="ww-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ww-navigation">☰</button>
+      <nav class="ww-nav" id="ww-navigation" aria-label="Main navigation">
+        <details><summary>Our spaces</summary><div class="ww-nav-panel">${link('spaces.html','Explore all spaces')}${link('coworking.html','Coworking')}${link('private-offices.html','Private offices')}${link('meeting-room.html','Meeting rooms')}${link('virtual-office.html','Virtual offices')}</div></details>
+        <details><summary>Locations</summary><div class="ww-nav-panel">${link('locations.html','Explore Hong Kong')}${link('location/nan-fung-tower.html','Nan Fung Tower')}${link('location/work-wise-hong-kong-2.html','Chinachem Tower')}</div></details>
+        <details><summary>Good to know</summary><div class="ww-nav-panel">${link('why-choose-us.html','Why Work Wise?')}${link('blogs.html','Stories & ideas')}${link('faqs.html','FAQs')}${link('property-owner.html','Partner with us')}</div></details>
+        ${link('get-in-touch.html','Get in touch')}${link('book-a-tour.html','Come take a look <span class="ww-arrow" aria-hidden="true">↗</span>','ww-button')}
+      </nav></div></header>`;
+  }
+  const footer = document.querySelector('footer') || document.getElementById('ww-footer');
+  if (footer) {
+    footer.outerHTML = `<footer class="ww-footer"><div class="ww-wrap">
+      <div class="ww-footer-grid"><div>${link('index.html',logo,'ww-logo')}<p>A little space. A lot of possibility.<br>Flexible workspaces in Hong Kong.</p>${link('../ceosuite/','Part of the CEO SUITE family ↗')}</div>
+      <div><h2>Find your space</h2><nav aria-label="Workspace links">${link('coworking.html','Coworking')}${link('private-offices.html','Private offices')}${link('meeting-room.html','Meeting rooms')}${link('virtual-office.html','Virtual offices')}${link('booking.html','Book a workspace')}</nav></div>
+      <div><h2>Get to know us</h2><nav aria-label="About Work Wise">${link('why-choose-us.html','Why Work Wise?')}${link('locations.html','Our locations')}${link('blogs.html','Stories & ideas')}${link('faqs.html','FAQs')}${link('property-owner.html','Partner with us')}</nav></div>
+      <div><h2>Come say hello</h2><nav aria-label="Contact Work Wise">${link('book-a-tour.html','Book a tour')}${link('get-in-touch.html','Get in touch')}<a href="tel:+85267953268">+852 6795 3268</a><a href="https://www.instagram.com/ceosuite/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/company/ceo-suite" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></div>
+      <div class="ww-footer-bottom"><span>© ${new Date().getFullYear()} Work Wise by CEO SUITE</span><div>${link('privacy-policy.html','Privacy policy')}${link('terms-of-use.html','Terms of use')}</div></div>
+    </div></footer>`;
+  }
+  import(new URL('wordmark.js',moduleBase)).then(({mountWordmark})=>mountWordmark(document.querySelector('.ww-footer')));
+
+  function mountSpaceDirectory() {
+    const source=document.querySelector('.wise-space-listing');
+    if(!source || !window.WW_SPACES)return;
+    const enquiryLinks=[...(source.querySelector('.grid')?.children || [])].map(card=>card.querySelector('a[href*="get-in-touch"]')?.href);
+    const rows=[
+      ['coworking','For your own rhythm','A fresh scene, a proper desk, and a productive day on your terms.',['Freelancers','Remote work','Flexible days'],'coworking.webp'],
+      ['private-offices','Room to make it yours','A furnished office for your team. Close the door and get into your flow.',['Growing teams','Daily focus','Your own base'],'private-office.webp'],
+      ['meeting-room','Good ideas happen together','Bring everyone together for your next pitch, plan, or big conversation.',['Client meetings','Team sessions','Book by the hour'],'meeting-room.webp'],
+      ['virtual-office','Be here. Work anywhere.','A Hong Kong business presence, without a full-time desk.',['Remote businesses','Mail handling','Business address'],'virtual-office.webp']
+    ];
+    const section=document.createElement('section');section.className='ww-directory';
+    section.innerHTML=`<div class="ww-wrap"><div class="ww-directory-heading"><h2>Find your kind<br>of workday.</h2><p>Four ways to work. One less thing to worry about.</p></div><div class="ww-directory-grid">${rows.map(([key,tag,copy,features,photo],index)=>{
+      const data=window.WW_SPACES[key];
+      return `<article class="ww-directory-card"><a class="ww-directory-image" href="${local(key+'.html')}" aria-label="Explore ${escape(data.title)}"><img src="${local('img/blue-white/'+photo)}" alt="${escape(data.title)} at Work Wise" width="1200" height="800" loading="lazy"><span>${tag}</span><b aria-hidden="true">↗</b></a><div class="ww-directory-copy"><h3>${escape(data.title)}</h3><p>${copy}</p><ul>${features.map(feature=>`<li>${feature}</li>`).join('')}</ul><div class="ww-directory-bottom"><p class="ww-directory-price"><small>Starting from</small><strong>${escape(data.prices[0].value)}</strong></p><div class="ww-directory-actions">${link(key+'.html','Explore <span aria-hidden="true">↗</span>','ww-button')}${link(enquiryLinks[index] || 'get-in-touch.html?type=general&space='+key+'#enquiry','Enquire','ww-directory-enquire')}</div></div></div></article>`;
+    }).join('')}</div><p class="ww-directory-note">Rates and availability vary by location and plan. Our team can help you find the right fit.</p></div>`;
+    source.replaceWith(section);
+  }
+  mountSpaceDirectory();
+  window.addEventListener('brand:visit',mountSpaceDirectory);
+  const main = document.querySelector('main');
+  if (main) {
+    main.id ||= 'main';
+    const skip = document.createElement('a');
+    skip.className = 'ww-skip'; skip.href = '#' + main.id; skip.textContent = 'Skip to content';
+    document.body.prepend(skip);
+  }
+  const nav = document.querySelector('.ww-nav');
+  const menuButton = document.querySelector('.ww-menu-toggle');
+  const mobile = matchMedia('(max-width:850px)');
+  function closeDisclosures(except) {
+    nav?.querySelectorAll('details[open]').forEach(detail => { if (detail !== except) detail.open = false; });
+  }
+  function setMenu(open, returnFocus = false) {
+    nav?.toggleAttribute('data-open', open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+    menuButton?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (menuButton) menuButton.textContent = open ? '×' : '☰';
+    if (!open) closeDisclosures();
+    if (returnFocus) menuButton?.focus();
+  }
+  menuButton?.addEventListener('click', () => setMenu(!nav.hasAttribute('data-open')));
+  nav?.querySelectorAll('details').forEach(detail => {
+    detail.addEventListener('toggle', () => { if (detail.open) closeDisclosures(detail); });
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.ww-header')) { closeDisclosures(); setMenu(false); }
+    else if (event.target.closest('.ww-nav a')) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = nav?.querySelector('details[open]');
+    if (open) { open.open = false; open.querySelector('summary').focus(); }
+    else if (nav?.hasAttribute('data-open')) setMenu(false, true);
+  });
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.ww-header')) { closeDisclosures(); setMenu(false); }
+  });
+  mobile.addEventListener('change', () => setMenu(false));
+  function markCurrentPage() {
+    // Seamless navigation copies the recovered page's header class; retain this brand's chrome.
+    const liveHeader = document.querySelector('.ww-nav')?.closest('header');
+    if (liveHeader) liveHeader.className = 'ww-header';
+    const currentMain = document.querySelector('main');
+    if (currentMain && !currentMain.querySelector('h1')) {
+      const heading = currentMain.querySelector('[data-focus-title],.display2,h2,h3,h4,h5');
+      if (heading) { heading.setAttribute('role','heading'); heading.setAttribute('aria-level','1'); }
+    }
+    nav?.querySelectorAll('a').forEach(anchor => {
+      anchor.removeAttribute('aria-current');
+      if (new URL(anchor.href).pathname === location.pathname) anchor.setAttribute('aria-current','page');
+    });
+  }
+  markCurrentPage();
+  window.addEventListener('brand:visit', markCurrentPage);
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  // One photo-led reveal per scene; text remains readable before enhancement.
+  const photoAnimations = new Set();
+  const photoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      photoObserver.unobserve(entry.target);
+      if (motion.matches) return;
+      const animation = entry.target.animate(
+        [{clipPath:'inset(8% 0 8% 0 round 32px)',transform:'scale(.97)'},{clipPath:'inset(0 round 24px)',transform:'scale(1)'}],
+        {duration:750,easing:'cubic-bezier(.2,.7,.2,1)'}
+      );
+      photoAnimations.add(animation);
+      animation.finished.catch(() => {}).finally(() => photoAnimations.delete(animation));
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.ww-location-photo,.ww-community-photo').forEach(photo => photoObserver.observe(photo));
+  const tabs = [...document.querySelectorAll('[data-space-tab]')];
+  const panel = document.querySelector('#ww-space-panel');
+  const descriptions = {
+    coworking: { title:'Your desk. Your kind of day.', copy:'A change of scene, a proper desk, and room to get into your flow. Drop in for an hour or make yourself a regular.', label:'For solo days & fresh starts', perks:['Business-grade Wi-Fi','Coffee included','Flexible booking'], image:'coworking.webp' },
+    'private-offices': { title:'Big ideas need a little room.', copy:'A furnished, lockable space for you and your team. Settle in, close the door, and make it your own.', label:'For teams finding their rhythm', perks:['Move-in ready','Your own space','24/7 access'], image:'private-office.webp' },
+    'meeting-room': { title:'Get everyone on the same page.', copy:'Pitch, plan, or put your heads together. A proper meeting room with the equipment and support to keep things moving.', label:'For your next great conversation', perks:['Book by the hour','Video conferencing','On-site support'], image:'meeting-room.webp' },
+    'virtual-office': { title:'Work anywhere. Be here.', copy:'A Hong Kong business address and a team to handle your mail. A professional presence without a full-time office.', label:'For business beyond four walls', perks:['Business address','Mail handling','Dedicated phone number'], image:'virtual-office.webp' }
+  };
+  let panelAnimation;
+  function selectSpace(tab, focus = false) {
+    const key = tab.dataset.spaceTab;
+    const data = window.WW_SPACES?.[key];
+    const copy = descriptions[key];
+    if (!panel || !data || !copy) return;
+    tabs.forEach(item => { item.setAttribute('aria-selected', String(item === tab)); item.tabIndex = item === tab ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', tab.id);
+    const photo = panel.querySelector('[data-space-image]');
+    photo.src = local('img/blue-white/' + copy.image); photo.alt = data.title + ' at Work Wise';
+    panel.querySelector('[data-space-title]').textContent = copy.title;
+    panel.querySelector('[data-space-copy]').textContent = copy.copy;
+    panel.querySelector('[data-space-label]').textContent = copy.label;
+    panel.querySelector('[data-space-price]').textContent = data.prices[0].value;
+    panel.querySelector('[data-space-perks]').innerHTML = copy.perks.map(perk => `<li>${escape(perk)}</li>`).join('');
+    const cta = panel.querySelector('[data-space-link]'); cta.href = local(key + '.html');
+    cta.setAttribute('aria-label', 'Explore ' + data.title.toLowerCase());
+    const status = document.querySelector('[data-space-status]');
+    if (status) status.textContent = `${data.title}. Starting from ${data.prices[0].value}.`;
+    panelAnimation?.cancel();
+    if (!motion.matches) panelAnimation = panel.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click', () => selectSpace(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== undefined) { event.preventDefault(); selectSpace(tabs[next], true); }
+    });
+  });
+  if (tabs.length) selectSpace(tabs[0]);
+  const playground = document.querySelector('.ww-photo-playground');
+  const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
+  playground?.addEventListener('pointermove', event => {
+    if (motion.matches || !finePointer.matches) return;
+    const rect = playground.getBoundingClientRect();
+    playground.style.setProperty('--tilt-y', ((event.clientX-rect.left)/rect.width-.5)*7 + 'deg');
+    playground.style.setProperty('--tilt-x', -((event.clientY-rect.top)/rect.height-.5)*7 + 'deg');
+  });
+  function resetTilt() { playground?.style.setProperty('--tilt-x','0deg'); playground?.style.setProperty('--tilt-y','0deg'); }
+  playground?.addEventListener('pointerleave', resetTilt);
+  let frame;
+  function paintScroll() {
+    frame = null;
+    if (!playground || motion.matches || document.hidden) return;
+    const rect = playground.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < innerHeight) playground.style.setProperty('--spin',Math.min(scrollY * .09,100) + 'deg');
+  }
+  if (playground) window.addEventListener('scroll', () => { if (!frame && !motion.matches) frame = requestAnimationFrame(paintScroll); },{passive:true});
+  motion.addEventListener('change', () => {
+    resetTilt(); panelAnimation?.cancel();
+    photoAnimations.forEach(animation => animation.cancel());
+    if (frame) cancelAnimationFrame(frame);
+    frame = null;
+    playground?.style.setProperty('--spin','0deg');
+  });
+})();

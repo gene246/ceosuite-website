@@ -1,10 +1,10 @@
 # CEO SUITE and Work Wise
 
-One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/`. The project root opens CEO SUITE. Both sections share brand navigation and assets. The current design draft uses the approved warm ivory and burgundy palette with selective frosted glass. The older concept boards remain in `wireframes/`.
+One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/`. The project root opens CEO SUITE. CEO SUITE uses warm ivory and burgundy with selective frosted glass. Work Wise has a separate bright blue-and-white identity, Albert Sans typography, playful photography and interactive workspace discovery. The brands retain shared booking and enquiry infrastructure. The older concept boards remain in `wireframes/`.
 
 ## Preview
 
-Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). From CEO SUITE, follow **About Us → Our Company → Our Brands**, then select **Learn More** on the Work Wise card. The **CEO Suite Website** link in the Work Wise footer returns to CEO SUITE. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. Fresh builds use the public destinations in `.env.example` when there is no local override.
+Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). From CEO SUITE, follow **About Us → Our Company → Our Brands**, then select **Learn More** on the Work Wise card. The **Part of the CEO SUITE family** link in the Work Wise footer returns to CEO SUITE. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. Fresh builds use the public destinations in `.env.example` when there is no local override.
 
 Alternatively, run `npm run dev` and open [the website on port 8080](http://localhost:8080/). The [reference chooser](http://localhost:8080/mirror/) is available when the local archive has been downloaded. Git includes the recovery manifest and scripts. To recreate missing reference files in a fresh clone, run `npm run recover` and `npm run localize:mirror`.
 
@@ -56,6 +56,10 @@ The crawler uses built-in Node APIs with three concurrent GET requests by defaul
 Scope is English Singapore and Work Wise English Hong Kong on prelive, plus linked public production pages. Previously captured other-language pages are retained. Other staging locales remain source links. Cart, checkout, account, administration, and mutation URLs are excluded. Uncaptured destinations remain absolute source URLs rather than broken localhost paths. A completed crawl does not imply that every upstream resource exists.
 
 ## Validation and export
+
+For the Work Wise redesign, run `python scripts/test-workwise-redesign.py` with the development server on port 8080 (or set `WORKWISE_BASE_URL`). It checks all Work Wise routes at 320, 390, 768 and 1440 pixels, keyboard navigation, workspace selection, guided booking and enquiry reviews, tour prefill, motion preferences and brand isolation. It does not send messages. The brand-specific implementation is in `workwise/css/blue-white.css` and `workwise/js/blue-white.js`; prices remain in `workwise/data/spaces.js`.
+
+`python scripts/test-workwise-motion.py` checks the Work Wise entry/refresh circle animation, skip and reduced-motion cleanup, interactive Kiln footer wordmark, and the unchanged CEO SUITE carousel behaviour. The user-supplied 21st.dev animations are adapted to vanilla JavaScript in `workwise/js/entry.js`, `wordmark.js` and `kiln-geometry.js`. Work Wise bypasses shared glass rendering; CEO SUITE retains it.
 
 With Live Server running on port 5500, `python scripts/compare-design.py live` tests every public page at 320, 390, 768, 1024 and 1440 pixels. Run `python scripts/check-live-links.py` to check local HTTP destinations, including responsive images, fonts, stylesheet dependencies and page fragments. These checks use Python Playwright, Chromium and lxml.
 

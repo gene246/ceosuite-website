@@ -1,6 +1,7 @@
 import {cities} from './office-globe-data.js';
 import {countryGroups} from './location-directory.js';
-import {reflectPhotoGlass} from './photo-glass.js';
+const {reflectPhotoGlass} = document.documentElement.dataset.site === 'ceosuite'
+  ? await import('./photo-glass.js') : {reflectPhotoGlass:()=>{}};
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/office-arc-carousel.css',import.meta.url);document.head.append(sheet);
 export function mountArcCarousel(source,base,initial,home,dense=false) {
  const section=document.createElement('section');section.className=dense?'office-arc office-arc-dense':'office-arc';section.setAttribute('aria-roledescription','carousel');section.setAttribute('aria-label','Office locations');

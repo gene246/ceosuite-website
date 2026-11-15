@@ -25,7 +25,8 @@
     import('./chat-preview.js');
   }
   import('./section-flow.js');
-  import('./photo-glass.js');
+  if (site === 'ceosuite') import('./photo-glass.js');
+  else import('./office-caption-sizing.js');
   const base = new URL(root.dataset.siteRoot || './', location.href);
   let params = new URLSearchParams(location.search);
   let page = location.pathname.split('/').pop();
@@ -167,8 +168,10 @@
   const slugify = value => String(value || '').normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const stop = event => { event.preventDefault(); event.stopImmediatePropagation(); };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  import('./card-glass.js');
-  import('./premium-workspace-cards.js');
+  if (site === 'ceosuite') {
+    import('./card-glass.js');
+    import('./premium-workspace-cards.js');
+  }
   import('./enquiry-flow.js');
   import('./office-comparison.js');
   const atlasSheet=document.createElement('link');atlasSheet.rel='stylesheet';atlasSheet.href=local('../shared/css/atlas-navigation.css');document.head.append(atlasSheet);
@@ -430,7 +433,7 @@
   }
   styleFaqPage();
   setupDisclosures();
-  import('./liquid-accordion.js');
+  if (site === 'ceosuite') import('./liquid-accordion.js');
   window.addEventListener('brand:visit',setupDisclosures);
 
   document.addEventListener('change',event=>{
@@ -541,6 +544,7 @@
   document.addEventListener('DOMContentLoaded',mountInteriorHero,{once:true});
 
   function openWorkspaceIntro() {
+    if (site === 'workwise') return; // Work Wise owns its circle-inversion entrance.
     if (window !== window.top || reducedMotion.matches || root.dataset.page === '404') return;
     const navigation = performance.getEntriesByType('navigation')[0];
     if (navigation?.type === 'back_forward' || navigation?.type === 'prerender') return;
@@ -1842,8 +1846,10 @@
     filterLocations();
     if (!event.detail.restoring) bookingSteps();
   });
-  import('./reference-glass.js');
-  import('./architectural-glass.js');
+  if (site === 'ceosuite') {
+    import('./reference-glass.js');
+    import('./architectural-glass.js');
+  }
   window.addEventListener('popstate', () => {
     params = new URLSearchParams(location.search);
   });

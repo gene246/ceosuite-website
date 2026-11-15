@@ -1,6 +1,7 @@
 // Vanilla-DOM adaptation of yura's supplied 21st.dev carousel-squeeze.
 // Homepage only: four weighted columns plus a repeating tail slat.
-import {reflectPhotoGlass} from './photo-glass.js';
+const {reflectPhotoGlass} = document.documentElement.dataset.site === 'ceosuite'
+  ? await import('./photo-glass.js') : {reflectPhotoGlass:()=>{}};
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/home-office-squeeze.css',import.meta.url);document.head.append(sheet);
 export function mountHomeSqueeze(source,base,entries){
  const section=document.createElement('section');section.className='home-office-squeeze office-squeeze';section.id='office-locations';

@@ -1,0 +1,320 @@
+@font-face{font-family:Wise;src:url('../../shared/fonts/AlbertSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
+/* Work Wise owns its visual language. CEO SUITE never loads this sheet. */
+html[data-site="workwise"][data-theme="wise"]{
+  --blue:#1757ed;--deep-blue:#123b9b;--sky:#e8f2ff;--ink:#172b4d;--paper:#fff;--wash:#f3f7ff;
+  --brand:var(--blue);--brand-dark:var(--deep-blue);--accent:var(--blue);--enquiry-color:var(--blue);
+  --line:#c8d9f2;--section-tint:var(--sky);--section-rule:#b9cee9;--section-muted:#53627a;--muted:#53627a;
+  --section-text:var(--ink);--display:Wise,Arial,sans-serif;--ui:Wise,Arial,sans-serif;
+  --chrome:var(--blue);--chrome-text:#fff;--chrome-muted:#dce9ff;--chrome-accent:#fff;--chrome-rule:#ffffff45;
+  --masthead:#fff;--cream:#fff;--night:var(--deep-blue);--glass-paper:#fff;--glass-night:var(--deep-blue);
+  color-scheme:light;scroll-padding-top:100px;
+}
+html[data-site="workwise"] body{margin:0;background:#fff;color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.55}
+html[data-site="workwise"] *,html[data-site="workwise"] *::before,html[data-site="workwise"] *::after{box-sizing:border-box}
+html[data-site="workwise"] :focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+html[data-site="workwise"] ::selection{background:#bed6ff;color:#123b9b}
+html[data-site="workwise"] img{max-width:100%}
+html[data-site="workwise"] [hidden]{display:none!important}
+html[data-site="workwise"] .workspace-intro{display:none!important}
+html[data-site="workwise"] main :is(.architectural-backdrop,.photo-glass-light,.liquid-card-surface,.section-flow-shape){display:none!important}
+html[data-site="workwise"] main :is(.hero-resting-shimmer,[data-focus-title]){background:none!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;text-shadow:none!important;animation:none!important;color:var(--blue)}
+html[data-site="workwise"] main [data-focus-title] *{background:none!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+html[data-site="workwise"][data-theme="wise"] main [data-fluid-hero]::after{display:none}
+html[data-site="workwise"][data-theme="wise"] main .wise-common-banner[data-fluid-hero]{background:var(--sky);border-radius:0 0 30px 30px}
+html[data-site="workwise"][data-theme="wise"] main .wise-common-banner [data-focus-title],html[data-site="workwise"][data-theme="wise"] main .wise-common-banner [data-focus-title] *{color:var(--blue);font-family:var(--ui);font-weight:700;line-height:1.05;letter-spacing:-.045em}
+html[data-site="workwise"] main .liquid-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid var(--line);border-radius:22px;background:#fff}
+html[data-site="workwise"] main .liquid-card::before,html[data-site="workwise"] main .liquid-card::after{display:none!important}
+/* Recovered catalogue controls use a shadow-root glass renderer. Present their
+   existing accessible labels as ordinary responsive Work Wise buttons. */
+html[data-site="workwise"] main a.liquid-reference-link{display:inline-flex!important;align-items:center;justify-content:center;max-width:100%;width:auto!important;white-space:normal!important;padding:12px 20px!important;background:var(--blue)!important;border:1px solid var(--blue)!important;border-radius:999px!important;color:#fff!important;box-shadow:none!important;text-align:center}
+html[data-site="workwise"] main a.liquid-reference-link>.liquid-reference-host{display:none!important}
+html[data-site="workwise"] main a.liquid-reference-link::after{content:attr(aria-label)!important;display:block!important;position:static!important;background:none!important;font:600 15px/1.35 var(--ui);color:#fff}
+html[data-site="workwise"] main ul.products{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:30px 0!important}
+html[data-site="workwise"] main ul.products::before,html[data-site="workwise"] main ul.products::after{display:none!important}
+html[data-site="workwise"] main ul.products li.product{float:none!important;width:100%!important;min-width:0;margin:0!important;padding:16px!important;border:1px solid var(--line);border-radius:22px;background:#fff}
+html[data-site="workwise"] main ul.products li.product img{border-radius:12px}
+html[data-site="workwise"] main ul.products :is(.price,.woocommerce-Price-amount){color:var(--blue)!important}
+html[data-site="workwise"] main :is(h1,h2,h3,h4,h5,h6){font-family:var(--display);font-weight:650;letter-spacing:-.045em;text-wrap:balance}
+.ww-wrap{width:min(1280px,calc(100% - 96px));margin-inline:auto}
+.ww-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ww-skip{position:fixed;top:-100px;left:20px;z-index:99999;background:#fff;color:var(--blue);padding:12px 20px;border:2px solid var(--blue)}
+.ww-skip:focus{top:15px}
+header.ww-header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid #dce7f8;color:var(--ink)}
+.ww-header-inner{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.ww-logo{display:block;flex:none;width:96px;line-height:0}
+.ww-logo img{width:96px;height:58px;object-fit:contain}
+.ww-nav{display:flex;align-items:center;gap:32px}
+.ww-nav a,.ww-nav summary{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;cursor:pointer}
+.ww-nav>a:not(.ww-button):hover,.ww-nav summary:hover{color:var(--blue)}
+.ww-nav a[aria-current="page"]{color:var(--blue)}
+.ww-nav details{position:relative}
+.ww-nav summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px 0}
+.ww-nav summary::-webkit-details-marker{display:none}
+.ww-nav summary::after{content:'+';font-weight:400;font-size:20px;transition:transform .2s}
+.ww-nav details[open] summary::after{transform:rotate(45deg)}
+.ww-nav-panel{position:absolute;top:calc(100% + 10px);left:-24px;min-width:230px;padding:12px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px #123b9b18}
+.ww-nav-panel a{display:block;padding:10px 14px;border-radius:10px;white-space:nowrap}
+.ww-nav-panel a:hover{background:var(--sky);color:var(--blue)}
+.ww-menu-toggle{display:none;background:white;border:1px solid var(--line);border-radius:50%;width:46px;height:46px;color:var(--blue);font:600 22px var(--ui)}
+html[data-site="workwise"] a.ww-button,html[data-site="workwise"] button.ww-button{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:54px;padding:14px 25px;border:1.5px solid var(--blue);border-radius:999px;background:var(--blue);color:#fff;font:600 17px/1.25 var(--ui);text-decoration:none;cursor:pointer;box-shadow:none;transition:background .2s,transform .25s,box-shadow .25s}
+html[data-site="workwise"] .ww-button:hover{background:var(--deep-blue);border-color:var(--deep-blue);transform:translateY(-3px);box-shadow:0 6px 0 #bed6ff}
+html[data-site="workwise"] .ww-button.ww-button-light{background:#fff;color:var(--blue);border-color:#fff}
+html[data-site="workwise"] .ww-button.ww-button-outline{background:transparent;color:var(--blue)}
+.ww-arrow{display:inline-block;font-size:22px;line-height:1;transition:transform .25s}
+a:hover>.ww-arrow,button:hover>.ww-arrow{transform:translate(3px,-2px)}
+.ww-home a{color:inherit;text-decoration:none}
+.ww-home p{margin:0}
+.ww-hero{position:relative;padding:72px 0 86px;overflow:clip;background:#fff}
+.ww-hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;min-height:565px}
+.ww-hero-copy{position:relative;z-index:2}
+.ww-kicker{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--deep-blue)}
+.ww-kicker::before{content:'';width:8px;height:8px;background:var(--blue);border-radius:50%}
+html[data-site="workwise"] .ww-hero h1{font-size:clamp(66px,6.6vw,100px);line-height:.98;letter-spacing:-.065em;font-weight:750;color:var(--blue);margin:24px 0}
+.ww-hero-copy>p:not(.ww-kicker){max-width:370px;font-size:20px;line-height:1.5;color:#53627a}
+.ww-hero-actions{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.ww-text-link{font-weight:600;text-decoration:underline!important;text-underline-offset:5px;font-size:16px}
+.ww-small-note{display:flex;align-items:center;gap:8px;margin-top:24px!important;font-size:14px!important;color:var(--muted)}
+.ww-photo-playground{position:relative;min-height:540px;isolation:isolate;--tilt-x:0deg;--tilt-y:0deg}
+.ww-photo-playground::before{content:'';position:absolute;width:88%;height:90%;top:0;right:-4%;border-radius:50% 50% 44% 56%;background:var(--sky);transform:rotate(-12deg);z-index:-1}
+.ww-photo-main{position:absolute;top:46px;left:2%;width:89%;height:380px;margin:0;border:8px solid #fff;border-radius:120px 28px 28px 28px;overflow:hidden;box-shadow:0 16px 40px #123b9b13;transform:perspective(1000px) rotate(-5deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform .3s ease-out}
+.ww-photo-main img,.ww-photo-small img{display:block;width:100%;height:100%;object-fit:cover}
+.ww-photo-main figcaption{position:absolute;bottom:16px;left:16px;background:#fff;padding:9px 16px;border-radius:30px;color:var(--blue);font-size:14px;font-weight:650}
+.ww-photo-small{position:absolute;width:43%;height:210px;right:-2%;bottom:4px;margin:0;border:7px solid #fff;border-radius:24px;overflow:hidden;transform:rotate(8deg);box-shadow:0 12px 24px #123b9b16}
+.ww-sticker{position:absolute;top:2px;right:-5px;width:132px;height:132px;display:grid;place-content:center;text-align:center;background:var(--blue);color:#fff;border-radius:50%;font-size:17px;line-height:1.1;transform:rotate(12deg);border:3px dashed #ffffff70;outline:7px solid var(--blue);z-index:2}
+.ww-sticker strong{font-size:35px;letter-spacing:-2px;font-weight:750}
+.ww-doodle{position:absolute;left:9%;bottom:26px;color:var(--blue);transform:rotate(-9deg);font-size:19px;font-weight:600;line-height:1.1}
+.ww-doodle svg{display:block;width:92px;height:62px;fill:none;stroke:currentColor;stroke-width:2;overflow:visible;margin:0 0 6px 30px}
+.ww-asterisk{position:absolute;left:-26px;top:12px;color:var(--blue);font-size:100px;line-height:1;transform:rotate(var(--spin,0deg));font-weight:500;pointer-events:none}
+.ww-ribbon{background:var(--blue);color:#fff;overflow:hidden;padding:23px 0}
+.ww-ribbon-track{display:flex;justify-content:space-around;align-items:center;gap:25px;width:min(1400px,100%);margin:auto;font-size:21px;font-weight:550;white-space:nowrap}
+.ww-ribbon-track b{font-size:34px;font-weight:400;line-height:1}
+.ww-section{padding:100px 0}
+.ww-section-heading{display:flex;justify-content:space-between;gap:35px;align-items:end;margin-bottom:38px}
+html[data-site="workwise"] .ww-home h2{font-size:clamp(38px,4.4vw,64px);line-height:1.03;color:var(--blue);letter-spacing:-.055em;margin:0;font-weight:700}
+.ww-section-heading>p{max-width:330px;color:var(--muted);font-size:18px}
+.ww-tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.ww-tabs button{border:1.5px solid var(--line);border-radius:100px;background:#fff;color:var(--deep-blue);padding:13px 24px;font:600 17px var(--ui);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.ww-tabs button:hover{background:var(--sky);transform:translateY(-2px)}
+.ww-tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ww-space-panel{display:grid;grid-template-columns:1.1fr 1fr;min-height:430px;background:var(--sky);border-radius:30px;overflow:hidden}
+.ww-space-photo{position:relative;min-height:430px;overflow:hidden}
+.ww-space-photo>img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ww-photo-label{position:absolute;bottom:24px;left:24px;color:var(--deep-blue);background:#fff;padding:9px 16px;border-radius:30px;font-size:14px;font-weight:600}
+.ww-space-copy{padding:46px;display:flex;flex-direction:column;align-items:start;justify-content:center}
+html[data-site="workwise"] .ww-space-copy h3{font-size:38px;line-height:1.1;color:var(--blue);font-weight:650;margin:0 0 16px}
+.ww-space-copy>p{color:var(--muted);max-width:390px}
+.ww-perks{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0;padding:0;color:var(--deep-blue);font-size:14px}
+.ww-perks li::before{content:'✓';margin-right:6px}
+.ww-space-bottom{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:12px}
+.ww-price{font-size:13px;color:var(--muted)}
+.ww-price strong{display:block;font-size:25px;color:var(--blue);letter-spacing:-1px;line-height:1.2}
+.ww-price-note{font-size:13px!important;color:var(--muted);margin-top:16px!important}
+.ww-good-day{background:var(--sky);position:relative;overflow:hidden}
+.ww-good-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:center}
+.ww-good-intro p{font-size:19px;color:var(--muted);margin-top:24px;max-width:350px}
+.ww-benefits{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
+.ww-benefit-icon{width:52px;height:52px;border:1.5px solid var(--blue);color:var(--blue);border-radius:16px;display:grid;place-items:center;margin-bottom:14px;font-size:27px;transform:rotate(-6deg)}
+html[data-site="workwise"] .ww-benefits h3{font-size:23px;color:var(--blue);margin:0 0 7px;letter-spacing:-.03em;font-weight:650}
+.ww-benefits p{font-size:16px;color:var(--muted);max-width:245px}
+.ww-locations{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ww-location{position:relative}
+.ww-location-photo{display:block;position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1.55;background:var(--sky)}
+.ww-location-photo>img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ww-location:hover .ww-location-photo>img{transform:scale(1.045)}
+.ww-location-photo>.ww-arrow{position:absolute;right:20px;bottom:20px;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center}
+.ww-location-meta{display:flex;align-items:start;justify-content:space-between;gap:20px;padding:23px 0}
+html[data-site="workwise"] .ww-location h3{font-size:27px;font-weight:650;color:var(--blue);margin:0 0 7px}
+.ww-location-meta p{font-size:15px;color:var(--muted)}
+.ww-location-tag{font-size:13px;white-space:nowrap;border:1px solid var(--line);padding:6px 12px;border-radius:30px;color:var(--deep-blue)}
+.ww-community{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;background:var(--blue);overflow:hidden;color:#fff}
+.ww-community-photo{min-height:430px}
+.ww-community-photo img{width:100%;height:100%;object-fit:cover}
+.ww-community-copy{padding:56px;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:25px}
+html[data-site="workwise"] .ww-community h2{color:#fff;font-size:52px}
+.ww-community-copy p{color:#e1ecff;max-width:340px;font-size:18px}
+.ww-faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.ww-faq-intro p{color:var(--muted);margin-top:24px;max-width:310px}
+.ww-faqs details{border-bottom:1px solid var(--line)}
+.ww-faqs summary{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:21px;color:var(--deep-blue);font-weight:600;list-style:none;cursor:pointer;padding:23px 0}
+.ww-faqs summary::-webkit-details-marker{display:none}
+.ww-faqs summary::after{content:'+';font-size:30px;line-height:1;font-weight:400;transition:transform .25s}
+.ww-faqs details[open] summary::after{transform:rotate(45deg)}
+.ww-faqs details p{padding:0 35px 24px 0;color:var(--muted);line-height:1.7}
+.ww-faqs a{text-decoration:underline;text-underline-offset:4px}
+.ww-final{text-align:center;background:var(--sky);padding:78px 24px;border-radius:50% 50% 0 0 / 35px 35px 0 0}
+.ww-final p{color:var(--muted);font-size:19px;margin:20px auto 28px}
+.ww-final .ww-button{margin:0 6px 10px}
+footer.ww-footer{padding:65px 0 24px;background:var(--blue);color:#fff}
+.ww-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:45px}
+.ww-footer .ww-logo{width:110px;filter:brightness(0) invert(1)}
+.ww-footer .ww-logo img{width:110px;height:66px}
+.ww-footer p{font-size:15px;max-width:240px;color:#e2ecff;margin:20px 0}
+.ww-footer h2{font:600 17px var(--ui);margin:8px 0 18px;color:#fff}
+.ww-footer a{color:#fff;text-decoration:none;font-size:15px}
+.ww-footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.ww-footer nav{display:flex;flex-direction:column;align-items:start;gap:10px}
+.ww-footer-bottom{display:flex;justify-content:space-between;gap:25px;padding-top:25px;margin-top:50px;border-top:1px solid #ffffff40;font-size:13px;color:#e2ecff}
+.ww-footer-bottom div{display:flex;gap:22px;flex-wrap:wrap}
+.ww-footer-bottom a{font-size:13px}
+/* Give the existing service, directory and enquiry templates the same identity. */
+html[data-site="workwise"][data-theme="wise"] main:not(.ww-home){background:#fff}
+html[data-site="workwise"] main:not(.ww-home) :is(h1,h2,h3,h4,h5,h6){font-weight:650}
+html[data-site="workwise"] main:not(.ww-home) :is(.bg-turquoise,.bg-blue,.bg-navy){background-color:var(--blue)}
+html[data-site="workwise"] main:not(.ww-home) :is(.bg-pale-grey,.bg-white-smoke,.bg-ghost-white1,.bg-beige){background:var(--sky)}
+html[data-site="workwise"] main:not(.ww-home) :is(.text-turquoise,.text-blue){color:var(--blue)}
+html[data-site="workwise"] main:not(.ww-home) :is(.bg-blue,.bg-navy,.bg-turquoise)>:is(h1,h2,h3,h4,p){color:#fff}
+html[data-site="workwise"] main:not(.ww-home) :is(a,button).bg-turquoise{border-radius:999px;background:var(--blue);color:white;border:1px solid var(--blue);box-shadow:none}
+html[data-site="workwise"] main:not(.ww-home) :is(.bg-blue,.bg-turquoise) :is(a,button).bg-turquoise{background:#fff;color:var(--blue);border-color:#fff}
+html[data-site="workwise"] main:not(.ww-home) :is(.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider){border-radius:0 0 36px 36px;overflow:hidden;background:var(--sky);color:var(--ink)}
+html[data-site="workwise"] main:not(.ww-home) :is(.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider) :is(h1,h2,h3,.heading1,.heading2){color:var(--blue)}
+html[data-site="workwise"] main:not(.ww-home) :is(.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider) :is(p,.text-white){color:var(--ink)}
+html[data-site="workwise"] main:not(.ww-home) .interior-hero{background:var(--sky);border-radius:0 0 30px 30px;color:var(--blue)}
+html[data-site="workwise"] main:not(.ww-home) .interior-hero h1{color:var(--blue)}
+html[data-site="workwise"] main:not(.ww-home) .interior-hero::after{display:none}
+html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature){background:var(--sky);min-height:300px;grid-template-columns:1fr 1fr}
+html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature)::before{display:none}
+html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature)>h1{color:var(--blue);width:100%;font-weight:700;text-shadow:none;padding:40px 48px}
+html[data-site="workwise"][data-theme="wise"] main .interior-hero>h1::before{display:none}
+html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature)>img{position:absolute;left:auto;right:32px;top:24px;width:43%;height:calc(100% - 48px);border-radius:22px;opacity:1}
+html[data-site="workwise"] :is(.workspace-whatsapp,.workspace-call){background:var(--blue)!important;border-color:#fff!important;color:white!important;box-shadow:0 4px 15px #123b9b25!important}
+html[data-site="workwise"] .workspace-whatsapp img{filter:brightness(0) invert(1)}
+html[data-site="workwise"] main:not(.ww-home) .wise-ready-to-work{background:var(--blue);color:#fff}
+html[data-site="workwise"] main:not(.ww-home) .wise-ready-to-work :is(h2,h3,h4,p){color:#fff}
+html[data-site="workwise"] main:not(.ww-home) .wise-common-banner .bg-blue{background:var(--sky)}
+html[data-site="workwise"][data-theme="wise"] .enquiry-flow{--ef-accent:var(--blue);--ef-tint:#e8f2ff;--enquiry-color:var(--blue)}
+html[data-site="workwise"][data-theme="wise"] .enquiry-flow h2{font-family:var(--ui);font-weight:650;color:var(--blue)}
+html[data-site="workwise"] main:not(.ww-home) :is(.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider) :is(h1,h2,h3,h4,h5,h6){color:var(--blue)}
+html[data-site="workwise"] main:not(.ww-home) :is(.workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider) .btn{border-radius:999px;border-color:var(--blue);color:var(--blue)}
+html[data-site="workwise"] .ww-home .ww-section{content-visibility:auto;contain-intrinsic-size:auto 650px}
+@media(prefers-reduced-motion:no-preference){
+  .ww-hero-copy{animation:ww-arrive .8s cubic-bezier(.2,.7,.2,1) both}
+  .ww-photo-playground{animation:ww-photo-arrive 1s .12s cubic-bezier(.2,.7,.2,1) both}
+  .ww-nav details[open] .ww-nav-panel{animation:ww-arrive .2s ease both}
+  .ww-faqs details[open] p{animation:ww-arrive .25s ease both}
+  .ww-location-photo>.ww-arrow{transition:transform .3s}
+  .ww-location:hover .ww-arrow{transform:rotate(45deg)}
+  @keyframes ww-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ww-photo-arrive{from{opacity:0;transform:translateY(25px) rotate(4deg) scale(.96)}to{opacity:1;transform:none}}
+}
+@media(min-width:1700px){.ww-hero-grid{min-height:620px}}
+@media(max-width:1100px){
+  .ww-wrap{width:calc(100% - 64px)}.ww-nav{gap:19px}.ww-nav a,.ww-nav summary{font-size:15px}.ww-nav .ww-button{padding:12px 20px;font-size:15px}
+  .ww-hero{padding:55px 0 70px}.ww-hero-grid{gap:24px;min-height:500px}.ww-photo-playground{min-height:470px}.ww-photo-main{height:340px}.ww-photo-small{height:175px}.ww-sticker{width:110px;height:110px;right:-4px;font-size:14px}.ww-sticker strong{font-size:30px}.ww-doodle{left:3%;bottom:10px}
+  .ww-space-copy{padding:32px}.ww-good-grid,.ww-faq-grid{gap:50px}.ww-community-copy{padding:36px}.ww-footer-grid{gap:25px}
+}
+@media(max-width:850px){
+  html[data-site="workwise"] main ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ww-wrap{width:calc(100% - 40px)}.ww-header-inner{min-height:76px}.ww-logo,.ww-logo img{width:80px}.ww-logo img{height:50px}.ww-menu-toggle{display:block}
+  .ww-nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;background:white;padding:18px 24px 28px;border-bottom:1px solid var(--line);align-items:stretch;gap:6px;box-shadow:0 15px 25px #123b9b12}
+  .ww-nav[data-open]{display:flex;flex-direction:column}.ww-nav>a:not(.ww-button){padding:12px 0}.ww-nav .ww-button{margin-top:12px}.ww-nav-panel{position:static;box-shadow:none;border:0;border-radius:12px;background:var(--sky);margin:0 0 10px;padding:8px;min-width:0}.ww-nav a,.ww-nav summary{font-size:17px}.ww-nav summary{justify-content:space-between}
+  .ww-hero-grid{grid-template-columns:1fr;gap:24px}.ww-hero{padding:40px 0 55px}.ww-hero-copy>p:not(.ww-kicker){max-width:440px}html[data-site="workwise"] .ww-hero h1{font-size:clamp(62px,11vw,86px);max-width:620px}.ww-photo-playground{width:min(550px,96%);margin:auto;min-height:480px}.ww-photo-main{height:340px}.ww-photo-small{height:190px;right:0}.ww-sticker{right:0}.ww-asterisk{left:-8px}
+  .ww-ribbon-track{font-size:17px;gap:18px;flex-wrap:wrap;padding:0 20px;white-space:normal}.ww-ribbon-track b:nth-of-type(2){display:none}.ww-ribbon-track span{white-space:nowrap}
+  .ww-section{padding:68px 0}.ww-section-heading{align-items:start}.ww-section-heading>p{max-width:230px;font-size:16px}.ww-space-panel{grid-template-columns:1fr}.ww-space-photo{min-height:330px}.ww-space-copy{padding:32px}.ww-space-copy>p{max-width:none}.ww-good-grid{grid-template-columns:1fr;gap:35px}.ww-good-intro p{max-width:500px}.ww-benefits{gap:30px}.ww-community h2{font-size:42px!important}.ww-community-copy{padding:30px}.ww-community-photo{min-height:390px}.ww-faq-grid{grid-template-columns:1fr;gap:25px}.ww-faq-intro p{max-width:500px}.ww-location-meta{display:block}.ww-location-tag{display:inline-block;margin-top:14px}
+  .ww-footer-grid{grid-template-columns:1fr 1fr;gap:32px}.ww-footer-bottom{flex-direction:column;gap:12px}.ww-footer{padding-bottom:90px!important}
+}
+@media(max-width:500px){
+  html[data-site="workwise"] main ul.products{grid-template-columns:1fr}
+  html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature){grid-template-columns:1fr;min-height:0;padding:28px 20px;gap:24px}
+  html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature)>h1{padding:0;font-size:36px}
+  html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature)>img{position:static;width:100%;height:170px}
+  .ww-hero{padding-top:32px}.ww-kicker{font-size:13px}html[data-site="workwise"] .ww-hero h1{font-size:clamp(43px,13.8vw,56px);line-height:1.02;margin:22px 0}.ww-hero-copy>p:not(.ww-kicker){font-size:18px;max-width:310px}.ww-hero-actions{gap:16px}.ww-hero-actions .ww-button{padding:14px 18px;font-size:15px;gap:14px}.ww-text-link{font-size:14px}.ww-photo-playground{min-height:365px;margin-top:10px}.ww-photo-main{top:34px;height:255px;border-width:5px;border-top-left-radius:75px;width:94%;left:0}.ww-photo-small{height:140px;width:43%;bottom:0;border-width:5px}.ww-sticker{width:90px;height:90px;font-size:12px;top:7px;right:3px;outline-width:4px}.ww-sticker strong{font-size:26px}.ww-asterisk{font-size:72px;top:0}.ww-doodle{font-size:16px;left:7%;bottom:12px}.ww-doodle svg{width:65px;height:40px}.ww-small-note{font-size:13px!important}
+  .ww-ribbon{padding:21px 0}.ww-ribbon-track{font-size:14px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px 15px;text-align:center}.ww-ribbon-track b:nth-of-type(2){display:none}.ww-ribbon-track b{font-size:24px}
+  .ww-section-heading{display:block}.ww-section-heading>p{max-width:300px;margin-top:20px}html[data-site="workwise"] .ww-home h2{font-size:43px}.ww-tabs{gap:8px}.ww-tabs button{font-size:14px;padding:11px 15px}.ww-space-panel{border-radius:22px}.ww-space-photo{min-height:235px}.ww-space-copy{padding:26px}.ww-space-copy h3{font-size:30px!important}.ww-space-bottom{gap:18px}.ww-space-bottom .ww-button{font-size:15px;padding:12px 19px}.ww-perks{font-size:13px;gap:8px 12px}.ww-benefits{column-gap:22px}.ww-benefits h3{font-size:21px!important}.ww-benefits p{font-size:15px}.ww-locations{grid-template-columns:1fr;gap:12px}.ww-location-meta{display:flex;gap:10px}.ww-location h3{font-size:24px!important}.ww-location-tag{font-size:11px;margin-top:0;padding:6px 9px}.ww-location-meta p{font-size:13px}.ww-community{grid-template-columns:1fr;border-radius:24px}.ww-community-photo{min-height:0;height:270px}.ww-community-copy{padding:32px}.ww-community-copy h2{font-size:43px!important}.ww-faqs summary{font-size:19px}.ww-final{padding:65px 22px}.ww-final .ww-button{font-size:16px}.ww-footer-grid{gap:30px 20px}.ww-footer-grid>div:first-child{grid-column:1/-1}.ww-footer p{max-width:290px}.ww-footer-bottom div{gap:15px}.ww-footer-bottom{margin-top:35px}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-site="workwise"]{scroll-behavior:auto!important}
+  html[data-site="workwise"] *,html[data-site="workwise"] *::before,html[data-site="workwise"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Expressive Work Wise surfaces: solid ink, hard edges and graphic motion. */
+html[data-site="workwise"][data-theme="wise"]{--glass-paper:#fff;--glass-night:#123b9b;--glass-light:linear-gradient(#fff,#fff);--glass-smoke:linear-gradient(#1757ed,#1757ed);--glass-rim:none;--glass-dark-rim:none;--glass-shadow:none;--glass-blur:none}
+html[data-site="workwise"] :is(.arc-caption,.squeeze-caption,.atlas-tooltip,.atlas-building-popup,.office-tour-controls){background:#fff!important;color:var(--blue)!important;border:1px solid var(--blue);box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-site="workwise"] :is(.arc-caption,.squeeze-caption,.atlas-tooltip,.atlas-building-popup) :is(h3,h4,p,span){color:var(--blue)!important}
+html[data-site="workwise"] :is(.arc-controls,.oc-controls) button{background:var(--blue);color:white;box-shadow:none;border:1px solid var(--blue)}
+html[data-site="workwise"] .enquiry-flow :is(.ef-purpose,.ef-choice,.ef-button){box-shadow:none;background:#fff;border-color:var(--line)}
+html[data-site="workwise"] .enquiry-flow :is(.ef-purpose:hover,.ef-choice:hover){background:var(--sky)}
+html[data-site="workwise"] .enquiry-flow :is(.ef-primary,.ef-choice[aria-pressed="true"]){background:var(--blue);color:#fff;border-color:var(--blue)}
+html[data-site="workwise"] main :is(.workspace-price,.price-reels){color:inherit!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;background:none!important}
+html[data-site="workwise"] main :is(.glass-button-wrap,.glass-button){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--blue);box-shadow:none}
+html[data-site="workwise"] main :is(.accordion-glass,.accordion-pool,.accordion-water,.glass-button-shadow){display:none!important}
+html[data-site="workwise"] main .faq-question{border-bottom:1px solid var(--line);background:#fff;color:var(--blue);border-radius:0;box-shadow:none}
+html[data-site="workwise"] main .faq-question:is(:hover,[aria-expanded="true"]){background:var(--sky)}
+html[data-site="workwise"] main .disclosure-button{background:var(--blue);color:#fff;border-radius:50%;border:0;box-shadow:none}
+html[data-site="workwise"] .ww-button:hover{box-shadow:4px 4px 0 var(--deep-blue);transform:translate(-2px,-2px)}
+html[data-site="workwise"] .ww-button:active{box-shadow:none;transform:translate(0,0)}
+html[data-site="workwise"] .ww-home .ww-hero h1{font-weight:800}
+.ww-hero .ww-sticker{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ww-photo-playground:hover .ww-sticker{transform:rotate(-8deg)}
+
+.ww-directory{padding:85px 0 95px;background:#fff}
+.ww-directory-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:44px}
+html[data-site="workwise"] main .ww-directory-heading h2{font-size:clamp(42px,5vw,72px);line-height:1;letter-spacing:-.055em;color:var(--blue);font-weight:750;margin:0}
+.ww-directory-heading>p{font-size:20px;max-width:260px;color:var(--muted);margin:0}
+.ww-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.ww-directory-card{min-width:0;overflow:hidden;border:2px solid var(--blue);border-radius:24px;background:#fff;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+.ww-directory-card:hover{box-shadow:7px 7px 0 #d3e3ff;transform:translateY(-4px)}
+.ww-directory-image{display:block;position:relative;height:280px;overflow:hidden;border-bottom:2px solid var(--blue);color:var(--blue)}
+.ww-directory-image>img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ww-directory-card:hover .ww-directory-image>img{transform:scale(1.05)}
+.ww-directory-image>span{position:absolute;left:20px;top:20px;border:1px solid var(--blue);padding:7px 14px;border-radius:50px;background:#fff;font-size:14px;font-weight:600;color:var(--blue)}
+.ww-directory-image>b{position:absolute;right:18px;bottom:18px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:#fff;font-size:26px;font-weight:500;transition:transform .3s}
+.ww-directory-card:hover .ww-directory-image>b{transform:rotate(45deg)}
+.ww-directory-copy{display:flex;flex-direction:column;flex:1;padding:28px}
+html[data-site="workwise"] main .ww-directory-copy h3{font-size:34px;line-height:1.1;color:var(--blue);font-weight:750;margin:0 0 12px}
+.ww-directory-copy>p{color:var(--muted);font-size:18px;line-height:1.5;max-width:440px;margin:0}
+.ww-directory-copy>ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:22px 0 28px;font-size:13px;font-weight:600;color:var(--deep-blue)}
+.ww-directory-copy>ul>li{padding:6px 11px;border-radius:6px;background:var(--sky)}
+.ww-directory-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ww-directory-price{margin:0!important;color:var(--blue)!important}
+.ww-directory-price small{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.ww-directory-price strong{font-size:27px;font-weight:750;letter-spacing:-1px;color:var(--blue);white-space:nowrap}
+.ww-directory-actions{display:flex;gap:18px;align-items:center}
+html[data-site="workwise"] .ww-directory-actions .ww-button{min-height:46px;padding:12px 19px;font-size:15px;gap:16px}
+.ww-directory-enquire{font-size:15px;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.ww-directory-note{font-size:14px;color:var(--muted);margin:28px 0 0}
+
+/* Inversion circle: matching foreground and clip geometry supplied by entry.js. */
+.ww-intro{position:fixed;inset:0;z-index:2147483647;isolation:isolate;background:#fff;color:#1757ed;overflow:hidden;touch-action:none;font-family:Wise,Arial,sans-serif;will-change:transform}
+.ww-intro-ball{position:absolute;top:50%;left:50%;width:0;height:0;background:#1757ed;border-radius:50%;will-change:transform,width,height}
+.ww-intro-layer{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;pointer-events:none}
+.ww-intro-layer .ww-intro-brand{font-size:clamp(64px,13vw,190px);font-weight:850;letter-spacing:-.075em;line-height:.95;margin:0 0 32px;color:inherit}
+.ww-intro-layer>p:last-child{font-size:clamp(20px,3vw,36px);font-weight:500;line-height:1.2;margin:0;color:inherit}
+.ww-intro-inverse{color:white;clip-path:circle(0 at 50% 100%);will-change:clip-path}
+.ww-intro-skip{position:absolute;z-index:3;right:32px;bottom:30px;padding:12px 20px;min-height:46px;border:1px solid #1757ed;border-radius:999px;background:#fff;color:#1757ed;cursor:pointer;font:600 16px var(--ui,Arial,sans-serif);display:flex;gap:25px;align-items:center}
+.ww-intro-covered .ww-intro-skip{border-color:#fff}
+html[data-site="workwise"] .ww-intro-skip:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+html[data-wise-intro] .ww-hero-copy,html[data-wise-intro] .ww-photo-playground{animation-play-state:paused}
+
+/* Kiln's geometric wordmark, re-inked in Work Wise blue and white. */
+footer.ww-footer.ww-kiln{position:relative;isolation:isolate;overflow:hidden;background:#123b9b;padding:48px 0 24px;color:#fff}
+.ww-kiln-tile{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:#1757ed}
+.ww-kiln-top{display:flex;align-items:start;justify-content:space-between;gap:30px;padding-bottom:80px}
+.ww-kiln .ww-kiln-top h2{font:750 clamp(40px,5.5vw,78px)/.97 var(--ui);letter-spacing:-.055em;margin:0;text-transform:uppercase;max-width:700px;color:#fff}
+.ww-kiln-controls{display:flex;gap:16px;align-items:start}
+.ww-kiln-controls button{cursor:pointer;font:600 15px var(--ui);color:#fff;border:1px solid #ffffffa0;background:transparent;border-radius:999px;min-height:48px;padding:12px 18px;transition:background .2s,transform .2s}
+.ww-kiln-controls .ww-to-top{border:0;background:white;color:var(--blue);width:64px;height:90px;min-height:90px;padding:0;border-radius:12px;font:400 56px/1 var(--ui)}
+.ww-kiln-controls button:hover{background:#fff;color:var(--blue);transform:translateY(-3px)}
+.ww-kiln-controls .ww-to-top:hover{border-radius:999px}
+.ww-kiln :focus-visible{outline:3px solid #fff!important;outline-offset:5px}
+.ww-kiln .ww-footer-grid{gap:30px;border-top:1px solid #ffffff50;padding-top:30px}
+.ww-kiln .ww-footer-grid a{display:inline-block;transition:transform .2s}
+.ww-kiln .ww-footer-grid a:hover{transform:translateX(4px)}
+.ww-kiln .ww-wordmark-hint{max-width:none;font-size:13px;color:#fff;text-align:right;margin:40px 0 16px}
+.ww-kiln-word{display:block;width:100%;height:auto;overflow:visible;fill:#fff;touch-action:pan-y}
+.ww-kiln-letter{transform:translateY(115%);transform-box:fill-box;transition:transform .85s cubic-bezier(.16,.9,.18,1);transition-delay:var(--letter-delay)}
+.ww-kiln-shown .ww-kiln-letter{transform:none}
+.ww-kiln-letter path{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
+.ww-kiln-letter[role="button"]:focus-visible{outline:none!important;fill:#b8d7ff}
+.ww-kiln .ww-footer-bottom{border:1px solid #ffffff8a;padding:15px 20px;margin-top:32px;border-radius:16px;color:#fff}
+@media(max-width:1000px){
+  .ww-directory-image{height:230px}.ww-directory-copy{padding:24px}.ww-directory-copy>p{font-size:16px}.ww-directory-bottom{align-items:start;flex-direction:column;gap:20px}.ww-directory-actions{width:100%;justify-content:space-between}
+}
+@media(max-width:700px){
+  .ww-directory{padding:55px 0}.ww-directory-heading{display:block}.ww-directory-heading>p{max-width:320px;margin-top:20px;font-size:18px}.ww-directory-grid{grid-template-columns:1fr;gap:28px}.ww-directory-image{height:250px}.ww-directory-bottom{flex-direction:row;align-items:center}.ww-directory-actions{width:auto}.ww-directory-copy{padding:24px}
+  .ww-kiln-top{padding-bottom:50px;flex-direction:column}.ww-kiln .ww-kiln-top h2{font-size:50px}.ww-kiln-controls{width:100%;justify-content:space-between;align-items:center}.ww-kiln-controls .ww-to-top{width:48px;height:64px;min-height:64px;font-size:40px}.ww-kiln .ww-wordmark-hint{font-size:12px;text-align:left;margin-top:30px}.ww-kiln .ww-footer-bottom{padding:16px;margin-top:25px}.ww-intro-skip{right:20px;bottom:24px}
+}
+@media(max-width:400px){
+  .ww-directory-copy{padding:20px}.ww-directory-image{height:225px}.ww-directory-image>span{left:14px;top:14px;font-size:12px}.ww-directory-price strong{font-size:23px}.ww-directory-actions{width:100%}html[data-site="workwise"] main .ww-directory-copy h3{font-size:30px}.ww-directory-copy>ul{gap:6px}.ww-directory-copy>ul>li{font-size:12px;padding:5px 8px}.ww-kiln .ww-kiln-top h2{font-size:43px}
+}
+@media(prefers-reduced-motion:reduce){.ww-intro{display:none}.ww-kiln-letter{transform:none;transition:none}}
+@media print{.ww-intro{display:none!important}}
