@@ -263,3 +263,16 @@ html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-
 html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-time-flexible {border:1px dashed #927b65;box-shadow:none;background:transparent;backdrop-filter:none}
 html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-time-flexible[aria-pressed="true"] {background:#fffcf7;color:#772b35;border:1px solid #772b35;box-shadow:inset 0 0 0 1px #772b35}
 html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-day[aria-current="date"] {border:1px solid #772b35;box-shadow:inset 0 0 0 1px #772b3526}
+
+/* Portrait tablets need a full-width calendar, not two phone-sized columns. */
+@media(max-width:900px) {
+ html[data-site="ceosuite"] #guided-enquiry .ef-layout-schedule {grid-template-columns:minmax(0,1fr);width:100%;max-width:640px;margin-inline:auto;gap:28px}
+ html[data-site="ceosuite"] #guided-enquiry .ef-layout-schedule .ef-time-select {max-width:none}
+ html[data-site="ceosuite"] #guided-enquiry .ef-schedule-summary {flex-wrap:wrap;gap:12px}
+ html[data-site="ceosuite"] #guided-enquiry .ef-schedule-badges {gap:6px}
+}
+@media(max-width:1100px) {
+ html[data-site="ceosuite"]:has(main.has-enquiry-flow) :is(.workspace-call,.workspace-whatsapp,.workspace-chat) {position:relative!important;inset:auto!important;display:inline-flex!important;vertical-align:middle;margin:16px 8px;width:48px;height:48px}
+ html[data-site="ceosuite"]:has(main.has-enquiry-flow) .workspace-call {margin-left:20px}
+ html[data-site="ceosuite"] #guided-enquiry .ef-day {min-height:44px}
+}
