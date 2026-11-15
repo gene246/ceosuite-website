@@ -39,7 +39,7 @@ html[data-site="workwise"] main :is(h1,h2,h3,h4,h5,h6){font-family:var(--display
 .ww-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .ww-skip{position:fixed;top:-100px;left:20px;z-index:99999;background:#fff;color:var(--blue);padding:12px 20px;border:2px solid var(--blue)}
 .ww-skip:focus{top:15px}
-header.ww-header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid #dce7f8;color:var(--ink)}
+header.ww-header{position:sticky;top:0;z-index:1000;background:var(--blue);border-bottom:2px solid var(--deep-blue);box-shadow:0 4px 0 #e8f2ff;color:#fff}
 .ww-header-inner{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:30px}
 .ww-logo{display:block;flex:none;width:96px;line-height:0}
 .ww-logo img{width:96px;height:58px;object-fit:contain}
@@ -237,8 +237,21 @@ html[data-site="workwise"] .enquiry-flow :is(.ef-primary,.ef-choice[aria-pressed
 html[data-site="workwise"] main :is(.workspace-price,.price-reels){color:inherit!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;background:none!important}
 html[data-site="workwise"] main :is(.glass-button-wrap,.glass-button){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--blue);box-shadow:none}
 html[data-site="workwise"] main :is(.accordion-glass,.accordion-pool,.accordion-water,.glass-button-shadow){display:none!important}
-html[data-site="workwise"] main .faq-question{border-bottom:1px solid var(--line);background:#fff;color:var(--blue);border-radius:0;box-shadow:none}
-html[data-site="workwise"] main .faq-question:is(:hover,[aria-expanded="true"]){background:var(--sky)}
+/* Solid, generously spaced FAQ panels; retain the existing disclosure/search engine. */
+html[data-site="workwise"] main .faq-content:has(.faq-question){padding:0!important;margin:0 0 16px!important;border:1.5px solid var(--line);border-radius:18px;background:#fff!important;overflow:hidden;box-shadow:none}
+html[data-site="workwise"] main .faq-content:has(.faq-question[aria-expanded="true"]){border-color:var(--blue)}
+html[data-site="workwise"] main .faq-question{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:82px;padding:24px 28px!important;border:0;background:#fff;color:var(--deep-blue);border-radius:0;box-shadow:none;text-align:left;font:650 21px/1.35 var(--ui);transition:background .2s,color .2s}
+html[data-site="workwise"] main .faq-question:is(:hover,[aria-expanded="true"]){background:var(--blue);color:#fff}
+html[data-site="workwise"] main .faq-question::after{content:'+';position:static!important;transform:none!important;flex:0 0 32px;display:grid;place-items:center;width:32px;height:32px;border:1px solid currentColor;border-radius:50%;background:none;font:400 25px/1 var(--ui)}
+html[data-site="workwise"] main .faq-question[aria-expanded="true"]::after{content:'−'}
+html[data-site="workwise"] main .faq-answer{padding:22px 28px 26px!important;color:var(--muted);font:400 17px/1.7 var(--ui)}
+html[data-site="workwise"] main .faq-answer p{margin:0}
+html[data-site="workwise"] main .faq-tab{padding:12px 18px;border-radius:12px;font:600 18px/1.4 var(--ui);color:var(--deep-blue)}
+html[data-site="workwise"] main .faq-tab.active{background:var(--blue);color:white}
+html[data-site="workwise"] main .faq-tab.active img{filter:brightness(0) invert(1)}
+html[data-site="workwise"] main .faq-question:focus-visible{outline:3px solid var(--blue);outline-offset:-5px}
+html[data-site="workwise"] main .faq-question[aria-expanded="true"]:focus-visible{outline-color:white}
+@media(max-width:600px){html[data-site="workwise"] main .faq-question{font-size:18px;padding:20px!important;gap:16px;min-height:76px}html[data-site="workwise"] main .faq-answer{font-size:16px;padding:18px 20px 22px!important}}
 html[data-site="workwise"] main .disclosure-button{background:var(--blue);color:#fff;border-radius:50%;border:0;box-shadow:none}
 html[data-site="workwise"] .ww-button:hover{box-shadow:4px 4px 0 var(--deep-blue);transform:translate(-2px,-2px)}
 html[data-site="workwise"] .ww-button:active{box-shadow:none;transform:translate(0,0)}
@@ -302,9 +315,13 @@ footer.ww-footer.ww-kiln{position:relative;isolation:isolate;overflow:hidden;bac
 .ww-kiln .ww-wordmark-hint{max-width:none;font-size:13px;color:#fff;text-align:right;margin:40px 0 16px}
 .ww-kiln-word{display:block;width:100%;height:auto;overflow:visible;fill:#fff;touch-action:pan-y}
 .ww-kiln-letter{transform:translateY(115%);transform-box:fill-box;transition:transform .85s cubic-bezier(.16,.9,.18,1);transition-delay:var(--letter-delay)}
-.ww-kiln-shown .ww-kiln-letter{transform:none}
+.ww-wordmark-window.ww-kiln-entered .ww-kiln-letter{transform:none}
 .ww-kiln-letter path{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
-.ww-kiln-letter[role="button"]:focus-visible{outline:none!important;fill:#b8d7ff}
+/* SVG groups receive a browser focus rectangle even after pointer clicks.
+   Keep focus visible on the glyph itself, never on its transparent hit box. */
+html[data-site="workwise"] .ww-kiln-letter[role="button"]:focus{outline:none!important}
+.ww-kiln-letter[role="button"]:focus-visible{fill:#b8d7ff}
+.ww-kiln-letter[role="button"]:focus-visible path{stroke:currentColor;stroke-width:2px;vector-effect:non-scaling-stroke}
 .ww-kiln .ww-footer-bottom{border:1px solid #ffffff8a;padding:15px 20px;margin-top:32px;border-radius:16px;color:#fff}
 @media(max-width:1000px){
   .ww-directory-image{height:230px}.ww-directory-copy{padding:24px}.ww-directory-copy>p{font-size:16px}.ww-directory-bottom{align-items:start;flex-direction:column;gap:20px}.ww-directory-actions{width:100%;justify-content:space-between}
@@ -317,4 +334,76 @@ footer.ww-footer.ww-kiln{position:relative;isolation:isolate;overflow:hidden;bac
   .ww-directory-copy{padding:20px}.ww-directory-image{height:225px}.ww-directory-image>span{left:14px;top:14px;font-size:12px}.ww-directory-price strong{font-size:23px}.ww-directory-actions{width:100%}html[data-site="workwise"] main .ww-directory-copy h3{font-size:30px}.ww-directory-copy>ul{gap:6px}.ww-directory-copy>ul>li{font-size:12px;padding:5px 8px}.ww-kiln .ww-kiln-top h2{font-size:43px}
 }
 @media(prefers-reduced-motion:reduce){.ww-intro{display:none}.ww-kiln-letter{transform:none;transition:none}}
-@media print{.ww-intro{display:none!important}}
+/* Source motion restored at the point where each element becomes visible. */
+.ww-wordmark-window{overflow:hidden;padding-block:10px}
+.ww-kiln-fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--fade-delay,0ms)}
+.ww-kiln-fade.ww-kiln-entered{opacity:1;transform:none}
+.ww-kiln-controls .ww-to-top{overflow:hidden;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-radius .35s}
+.ww-to-top svg{width:56%;height:auto;display:block}
+.ww-to-top:hover svg,.ww-to-top:focus-visible svg{animation:ww-shoot .7s cubic-bezier(.6,0,.2,1)}
+.ww-to-top:active{transform:translateY(1px) scale(.96)}
+@keyframes ww-shoot{0%{transform:translateY(0)}45%{transform:translateY(-130%)}46%{transform:translateY(130%)}100%{transform:translateY(0)}}
+.ww-kiln :is(.ww-footer-grid,.ww-footer-bottom) a:not(.ww-logo){position:relative;isolation:isolate;padding:0 .14em;margin:0 -.14em;transition:color .25s}
+.ww-kiln :is(.ww-footer-grid,.ww-footer-bottom) a:not(.ww-logo)::before{content:'';position:absolute;inset:-.06em 0;background:white;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:-1}
+.ww-kiln :is(.ww-footer-grid,.ww-footer-bottom) a:not(.ww-logo):is(:hover,:focus-visible){color:var(--blue);transform:none;text-decoration:none}
+.ww-kiln :is(.ww-footer-grid,.ww-footer-bottom) a:not(.ww-logo):is(:hover,:focus-visible)::before{transform:scaleX(1);transform-origin:left}
+.ww-ribbon-track{transform:translateX(var(--ribbon-shift,0px))}
+/* Opaque brand navigation: strong separation on white and pale-blue pages. */
+.ww-header .ww-logo img{filter:brightness(0) invert(1)}
+.ww-header .ww-nav{gap:12px}
+.ww-header .ww-nav>details>summary,.ww-header .ww-nav>a:not(.ww-button){color:#fff;border-radius:10px;padding:12px 14px;transition:background .2s}
+.ww-header .ww-nav>details[open]>summary,.ww-header .ww-nav>details>summary:hover,.ww-header .ww-nav>a:not(.ww-button):hover{background:var(--deep-blue)}
+.ww-header .ww-nav>a[aria-current="page"]:not(.ww-button){background:white;color:var(--blue)}
+html[data-site="workwise"] .ww-header .ww-nav>.ww-button{background:white;border-color:white;color:var(--blue);margin-left:12px;box-shadow:0 3px 0 var(--deep-blue)}
+html[data-site="workwise"] .ww-header .ww-nav>.ww-button:hover{background:var(--sky);transform:translateY(-2px);box-shadow:0 5px 0 var(--deep-blue)}
+.ww-header .ww-nav-panel{border:2px solid var(--blue);box-shadow:5px 5px 0 var(--deep-blue);top:calc(100% + 16px)}
+.ww-header .ww-nav-panel a{color:var(--deep-blue)}
+.ww-header .ww-nav-panel a[aria-current="page"]{background:var(--sky);color:var(--blue)}
+html[data-site="workwise"] .ww-header :focus-visible{outline-color:white}
+html[data-site="workwise"] .ww-header .ww-nav-panel :focus-visible{outline-color:var(--blue)}
+.ww-header .ww-menu-toggle{background:white;border-color:white;color:var(--blue);border-radius:12px}
+/* Kiln becomes the hero's signature, using the same procedural letters as the footer. */
+.ww-hero-branded{padding:30px 0 56px}
+.ww-hero-wordmark{margin-bottom:30px;color:var(--blue)}
+.ww-hero-wordmark .ww-kiln-word{fill:var(--blue)}
+.ww-hero-wordmark .ww-wordmark-window{padding:4px 0 10px}
+.ww-hero-wordmark .ww-kiln-letter[role="button"]:focus-visible{fill:var(--deep-blue)}
+.ww-hero-wordmark-fallback{font:800 clamp(68px,15vw,225px)/1 var(--ui);letter-spacing:-.075em;color:var(--blue)}
+.ww-hero-branded .ww-hero-grid{min-height:420px;grid-template-columns:1fr 1.05fr;gap:65px}
+html[data-site="workwise"] .ww-hero-branded h1{font-size:clamp(42px,4.5vw,66px);margin:20px 0;line-height:1}
+.ww-hero-branded .ww-photo-playground{min-height:420px}
+.ww-hero-branded .ww-photo-main{height:310px;top:25px;border-top-left-radius:80px}
+.ww-hero-branded .ww-photo-small{height:155px;width:36%}
+.ww-hero-branded .ww-doodle{bottom:0}
+.ww-hero-branded .ww-asterisk{font-size:72px;top:-5px}
+@media(max-width:1100px) and (min-width:851px){
+  .ww-header .ww-nav{gap:3px}
+  .ww-header .ww-nav>details>summary,.ww-header .ww-nav>a:not(.ww-button){padding:12px 8px}
+  html[data-site="workwise"] .ww-header .ww-nav>.ww-button{margin-left:4px;padding:12px 16px}
+}
+@media(max-width:850px){
+  .ww-header .ww-nav{background:var(--blue);border-bottom:2px solid var(--deep-blue);box-shadow:0 5px 0 var(--sky);gap:6px}
+  .ww-header .ww-nav-panel{background:#fff;box-shadow:none;border:0;margin-top:8px}
+  html[data-site="workwise"] .ww-header .ww-nav>.ww-button{margin:12px 0 0}
+  .ww-hero-branded{padding:24px 0 50px}
+  .ww-hero-wordmark{margin-bottom:20px}
+  .ww-hero-branded .ww-hero-grid{grid-template-columns:1fr;gap:32px;min-height:0}
+  .ww-hero-branded .ww-hero-copy{max-width:560px}
+  html[data-site="workwise"] .ww-hero-branded h1{font-size:clamp(40px,7.5vw,58px)}
+  .ww-hero-branded .ww-photo-playground{min-height:400px}
+}
+@media(max-width:500px){
+  .ww-hero-wordmark{margin-bottom:14px}
+  .ww-hero-branded .ww-photo-playground{min-height:330px}
+  .ww-hero-branded .ww-photo-main{height:240px;top:25px}
+  .ww-hero-branded .ww-photo-small{height:130px;width:39%}
+  .ww-hero-branded .ww-kicker{font-size:12px}
+}
+
+@media(max-width:850px){.ww-kiln-controls{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){
+  .ww-kiln-fade,.ww-kiln-letter{opacity:1;transform:none}
+  .ww-to-top:hover svg,.ww-to-top:focus-visible svg{animation:none}
+  .ww-kiln-fade,.ww-kiln-letter{transition:none!important}
+}
+@media print{.ww-intro{display:none!important}.ww-kiln-fade,.ww-kiln-letter{opacity:1;transform:none}}

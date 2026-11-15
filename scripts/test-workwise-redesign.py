@@ -61,6 +61,11 @@ with sync_playwright() as pw:
             page.wait_for_timeout(120)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'{width}: {path.name} overflows'
             assert page.locator('html').get_attribute('data-theme') == 'wise', path
+            # SVG pointer focus must never draw a box around the transparent glyph cell.
+            glyph=page.locator('.ww-footer [aria-label="Animate letter I"]')
+            expect(glyph).to_be_attached()
+            glyph.click()
+            assert glyph.evaluate("e=>getComputedStyle(e).outlineStyle")=='none', path
             assert page.locator('.photo-glass-light,.liquid-card-surface,.accordion-water,.liquid-reference-host').count() == 0, path
             if path.name == 'spaces.html':
                 expect(page.locator('.ww-directory-card')).to_have_count(4)

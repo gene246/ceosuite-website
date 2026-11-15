@@ -7,12 +7,12 @@ Give Work Wise a bright, approachable, value-conscious identity separate from CE
 Static HTML/CSS/JavaScript. Recovered Work Wise templates use shared `brand-design.css`, `brand-pages.js` and navigation, with booking and enquiries handled by existing form scripts. Content and rates live in `workwise/data/`. CEO SUITE shares infrastructure but must keep its visual identity.
 
 ## Constraints
-Preserve routes, content, rates, enquiry integrations and booking behaviour. No dependencies, production changes, commits or pushes. Respect reduced motion, keyboard access and narrow screens. Work on `WorkWise-GPT`, based on current `origin/main` (c32b38f).
+Preserve routes, content, rates, enquiry integrations and booking behaviour. No new dependencies or production deployments. The user authorised a checkpoint commit/push before the next motion pass; 705aadb is pushed to origin/WorkWise-GPT. The user subsequently requested committing and pushing the validated navbar, hero, motion, focus and FAQ improvements together. Respect reduced motion, keyboard access and narrow screens. Work on `WorkWise-GPT`, based on current `origin/main` (c32b38f).
 
 ## Design decisions
 - Palette: electric blue #1757ed, deep blue #123b9b, sky #e8f2ff, white #ffffff, ink #172b4d, muted #53627a.
 - Typography: local Albert Sans, rounded and bold for headings, regular for body copy.
-- Layout: spacious white header; oversized left-aligned headline beside a playful photo collage; blue benefit strip; interactive workspace selector; location pair; clear questions and closing invitation.
+- Layout: solid blue header with white navigation and tour CTA; oversized interactive Kiln wordmark above a compact headline and photo collage; blue benefit strip; interactive workspace selector; location pair; clear questions and closing invitation.
 - Motion: brief skippable inversion-circle entry, staged hero entrance, pointer-responsive photo collage, animated workspace changes, scroll-driven decorative rotation, interactive geometric footer and responsive controls.
 - Distinction: solid colour and direct language replace the luxury glass/ivory treatment. Reuse existing product photographs and actual prices.
 
@@ -27,6 +27,14 @@ Preserve routes, content, rates, enquiry integrations and booking behaviour. No 
 - [x] Responsive browser verification and existing journey checks.
 - [x] Follow-up: fix space-card layout, remove inherited glass modules, adapt supplied Kiln wordmark and inversion-circle intro.
 - [x] Validate refreshed layouts, intro lifecycle, wordmark pointer/keyboard behaviour and existing journeys.
+- [x] Push the approved checkpoint (705aadb) before further edits.
+- [x] Remove the footer pattern button; restore source link wipes, arrow shoot, staged reveals and letter entrance.
+- [x] Keep the circular inversion exclusive to load/refresh per the user's correction; remove the scroll track, pinned scene and associated colour transition, restoring the ordinary closing section.
+- [x] Validate visible animation timing, mobile/landscape and reduced-motion transitions. Tests cover 1440×900, 390×844, 320×740 and 844×390; the wordmark stays waiting while only the footer top is visible. Reduced-motion changes now cancel CSS reveal delays immediately.
+
+- [x] Strengthen navbar contrast across desktop/mobile and reuse Kiln letter geometry in the homepage hero, with intro-aware entrance and pointer/keyboard responses.
+
+- [x] Remove browser-native SVG focus rectangles from hero/footer letter hit areas. Keyboard focus highlights the glyph itself; navigation and form outlines remain intact. Regression checks exercise every letter and the footer on every route.
 
 ## Validation
 - `npm run check`: passed, no broken local links or images.

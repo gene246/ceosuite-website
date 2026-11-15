@@ -34,7 +34,12 @@
       <div class="ww-footer-bottom"><span>© ${new Date().getFullYear()} Work Wise by CEO SUITE</span><div>${link('privacy-policy.html','Privacy policy')}${link('terms-of-use.html','Terms of use')}</div></div>
     </div></footer>`;
   }
-  import(new URL('wordmark.js',moduleBase)).then(({mountWordmark})=>mountWordmark(document.querySelector('.ww-footer')));
+  import(new URL('wordmark.js',moduleBase)).then(({mountWordmark})=>{
+    mountWordmark(document.querySelector('.ww-footer'));
+    const mountHero=()=>mountWordmark(document.querySelector('.ww-hero-wordmark'),{hero:true});
+    mountHero();
+    window.addEventListener('brand:visit',mountHero);
+  });
 
   function mountSpaceDirectory() {
     const source=document.querySelector('.wise-space-listing');
@@ -54,6 +59,10 @@
     source.replaceWith(section);
   }
   mountSpaceDirectory();
+  import(new URL('motion.js',moduleBase)).then(({mountMotion})=>{
+    mountMotion();
+    window.addEventListener('brand:visit',mountMotion);
+  });
   window.addEventListener('brand:visit',mountSpaceDirectory);
   const main = document.querySelector('main');
   if (main) {
