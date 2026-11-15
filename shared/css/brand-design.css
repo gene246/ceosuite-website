@@ -515,7 +515,8 @@ html[data-site] header.workwise-header .desktop-menu a.bg-turquoise img {filter:
 html[data-site] header.workspace-header {position:sticky!important;top:0}
 html[data-site] header .mobile-menu li:has(> .brand-menu-toggle) {position:relative}
 html[data-site] header .mobile-menu li:has(> .brand-menu-toggle)>a {padding-right:48px}
-html[data-site] header .mobile-menu li:has(> .brand-menu-toggle)>a::before {display:none}
+/* The dedicated toggle owns the disclosure icon; suppress the recovered link icon. */
+html[data-site] header .mobile-menu li:has(> .brand-menu-toggle)>a::before {content:none!important;display:none!important}
 .brand-menu-toggle {position:absolute;right:0;top:0;display:grid;place-items:center;width:48px;height:44px;background:none;border:0;color:inherit}
 .brand-menu-toggle::after {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .brand-menu-toggle[aria-expanded="true"]::after {transform:rotate(225deg)}
