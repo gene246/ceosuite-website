@@ -43,12 +43,8 @@ html[data-site][data-theme="ivory"] header.workspace-header :is(.header-phone-ic
 html[data-site][data-theme="ivory"] header.workspace-header .header-menu-btn .buger-black {display:block!important}
 html[data-site][data-theme="ivory"] header.workspace-header .header-menu-btn .buger-white {display:none!important}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>:is(a,button) {
-  background:linear-gradient(155deg,#ffffff70,#d8dfe51c 55%,#ffffff45);box-shadow:inset 0 1px 0 #ffffffed,inset 0 -1px 0 #62708020,0 0 0 1px #65718018;border-radius:999px;color:var(--ink);font-weight:550;
-  padding:12px 14px!important;font-size:13px!important;white-space:nowrap;--glass-padding:0px!important;
-}
-html[data-site][data-theme="ivory"] header.workspace-header .nav-glass-lens {
-  background:linear-gradient(155deg,#ffffffc7 0%,#ffffff42 38%,#b6c3d54d 65%,#ffffff8c 100%);border:1px solid #ffffffdf;border-radius:999px;
-  box-shadow:inset 0 2px 2px #fff,inset 1px 0 1px #fff9,inset 0 -3px 5px #52627c35,0 3px 9px #23374a24,0 0 0 1px #55657726;backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
+  background:transparent;box-shadow:none;border-radius:10px;color:var(--ink);font-weight:550;
+  padding:12px 14px!important;font-size:14px!important;white-space:nowrap;
 }
 html[data-site][data-theme="ivory"] header.workspace-header :is(.sub-menu,.regional-menu-options,.mobile-menu,.language-menu) {
   background:linear-gradient(130deg,#f6f1e9f5,#e9dfd2ee)!important;color:var(--ink);border-color:#fff9;box-shadow:var(--surface-depth);
@@ -58,21 +54,18 @@ html[data-site][data-theme="ivory"] header.workspace-header .regional-menu-item>
 html[data-site][data-theme="ivory"] header.workspace-header :is(.location-country-label,.about-group-label) {color:var(--brand)}
 html[data-site][data-theme="ivory"] header.workspace-header .header-booknow-btn>a,
 html[data-site][data-theme="ivory"] header.workspace-header a.bg-turquoise {
-  background:linear-gradient(135deg,#8a3b48,#63212d)!important;color:var(--cream)!important;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff59,0 5px 12px #772b3533;
+  background:var(--brand)!important;color:var(--cream)!important;border-radius:12px;box-shadow:none;
   padding-inline:18px!important;
 }
 /* Preserve main's optical button layers, including their hover refraction. */
 html[data-site][data-theme="ivory"] header.workspace-header a[href*="contact-us"],
-html[data-site][data-theme="ivory"] header.workspace-header a[href*="get-in-touch"] {background:linear-gradient(135deg,#8a3b48,#63212d)!important;color:var(--cream)!important;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff59,0 5px 12px #772b3533}
-html[data-site][data-theme="ivory"] header.workspace-header a:is([href*="contact-us"],[href*="get-in-touch"]) .glass-button-text {color:var(--paper)!important}
+html[data-site][data-theme="ivory"] header.workspace-header a[href*="get-in-touch"] {background:var(--brand)!important;color:var(--cream)!important;border-radius:12px;box-shadow:none}
 
 /* Photography carries the opening. Controlled shade supplies dependable contrast. */
 html[data-site][data-theme="ivory"] body:has(main>.concept-hero) header.workspace-header {margin-bottom:-76px}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu {height:74px;padding-inline:24px}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu {gap:4px!important;justify-content:center}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li {flex:none}
-html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>.glass-button-wrap {margin-inline:0!important}
-html[data-site][data-theme="ivory"] header.workspace-header .glass-button-text {padding:0!important;line-height:1.4}
 html[data-site][data-theme="ivory"] header.workspace-header .header-close-btn {font-size:0;width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
 html[data-site][data-theme="ivory"] header.workspace-header .header-close-btn>* {display:none}
 html[data-site][data-theme="ivory"] header.workspace-header .header-close-btn::after {content:"×";font:300 32px/1 var(--ui);color:var(--ink)}
@@ -221,9 +214,6 @@ html[data-site][data-theme="ivory"] .office-atlas .atlas-pin {background:#8b3c4a
 html[data-site][data-theme="ivory"] .office-atlas .atlas-pin::before {display:none}
 html[data-site][data-theme="ivory"] .office-atlas .atlas-filter summary {background:linear-gradient(135deg,#fffcf729,#fffcf70d);border-radius:12px;box-shadow:inset 0 1px 0 #fff5}
 html[data-site][data-theme="ivory"] .office-atlas .atlas-choices {border-radius:16px;box-shadow:0 16px 40px #0004}
-html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>:is(a,button).glass-button-wrap {padding:0!important;font-size:14px!important}
-html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>.glass-button-wrap .glass-button {padding:12px 14px!important;min-height:44px;display:flex;align-items:center}
-html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li>.glass-button-wrap .glass-button-text {gap:8px}
 @media(min-width:1024px) {
   html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.animated-dropdown-panel {padding:20px!important;gap:12px!important;background:linear-gradient(140deg,#f6f1e9ed,#e9dfd2f5)!important;border-radius:20px!important;box-shadow:var(--surface-depth),0 20px 48px #20171033!important}
   html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;max-height:calc(100dvh - 128px)!important}
@@ -351,10 +341,6 @@ html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div
  html[data-site="ceosuite"][data-theme="ivory"] main .serviced-benefits .grid>div {transition:none}
 }
 
-@media(max-width:1023px) {
- html[data-site="ceosuite"] header .mobile-menu .primary-menu>.menu>li .glass-button {justify-content:flex-start!important;text-align:left!important}
- html[data-site="ceosuite"] header .mobile-menu .primary-menu>.menu>li .glass-button-text {text-align:left!important}
-}
 /* Mobile navigation keeps each label and its disclosure in the same row. */
 @media(max-width:1023px) {
  html[data-site="ceosuite"] header .mobile-menu-content {background:#f6f1e9;max-width:100%;width:100%}
@@ -417,3 +403,7 @@ html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header :is(.loca
  font-family:var(--ui)!important;font-size:12px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--brand);
 }
 html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .regional-menu-options .location-country-label {font-size:12px!important;line-height:1.4!important}
+
+/* Flat navbar feedback, including the current route and open dropdown. */
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .nav-menu>li>:is(a,button):is(:hover,:focus-visible,[data-nav-current],[aria-expanded="true"]) {background:#772b3512;color:var(--brand)}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .nav-menu>li>:is(a,button):focus-visible {outline:2px solid var(--brand);outline-offset:2px}

@@ -2,8 +2,6 @@
 @media(min-width:1024px) {
  html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {display:block!important;columns:2;column-gap:32px;padding:20px 24px!important}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li {break-inside:avoid;padding-bottom:10px;margin:0 0 16px!important}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li:first-child {column-span:all;display:block;padding-bottom:12px;margin-bottom:18px!important;border-bottom:1px solid #baa17b40}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li:first-child>ul {width:100%}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul a {min-height:32px!important;padding-block:6px!important}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li {display:grid;grid-template-rows:20px auto;gap:6px;align-self:start}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options .location-country-label {margin:0;padding:0 8px;font:600 11px/20px var(--ui);letter-spacing:.06em}
@@ -34,10 +32,10 @@ html[data-site] header.workspace-header .mobile-menu .sub-menu a {gap:0!importan
   border:1px solid #ffffffbf!important;border-radius:16px!important;background:linear-gradient(120deg,#ffffffed,#edf0f2e6)!important;
   backdrop-filter:blur(28px) saturate(125%);-webkit-backdrop-filter:blur(28px) saturate(125%);
   box-shadow:inset 0 1px 0 #fff,0 18px 50px #18232c24!important;color:#202629!important;
-  visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:translateY(8px) scale(.97);transform-origin:top center;
-  transition:opacity .18s,transform .22s,visibility .22s!important;z-index:100!important;
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:translateY(-10px);clip-path:inset(0 0 100% round 16px);transform-origin:top center;
+  transition:opacity .24s ease,transform .32s cubic-bezier(.22,1,.36,1),clip-path .32s cubic-bezier(.22,1,.36,1),visibility .32s!important;z-index:100!important;
  }
- html[data-site] header.workspace-header .desktop-menu .animated-dropdown.dropdown-open>.animated-dropdown-panel {visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0) scale(1)}
+ html[data-site] header.workspace-header .desktop-menu .animated-dropdown.dropdown-open>.animated-dropdown-panel {visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0);clip-path:inset(0 0 0 round 16px)}
  .animated-dropdown-panel::before {content:"";position:absolute;inset:-16px 0 100%;background:transparent}
  html[data-site] header.workspace-header .desktop-menu :is(.header-office-and-services-menu,.about-us-menu)>.animated-dropdown-panel {grid-template-columns:1fr!important;gap:2px!important}
  html[data-site] header.workspace-header .desktop-menu .animated-dropdown-panel li {margin:0!important;min-width:0;list-style:none}
@@ -49,9 +47,6 @@ html[data-site] header.workspace-header .mobile-menu .sub-menu a {gap:0!importan
  html[data-site] header.workspace-header .desktop-menu .animated-dropdown-panel a span {margin:0!important}
 
  .animated-dropdown.dropdown-open .animated-dropdown-panel a {animation:nav-link-enter .32s both;animation-delay:calc(var(--nav-order,0)*25ms)}
- .animated-dropdown>.glass-button-wrap .glass-button-text {gap:8px}
- .animated-dropdown:not(.regional-menu-item)>.glass-button-wrap .glass-button-text::before {content:"";order:2;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .25s}
- .animated-dropdown.dropdown-open>.glass-button-wrap .glass-button-text::before {transform:rotate(225deg)!important}
  @keyframes nav-link-enter {from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -95,12 +90,9 @@ html[data-site][data-theme="ivory"] main .atlas-filter .atlas-choices {top:calc(
  .workspace-options:not([hidden]),.custom-dropdown.active .custom-dropdown-option,.atlas-filter[open] .atlas-choices {animation:picker-enter .18s cubic-bezier(.22,1,.36,1) both;transform-origin:top center}
  @keyframes picker-enter {from {opacity:0;transform:translateY(-5px) scale(.98)} to {opacity:1;transform:none}}
 }
-html[data-site][data-theme="ivory"] main .office-tour-controls>a.glass-button-wrap {
  --foreground:#582631;--background:#fffcf7;--glass-padding:14px 22px!important;
  padding:0!important;border:0;border-radius:999px;background:transparent!important;box-shadow:none;text-decoration:none;color:#582631!important;
 }
-html[data-site] main .office-tour-controls>a.glass-button-wrap .glass-button {border-radius:999px;background:linear-gradient(-75deg,#fffcf799,#ffffffed,#fffcf799);min-height:48px}
-html[data-site] main .office-tour-controls>a.glass-button-wrap .glass-button-text {color:#582631!important;text-decoration:none}
 
 /* Countries label the groups; only the indented state links are actions. */
 html[data-site] header.workspace-header .regional-menu-options .location-country-label {
@@ -115,3 +107,10 @@ html[data-site][data-theme="ivory"] .custom-dropdown-option li.office-country-la
  padding:14px 8px 4px!important;min-height:0!important;cursor:default;background:transparent!important;pointer-events:none;
 }
 html[data-site][data-theme="ivory"] .custom-dropdown-option li.office-state-option {padding-left:20px!important;text-align:left}
+
+/* Disclosure chevrons are part of the native trigger, independent of button skins. */
+@media(min-width:1024px) {
+ html[data-site] header.workspace-header .animated-dropdown:not(.regional-menu-item)>:is(a,button)::after {content:"";display:inline-block;width:6px;height:6px;margin-left:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s ease}
+ html[data-site] header.workspace-header .animated-dropdown.dropdown-open:not(.regional-menu-item)>:is(a,button)::after {transform:translateY(1px) rotate(225deg)}
+}
+@media(prefers-reduced-motion:reduce) {html[data-site] header.workspace-header .animated-dropdown>:is(a,button)::after {transition:none}}

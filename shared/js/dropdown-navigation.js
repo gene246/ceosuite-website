@@ -1,10 +1,20 @@
-// Dropdown transitions inspired by LN's 21st navigation. Existing anchors and
-// Jahed glass button layers remain the original interactive elements.
+// Native navigation controls with reversible CSS slide transitions.
+const navSelector='header.workspace-header :is(.nav-menu,.primary-menu > .menu) > li > :is(a,button)';
+function current() {
+  const normalize=url=>new URL(url,location.href).pathname.replace(/(?:index|home)\.html$/,'').replace(/\/$/,'');
+  const path=normalize(location.href);
+  document.querySelectorAll(navSelector).forEach(el=>{
+    const links=[...(el.matches('a')?[el]:[]),...el.parentElement.querySelectorAll('a[href]')];
+    let selected=links.some(a=>a.getAttribute('href')&&!a.getAttribute('href').startsWith('#')&&normalize(a.href)===path);
+    // Office detail routes belong to the Locations tab rather than a removed city submenu.
+    if(/\/location\//.test(path)&&el.textContent.trim()==='Locations') selected=true;
+    el.toggleAttribute('data-nav-current',selected);
+  });
+}
 const sheet=document.createElement('link');
 sheet.rel='stylesheet';sheet.href=new URL('../css/dropdown-navigation.css',import.meta.url).href;
 document.head.append(sheet);
 const desktop=matchMedia('(min-width:1024px)');
-const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let active=null,closeTimer;
 const items=[];
 function close() {
@@ -20,7 +30,6 @@ function open(entry) {
   if(!desktop.matches)return;
   clearTimeout(closeTimer);
   if(active===entry)return;
-  const previous=active?.panel.getBoundingClientRect();
   close();active=entry;
   const {item,trigger,panel}=entry;
   panel.hidden=false;panel.inert=false;
@@ -30,15 +39,10 @@ function open(entry) {
   const left=Math.max(16,Math.min(innerWidth-width-16,box.left+box.width/2-width/2));
   panel.style.width=width+'px';panel.style.left=(left-box.left)+'px';
   item.classList.add('dropdown-open');trigger.setAttribute('aria-expanded','true');
-  if(!reduced.matches) {
-    entry.animation?.cancel();
-    entry.animation=panel.animate([
-      {opacity:previous? .5:0,transform:`translate(${previous?previous.left-left:0}px,8px) scale(.97)`},
-      {opacity:1,transform:'translate(0,0) scale(1)'}
-    ],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
-  }
+
 }
 function mount() {
+ current();
  document.querySelectorAll('header.workspace-header .desktop-menu .nav-menu > li').forEach(item=>{
   if(item.dataset.dropdownMounted)return;
   const trigger=item.querySelector(':scope > a,:scope > button');
@@ -60,7 +64,7 @@ function mount() {
   item.addEventListener('focusout',e=>{if(!item.contains(e.relatedTarget))close()});
   item.addEventListener('keydown',e=>{
    if(e.key==='Escape'){e.preventDefault();close();trigger.focus()}
-   if(e.key==='ArrowDown'&&e.target===trigger){e.preventDefault();open(entry);Promise.resolve(entry.animation?.finished).catch(()=>{}).then(()=>{if(active===entry)panel.querySelector('a')?.focus()})}
+   if(e.key==='ArrowDown'&&e.target===trigger){e.preventDefault();open(entry);panel.querySelector('a')?.focus()}
   });
   panel.querySelectorAll('a').forEach((link,i)=>link.style.setProperty('--nav-order',Math.min(i,5)));
  });
@@ -70,3 +74,5 @@ document.addEventListener('click',e=>{if(active&&e.target.closest('a[href]'))clo
 window.addEventListener('resize',close);window.addEventListener('brand:visit',()=>{close();mount()});
 desktop.addEventListener('change',close);
 mount();
+
+window.addEventListener('popstate',current);

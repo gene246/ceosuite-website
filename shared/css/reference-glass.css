@@ -217,13 +217,6 @@ html[data-site] .glass-button-wrap>.glass-button {
 .glass-button-shadow {z-index:-1}
 html[data-site] .workspace-learn.glass-button-wrap {--foreground:#fff;--background:#fff;--glass-padding:11px 16px;color:#fff!important}
 html[data-site] .glass-button-wrap .glass-button-text {color:inherit}
-html[data-site] header.workspace-header .glass-button-wrap {margin-inline:-10px;--glass-padding:10px;white-space:nowrap}
-html[data-site="workwise"] header.workspace-header .glass-button-wrap {--foreground:#fff}
-html[data-site] header.workspace-header .glass-button-wrap:not([data-glass-current]):not(:hover):not(:focus-visible)>.glass-button {
-  background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
-}
-html[data-site] header.workspace-header .glass-button-wrap:not([data-glass-current]):not(:hover):not(:focus-visible) :is(.glass-button-shadow,.glass-button::after,.glass-button-text::after) {opacity:0}
-html[data-site] header.workspace-header .glass-button-wrap:not([data-glass-current]):not(:hover):not(:focus-visible) .glass-button-text {text-shadow:none}
 /* Hover belongs to the original hit target, including its edge and keyboard focus. */
 @media(hover:hover) and (pointer:fine) {
   .glass-button-wrap:is(:hover,:focus-visible)>.glass-button {transform:scale(.975);backdrop-filter:blur(.01em);-webkit-backdrop-filter:blur(.01em)}
@@ -244,10 +237,6 @@ html[data-site] .glass-button-wrap:focus-visible {outline:2px solid #a31024;outl
   .glass-button {background:#ededed;backdrop-filter:none}
   .workspace-learn .glass-button {background:#343434}
 }
-html[data-site] header.workspace-header .glass-button-wrap:not([data-glass-current]):not(:hover):not(:focus-visible)>.glass-button::after,
-html[data-site] header.workspace-header .glass-button-wrap:not([data-glass-current]):not(:hover):not(:focus-visible) .glass-button-text::after {opacity:0}
-html[data-site] header.workspace-header .glass-button-wrap {--glass-padding:10px 12px!important;text-decoration:none!important}
-html[data-site] header.workspace-header .glass-button-wrap>.glass-button {min-height:40px}
 html[data-site] .glass-button-wrap>.glass-button {min-height:inherit}
 html[data-site] .glass-button-wrap:active {transform:rotateX(25deg)!important}
 @media(prefers-reduced-motion:reduce) {html[data-site] .glass-button-wrap:active {transform:none!important}}
@@ -269,10 +258,6 @@ html[data-site] main :is(.orbit-controls,.country-stack-controls,.stagger-contro
 }
 header.workspace-header .desktop-menu {position:relative;isolation:isolate}
 header.workspace-header .desktop-menu .nav-menu {position:relative;z-index:4}
-.nav-travelling-glass>.glass-button {display:block;width:100%;height:100%;border-radius:999px;padding:0!important}
-.nav-travelling-glass .glass-button-text {display:block;width:100%;height:100%}
-html[data-site] header.workspace-header .nav-glass-arriving:not(:hover)>.glass-button {background:transparent;box-shadow:none;backdrop-filter:none}
-html[data-site] header.workspace-header .nav-glass-arriving:not(:hover) :is(.glass-button-shadow,.glass-button::after,.glass-button-text::after) {opacity:0}
 /* FAQ triggers use the same optical layers as the supplied glass button. */
 html[data-site] main .glass-disclosure:has(.faq-question) {padding:0;border-radius:20px;background:linear-gradient(125deg,#ffffffb8,#dce3e57a);box-shadow:inset 0 1px 0 #fff,0 8px 24px #27313a0d;overflow:visible}
 html[data-site] main .glass-disclosure:has(.faq-question)::before {display:none!important}
