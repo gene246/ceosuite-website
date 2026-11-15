@@ -1,6 +1,7 @@
 /* Progressive enquiry UI. Source forms remain the schema and no-script fallback. */
 import {countryGroups, directory} from './location-directory.js';
 import {mountClock} from './enquiry-clock.js';
+import {officeInstant,zonedParts} from './enquiry-time.js';
 const sheet = new URL('../css/enquiry-flow.css', import.meta.url);
 if (!document.querySelector(`link[href="${sheet.href}"]`)) {
   const link=document.createElement('link');link.rel='stylesheet';link.href=sheet;document.head.append(link);
@@ -19,6 +20,7 @@ function mount() {
   const wise=document.documentElement.dataset.site==='workwise';
   const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:wise?'Asia/Hong_Kong':officeZones[directory.find(o=>o.name===answers.get(purpose)?.location)?.country]||'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const sources=new Map(), answers=new Map();
+  const timePreferences=new Map();
   for(const option of select.options) {
     const form=main.querySelector(`[data-enquiry-panel="${option.value}"] form[data-contact-form]`);
     if(!form)continue;
@@ -176,6 +178,7 @@ function mount() {
         render(wise||steps()[index]?.fields.length===1);
       },'ef-day');
       b.dataset.date=iso;b.setAttribute('aria-label',date.toLocaleDateString('en',{dateStyle:'full'}));b.setAttribute('aria-pressed',String(dates.includes(iso)));b.disabled=iso<today()||(!wise&&purpose==='tour'&&[0,6].includes(date.getDay()));
+      if(!wise&&iso===today()){b.setAttribute('aria-current','date');b.setAttribute('aria-label',b.getAttribute('aria-label')+' · Today');node('span',b,'Today','ef-today-label');}
     }
     if(multiple)node('p',cal,'Select One Or More Dates','ef-help');
     node('p',cal,dates.length?dates.join(' · '):'No Date Selected','ef-selection');
@@ -183,14 +186,15 @@ function mount() {
   }
   function field(f,parent=body) {
     const group=node('div',parent,'','ef-field');group.dataset.field=f.name;
-    if(!wise&&['date','time','number','choice'].includes(f.type)&&steps()[index].fields.length>1)node('h3',group,f.label+(f.required?'':' · Optional'),'ef-field-title');
+    if(!wise&&['date','time','number','choice'].includes(f.type)&&steps()[index].fields.length>1)node('h3',group,f.label+(f.required||f.type==='time'||f.name==='time'?'':' · Optional'),'ef-field-title');
     if(!['choice','date','time','number'].includes(f.type)) {
       const label=node('label',group,f.label+(f.required?' *':' · Optional'));label.htmlFor='ef-'+f.name;
     }
     if(f.type==='time'||f.name==='time'||f.name==='endTime') {
       const min=!wise?'08:00':f.min||f.options?.[0]?.value||'00:00',max=!wise?(purpose==='tour'?'17:00':'20:00'):purpose==='booking'&&f.name==='time'?'22:30':f.max||f.options?.at(-1)?.value||'23:30';
-      mountClock(group,{label:f.label,value:val()[f.name],min,max,emitInitial:wise,after:f.name==='endTime'?val().time:null,onChange:value=>{const changed=val()[f.name]!==value;val()[f.name]=value;if(f.name==='time'&&changed)val().endTime='';}});
-      if(!wise)button(group,'I’m Flexible',()=>{val()[f.name]='';render(false);},'ef-text-button');
+      if(!timePreferences.has(purpose))timePreferences.set(purpose,{view:'office',flexible:false});
+      const office=directory.find(o=>o.name===val().location);
+      mountClock(group,{label:f.label,value:val()[f.name],min,max,date:val().date,officeZone:officeZones[office?.country]||'Asia/Singapore',preferences:timePreferences.get(purpose),emitInitial:wise,after:f.name==='endTime'?val().time:null,onChange:value=>{const changed=val()[f.name]!==value;val()[f.name]=value;if(f.name==='time'&&changed)val().endTime='';}});
       return;
     }
     if(f.type==='choice') {
@@ -312,11 +316,17 @@ function mount() {
       } else {
         if(!wise) {
           const context=[val().cityChoice,val().location].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
-          if(context.length&&step.layout!=='choices'&&purpose!=='partner')node('p',body,context.join(' · '),'ef-context');
+          if(context.length&&step.layout!=='choices'&&step.layout!=='schedule'&&purpose!=='partner')node('p',body,context.join(' · '),'ef-context');
           if(step.layout==='schedule') {
             const office=directory.find(o=>o.name===val().location),zone=officeZones[office?.country]||'Asia/Singapore';
-            const offset=new Intl.DateTimeFormat('en',{timeZone:zone,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value;
-            node('p',body,(office?.city||'Office')+' Local Time · '+offset+(purpose==='tour'?' · Weekdays, 08:00–17:00':''),'ef-context');
+            const offset=zonedParts(officeInstant(val().date||today(),'12:00',zone),zone).timeZoneName;
+            const summary=node('div',body,'','ef-schedule-summary');
+            const place=node('div',summary,'','ef-schedule-place');
+            node('span',place,office?.city||'Your Office','ef-schedule-city');
+            node('strong',place,office?.name||val().location||'Choose an office');
+            const info=node('div',summary,'','ef-schedule-badges');
+            node('span',info,'Office time · '+offset);
+            if(purpose==='tour')node('span',info,'Weekdays · 08:00–17:00');
           }
         }
         const fieldsHost=node('div',body,'',!wise?'ef-fields ef-layout-'+step.layout:'');
