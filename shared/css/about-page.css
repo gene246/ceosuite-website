@@ -17,13 +17,13 @@ html[data-site][data-theme] main#main.about-page .ceo-vision-mission .container-
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .container-sm>.grid:first-child>div {background:transparent!important;border:0;box-shadow:none;overflow:visible;backdrop-filter:none;transform:none}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .container-sm>.grid:first-child>div>:is(.liquid-card-surface,.photo-glass-light) {display:none}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .container-sm>.grid:first-child>div>div {padding-top:0}
-html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card {min-height:260px;padding:32px;border-radius:24px;align-items:center;gap:20px;background:linear-gradient(135deg,#fffcf7,#e9dfd270);border:1px solid #baa17b45;box-shadow:inset 0 1px 0 #ffffff80,0 12px 32px #28231f0d}
+html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card {min-height:260px;padding:32px;border-radius:24px;align-items:center;gap:20px;background:var(--paper,#fff);border:1px solid #baa17b45;box-shadow:0 12px 32px #28231f0d}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card>div:first-child {width:100%;max-width:none;padding:0;align-self:flex-start;align-items:flex-start;flex-direction:column;gap:18px}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card :is(span,p) {color:#28231f;text-shadow:none}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card span {font:600 12px/1.5 var(--ui);text-transform:uppercase;letter-spacing:.12em;color:#772b35}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card p {font:500 clamp(23px,2.2vw,30px)/1.25 var(--display);text-wrap:balance}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .value-art {display:none}
-html[data-site][data-theme] main#main.about-page .ceo-vision-mission :is(.bg-beige>.bg-red,.common-card .rounded-full:has(>img)) {background:#772b35;border:1px solid #ffffff60;box-shadow:inset 0 1px 1px #ffffff40;border-radius:14px;width:44px;min-width:44px;height:44px;margin:0}
+html[data-site][data-theme] main#main.about-page .ceo-vision-mission :is(.bg-beige>.bg-red,.common-card .rounded-full:has(>img)) {background:#772b35;border:1px solid transparent;box-shadow:none;border-radius:14px;width:44px;min-width:44px;height:44px;margin:0}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .container-sm>.grid:nth-child(2) {gap:16px;margin-top:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .grid>.bg-beige {padding:24px;display:flex;align-items:center;gap:16px;min-height:100px;border-radius:18px}
 html[data-site][data-theme] main#main.about-page .custom-text-large {font:500 17px/1.35 var(--ui)}
@@ -70,7 +70,7 @@ html[data-site][data-theme] main#main.about-page .about-hero-link .glass-button-
 
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card {transition:transform .35s ease,box-shadow .35s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
- html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card:hover {transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 16px 36px #772b3514}
+ html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card:hover {transform:translateY(-3px);box-shadow:0 16px 36px #772b3514}
 }
 @media(max-width:540px) {
  html[data-site][data-theme] main#main.about-page .ceo-banner-slider .location-text {max-width:200px;font-size:12px}

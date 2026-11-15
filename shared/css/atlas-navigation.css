@@ -23,7 +23,7 @@
 .atlas-plan>svg {position:absolute;inset:0;z-index:1;pointer-events:none}
 .atlas-building-pins {z-index:7;
 position:absolute;inset:0;pointer-events:none}
-.atlas-building-pin {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border:2px solid #fff;border-radius:50%;background:#a31024;color:#fff;font:600 12px var(--ui);box-shadow:0 2px 8px #0005;cursor:pointer;pointer-events:auto}
+.atlas-building-pin {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;border:2px solid transparent;border-radius:50%;background:#a31024;color:#fff;font:600 12px var(--ui);box-shadow:0 2px 8px #0005;cursor:pointer;pointer-events:auto}
 .atlas-building-pin:is(:focus-visible,[aria-expanded=true]) {outline:3px solid #fff9;outline-offset:2px}
 .atlas-building-popup {position:absolute;z-index:6;width:min(270px,calc(100% - 24px));padding:12px;background:#fff;color:#202124;border:1px solid #d3d9d8;border-radius:8px;box-shadow:0 8px 32px #0003;font:14px/1.4 var(--ui)}
 .atlas-building-popup[hidden] {display:none}

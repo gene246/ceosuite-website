@@ -3,14 +3,14 @@
 .arc-heading h2:empty {display:none}
 .arc-heading h2 {font:500 clamp(1.8rem,3vw,2.7rem)/1.15 var(--display)}
 .arc-controls {display:flex;align-items:center;gap:14px;margin-left:auto;color:#303b43}
-.arc-controls button {width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffffffe6,#dce5eb99);box-shadow:inset 0 1px 2px #fff,0 5px 14px #263c4820;font-size:22px}
+.arc-controls button {width:44px;height:44px;border-radius:50%;background:var(--paper,#fff);box-shadow:0 5px 14px #263c4820;font-size:22px}
 .arc-controls button:disabled {opacity:.35;cursor:default}
 .arc-stage {position:relative;max-width:none;overflow:clip;height:clamp(430px,40vw,590px);touch-action:pan-y pinch-zoom;cursor:grab;outline-offset:-3px}
 .arc-stage:active {cursor:grabbing}
 .arc-card {position:absolute;left:50%;top:18px;height:calc(100% - 105px);border-radius:26px;overflow:hidden;box-shadow:0 22px 48px #1d2d3b30;background:#39464f;transform-origin:50% 110%;will-change:transform}
 html[data-site] main .arc-card>img {width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none}
 .arc-select {position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(0deg,#101a2855,transparent 75%)}
-.arc-caption {position:absolute;bottom:16px;left:16px;right:16px;padding:20px;border-radius:20px;background:linear-gradient(130deg,#25313ce0,#27343b80);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);box-shadow:inset 0 1px 1px #ffffff80,0 8px 22px #0002;color:white;pointer-events:none}
+.arc-caption {position:absolute;bottom:16px;left:16px;right:16px;padding:20px;border-radius:20px;background:linear-gradient(130deg,#25313ce0,#27343b80);backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);box-shadow:0 8px 22px #0002;color:white;pointer-events:none}
 .arc-caption>span {font:600 11px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.12em;color:#e6edf1}
 html[data-site] main .arc-caption h3 {font:500 clamp(1.4rem,2.5vw,2.3rem)/1.1 var(--display);margin:10px 0 18px;color:white}
 .arc-caption a {pointer-events:auto;display:inline-flex;padding:11px 18px;background:#eef3f8;color:#202932;border-radius:40px;font:600 13px/1.3 var(--ui)}
@@ -22,14 +22,14 @@ html[data-site] main .arc-caption a.glass-button-wrap:is(a,:hover,:focus-visible
 
 html[data-site] main .arc-caption a.glass-button-wrap {--glass-padding:11px 18px!important;min-height:44px;min-width:130px}
 .office-arc-dense .arc-stage {height:clamp(370px,31vw,480px)}
-.office-arc-dense .arc-card {border-radius:22px;border:1px solid #ffffffa6;box-shadow:inset 0 1px 1px #fff,0 12px 28px #28231f20;height:calc(100% - 65px)}
+.office-arc-dense .arc-card {border-radius:22px;border:1px solid transparent;box-shadow:0 12px 28px #28231f20;height:calc(100% - 65px)}
 .office-arc-dense .arc-caption {left:10px;right:10px;bottom:10px;padding:15px 12px;border-radius:9px;background:#28231fd9}
 html[data-site] main .office-arc-dense .arc-caption h3 {font:500 clamp(17px,1.5vw,24px)/1.15 var(--display);margin:8px 0 14px}
 .office-arc-dense .arc-caption > span {font-size:9px;letter-spacing:.09em}
 .office-arc-dense .arc-caption a {font-size:11px;padding:10px 12px}
 .office-arc-dense .arc-controls button {background:#fffcf7;color:#772b35;box-shadow:none;border:1px solid #baa17b80}
 @media(max-width:699px){.office-arc-dense .arc-stage {height:390px}}
-.arc-stage:focus-visible {outline:none;box-shadow:inset 0 0 24px #30485c18;border-radius:24px}
+.arc-stage:focus-visible {outline:none;box-shadow:none;border-radius:24px}
 /* Coverflow perspective inspired by Skiper UI Skiper49 (https://skiper-ui.com).
    Unique result cards only: a single office never generates filler clones. */
 html[data-site] main .office-arc-dense .arc-stage {perspective:1200px;transform-style:preserve-3d;height:540px}

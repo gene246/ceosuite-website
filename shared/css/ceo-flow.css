@@ -190,10 +190,10 @@ html[data-site] main.regional-flow .regional-single article {display:grid;grid-t
 html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button:not(.orbit-pause)) {
   position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;
   background:linear-gradient(145deg,#ffffff50,#ffffff12 55%,#8888881a);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
-  border:1px solid #9996;box-shadow:inset 0 1px 1px #ffffffe6,inset 0 -1px 1px #0002,0 4px 12px #0000000c;
+  border:1px solid #9996;box-shadow:0 4px 12px #0000000c;
   transition:color 220ms ease,border-color 220ms ease,box-shadow 220ms ease,transform 160ms var(--motion-out);
 }
-html[data-site] .workspace-learn {display:flex;border-color:#ffffff66}
+html[data-site] .workspace-learn {display:flex;border-color:transparent}
 html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button:not(.orbit-pause))::before {
   content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(120deg,#c51d36,#870e21);transform:translateX(-102%);transition:transform 260ms var(--motion-out);pointer-events:none;
 }
@@ -226,7 +226,7 @@ html[data-site] :is([data-flow-glass],.stagger-controls button,.orbit-controls b
 .country-reverse .country-details {order:1}
 .country-visual {min-width:0;padding-block:22px}
 .country-stack {position:relative;display:grid;place-items:center;perspective:1100px;min-width:0;aspect-ratio:1.25;touch-action:pan-y;outline-offset:8px}
-.country-photo {position:absolute;width:76%;height:88%;border-radius:18px;isolation:isolate;background:#222;box-shadow:0 16px 40px #0003,inset 0 0 0 1px #fff4;transition:transform .6s var(--motion-out),opacity .4s ease;transform-style:preserve-3d;cursor:grab}
+.country-photo {position:absolute;width:76%;height:88%;border-radius:18px;isolation:isolate;background:#222;box-shadow:0 16px 40px #0003;transition:transform .6s var(--motion-out),opacity .4s ease;transform-style:preserve-3d;cursor:grab}
 .country-photo img {width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
 .country-photo::after {content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 45%,#000b);pointer-events:none}
 .country-photo-caption {position:absolute;bottom:22px;inset-inline:22px;z-index:2;color:white;transform:translateZ(20px)}

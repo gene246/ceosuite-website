@@ -99,7 +99,7 @@ p + p { margin-top: 1em; }
 .footer__col li { margin-bottom: 10px; }
 .footer__col a { opacity: .9; }
 .footer__col a:hover { color: var(--mint); opacity: 1; }
-.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .15); font-size: 14px; opacity: .9; }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid transparent; font-size: 14px; opacity: .9; }
 .footer__social { display: flex; gap: 12px; }
 .footer__social a { width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / .12); display: grid; place-items: center; transition: background .2s; }
 .footer__social a:hover { background: var(--mint); }
@@ -161,8 +161,8 @@ p + p { margin-top: 1em; }
 .compare__head--other { background: #6a6a6a; }
 .compare__head--ww { background: #202020; }
 .compare__head img { height: 44px; width: auto; }
-.compare__row-label { padding: 22px 12px; font-size: 22px; display: flex; align-items: center; border-bottom: 1px solid rgb(255 255 255 / .1); }
-.compare__cell { padding: 22px 20px; display: flex; align-items: center; gap: 14px; font-size: 19px; border-bottom: 1px solid rgb(255 255 255 / .1); }
+.compare__row-label { padding: 22px 12px; font-size: 22px; display: flex; align-items: center; border-bottom: 1px solid transparent; }
+.compare__cell { padding: 22px 20px; display: flex; align-items: center; gap: 14px; font-size: 19px; border-bottom: 1px solid transparent; }
 .compare__cell--other { background: #404040; }
 .compare__cell--ww { background: #202020; }
 .compare__cell img { width: 26px; height: 26px; flex: none; }
@@ -287,7 +287,7 @@ p + p { margin-top: 1em; }
   .nav-open .site-nav { transform: none; visibility: visible; }
   .nav-open { overflow: hidden; }
   .site-nav > ul { flex-direction: column; align-items: stretch; }
-  .site-nav a, .site-nav [data-dropdown-trigger] { width: 100%; justify-content: space-between; padding: 16px 4px; font-size: 19px; border-bottom: 1px solid rgb(255 255 255 / .12); border-radius: 0; }
+  .site-nav a, .site-nav [data-dropdown-trigger] { width: 100%; justify-content: space-between; padding: 16px 4px; font-size: 19px; border-bottom: 1px solid transparent; border-radius: 0; }
   .dropdown { position: static; box-shadow: none; background: transparent; opacity: 1; visibility: visible; transform: none; display: none; padding: 0 0 0 14px; }
   .dropdown a { color: #fff; border-bottom: 0; padding: 12px 4px; }
   .dropdown a:hover { background: transparent; color: var(--mint); }

@@ -14,8 +14,8 @@ html[data-site="ceosuite"] main.brands-page .brands-hero h1 {font:500 clamp(46px
 .brands-page .brands-hero-note span {opacity:.75;font-size:10px}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brand-card {
  display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid #baa17b45;border-radius:24px;overflow:hidden;
- background:linear-gradient(135deg,#fffaf0c2,#fffcf78f)!important;
- box-shadow:inset 0 1px 0 #ffffff59,0 10px 30px #30201812;
+ background:var(--paper,#fff)!important;
+ box-shadow:0 10px 30px #30201812;
 }
 html[data-site="ceosuite"] main#main.brands-page .brand-card .brand-card-media {flex:none;border-radius:0;margin:0;overflow:hidden}
 html[data-site="ceosuite"] main#main.brands-page .brand-card-media>div:first-child img {border-radius:0;aspect-ratio:1.65;object-fit:cover}
@@ -30,13 +30,13 @@ html[data-site="ceosuite"] main#main.brands-page .brand-card .brand-card-copy {d
  transition:opacity .35s ease,background-position 1s ease;
 }
 .brands-page .brand-card:is(:hover,:focus-within)::after {opacity:.35;background-position:100% 100%}
-html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brand-card:is(:hover,:focus-within) {border-color:#baa17b66;box-shadow:inset 0 1px 0 #ffffff59,0 16px 36px #30201826}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brand-card:is(:hover,:focus-within) {border-color:#baa17b66;box-shadow:0 16px 36px #30201826}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page [data-brand-glass] {
  --foreground:#582631;--background:#fffcf7;--glass-padding:15px 24px!important;
  display:inline-flex;align-items:center;justify-content:center;width:fit-content;min-height:48px;
  padding:0!important;border:0!important;border-radius:999px;background:transparent!important;box-shadow:none!important;color:#582631!important;text-decoration:none;
 }
-html[data-site="ceosuite"] main#main.brands-page [data-brand-glass] .glass-button {border-radius:999px;background:linear-gradient(-75deg,#fffcf799,#ffffffed,#fffcf799);min-height:48px}
+html[data-site="ceosuite"] main#main.brands-page [data-brand-glass] .glass-button {border-radius:999px;background:var(--paper,#fff);min-height:48px}
 html[data-site="ceosuite"] main#main.brands-page [data-brand-glass] .glass-button-text {color:#582631!important}
 .brands-page [data-brand-glass]:focus-visible {outline:2px solid #baa17b;outline-offset:5px}
 .brands-page .brands-hero-actions [data-brand-glass] span[aria-hidden] {margin-left:12px}

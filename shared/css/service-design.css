@@ -39,7 +39,7 @@ html[data-site][data-theme="ivory"] main.ceo-services-design .service-editorial-
 html[data-site][data-theme="ivory"] main.ceo-services-design .service-editorial-hero > .architectural-backdrop {display:none}
 html[data-site][data-theme="ivory"] main.ceo-services-design .service-motion-toggle {
   position:absolute;z-index:4;left:clamp(20px,5vw,80px);bottom:28px;min-height:44px;padding:10px 17px;
-  border:1px solid #ffffff90;border-radius:30px;background:#fffcf7e8;backdrop-filter:blur(16px);color:#28231f;font:500 11px/1.4 var(--ui);
+  border:1px solid transparent;border-radius:30px;background:#fffcf7e8;backdrop-filter:blur(16px);color:#28231f;font:500 11px/1.4 var(--ui);
 }
 html[data-site][data-theme="ivory"] main.ceo-services-design .service-motion-toggle[hidden] {display:none}
 html[data-site][data-theme="ivory"] main.ceo-services-design > .service-chapter {

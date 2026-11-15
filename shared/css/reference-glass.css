@@ -69,14 +69,13 @@
   -webkit-backdrop-filter:blur(clamp(1px,.125em,4px));
   backdrop-filter:blur(clamp(1px,.125em,4px));
   transition:all var(--anim-time)var(--anim-ease);
-  background:linear-gradient(-75deg,oklch(from var(--background)l c h/5%),oklch(from var(--background)l c h/20%),oklch(from var(--background)l c h/5%));
-  box-shadow:inset 0 .125em .125em oklch(from var(--foreground)l c h/5%),inset 0 -.125em .125em oklch(from var(--background)l c h/50%),0 .25em .125em -.125em oklch(from var(--foreground)l c h/20%),0 0 .1em .25em inset oklch(from var(--background)l c h/20%),0 0 oklch(from var(--background)l c h)
-}
+  background:var(--paper,#fff);
+  box-shadow:0 .25em .125em -.125em oklch(from var(--foreground)l c h/20%),0 0 oklch(from var(--background)l c h)}
 
 .glass-button:hover {
   -webkit-backdrop-filter:blur(.01em);
   backdrop-filter:blur(.01em);
-  box-shadow:inset 0 .125em .125em oklch(from var(--foreground)l c h/5%),inset 0 -.125em .125em oklch(from var(--background)l c h/50%),0 .15em .05em -.1em oklch(from var(--foreground)l c h/25%),0 0 .05em .1em inset oklch(from var(--background)l c h/50%),0 0 oklch(from var(--background)l c h);
+  box-shadow:0 .15em .05em -.1em oklch(from var(--foreground)l c h/25%),0 0 oklch(from var(--background)l c h);
   transform:scale(.975)
 }
 
@@ -119,41 +118,7 @@
   background-position:50% 15%
 }
 
-.glass-button:after {
-  content:"";
-  z-index:1;
-  width:calc(100% + var(--border-width));
-  height:calc(100% + var(--border-width));
-  top:0;
-  right:0;
-  bottom:0;
-  left:0;
-  top:calc(0% - var(--border-width)/2);
-  left:calc(0% - var(--border-width)/2);
-  padding:var(--border-width);
-  box-sizing:border-box;
-  background:conic-gradient(from var(--angle-1)at 50% 50%,oklch(from var(--foreground)l c h/50%)0%,transparent 5% 40%,oklch(from var(--foreground)l c h/50%)50%,transparent 60% 95%,oklch(from var(--foreground)l c h/50%)100%),linear-gradient(180deg,oklch(from var(--background)l c h/50%),oklch(from var(--background)l c h/50%));
-  transition:all var(--anim-time)var(--anim-ease),--angle-1 .5s ease;
-  box-shadow:inset 0 0 0 calc(var(--border-width)/2) oklch(from var(--background)l c h/50%);
-  border-radius:9999px;
-  position:absolute;
-  -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);
-  mask-image:linear-gradient(#000 0,#000 0),linear-gradient(#000 0,#000 0);
-  -webkit-mask-position:0 0,0 0;
-  mask-position:0 0,0 0;
-  -webkit-mask-size:auto,auto;
-  mask-size:auto,auto;
-  -webkit-mask-repeat:repeat,repeat;
-  mask-repeat:repeat,repeat;
-  -webkit-mask-clip:content-box,border-box;
-  mask-clip:content-box,border-box;
-  -webkit-mask-origin:content-box,border-box;
-  mask-origin:content-box,border-box;
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  -webkit-mask-source-type:auto,auto;
-  mask-mode:match-source,match-source
-}
+.glass-button:after {content:none}
 
 .glass-button:hover:after {
   --angle-1:-125deg
@@ -186,8 +151,7 @@
 }
 
 .glass-button-wrap:has(.glass-button:active) .glass-button {
-  box-shadow:inset 0 .125em .125em oklch(from var(--foreground)l c h/5%),inset 0 -.125em .125em oklch(from var(--background)l c h/50%),0 .125em .125em -.125em oklch(from var(--foreground)l c h/20%),0 0 .1em .25em inset oklch(from var(--background)l c h/20%),0 .225em .05em oklch(from var(--foreground)l c h/5%),0 .25em oklch(from var(--background)l c h/75%),inset 0 .25em .05em oklch(from var(--foreground)l c h/15%)
-}
+  box-shadow:0 .125em .125em -.125em oklch(from var(--foreground)l c h/20%),0 .225em .05em oklch(from var(--foreground)l c h/5%),0 .25em oklch(from var(--background)l c h/75%)}
 
 @media (hover: none) and (pointer: coarse) {
   .glass-button:after,
@@ -259,7 +223,7 @@ html[data-site] main :is(.orbit-controls,.country-stack-controls,.stagger-contro
 header.workspace-header .desktop-menu {position:relative;isolation:isolate}
 header.workspace-header .desktop-menu .nav-menu {position:relative;z-index:4}
 /* FAQ triggers use the same optical layers as the supplied glass button. */
-html[data-site] main .glass-disclosure:has(.faq-question) {padding:0;border-radius:20px;background:linear-gradient(125deg,#ffffffb8,#dce3e57a);box-shadow:inset 0 1px 0 #fff,0 8px 24px #27313a0d;overflow:visible}
+html[data-site] main .glass-disclosure:has(.faq-question) {padding:0;border-radius:20px;background:var(--paper,#fff);box-shadow:0 8px 24px #27313a0d;overflow:visible}
 html[data-site] main .glass-disclosure:has(.faq-question)::before {display:none!important}
 html[data-site] main .glass-disclosure .faq-question {padding:0;margin:0;border-radius:20px;color:#202528}
 html[data-site] main .glass-disclosure .faq-question::before {display:none}
@@ -275,5 +239,5 @@ html[data-site][data-theme="ivory"] main#main .ceo-service-enquiry-list a.glass-
  --foreground:#582631;--background:#fffcf7;--glass-padding:14px 24px!important;
  display:flex;padding:0!important;border:0!important;border-radius:999px;background:transparent!important;box-shadow:none!important;
 }
-html[data-site] main#main .ceo-service-enquiry-list a.glass-button-wrap .glass-button {border-radius:999px;min-height:48px;background:linear-gradient(-75deg,#ffffff55,#ffffffdd,#ffffff55)}
+html[data-site] main#main .ceo-service-enquiry-list a.glass-button-wrap .glass-button {border-radius:999px;min-height:48px;background:var(--paper,#fff)}
 html[data-site] main#main .ceo-service-enquiry-list a.glass-button-wrap .glass-button-text {color:#582631!important}
