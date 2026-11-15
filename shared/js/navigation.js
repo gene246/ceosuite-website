@@ -1,3 +1,13 @@
+// A short content-only entrance shared by both navigation paths.
+window.BrandPageTransition = function () {
+  const main = document.querySelector('main');
+  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  main.getAnimations().filter(animation => animation.id === 'brand-page-fade').forEach(animation => animation.cancel());
+  main.animate([{opacity:0},{opacity:1}], {
+    id:'brand-page-fade',duration:220,easing:'ease-out'
+  });
+};
+
 /* Replace the main content of compatible pages. The recovered widget bundles
    on the other templates keep their native document initialization. */
 (() => {
@@ -249,6 +259,7 @@
         window.Contact?.init();
       }
       rendered = url;
+      if (!listing) window.BrandPageTransition();
       window.dispatchEvent(new CustomEvent('brand:visit',{detail:{restoring}}));
       if (listing) window.ceoSuiteAfterLocationListRendered?.();
       if (!listing || traverse || url.hash) focusPage(url,traverse ? previousScroll.get(url.href) : null);

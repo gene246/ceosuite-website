@@ -56,6 +56,7 @@ export function createBrandView() {
       main.focus({preventScroll:true});
     }
     window.scrollTo(0,traverse ? host.scroll : 0);
+    window.BrandPageTransition?.();
     host = null;
     lastHostUrl = location.href;
     lastHostState = history.state;
@@ -98,6 +99,7 @@ export function createBrandView() {
     metadata(view);
     const child = view.frame.contentWindow;
     child.dispatchEvent(new Event('brand:visibility'));
+    child.BrandPageTransition?.();
     child.focus();
     if (!traverse) {
       const main = child.document.querySelector('main');
