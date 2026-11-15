@@ -9,14 +9,33 @@ function mount() {
   if(!main||main.querySelector('.office-comparison'))return;
   const old=main.querySelector('.plan-grid');if(!old)return;
   main.querySelector('h1').textContent='Compare Offices';
-  main.querySelector(':scope > p').textContent='Choose your countries and offices to compare locations, services and facilities.';
+  main.querySelector(':scope > p')?.remove();
   const root=document.createElement('section');root.className='office-comparison';root.setAttribute('aria-label','Compare Offices');old.replaceWith(root);
   const groups=countryGroups();
-  const selected=[directory[0],directory[1],directory[2]];
+  const selected=[directory[0],directory[1]];
+  const add=document.createElement('button');add.className='oc-add';add.type='button';
+  add.setAttribute('aria-label','Add office to comparison');
+  el('span',add,'+','oc-add-icon').setAttribute('aria-hidden','true');
+  const mobile=matchMedia('(max-width:700px)');
   const controls=el('div',root,'','oc-row oc-controls');
+  add.onclick=()=>{
+    if(mobile.matches||selected.length>=3)return;
+    selected.push(directory.find(o=>!selected.includes(o))||directory[0]);
+    renderControls();render();controls.querySelector('.oc-slot:last-of-type select').focus();
+  };
   const details=el('div',root,'','oc-details');details.setAttribute('aria-live','polite');
-  for(let i=0;i<3;i++) {
+  function renderControls() {
+  controls.replaceChildren();
+  for(let i=0;i<selected.length;i++) {
     const slot=el('div',controls,'','oc-slot');
+    const heading=el('div',slot,'','oc-slot-heading');
+    const remove=el('button',heading,'− Remove','oc-remove');remove.type='button';
+    remove.setAttribute('aria-label',`Remove office ${i+1}: ${selected[i].name}`);
+    remove.disabled=selected.length<=2;
+    remove.onclick=()=>{
+      if(mobile.matches||selected.length<=2)return;
+      selected.splice(i,1);renderControls();render();add.focus();
+    };
     const label=el('label',slot,'Country');label.htmlFor='oc-country-'+i;
     const country=el('select',slot);country.id=label.htmlFor;country.setAttribute('aria-label',`Country For Office ${i+1}`);
     for(const group of groups){const option=el('option',country,group.country);option.value=group.country;}
@@ -34,12 +53,18 @@ function mount() {
     office.addEventListener('change',()=>{selected[i]=directory.find(o=>o.slug===office.value);render();});
     fill();
   }
+  controls.append(add);
+  }
   function render() {
+    root.style.setProperty('--oc-columns',selected.length);
+    root.classList.toggle('oc-can-add',selected.length===2);
+    add.hidden=selected.length>=3;
+
     details.replaceChildren();
     const images=el('div',details,'','oc-row oc-images');
     for(const office of selected){const cell=el('div',images);const a=el('a',cell);a.href=office.href;const img=el('img',a);img.src=office.image;img.alt=office.name+' Exterior';img.loading='lazy';if(office.photoCredit&&office.photoCredit!=='CEO SUITE'){const credit=el('a',cell,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}}
     const names=el('div',details,'','oc-row oc-names');
-    for(const office of selected){const cell=el('div',names);el('p',cell,office.country,'oc-country');el('h2',cell,office.city+' - '+office.name);const link=el('a',cell,'View Office ↗');link.href=office.href;}
+    for(const office of selected){const cell=el('div',names);el('p',cell,office.country,'oc-country');el('h2',cell,office.city+' - '+office.name);const link=el('a',cell,'','oc-view');link.href=office.href;el('span',link,'View Office');el('span',link,'↗','oc-view-arrow').setAttribute('aria-hidden','true');}
     const rows=[['Address',o=>o.address],['Office Hours',o=>o.hours||'Contact Office For Details']];
     const normalize=service=>({'Private Office':'Private Offices','Virtual Office':'Virtual Offices'})[service]||service;
     const serviceNames=[...new Set(directory.flatMap(o=>(o.prices||[]).map(p=>normalize(p.service)).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));
@@ -47,7 +72,8 @@ function mount() {
     rows.push(['Facilities',o=>o.highlights?.map(h=>h.label).filter(Boolean).join(' · ')||'Contact Office For Details'],['Building',o=>o.buildingInfo?.join(' · ')||'Contact Office For Details']);
     for(const [name,value] of rows){const section=el('section',details,'','oc-category');el('h3',section,name);const row=el('div',section,'','oc-row');for(const office of selected)el('p',row,value(office));}
   }
-  render();
+  mobile.addEventListener('change',()=>{if(root.isConnected)render();});
+  renderControls();render();
 }
 mount();
 window.addEventListener('brand:visit',mount);

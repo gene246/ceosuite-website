@@ -22,7 +22,7 @@ window.addEventListener('brand:visit',syncButtonMotion);
 syncButtonMotion();
 function enhance(el) {
   // Directory controls stay lightweight and readable beside the map.
-  if(el.closest('header.workspace-header,.ceo-location-list')) return;
+  if(el.closest('header.workspace-header,.ceo-location-list,.plan-comparison')) return;
   if (/^View Office\b/i.test(el.textContent.trim()) && !el.matches('.squeeze-strip')) {mountLiquidMetal(el);return;}
   // Photo hit areas belong to carousel geometry, not the CTA button skin.
   if(el.matches('.brand-menu-toggle,.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger,.listing-photo-controls button') || el.classList.contains('liquid-reference-link')) return;
@@ -49,7 +49,7 @@ function mountCardButtons() {
 window.addEventListener('cards:decorated',mountCardButtons);
 function officeLinks(root) {
   const links=[...(root.matches?.('a,button')?[root]:[]),...root.querySelectorAll('a,button')];
-  links.filter(el=>/^View Office\b/i.test(el.textContent.trim())&&!el.matches('.squeeze-strip')&&!el.closest('.ceo-location-list')).forEach(mountLiquidMetal);
+  links.filter(el=>/^View Office\b/i.test(el.textContent.trim())&&!el.matches('.squeeze-strip')&&!el.closest('.ceo-location-list,.plan-comparison')).forEach(mountLiquidMetal);
 }
 function mount() {document.querySelectorAll(selector).forEach(enhance);mountCardButtons();officeLinks(document)}
 const observer=new MutationObserver(records=>{
