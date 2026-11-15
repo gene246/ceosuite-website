@@ -408,3 +408,12 @@ html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .position
  html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .postition-title{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 34px 22px 0}
  html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .postition-title::after{top:26px;transform:none}
 }
+
+/* One typographic hierarchy across CEO SUITE navigation dropdowns. */
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header :is(.sub-menu,.animated-dropdown-panel,.about-links-panel,.regional-menu-options) a {
+ font-family:var(--ui)!important;font-size:14px!important;font-weight:500!important;line-height:1.5!important;letter-spacing:normal!important;text-transform:none!important;
+}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header :is(.location-country-label,.about-group-label) {
+ font-family:var(--ui)!important;font-size:12px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--brand);
+}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .regional-menu-options .location-country-label {font-size:12px!important;line-height:1.4!important}
