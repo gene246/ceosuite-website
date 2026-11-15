@@ -1269,6 +1269,26 @@
   async function filterLocations() {
     const listing = document.querySelector('.ceo-location-list');
     if (!listing) return;
+    if (!listing.querySelector('.directory-toolbar')) {
+      const filters = listing.querySelector('.location-left-inner-container > .flex');
+      filters.classList.add('directory-toolbar');
+      listing.prepend(filters);
+      const mapPanel = listing.querySelector(':scope > .grid > div:nth-child(2)');
+      mapPanel.id = 'directory-map';
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'directory-map-toggle';
+      toggle.textContent = 'Show map';
+      toggle.setAttribute('aria-controls', mapPanel.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => {
+        const open = listing.classList.toggle('directory-map-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Hide map' : 'Show map';
+        window.dispatchEvent(new Event('resize'));
+      });
+      filters.append(toggle);
+    }
     const service = params.get('service') || params.get('ceo_svc');
     const city = params.get('ceo_loc') || pages.find(item => item.path === 'location-listing/'+page)?.city;
     const expressions = { 'private-offices': /private/i, 'virtual-offices': /virtual/i, coworking: /cowork|dedicated|day pass/i,
@@ -1333,7 +1353,12 @@
           }
           controls.insertBefore(count,controls.lastChild);photo.append(controls);
         }
-        const focus=()=>window.ceoSuiteFocusLocation?.(permalink);
+        const focus=()=>{
+          if (matchMedia('(max-width:1023px)').matches && !listing.classList.contains('directory-map-open')) {
+            listing.querySelector('.directory-map-toggle')?.click();
+          }
+          window.ceoSuiteFocusLocation?.(permalink);
+        };
         card.addEventListener('click',e=>{if(!e.target.closest('a,button,input,label'))focus();});
         card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focus();}});
         card.querySelector('a[href^="tel:"]')?.parentElement.classList.add('listing-phone');

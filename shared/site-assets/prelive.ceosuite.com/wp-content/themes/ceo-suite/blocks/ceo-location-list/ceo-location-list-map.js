@@ -22,6 +22,13 @@
   function fitState(animate = false) {
     if (!map || !stateBounds) return;
     map.setMinZoom(0);
+    // Start with the offices and their neighbourhoods, not the entire country.
+    const offices = [...markerByUrl.values()].map(marker => marker.getLatLng());
+    if (offices.length) {
+      map.setMaxBounds(stateBounds.pad(.15));
+      map.fitBounds(L.latLngBounds(offices), {padding:[40,40],maxZoom:14,animate:animate&&!reducedMotion(),duration:.7});
+      return;
+    }
     const zoom = map.getBoundsZoom(stateBounds, false, L.point(48,48));
     map.setMinZoom(zoom);
     map.setMaxBounds(stateBounds.pad(.15));

@@ -2232,3 +2232,69 @@ html[data-site="ceosuite"] .ceo-location-detail-available-services .available-se
 html[data-site="ceosuite"] .ceo-location-detail-available-services :is(.button-collpase,.available-service-button-collpase-content) {
  background:transparent!important;box-shadow:none!important;border-radius:0!important;
 }
+
+/* Location directory: compact introduction, readable results and a supporting map. */
+html[data-page^="location-listing/"] {
+ .ceo-location-banner {background:#f4efe7;color:#28231f;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:0;min-height:0}
+ .ceo-location-banner > div {width:100%;max-width:850px;padding:32px 40px 32px max(24px,5vw);margin:0}
+ .ceo-location-banner > img {position:relative;height:100%;max-height:280px;min-height:0}
+ .ceo-location-banner .architectural-backdrop {display:none}
+ .ceo-location-banner .js-hero-subtitle {color:#772b35;font-size:12px;letter-spacing:.16em}
+ .ceo-location-banner h1 {color:#28231f;font-size:clamp(26px,2.8vw,40px);line-height:1.15;text-shadow:none}
+ .ceo-location-banner .js-hero-contact {margin-top:16px;color:#62594f}
+ .ceo-location-banner .js-hero-contact h3 {font:400 14px/1.6 var(--body)!important;color:inherit}
+}
+html[data-site="ceosuite"] .ceo-location-list {
+ background:#faf8f4;padding:28px max(5%,calc((100% - 1320px)/2)) 48px;
+ .directory-toolbar {display:flex;align-items:center;gap:12px;padding:0 0 24px;position:relative;z-index:5}
+ .directory-toolbar .custom-dropdown {width:240px;min-width:0;margin:0;flex:0 1 240px}
+ .directory-toolbar .selected-text {border-radius:10px;background:#fff;padding:14px 42px 14px 16px;box-shadow:0 2px 8px #28231f06;border:1px solid #ddd5ca;font-size:15px}
+ .directory-map-toggle {display:none}
+ > .grid {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+ > .grid > div:nth-child(-n+2) {height:auto;padding:0;min-width:0}
+ :is(.location-left-container,.location-left-inner-container) {height:auto}
+ .location-left-inner-container > div:has(.js-location-showing) {margin:0}
+ .js-location-showing {padding:0 0 14px;font-size:12px;letter-spacing:.08em;color:#75685c}
+ .custom-location-scrollbar {height:auto;flex:initial;overflow:visible;padding:0;aspect-ratio:auto}
+ .js-location-results {padding:0;gap:18px;grid-template-columns:1fr}
+ .js-location-results > div:not([hidden]) {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);border:0;border-radius:16px;background:#fff;box-shadow:0 5px 24px #3527190c;overflow:hidden;transform:none}
+ .js-location-results > div > .listing-photo {height:100%;min-height:235px;margin:0}
+ .js-location-results > div > div:nth-child(2) {padding:24px;align-self:center}
+ .js-location-results h6 {font-size:23px;line-height:1.2;margin-bottom:12px}
+ .js-location-results h6 ~ div {font-size:14px;line-height:1.6}
+ .listing-phone {margin:12px 0}
+ .listing-phone a {padding:0;border:0;background:none;box-shadow:none;color:#62594f;text-decoration:underline;text-underline-offset:3px}
+ .js-location-results a[href]:not([href^="tel:"]) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;background:#772b35;color:white;border:0;border-radius:24px;font-size:14px;margin:8px 0 0}
+ .js-location-results a[href]:not([href^="tel:"]):hover {background:#58232c}
+ > .grid > div:nth-child(2) {position:sticky;top:120px;padding-top:33px}
+ .js-ceo-location-map {height:360px;border:0;border-radius:16px;box-shadow:0 5px 24px #3527190c}
+ .photo-glass-light {display:none}
+ @media(max-width:1023px) {
+  > .grid {grid-template-columns:1fr}
+  > .grid > div:nth-child(2) {display:none;position:static;padding-top:0}
+  &.directory-map-open > .grid > div:nth-child(2) {display:block}
+  .directory-map-toggle {display:block;margin-left:auto;flex-shrink:0;min-height:44px;padding:10px 16px;border:1px solid #b5a393;border-radius:10px;background:transparent;color:#772b35;font:500 14px var(--ui)}
+ }
+ @media(max-width:600px) {
+  padding:20px 5% 32px;
+  .directory-toolbar {flex-wrap:wrap;gap:10px;padding-bottom:20px}
+  .directory-toolbar .custom-dropdown {width:auto;flex:1 1 calc(50% - 5px)}
+  .directory-toolbar .selected-text {font-size:13px;padding-left:12px}
+  .directory-map-toggle {margin-left:0}
+  .js-location-results > div:not([hidden]) {grid-template-columns:1fr}
+  .js-location-results > div > .listing-photo {height:190px;min-height:0}
+  .js-location-results > div > div:nth-child(2) {padding:20px}
+  .js-ceo-location-map {height:300px}
+ }
+}
+@media(max-width:700px) {
+ html[data-page^="location-listing/"] .ceo-location-banner > img {display:none}
+ html[data-page^="location-listing/"] .ceo-location-banner > div {padding:28px 5%}
+}
+html[data-site="ceosuite"] .ceo-location-list .directory-toolbar {flex-direction:row}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .ceo-location-list .js-location-results a[href]:not([href^="tel:"]) {color:#fff!important;background:#772b35}
+html[data-site="ceosuite"] .ceo-location-list .directory-toolbar .selected-text::after {right:16px!important}
+@media(max-width:600px) {
+ html[data-site="ceosuite"]:has(.ceo-location-list) :is(.workspace-call,.workspace-whatsapp,.workspace-chat) {position:relative!important;inset:auto!important;display:inline-flex!important;vertical-align:middle;margin:16px 8px;width:48px;height:48px}
+ html[data-site="ceosuite"]:has(.ceo-location-list) .workspace-call {margin-left:20px}
+}
