@@ -1,11 +1,10 @@
-@font-face{font-family:Inter;src:url("../fonts/Inter-Latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url("../fonts/PlayfairDisplay-Latin.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@import url('./typography.css');
 
 html[data-site] {
   --ink:#272727; --brand:#4f4f4f; --brand-dark:#363636; --paper:#fff; --wash:#f8f8f8; --line:#dddddd;
   --section-tint:#ececec; --section-rule:#cacaca; --section-muted:#5c5c5c;
   --section-space:clamp(2.75rem,5.8vw,6.25rem);
-  --display:"Playfair Display",Georgia,serif; --ui:Inter,Arial,sans-serif; --enquiry-color:var(--brand);
+  --display:Inter,Arial,sans-serif; --ui:'Albert Sans',Arial,sans-serif; --enquiry-color:var(--brand);
   scroll-padding-top:5rem;
 }
 html[data-site="workwise"] {

@@ -1,10 +1,10 @@
-@font-face{font-family:Wise;src:url('../../shared/fonts/AlbertSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@import url('../../shared/css/typography.css');
 /* Work Wise owns its visual language. CEO SUITE never loads this sheet. */
 html[data-site="workwise"][data-theme="wise"]{
   --blue:#29246a;--deep-blue:#201c52;--sky:#f1f3f8;--ink:#172b4d;--paper:#fff;--wash:#f6f7f9;
   --brand:var(--blue);--brand-dark:var(--deep-blue);--accent:var(--blue);--enquiry-color:var(--blue);
   --line:#d9dce6;--section-tint:var(--sky);--section-rule:#d9dce6;--section-muted:#596171;--muted:#596171;
-  --section-text:var(--ink);--display:Wise,Arial,sans-serif;--ui:Wise,Arial,sans-serif;
+  --section-text:var(--ink);--display:'Albert Sans',Arial,sans-serif;--ui:Arimo,Arial,sans-serif;
   --chrome:var(--blue);--chrome-text:#fff;--chrome-muted:#dce9ff;--chrome-accent:#fff;--chrome-rule:#ffffff45;
   --masthead:#fff;--cream:#fff;--night:var(--deep-blue);--glass-paper:#fff;--glass-night:var(--deep-blue);
   color-scheme:light;scroll-padding-top:100px;
@@ -343,7 +343,7 @@ html[data-site="workwise"] .ww-directory-actions .ww-button{min-height:46px;padd
 .ww-directory-note{font-size:14px;color:var(--muted);margin:28px 0 0}
 
 /* Inversion circle: matching foreground and clip geometry supplied by entry.js. */
-.ww-intro{position:fixed;inset:0;z-index:2147483647;isolation:isolate;background:#fff;color:#29246a;overflow:hidden;touch-action:none;font-family:Wise,Arial,sans-serif;will-change:transform}
+.ww-intro{position:fixed;inset:0;z-index:2147483647;isolation:isolate;background:#fff;color:#29246a;overflow:hidden;touch-action:none;font-family:var(--display);will-change:transform}
 .ww-intro-ball{position:absolute;top:50%;left:50%;width:0;height:0;background:#29246a;border-radius:50%;will-change:transform,width,height}
 .ww-intro-layer{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;pointer-events:none}
 .ww-intro-layer .ww-intro-brand{font-size:clamp(64px,13vw,190px);font-weight:850;letter-spacing:-.075em;line-height:.95;margin:0 0 32px;color:inherit}

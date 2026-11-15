@@ -38,6 +38,17 @@ CEO SUITE entrance timing lives in `shared/js/page-arrival.js`. It sequences the
 
 Section spacing and curved colour handoffs are shared across both brands through `shared/css/section-flow.css` and `shared/js/section-flow.js`. Handoffs sit inside existing section padding, leaving controls, anchors and reading order intact. They are decorative, ignore pointer input and respect reduced motion. The reference is [3D Portfolio](https://ottermind.ai/explore/website/3d-jack-portfolio-hero).
 
+## Typography
+
+Use at most three readable text font families per brand. `shared/css/typography.css` owns the approved pool and heading/body/UI roles; do not add page-specific font families or restore legacy decorative faces.
+
+| Brand | Headings | Body | Navigation and controls |
+| --- | --- | --- | --- |
+| CEO SUITE | Inter | Arimo | Albert Sans |
+| Work Wise | Albert Sans | Inter | Arimo |
+
+Fonts are self-hosted. Logo artwork is preserved; system glyph fallbacks remain available for names and non-Latin content. Run `python scripts/test-typography.py` with the local server on port 8080 to check computed fonts and responsive bounds across representative templates.
+
 ## Design validation
 
 With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered. Run `python scripts/test-page-arrival.py` for entrance sequencing, interruption, page history, office views and reduced-motion checks.

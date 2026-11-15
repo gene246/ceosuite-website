@@ -11,7 +11,7 @@ Preserve routes, content, rates, enquiry integrations and booking behaviour. No 
 
 ## Design decisions
 - Palette: brand indigo #29246a, deep indigo #201c52, silver grey #f1f3f8, white #ffffff, ink #172b4d, muted #596171.
-- Typography: local Albert Sans, rounded and bold for headings, regular for body copy.
+- Typography: three-family pool managed by `shared/css/typography.css`: Albert Sans headings, Inter body text, Arimo navigation and controls. CEO SUITE uses the same local pool with different role assignments.
 - Layout: solid blue header with white navigation and tour CTA; compact interactive Kiln wordmark above a centered headline, indigo shader glow and wide photo/sticker collage; blue benefit strip; interactive workspace selector; location pair; clear questions and closing invitation.
 - Motion: brief skippable inversion-circle entry, staged hero entrance, pointer-responsive photo collage, animated workspace changes, scroll-driven decorative rotation, interactive geometric footer and responsive controls.
 - Distinction: solid colour and direct language replace the luxury glass/ivory treatment. Reuse existing product photographs and actual prices.
