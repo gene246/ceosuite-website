@@ -1,0 +1,52 @@
+/* Centered atmospheric hero, with Work Wise's paper-and-photo details. */
+.ww-hero-branded{isolation:isolate;padding:100px 0 72px;background:#fff}
+.ww-hero-atmosphere{position:absolute;inset:0 0 auto;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% -20%,#29246ab0 0%,#817db547 32%,#f1f3f800 68%)}
+.ww-hero-shader{display:block;width:100%;height:100%;opacity:0;transition:opacity 1s}
+.ww-hero-shader[data-ready]{opacity:1}
+.ww-hero-branded .ww-hero-wordmark{width:min(330px,65%);margin:0 auto 24px}
+.ww-hero-branded .ww-hero-wordmark-fallback{font-size:58px}
+.ww-hero-branded .ww-hero-grid{display:flex;flex-direction:column;gap:44px;min-height:0}
+.ww-hero-branded .ww-hero-copy{max-width:900px;width:100%;text-align:center}
+.ww-hero-branded .ww-kicker{justify-content:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+html[data-site="workwise"] .ww-hero-branded h1{font-size:clamp(48px,6.5vw,94px);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
+.ww-hero-branded .ww-hero-copy>p:not(.ww-kicker){max-width:500px;margin-inline:auto;font-size:19px;color:#596171}
+.ww-hero-branded .ww-hero-actions{justify-content:center;margin-top:26px;gap:24px}
+.ww-hero-branded .ww-small-note{font-size:12px!important;margin-top:22px;justify-content:center}
+.ww-hero-branded .ww-photo-playground{width:min(100%,1020px);min-height:360px;margin:12px auto 0}
+.ww-hero-branded .ww-photo-playground::before{width:85%;height:80%;top:15%;right:8%;border-radius:50%;background:#f1f3f8;transform:rotate(-5deg)}
+.ww-hero-branded .ww-photo-main{width:76%;height:330px;left:12%;top:0;border-radius:20px;transform:perspective(1000px) rotate(-2deg) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));box-shadow:0 22px 50px #201c521a}
+.ww-hero-branded .ww-photo-main img{object-position:center 55%}
+.ww-hero-branded .ww-photo-main figcaption{bottom:18px;left:20px;border-radius:4px;transform:rotate(-2deg);box-shadow:0 3px 10px #201c521a}
+.ww-hero-branded .ww-photo-small{width:23%;height:170px;right:-1%;bottom:4px;border-radius:12px;transform:rotate(8deg);box-shadow:0 15px 30px #201c5220}
+.ww-hero-branded .ww-sticker{top:4px;right:0;width:132px;height:132px;transform:rotate(12deg);box-shadow:0 10px 20px #201c5226}
+.ww-hero-branded .ww-doodle{left:-1%;bottom:25px;font-size:19px;transform:rotate(-10deg)}
+.ww-hero-branded .ww-asterisk{left:4%;top:-30px;font-size:76px}
+@media(max-width:850px){
+ .ww-hero-branded{padding:64px 0 50px}
+ .ww-hero-branded .ww-hero-grid{gap:34px}
+ .ww-hero-branded .ww-photo-playground{min-height:320px}
+ .ww-hero-branded .ww-photo-main{width:82%;height:280px;left:7%}
+ .ww-hero-branded .ww-photo-small{width:28%;height:135px;right:0}
+ .ww-hero-branded .ww-sticker{width:105px;height:105px;font-size:13px}
+ .ww-hero-branded .ww-sticker strong{font-size:29px}
+ .ww-hero-branded .ww-doodle{font-size:16px;left:0;bottom:0}
+}
+@media(max-width:520px){
+ .ww-hero-branded{padding:52px 0 38px}
+ .ww-hero-atmosphere{height:430px}
+ .ww-hero-branded .ww-hero-wordmark{width:230px;max-width:70%;margin-bottom:24px}
+ .ww-hero-branded .ww-kicker{font-size:10px;letter-spacing:.045em}
+ html[data-site="workwise"] .ww-hero-branded h1{font-size:clamp(42px,11vw,58px);margin:18px 0}
+ .ww-hero-branded .ww-hero-copy>p:not(.ww-kicker){font-size:16px;max-width:310px}
+ .ww-hero-branded .ww-hero-actions{gap:18px;margin-top:24px}
+ .ww-hero-branded .ww-photo-playground{min-height:285px;margin-top:8px}
+ .ww-hero-branded .ww-photo-main{width:92%;height:210px;left:0;border-width:5px;border-radius:14px}
+ .ww-hero-branded .ww-photo-main figcaption{font-size:10px;padding:7px 10px;bottom:12px;left:10px}
+ .ww-hero-branded .ww-photo-small{width:37%;height:108px;bottom:5px;border-width:5px}
+ .ww-hero-branded .ww-sticker{width:84px;height:84px;top:-18px;right:0;font-size:11px;outline-width:3px}
+ .ww-hero-branded .ww-sticker strong{font-size:24px}
+ .ww-hero-branded .ww-asterisk{font-size:48px;left:0;top:-30px}
+ .ww-hero-branded .ww-doodle{font-size:14px;left:5%;bottom:0}
+ .ww-hero-branded .ww-doodle svg{width:52px;height:32px;margin-left:24px}
+}
+@media(prefers-reduced-motion:reduce){.ww-hero-shader{transition:none}}

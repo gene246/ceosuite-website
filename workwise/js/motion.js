@@ -10,6 +10,50 @@ export function mountMotion() {
   let frame=0;
   const ribbon=main.querySelector('.ww-ribbon-track');
   const animations=new Set();
+  main.querySelectorAll('.ceo-blogs_list form [x-data]').forEach(control=>{
+    const button=control.querySelector('button'), panel=control.querySelector('[x-show]');
+    if(!button||!panel)return;
+    const close=()=>{panel.style.display='none';button.setAttribute('aria-expanded','false');};
+    close();
+    button.addEventListener('click',()=>{
+      const open=button.getAttribute('aria-expanded')!=='true';
+      panel.style.display=open?'block':'none';
+      button.setAttribute('aria-expanded',String(open));
+    },options);
+    document.addEventListener('click',e=>{if(!control.contains(e.target))close();},options);
+    control.addEventListener('keydown',e=>{if(e.key==='Escape'){close();button.focus();}},options);
+  });
+  // Native details need to remain open until their closing slide finishes.
+  main.querySelectorAll('.ww-faqs details').forEach(detail=>{
+    const summary=detail.querySelector('summary');
+    let desired=detail.open, slide;
+    function settleDetail(){
+      slide?.cancel();slide=null;
+      detail.open=desired;
+      detail.style.removeProperty('height');
+      detail.style.removeProperty('overflow');
+    }
+    summary.addEventListener('click',event=>{
+      event.preventDefault();
+      const from=detail.getBoundingClientRect().height;
+      desired=!desired;
+      slide?.cancel();
+      detail.open=true;
+      detail.style.removeProperty('height');
+      const to=desired?detail.getBoundingClientRect().height:summary.getBoundingClientRect().height+
+        parseFloat(getComputedStyle(detail).borderBottomWidth);
+      summary.setAttribute('aria-expanded',String(desired));
+      if(reduced.matches){settleDetail();return;}
+      detail.style.overflow='hidden';
+      const animation=detail.animate([{height:from+'px'},{height:to+'px'}],{
+        duration:420,easing:'cubic-bezier(.22,1,.36,1)'
+      });
+      slide=animation;animations.add(animation);
+      animation.finished.then(()=>{if(slide===animation)settleDetail();}).catch(()=>{}).finally(()=>animations.delete(animation));
+    },options);
+    reduced.addEventListener('change',settleDetail,options);
+    window.addEventListener('resize',settleDetail,options);
+  });
   // Keep content present and readable without JavaScript. Animate only when
   // its own block enters view, including cards below the first screenful.
   const selector='.ww-section-heading,.ww-good-intro,.ww-benefits > div,.ww-location-meta,.ww-community-copy,.ww-faq-intro,.ww-directory-heading,.ww-directory-card';

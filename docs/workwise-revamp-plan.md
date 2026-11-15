@@ -10,9 +10,9 @@ Static HTML/CSS/JavaScript. Recovered Work Wise templates use shared `brand-desi
 Preserve routes, content, rates, enquiry integrations and booking behaviour. No new dependencies or production deployments. The user authorised a checkpoint commit/push before the next motion pass; 705aadb is pushed to origin/WorkWise-GPT. The user subsequently requested committing and pushing the validated navbar, hero, motion, focus and FAQ improvements together. Respect reduced motion, keyboard access and narrow screens. Work on `WorkWise-GPT`, based on current `origin/main` (c32b38f).
 
 ## Design decisions
-- Palette: electric blue #1757ed, deep blue #123b9b, sky #e8f2ff, white #ffffff, ink #172b4d, muted #53627a.
+- Palette: brand indigo #29246a, deep indigo #201c52, silver grey #f1f3f8, white #ffffff, ink #172b4d, muted #596171.
 - Typography: local Albert Sans, rounded and bold for headings, regular for body copy.
-- Layout: solid blue header with white navigation and tour CTA; oversized interactive Kiln wordmark above a compact headline and photo collage; blue benefit strip; interactive workspace selector; location pair; clear questions and closing invitation.
+- Layout: solid blue header with white navigation and tour CTA; compact interactive Kiln wordmark above a centered headline, indigo shader glow and wide photo/sticker collage; blue benefit strip; interactive workspace selector; location pair; clear questions and closing invitation.
 - Motion: brief skippable inversion-circle entry, staged hero entrance, pointer-responsive photo collage, animated workspace changes, scroll-driven decorative rotation, interactive geometric footer and responsive controls.
 - Distinction: solid colour and direct language replace the luxury glass/ivory treatment. Reuse existing product photographs and actual prices.
 
@@ -58,6 +58,15 @@ Follow-up request: adapt the user's supplied 21st.dev React sources to the exist
 External booking services were not tested as completed purchases, and no enquiry was sent. Existing business content and published rates were preserved rather than verified against live commercial availability.
 
 ## Outcome
-Delivered a new homepage, brand-specific navigation/footer, site-wide blue-and-white styling, interactive workspace selector, responsive photo motion, accessible disclosures and improved catalogue layouts. Eight optimized WebP derivatives total approximately 748 KB; no new dependencies. Build and targeted browser checks pass. Work remains local and uncommitted on `WorkWise-GPT`; no deployment or push performed.
+Delivered a new homepage, brand-specific navigation/footer, site-wide blue-and-white styling, interactive workspace selector, responsive photo motion, accessible disclosures and improved catalogue layouts. Eight optimized WebP derivatives total approximately 748 KB; no new dependencies. Build and targeted browser checks pass. The initial navigation, hero and FAQ pass was committed as `4e9dfa6` on `WorkWise-GPT`. Subsequent theme and responsive improvements are covered by the release audit below.
 
-Follow-up complete: rebuilt the space cards with prices on white surfaces; adapted the supplied Kiln footer (procedural SVG letters, weight lens, stamp, changing graphic background) and inversion-circle loader (approximately 2.45 seconds, entry/refresh only, skip and reduced motion). Removed Work Wise glass imports, including transitive carousel imports, while preserving carousel caption sizing and original enquiry destinations.
+Follow-up complete: rebuilt the space cards with prices on white surfaces; adapted the supplied Kiln footer (procedural SVG letters, weight lens, stamp, changing graphic background) and inversion-circle loader (approximately 2.7 seconds, entry/refresh only, skip and reduced motion). Removed Work Wise glass imports, including transitive carousel imports, while preserving carousel caption sizing and original enquiry destinations.
+
+
+## 2026-11-16 responsive release audit
+
+The release includes the deeper indigo theme, centered shader hero, navbar logo wave, eased entry loader, hover dropdowns and sliding FAQs. Interior improvements cover blog controls and compact mobile headings, white mindset icons, location/enquiry card contrast, the centered calendar, and CTA/footer separation. CEO SUITE service photos and careers disclosures retain the ivory brand styling. Both brands now create paragraph-based enquiry drafts with bold WhatsApp values and optional rich email copying.
+
+The final layout pass removed inherited Work Wise header divider marks and fixed a desktop selector overriding the compact mobile blog heading. `scripts/test-responsive-layout.py` scans every public HTML route at four widths and three scroll positions; diagnostic output is kept under `.playwright-mcp/`. Current enquiry journeys are validated by `scripts/test-enquiry-flow.py`, and Work Wise routes/interactions by `scripts/test-workwise-redesign.py`. Older `test-content-functionality.py` and `test-service-design.py` still encode superseded Continue-button and repeated-carousel assumptions; they are not used as release gates for the current UI. No enquiry was sent and no external booking was completed.
+
+Final validation: all 167 public routes passed at 1440, 768, 390 and 320px (668 viewport checks, each sampled at the top, middle and bottom). No route-load or horizontal-overflow failures remained. Work Wise journey checks, current CEO SUITE enquiry journeys, contact-template tests, local link/image checks, JavaScript syntax checks and the production build passed. The user authorised committing and pushing all changes to `WorkWise-GPT`; production `main` was not changed.

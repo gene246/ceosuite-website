@@ -32,6 +32,8 @@
   let width = innerWidth, height = innerHeight;
   const ball = screen.querySelector('.ww-intro-ball');
   const inverse = screen.querySelector('.ww-intro-inverse');
+  const brands = screen.querySelectorAll('.ww-intro-brand');
+  const taglines = screen.querySelectorAll('.ww-intro-layer > p:last-child');
   const skip = screen.querySelector('button');
   function isolate() {
     if (ended) return;
@@ -53,21 +55,39 @@
   }
   const deadline = setTimeout(finish,3400);
   const clamp = value => Math.min(1,Math.max(0,value));
+  const outCubic = p => 1 - (1-p)**3;
+  const inOutQuint = p => p < .5 ? 16*p**5 : 1-(-2*p+2)**5/2;
+  // A small overshoot gives the circle weight without an elastic bounce loop.
+  const outBack = p => 1 + 2.1*(p-1)**3 + 1.1*(p-1)**2;
   function paint(now) {
     if (ended) return;
     const elapsed = now - started;
-    const p1 = clamp(elapsed / 950), p2 = clamp((elapsed - 1000) / 900);
-    const eased = p1 < .5 ? 8 * p1 ** 4 : 1 - (-2 * p1 + 2) ** 4 / 2;
+    const rise = outBack(clamp((elapsed-100)/780));
+    const anticipation = Math.sin(clamp((elapsed-880)/260)*Math.PI);
+    const expansion = inOutQuint(clamp((elapsed-1140)/820));
     const size = Math.min(380,width * .62);
-    const offset = (1-eased) * (height/2 + size/2);
-    const diameter = size + p2*p2 * (Math.max(width,height)*2.8-size);
+    const offset = (1-rise) * (height/2 + size/2) + anticipation*8;
+    const cover = Math.hypot(width,height)+40;
+    const diameter = size*(1-anticipation*.07) + expansion*(cover-size);
     const radius = diameter/2, y = height/2+offset;
     ball.style.width = ball.style.height = diameter+'px';
     ball.style.transform = `translate(-50%, calc(-50% + ${offset}px))`;
     inverse.style.clipPath = `circle(${radius}px at ${width/2}px ${y}px)`;
-    screen.classList.toggle('ww-intro-covered',p2 > .5);
-    if (elapsed > 2000) screen.style.transform = `translateY(${-clamp((elapsed-2000)/450)*100}%)`;
-    if (elapsed >= 2450) { finish(); return; }
+    screen.classList.toggle('ww-intro-covered',expansion > .5);
+    // Both text layers use identical motion, keeping the inversion aligned.
+    const brandIn = outCubic(clamp((elapsed-80)/600));
+    const taglineIn = outCubic(clamp((elapsed-260)/620));
+    const textOut = outCubic(clamp((elapsed-2020)/350));
+    brands.forEach(node=>{
+      node.style.opacity=brandIn*(1-textOut);
+      node.style.transform=`translateY(${(1-brandIn)*28-textOut*16}px) scale(${.96+.04*brandIn})`;
+    });
+    taglines.forEach(node=>{
+      node.style.opacity=taglineIn*(1-textOut);
+      node.style.transform=`translateY(${(1-taglineIn)*18-textOut*10}px)`;
+    });
+    if (elapsed > 2070) screen.style.transform = `translateY(${-inOutQuint(clamp((elapsed-2070)/630))*100}%)`;
+    if (elapsed >= 2700) { finish(); return; }
     frame = requestAnimationFrame(paint);
   }
   frame = requestAnimationFrame(paint);

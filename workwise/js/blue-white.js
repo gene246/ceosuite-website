@@ -24,6 +24,11 @@
         ${link('get-in-touch.html','Get in touch')}${link('book-a-tour.html','Come take a look <span class="ww-arrow" aria-hidden="true">↗</span>','ww-button')}
       </nav></div></header>`;
   }
+  import(new URL('logo-wave.js',moduleBase)).then(({mountLogoWave})=>mountLogoWave(document.querySelector('.ww-header .ww-logo')));
+  import(new URL('hero-shader.js',moduleBase)).then(({mountHeroShader})=>{
+    mountHeroShader();
+    window.addEventListener('brand:visit',mountHeroShader);
+  });
   const footer = document.querySelector('footer') || document.getElementById('ww-footer');
   if (footer) {
     footer.outerHTML = `<footer class="ww-footer"><div class="ww-wrap">
@@ -86,8 +91,42 @@
     if (returnFocus) menuButton?.focus();
   }
   menuButton?.addEventListener('click', () => setMenu(!nav.hasAttribute('data-open')));
+  const hoverPointer = matchMedia('(hover:hover) and (pointer:fine)');
   nav?.querySelectorAll('details').forEach(detail => {
-    detail.addEventListener('toggle', () => { if (detail.open) closeDisclosures(detail); });
+    const panel = detail.querySelector('.ww-nav-panel');
+    let leaveTimer, exitAnimation;
+    function cancelExit() {
+      clearTimeout(leaveTimer);
+      exitAnimation?.cancel();
+      exitAnimation = null;
+    }
+    detail.addEventListener('pointerenter', event => {
+      if (mobile.matches || !hoverPointer.matches || event.pointerType === 'touch') return;
+      cancelExit();
+      closeDisclosures(detail);
+      detail.open = true;
+    });
+    detail.addEventListener('pointerleave', event => {
+      if (mobile.matches || !hoverPointer.matches || event.pointerType === 'touch') return;
+      cancelExit();
+      // Allow the pointer to cross the gap and preserve keyboard use inside the menu.
+      leaveTimer = setTimeout(() => {
+        if (!detail.open || detail.contains(document.activeElement)) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { detail.open = false; return; }
+        const animation = panel.animate([{clipPath:getComputedStyle(panel).clipPath},{clipPath:'inset(0 -12px 100% -8px)'}],{duration:220,easing:'cubic-bezier(.4,0,.2,1)'});
+        exitAnimation = animation;
+        animation.finished.then(() => {
+          if (exitAnimation !== animation) return;
+          detail.open = false;
+          exitAnimation = null;
+        }).catch(() => {});
+      },180);
+    });
+    detail.addEventListener('focusin', cancelExit);
+    detail.addEventListener('toggle', () => {
+      if (detail.open) closeDisclosures(detail);
+      else cancelExit();
+    });
   });
   document.addEventListener('click', event => {
     if (!event.target.closest('.ww-header')) { closeDisclosures(); setMenu(false); }

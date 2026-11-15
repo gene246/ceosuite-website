@@ -71,7 +71,7 @@ with sync_playwright() as pw:
                 expect(page.locator('.ww-directory-card')).to_have_count(4)
                 rows = page.locator('.ww-directory-card').evaluate_all('cards=>cards.map(e=>({x:e.offsetLeft,y:e.offsetTop,h:e.offsetHeight}))')
                 assert (rows[0]['y'] == rows[1]['y']) == (width > 700), rows
-                assert page.locator('.ww-directory-price').evaluate_all("prices=>prices.every(e=>getComputedStyle(e).color==='rgb(23, 87, 237)')")
+                assert page.locator('.ww-directory-price').evaluate_all("prices=>prices.every(e=>getComputedStyle(e).color==='rgb(41, 36, 106)')")
         assert not glass_requests, glass_requests
         print(f'PASS {width}px: {len(files)} Work Wise routes, brand chrome, no horizontal overflow', flush=True)
 
@@ -97,7 +97,7 @@ with sync_playwright() as pw:
             page.keyboard.press('Escape')
             expect(page.get_by_role('button',name='Open menu',exact=True)).to_be_focused()
         else:
-            page.locator('.ww-nav summary').first.click()
+            page.locator('.ww-nav summary').first.hover()
             expect(page.locator('.ww-nav-panel').first).to_be_visible()
             page.keyboard.press('Escape')
             expect(page.locator('.ww-nav summary').first).to_be_focused()

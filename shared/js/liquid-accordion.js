@@ -135,7 +135,7 @@ function mount(root,items){
 function scan(){
  for(const [root,dispose] of groups)if(!root.isConnected){dispose();groups.delete(root);}
  const parents=new Map();document.querySelectorAll(selector).forEach(item=>{
-  if(item.closest('.liquid-accordion,.ceo-location-detail-available-services'))return;
+  if(item.closest('.liquid-accordion,.ceo-location-detail-available-services,.ceo-open-position'))return;
   const root=item.parentElement;const items=parents.get(root)||[];items.push(item);parents.set(root,items);
  });
  for(const [root,items] of parents)if(!groups.has(root))mount(root,items);

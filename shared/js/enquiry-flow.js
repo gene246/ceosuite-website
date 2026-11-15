@@ -300,6 +300,10 @@ function mount() {
         for(const channel of ['whatsapp','email'])button(send,channel==='whatsapp'?'Open WhatsApp':'Open Email',()=>{
           if(window.Contact.send(channel,sources.get(purpose).template,variables()))window.Contact.toast('Your app opens with the enquiry ready. Press Send there to share it.');
         },'ef-button ef-primary');
+        if (navigator.clipboard?.write && window.ClipboardItem) {
+          button(send,'Copy formatted email',()=>window.Contact.copyEmail(sources.get(purpose).template,variables()),'ef-button');
+          node('p',body,'For bold details in your email, copy the formatted message, open Email, then replace the message body by pasting.','ef-help');
+        }
         const hosted=sources.get(purpose).hosted;
         if(hosted){const link=node('a',body,purpose==='booking'?'Use the Original Online Booking Page ↗':'Use the Original Online Form ↗','ef-text-button');const url=new URL(hosted);if(purpose==='booking'){const id=spaceRules.find(s=>s.value===values.space)?.id;if(id)url.searchParams.set('booking_space',id);}link.href=url;link.target='_blank';link.rel='noopener';}
       } else {

@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     page.emulate_media(reduced_motion='reduce')
     page.wait_for_timeout(80)
     assert letter.locator('path').evaluate('e=>e.getAnimations().length===0')
-    assert page.locator('.ww-header').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(23, 87, 237)'
+    assert page.locator('.ww-header').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(41, 36, 106)'
     assert page.locator('.ww-header .ww-nav > a.ww-button').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(255, 255, 255)'
     print('PASS hero Kiln reveal after intro, hover lens, keyboard stamp, reduced motion and contrasting navigation',flush=True)
 

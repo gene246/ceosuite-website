@@ -41,7 +41,9 @@
  * TEMPLATE SYNTAX  (see ceosuite/data/contact-templates.js)
  * ---------------------------------------------------------------------------
  *   subject: 'Enquiry: {interest}'
- *   body:    'Hi, I am {name} from {company}.\nPhone: {phone}'
+ *   body:    'Hello, I would like to enquire.\n\n{details}'
+ *   - {details} creates paragraphs from the supplied enquiry fields.
+ *   - WhatsApp values are bold; formatted email HTML is available for copying.
  *   - {name} is replaced by the form field / data-var-name value.
  *   - A line whose placeholders are ALL empty is dropped, so optional fields
  *     (e.g. company) never leave an ugly "from ." in the message.
@@ -77,15 +79,74 @@
   }
 
   /** Public: build {subject, body} for a template key + values. */
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function enquiryDetails(vars) {
+    const paragraphs = [], identity = [], preferences = [], schedule = [], contact = [];
+    if (vars.fullName) identity.push('My name is ' + vars.fullName + (vars.company ? ', and I represent ' + vars.company : '') + '.');
+    else if (vars.company) identity.push('I represent ' + vars.company + '.');
+    if (vars.job) identity.push('My position is ' + vars.job + '.');
+    const area = [...new Set([vars.cityChoice, vars.country].filter(Boolean))].join(', ');
+    if (vars.location) preferences.push('My preferred office is ' + vars.location + (area ? ' in ' + area : '') + '.');
+    else if (area) preferences.push('I am interested in options in ' + area + '.');
+    const interests = [...new Set([vars.interest, vars.service, vars.space].filter(Boolean))];
+    if (interests.length) preferences.push('I am interested in ' + interests.join(', ') + '.');
+    if (vars.people) preferences.push('The space would accommodate ' + vars.people + ' people.');
+    if (vars.duration) preferences.push('My preferred booking duration is ' + vars.duration + '.');
+    if (vars.property) preferences.push('I would like to discuss a partnership for ' + vars.property + '.');
+    if (vars.askingRent) preferences.push('The asking rent is ' + vars.askingRent + '.');
+    const dates = vars.dates || vars.date, time = vars.timeRange || vars.time;
+    if (dates) schedule.push('My preferred ' + (vars.dates ? 'dates are ' : 'date is ') + dates + (time ? ', at ' + time : '') + '.');
+    else if (time) schedule.push('My preferred time is ' + time + '.');
+    if (vars.startDate) schedule.push('I would like to start on ' + vars.startDate + '.');
+    if (vars.timeZone) schedule.push('These times are in ' + vars.timeZone + '.');
+    if (vars.estimate) schedule.push('The estimated total is ' + vars.estimate + ', subject to confirmation.');
+    if (vars.email || vars.phone) contact.push('You can reach me ' + [vars.email && 'by email at ' + vars.email, vars.phone && 'by phone on ' + vars.phone].filter(Boolean).join(' or ') + '.');
+    if (vars.contact) contact.push('My preferred contact details are ' + vars.contact + '.');
+    const introduction = [...identity, ...preferences, ...schedule];
+    if (introduction.length) paragraphs.push(introduction.join(' '));
+    for (const key of ['message','remark','notes']) if (vars[key]) paragraphs.push(vars[key]);
+    if (contact.length) paragraphs.push(contact.join(' '));
+    return paragraphs.join('\n\n');
+  }
+
   function buildMessage(templateKey, vars, channel = 'email') {
     vars = { ...(vars || {}) };
     vars.fullName = vars.name || [vars.firstName, vars.lastName].filter(Boolean).join(' ');
     var entry = TEMPLATES[templateKey] || TEMPLATES.general || { subject: 'Enquiry', body: 'Hello, I would like to know more.' };
     var tpl = entry[channel] || entry;
+    function render(format) {
+      const values = {};
+      for (const [key, value] of Object.entries(vars)) {
+        const text = value == null ? '' : String(value).trim();
+        values[key] = !text ? '' : format === 'html' ? '<strong>' + escapeHtml(text) + '</strong>' : format === 'whatsapp' ? '*' + text + '*' : text;
+      }
+      values.details = enquiryDetails(values);
+      const body = fillMultiline(format === 'html' ? escapeHtml(tpl.body || '') : tpl.body || '', values);
+      return format === 'html' ? body.split('\n\n').map(p => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('') : body;
+    }
     return {
       subject: fill(tpl.subject || '', vars).text.trim().replace(/\s+[-–—]$/, ''),
-      body: fillMultiline(tpl.body || '', vars),
+      body: render(channel),
+      html: channel === 'email' ? render('html') : undefined,
     };
+  }
+
+  async function copyEmail(templateKey, vars) {
+    try {
+      const msg = buildMessage(templateKey, vars, 'email');
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([msg.html], {type:'text/html'}),
+        'text/plain': new Blob([msg.body], {type:'text/plain'})
+      })]);
+      toast('Formatted email copied. Open Email, select the message body and paste to keep bold details.');
+      return true;
+    } catch (_) {
+      toast('Formatted copying is unavailable. Open Email to use the plain-text version.');
+      return false;
+    }
   }
 
   /* ---------- 2. URL building -------------------------------------------- */
@@ -211,7 +272,7 @@
   }
 
   // Public API (handy from the console or other scripts, e.g. Contact.send('whatsapp','general',{}))
-  window.Contact = { buildMessage: buildMessage, urlFor: urlFor, send: send, isConfigured: isConfigured, toast: toast, init: init };
+  window.Contact = { buildMessage: buildMessage, copyEmail: copyEmail, urlFor: urlFor, send: send, isConfigured: isConfigured, toast: toast, init: init };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
