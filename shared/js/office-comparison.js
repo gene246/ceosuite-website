@@ -18,10 +18,36 @@ function mount() {
   el('span',add,'+','oc-add-icon').setAttribute('aria-hidden','true');
   const mobile=matchMedia('(max-width:700px)');
   const controls=el('div',root,'','oc-row oc-controls');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  let changing=false;
+  async function changeColumns(removeIndex=null) {
+    if(changing)return;
+    changing=true;
+    const rows=[...root.querySelectorAll('.oc-row')];
+    const before=rows.map(row=>[...row.children].filter(n=>n!==add).map(n=>n.getBoundingClientRect()));
+    if(removeIndex!==null&&!reduced.matches) {
+      await Promise.all(rows.map(row=>row.children[removeIndex]).filter(Boolean).map(node=>node.animate(
+        [{opacity:1,translate:'0 0'},{opacity:0,translate:'20px 0'}],
+        {duration:180,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{})));
+    }
+    if(removeIndex===null)selected.push(directory.find(o=>!selected.includes(o))||directory[0]);
+    else selected.splice(removeIndex,1);
+    renderControls();render();
+    if(!reduced.matches) [...root.querySelectorAll('.oc-row')].forEach((row,r)=>{
+      [...row.children].filter(n=>n!==add).forEach((node,i)=>{
+        const old=before[r]?.[removeIndex!==null&&i>=removeIndex?i+1:i];
+        const now=node.getBoundingClientRect();
+        node.animate(old?[{transform:`translateX(${old.left-now.left}px) scaleX(${old.width/now.width})`},{transform:'none'}]:
+          [{opacity:0,translate:'24px 0'},{opacity:1,translate:'0 0'}],
+          {duration:360,easing:'cubic-bezier(.22,1,.36,1)'});
+      });
+    });
+    changing=false;
+    if(removeIndex===null)controls.querySelector('.oc-slot:last-of-type select').focus();else add.focus();
+  }
   add.onclick=()=>{
     if(mobile.matches||selected.length>=3)return;
-    selected.push(directory.find(o=>!selected.includes(o))||directory[0]);
-    renderControls();render();controls.querySelector('.oc-slot:last-of-type select').focus();
+    changeColumns();
   };
   const details=el('div',root,'','oc-details');details.setAttribute('aria-live','polite');
   function renderControls() {
@@ -34,7 +60,7 @@ function mount() {
     remove.disabled=selected.length<=2;
     remove.onclick=()=>{
       if(mobile.matches||selected.length<=2)return;
-      selected.splice(i,1);renderControls();render();add.focus();
+      changeColumns(i);
     };
     const label=el('label',slot,'Country');label.htmlFor='oc-country-'+i;
     const country=el('select',slot);country.id=label.htmlFor;country.setAttribute('aria-label',`Country For Office ${i+1}`);
@@ -49,13 +75,13 @@ function mount() {
       }
       office.value=selected[i].slug;
     }
-    country.addEventListener('change',()=>{selected[i]=directory.find(o=>o.country===country.value);fill();render();});
-    office.addEventListener('change',()=>{selected[i]=directory.find(o=>o.slug===office.value);render();});
+    country.addEventListener('change',()=>{selected[i]=directory.find(o=>o.country===country.value);fill();render(i);});
+    office.addEventListener('change',()=>{selected[i]=directory.find(o=>o.slug===office.value);render(i);});
     fill();
   }
   controls.append(add);
   }
-  function render() {
+  function render(changedIndex=null) {
     root.style.setProperty('--oc-columns',selected.length);
     root.classList.toggle('oc-can-add',selected.length===2);
     add.hidden=selected.length>=3;
@@ -71,6 +97,9 @@ function mount() {
     for(const service of serviceNames)rows.push([service,o=>{const price=o.prices?.find(p=>normalize(p.service)===service);return price?(price.price||'Price On Enquiry')+(price.unit?' '+price.unit:''):'Contact Office For Availability';}]);
     rows.push(['Facilities',o=>o.highlights?.map(h=>h.label).filter(Boolean).join(' · ')||'Contact Office For Details'],['Building',o=>o.buildingInfo?.join(' · ')||'Contact Office For Details']);
     for(const [name,value] of rows){const section=el('section',details,'','oc-category');el('h3',section,name);const row=el('div',section,'','oc-row');for(const office of selected)el('p',row,value(office));}
+    if(changedIndex!==null&&!reduced.matches) details.querySelectorAll('.oc-row').forEach(row=>{
+      row.children[changedIndex]?.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
   }
   mobile.addEventListener('change',()=>{if(root.isConnected)render();});
   renderControls();render();

@@ -1712,12 +1712,19 @@
       });
       sync(select);
     }
+    let pickerMotion;
     function close() {
       if (!field) return;
       trigger.setAttribute('aria-expanded','false');
       trigger.removeAttribute('aria-activedescendant');
-      if (popup.hidePopover && popup.matches(':popover-open')) popup.hidePopover();
-      popup.hidden = true;
+      const animateClose=field.closest('.office-comparison')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+      pickerMotion?.cancel();
+      const hide=()=>{if(popup.hidePopover&&popup.matches(':popover-open'))popup.hidePopover();popup.hidden=true;popup.inert=false;};
+      if(animateClose){
+        popup.inert=true;
+        pickerMotion=popup.animate([{opacity:1,clipPath:'inset(0 0 0)',translate:'0 0'},{opacity:0,clipPath:'inset(0 0 100%)',translate:'0 -8px'}],{duration:180,easing:'ease-in',fill:'forwards'});
+        pickerMotion.onfinish=hide;
+      }else hide();
       cancelAnimationFrame(placementFrame);
       field = trigger = null;
       search = '';
@@ -1793,7 +1800,9 @@
     }
     function open(select) {
       close();
+      pickerMotion?.cancel();popup.inert=false;
       field = select;
+      popup.toggleAttribute('data-comparison-picker',Boolean(select.closest('.office-comparison')));
       trigger = select.parentElement;
       roomBelow(trigger);
       trigger.setAttribute('aria-expanded','true');
@@ -1802,6 +1811,9 @@
       if (popup.showPopover) popup.showPopover();
       position();
       if (field) render();
+      if(select.closest('.office-comparison')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+        pickerMotion=popup.animate([{opacity:0,clipPath:'inset(0 0 100%)',translate:'0 -8px'},{opacity:1,clipPath:'inset(0 0 0)',translate:'0 0'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+      }
     }
     function choose(row) {
       if (!field || !row || row.hasAttribute('aria-disabled')) return;

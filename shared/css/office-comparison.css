@@ -2,16 +2,16 @@
 .office-comparison * {box-sizing:border-box}
 .oc-row {display:grid;grid-template-columns:repeat(var(--oc-columns,3),minmax(0,1fr));gap:clamp(20px,4vw,64px)}
 .oc-slot {min-width:0}
-.oc-slot label {display:block;margin:14px 0 8px;font-size:.95rem;font-weight:650;color:var(--brand,#772b35);padding-bottom:8px;border-bottom:1px solid var(--line,#cbbca9)}
+.oc-slot label {display:block;margin:14px 0 8px;font-size:.95rem;font-weight:650;color:var(--brand,#772b35);padding-bottom:0;border-bottom:0}
 .oc-slot select {display:block;width:100%;min-width:0;max-width:100%;padding:15px 34px 15px 12px;border:1px solid #c4c6cb;border-radius:9px;background:#fff;color:#1d1d1f;font:inherit;text-overflow:ellipsis;cursor:pointer}
 .oc-slot select:focus-visible {outline:3px solid #3177ba;outline-offset:3px}
-.oc-images {margin:36px 0 22px}
+.oc-images {margin:56px 0 30px}
 .oc-images>div>a:first-child {display:block;width:80%;margin-inline:auto;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:var(--wash,#e9dfd2)}
 .oc-images img {display:block;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:inherit}
 .oc-names h2 {font:600 clamp(1rem,1.7vw,1.4rem)/1.4 var(--ui);letter-spacing:-.02em;margin:8px 0 14px}
 .oc-country {font-size:.78rem;color:#696b70}
 .oc-names a {color:var(--accent,#a31024);font-size:.88rem;text-underline-offset:5px}
-.oc-category {padding-top:42px}
+.oc-category {padding-top:60px}
 .oc-category h3 {font-size:clamp(1.1rem,1.5vw,1.25rem);font-weight:700;color:var(--brand,#772b35);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line,#cbbca9);width:100%}
 .oc-category p {margin:0;font-size:.94rem;line-height:1.65;overflow-wrap:anywhere;white-space:pre-line}
 @media(max-width:700px){
@@ -20,7 +20,8 @@
   .oc-slot select {font-size:.78rem;padding:12px 22px 12px 8px}
   .oc-images>div>a:first-child {border-radius:8px}
   .oc-category p {font-size:.82rem}
-  .oc-category {padding-top:30px}
+  .oc-category {padding-top:42px}
+  .oc-images {margin:40px 0 26px}
 }
 
 .oc-slot-heading {display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:600;min-height:40px}
@@ -84,3 +85,7 @@ html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-ad
 html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):focus-visible,
 html[data-site] main#main.plan-comparison .office-comparison .oc-view:focus-visible span {color:var(--brand,#772b35)!important}
 @media(prefers-reduced-motion:reduce) {html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add)::before {transition:none}}
+
+/* The picker uses one reversible JS transition instead of stacked entrance effects. */
+.workspace-options[data-comparison-picker] {animation:none!important}
+.office-comparison .oc-row> * {transform-origin:left center}
