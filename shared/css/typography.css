@@ -22,3 +22,6 @@ html[data-site] :is(h1,h2,h3,h4,h5,h6,.heading1,.heading2,.heading3,.heading4,.h
 html[data-site] :is(button,input,select,textarea,label,summary,nav,.font-tertiary,.ww-button,.ef-button,.enquiry-action,.glass-button){font-family:var(--ui)!important}
 html[data-site] :is(h1,h2,h3,h4,h5,h6) :is(span,strong,em,a,button){font-family:inherit!important}
 html[data-site] :is(nav,button,summary) :is(span,a,p,li){font-family:inherit!important}
+/* Embedded maps otherwise reintroduce Helvetica and Lucida through Leaflet. */
+html[data-site] .leaflet-container,
+html[data-site] .leaflet-container :is(.leaflet-control,.leaflet-control a,.leaflet-control span,.leaflet-popup-content,.leaflet-tooltip){font-family:var(--ui)!important}

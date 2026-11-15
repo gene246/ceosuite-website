@@ -49,6 +49,8 @@ Use at most three readable text font families per brand. `shared/css/typography.
 
 Fonts are self-hosted. Logo artwork is preserved; system glyph fallbacks remain available for names and non-Latin content. Run `python scripts/test-typography.py` with the local server on port 8080 to check computed fonts and responsive bounds across representative templates.
 
+For live audits, set `TEST_BASE_URL` to the deployed site origin. Both typography and responsive-layout checks accept `TEST_WIDTHS` as comma-separated viewport widths. Set `TEST_FONTS=1` with `scripts/test-responsive-layout.py` to verify font downloads and the approved font pool across every public route. External embeds are excluded; no enquiries are sent.
+
 ## Design validation
 
 With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered. Run `python scripts/test-page-arrival.py` for entrance sequencing, interruption, page history, office views and reduced-motion checks.

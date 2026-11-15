@@ -400,6 +400,9 @@ html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .apply-bt
 html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .apply-btn:hover{background:#5d2029}
 html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .position-content{padding:0 0 26px;background:none;border:0;max-width:85ch}
 @media(max-width:600px){
+ /* Keep application cards clear on narrow screens, matching the enquiry flow. */
+ html[data-site="ceosuite"]:has(.ceo-open-position) :is(.workspace-call,.workspace-whatsapp,.workspace-chat){position:relative!important;inset:auto!important;display:inline-flex!important;vertical-align:middle;margin:16px 8px;width:48px;height:48px}
+ html[data-site="ceosuite"]:has(.ceo-open-position) .workspace-call{margin-left:20px}
  html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .custom-dropdown{max-width:none}
  html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .position-list{padding-inline:18px}
  html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position .postition-title{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 34px 22px 0}
