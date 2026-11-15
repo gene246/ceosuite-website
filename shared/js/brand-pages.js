@@ -1272,6 +1272,9 @@
     if (!listing.querySelector('.directory-toolbar')) {
       const filters = listing.querySelector('.location-left-inner-container > .flex');
       filters.classList.add('directory-toolbar');
+      if (document.documentElement.dataset.page?.startsWith('location-listing/')) {
+        filters.querySelectorAll('.custom-dropdown').forEach(dropdown => dropdown.remove());
+      }
       listing.prepend(filters);
       const mapPanel = listing.querySelector(':scope > .grid > div:nth-child(2)');
       mapPanel.id = 'directory-map';
