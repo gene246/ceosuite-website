@@ -212,8 +212,7 @@ html[data-site="ceosuite"] #guided-enquiry .ef-time-controls select {width:auto;
 html[data-site="ceosuite"] #guided-enquiry .ef-time-select .ef-clock-value {font-size:15px;line-height:1.5;margin:14px 0 0}
 html[data-site="ceosuite"] #guided-enquiry .ef-time-presets {display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 html[data-site="ceosuite"] #guided-enquiry.enquiry-flow .ef-time-presets button {padding:8px 12px;min-height:40px;font-size:12px;border-radius:24px}
-html[data-site="ceosuite"][data-page="contact-us"] footer .footer-groups .footer-our-locations-menu>.sub-menu {grid-template-columns:repeat(2,max-content);gap:0 24px;justify-content:start}
-html[data-site="ceosuite"][data-page="contact-us"] footer .footer-our-locations-menu>.sub-menu a {padding-block:5px;min-height:36px}
+/* Footer locations use the shared responsive grouping on every page. */
 @media(max-width:800px) {html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px) {html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {grid-template-columns:1fr;gap:10px}}
 

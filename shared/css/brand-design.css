@@ -448,7 +448,9 @@ html[data-site] footer .footer-layout .footer-groups .footer-menu .menu>li>:is(a
   letter-spacing:.095em;text-transform:uppercase;opacity:1;
 }
 footer .footer-groups .footer-menu .sub-menu {display:grid;gap:4px;margin:0;padding:0}
-footer .footer-groups .footer-our-locations-menu>.sub-menu {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+html[data-site="ceosuite"] footer .footer-layout .footer-groups .footer-menu .footer-our-locations-menu>.sub-menu {grid-template-columns:repeat(2,minmax(0,max-content));gap:clamp(.125rem,.3vw,.25rem) clamp(.875rem,2vw,1.75rem);justify-content:start;align-content:start}
+html[data-site="ceosuite"] footer .footer-layout .footer-groups .footer-menu .footer-our-locations-menu>.sub-menu a {padding-block:clamp(.2rem,.4vw,.35rem);line-height:1.45}
+@media(pointer:coarse) {html[data-site="ceosuite"] footer .footer-layout .footer-groups .footer-menu .footer-our-locations-menu>.sub-menu a {min-height:2.75rem;display:flex;align-items:center}}
 html[data-site] footer .footer-layout .footer-groups .footer-menu .menu .sub-menu a,.site-footer .footer__col a {
   display:inline-block;color:var(--chrome-text);font:400 .91rem/1.45 var(--ui);opacity:1;padding:4px 0;margin:0;
 }
