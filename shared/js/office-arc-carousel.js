@@ -65,7 +65,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
    const image=new Image();image.src=place.src;image.alt='';image.loading='lazy';image.draggable=false;
    const button=document.createElement('button');button.type='button';button.className='arc-select';button.setAttribute('aria-label','Show '+place.name);button.onclick=()=>{if(!moved)select(position+((i-position+panels.length*20+panels.length/2)%panels.length+panels.length)%panels.length-panels.length/2)};
    const caption=document.createElement('div');caption.className='arc-caption';const city=document.createElement('span');city.textContent=place.city;const title=document.createElement('h3');title.textContent=place.name;
-   const a=document.createElement('a');a.href=new URL(place.office?.href||'#',base);a.textContent='View Office ↗';a.setAttribute('aria-label','View office at '+place.name);a.setAttribute('data-flow-glass','');
+   const a=document.createElement('a');a.href=new URL(place.office?.href||'#',base);a.textContent='View Office ↗';a.setAttribute('aria-label','View office at '+place.name);a.setAttribute('data-ceo-button','');
    caption.append(city,title,a);card.append(image,button,caption);stage.append(card);panels.push(card);
   });
   section.querySelectorAll('.arc-controls button').forEach(b=>b.disabled=list.length<2);draw();wake();

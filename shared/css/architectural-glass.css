@@ -99,10 +99,6 @@ html[data-site] main#main.ceo-home-flow .workspace-audience {
 }
 html[data-site] main#main.ceo-home-flow .workspace-audience li::before {background:#5062701f;border:1px solid #50627038}
 html[data-site] main#main.ceo-home-flow .workspace-audience li::after {border-color:#3c4e5b}
-html[data-site] main#main.ceo-home-flow .workspace-learn.glass-button-wrap {
-  --foreground:#25313b;--background:#fff;color:#25313b!important;
-  margin:auto 0 0;font-size:.86rem;--glass-padding:12px 18px!important;min-height:44px;
-}
 html[data-site] main#main.ceo-home-flow .ceo-premium-workspace .swiper-slide>a.group:is(:hover,:focus-visible) {
   background:var(--paper,#fff);border-color:transparent;
   box-shadow:0 24px 48px #30373024,0 0 0 1px #ffffff3d;
@@ -328,20 +324,14 @@ html[data-site] main .glass-disclosure .accordion__panel {color:#4a554e}
 html[data-site] main .available-service-button-collpase.glass-disclosure .button-collpase {background:var(--paper,#fff);border:1px solid transparent;box-shadow:none;backdrop-filter:blur(16px);border-radius:16px;color:#29312e}
 html[data-site] main .glass-disclosure .available-service-button-collpase-content {background:var(--paper,#fff);backdrop-filter:blur(22px);border:1px solid transparent;border-radius:0 0 16px 16px;box-shadow:0 16px 30px #23302c18;color:#29312e}
 /* Office Services uses a tabbed disclosure, not an accordion. Keep its original
-   selection behaviour and apply the same reflective well to the selected tab. */
+   selection behaviour and use a solid burgundy fill for the selected tab. */
 html[data-site] main .ceo-office-banner-with-tabs {background:#eeede8}
-html[data-site] main .office-service-tabs {border:1px solid transparent;border-radius:18px;background:var(--paper,#fff);color:#29312e;box-shadow:none;backdrop-filter:blur(18px);transition:background .45s,box-shadow .45s,color .45s}
-html[data-site] main .office-service-tabs.active {background:linear-gradient(135deg,#313b36e6,#151d18d9);color:#fff;border-color:transparent;box-shadow:0 10px 24px #23302c20}
+html[data-site] main .office-service-tabs {border:1px solid transparent;border-radius:18px;background:var(--paper,#fff);color:#29312e;box-shadow:none;backdrop-filter:none;transition:background .3s,box-shadow .3s,color .3s}
+html[data-site] main .office-service-tabs.active {background:#772b35;color:#fff;border-color:transparent;box-shadow:0 10px 24px #23302c20}
 html[data-site] main .office-service-tabs:is(:hover,:focus-visible) {box-shadow:0 7px 20px #23302c20}
 @media(prefers-reduced-motion:no-preference) {
   main .glass-disclosure>.disclosure-track {transition-duration:420ms;transition-timing-function:cubic-bezier(.25,.7,.25,1)}
 }
-
-/* Keep the Locations chevron inside its glass hit target. */
-header.workspace-header .regional-menu-item>button.glass-button-wrap {gap:0}
-header.workspace-header .regional-menu-item>button.glass-button-wrap::after {display:none}
-.regional-menu-item>button.glass-button-wrap .glass-button-text {display:flex;align-items:center;gap:9px}
-.regional-menu-item>button.glass-button-wrap .glass-button-text::before {content:"";order:2;width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
 
 @media(max-width:900px) {
  .ceo-home-flow .ceo-trust-by-counter .container-sm>div {grid-template-columns:1fr;gap:24px}
@@ -396,12 +386,11 @@ html[data-site] main .client-logo-cell img {width:100%;height:100%;object-fit:co
 html[data-site] main .perspective-stories .stagger-track {display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;perspective:1400px;padding:24px 0 40px;gap:0;overflow:visible}
 html[data-site] main .perspective-stories figure {width:44%;max-width:510px;grid-column:1;grid-row:1;transform-origin:center;backface-visibility:hidden;transition:transform .8s cubic-bezier(.22,.75,.2,1),opacity .65s,visibility .65s;transform:translateX(0) scale(.78);opacity:0;z-index:0;min-height:420px;background:var(--paper,#fff)}
 html[data-site] main .perspective-stories figure[data-side="0"] {transform:translateX(0) rotateY(0);opacity:1;z-index:3;box-shadow:0 22px 48px #23302c1c}
-html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-83%) rotateY(-20deg) scale(.84);opacity:.68;z-index:1;cursor:pointer}
-html[data-site] main .perspective-stories figure[data-side="1"] {transform:translateX(83%) rotateY(20deg) scale(.84);opacity:.68;z-index:1;cursor:pointer}
+html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-83%) rotateY(-20deg) scale(.84);opacity:1;z-index:1;cursor:pointer}
+html[data-site] main .perspective-stories figure[data-side="1"] {transform:translateX(83%) rotateY(20deg) scale(.84);opacity:1;z-index:1;cursor:pointer}
 html[data-site] main .perspective-stories figure[data-side="2"] {visibility:hidden;pointer-events:none}
-/* Old flow hover rules changed arrows to white on an equally white surface. */
+
 html[data-site] main .stagger-controls button:is(button,:hover,:focus-visible,:active),
-html[data-site] main .stagger-controls button .glass-button-text,
 html[data-site] main .stagger-controls button .flow-arrow {--foreground:#202623;color:#202623!important;-webkit-text-fill-color:#202623!important;opacity:1!important}
 @media(max-width:699px) {
  html[data-site] main .perspective-stories figure {width:86%;max-width:none;min-height:390px;padding:24px}
@@ -587,13 +576,6 @@ html[data-site] main .service-glass-card .button-collpase>.flex>div {flex-wrap:w
 html[data-site] main .service-glass-card .button-collpase .text-white {color:#202932!important}
 html[data-site] main .service-glass-card .button-collpase .mb-\[13px\] {margin-bottom:0}
 html[data-site] main .service-glass-card .available-service-button-collpase-content {padding:18px;background:#edf2f5ed;border:0;color:#202932}
-html[data-site] main .service-glass-card a.glass-button-wrap:is(a,:hover,:focus-visible,:active) {
- --foreground:#202932;--background:#fff;--glass-padding:12px 20px;
- display:inline-flex;align-self:flex-start;min-height:44px;max-width:100%;width:auto;
- color:#202932!important;-webkit-text-fill-color:#202932!important;font-weight:600;white-space:normal;
-}
-html[data-site] main .service-glass-card a.glass-button-wrap .glass-button-text {color:#202932!important;line-height:1.35}
-html[data-site] main .service-glass-card a.glass-button-wrap .glass-button {background:var(--paper,#fff)}
 @media(hover:hover) and (pointer:fine) {
  html[data-site] main .service-glass-card:hover {translate:0 -3px;box-shadow:0 18px 44px #20334630}
 }
@@ -626,9 +608,6 @@ html[data-site="workwise"] [data-ambient] {--ambient-accent:34,86,137}
 }
 
 [data-ambient]>.architectural-backdrop i {translate:var(--ambient-x,0px) calc(var(--ambient-y,0px) + var(--glass-depth,0px));transition:translate 650ms cubic-bezier(.2,.7,.2,1)}
-html[data-site] main .service-glass-card button.book-a-tour-button.glass-button-wrap:is(button,:hover,:focus-visible,:active) {
- --foreground:#202932;--background:#fff;--glass-padding:12px 20px;display:inline-flex;min-height:44px;max-width:100%;width:auto;color:#202932!important;-webkit-text-fill-color:#202932!important;font-weight:600;
-}
 @media(prefers-reduced-motion:reduce) {
  [data-ambient]>.architectural-backdrop i {translate:none!important;transition:none!important}
 }
@@ -636,7 +615,6 @@ html[data-site] main .service-glass-card button.book-a-tour-button.glass-button-
 html[data-site] main .service-glass-card>div:first-child {display:flex;flex-direction:column;flex:1}
 html[data-site] main .service-glass-card>div:first-child>div {display:flex;flex-direction:column;flex:1}
 html[data-site] main .service-glass-card>div:first-child>div>div:has(>a,>button) {margin-top:auto;padding-top:20px;padding-left:0}
-html[data-site] main .service-glass-card>div:first-child>div>div:has(>a,>button)>.glass-button-wrap {margin-top:0}
 
 /* One continuous ambient scene behind the office rail, never a nested shader. */
 html[data-site] main .ceo-location-near-you .office-expanding>.architectural-backdrop {display:none}

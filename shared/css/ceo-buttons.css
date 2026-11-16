@@ -1,0 +1,84 @@
+/* CEO SUITE: fixed silhouettes, solid colour reveals and a small directional cue.
+   Inspired by the supplied Flow, Origin and Interactive Hover button references. */
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button {
+  --button-bg:#772b35;
+  --button-ink:#fffcf7;
+  --button-reveal:#54202a;
+  --button-hover-ink:#fffcf7;
+  --button-icon:brightness(0) invert(1);
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;min-height:46px;max-width:100%;padding:12px 22px;
+  border:1px solid transparent!important;border-radius:12px!important;
+  background:var(--button-bg)!important;color:var(--button-ink)!important;
+  -webkit-text-fill-color:currentColor!important;text-shadow:none!important;
+  box-shadow:0 3px 9px #40232a12!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  font:600 14px/1.4 var(--ui,sans-serif);letter-spacing:.01em;text-decoration:none!important;
+  cursor:pointer;overflow:hidden;transform:none!important;translate:none!important;
+  transition:color 240ms ease,box-shadow 240ms ease;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button::before {
+  content:"";display:block!important;position:absolute;inset:0;z-index:0;
+  border:0;border-radius:inherit;background:var(--button-reveal);pointer-events:none;
+  clip-path:circle(0% at 50% 50%);transform:none;opacity:1;box-shadow:none;
+  transition:clip-path 480ms cubic-bezier(.22,1,.36,1);
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button::after {content:none}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button .ceo-button__label {
+  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;pointer-events:none;transform:none;opacity:1;white-space:inherit;text-align:center;
+  transition:translate 160ms ease;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button * {
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;pointer-events:none;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button img {filter:var(--button-icon)}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="secondary"],
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="tab"],
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"] {
+  --button-bg:#fffcf7;--button-ink:#772b35;--button-reveal:#772b35;--button-icon:brightness(0);
+  border-color:#772b3538!important;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"] {
+  width:44px;height:44px;min-height:44px;flex-shrink:0;padding:0;border-radius:50%!important;font-size:20px;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="tab"] {min-height:44px;padding:10px 18px}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:is(.active,[aria-selected="true"],[aria-current="page"]) {
+  --button-bg:#772b35;--button-ink:#fffcf7;--button-reveal:#54202a;--button-icon:brightness(0) invert(1);
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button .ceo-button__arrow {display:inline-block;flex-shrink:0;transition:translate 350ms cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine) {
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button:hover:not(:disabled):not([aria-disabled="true"]),
+  html[data-site="ceosuite"][data-theme] main a.group:hover .workspace-learn.ceo-button {
+    color:var(--button-hover-ink)!important;--button-icon:brightness(0) invert(1);box-shadow:0 5px 14px #40232a24!important;
+  }
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:hover:not(:disabled):not([aria-disabled="true"])::before,
+  html[data-site="ceosuite"][data-theme] main a.group:hover .workspace-learn.ceo-button::before {clip-path:circle(150% at 50% 50%)}
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:hover .ceo-button__arrow {translate:3px 0}
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"]:hover:not(:disabled) .ceo-button__label {translate:2px 0}
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--previous:hover:not(:disabled) .ceo-button__label {translate:-2px 0}
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button:focus-visible {
+  outline:2px solid #a86734!important;outline-offset:4px;color:var(--button-hover-ink)!important;--button-icon:brightness(0) invert(1);
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:focus-visible::before {clip-path:circle(150% at 50% 50%)}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:active:not(:disabled):not([aria-disabled="true"]) .ceo-button__label {translate:0 1px}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:active:not(:disabled):not([aria-disabled="true"]) {box-shadow:none!important}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:is(:disabled,[aria-disabled="true"]) {opacity:.45;cursor:not-allowed;box-shadow:none!important}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[hidden] {display:none!important}
+/* This overlay is shown only after choosing a location on the globe. */
+html[data-site="ceosuite"][data-theme] :is(main,#main) .atlas-back.ceo-button {position:absolute}
+html[data-site="ceosuite"][data-theme] :is(main,#main) .office-atlas:not([data-phase]) .atlas-back.ceo-button {display:none}
+/* Keep card actions and photo captions within their original layout. */
+html[data-site="ceosuite"][data-theme] main .workspace-learn.ceo-button {display:flex;width:100%;margin-top:auto}
+html[data-site="ceosuite"][data-theme] main .squeeze-caption .ceo-button {padding:10px 16px;min-height:44px;font-size:13px}
+html[data-site="ceosuite"][data-theme] main .service-glass-card .ceo-button {align-self:flex-start;width:auto;margin-top:0;white-space:normal}
+html[data-site="ceosuite"][data-theme] main .ceo-service-enquiry-list .ceo-button {display:flex;min-height:48px}
+@media(prefers-reduced-motion:reduce) {
+  html[data-site="ceosuite"] .ceo-button,
+  html[data-site="ceosuite"] .ceo-button::before,
+  html[data-site="ceosuite"] .ceo-button * {transition:none!important;animation:none!important;translate:none!important}
+}
+@media(forced-colors:active) {
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button {background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button::before {display:none!important}
+}

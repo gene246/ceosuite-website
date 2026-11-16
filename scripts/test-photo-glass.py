@@ -28,8 +28,8 @@ with sync_playwright() as p:
                   return getComputedStyle(link).visibility==='visible'&&getComputedStyle(link).pointerEvents==='auto'&&link.tabIndex===0;
                 })'''), (route,width)
             if page.locator('.office-squeeze:not(.home-office-squeeze)').count():
-                assert page.locator('.squeeze-strip.liquid-reference-link').count() == 0, 'Carousel photo hit areas must not become glass CTAs'
-                assert page.locator('.squeeze-caption a.liquid-metal-link').count() > 0
+                assert page.locator('.squeeze-strip.ceo-button').count() == 0, 'Carousel photo hit areas must not become glass CTAs'
+                assert page.locator('.squeeze-caption a.ceo-button').count() > 0
                 page.locator('.office-squeeze').scroll_into_view_if_needed()
                 assert page.locator('.squeeze-caption').evaluate_all('(es)=>es.every(e=>!e.inert&&getComputedStyle(e).visibility==="visible"&&getComputedStyle(e).opacity==="1")')
                 for link in page.locator('.squeeze-caption a').all():

@@ -23,12 +23,6 @@ html[data-site="ceosuite"] main#main .ceo-choose-perfect-meeting-plan .grid>div>
 html[data-site="ceosuite"] main#main .ceo-choose-perfect-meeting-plan .photo-glass-light {display:none}
 .ceo-choose-perfect-meeting-plan .premium-spotlight {position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(260px circle at var(--spotlight-x,50%) var(--spotlight-y,25%),#a3102426,transparent 72%);transition:opacity .35s}
 .ceo-choose-perfect-meeting-plan .grid>div:is(:hover,:focus-within) .premium-spotlight {opacity:1}
-html[data-site="ceosuite"][data-theme="ivory"] main#main :is(.ceo-choose-perfect-meeting-plan a,.service-hero-explore).glass-button-wrap {
- --foreground:#582631;--background:#fffcf7;--glass-padding:13px 22px!important;
- display:inline-flex;justify-content:center;padding:0!important;border:0!important;border-radius:999px;background:transparent!important;box-shadow:none!important;color:#582631!important;text-decoration:none;
-}
-html[data-site="ceosuite"] main#main :is(.ceo-choose-perfect-meeting-plan a,.service-hero-explore) .glass-button {border-radius:999px;min-height:48px;background:var(--paper,#fff)}
-html[data-site="ceosuite"] main#main :is(.ceo-choose-perfect-meeting-plan a,.service-hero-explore) .glass-button-text {color:#582631!important}
 @media(prefers-reduced-motion:reduce){html[data-site="ceosuite"] main#main .ceo-choose-perfect-meeting-plan code {transform:none!important;transition:none}}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .swiper-slide>a.group {
  --spotlight-x:50%;--spotlight-y:25%;position:relative;isolation:isolate;
@@ -62,17 +56,7 @@ html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-prem
 }
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price::after {display:none!important;animation:none!important}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) .workspace-price {transform:scale(1.08)}
-html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group .workspace-learn {
- --foreground:#582631;--background:#fff;--glass-padding:12px 18px!important;
- color:#582631!important;width:100%;margin:auto 0 0;padding:0!important;min-height:46px;
- border:0;border-radius:999px;background:transparent!important;box-shadow:none;
-}
-html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group .workspace-learn .glass-button {
- background:var(--paper,#fff)!important;
- border:0;border-radius:999px;color:inherit;min-height:46px;
- box-shadow:0 3px 4px -2px #772b3533;
-}
-html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group .workspace-learn:is(:hover,:active) .glass-button {box-shadow:0 1px 3px #772b3526}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group .workspace-learn {width:100%;margin:auto 0 0;min-height:46px}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .photo-glass-light,
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .liquid-card-surface {display:none}
 .ceo-home-flow .ceo-premium-workspace .premium-spotlight {

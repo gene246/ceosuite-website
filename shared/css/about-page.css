@@ -8,7 +8,7 @@ html[data-site][data-theme] main#main.about-page .ceo-banner-slider .ceo-locatio
 html[data-site][data-theme] main#main.about-page .ceo-banner-slider h1 {max-width:850px;font:500 clamp(46px,6.2vw,88px)/1.04 var(--display);letter-spacing:-.035em;text-align:left;color:#fffcf7;text-wrap:balance;margin:20px 0 24px}
 html[data-site][data-theme] main#main.about-page .about-eyebrow {font:600 12px/1.5 var(--ui);letter-spacing:.16em;color:#e9dfd2}
 html[data-site][data-theme] main#main.about-page .about-hero-description {max-width:480px;color:#fffcf7;font:400 clamp(17px,1.5vw,20px)/1.6 var(--ui)}
-html[data-site][data-theme] main#main.about-page .about-hero-link {margin-top:32px;padding:16px 24px;--foreground:#28231f;--background:#fffcf7;--glass-padding:16px 24px!important;display:inline-flex;gap:16px;color:#28231f}
+html[data-site][data-theme] main#main.about-page .about-hero-link {margin-top:32px;padding:16px 24px;--foreground:#28231f;--background:#fffcf7;display:inline-flex;gap:16px;color:#28231f}
 html[data-site][data-theme] main#main.about-page > :is(.ceo-vision-mission,.ceo-image-text-card,.ceo-why-ceo-suite,.ceo-social-responsibility) {padding:var(--about-space) clamp(20px,5vw,80px);border-radius:0;margin:0}
 html[data-site][data-theme] main#main.about-page :is(.ceo-vision-mission,.ceo-image-text-card,.ceo-why-ceo-suite,.ceo-social-responsibility) :is(.container,.container-sm) {max-width:1280px;padding:0;margin-inline:auto;width:100%}
 html[data-site][data-theme] main#main.about-page #about-purpose {scroll-margin-top:100px;background:#f6f1e9}
@@ -65,8 +65,6 @@ html[data-site][data-theme] main#main.about-page .ceo-social-responsibility {bac
 }
 
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card>div:first-child>div:last-child {max-width:100%}
-html[data-site][data-theme] main#main.about-page .about-hero-link.glass-button-wrap {background:#fffcf7d9!important;border-radius:40px}
-html[data-site][data-theme] main#main.about-page .about-hero-link .glass-button-text {color:#28231f!important}
 
 html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-card {transition:transform .35s ease,box-shadow .35s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
@@ -75,6 +73,3 @@ html[data-site][data-theme] main#main.about-page .ceo-vision-mission .common-car
 @media(max-width:540px) {
  html[data-site][data-theme] main#main.about-page .ceo-banner-slider .location-text {max-width:200px;font-size:12px}
 }
-
-html[data-site][data-theme] main#main.about-page [data-brand-glass].glass-button-wrap {background:#fffcf7e6!important;border-radius:40px;--foreground:#582631;--background:#fffcf7}
-html[data-site][data-theme] main#main.about-page [data-brand-glass] .glass-button-text {color:#582631!important}

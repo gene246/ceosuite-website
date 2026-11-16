@@ -186,38 +186,6 @@ html[data-site] main.regional-flow .regional-single article {display:grid;grid-t
 @media(max-width:1023px) {.ceo-home-flow .company-photo-orbit{max-width:560px;justify-self:center;aspect-ratio:1.2;margin-block:0 64px}}
 @media(prefers-reduced-motion:reduce) {.ceo-home-flow .company-photo-orbit img{transition:none}}
 
-/* Flowing arrow + translucent glass. All original links and hit targets stay intact. */
-html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button:not(.orbit-pause)) {
-  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;
-  background:linear-gradient(145deg,#ffffff50,#ffffff12 55%,#8888881a);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
-  border:1px solid #9996;box-shadow:0 4px 12px #0000000c;
-  transition:color 220ms ease,border-color 220ms ease,box-shadow 220ms ease,transform 160ms var(--motion-out);
-}
-html[data-site] .workspace-learn {display:flex;border-color:transparent}
-html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button:not(.orbit-pause))::before {
-  content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(120deg,#c51d36,#870e21);transform:translateX(-102%);transition:transform 260ms var(--motion-out);pointer-events:none;
-}
-html[data-site] .ceo-home .ceo-premium-workspace a.group:is(:hover,:focus-visible) .workspace-learn {background:linear-gradient(145deg,#ffffff50,#ffffff12 55%,#8888881a)}
-[data-flow-glass] .flow-arrow,.workspace-learn>span {display:inline-block;transition:transform 220ms var(--motion-out)}
-html[data-site] :is([data-flow-glass],.stagger-controls button,.orbit-controls button):focus-visible {outline:2px solid #a31024;outline-offset:4px}
-html[data-site] :is([data-flow-glass],.stagger-controls button,.orbit-controls button):active {transform:scale(.97)}
-@media(hover:hover) and (pointer:fine) {
-  html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button:not(.orbit-pause)):hover {color:#fff!important;border-color:#b61d32}
-  html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button:not(.orbit-pause)):hover::before {transform:translateX(0)}
-  [data-flow-glass]:hover .flow-arrow,.workspace-learn:hover>span {transform:translateX(5px)}
-}
-@media(prefers-reduced-motion:reduce) {
-  html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button)::before,
-  html[data-site] :is([data-flow-glass],.workspace-learn,.stagger-controls button,.orbit-controls button),
-  [data-flow-glass] .flow-arrow,.workspace-learn>span {transition:none}
-}
-.stagger-controls .flow-arrow {display:inline-block;transition:transform 220ms var(--motion-out)}
-@media(hover:hover) and (pointer:fine) {
-  .stagger-controls button:last-child:hover .flow-arrow {transform:translateX(4px)}
-  .stagger-controls button:first-child:hover .flow-arrow {transform:translateX(-4px)}
-}
-@media(prefers-reduced-motion:reduce) {.stagger-controls .flow-arrow{transition:none}}
-
 /* Regional office stacks: original country content, photograph-led presentation. */
 .regional-country.country-presented {overflow:clip;scroll-margin-top:90px}
 .regional-city-anchor {position:absolute;top:0;scroll-margin-top:90px}
@@ -231,7 +199,7 @@ html[data-site] :is([data-flow-glass],.stagger-controls button,.orbit-controls b
 .country-photo::after {content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 45%,#000b);pointer-events:none}
 .country-photo-caption {position:absolute;bottom:22px;inset-inline:22px;z-index:2;color:white;transform:translateZ(20px)}
 .country-photo-caption p {font:500 clamp(1.15rem,2vw,1.7rem)/1.2 var(--display);margin:0 0 15px;text-wrap:balance}
-.country-photo .country-view {color:#fff;--foreground:#fff;--glass-padding:11px 18px!important;font-size:.85rem;min-height:44px}
+.country-photo .country-view {color:#fff;--foreground:#fff;font-size:.85rem;min-height:44px}
 .country-photo[data-active="false"] .country-photo-caption {opacity:0;pointer-events:none}
 .country-stack-controls {display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px;font:500 .8rem/1.2 var(--ui)}
 .country-stack-controls button {border:1px solid currentColor;border-radius:50%;width:44px;height:44px;color:inherit;background:transparent;cursor:pointer}
@@ -263,7 +231,7 @@ html[data-site] main.regional-flow .country-details article[data-active="true"] 
  .country-stack {aspect-ratio:1.05}
  .country-photo {width:78%}
  .country-photo-caption {inset-inline:12px}
- .country-photo .country-view {--glass-padding:10px 12px!important;font-size:.78rem}
+ .country-photo .country-view {font-size:.78rem}
 }
 @media(prefers-reduced-motion:reduce) {.country-photo{transition:none}}
 .country-details article>.liquid-card-surface {display:none!important}

@@ -31,21 +31,15 @@ html[data-site="ceosuite"] main#main.brands-page .brand-card .brand-card-copy {d
 }
 .brands-page .brand-card:is(:hover,:focus-within)::after {opacity:.35;background-position:100% 100%}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brand-card:is(:hover,:focus-within) {border-color:#baa17b66;box-shadow:0 16px 36px #30201826}
-html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page [data-brand-glass] {
- --foreground:#582631;--background:#fffcf7;--glass-padding:15px 24px!important;
- display:inline-flex;align-items:center;justify-content:center;width:fit-content;min-height:48px;
- padding:0!important;border:0!important;border-radius:999px;background:transparent!important;box-shadow:none!important;color:#582631!important;text-decoration:none;
-}
-html[data-site="ceosuite"] main#main.brands-page [data-brand-glass] .glass-button {border-radius:999px;background:var(--paper,#fff);min-height:48px}
-html[data-site="ceosuite"] main#main.brands-page [data-brand-glass] .glass-button-text {color:#582631!important}
-.brands-page [data-brand-glass]:focus-visible {outline:2px solid #baa17b;outline-offset:5px}
-.brands-page .brands-hero-actions [data-brand-glass] span[aria-hidden] {margin-left:12px}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page [data-ceo-button] {width:fit-content;min-height:48px}
+.brands-page [data-ceo-button]:focus-visible {outline:2px solid #baa17b;outline-offset:5px}
+
 @media(max-width:900px){.brands-page .brands-hero-note {display:none}}
 @media(max-width:600px){
  html[data-site="ceosuite"] main.brands-page .brands-hero {min-height:620px;padding:44px 24px}
  .brands-page .brands-hero-photo {object-position:64% 50%}
  .brands-page .brands-hero::before {background:linear-gradient(0deg,#241c20f5,#38252ab3 65%,#28231f55)}
  .brands-page .brands-hero-actions {gap:12px}
- html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brands-hero-actions [data-brand-glass] {--glass-padding:14px 18px!important;font-size:14px}
+ html[data-site="ceosuite"][data-theme="ivory"] main#main.brands-page .brands-hero-actions [data-ceo-button] {font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.brands-page .brand-card::after {transition:none}}

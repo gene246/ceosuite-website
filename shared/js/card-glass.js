@@ -18,7 +18,7 @@ function decorate() {
   const cards = [...document.querySelectorAll('main :is('+selectors+')')];
   let changed=false;
   for (const card of cards) {
-    if (card.classList.contains('liquid-card') || card.matches('img,canvas,table') ||
+    if (card.classList.contains('liquid-card') || card.matches('img,canvas,table,button') ||
         card.closest('form,dialog') || card.parentElement.closest('.liquid-card') ||
         cards.some(other=>other!==card && other.contains(card))) continue;
     card.classList.add('liquid-card');

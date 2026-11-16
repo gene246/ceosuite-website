@@ -8,19 +8,16 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass {
   box-shadow:0 8px 28px #30201818;
   color:#28231f;text-shadow:none;
 }
-html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(h2,h3,p,strong,b,small,span,a,button) {
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(h2,h3,p,strong,b,small,span,a,button):not(.ceo-button,.ceo-button *) {
   color:#28231f!important;text-shadow:none;
 }
-html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass > :is(span:not(.photo-glass-light),small) {color:#772b35!important}
+html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass > :is(span:not(.photo-glass-light),small):not(.ceo-button) {color:#772b35!important}
 /* Standalone cards share the same optical material without nested opaque skins. */
 html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass {position:relative}
 html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass > :is(.bg-white,.bg-beige,.bg-surface-card) {background:transparent!important;box-shadow:none!important}
 html[data-site][data-theme="ivory"] main:is(#main,main) :is(.ceo-choose-perfect-meeting-plan,.ceo-service-enquiry-list) .liquid-card {display:flex;flex-direction:column}
 html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-choose-perfect-meeting-plan .liquid-card > div {flex:1}
 html[data-site][data-theme="ivory"] main:is(#main,main) .ceo-service-enquiry-list .liquid-card {padding:24px}
-html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link {display:inline-flex;align-items:center;justify-content:center;max-width:100%;border-radius:999px!important;color:#582631!important}
-html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link.w-full {display:flex;width:100%}
-html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-reference-link.w-full > .liquid-reference-host {width:100%}
 html[data-site][data-theme="ivory"] main:is(#main,main) .liquid-card.photo-glass :is(h4,h5,h6,li,code) {color:#28231f!important}
 /* One caption size per rail, measured after names wrap at the current width. */
 html[data-site][data-theme="ivory"] main:is(#main,main) .uniform-office-caption.photo-glass {
@@ -57,20 +54,6 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .office-expanding .squee
 }
 .arc-caption > .photo-glass-light {transition:none}
 html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button):focus-visible {outline:2px solid #772b35;outline-offset:3px}
-html[data-site][data-theme="ivory"] main:is(#main,main) :is(.arc-caption,.squeeze-caption,.country-photo-caption).photo-glass a {
-  display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;
-  background:var(--paper,#fff)!important;
-  border:1px solid transparent;border-radius:999px;box-shadow:0 3px 10px #772b3514;
-  color:#772b35!important;text-decoration:none;backdrop-filter:blur(8px);pointer-events:auto;
-  --foreground:#772b35;--background:#fffcf7;
-}
-/* The reference's optical layers live in Shadow DOM to avoid legacy overrides. */
-html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button).liquid-reference-link {
- background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none;
- padding:0!important;min-width:0!important;min-height:44px;overflow:visible;transform:none!important;
-}
-html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button).liquid-reference-link::before,
-html[data-site][data-theme="ivory"] main:is(#main,main) .photo-glass :is(a,button).liquid-reference-link::after {display:none!important}
 html[data-site][data-theme="ivory"] main:is(#main,main) .arc-caption.photo-glass a {visibility:visible;opacity:1;pointer-events:auto}
 html[data-site][data-theme="ivory"] main:is(#main,main) .office-arc-dense .arc-caption.photo-glass {border-radius:18px}
 html[data-site][data-theme="ivory"] main:is(#main,main) .office-arc-dense .arc-caption h3 {font-family:var(--ui);font-size:clamp(17px,1.35vw,22px);font-weight:550;line-height:1.25;letter-spacing:-.025em}

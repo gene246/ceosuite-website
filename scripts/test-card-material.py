@@ -19,11 +19,11 @@ with sync_playwright() as p:
             assert cards.count(), route
             assert cards.evaluate_all('(es)=>es.every(e=>e.classList.contains("photo-glass"))'), route
             if route == 'conference-facilities':
-                buttons = page.locator('.ceo-choose-perfect-meeting-plan a.liquid-reference-link')
+                buttons = page.locator('.ceo-choose-perfect-meeting-plan a.ceo-button')
                 assert buttons.count() == 4
                 for button in buttons.all():
                     assert 'book-a-meeting-room.html?location_category=singapore' in button.get_attribute('href')
-                    assert button.locator('.btn-wrapper').evaluate('e=>e.getBoundingClientRect().height') >= 48
+                    assert button.evaluate('e=>e.getBoundingClientRect().height') >= 44
                 page.locator('.ceo-choose-perfect-meeting-plan').scroll_into_view_if_needed()
                 page.screenshot(path=f'reports/design-draft/card-material-{width}.png')
             print('PASS standalone cards', width, route, flush=True)
@@ -33,8 +33,8 @@ with sync_playwright() as p:
     page.goto(f'{BASE}/ceosuite/conference-facilities.html')
     card = page.locator('.ceo-choose-perfect-meeting-plan .liquid-card').first
     card.scroll_into_view_if_needed()
-    button = card.locator('a.liquid-reference-link')
-    optics = button.locator('.btn-wrapper')
+    button = card.locator('a.ceo-button')
+    optics = button
     before = optics.evaluate('e=>getComputedStyle(e).boxShadow')
     button.hover()
     page.wait_for_timeout(350)

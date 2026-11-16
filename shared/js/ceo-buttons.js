@@ -1,0 +1,90 @@
+// Solid, native CEO SUITE actions. No canvas, shadow DOM or optical overlays.
+import './dropdown-navigation.js';
+
+const sheet = document.createElement('link');
+sheet.rel = 'stylesheet';
+sheet.href = new URL('../css/ceo-buttons.css', import.meta.url).href;
+document.head.append(sheet);
+
+const selector = [
+  '[data-ceo-button]', '.ceo-service-enquiry-list a', '.service-hero-explore',
+  '.ceo-choose-perfect-meeting-plan a', '.office-tour-controls>a', '.flow-button',
+  '.squeeze-nav button', '.oc-names a', '.workspace-learn', '.sister-brand', '.concept-actions>a:first-child',
+  '.stagger-controls button', '.orbit-controls button', '.country-stack-controls button',
+  '.squeeze-caption a', '.atlas-back',
+  '.ceo-location-detail-available-services .grid a[href]',
+  '.ceo-location-detail-available-services button.book-a-tour-button',
+  '.enquiry-flow .ef-button', '.enquiry-flow .ef-text-button',
+  '.form-card button[data-channel]', '.ceo-chat .chat-action'
+].join(',');
+const cards = 'main :is(.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption) :is(a[href],button)';
+const excluded = '.brand-menu-toggle,.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger,.listing-photo-controls button';
+
+function enhance(el) {
+  if (!el.matches('a,button,.workspace-learn')) return;
+  if (el.closest('header.workspace-header,.ceo-location-list,.plan-comparison') || el.matches(excluded)) return;
+  if (el.querySelector('h1,h2,h3,h4,h5,h6,input,select') || !el.textContent.trim() && !el.getAttribute('aria-label')) return;
+  // Whole photographic cards remain links, not button-shaped containers.
+  if (el.querySelector('img') && !el.matches(selector)) return;
+  if (!el.classList.contains('ceo-button')) {
+    const text = el.textContent.trim();
+    const icon = /^[←→↗↙↑↓+−–×‹›]$/.test(text) || !text;
+    const secondary = /^(View Office|Learn More|Explore Work Wise|Back|Previous|Edit|Cancel|Open Tour)/i.test(text) || el.matches('.flow-wise-link,.sister-brand,.atlas-back,.faq-tab,.ef-button:not(.ef-primary),.chat-choices button');
+    el.classList.add('ceo-button');
+    el.dataset.ceoButton = icon ? 'icon' : secondary ? 'secondary' : 'primary';
+    if (el.matches('.faq-tab,.brand-pagination button') && !icon) el.dataset.ceoButton = 'tab';
+    if (icon && /←|‹/.test(text)) el.classList.add('ceo-button--previous');
+  }
+  // Some controls update their text on pagination/pause. Rewrap without replacing
+  // the native action or its listeners, href, accessible name or disabled state.
+  if (el.querySelector(':scope > .ceo-button__label')) return;
+  const label = document.createElement('span');
+  label.className = 'ceo-button__label';
+  label.append(...el.childNodes);
+  const last = label.lastChild;
+  if (last?.nodeType === Node.TEXT_NODE) {
+    const match = last.textContent.match(/^(.*?)([→↗↓])\s*$/s);
+    if (match && match[1].trim()) {
+      last.textContent = match[1];
+      const arrow = document.createElement('span');
+      arrow.textContent = match[2];
+      arrow.setAttribute('aria-hidden', 'true');
+      label.append(arrow);
+    }
+  }
+  label.querySelectorAll('span').forEach(span => {
+    if (/^[←→↗↓]$/.test(span.textContent.trim())) span.classList.add('ceo-button__arrow');
+  });
+  if (el.matches('a') && el.dataset.ceoButton === 'primary' && !label.querySelector('img,svg,.ceo-button__arrow')) {
+    const arrow = document.createElement('span');
+    arrow.className = 'ceo-button__arrow';
+    arrow.textContent = '↗';
+    arrow.setAttribute('aria-hidden', 'true');
+    label.append(arrow);
+  }
+  el.append(label);
+}
+
+function mount() {
+  scheduled = false;
+  if (document.documentElement.dataset.site !== 'ceosuite') return;
+  document.querySelectorAll(selector + ',' + cards).forEach(enhance);
+  document.querySelectorAll('main a').forEach(el => {
+    if (/^View Office\b/i.test(el.textContent.trim())) enhance(el);
+  });
+}
+let scheduled = false;
+function schedule() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(mount);
+}
+new MutationObserver(records => {
+  if (records.some(record => [...record.addedNodes].some(node =>
+    node.nodeType === 1 && !node.matches('.ceo-button__label,.ceo-button__arrow') ||
+    node.nodeType === 3 && record.target.classList?.contains('ceo-button')
+  ))) schedule();
+}).observe(document.body, { childList:true, subtree:true });
+window.addEventListener('cards:decorated', schedule);
+window.addEventListener('brand:visit', schedule);
+mount();

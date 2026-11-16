@@ -423,7 +423,7 @@
     search.parentElement.querySelector('button')?.setAttribute('aria-label','Search questions');
     const tabs=root.querySelectorAll('.faq-tab');
     tabs[0]?.parentElement.parentElement.classList.add('faq-directory-topics');
-    tabs.forEach(tab=>tab.setAttribute('data-brand-glass',''));
+    tabs.forEach(tab=>tab.setAttribute('data-ceo-button',''));
     const support=root.querySelector('.faq-directory-answers > .faq-content');
     if(support){
       support.classList.add('faq-directory-support');
@@ -1499,7 +1499,7 @@
       if (count < 2) return;
       for (let i=1;i<=count;i++) {
         const button = document.createElement('button');
-        button.type='button'; button.textContent=String(i); button.setAttribute('aria-label','Page '+i); if(site==='ceosuite') button.setAttribute('data-brand-glass','');
+        button.type='button'; button.textContent=String(i); button.setAttribute('aria-label','Page '+i); if(site==='ceosuite') button.setAttribute('data-ceo-button','');
         if (i===current) button.setAttribute('aria-current','page');
         button.onclick=()=>{ current=i; draw(); grid.scrollIntoView({block:'start'}); };
         pager.append(button);
@@ -1507,7 +1507,7 @@
       if (site === 'ceosuite') {
         for (const [delta,label,glyph] of [[-1,'Previous page','←'],[1,'Next page','→']]) {
           const button=document.createElement('button');button.type='button';button.textContent=glyph;
-          button.setAttribute('aria-label',label);button.setAttribute('data-brand-glass','');
+          button.setAttribute('aria-label',label);button.setAttribute('data-ceo-button','');
           button.disabled=delta<0?current===1:current===count;
           button.onclick=()=>{current+=delta;draw();grid.scrollIntoView({block:'start'});};
           delta<0?pager.prepend(button):pager.append(button);
@@ -1887,7 +1887,7 @@
     if (!event.detail.restoring) bookingSteps();
   });
   if (site === 'ceosuite') {
-    import('./reference-glass.js');
+    import('./ceo-buttons.js');
     import('./architectural-glass.js');
   }
   window.addEventListener('popstate', () => {

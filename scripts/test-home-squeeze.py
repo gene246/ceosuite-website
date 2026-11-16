@@ -18,7 +18,7 @@ with sync_playwright() as p:
         for expected in ['02','03','04','01']:
             next_button.click();page.wait_for_timeout(1150)
             expect(section.locator('.squeeze-count')).to_contain_text(expected)
-            expect(section.locator('.expanded .liquid-metal-link')).to_be_visible()
+            expect(section.locator('.expanded .ceo-button')).to_be_visible()
             assert section.locator('.squeeze-caption:not([inert])').count()==1
             assert section.locator('.squeeze-panel').count()==5
         prev.click();page.wait_for_timeout(1150)

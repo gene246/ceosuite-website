@@ -17,7 +17,7 @@ let panel, launcher, body, officePanel, composer, office, service, imageIndex=0;
 let lead={};
 const base=new URL('../../ceosuite/',import.meta.url);
 function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text)node.textContent=text;return node;}
-function button(text,action){const node=el('button','chat-glass',text);node.type='button';node.addEventListener('click',action);return node;}
+function button(text,action){const node=el('button','chat-action',text);node.type='button';node.addEventListener('click',action);return node;}
 function say(text,user=false){body.append(el('p',user?'chat-message chat-user':'chat-message',text));body.scrollTop=body.scrollHeight;}
 function choices(items){const row=el('div','chat-choices');for(const [text,action] of items)row.append(button(text,()=>{row.remove();say(text,true);action();}));body.append(row);body.scrollTop=body.scrollHeight;}
 function field(form,label,type='text',placeholder=label,required=true){const wrap=el('label','chat-field');wrap.append(el('span','',label));const input=el('input');input.type=type;input.name=label;input.placeholder=placeholder;input.required=required;wrap.append(input);form.append(wrap);return input;}
