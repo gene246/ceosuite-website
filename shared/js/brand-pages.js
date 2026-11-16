@@ -1369,6 +1369,12 @@
       card.hidden = Boolean(pattern && office && !office.prices.some(price => pattern.test(price.service)));
       if (!card.hidden) products.push(product);
     }
+    const titleOrder = new Intl.Collator('en', {numeric:true, sensitivity:'base'});
+    const results = listing.querySelector('.js-location-results');
+    [...results.querySelectorAll('[data-office-card]')]
+      .sort((a,b) => titleOrder.compare(a.querySelector('h6')?.textContent.trim() || '', b.querySelector('h6')?.textContent.trim() || ''))
+      .forEach(card => results.append(card));
+    products.sort((a,b) => titleOrder.compare(a.title,b.title));
     listing.querySelector('.js-location-showing').textContent = 'Showing '+products.length+' location'+(products.length===1?'':'s');
     window.ceoSuiteUpdateLocationMapProducts?.(products, geography[state]);
   }

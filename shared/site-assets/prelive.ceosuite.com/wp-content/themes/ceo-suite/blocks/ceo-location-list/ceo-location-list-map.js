@@ -18,38 +18,112 @@
   let markersLayer = null;
   let markerIcon = null;
   let stateBounds = null, outline = null, selected = null, markerByUrl = new Map();
+  let homeView = null, initialPreview = false;
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fitState(animate = false) {
-    if (!map || !stateBounds) return;
-    map.setMinZoom(0);
-    // Start with the offices and their neighbourhoods, not the entire country.
-    const offices = [...markerByUrl.values()].map(marker => marker.getLatLng());
-    if (offices.length) {
-      map.setMaxBounds(stateBounds.pad(.15));
-      map.fitBounds(L.latLngBounds(offices), {padding:[40,40],maxZoom:14,animate:animate&&!reducedMotion(),duration:.7});
-      return;
+  function calculateView() {
+    const offices = [...markerByUrl.values()].map(marker => marker.officePosition);
+    const size = map.getSize();
+    if (!size.x || !size.y || !offices.length) return;
+    const bounds = L.latLngBounds(offices);
+    // The state sets the zoom-out limit; the office cluster sets the landing view.
+    const limit = stateBounds || bounds.pad(.4);
+    map.setMinZoom(Math.min(16, map.getBoundsZoom(limit, false, L.point(48,48))));
+    map.setMaxBounds(limit.pad(.15));
+    const points = offices.map(position => map.project(position, 0));
+    const center = points.reduce((sum, point) => sum.add(point), L.point(0,0)).divideBy(points.length);
+    // Symmetric extents keep the average pin position in the exact viewport centre.
+    const radius = points.reduce((r,p) => L.point(Math.max(r.x, Math.abs(p.x-center.x)), Math.max(r.y, Math.abs(p.y-center.y))), L.point(0,0));
+    const framed = L.latLngBounds(map.unproject(center.subtract(radius),0), map.unproject(center.add(radius),0));
+    const zoom = offices.length === 1 ? 16.5 : Math.min(18, map.getBoundsZoom(framed, false, L.point(112,128)));
+    homeView = {center:map.unproject(center,0), zoom:Math.max(map.getMinZoom(),zoom)};
+  }
+  function fitOffices(animate = false) {
+    if (!map || !homeView) return;
+    map.stop();
+    map.setView(homeView.center,homeView.zoom,{animate:animate&&!reducedMotion(),duration:.6});
+    separatePins();
+  }
+  function separatePins() {
+    if (!map || !homeView) return;
+    const size = map.getSize();
+    const pins = [...markerByUrl.values()].map(marker => ({marker, origin:map.latLngToContainerPoint(marker.officePosition)}));
+    pins.forEach(pin => {pin.point=pin.origin.clone();});
+    // Close offices (including different floors) remain individually reachable.
+    // Connect displaced pins to their real coordinates instead of moving the office.
+    for (let pass=0; pass<24; pass++) {
+      for(let i=0;i<pins.length;i++) for(let j=i+1;j<pins.length;j++) {
+        const a=pins[i], b=pins[j], delta=b.point.subtract(a.point), distance=delta.distanceTo(L.point(0,0));
+        if(distance>=48) continue;
+        const offset=(distance ? delta.divideBy(distance) : L.point(1,0)).multiplyBy((48-distance)/2);
+        a.point=a.point.subtract(offset);b.point=b.point.add(offset);
+      }
     }
-    const zoom = map.getBoundsZoom(stateBounds, false, L.point(48,48));
-    map.setMinZoom(zoom);
-    map.setMaxBounds(stateBounds.pad(.15));
-    map.fitBounds(stateBounds,{padding:[24,24],animate:animate&&!reducedMotion(),duration:.7});
+    pins.forEach(({marker,origin,point}) => {
+      if(origin.x>=0 && origin.x<=size.x && origin.y>=0 && origin.y<=size.y) {
+        point=L.point(Math.max(24,Math.min(size.x-24,point.x)),Math.max(52,Math.min(size.y-20,point.y)));
+      }
+      const displaced=origin.distanceTo(point)>2;
+      const position=displaced ? map.containerPointToLatLng(point) : marker.officePosition;
+      marker.setLatLng(position);
+      marker.connector.setLatLngs(displaced ? [marker.officePosition,position] : []);
+      if(marker.isPopupOpen()) positionPreview(marker);
+    });
+  }
+  function positionPreview(marker) {
+    const popup=marker.getPopup(), element=popup.getElement(), size=map.getSize();
+    if(!element || !size.x) return;
+    const anchor=map.latLngToContainerPoint(marker.getLatLng());
+    const sideRoom=Math.max(anchor.x,size.x-anchor.x);
+    const side=size.x>=520 && sideRoom>=270;
+    const right=anchor.x<=size.x/2;
+    const available=side ? size.y-72 : Math.max(anchor.y-108,size.y-anchor.y-72);
+    const width=side ? Math.min(280,Math.floor(sideRoom-64)) : 240;
+    popup.options.minWidth=Math.min(200,width);
+    popup.options.maxWidth=width;
+    popup.options.maxHeight=Math.max(96,Math.min(440,Math.floor(available)));
+    element.style.setProperty('--popup-content-width',width+'px');
+    element.classList.toggle('is-side',side);
+    element.classList.toggle('is-side-left',side&&!right);
+    element.classList.toggle('is-compact',!side&&available<260);
+    element.classList.remove('is-below');
+    popup.options.offset=L.point(0,7);
+    popup.update();
+    const bounds=map.getContainer().getBoundingClientRect(), box=element.getBoundingClientRect();
+    let x=box.left<bounds.left+12 ? bounds.left+12-box.left : Math.min(0,bounds.right-12-box.right);
+    let y=7;
+    if(side) {
+      const left=bounds.left+anchor.x+(right ? 24 : -24-box.width);
+      const top=Math.max(bounds.top+12,Math.min(bounds.bottom-12-box.height,bounds.top+anchor.y-22-box.height/2));
+      x=left-box.left;
+      y+=top-box.top;
+      element.style.setProperty('--popup-tip-top',Math.max(18,Math.min(box.height-18,bounds.top+anchor.y-22-top))+'px');
+    } else if(box.top<bounds.top+12) {
+      element.classList.add('is-below');
+      y=box.height+50;
+    }
+    element.style.setProperty('--popup-tip-shift',(-x)+'px');
+    popup.options.offset=L.point(x,y);
+    popup.update();
+  }
+  function syncCards() {
+    document.querySelectorAll('[data-office-card]').forEach(card=>{
+      const active=card.dataset.officeCard===selected;
+      card.classList.toggle('is-map-selected',active);card.setAttribute('aria-expanded',String(active));
+    });
   }
   window.ceoSuiteFocusLocation = function(url) {
     const marker=markerByUrl.get(url);
     if (!marker) return;
     map.stop();
-    if (selected===url) {selected=null;map.closePopup();fitState(true);}
+    initialPreview=false;
+    if (selected===url) {selected=null;map.closePopup();fitOffices(true);}
     else {
       selected=url;
-      const zoom=Math.max(map.getMinZoom(),16);
-      map.flyTo(marker.getLatLng(),zoom,{animate:!reducedMotion(),duration:.8});
-      map.once('moveend',()=>{if(selected===url)marker.openPopup();});
-      if(reducedMotion())marker.openPopup();
+      const zoom=Math.max(map.getMinZoom(),16.5);
+      map.flyTo(marker.officePosition,zoom,{animate:!reducedMotion(),duration:.6});
+      marker.openPopup();
     }
-    document.querySelectorAll('[data-office-card]').forEach(card=>{
-      const active=card.dataset.officeCard===selected;
-      card.classList.toggle('is-map-selected',active);card.setAttribute('aria-expanded',String(active));
-    });
+    syncCards();
   };
 
   function getMarkerIcon(Lref) {
@@ -69,6 +143,10 @@
     if (typeof L === "undefined" || !el) return null;
     const m = L.map(el, {
       scrollWheelZoom: true,
+      zoomControl: false,
+      zoomAnimation: !reducedMotion(),
+      wheelDebounceTime: 80,
+      wheelPxPerZoomLevel: 100,
       zoomSnap: 0.25,
       maxBoundsViscosity: 1,
       attributionControl: true,
@@ -118,9 +196,55 @@
     markersLayer = L.layerGroup().addTo(m);
     map = m;
 
+    const zoomControl=L.control({position:'topleft'});
+    zoomControl.onAdd=()=>{
+      const group=L.DomUtil.create('div','directory-map-zoom');
+      group.setAttribute('role','group');group.setAttribute('aria-label','Map zoom');
+      L.DomEvent.disableClickPropagation(group);
+      L.DomEvent.disableScrollPropagation(group);
+      let targetZoom=null;
+      const buttons=[];
+      const update=()=>buttons.forEach(({button,step})=>{
+        const zoom=targetZoom??m.getZoom();
+        button.disabled=step>0 ? zoom>=m.getMaxZoom() : zoom<=m.getMinZoom();
+      });
+      for(const step of [1,-1]) {
+        const button=document.createElement('button');
+        button.type='button';button.className='directory-map-zoom-button';
+        button.setAttribute('aria-label',step>0?'Zoom in':'Zoom out');
+        button.title=step>0?'Zoom in':'Zoom out';
+        button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6'+(step>0?'M10.5 7.5v6':'')+'"/></svg>';
+        button.addEventListener('click',()=>{
+          const next=Math.max(m.getMinZoom(),Math.min(m.getMaxZoom(),(targetZoom??m.getZoom())+step));
+          m.stop();targetZoom=next;
+          m.flyTo(m.getCenter(),next,{animate:!reducedMotion(),duration:.48});
+          update();
+        });
+        buttons.push({button,step});group.append(button);
+      }
+      m.on('zoomend zoomlevelschange',()=>{targetZoom=null;update();});
+      update();
+      return group;
+    };
+    zoomControl.addTo(m);
+
+    const actions=document.createElement('div');
+    actions.className='directory-map-actions';
+    const reset=document.createElement('button');
+    reset.type='button';reset.className='directory-map-recenter';
+    reset.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>Re-center</span>';
+    reset.setAttribute('aria-label','Re-center map on all offices');
+    reset.addEventListener('click',()=>{selected=null;initialPreview=false;map.closePopup();syncCards();calculateView();fitOffices(true);});
+    actions.append(reset);el.after(actions);
+    m.on('zoomend moveend',separatePins);
+
     const fixSize = () => {
+      if(!el.clientWidth || !el.clientHeight) return;
       m.invalidateSize({pan:false});
-      if (!selected) fitState();
+      calculateView();
+      if (!selected) fitOffices();
+      if(initialPreview && markerByUrl.size===1) [...markerByUrl.values()][0].openPopup();
+      m.eachLayer(layer=>{if(layer instanceof L.Popup && layer.isOpen())layer.update();});
     };
     setTimeout(fixSize, 120);
     window.addEventListener("resize", fixSize);
@@ -172,7 +296,7 @@
   function updateMapFromProducts(products, state) {
     if (!map || !markersLayer || typeof L === "undefined") return;
     markersLayer.clearLayers();
-    markerByUrl.clear();selected=null;
+    markerByUrl.clear();selected=null;homeView=null;initialPreview=false;
     if(outline){map.removeLayer(outline);outline=null;}
     stateBounds=null;
     map.setMaxBounds(null);map.setMinZoom(0);
@@ -187,26 +311,53 @@
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
       bounds.push([lat, lng]);
       const mk = L.marker([lat, lng], { icon: getMarkerIcon(L), title: p.title || "Office", alt: p.title || "Office" });
-      mk.bindPopup(buildPopup(p), { minWidth: 240, maxWidth: 268, maxHeight: 320, autoPanPadding: [20, 20], className: "ceo-leaflet-popup" });
-      // Keep the preview open when the pointer moves from the pin to its link.
-      mk.on("mouseover", () => mk.openPopup());
+      mk.officePosition=L.latLng(lat,lng);
+      mk.connector=L.polyline([],{color:'#772b35',weight:1.5,opacity:.65,interactive:false}).addTo(markersLayer);
+      mk.bindPopup(buildPopup(p), { minWidth: 200, maxWidth: 268, maxHeight: 160, autoPan:false, className: "ceo-leaflet-popup" });
+      let closeTimer, exitAnimation;
+      const keepOpen=()=>{
+        clearTimeout(closeTimer);exitAnimation?.cancel();exitAnimation=null;
+        if(!mk.isPopupOpen()) mk.openPopup();
+      };
+      const closePreview=()=>{
+        clearTimeout(closeTimer);
+        closeTimer=setTimeout(()=>{
+          const popup=mk.getPopup().getElement();
+          if(!popup || mk.getElement()?.matches(':hover') || popup.matches(':hover') || popup.contains(document.activeElement)) return;
+          initialPreview=false;
+          if(reducedMotion()){mk.closePopup();return;}
+          exitAnimation=popup.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-out'});
+          exitAnimation.onfinish=()=>mk.closePopup();
+        },240);
+      };
+      mk.on('mouseover',keepOpen);
+      mk.on('mouseout',closePreview);
       mk.on("popupopen", () => {
+        positionPreview(mk);
         const popup = mk.getPopup().getElement();
-        popup?.addEventListener("mouseleave", () => mk.closePopup(), { once: true });
+        popup.onmouseenter=keepOpen;popup.onmouseleave=closePreview;
+        popup.onfocusin=keepOpen;popup.onfocusout=closePreview;
+        if(!reducedMotion()) {
+          popup.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
+          popup.querySelector('.leaflet-popup-content-wrapper').animate(
+            [{transform:popup.classList.contains('is-side') ? `translateX(${popup.classList.contains('is-side-left') ? 10 : -10}px) scale(.97)` : `translateY(${popup.classList.contains('is-below') ? -10 : 10}px) scale(.97)`},{transform:'translate(0) scale(1)'}],
+            {duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
+        }
       });
+      mk.on('popupclose',()=>{clearTimeout(closeTimer);initialPreview=false;if(selected===(p.permalink||p.view_url)){selected=null;syncCards();}});
       mk.addTo(markersLayer);
+      mk.getElement().addEventListener('focus',keepOpen);
+      mk.getElement().addEventListener('blur',closePreview);
       markerByUrl.set(p.permalink || p.view_url,mk);
     });
-    if (stateBounds) {
-      fitState();
-    } else if (bounds.length === 0) {
+    calculateView();
+    if (bounds.length === 0) {
       map.setView([20, 0], 2);
-    } else if (bounds.length === 1) {
-      map.setView(bounds[0], 14);
     } else {
-      map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 });
+      fitOffices();
+      if(bounds.length===1){initialPreview=true;[...markerByUrl.values()][0].openPopup();}
     }
-    setTimeout(() => map.invalidateSize(), 60);
+    syncCards();
   }
 
   window.ceoSuiteUpdateLocationMapProducts = function (products, state) {
