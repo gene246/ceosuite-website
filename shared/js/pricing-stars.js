@@ -1,6 +1,6 @@
 // Each star has its own depth. Nearby stars bend away from the pointer.
 export function mountPricingStars(canvas) {
-  if(document.documentElement.dataset.theme==='ivory')return;
+  if(document.documentElement.dataset.theme==='ivory'&&!canvas.closest('.office-atlas'))return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const section = canvas.parentElement;
@@ -56,7 +56,7 @@ export function mountPricingStars(canvas) {
         if (pointer) {
           const vx = x-pointer.x, vy = y-pointer.y;
           const distance = Math.max(1, Math.hypot(vx,vy));
-          const push = Math.max(0, 1-distance/185)**2 * (hero ? 16 : 40 + 60*star.depth);
+          const push = Math.max(0, 1-distance/185)**2 * (hero || atlas ? 16 : 40 + 60*star.depth);
           dx = vx/distance*push + (pointer.x/width-.5)*48*star.depth;
           dy = vy/distance*push + (pointer.y/height-.5)*30*star.depth;
         }

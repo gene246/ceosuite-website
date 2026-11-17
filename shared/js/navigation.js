@@ -1,4 +1,5 @@
 // A short content-only entrance shared by both navigation paths.
+import(new URL('site-search.js',document.currentScript.src));
 window.BrandPageTransition = function () {
   const main = document.querySelector('main');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

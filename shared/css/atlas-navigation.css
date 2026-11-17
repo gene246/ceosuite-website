@@ -66,3 +66,12 @@ html[data-site] .office-atlas .atlas-tooltip {overflow:visible!important}
 .ceo-location-list .ceo-leaflet-popup.is-side::before {background:#fff}
 
 @media(max-width:600px){html[data-site] .office-atlas .atlas-tooltip img {height:72px}}
+
+/* Globe filter: preserve the existing type scale and clarify the groups. */
+html[data-site][data-theme] main .office-atlas .atlas-filter summary {position:relative;padding-right:48px}
+html[data-site][data-theme] main .office-atlas .atlas-filter summary::after {position:absolute;right:22px;top:calc(50% - 5px);transition:transform .2s ease}
+html[data-site][data-theme] main .office-atlas .atlas-choices {animation:none!important}
+html[data-site][data-theme] main .office-atlas .atlas-country-label {color:#772b35!important}
+html[data-site][data-theme] main .office-atlas .atlas-choices button:not(:first-child) {padding-left:28px}
+html[data-site][data-theme] .office-atlas .atlas-stars {display:block;opacity:.45}
+@media(prefers-reduced-motion:reduce){html[data-site] .office-atlas .atlas-filter summary::after{transition:none}}

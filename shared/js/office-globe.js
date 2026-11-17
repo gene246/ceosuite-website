@@ -15,11 +15,25 @@ export function mountGlobe(after,brand,base,options={}) {
   const section=document.createElement('section');section.className='office-atlas';section.setAttribute('aria-label','Office Locations');
   section.innerHTML='<div class="atlas-top"><div class="atlas-copy"><h2></h2><div class="atlas-field-label">Choose A State</div><details class="atlas-filter"><summary aria-label="Choose A State"><span class="atlas-value">All States</span></summary><div class="atlas-choices"></div></details></div><div class="atlas-stage"><div class="atlas-map"><canvas aria-hidden="true"></canvas></div><div class="atlas-plan"></div><button class="atlas-back" type="button">← Back To Globe</button></div></div>';
   after.after(section);
-  section.querySelector('h2').textContent=options.title||(wise?'Our Hong Kong offices':'Our offices across Asia');
+  section.querySelector('h2').textContent=options.title||(wise?'Our Hong Kong Offices':'Our Offices Across Asia');
   const stage=section.querySelector('.atlas-stage'),map=section.querySelector('.atlas-map'),plan=section.querySelector('.atlas-plan'),filter=section.querySelector('.atlas-filter'),choices=section.querySelector('.atlas-choices'),back=section.querySelector('.atlas-back');
   const stars=el('canvas',stage,'','atlas-stars');stars.setAttribute('aria-hidden','true');stage.prepend(stars);
   const stopStars=mountPricingStars(stars),renderSphere=sphereRenderer(map.querySelector('canvas'));
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController();
+  let filterAnimation;
+  function closeFilter(){
+    if(!filter.open)return;
+    filterAnimation?.cancel();
+    if(motion.matches){filter.open=false;return;}
+    filterAnimation=choices.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-10px)'}],{duration:180,easing:'ease-in',fill:'both'});
+    filterAnimation.onfinish=()=>{filter.open=false;filterAnimation.cancel();};
+  }
+  filter.querySelector('summary').addEventListener('click',e=>{
+    e.preventDefault();
+    if(filter.open){closeFilter();return;}
+    filterAnimation?.cancel();filter.open=true;
+    if(!motion.matches)filterAnimation=choices.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
+  },{signal:events.signal});
   // Keep the southern offices inside the cropped opening view.
   let yaw=(wise?114:108)*rad,pitch=(wise?20:6)*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
   const pins=[],buttons=[];
@@ -90,7 +104,7 @@ export function mountGlobe(after,brand,base,options={}) {
     inspect(null);const state=places[i],token=++sequence;
     removeMap?.();removeMap=null;
     yaw=state.lon*rad;pitch=state.lat*rad;draw();
-    filter.open=false;section.querySelector('.atlas-value').textContent=state.name;
+    closeFilter();section.querySelector('.atlas-value').textContent=state.name;
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));all.setAttribute('aria-pressed','false');
     section.dataset.phase='zoom';plan.replaceChildren();plan.setAttribute('aria-busy','true');sync();
     try {
@@ -108,7 +122,7 @@ export function mountGlobe(after,brand,base,options={}) {
   }
   function overview() {
     sequence++;removeMap?.();removeMap=null;plan.replaceChildren();delete section.dataset.phase;
-    section.querySelector('.atlas-value').textContent='All States';all.setAttribute('aria-pressed','true');buttons.forEach(b=>b.setAttribute('aria-pressed','false'));filter.open=false;
+    section.querySelector('.atlas-value').textContent='All States';all.setAttribute('aria-pressed','true');buttons.forEach(b=>b.setAttribute('aria-pressed','false'));closeFilter();
     inspect(null);draw();sync();
   }
   back.onclick=()=>{overview();filter.querySelector('summary').focus({preventScroll:true});};
@@ -128,11 +142,11 @@ export function mountGlobe(after,brand,base,options={}) {
   },{signal:events.signal});
   function endDrag(e){if(!drag||e.pointerId!==drag.id)return;suppressClick=drag.moved;drag=null;map.classList.remove('is-dragging');if(map.hasPointerCapture(e.pointerId))map.releasePointerCapture(e.pointerId);sync();}
   for(const type of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(type,endDrag,{signal:events.signal});
-  document.addEventListener('pointerdown',e=>{if(!filter.contains(e.target))filter.open=false;},{signal:events.signal});
-  section.addEventListener('keydown',e=>{if(e.key==='Escape'){filter.open=false;if(section.dataset.phase)back.click();else inspect(null);}},{signal:events.signal});
+  document.addEventListener('pointerdown',e=>{if(!filter.contains(e.target))closeFilter();},{signal:events.signal});
+  section.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFilter();if(section.dataset.phase)back.click();else inspect(null);}},{signal:events.signal});
   for(const [target,type] of [[motion,'change'],[document,'visibilitychange'],[window,'brand:visibility']])target.addEventListener(type,()=>{if(inspected!==null)inspect(inspected);sync();},{signal:events.signal});
   const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});viewport.observe(stage);
   const resize=new ResizeObserver(draw);resize.observe(map);overview();
-  return ()=>{disposed=true;sequence++;events.abort();stopStars?.();removeMap?.();renderSphere.dispose?.();clearInterval(carousel);cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
+  return ()=>{disposed=true;sequence++;filterAnimation?.cancel();events.abort();stopStars?.();removeMap?.();renderSphere.dispose?.();clearInterval(carousel);cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
 }
 

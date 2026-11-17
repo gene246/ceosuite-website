@@ -122,6 +122,11 @@ html[data-site="ceosuite"][data-theme] :is(main,#main) .flow-next .flow-wise-lin
   --button-reveal:#29246a;--button-hover-ink:#fff;
 }
 /* All carousel families share a solid, high-contrast burgundy control. */
+html[data-site="ceosuite"][data-theme] :is(main,#main) :is(.squeeze-caption,.arc-caption,.country-photo-caption) .ceo-button.ceo-button--flow {
+  --button-bg:#baa17b;--button-ink:#28231f;--button-reveal:#772b35;
+  --button-hover-bg:#baa17b;--button-hover-ink:#fff;
+  border-color:transparent!important;
+}
 html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-button.ceo-carousel-control {
   --button-bg:#772b35;--button-ink:#fff;--button-hover-bg:#54202a;--button-hover-ink:#fff;--button-scale:1.045;
   width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-height:none!important;

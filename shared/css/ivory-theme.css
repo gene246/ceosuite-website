@@ -1,4 +1,15 @@
 /* Solid ivory surfaces. Depth comes from exterior shadows, never white rims. */
+html[data-site="ceosuite"] header.workspace-header .search-form>div:has(>input[name="s"]) {
+ gap:20px;border-bottom:0;
+}
+html[data-site="ceosuite"] header.workspace-header .search-form input[name="s"] {
+ min-width:0;flex:1;background:#f6f1e9!important;border-radius:14px!important;padding:18px 20px;
+}
+html[data-site="ceosuite"] header.workspace-header .search-form input[name="s"]:focus-visible {outline:2px solid #772b35;outline-offset:2px}
+html[data-site="ceosuite"] header.workspace-header .search-form input[name="s"]+button {
+ flex:0 0 44px;width:44px;min-height:44px;display:grid;place-items:center;
+}
+html[data-site="ceosuite"] header.workspace-header .search-form input[name="s"]+button img {margin:0}
 html[data-site][data-theme="ivory"] {
   --paper:#f6f1e9; --wash:#e9dfd2; --ink:#28231f; --cream:#fffcf7;
   --brand:#772b35; --brand-dark:#5d2029; --enquiry-color:var(--brand);

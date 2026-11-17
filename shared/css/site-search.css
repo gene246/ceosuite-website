@@ -1,0 +1,14 @@
+.site-search{--search-accent:#772b35;--search-tint:#f6f1e9;position:fixed;left:0;right:0;z-index:1000;background:white;color:#28231f;box-shadow:0 12px 24px #00000012;max-height:calc(100dvh - 80px);overflow:auto;visibility:hidden;opacity:0;transform:translateY(-24px);clip-path:inset(0 0 100%);transition:transform .3s ease,opacity .25s ease,clip-path .3s ease,visibility .3s;pointer-events:none;font-family:var(--ui,Arial,sans-serif)}
+html[data-site="workwise"] .site-search{--search-accent:#29246a;--search-tint:#eeedf6}
+html[data-site="workwise"] .ww-header .site-search-trigger{background:#fff;color:#29246a;border-radius:12px;flex:0 0 44px;width:44px;height:44px;padding:10px;order:2}
+.site-search.is-open{visibility:visible;opacity:1;transform:none;clip-path:inset(0);pointer-events:auto}
+.site-search-inner{width:min(1200px,calc(100% - 40px));margin:auto;padding:28px 0}
+.site-search-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.site-search h2{font-size:28px;margin:0}
+.site-search button,.site-search-trigger{border:0;background:transparent;color:var(--search-accent,#29246a);cursor:pointer;min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+.site-search-close{font-size:32px}.site-search svg,.site-search-trigger svg{width:24px;height:24px}
+.site-search-field{display:flex;gap:20px;align-items:center}.site-search input{flex:1;min-width:0;padding:18px 20px;border:1px solid transparent;border-radius:14px;background:var(--search-tint);color:#28231f;font:inherit;font-size:18px}
+.site-search :focus-visible{outline:2px solid var(--search-accent);outline-offset:3px}.site-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.site-search-status{margin:24px 0 12px;color:#616161}.site-search-list{display:grid;gap:8px}.site-search-list a{display:block;padding:16px 20px;border-radius:12px;border:1px solid #e5e5e5;color:var(--search-accent);text-decoration:none;font-weight:600}.site-search-list a:hover{background:var(--search-tint)}
+.site-search-results nav{display:flex;justify-content:space-between;margin-top:16px}.site-search-results nav button{padding:8px 18px;border:1px solid var(--search-accent);border-radius:10px}.site-search button:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){.site-search-inner{width:calc(100% - 32px);padding:18px 0}.site-search-field{gap:12px}.site-search input{font-size:16px;padding:16px}.ww-header-inner>.site-search-trigger{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.site-search{transition:none}}
