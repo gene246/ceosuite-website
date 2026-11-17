@@ -1,13 +1,13 @@
 /* CEO SUITE: motion follows the action rather than repeating one effect.
    Primary fills start at pointer entry; secondary, icon and tab controls stay quiet. */
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button {
-  --button-bg:#772b35;
-  --button-ink:#fffcf7;
-  --button-reveal:#54202a;
-  --button-hover-ink:#fffcf7;
+  --button-bg:var(--ceo-yellow,#f3cf40);
+  --button-ink:#242424;
+  --button-reveal:var(--ceo-yellow-hover,#e4bd25);
+  --button-hover-ink:#242424;
   --button-hover-bg:var(--button-bg);
   --button-scale:1.025;
-  --button-icon:brightness(0) invert(1);
+  --button-icon:brightness(0);
   position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
   gap:10px;min-height:46px;max-width:100%;padding:12px 22px;
   border:1px solid transparent!important;border-radius:12px!important;
@@ -38,17 +38,17 @@ html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat)
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="secondary"],
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="tab"],
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"] {
-  --button-bg:#fffcf7;--button-ink:#772b35;--button-reveal:#772b35;--button-icon:brightness(0);
-  --button-hover-ink:#772b35;--button-hover-bg:#f0e5df;--button-scale:1.015;
-  border-color:#772b3538!important;
+  --button-bg:#fff;--button-ink:#242424;--button-reveal:var(--ceo-yellow,#f3cf40);--button-icon:brightness(0);
+  --button-hover-ink:#242424;--button-hover-bg:var(--ceo-accent-tint,#fff8d9);--button-scale:1.015;
+  border-color:#dedede!important;
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"] {
   width:44px;height:44px;min-height:44px;flex-shrink:0;padding:0;border-radius:50%!important;font-size:20px;
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="tab"] {min-height:44px;padding:10px 18px}
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:is(.active,[aria-selected="true"],[aria-current="page"]) {
-  --button-bg:#772b35;--button-ink:#fffcf7;--button-reveal:#54202a;--button-icon:brightness(0) invert(1);
-  --button-hover-bg:#63232d;--button-hover-ink:#fffcf7;
+  --button-bg:var(--ceo-yellow,#f3cf40);--button-ink:#242424;--button-reveal:var(--ceo-yellow-hover,#e4bd25);--button-icon:brightness(0);
+  --button-hover-bg:var(--ceo-yellow-hover,#e4bd25);--button-hover-ink:#242424;
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button .ceo-button__arrow {display:inline-block;flex-shrink:0;transition:translate 280ms cubic-bezier(.2,.65,.3,1)}
 /* Reserve the expanding fill for primary actions. */
@@ -68,7 +68,7 @@ html[data-site="ceosuite"][data-theme] main .workspace-learn.ceo-button {--butto
   html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:hover .ceo-button__arrow {translate:3px 0}
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button:focus-visible {
-  outline:2px solid #a86734!important;outline-offset:4px;background:var(--button-hover-bg)!important;color:var(--button-hover-ink)!important;
+  outline:2px solid #767676!important;outline-offset:4px;background:var(--button-hover-bg)!important;color:var(--button-hover-ink)!important;
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:focus-visible::before {clip-path:circle(150% at var(--button-x,50%) var(--button-y,50%))}
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:active:not(:disabled):not([aria-disabled="true"]) .ceo-button__label {translate:0 1px}

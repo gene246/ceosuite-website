@@ -400,3 +400,68 @@ html[data-site="ceosuite"][data-theme="ivory"] main .ceo-client::before {content
 html[data-site="ceosuite"][data-theme="ivory"] main .ceo-client>.section-seam {display:none}
 html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure:is([data-side="-1"],[data-side="1"]) {background:#e8d9d8;color:#493338;opacity:1;box-shadow:0 10px 26px #542b3420}
 html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure[data-side="0"] {background:var(--paper);color:var(--ink)}
+
+/* CEO SUITE: white surfaces with yellow reserved for accents and actions.
+   Keep the legacy theme attribute so all existing component rules still apply. */
+html[data-site="ceosuite"][data-theme="ivory"] {
+  --paper:#fff;--wash:#fff;--cream:#fff;
+  --ink:#242424;--night:#242424;--muted:#616161;--section-muted:#616161;
+  --brand:#303030;--brand-dark:#171717;--accent:#f3cf40;--brass:#f3cf40;
+  --ceo-yellow:#f3cf40;--ceo-yellow-hover:#e4bd25;--ceo-accent-tint:#fff8d9;
+  --line:#e5e5e5;--section-tint:#f5f5f5;--section-rule:#a3a3a3;
+  --chrome-text:#fff;--chrome-muted:#dedede;--chrome-accent:var(--ceo-yellow);
+  --surface-depth:0 12px 32px #0000000d;--soft-shadow:0 16px 40px #00000014;
+}
+html[data-site="ceosuite"][data-theme="ivory"] ::selection {background:var(--ceo-yellow);color:var(--ink)}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header :is(.mobile-menu,.mobile-menu-content) {background:var(--paper)!important}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header :is(.header-booknow-btn>a,a[href*="contact-us"],a[href*="get-in-touch"]) {
+  background:var(--ceo-yellow)!important;color:var(--ink)!important;
+}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header :is(.header-booknow-btn>a,a[href*="contact-us"],a[href*="get-in-touch"]):hover {background:var(--ceo-yellow-hover)!important}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .nav-menu>li>:is(a,button):is(:hover,:focus-visible,[data-nav-current],[aria-expanded="true"]),
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown-panel a:is(:hover,:focus-visible,[aria-current=page]) {
+  background:var(--ceo-accent-tint)!important;color:var(--ink)!important;
+}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main).ceo-home-flow>:is(.ceo-trust-by-counter,.ceo-text-and-image,.stagger-stories) {
+  background:var(--paper);color:var(--ink);border-color:var(--line);
+}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .ceo-text-and-image :is(h2,h3,h4,h5,p,a,code,.text-red) {color:var(--ink)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure:is([data-side="-1"],[data-side="1"]) {
+  background:var(--section-tint);color:var(--ink);box-shadow:var(--surface-depth);
+}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .concept-hero .concept-kicker {color:var(--ceo-yellow)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .concept-kicker::before {background:var(--ceo-yellow)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .concept-deck {color:#f5f5f5}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .workspace-price {--brand:var(--ink)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .ceo-premium-workspace a.group:is(:hover,:focus-visible) .workspace-price {--brand:var(--ink)}
+html[data-site="ceosuite"][data-theme="ivory"] main .faq-directory {background:var(--paper)}
+html[data-site="ceosuite"][data-theme="ivory"] .faq-directory-support {background:var(--section-tint)!important;border-color:var(--line)}
+html[data-site="ceosuite"][data-theme="ivory"] main .ceo-open-position :is(.custom-dropdown .selected-text,.position-list,.position-list.active) {background:var(--paper);border-color:var(--line)}
+html[data-site="ceosuite"][data-theme="ivory"] .office-atlas .atlas-tooltip {background:#fffffff2}
+html[data-site="ceosuite"][data-theme="ivory"] .office-atlas .atlas-pin {background:var(--ceo-yellow);border-color:#fff}
+html[data-site="ceosuite"][data-theme="ivory"] .atlas-building-pin {background:var(--ceo-yellow)}
+html[data-site="ceosuite"][data-theme="ivory"] .directory-map-zoom {background:var(--paper)}
+html[data-site="ceosuite"][data-theme="ivory"] .enquiry-flow {--ef-tint:var(--ceo-accent-tint)}
+html[data-site="ceosuite"][data-theme="ivory"] body:has(main) footer {--chrome-muted:#dedede}
+
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main).ceo-home-flow>.flow-next {background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .flow-next :is(h2,h3,p,a) {color:var(--ink)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .flow-next>div+div {border-color:var(--line)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .office-tour {background:var(--night)}
+html[data-site="ceosuite"][data-theme="ivory"] :is(.office-atlas,footer,.office-tour) :focus-visible {outline-color:var(--ceo-yellow)}
+
+/* Later-loaded page modules use the same white surface palette. */
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main).ceo-services-design > :is(.service-editorial-hero,.service-chapter,.service-chapter[data-chapter-tone="stone"]) {background:var(--paper)!important}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) [data-ambient] > .architectural-backdrop {display:none!important}
+html[data-site="ceosuite"][data-theme="ivory"] main .home-office-squeeze .squeeze-panel {background:var(--section-tint)}
+html[data-site="ceosuite"][data-theme="ivory"] .ceo-location-list .leaflet-popup-content-wrapper {background:var(--paper)}
+
+html[data-site="ceosuite"][data-theme="ivory"] main.ceo-services-design {background:var(--paper)}
+html[data-site="ceosuite"][data-theme="ivory"] main#main.about-page :is(#about-purpose,.ceo-vision-mission,.ceo-image-text-card,.ceo-why-ceo-suite,.ceo-social-responsibility) {background:var(--paper)!important}
+html[data-site="ceosuite"][data-theme="ivory"] main#main .article-card {background:var(--paper)!important;border-color:var(--line)}
+html[data-site="ceosuite"][data-theme="ivory"] .article-search input {background:var(--paper);border-color:var(--line)}
+html[data-site="ceosuite"][data-theme="ivory"] main#main .article-detail .interior-hero>img {background:var(--section-tint)}
+
+html[data-site="ceosuite"][data-theme="ivory"] :is(.workspace-intro.glass-intro,.glass-intro-scene) {background:var(--paper)}
+html[data-site="ceosuite"][data-theme="ivory"] .glass-intro button {background:var(--ceo-yellow);color:var(--ink);border-color:transparent}
+html[data-site="ceosuite"][data-theme="ivory"] .glass-intro button:is(:hover,:focus-visible) {background:var(--ceo-yellow-hover);color:var(--ink)}
