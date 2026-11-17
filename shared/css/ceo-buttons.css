@@ -105,12 +105,22 @@ html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat)
 .ceo-button__flow-arrow--in {left:18px;translate:-48px 0;opacity:0}
 .ceo-button__flow-arrow--out {right:18px;translate:0 0;opacity:1}
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow:focus-visible {
-  border-radius:12px!important;color:#fff!important;
+  border-radius:12px!important;color:var(--button-hover-ink)!important;
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:focus-visible::before {clip-path:circle(150% at 50% 50%)}
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:focus-visible .ceo-button__label {translate:8px 0}
 html[data-site="ceosuite"][data-theme] .ceo-button--flow:focus-visible .ceo-button__flow-arrow--in {translate:0 0;opacity:1}
 html[data-site="ceosuite"][data-theme] .ceo-button--flow:focus-visible .ceo-button__flow-arrow--out {translate:48px 0;opacity:0}
+/* Paired closing actions share the Flow motion, with their own brand fills. */
+html[data-site="ceosuite"][data-theme] :is(main,#main) .flow-next .ceo-button.ceo-button--flow {
+  --button-bg:#fff;--button-ink:#772b35;--button-hover-bg:#fff;
+  --button-reveal:#f6f1e9;--button-hover-ink:#772b35;
+  --button-x:50%!important;--button-y:50%!important;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main) .flow-next .ceo-button.ceo-button--flow[data-ceo-button]:hover:not(:disabled):not([aria-disabled="true"]) {translate:none!important}
+html[data-site="ceosuite"][data-theme] :is(main,#main) .flow-next .flow-wise-link.ceo-button--flow {
+  --button-reveal:#29246a;--button-hover-ink:#fff;
+}
 /* All carousel families share a solid, high-contrast burgundy control. */
 html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-button.ceo-carousel-control {
   --button-bg:#772b35;--button-ink:#fff;--button-hover-bg:#54202a;--button-hover-ink:#fff;--button-scale:1.045;
@@ -123,7 +133,7 @@ html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-c
 html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control.swiper-button-lock {display:none!important}
 @media(hover:hover) and (pointer:fine) {
   html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow:hover:not(:disabled):not([aria-disabled="true"]) {
-    border-radius:12px!important;border-color:transparent!important;color:#fff!important;scale:1.025;translate:none!important;
+    border-radius:12px!important;border-color:transparent!important;color:var(--button-hover-ink)!important;scale:1.025;translate:none!important;
   }
   html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:hover::before {clip-path:circle(150% at 50% 50%)}
   html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:hover .ceo-button__label {translate:8px 0}
