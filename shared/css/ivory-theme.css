@@ -76,6 +76,8 @@ html[data-site][data-theme="ivory"] body:has(main>.concept-hero) header.workspac
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu {height:74px;padding-inline:24px}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu {gap:4px!important;justify-content:center}
 html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li {flex:none}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li:first-child {margin-left:auto}
+html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .desktop-menu .nav-menu>li:has(>a[href*="contact-us"]) {margin-left:auto!important;margin-right:16px!important}
 html[data-site][data-theme="ivory"] header.workspace-header .header-close-btn {font-size:0;width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
 html[data-site][data-theme="ivory"] header.workspace-header .header-close-btn>* {display:none}
 html[data-site][data-theme="ivory"] header.workspace-header .header-close-btn::after {content:"×";font:300 32px/1 var(--ui);color:var(--ink)}

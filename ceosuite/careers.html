@@ -565,23 +565,12 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 			
 			<main id="main">
 			
-<section class="concept-contact-banner brand-spread"><img src="../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/07/Hero-Image-scaled.jpg" alt=""><div><h1>Careers</h1></div></section><div block-name="common-text-button" class="common-text-button xl:py-20 py-[60px] bg-beige">
-    <div class="container">
-        <div class="container-sm">
-            <div class="max-w-[855px] mx-auto">
-                <div class="text-body-extra-small font-normal leading-[160%] text-grey text-center">
-                    <p>Working with CEO SUITE means growing your career in a service driven, inspiring environment. Join a team of creative,  resourceful, and energetic people who go the extra mile to make a difference every day.</p>
-                </div>
-                <div class="mt-8 flex justify-center">
-                                            <button class="open-position-btn inline-block text-center md:px-[51px] px-[30px] py-[13px] rounded-[50px] text-body-extra-small 
-                            bg-red border border-red text-white 2xl:min-w-[199px]
-                            font-medium leading-[normal] hover:border-red-light hover:bg-red-light hover:text-white transition-all duration-300">
-                            View Positions                        </button>
-                                    </div>
-            </div>
-        </div>
-    </div>
-</div>
+<section class="careers-editorial" aria-labelledby="careers-title">
+  <div class="careers-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="careers-intro"><span>CAREERS AT CEO SUITE</span><p>Great workplaces begin<br>with exceptional people.</p></div>
+  <div class="careers-message"><p class="careers-kicker">YOUR NEXT CHAPTER</p><h1 id="careers-title">Make Room<br>For <em>Your Future.</em></h1><p>Grow your career in a service-driven, inspiring environment. Join a creative, resourceful team that goes the extra mile to make a difference every day.</p><button type="button" class="open-position-btn careers-cta">View Open Positions <span aria-hidden="true">↗</span></button></div>
+  <div class="careers-bottom"><span>People First</span><span>Service With Purpose</span><span>Room To Grow</span><a href="#career-openings">Explore Careers <span aria-hidden="true">↓</span></a></div>
+</section>
 <script>
     document.addEventListener('DOMContentLoaded',function(){
         const position_button=document.querySelector('.open-position-btn');
@@ -589,7 +578,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
         if(position_button){
             position_button.addEventListener('click',function(){
                 window.scrollTo({
-                    top:position_list_container?.offsetTop,
+                    top:Math.max(0,(position_list_container?.getBoundingClientRect().top || 0)+window.scrollY-90),
                     behavior:'smooth'
                 })
             })
@@ -654,7 +643,7 @@ var ceoPhoneSettings = {"defaultCountry":"sg"};
 </div>
 
 
-<div block-name="ceo-open-position" class="ceo-open-position md:py-[60px] py-10">
+<div block-name="ceo-open-position" id="career-openings" class="ceo-open-position md:py-[60px] py-10">
     <div class="container">
         <div class="container-sm">
             <div class="grid sm:grid-cols-2 grid-cols-1 gap-5 items-center mb-8">

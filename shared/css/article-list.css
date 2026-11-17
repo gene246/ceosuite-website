@@ -54,3 +54,7 @@ html[data-site="ceosuite"] main#main .ceo-recent-post :is(.container,.container-
 html[data-site="ceosuite"] main#main .ceo-recent-post h5 {font:500 clamp(30px,3vw,42px)/1.2 var(--display)}
 html[data-site="ceosuite"] main#main .article-grid>.article-card-holder {width:100%;grid-column:auto;margin:0}
 html[data-site="ceosuite"][data-theme] main#main .article-detail .interior-hero>img {width:auto;max-width:100%;align-self:center;background:transparent}
+html[data-site="ceosuite"] main .brand-pagination .article-page-arrow {background:transparent;border:0;box-shadow:none;border-radius:8px;color:#772b35;font-size:32px;min-height:44px;transition:scale .18s ease,color .18s ease;cursor:pointer}
+html[data-site="ceosuite"] main .brand-pagination .article-page-arrow:hover:not(:disabled) {color:#4e1822;scale:1.06}
+html[data-site="ceosuite"] main .brand-pagination .article-page-arrow:active:not(:disabled) {scale:.96}
+@media(prefers-reduced-motion:reduce){html[data-site="ceosuite"] main .brand-pagination .article-page-arrow{transition:none}}

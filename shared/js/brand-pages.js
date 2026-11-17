@@ -4,6 +4,7 @@
   const root = document.documentElement;
   const pages = window.BRAND_PAGES || [];
   const site = root.dataset.site;
+  import('./career-dialog.js');
   if (site === 'ceosuite') {
     import('./page-arrival.js');
     import('./service-design.js');
@@ -1446,8 +1447,19 @@
     const oldPager = document.querySelector('main .custom-pagination');
     const pager = document.createElement('nav'); pager.className = 'brand-pagination';
     pager.setAttribute('aria-label','Article pages');
-    if (oldPager) oldPager.replaceWith(pager); else grid.after(pager);
+    if (oldPager) {
+      const wrapper=oldPager.parentElement;
+      if(wrapper.querySelector('img[alt^="pagination-"]'))wrapper.replaceWith(pager);else oldPager.replaceWith(pager);
+    } else grid.after(pager);
     let current = 1;
+    let scrollFrame=0;
+    function scrollArticlesTop(){
+      cancelAnimationFrame(scrollFrame);
+      const start=window.scrollY, began=performance.now();
+      const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;
+      function step(now){const t=duration?Math.min(1,(now-began)/duration):1;window.scrollTo({top:start*(1-t)**3,behavior:'instant'});if(t<1)scrollFrame=requestAnimationFrame(step);}
+      scrollFrame=requestAnimationFrame(step);
+    }
     form.dataset.articleReady = '';
     const sourceCards = new Map([...grid.querySelectorAll('a.group')].map(a=>[new URL(a.href).pathname.split('/').filter(Boolean).pop().replace(/\.html$/,''),a.cloneNode(true)]));
     const sourceOrder = [...grid.querySelectorAll('a.group')].map(a=>new URL(a.href).pathname.split('/').filter(Boolean).pop().replace(/\.html$/,''));
@@ -1498,7 +1510,10 @@
         const copy = sample.cloneNode(true);
         copy.href = local(detailPath(kind,post.slug) || (site==='workwise'?'blog-post.html?slug=':'post.html?type='+kind+'&slug=')+encodeURIComponent(post.slug));
         const img = copy.querySelector('img'); img.removeAttribute('data-lazy-srcset'); img.removeAttribute('srcset');
-        img.removeAttribute('data-lazy-src'); img.src = local(post.image); img.alt = post.title;
+        img.removeAttribute('data-lazy-src');
+        img.src = post.image ? local(post.image) : local(site==='workwise' ? 'img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg' : '../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/Group-11.svg');
+        img.alt = post.title;
+        if(!post.image){img.style.objectFit='contain';img.style.padding='40px';img.style.background='#f6f1e9';img.style.boxSizing='border-box';}
         copy.querySelector('h6').textContent = post.title;
         copy.querySelector('p').textContent = post.date.split('-').reverse().join('/');
         const description = copy.querySelector('h6 + div');
@@ -1506,6 +1521,11 @@
         return copy;
       });
       if (site === 'ceosuite') styleArticleCards(cards);
+      cards.forEach(card=>card.querySelectorAll('img').forEach(img=>{
+        const fallback=()=>{img.removeAttribute('srcset');img.removeAttribute('data-lazy-src');img.removeAttribute('data-lazy-srcset');img.src=local(site==='workwise'?'img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg':'../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/Group-11.svg');Object.assign(img.style,{objectFit:'contain',padding:'40px',background:'#f6f1e9',boxSizing:'border-box'});};
+        img.addEventListener('error',fallback,{once:true});
+        if(!img.getAttribute('src')||(img.complete&&!img.naturalWidth))fallback();
+      }));
       grid.replaceChildren(...cards);
       if (!cards.length) grid.textContent = site === 'workwise' ? 'No matching articles. Try another keyword.' : 'No matching articles. Try another keyword or category.';
       window.dispatchEvent(new Event('articles:updated'));
@@ -1515,15 +1535,15 @@
         const button = document.createElement('button');
         button.type='button'; button.textContent=String(i); button.setAttribute('aria-label','Page '+i); if(site==='ceosuite') button.setAttribute('data-ceo-button','');
         if (i===current) button.setAttribute('aria-current','page');
-        button.onclick=()=>{ current=i; draw(); grid.scrollIntoView({block:'start'}); };
+        button.onclick=()=>{ current=i; draw(); scrollArticlesTop(); };
         pager.append(button);
       }
       if (site === 'ceosuite') {
-        for (const [delta,label,glyph] of [[-1,'Previous page','←'],[1,'Next page','→']]) {
+        for (const [delta,label,glyph] of [[-1,'Previous page','‹'],[1,'Next page','›']]) {
           const button=document.createElement('button');button.type='button';button.textContent=glyph;
-          button.setAttribute('aria-label',label);button.setAttribute('data-ceo-button','');
+          button.setAttribute('aria-label',label);button.className='article-page-arrow';
           button.disabled=delta<0?current===1:current===count;
-          button.onclick=()=>{current+=delta;draw();grid.scrollIntoView({block:'start'});};
+          button.onclick=()=>{current+=delta;draw();scrollArticlesTop();};
           delta<0?pager.prepend(button):pager.append(button);
         }
       }

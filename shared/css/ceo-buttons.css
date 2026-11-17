@@ -122,6 +122,7 @@ html[data-site="ceosuite"][data-theme] :is(main,#main) .flow-next .flow-wise-lin
   --button-reveal:#29246a;--button-hover-ink:#fff;
 }
 /* All carousel families share a solid, high-contrast burgundy control. */
+html[data-site="ceosuite"][data-theme] main#main .office-arc .arc-caption a.ceo-button.ceo-button--flow {border-color:transparent!important;box-shadow:none!important}
 html[data-site="ceosuite"][data-theme] :is(main,#main) :is(.squeeze-caption,.arc-caption,.country-photo-caption) .ceo-button.ceo-button--flow {
   --button-bg:#baa17b;--button-ink:#28231f;--button-reveal:#772b35;
   --button-hover-bg:#baa17b;--button-hover-ink:#fff;

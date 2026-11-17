@@ -1,0 +1,24 @@
+html[data-site] .career-form>div{transform-origin:center;will-change:scale,opacity}
+html[data-site] .career-form .common-gravity-from{margin-top:24px!important}
+html[data-site] .career-form .enquiry-action{display:inline-flex;width:auto;font-size:14px!important;line-height:1.4;padding:10px 20px!important;min-height:42px}
+html[data-site] .career-form .close-button{display:grid;place-items:center;width:36px;height:36px;right:12px;top:12px;border-radius:50%;background:transparent}
+html[data-site] :is(.apply-btn,.career-form .enquiry-action,.career-form .close-button){transition:scale .18s ease,background-color .18s ease;scale:1}
+@media(hover:hover){html[data-site] :is(.apply-btn,.career-form .enquiry-action,.career-form .close-button):hover{scale:1.035}html[data-site] .career-form .close-button:hover{background:#772b3512}}
+html[data-site] :is(.apply-btn,.career-form .enquiry-action,.career-form .close-button):active{scale:.96}
+html[data-site] .career-form :focus-visible{outline:2px solid #772b35;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html[data-site] :is(.apply-btn,.career-form .enquiry-action,.career-form .close-button){transition:none}}
+/* Careers opening: editorial composition inspired by the supplied reference. */
+html[data-site="ceosuite"] main .careers-editorial{position:relative;isolation:isolate;overflow:hidden;min-height:680px;height:calc(100svh - 74px);max-height:900px;background:#321920;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:90px max(6vw,24px) 130px}
+.careers-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 0 0,#f6f1e9 0,transparent 48%),linear-gradient(125deg,#baa17b 10%,#8d654d 42%,#772b35 65%,#351722)}
+.careers-atmosphere i{position:absolute;display:block;filter:blur(55px);border-radius:46%;transform:rotate(-28deg)}
+.careers-atmosphere i:nth-child(1){width:65%;height:100%;left:-15%;top:10%;background:linear-gradient(130deg,#eadbc2,#a8783d);opacity:.85}
+.careers-atmosphere i:nth-child(2){width:65%;height:80%;right:-12%;top:-20%;background:#973d4e;opacity:.8}
+.careers-atmosphere i:nth-child(3){width:70%;height:60%;right:0;bottom:-30%;background:#260f17;opacity:.8}
+.careers-intro{position:absolute;left:6vw;top:54px;color:#38231f}.careers-intro>span{font:600 11px/1.4 var(--ui);letter-spacing:.15em}.careers-intro p{font:400 18px/1.5 var(--ui);margin-top:14px}
+.careers-message{width:min(700px,62%);text-align:right}.careers-kicker{font:600 11px/1.5 var(--ui);letter-spacing:.18em;color:#eadbc2}
+html[data-site="ceosuite"] main .careers-message h1{font:500 clamp(54px,6.5vw,108px)/1.02 var(--display);letter-spacing:-.055em;color:white;margin:20px 0 28px}.careers-message h1 em{font-style:normal;color:#eadbc2}
+.careers-message>p:not(.careers-kicker){max-width:420px;margin-left:auto;font:400 16px/1.65 var(--ui);color:#fff}
+.careers-cta{display:inline-flex;align-items:center;gap:32px;margin-top:28px;background:#fff;color:#772b35;padding:15px 24px;border:0;border-radius:8px;font:600 14px/1.4 var(--ui);cursor:pointer;transition:background .2s,scale .2s}.careers-cta:hover{background:#eadbc2;scale:1.025}.careers-cta:active{scale:.97}
+.careers-bottom{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#ffffff10;border-top:1px solid #ffffff25;backdrop-filter:blur(15px)}.careers-bottom>*{padding:24px 30px;font:500 13px/1.5 var(--ui);color:white}.careers-bottom>a{background:#fff;color:#772b35;display:flex;justify-content:space-between;text-decoration:none}
+@media(max-width:700px){html[data-site="ceosuite"] main .careers-editorial{height:auto;min-height:720px;padding:210px 24px 150px}.careers-intro{left:24px;top:36px}.careers-message{width:100%}.careers-message>p:not(.careers-kicker){font-size:15px}.careers-bottom{grid-template-columns:repeat(2,1fr)}.careers-bottom>*{padding:18px 20px;font-size:12px}.careers-atmosphere i:nth-child(1){opacity:.45}}
+@media(prefers-reduced-motion:reduce){.careers-cta{transition:none}}

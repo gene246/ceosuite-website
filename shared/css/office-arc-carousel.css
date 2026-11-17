@@ -7,6 +7,9 @@
 .arc-controls button:disabled {opacity:.35;cursor:default}
 .arc-stage {position:relative;max-width:none;overflow:clip;height:clamp(430px,40vw,590px);touch-action:pan-y pinch-zoom;cursor:grab;outline-offset:-3px}
 .arc-stage:active {cursor:grabbing}
+.arc-stage::before,.arc-stage::after {content:"";position:absolute;top:0;bottom:0;width:clamp(24px,5vw,80px);z-index:100;pointer-events:none}
+.arc-stage::before {left:0;background:linear-gradient(to right,#28231f24,transparent)}
+.arc-stage::after {right:0;background:linear-gradient(to left,#28231f24,transparent)}
 .arc-card {position:absolute;left:50%;top:18px;height:calc(100% - 105px);border-radius:26px;overflow:hidden;box-shadow:0 22px 48px #1d2d3b30;background:#39464f;transform-origin:50% 110%;will-change:transform}
 html[data-site] main .arc-card>img {width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none}
 .arc-select {position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(0deg,#101a2855,transparent 75%)}
