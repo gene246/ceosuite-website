@@ -478,3 +478,81 @@ html[data-site="workwise"] .enquiry-flow .ef-day {min-width:0;min-height:44px;pa
  html[data-site="workwise"][data-theme="wise"] main:has(.ceo-blogs_list) .interior-hero:not(.interior-hero--feature)>h1{padding:0}
  html[data-site="workwise"][data-theme="wise"] main:has(.ceo-blogs_list) .interior-hero:not(.interior-hero--feature)>img{display:none}
 }
+/* Editorial pages share the same content edge, quiet typography and blue rule. */
+html[data-site="workwise"][data-theme="wise"] main .ww-editorial-header {
+  margin:0;padding:64px 0 56px;background:#fff;border-bottom:1px solid #dce1ed;border-radius:0;
+}
+.ww-editorial-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:center}
+.ww-editorial-layout:has(.ww-editorial-photo) {grid-template-columns:1.1fr 1fr}
+.ww-editorial-copy {max-width:720px}
+html[data-site="workwise"] main .ww-editorial-eyebrow {display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ww-editorial-eyebrow::before {content:"";width:32px;height:2px;background:currentColor}
+html[data-site="workwise"][data-theme="wise"] main .ww-editorial-header h1 {margin:0 0 20px;padding:0;color:var(--blue);font-size:clamp(38px,4.2vw,60px);font-weight:500;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+html[data-site="workwise"] main .ww-editorial-description p {margin:0 0 12px;max-width:620px;font-size:17px;line-height:1.65;color:#58627a}
+html[data-site="workwise"] main .ww-editorial-description p:last-child {margin-bottom:0}
+html[data-site="workwise"] main .ww-editorial-photo {width:100%;height:280px;object-fit:cover;border-radius:8px}
+html[data-site="workwise"] main .ww-editorial-header + .ceo-blogs_list {padding-top:32px;background:#fff}
+html[data-site="workwise"] main .ww-article-filters {display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:24px;width:100%;max-width:none;margin:0 0 40px}
+.ww-article-filters label {display:flex;flex-direction:column;gap:8px;min-width:0}
+.ww-article-filters label>span {font-size:13px;font-weight:500;color:#58627a}
+html[data-site="workwise"] main .ww-article-filters :is(input,select,.workspace-picker) {width:100%;min-height:48px;border-radius:6px}
+html[data-site="workwise"] main .ww-article-filters input[name="blog_search"] {padding:12px 105px 12px 16px;border:1px solid #cbd2e2;background:white;font-size:15px;color:var(--blue)}
+.ww-article-filters .article-search {position:relative;grid-column:auto}
+html[data-site="workwise"] main .ceo-blogs_list > .container {width:min(1280px,calc(100% - 96px));max-width:none;padding:0;margin-inline:auto}
+html[data-site="workwise"] main .ceo-blogs_list .container-md {max-width:none;padding:0}
+html[data-site="workwise"] main .ceo-blogs_list .article-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+html[data-site="workwise"] main .ceo-blogs_list .article-grid img {aspect-ratio:16/9;object-fit:cover}
+html[data-site="workwise"] main .ww-article-filters button.article-search-submit[type="submit"] {width:auto;height:38px;position:absolute;right:5px;bottom:5px;min-height:38px;padding:8px 18px;border-radius:4px;background:var(--blue);color:white;font-size:14px}
+html[data-site="workwise"] main .ww-article-filters :is(button,input,select):focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:850px) {
+  html[data-site="workwise"][data-theme="wise"] main .ww-editorial-header {padding:38px 0 32px}
+  html[data-site="workwise"] main .ceo-blogs_list > .container {width:calc(100% - 40px)}
+  .ww-editorial-layout:has(.ww-editorial-photo) {grid-template-columns:1fr;gap:24px}
+  html[data-site="workwise"] main .ww-editorial-photo {height:220px}
+}
+@media(max-width:550px) {
+  html[data-site="workwise"] main .ww-article-filters {grid-template-columns:1fr;gap:16px;margin-bottom:24px}
+  html[data-site="workwise"] main .ww-editorial-description p {font-size:16px}
+  html[data-site="workwise"] main .ceo-blogs_list .article-grid {grid-template-columns:1fr;gap:24px}
+}
+/* A compact tour action sits at the right edge of the desktop navigation. */
+@media(min-width:1201px) {
+  html[data-site="workwise"] .ww-header .ww-nav {flex:1;min-width:0}
+  html[data-site="workwise"] .ww-header .ww-nav>.ww-button {margin-left:auto;padding:11px 19px;font-size:14px;gap:16px;min-height:44px;white-space:nowrap}
+  html[data-site="workwise"] .ww-header .regional-controls {margin-left:0}
+}
+/* Shared time selector, styled for Work Wise's blue-and-white palette. */
+html[data-site="workwise"] #guided-enquiry .ef-time-select {max-width:480px;margin:24px auto;text-align:center}
+html[data-site="workwise"] #guided-enquiry .ef-zone-switch {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+html[data-site="workwise"] #guided-enquiry .ef-zone-switch button {min-height:44px;padding:10px;font-size:13px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--blue)}
+html[data-site="workwise"] #guided-enquiry .ef-zone-switch button[aria-pressed="true"] {background:var(--blue);color:white}
+html[data-site="workwise"] #guided-enquiry .ef-time-panel {padding:24px;background:var(--sky);border:1px solid var(--line);border-radius:12px}
+html[data-site="workwise"] #guided-enquiry .ef-time-controls {display:flex;align-items:center;gap:8px}
+html[data-site="workwise"] #guided-enquiry .ef-time-controls :is(select,.workspace-picker) {flex:1;min-width:0;width:0;background:white;border-radius:8px}
+html[data-site="workwise"] #guided-enquiry .ef-time-controls select {width:100%;min-height:48px}
+html[data-site="workwise"] #guided-enquiry .ef-time-controls .workspace-picker select {width:100%}
+html[data-site="workwise"] #guided-enquiry .ef-clock-value {margin:20px 0 0;font-size:30px;color:var(--blue)}
+html[data-site="workwise"] #guided-enquiry .ef-time-conversion {white-space:pre-line;font-size:12px;line-height:1.8;color:#58627a;margin:12px 0 0}
+html[data-site="workwise"] #guided-enquiry .ef-time-options {display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+html[data-site="workwise"] #guided-enquiry .ef-time-presets {display:flex;position:relative;isolation:isolate;flex:1;padding:4px;border-radius:8px;background:var(--sky)}
+html[data-site="workwise"] #guided-enquiry .ef-preset-indicator {position:absolute;left:0;top:4px;bottom:4px;border-radius:6px;background:var(--blue);pointer-events:none;z-index:-1;transition:transform .2s,width .2s}
+html[data-site="workwise"] #guided-enquiry .ef-time-presets button {flex:1;min-height:44px;padding:8px 12px;font-size:13px;white-space:nowrap;border:0;border-radius:6px;background:transparent;box-shadow:none;color:var(--blue)}
+html[data-site="workwise"] #guided-enquiry .ef-time-presets button[aria-pressed="true"] {color:white}
+html[data-site="workwise"] #guided-enquiry .ef-time-flexible {min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--blue);font-size:13px}
+html[data-site="workwise"] #guided-enquiry .ef-time-flexible[aria-pressed="true"] {border-color:var(--blue);background:var(--sky)}
+@media(max-width:480px) {
+  html[data-site="workwise"] #guided-enquiry .ef-time-panel {padding:18px 12px}
+  html[data-site="workwise"] #guided-enquiry .ef-time-options {flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-site="workwise"] #guided-enquiry .ef-preset-indicator {transition:none}
+}
+/* Keep italic heading accents from visually touching the following word. */
+html[data-site="workwise"] main .wise-common-banner .display2 code {margin-inline-end:.12em}
+@media(max-width:1023px) {
+  html[data-site="workwise"] main .ceo-faq div:has(>div>.faq-tab) {display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  html[data-site="workwise"] main .ceo-faq div:has(>.faq-tab) {width:auto;margin:0}
+  html[data-site="workwise"] main .ceo-faq .faq-tab {padding:10px 12px;font-size:14px;border:1px solid var(--line);border-radius:8px}
+  html[data-site="workwise"] main .ceo-faq .faq-tab span {margin:0}
+  html[data-site="workwise"] main .ceo-faq .faq-tab img {display:none}
+}

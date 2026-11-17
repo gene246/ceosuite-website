@@ -191,6 +191,9 @@ export function createBrandView() {
       if (active?.frame !== frame) return;
       history.pushState({brandView:true,brand:active.brand},'',url);
     },
+    replace(frame,url) {
+      if (active?.frame === frame) history.replaceState(history.state,'',url);
+    },
     updated(frame) { if (active?.frame === frame) metadata(active); }
   };
 }

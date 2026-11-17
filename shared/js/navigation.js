@@ -24,6 +24,8 @@ window.BrandPageTransition = function () {
   let selection = 0;
 
   function otherBrandHome(url) {
+    const route = window.SiteLocale?.identify(url);
+    if (route?.brand === other && route.path === 'index.html') return true;
     return url.origin === otherHome.origin &&
       (url.pathname === otherHome.pathname || url.pathname === otherHome.pathname+'index.html');
   }
@@ -52,7 +54,7 @@ window.BrandPageTransition = function () {
     } else {
       selection++;
       (shell || window.BrandView)?.cancel();
-      if (shell && (url.origin !== location.origin || !url.pathname.startsWith(base.pathname) || !/(\/|\.html)$/.test(url.pathname))) {
+      if (shell && (url.origin !== location.origin || (!url.pathname.startsWith(base.pathname) && !window.SiteLocale?.identify(url)) || !/(\/|\.html)$/.test(url.pathname))) {
         event.preventDefault();
         parent.location.assign(url.href);
       } else if (shell && url.pathname === location.pathname && url.search === location.search && url.hash) {
@@ -79,11 +81,32 @@ window.BrandPageTransition = function () {
   }
   if (!root.dataset.siteRoot || !window.fetch || !window.AbortController) return;
   const directory = path => site === 'ceosuite' && /^(locations\.html|location-listing\/index--[\w-]+\.html)$/.test(path);
-  const relative = url => url.pathname.slice(base.pathname.length);
+  const identity = url => window.SiteLocale?.identify(url);
+  const sameBrand = url => url.origin === location.origin && (identity(url)?.brand === site || url.pathname.startsWith(base.pathname));
+  const relative = url => identity(url)?.path || url.pathname.slice(base.pathname.length);
+  const documentBase = (doc,url) => new URL(doc.querySelector('base[href]')?.getAttribute('href') || '.',url);
   const simple = new Set(['privacy-policy.html', 'terms-of-use.html', ...(site === 'ceosuite'
     ? ['our-brands.html','compare-plans.html','contact-us.html'] : ['why-choose-us.html','spaces.html','locations.html','get-in-touch.html',
       'book-a-tour.html','property-owner.html','booking.html'])]);
   const routes = new Set((window.BRAND_PAGES || []).map(row => row.path));
+  const articleListing = path => site === 'workwise' ? path === 'blogs.html' : /^(blog|news)\.html$/.test(path);
+  const articleData = new Map();
+  async function prepareArticles(doc, url) {
+    if (!articleListing(relative(url))) return;
+    const file = site === 'workwise' ? 'blogs.js' : relative(url) === 'news.html' ? 'news.js' : 'blog.js';
+    const script = [...doc.scripts].find(node => node.getAttribute('src')?.endsWith('/data/' + file) || node.getAttribute('src') === 'data/' + file);
+    if (!script) throw Error('Missing article data');
+    const href = new URL(script.getAttribute('src'),documentBase(doc,url)).href;
+    if (!articleData.has(href)) {
+      const loading = new Promise((resolve,reject)=>{
+        const node = document.createElement('script');
+        node.src = href; node.onload = resolve; node.onerror = ()=>reject(Error('Article data unavailable'));
+        document.head.append(node);
+      }).catch(error=>{ articleData.delete(href); throw error; });
+      articleData.set(href,loading);
+    }
+    await articleData.get(href);
+  }
   // Keep the starting page's initialized sliders, search results and controls for Back.
   const entryMain = document.querySelector('main');
   let entryUrl = new URL(location.href);
@@ -137,10 +160,12 @@ window.BrandPageTransition = function () {
   });
 
   function eligible(url) {
-    if (url.origin !== location.origin || !url.pathname.startsWith(base.pathname)) return false;
+    // The standalone Work Wise homepage has no recovered widget lifecycle.
+    if (root.dataset.navigationMode === 'view') return false;
+    if (!sameBrand(url) || (identity(url) && identity(url).locale !== root.lang)) return false;
     if (matchesEntry(url)) return true;
     const path = relative(url);
-    return routes.has(path) && (simple.has(path) || /^(blog|news)\/[^/]+\.html$/.test(path)
+    return routes.has(path) && (articleListing(path) || simple.has(path) || /^(blog|news)\/[^/]+\.html$/.test(path)
       || (directory(path) && directory(relative(rendered))));
   }
 
@@ -149,19 +174,19 @@ window.BrandPageTransition = function () {
     return new URL(value,url).href;
   };
   // Keep the persistent header, footer and loaded styles valid at any URL depth.
-  function stabilize(scope, excludeMain) {
+  function stabilize(scope, excludeMain, source = document.baseURI) {
     for (const el of scope.querySelectorAll('[href],[src],[srcset],[data-lazy-src],[data-lang-switch-base],[data-product-permalink],[data-product-image]')) {
       if (excludeMain && el.closest('main')) continue;
       for (const key of ['href','src','data-lazy-src','data-lang-switch-base','data-product-permalink','data-product-image']) {
         if (!el.hasAttribute(key) || el.tagName === 'SCRIPT') continue;
         const original = el.getAttribute(key);
-        const fixed = absolute(original,rendered);
+        const fixed = absolute(original,source);
         if (fixed !== original) el.setAttribute(key,fixed);
       }
       const set = el.getAttribute('srcset');
       if (set && !set.startsWith('data:')) el.setAttribute('srcset',set.split(',').map(entry => {
         const [src,...sizes] = entry.trim().split(/\s+/);
-        return [absolute(src,rendered),...sizes].join(' ');
+        return [absolute(src,source),...sizes].join(' ');
       }).join(', '));
     }
   }
@@ -175,7 +200,7 @@ window.BrandPageTransition = function () {
     if (existing.length === incoming.length) existing.forEach((a,i)=>{
       const other = incoming[i];
       for (const key of ['href','data-lang-switch-base']) {
-        if (other.hasAttribute(key)) a.setAttribute(key,absolute(other.getAttribute(key),url));
+        if (other.hasAttribute(key)) a.setAttribute(key,absolute(other.getAttribute(key),documentBase(doc,url)));
       }
       if (other.hasAttribute('aria-current')) a.setAttribute('aria-current',other.getAttribute('aria-current'));
       else a.removeAttribute('aria-current');
@@ -188,6 +213,8 @@ window.BrandPageTransition = function () {
     header.className = doc.querySelector('header').className;
     document.body.className = doc.body.className;
     root.dataset.page = doc.documentElement.dataset.page;
+    if (doc.documentElement.dataset.routePage) root.dataset.routePage = doc.documentElement.dataset.routePage;
+    else delete root.dataset.routePage;
     root.dataset.siteRoot = doc.documentElement.dataset.siteRoot;
     document.title = doc.title;
     const metadata = 'link[rel="canonical"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]';
@@ -199,7 +226,7 @@ window.BrandPageTransition = function () {
     const sheets = new Set([...document.querySelectorAll('link[rel="stylesheet"]')].map(el=>el.href));
     const custom = document.querySelector('link[href$="/brand-forms.css"]');
     for (const link of doc.head.querySelectorAll('link[rel="stylesheet"]')) {
-      const href = new URL(link.getAttribute('href'),url).href;
+      const href = new URL(link.getAttribute('href'),documentBase(doc,url)).href;
       if (sheets.has(href)) continue;
       const next = link.cloneNode(true);
       next.href = href;
@@ -230,12 +257,14 @@ window.BrandPageTransition = function () {
       const doc = new DOMParser().parseFromString(await response.text(),'text/html');
       const next = doc.querySelector('main');
       if (!next || doc.documentElement.dataset.site !== site || doc.documentElement.lang !== root.lang || !doc.querySelector('header')) throw Error('Different layout');
+      await prepareArticles(doc,url);
       if (request.signal.aborted) return;
       const restoring = matchesEntry(url);
       const listing = !restoring && directory(relative(url)) && directory(relative(rendered));
       if (current === entryMain && !listing) entryUrl = rendered;
       if (!chromeReady) { stabilize(document,true); chromeReady = true; }
       if (listing) stabilize(current,false);
+      stabilize(next,false,documentBase(doc,url));
       ensureStyles(doc,url);
       if (!traverse) {
         previousScroll.set(rendered.href,window.scrollY);
@@ -278,7 +307,10 @@ window.BrandPageTransition = function () {
   function visit(value) {
     const url = new URL(value,location.href);
     if (!eligible(url)) {
-      if (url.origin !== location.origin || !url.pathname.startsWith(base.pathname)) return false;
+      if (url.origin !== location.origin) return false;
+      const destination = identity(url);
+      if (destination && destination.brand !== site) return openView(url,destination.brand);
+      if (!sameBrand(url)) return false;
       // Legacy widgets need a complete window. Reuse the existing brand view so
       // they initialize normally while the outer document and history persist.
       const path = relative(url);
@@ -295,7 +327,7 @@ window.BrandPageTransition = function () {
     } else history.pushState(state,'',url);
   }
   function restore(url) {
-    if (!shell || url.origin !== location.origin || !url.pathname.startsWith(base.pathname)) return false;
+    if (!shell || !sameBrand(url)) return false;
     const inPage = url.pathname === rendered.pathname && (url.search === rendered.search || document.querySelector('.ceo-location-near-you'));
     if (!inPage && !eligible(url)) return false;
     history.replaceState({},'',url);
@@ -303,7 +335,15 @@ window.BrandPageTransition = function () {
     if (inPage && url.hash) focusPage(url);
     return true;
   }
-  window.BrandNavigation = {visit,push,restore,cancel:()=>pending?.abort()};
+  function replace(value) {
+    const url = new URL(value,location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+    history.replaceState(history.state,'',url);
+    rendered = url;
+    if (document.querySelector('main') === entryMain) entryUrl = url;
+    if (shell) shell.replace(frame,url.href);
+  }
+  window.BrandNavigation = {visit,push,replace,restore,cancel:()=>pending?.abort()};
   window.addEventListener('brand:region',()=>{ rendered = new URL(location.href); });
   document.addEventListener('click',async event=>{
     if (!event.target.closest('[data-copy-page]')) return;

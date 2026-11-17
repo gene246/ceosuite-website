@@ -1437,8 +1437,9 @@
 
   function articleList() {
     const form = document.querySelector('main form:has(input[name="blog_search"],input[name="news_search"])');
-    if (!form) return;
-    const data = window.CEO_BLOG || window.CEO_NEWS || window.WW_BLOGS;
+    if (!form || form.hasAttribute('data-article-ready')) return;
+    const kind = form.querySelector('[name="news_search"]') ? 'news' : 'blog';
+    const data = site === 'workwise' ? window.WW_BLOGS : kind === 'news' ? window.CEO_NEWS : window.CEO_BLOG;
     const card = document.querySelector('main a.group:has(h6)');
     if (!card || !data) return;
     const grid = card.parentElement, sample = card.cloneNode(true);
@@ -1447,8 +1448,8 @@
     pager.setAttribute('aria-label','Article pages');
     if (oldPager) oldPager.replaceWith(pager); else grid.after(pager);
     let current = 1;
-    const kind = window.CEO_NEWS ? 'news' : 'blog';
-    const sourceCards = new Map([...grid.querySelectorAll('a.group')].map(a=>[new URL(a.href).pathname.split('/').pop().replace(/\.html$/,''),a.cloneNode(true)]));
+    form.dataset.articleReady = '';
+    const sourceCards = new Map([...grid.querySelectorAll('a.group')].map(a=>[new URL(a.href).pathname.split('/').filter(Boolean).pop().replace(/\.html$/,''),a.cloneNode(true)]));
     const sourceOrder = [...grid.querySelectorAll('a.group')].map(a=>new URL(a.href).pathname.split('/').filter(Boolean).pop().replace(/\.html$/,''));
     const rank = slug => sourceOrder.includes(slug) ? sourceOrder.indexOf(slug) : sourceOrder.length;
     const categoryOptions = [...form.querySelectorAll('[name="selected_category"]')];
@@ -1456,8 +1457,8 @@
     for (const input of categoryOptions) {
       if (!available.has(input.value) && input.value !== 'all') input.closest('label')?.setAttribute('hidden','');
     }
-    if (site === 'ceosuite') {
-      form.className = 'article-filters';
+    {
+      form.className = site === 'workwise' ? 'ww-article-filters' : 'article-filters';
       const makeSelect = (name, label, options) => {
         const wrap = document.createElement('label'); wrap.className='article-filter';
         const caption=document.createElement('span');caption.textContent=label;
@@ -1471,7 +1472,14 @@
       const caption=document.createElement('span');caption.textContent='Search Articles';
       const field=document.createElement('input');field.type='search';field.name=kind+'_search';field.placeholder='Search by keyword';field.setAttribute('aria-label','Search articles');
       searchWrap.append(caption,field);
-      form.replaceChildren(makeSelect('selected_category','Category',categories),makeSelect(kind+'_sorting','Sort By',sorts),searchWrap);
+      form.replaceChildren(...(site === 'ceosuite' ? [makeSelect('selected_category','Category',categories)] : []),makeSelect(kind+'_sorting','Sort By',sorts),searchWrap);
+      const values = new URLSearchParams(location.search);
+      for (const field of form.querySelectorAll('input,select')) {
+        if (values.has(field.name)) field.value = values.get(field.name);
+      }
+      const searchButton = document.createElement('button');
+      searchButton.type = 'submit'; searchButton.className = 'article-search-submit'; searchButton.textContent = 'Search';
+      if (site === 'workwise') searchWrap.append(searchButton);
       grid.classList.add('article-grid');
     }
     function draw() {
@@ -1499,7 +1507,7 @@
       });
       if (site === 'ceosuite') styleArticleCards(cards);
       grid.replaceChildren(...cards);
-      if (!cards.length) grid.textContent = 'No matching articles. Try another keyword or category.';
+      if (!cards.length) grid.textContent = site === 'workwise' ? 'No matching articles. Try another keyword.' : 'No matching articles. Try another keyword or category.';
       window.dispatchEvent(new Event('articles:updated'));
       pager.replaceChildren();
       if (count < 2) return;
@@ -1520,12 +1528,21 @@
         }
       }
     }
-    form.addEventListener('submit', e=>{stop(e);current=1;draw();},true);
-    form.addEventListener('change', ()=>{current=1;draw();});
-    form.querySelector('input[name="'+kind+'_search"]')?.addEventListener('input',()=>{current=1;draw();});
+    function update() {
+      current = 1;
+      const url = new URL(location.href);
+      for (const [key,value] of new FormData(form)) url.searchParams.set(key,value);
+      if (site === 'workwise') url.searchParams.delete('selected_category');
+      window.BrandNavigation?.replace(url);
+      draw();
+    }
+    form.addEventListener('submit', e=>{stop(e);update();},true);
+    form.addEventListener('change', event=>{ if (event.target.tagName === 'SELECT') update(); });
+    form.querySelector('input[name="'+kind+'_search"]')?.addEventListener('input',update);
     draw();
   }
   articleList();
+  window.addEventListener('brand:visit',articleList);
 
   function bookingSteps() {
     const first = document.getElementById('booking-step1');

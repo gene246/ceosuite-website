@@ -192,9 +192,10 @@ function mount() {
     }
     if(f.type==='time'||f.name==='time'||f.name==='endTime') {
       const min=!wise?'08:00':f.min||f.options?.[0]?.value||'00:00',max=!wise?(purpose==='tour'?'17:00':'20:00'):purpose==='booking'&&f.name==='time'?'22:30':f.max||f.options?.at(-1)?.value||'23:30';
-      if(!timePreferences.has(purpose))timePreferences.set(purpose,{view:'office',flexible:false});
+      const preferenceKey=purpose+':'+f.name;
+      if(!timePreferences.has(preferenceKey))timePreferences.set(preferenceKey,{view:'office',flexible:false});
       const office=directory.find(o=>o.name===val().location);
-      mountClock(group,{label:f.label,value:val()[f.name],min,max,date:val().date,officeZone:officeZones[office?.country]||'Asia/Singapore',preferences:timePreferences.get(purpose),emitInitial:wise,after:f.name==='endTime'?val().time:null,onChange:value=>{const changed=val()[f.name]!==value;val()[f.name]=value;if(f.name==='time'&&changed)val().endTime='';}});
+      mountClock(group,{label:f.label,value:val()[f.name],min,max,date:val().date,officeZone:wise?'Asia/Hong_Kong':officeZones[office?.country]||'Asia/Singapore',preferences:timePreferences.get(preferenceKey),allowFlexible:!(wise&&purpose==='booking'),emitInitial:wise,after:f.name==='endTime'?val().time:null,onChange:value=>{const changed=val()[f.name]!==value;val()[f.name]=value;if(f.name==='time'&&changed)val().endTime='';}});
       return;
     }
     if(f.type==='choice') {
@@ -307,12 +308,12 @@ function mount() {
         for(const channel of ['whatsapp','email'])button(send,channel==='whatsapp'?'Open WhatsApp':'Open Email',async()=>{
           if(await window.Contact.send(channel,sources.get(purpose).template,variables()))window.Contact.toast('Your app opens with the enquiry ready. Press Send there to share it.');
         },'ef-button ef-primary');
-        if (navigator.clipboard?.write && window.ClipboardItem) {
+        if (!wise && navigator.clipboard?.write && window.ClipboardItem) {
           button(send,'Copy formatted email',()=>window.Contact.copyEmail(sources.get(purpose).template,variables()),'ef-button');
           node('p',body,'For bold details in your email, copy the formatted message, open Email, then replace the message body by pasting.','ef-help');
         }
         const hosted=sources.get(purpose).hosted;
-        if(hosted){const link=node('a',body,purpose==='booking'?'Use the Original Online Booking Page ↗':'Use the Original Online Form ↗','ef-text-button');const url=new URL(hosted);if(purpose==='booking'){const id=spaceRules.find(s=>s.value===values.space)?.id;if(id)url.searchParams.set('booking_space',id);}link.href=url;link.target='_blank';link.rel='noopener';}
+        if(hosted&&!wise){const link=node('a',body,purpose==='booking'?'Use the Original Online Booking Page ↗':'Use the Original Online Form ↗','ef-text-button');const url=new URL(hosted);if(purpose==='booking'){const id=spaceRules.find(s=>s.value===values.space)?.id;if(id)url.searchParams.set('booking_space',id);}link.href=url;link.target='_blank';link.rel='noopener';}
       } else {
         if(!wise) {
           const context=[val().cityChoice,val().location].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);

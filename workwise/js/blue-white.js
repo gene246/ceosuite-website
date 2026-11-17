@@ -143,6 +143,49 @@
     if (!event.target.closest('.ww-header')) { closeDisclosures(); setMenu(false); }
   });
   mobile.addEventListener('change', () => setMenu(false));
+  // A shared editorial introduction for the Good to know pages.
+  function mountEditorialHeader() {
+    const main = document.querySelector('main');
+    const path = (root.dataset.routePage || location.pathname).split('/').pop();
+    const introductions = {
+      'blogs.html': ['Blogs', 'Ideas and perspectives on work, business and the spaces we share.'],
+      'faqs.html': ['FAQs', 'Practical answers to help you choose your workspace and plan your next move.'],
+      'why-choose-us.html': ['Why Work Wise?', ''],
+      'property-owner.html': ['Partner with us', '']
+    };
+    const content = introductions[path];
+    if (!main || !content || main.querySelector('.ww-editorial-header')) return;
+    const original = main.querySelector(':scope > .wise-common-banner');
+    const oldHero = main.querySelector(':scope > .interior-hero');
+    const hero = document.createElement('section');
+    hero.className = 'ww-editorial-header';
+    hero.setAttribute('aria-labelledby','ww-editorial-title');
+    const wrap = document.createElement('div'); wrap.className = 'ww-wrap ww-editorial-layout';
+    const copy = document.createElement('div'); copy.className = 'ww-editorial-copy';
+    const eyebrow = document.createElement('p'); eyebrow.className = 'ww-editorial-eyebrow'; eyebrow.textContent = 'Good to know';
+    const title = document.createElement('h1'); title.id = 'ww-editorial-title'; title.textContent = content[0];
+    const description = document.createElement('div'); description.className = 'ww-editorial-description';
+    if (original) {
+      const source = original.querySelector('.display2')?.nextElementSibling;
+      if (source) description.append(...source.childNodes);
+      description.querySelectorAll('p').forEach(p=>{ if (!p.textContent.trim()) p.remove(); });
+    } else {
+      const p = document.createElement('p'); p.textContent = content[1]; description.append(p);
+    }
+    copy.append(eyebrow,title,description); wrap.append(copy);
+    const image = original?.querySelector('img');
+    if (image) {
+      image.className = 'ww-editorial-photo';
+      image.alt ||= 'Work Wise workspace in Hong Kong';
+      wrap.append(image);
+    }
+    hero.append(wrap);
+    original?.remove(); oldHero?.remove();
+    main.prepend(hero);
+  }
+  mountEditorialHeader();
+  window.addEventListener('brand:visit',mountEditorialHeader);
+
   function markCurrentPage() {
     // Seamless navigation copies the recovered page's header class; retain this brand's chrome.
     const liveHeader = document.querySelector('.ww-nav')?.closest('header');

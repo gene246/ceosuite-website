@@ -2,7 +2,9 @@ import {cities} from './office-globe-data.js';
 import {countryGroups} from './location-directory.js';
 const {reflectPhotoGlass} = document.documentElement.dataset.site === 'ceosuite'
   ? await import('./photo-glass.js') : {reflectPhotoGlass:()=>{}};
-const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/office-arc-carousel.css',import.meta.url);document.head.append(sheet);
+const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/office-arc-carousel.css',import.meta.url);
+// Mount only once the geometry and clipping rules are available.
+await new Promise(resolve=>{sheet.onload=resolve;sheet.onerror=resolve;document.head.append(sheet);});
 export function mountArcCarousel(source,base,initial,home,dense=false) {
  const section=document.createElement('section');section.className=dense?'office-arc office-arc-dense':'office-arc';section.setAttribute('aria-roledescription','carousel');section.setAttribute('aria-label','Office locations');
  const heading=source.querySelector('h4,h5')?.textContent.trim();

@@ -8,57 +8,20 @@ const minutes=value=>{
 };
 const time=value=>String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
 
-export function mountClock(parent,{label,value,min='00:00',max='23:30',after,emitInitial=true,onChange,date,officeZone,preferences}) {
-  if(document.documentElement.dataset.site==='ceosuite')return mountTimeSelect(parent,{label,value,min,max,onChange,date,officeZone,preferences});
+export function mountClock(parent,{label,value,min='00:00',max='23:30',after,emitInitial=false,onChange,date,officeZone,preferences,allowFlexible=true}) {
   const lower=Math.max(Number.isFinite(minutes(min))?minutes(min):0,after?minutes(after)+30:0);
-  const upper=Number.isFinite(minutes(max))?minutes(max):1410;
-  const slots=Array.from({length:48},(_,i)=>i*30).filter(n=>n>=lower&&n<=upper);
-  const host=document.createElement('div');host.className='ef-clock';parent.append(host);
-  const output=document.createElement('output');output.className='ef-clock-value';host.append(output);
-  const dial=document.createElement('div');dial.className='ef-clock-dial';dial.tabIndex=0;dial.setAttribute('role','slider');dial.setAttribute('aria-label',label+' (24-Hour Clock)');
-  dial.setAttribute('aria-valuemin',slots[0]);dial.setAttribute('aria-valuemax',slots.at(-1));host.append(dial);
-  const hand=document.createElement('span');hand.className='ef-clock-hand';dial.append(hand);
-  for(let i=0;i<48;i++) {
-    const tick=document.createElement('span');tick.className='ef-clock-tick';tick.style.setProperty('--angle',i*7.5+'deg');
-    tick.classList.toggle('unavailable',!slots.includes(i*30));dial.append(tick);
-    if(i%4===0) {
-      const text=document.createElement('span');text.className='ef-clock-hour';text.textContent=String(i/2).padStart(2,'0');
-      text.style.left=50+Math.sin(i*Math.PI/24)*38+'%';text.style.top=50-Math.cos(i*Math.PI/24)*38+'%';dial.append(text);
-    }
-  }
-  const hint=document.createElement('p');hint.className='ef-help';hint.textContent='24-Hour Clock Â· Drag In 30-Minute Steps';host.append(hint);
-  let selected;
-  function set(raw) {
-    hand.hidden=false;
-    selected=slots.reduce((best,n)=>Math.abs(n-raw)<Math.abs(best-raw)?n:best,slots[0]);
-    output.value=time(selected);output.textContent=time(selected);
-    dial.setAttribute('aria-valuenow',selected);dial.setAttribute('aria-valuetext',time(selected));
-    hand.style.transform='rotate('+selected/4+'deg)';onChange(time(selected));
-  }
-  function point(event) {
-    const box=dial.getBoundingClientRect();
-    const angle=(Math.atan2(event.clientX-box.left-box.width/2,-(event.clientY-box.top-box.height/2))+Math.PI*2)%(Math.PI*2);
-    set((Math.round(angle/(Math.PI*2)*48)%48)*30);
-  }
-  dial.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();dial.focus();dial.setPointerCapture(e.pointerId);point(e);});
-  dial.addEventListener('pointermove',e=>{if(dial.hasPointerCapture(e.pointerId))point(e);});
-  dial.addEventListener('pointerup',e=>{if(dial.hasPointerCapture(e.pointerId))dial.releasePointerCapture(e.pointerId);});
-  dial.addEventListener('keydown',e=>{
-    const next={ArrowRight:selected+30,ArrowUp:selected+30,ArrowLeft:selected-30,ArrowDown:selected-30,Home:slots[0],End:slots.at(-1)}[e.key];
-    if(next!==undefined){e.preventDefault();set(next);}
-  });
-  if(emitInitial||Number.isFinite(minutes(value)))set(Number.isFinite(minutes(value))?minutes(value):Math.max(lower,540));
-  else {selected=Math.max(lower,540);output.textContent='Choose Time';hand.hidden=true;dial.setAttribute('aria-valuenow',selected);dial.setAttribute('aria-valuetext','No preferred time selected');}
+  return mountTimeSelect(parent,{label,value,min:time(lower),max,onChange,date,officeZone,preferences,emitInitial,allowFlexible});
 }
 
 // Select-10 by Shadcn Space: adapted to native controls without React dependencies.
 // https://shadcnspace.com/r/select-10.json
-function mountTimeSelect(parent,{label,value,min,max,onChange,date,officeZone='Asia/Singapore',preferences={view:'office',flexible:false}}) {
+function mountTimeSelect(parent,{label,value,min,max,onChange,date,officeZone='Asia/Singapore',preferences={view:'office',flexible:false},emitInitial=false,allowFlexible=true}) {
   const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||officeZone;
   const hasDate=Boolean(date);
   date||=timeParts(new Date(),officeZone).date;
   const slots=Array.from({length:48},(_,i)=>i*30).filter(n=>n>=minutes(min)&&n<=minutes(max)).map(n=>({value:time(n),instant:officeInstant(date,time(n),officeZone)}));
   const host=document.createElement('div');host.className='ef-clock ef-time-select';parent.append(host);
+  if (!slots.length) { host.textContent='No available times. Choose an earlier start time.'; onChange(''); return; }
   const make=(tag,cls,text,parent=host)=>{const e=document.createElement(tag);e.className=cls;if(text)e.textContent=text;parent.append(e);return e;};
   const zoneRow=make('div','ef-zone-switch');
   zoneRow.setAttribute('role','group');zoneRow.setAttribute('aria-label','Time display zone');
@@ -75,7 +38,7 @@ function mountTimeSelect(parent,{label,value,min,max,onChange,date,officeZone='A
   }
   const output=make('output','ef-clock-value','',panel);output.setAttribute('aria-live','polite');
   const conversion=make('p','ef-time-conversion','',panel);
-  const hint=make('p','ef-help','Office hours '+min+'–'+max+' · 30-minute intervals');
+  const hint=document.documentElement.dataset.site==='workwise'?null:make('p','ef-help','Office hours '+min+'–'+max+' · 30-minute intervals');
   const options=make('div','ef-time-options'),presets=make('div','ef-time-presets','',options);
   presets.setAttribute('role','group');presets.setAttribute('aria-label','Office time presets');
   const indicator=make('span','ef-preset-indicator','',presets);indicator.setAttribute('aria-hidden','true');
@@ -131,7 +94,7 @@ function mountTimeSelect(parent,{label,value,min,max,onChange,date,officeZone='A
       const office=timeParts(slots[0].instant,officeZone),local=timeParts(slots[0].instant,localZone);
       conversion.textContent=preferences.flexible?'We’ll arrange a suitable time with you.':office.offset===local.offset?'Your local time and the office time are the same.':'Choose a time in either view. Your enquiry uses office time.';
     }
-    hint.textContent='Quick picks use office time · 30-minute intervals'+(hasDate?'':' · Preview for today; choose an appointment date');
+    if(hint)hint.textContent='Quick picks use office time · 30-minute intervals'+(hasDate?'':' · Preview for today; choose an appointment date');
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(!preferences.flexible&&selected?.value===b.dataset.time)));
     flexible.setAttribute('aria-pressed',String(preferences.flexible));
     moveIndicator();
@@ -148,6 +111,7 @@ function mountTimeSelect(parent,{label,value,min,max,onChange,date,officeZone='A
     const b=make('button','',name,presets);b.type='button';b.dataset.time=slot.value;b.onclick=()=>set(slot);buttons.push(b);
   }
   const flexible=make('button','ef-time-flexible','I’m Flexible',options);flexible.type='button';
+  flexible.hidden=!allowFlexible;
   flexible.onclick=()=>{preferences.flexible=true;selected=null;onChange('');paint();};
   presets.addEventListener('keydown',event=>{
     const i=buttons.indexOf(event.target);
@@ -156,7 +120,9 @@ function mountTimeSelect(parent,{label,value,min,max,onChange,date,officeZone='A
     const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(i+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
     buttons[next].focus();buttons[next].click();
   });
-  populate();paint();
+  populate();
+  if(emitInitial&&!selected&&!preferences.flexible)set(slots.find(s=>s.value==='09:00')||slots[0]);
+  else paint();
   requestAnimationFrame(moveIndicator);
   // Observe only while this step is connected; no persistent resize listeners.
   const observer=new ResizeObserver(()=>{if(!host.isConnected){observer.disconnect();return;}moveIndicator();});

@@ -10,7 +10,7 @@ const image=(src,alt='')=>{const img=node('img');img.src=src;img.alt=alt;return 
 const prefix=(site,locale)=>`${site==='workwise'?'/workwise':''}/${locale}/`;
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/regional-navigation.css',import.meta.url);document.head.append(sheet);
 const phoneIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.5 16.5 14l-2 2a15 15 0 0 1-6.5-6.5l2-2L8.5 4H5a2 2 0 0 0-2 2c0 8.3 6.7 15 15 15a2 2 0 0 0 2-2Z"/></svg>';
-const whatsappIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 21l1.3-4A9 9 0 1 1 8 20Z"/><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-1 3 2c-3 4-12-5-9-9Z"/></svg>';
+const whatsappIcon=new URL('../site-assets/prelive.ceosuite.com/workwise/wp-content/uploads/sites/2/2026/06/ic_baseline-whatsapp.svg',import.meta.url).href;
 
 async function start(){
   if(!['ceosuite','workwise'].includes(brand))return;
@@ -50,7 +50,19 @@ async function start(){
     if(next&&next.href!==anchor.href)anchor.href=next.href;
   };
   const rewriteLinks=scope=>{if(scope.matches?.('a[href]'))localizeLink(scope);scope.querySelectorAll?.('a[href]').forEach(localizeLink);};
-  window.SiteLocale={brand,locale,region:current.region,url:currentUrl,resolve:url=>{const a=node('a');a.href=url;localizeLink(a);return a.href;},link:(file,search='',hash='')=>publicUrl(brand,file,locale,search,hash)?.href};
+  // Share public route identity with the persistent-document router.
+  const identify=value=>{
+    const url=new URL(value,location.href);
+    if(url.origin!==location.origin)return null;
+    const parts=url.pathname.split('/').filter(Boolean);
+    const site=parts[0]==='workwise'?'workwise':'ceosuite';
+    const selected=parts[site==='workwise'?1:0];
+    if(!settings[site].locales[selected])return null;
+    const slug=parts.slice(site==='workwise'?2:1).join('/').replace(/\/index\.html$/,'').replace(/^index\.html$/,'');
+    const entry=Object.entries(routes[site]).find(([,row])=>row.slug===slug&&!row.query);
+    return entry?{brand:site,locale:selected,path:entry[0]}:null;
+  };
+  window.SiteLocale={brand,locale,identify,region:current.region,url:currentUrl,resolve:url=>{const a=node('a');a.href=url;localizeLink(a);return a.href;},link:(file,search='',hash='')=>publicUrl(brand,file,locale,search,hash)?.href};
 
   // The original header's Alpine locale controls point at production; replace them.
   document.getElementById('region-modal')?.remove();
@@ -136,7 +148,7 @@ async function start(){
   for(const channel of current.channels){
     const control=node(channel.href?'a':'button','regional-contact'+(channel.icon==='whatsapp'?' workspace-whatsapp':''));
     if(channel.href){control.href=channel.href;control.target='_blank';control.rel='noopener noreferrer';}else{control.type='button';control.setAttribute('aria-haspopup','dialog');}
-    if(channel.icon==='whatsapp')control.innerHTML=whatsappIcon;else control.append(image(channel.icon));
+    control.append(image(channel.icon==='whatsapp'?whatsappIcon:channel.icon));
     control.append(node('span','regional-tooltip',channel.label));control.setAttribute('aria-label',channel.label);dock.append(control);
     if(channel.qr){
       const dialog=node('dialog','regional-qr');dialog.setAttribute('aria-label',channel.label);

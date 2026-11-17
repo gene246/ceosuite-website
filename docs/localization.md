@@ -9,6 +9,8 @@ The public route pattern follows the current official sites, audited on 17 Novem
 
 ## Editing
 
+Internal navigation uses `SiteLocale.identify(url)` to map public locale URLs back to template paths. The shared router fetches compatible page content and resolves assets against the destination's `<base>`; legacy widgets and language changes use the existing isolated brand view. Article filters update query parameters without reloading. Run `python scripts/test-editorial-navigation.py` with the source server on port 5500 to verify both brands, history, filters and compatibility views.
+
 | File | What to edit |
 | --- | --- |
 | `shared/data/localization/regions.json` | Country labels, flag files, default/available languages, phone numbers, social links, QR images and account IDs |

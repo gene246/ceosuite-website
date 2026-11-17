@@ -60,9 +60,14 @@ with sync_playwright() as p:
     page.wait_for_function("[...document.querySelectorAll('[data-office-card]')].filter(e=>!e.hidden).length===4")
     page.locator('.regional-trigger').nth(1).click()
     page.locator('#regional-language a').filter(has_text='简体中文').click()
-    page.wait_for_function("document.documentElement.dataset.localeReady==='true'")
-    assert '/zh-sg/location-listing/?ceo_loc=kuala-lumpur' in page.url
-    expect(page.locator('.js-hero-title')).to_contain_text('吉隆坡')
+    page.wait_for_url('**/zh-sg/location-listing/?ceo_loc=kuala-lumpur')
+    # Language changes keep the outer document and initialize the other locale
+    # inside the existing compatibility view.
+    view = page.locator('iframe[data-brand-view]:visible')
+    expect(view).to_have_count(1)
+    localized = view.element_handle().content_frame()
+    localized.wait_for_function("document.documentElement.dataset.localeReady==='true'")
+    expect(localized.locator('.js-hero-title')).to_contain_text('吉隆坡')
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("document.documentElement.dataset.localeReady==='true'")
     expect(page.locator('.js-hero-title')).to_contain_text('吉隆坡')
@@ -72,8 +77,12 @@ with sync_playwright() as p:
     page.locator('a[href$="#find-your-space"]').first.click()
     page.locator('.regional-trigger').nth(1).click()
     page.locator('#regional-language a').filter(has_text='English').click()
-    page.wait_for_function("document.documentElement.dataset.localeReady==='true'")
-    assert page.url.endswith('/workwise/en-hk/#find-your-space'),page.url
+    page.wait_for_url('**/workwise/en-hk/#find-your-space')
+    view = page.locator('iframe[data-brand-view]:visible')
+    expect(view).to_have_count(1)
+    localized = view.element_handle().content_frame()
+    localized.wait_for_function("document.documentElement.dataset.localeReady==='true'")
+    expect(localized.locator('#find-your-space')).to_be_in_viewport()
     print('PASS language switch preserves anchor',flush=True)
 
     load(page,'/zh-hk/compare-plans/')

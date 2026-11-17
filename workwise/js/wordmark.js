@@ -43,8 +43,6 @@ export function mountWordmark(footer, {hero=false}={}) {
   wordWindow.append(word);
   if(hero)wrap.querySelector('.ww-hero-wordmark-fallback').replaceWith(wordWindow);
   else wrap.querySelector('.ww-footer-bottom').before(wordWindow);
-  const hint = document.createElement('p'); hint.className='ww-wordmark-hint';hint.textContent='A little nudge goes a long way. Try the letters.';
-  if(!hero)wordWindow.before(hint);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController(), eventOptions = {signal:events.signal};
   const centres = layout.letters.map(letter=>letter.x+letter.w/2);
@@ -102,7 +100,7 @@ export function mountWordmark(footer, {hero=false}={}) {
     });
   },{threshold:.18});
   entrances.observe(wordWindow);
-  (hero ? [] : [top,...footer.querySelectorAll('.ww-footer-grid > div'),hint,footer.querySelector('.ww-footer-bottom')]).forEach((element,index)=>{
+  (hero ? [] : [top,...footer.querySelectorAll('.ww-footer-grid > div'),footer.querySelector('.ww-footer-bottom')]).forEach((element,index)=>{
     element.classList.add('ww-kiln-fade');
     element.style.setProperty('--fade-delay',Math.min(index,3)*65+'ms');
     entrances.observe(element);
