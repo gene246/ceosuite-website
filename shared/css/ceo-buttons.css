@@ -159,3 +159,9 @@ html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-button.ceo
   html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button {background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}
   html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button::before {display:none!important}
 }
+
+/* Review edits use the shared cursor-origin fill with a cream resting surface. */
+html[data-site="ceosuite"][data-theme] #guided-enquiry .ef-review .ceo-button.ceo-button {
+ --button-bg:#f6f1e9;--button-ink:#772b35;--button-reveal:#772b35;
+ --button-hover-bg:#f6f1e9;--button-hover-ink:#fff;
+}

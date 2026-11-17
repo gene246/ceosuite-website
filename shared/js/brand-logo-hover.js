@@ -38,11 +38,11 @@ function reveal(event){
  const start=performance.now();
  function tick(now){
   const t=now-start;
-  if(t>=1400||!logo.isConnected){stop();return;}
-  // 360 ms disperse, 180 ms pause, 860 ms gently refocus. Never loops on hover.
-  const amount=t<360?ease(t/360):t<540?1:1-ease((t-540)/860);
-  distort.setAttribute('scale',String(amount*24));blur.setAttribute('stdDeviation',String(amount*4.5));
-  logo.style.opacity=String(1-amount*.82);logo.style.transform=`scale(${1+amount*.045})`;
+  if(t>=2400||!logo.isConnected){stop();return;}
+  // A gentle 900 ms softening and 1500 ms recovery, without hiding the logo.
+  const amount=t<900?ease(t/900):1-ease((t-900)/1500);
+  distort.setAttribute('scale',String(amount*4));blur.setAttribute('stdDeviation',String(amount*.45));
+  logo.style.opacity=String(1-amount*.15);logo.style.transform=`scale(${1+amount*.01})`;
   frame=requestAnimationFrame(tick);
  }
  tick(start);

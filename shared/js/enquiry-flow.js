@@ -78,7 +78,8 @@ function mount() {
   if(oldBlock && oldBlock.parentElement===main){oldBlock.hidden=true;oldBlock.classList.add('ef-source');}
   let purpose=sources.has(query.get('type'))?query.get('type'):null,index=purpose?0:-1;
   let month=new Date();month.setDate(1);
-  const top=node('div',host,'','ef-top');node('span',top,wise?'WORK WISE · ENQUIRE NOW':'CEO SUITE · ENQUIRE NOW','ef-eyebrow');
+  const top=node('div',host,'','ef-top');
+  if(wise)node('span',top,'WORK WISE · ENQUIRE NOW','ef-eyebrow');
   const progress=node('span',top,'','ef-progress');progress.setAttribute('aria-live','polite');
   const track=node('div',host,'','ef-track'),bar=node('span',track);
   const body=node('div',host,'','ef-body');
@@ -102,7 +103,7 @@ function mount() {
         if(fields.some(f=>f.name==='cityChoice'))add('Choose An Office',['location']);
         if(['tour','meetingRoom'].includes(purpose))add('Your Preferred Schedule',['date','time','duration','people'],'schedule');
         if(purpose==='serviceBooking') {
-          add('Your Details',['startDate',...identity],'start-details');
+          add('Your Details',[...identity,'startDate'],'start-details');
         }
       }
       if(purpose!=='serviceBooking')add('Your Details',identity,'details');
@@ -147,13 +148,22 @@ function mount() {
     const stateField=f.name==='cityChoice'||(f.name==='location'&&f.fill==='cities');
     if(stateField&&!wise)parent.classList.add('ef-state-groups');
     const groups=stateField?countryGroups().map(g=>({country:g.country,options:options.filter(o=>g.states.some(s=>s.name===o.value)).sort((a,b)=>a.label.localeCompare(b.label))})).filter(g=>g.options.length):[{options}];
-    for(const group of groups) {
-      const groupHost=stateField&&!wise?node('section',parent,'','ef-country-group'):parent;
+    const columns=stateField&&!wise?[node('div',parent,'','ef-state-column'),node('div',parent,'','ef-state-column')]:null;
+    for(const [groupIndex,group] of groups.entries()) {
+      const groupHost=columns?node('section',columns[groupIndex<4?0:1],'','ef-country-group'):parent;
       if(group.country)node('h3',groupHost,group.country,'ef-country-heading');
       const grid=node('div',groupHost,'','ef-choices');grid.setAttribute('role','group');grid.setAttribute('aria-label',group.country||f.label);
       for(const item of group.options) {
         const b=button(grid,item.label,()=>choose(f,item.value),'ef-choice');b.dataset.value=item.value;
         b.setAttribute('aria-pressed',String(val()[f.name]===item.value));b.disabled=!!item.disabled;
+        if(!wise) {
+          b.addEventListener('pointerenter',event=>{
+            const rect=b.getBoundingClientRect();
+            b.style.setProperty('--choice-x',`${event.clientX-rect.left}px`);
+            b.style.setProperty('--choice-y',`${event.clientY-rect.top}px`);
+          });
+          b.addEventListener('focus',()=>{b.style.removeProperty('--choice-x');b.style.removeProperty('--choice-y');});
+        }
       }
     }
   }
@@ -186,7 +196,7 @@ function mount() {
   }
   function field(f,parent=body) {
     const group=node('div',parent,'','ef-field');group.dataset.field=f.name;
-    if(!wise&&['date','time','number','choice'].includes(f.type)&&steps()[index].fields.length>1)node('h3',group,f.label+(f.required||f.type==='time'||f.name==='time'?'':' · Optional'),'ef-field-title');
+    if(!wise&&['date','time','number','choice'].includes(f.type)&&steps()[index].fields.length>1)node('h3',group,f.label+(f.required||f.type==='time'||f.name==='time'||f.name==='startDate'?'':' · Optional'),'ef-field-title');
     if(!['choice','date','time','number'].includes(f.type)) {
       const label=node('label',group,f.label+(f.required?' *':' · Optional'));label.htmlFor='ef-'+f.name;
     }
@@ -308,16 +318,16 @@ function mount() {
         for(const channel of ['whatsapp','email'])button(send,channel==='whatsapp'?'Open WhatsApp':'Open Email',async()=>{
           if(await window.Contact.send(channel,sources.get(purpose).template,variables()))window.Contact.toast('Your app opens with the enquiry ready. Press Send there to share it.');
         },'ef-button ef-primary');
-        if (!wise && navigator.clipboard?.write && window.ClipboardItem) {
-          button(send,'Copy formatted email',()=>window.Contact.copyEmail(sources.get(purpose).template,variables()),'ef-button');
-          node('p',body,'For bold details in your email, copy the formatted message, open Email, then replace the message body by pasting.','ef-help');
-        }
         const hosted=sources.get(purpose).hosted;
         if(hosted&&!wise){const link=node('a',body,purpose==='booking'?'Use the Original Online Booking Page ↗':'Use the Original Online Form ↗','ef-text-button');const url=new URL(hosted);if(purpose==='booking'){const id=spaceRules.find(s=>s.value===values.space)?.id;if(id)url.searchParams.set('booking_space',id);}link.href=url;link.target='_blank';link.rel='noopener';}
       } else {
         if(!wise) {
           const context=[val().cityChoice,val().location].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
-          if(context.length&&step.layout!=='choices'&&step.layout!=='schedule'&&purpose!=='partner')node('p',body,context.join(' · '),'ef-context');
+          if(context.length&&step.layout!=='choices'&&step.layout!=='schedule'&&purpose!=='partner') {
+            const locationContext=node('div',body,'','ef-context');
+            node('span',locationContext,context[0],'ef-context-city');
+            if(context.length>1)node('strong',locationContext,context.slice(1).join(' · '),'ef-context-office');
+          }
           if(step.layout==='schedule') {
             const office=directory.find(o=>o.name===val().location),zone=officeZones[office?.country]||'Asia/Singapore';
             const offset=zonedParts(officeInstant(val().date||today(),'12:00',zone),zone).timeZoneName;

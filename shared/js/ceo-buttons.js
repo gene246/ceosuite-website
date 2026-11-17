@@ -52,6 +52,7 @@ function enhance(el) {
     const secondary = /^(View Office|Learn More|Explore Work Wise|Back|Previous|Edit|Cancel|Open Tour)/i.test(text) || el.matches('.flow-wise-link,.sister-brand,.atlas-back,.faq-tab,.ef-button:not(.ef-primary),.chat-choices button');
     el.classList.add('ceo-button');
     el.dataset.ceoButton = icon ? 'icon' : secondary ? 'secondary' : 'primary';
+    if(el.matches('.ef-review .ef-text-button')) el.dataset.ceoButton='primary';
     if (el.matches('.faq-tab,.brand-pagination button') && !icon) el.dataset.ceoButton = 'tab';
     if (icon && (/←|‹/.test(text) || /previous/i.test(el.getAttribute('aria-label') || '') || el.matches('[class*="prev"]'))) el.classList.add('ceo-button--previous');
   }
