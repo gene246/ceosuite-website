@@ -40,6 +40,17 @@ html[data-site] main#main.ceo-home-flow .concept-actions {column-gap:22px;row-ga
 }
 .ceo-home-flow .concept-actions>a:first-child:is(:hover,:focus-visible) {background:var(--paper,#fff);color:#17232d}
 .ceo-home-flow .concept-actions .flow-wise-link {border:1px solid transparent;box-shadow:none;border-radius:8px}
+/* Quiet expand/press feedback for the two secondary hero links. */
+html[data-site="ceosuite"] main.ceo-home-flow .concept-actions>a+a {
+  scale:1;transition:scale 180ms ease-out,color 180ms ease-out;
+}
+@media(hover:hover) and (pointer:fine) {
+  html[data-site="ceosuite"] main.ceo-home-flow .concept-actions>a+a:hover {scale:1.035}
+}
+html[data-site="ceosuite"] main.ceo-home-flow .concept-actions>a+a:active {scale:.97}
+@media(prefers-reduced-motion:reduce) {
+  html[data-site="ceosuite"] main.ceo-home-flow .concept-actions>a+a {transition:none;scale:1}
+}
 html[data-site] main#main.ceo-home-flow .concept-gallery {
   left:auto;right:max(4%,94px);bottom:26px;max-width:92%;padding:14px 20px;
   background:linear-gradient(120deg,#ffffff24,#ffffff0a),#1a242d47;

@@ -1,8 +1,21 @@
 /* Solid surfaces; disclosure-track retains the slide animation. */
+html[data-site] main .plain-accordion {box-shadow:none!important}
+html[data-site] main .plain-disclosure :is(.faq-question,.postition-title,.button-collpase)::after,
+html[data-site] main .plain-disclosure :is(.faq-question,.postition-title,.button-collpase)::before {content:none!important;box-shadow:none!important}
+html[data-site] main .plain-disclosure :is(.disclosure-button,button.faq-question,.accordion__trigger) {position:relative;padding-right:36px!important}
+html[data-site] main .plain-disclosure :is(.disclosure-button,button.faq-question,.accordion__trigger)::after {
+ content:""!important;display:block!important;position:absolute;right:12px;top:50%;
+ width:9px!important;height:9px!important;margin-top:-5px;
+ border:solid #772b35!important;border-width:0 2px 2px 0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;transform:rotate(-45deg)!important;
+ transition:transform 180ms ease!important;pointer-events:none;
+}
+html[data-site] main .plain-disclosure :is(.disclosure-button,button.faq-question,.accordion__trigger)[aria-expanded="true"]::after {transform:rotate(45deg)!important}
+@media(prefers-reduced-motion:reduce){html[data-site] main .plain-disclosure button::after{transition:none!important}}
 html[data-site] main .plain-accordion {background:transparent;box-shadow:none;backdrop-filter:none}
 html[data-site] main .plain-accordion>.plain-disclosure {
  position:relative;background:#fffdf9!important;color:#302824;border:1px solid #ded5c8!important;
- border-radius:14px;padding:0 22px;margin:12px 0;box-shadow:0 4px 14px #38291f10!important;
+ border-radius:14px;padding:0 22px;margin:12px 0;box-shadow:none!important;
  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform-origin:center;
  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
 }
@@ -15,7 +28,7 @@ html[data-site] main .plain-disclosure :is(.faq-answer,.button-collpase,.availab
 html[data-site] main .plain-disclosure :is(.disclosure-button,button.faq-question,.accordion__trigger):focus-visible {outline:2px solid var(--brand,#772b35);outline-offset:3px}
 html[data-site] main .plain-disclosure>.disclosure-track {transition-duration:320ms;transition-timing-function:cubic-bezier(.22,.61,.36,1)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- html[data-site] main .plain-accordion>.plain-disclosure:hover {transform:scale(1.008);box-shadow:0 8px 22px #38291f20!important}
+ html[data-site] main .plain-accordion>.plain-disclosure:hover {transform:scale(1.008);box-shadow:none!important}
  html[data-site] main .plain-accordion>.plain-disclosure:active {transform:scale(.996)}
 }
 @media(prefers-reduced-motion:reduce){html[data-site] main .plain-accordion>.plain-disclosure{transition:none;transform:none}}
