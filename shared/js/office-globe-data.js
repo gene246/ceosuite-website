@@ -272,12 +272,12 @@ export const cities = [
       {
         "name": "Vietcombank Tower",
         "address": "Vietcombank Tower, Level 21, No. 5 Mê Linh Square, Ben Nghe Ward, District 1, Ho Chi Minh City 70000, Vietnam",
-        "image": "../ceosuite/img/uploads/2026/10/Vietcombank-Crop.png",
+        "image": "../ceosuite/img/uploads/2026/10/Vietcombank-Crop.webp",
         "href": "../ceosuite/location/lotte-center-copy.html",
         "lon": 106.70553,
         "lat": 10.77566,
         "exteriorPhotos": [
-          "../ceosuite/img/uploads/2026/10/Vietcombank-Crop.png"
+          "../ceosuite/img/uploads/2026/10/Vietcombank-Crop.webp"
         ]
       }
     ]

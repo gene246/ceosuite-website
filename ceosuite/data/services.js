@@ -64,12 +64,12 @@
       title: 'Coworking Space',
       heading: 'Join Asia’s Vibrant Business Community',
       intro: 'Work alongside passionate professionals in inspiring shared environments. Connect, collaborate, and grow within a dynamic creative community spanning key business hubs across Asia.',
-      image: U + '2026/07/Coworking-1.png',
+      image: U + '2026/07/Coworking-1.webp',
       features: [
         { icon: U + '2026/04/mdi_business-outline.svg', title: 'Coworking Space', text: 'Share a fully furnished, cost-effective workspace and network with other entrepreneurs.', cta: 'Enquire Now' },
         { icon: U + '2026/04/streamline-ultimate_office-chair.svg', title: 'Dedicated Workstation', text: 'Enjoy your own exclusive workspace inside our coworking office when you reserve a desk for one month or longer.' },
       ],
-      idealFor: { image: U + '2026/07/Ideal-For.png', items: ['Individuals and freelancers', 'Innovative start-ups', 'Business networking', 'Vibrant community event space'] },
+      idealFor: { image: U + '2026/07/Ideal-For.webp', items: ['Individuals and freelancers', 'Innovative start-ups', 'Business networking', 'Vibrant community event space'] },
       benefits: benefitsCowork,
       faq: ['What is a coworking space', 'Do I need a coworking space', 'What are the differences between standard coworking'],
       enquiry: 'Coworking',
@@ -95,7 +95,7 @@
       title: 'Meeting & Event',
       heading: 'State-of-the-Art Spaces for Every Event',
       intro: 'Host impactful meetings and events in Asia’s top business districts. Our fully equipped venues and dedicated support staff ensure seamless presentations, conferences, and corporate gatherings.',
-      image: U + '2026/07/Meeting-Rooms-1.png',
+      image: U + '2026/07/Meeting-Rooms-1.webp',
       features: [
         { icon: U + '2026/04/iconamoon_location-1.svg', title: 'Accessible Locations', text: 'All our business centers are easily accessible inside Asia’s top Central Business Districts.' },
         { icon: U + '2026/04/bx_party-1.svg', title: 'Custom Events', text: 'We can also host events such as cocktail parties, product launches, small press conferences and company orientations.' },
@@ -105,7 +105,7 @@
       plansTitle: 'Choose the Perfect Meeting Plan',
       plans: [
         { title: 'Small Meeting Rooms', price: 'From $100 / per hour', size: '4-6 people', image: U + '2026/06/Rectangle-264.png', points: ['Ideal for small, informal meetings or interviews.', 'Booked by the hour'] },
-        { title: 'Board Rooms', size: '10-12 people', image: U + '2026/07/Board-Rooms.png', points: ['Ideal for executive meetings and client presentations.'] },
+        { title: 'Board Rooms', size: '10-12 people', image: U + '2026/07/Board-Rooms.webp', points: ['Ideal for executive meetings and client presentations.'] },
         { title: 'Conference Rooms', size: '20-30 people', image: U + '2026/07/Conference-Rooms-scaled.jpg', points: ['Ideal for seminars, presentations, and conferences.'] },
         { title: 'Video Conferencing', size: 'Site-to-site, Multi-site', image: U + '2026/06/Rectangle-264-1.png', points: ['Cost-effective solution for long-distance meetings.', 'Multiple connections and locations'] },
       ],

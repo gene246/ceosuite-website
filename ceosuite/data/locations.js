@@ -226,7 +226,7 @@ window.CEO_LOCATIONS = [
     "email": "saleshz@cn.ceosuite.com",
     "hours": "Mon – Fri 9:00am – 18:00pm",
     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446.510955460302!2d120.21237607572388!3d30.251019608753417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x344c9cf995b4d90d%3A0xf0fe8f4fa15f2a84!2sJiangjin%20Road%20station!5e0!3m2!1sen!2smy!4v1792634529116!5m2!1sen!2smy",
-    "cover": "img/uploads/2026/08/CH_PFC_Office_02.png",
+    "cover": "img/uploads/2026/08/CH_PFC_Office_02.webp",
     "gallery": [
       "img/uploads/2026/08/7F2.jpg",
       "img/uploads/2026/08/Pantry-scaled.jpg",
@@ -431,7 +431,7 @@ window.CEO_LOCATIONS = [
     "gallery": [
       "img/uploads/2026/06/DSC03141-scaled.jpg",
       "img/uploads/2026/06/DSC03532-HDR-scaled.jpeg",
-      "img/uploads/2026/06/CH_LJZ_Lobby_02.jpg",
+      "img/uploads/2026/06/CH_LJZ_Lobby_02.webp",
       "img/uploads/2026/06/DSC02843-scaled.jpeg"
     ],
     "description": [
@@ -835,7 +835,7 @@ window.CEO_LOCATIONS = [
     "email": "sales@hk.ceosuite.com",
     "hours": "Mon – Fri 9:00am – 18:00pm",
     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.787571520875!2d114.15177267521727!3d22.286035343412486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3404007cde6c8a77%3A0x43220120d5b1655d!2sNan%20Fung%20Tower!5e0!3m2!1sen!2smy!4v1792634795700!5m2!1sen!2smy",
-    "cover": "img/uploads/2026/08/HK-Nan-Fung.png",
+    "cover": "img/uploads/2026/08/HK-Nan-Fung.webp",
     "gallery": [
       "img/uploads/2026/08/Chinachem-Tower-banner3.jpg",
       "img/uploads/2026/08/Chinachem-Tower-banner2.jpg",
@@ -1124,11 +1124,11 @@ window.CEO_LOCATIONS = [
     "email": "sales@ceosuite.com",
     "hours": "Mon – Fri 9:00a.m. – 5:00p.m.",
     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.29999099163!2d106.80773202503434!3d-6.224118710958032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1511299f669%3A0xb39dd74a162cb28!2sCEO%20SUITE%20One%20Pacific%20Place%2015th%20fl%20SCBD%20Jakarta!5e0!3m2!1sen!2smy!4v1792635264227!5m2!1sen!2smy",
-    "cover": "img/uploads/2026/08/ID-One-Paciic.png",
+    "cover": "img/uploads/2026/08/ID-One-Paciic.webp",
     "gallery": [
-      "img/uploads/2026/08/ID_OPP_Meeting_01-1.png",
-      "img/uploads/2026/08/ID_OPP_Meeting_04-1.png",
-      "img/uploads/2026/08/CEO-SUITE_One-Pacific-Place_Office2.png"
+      "img/uploads/2026/08/ID_OPP_Meeting_01-1.webp",
+      "img/uploads/2026/08/ID_OPP_Meeting_04-1.webp",
+      "img/uploads/2026/08/CEO-SUITE_One-Pacific-Place_Office2.webp"
     ],
     "description": [
       "The luxurious Ritz-Carlton hotel, upscale apartments, international restaurants, shopping centers, a grand multi-function hall and elite office spaces converge at Jakarta’s One Pacific Place to set the yardstick high. With CEO SUITE housed on the 15th floor, conducting business with the best in your industry has never been easier."
@@ -1429,7 +1429,7 @@ window.CEO_LOCATIONS = [
     "cover": "img/uploads/2026/08/Seoul-Parnas-Tower-Gangnam-Featured.jpg",
     "gallery": [
       "img/uploads/2026/08/KR_PNS_Office_01-scaled.jpg",
-      "img/uploads/2026/08/Screenshot-2026-08-06-164155-scaled.png",
+      "img/uploads/2026/08/Screenshot-2026-08-06-164155-scaled.webp",
       "img/uploads/2026/08/KR_PNS_Office_02-scaled.jpg"
     ],
     "description": [
@@ -2247,7 +2247,7 @@ window.CEO_LOCATIONS = [
     "cover": "img/uploads/2026/06/VT-Lotte-Center.jpg",
     "gallery": [
       "img/uploads/2026/08/VT_LCH_Office_01.jpg",
-      "img/uploads/2026/08/VT_LCH_Meeting_01-1.jpg",
+      "img/uploads/2026/08/VT_LCH_Meeting_01-1.webp",
       "img/uploads/2026/08/VT_LCH_Exterior_06.jpg"
     ],
     "description": [
@@ -2351,7 +2351,7 @@ window.CEO_LOCATIONS = [
     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.465925626414!2d106.70305217501448!3d10.77558220920937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752fe6b9a273b3%3A0x713bb1cfecac7a32!2sCEO%20SUITE%20-%20Serviced%20Office%20-%20Meeting%20Rooms%20-%20v%C4%83n%20ph%C3%B2ng%20%E1%BA%A3o!5e0!3m2!1sen!2smy!4v1792635124362!5m2!1sen!2smy",
     "cover": "img/uploads/2026/06/VT-Vietcom-Bank.jpg",
     "gallery": [
-      "img/uploads/2026/08/VT_VCB_Common_08.jpg",
+      "img/uploads/2026/08/VT_VCB_Common_08.webp",
       "img/uploads/2026/08/VT_VCB_Office_17-scaled.jpg",
       "img/uploads/2026/08/VT_VCB_Common_09.jpg"
     ],

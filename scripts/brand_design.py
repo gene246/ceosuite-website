@@ -159,7 +159,7 @@ def home(main, brand):
         actions = '<a href="locations.html">Find a workspace</a><a href="office-services.html">Our solutions</a>'
         eyebrow = "CEO SUITE · Asia Pacific"
     else:
-        photos = [("img/uploads/sites/2/2026/06/1-2-scaled.png", "Coworking · Hong Kong"),
+        photos = [("img/uploads/sites/2/2026/06/1-2-scaled.webp", "Coworking · Hong Kong"),
                   ("img/uploads/sites/2/2026/06/Private-Office-scaled.jpeg", "Private offices · Hong Kong"),
                   ("img/uploads/sites/2/2026/06/Meeting-Room-scaled.jpeg", "Meeting rooms · Hong Kong")]
         title = "Work Differently"
@@ -635,5 +635,5 @@ def apply_design(doc, brand, slug, stylesheet):
                 link.text = "Use the original Work Wise online form"
     if brand == "workwise" and slug == "get-in-touch":
         main.insert(0, html.fragment_fromstring('''<section class="concept-contact-banner">
-          <img src="img/uploads/sites/2/2026/06/1-2-scaled.png" alt="">
+          <img src="img/uploads/sites/2/2026/06/1-2-scaled.webp" alt="">
           <div><p class="concept-kicker">Work Wise · Hong Kong</p><h1>Get in touch</h1></div></section>'''))

@@ -26,7 +26,7 @@
       title: 'Coworking',
       tagline: 'A real desk. A real chair. Real WIFI.',
       description: 'A dedicated seat in a working environment, not a café table you guilt yourself into leaving after two hours. Good for freelancers, remote workers, and anyone whose home office has become a problem.',
-      images: [U + '06/1-2-scaled.png', U + '06/2-next-slide-scaled.png'],
+      images: [U + '06/1-2-scaled.webp', U + '06/2-next-slide-scaled.webp'],
       prices: [{ label: 'Starting from', value: 'HKD 39/HR' }],
       inclusions: [
         inc('desk_10549675-3-1.svg', 'Hot Desk in Shared Workspace'), inc('wifi_2859724-1.svg', 'Business Grade Wi-Fi'),
@@ -43,14 +43,14 @@
         { title: 'Step Inside', text: 'Take a quick tour. See the space, feel the vibe, decide if this is where your best work happens.' },
         { title: 'Pick your Spot', text: 'Choose the office that fits your team. No cookie-cutter layouts, just options that actually make sense.' },
       ],
-      howImage: U + '06/How-to-scaled.png',
+      howImage: U + '06/How-to-scaled.webp',
     },
 
     'private-offices': {
       title: 'Private Offices',
       tagline: 'Your name on the door. Your rules inside.',
       description: 'A fully enclosed, lockable office that’s yours, not borrowed from whoever showed up first. Ideal for teams who need to think without ambient noise or overhearing someone’s 10am standup.',
-      images: [U + '07/Private-Office.png'],
+      images: [U + '07/Private-Office.webp'],
       prices: [{ label: 'Starting from · Day Pass', value: 'HKD 185/HR' }, { label: 'Long-term', value: 'HKD 5,000/M' }],
       priceNote: '*Better rates are available for long-term leases. Please contact us to learn more about our long-term leasing packages and pricing.',
       inclusions: [
@@ -69,14 +69,14 @@
         { title: 'Pick your Spot', text: 'Choose the office that fits your team. No cookie-cutter layouts, just options that actually make sense.' },
         { title: 'Move in, Get Going', text: 'We’ll have it ready. You bring your ideas, we’ll handle the boring setup.' },
       ],
-      howImage: U + '06/How-to-1-scaled.png',
+      howImage: U + '06/How-to-1-scaled.webp',
     },
 
     'meeting-room': {
       title: 'Meeting Room',
       tagline: 'For when a video call just won’t do it.',
       description: 'A proper room for client meetings, pitches, and the conversations you’d rather not have in public. Bookable by the hour with AV that works and a whiteboard that isn’t already covered in someone else’s ideas.',
-      images: [U + '07/Meeting-Room-scaled.png', U + '06/2-next-slide-scaled.jpeg'],
+      images: [U + '07/Meeting-Room-scaled.webp', U + '06/2-next-slide-scaled.jpeg'],
       prices: [{ label: 'Starting from', value: 'HKD 380/HR' }],
       priceNote: 'Save HKD 3250 if billed annually',
       inclusions: [
@@ -95,7 +95,7 @@
         { title: 'Book a Slot', text: 'Choose a time that works for you. No endless back-and-forth—just a simple, efficient calendar.' },
         { title: 'Show up & Own It', text: 'Walk into the venue, plug in, and confidently lead your critical meetings. We handle all the details so you can focus on what matters most.' },
       ],
-      howImage: U + '06/How-To-2-scaled.png',
+      howImage: U + '06/How-To-2-scaled.webp',
     },
 
     'virtual-office': {

@@ -431,7 +431,7 @@
   }
   styleFaqPage();
   setupDisclosures();
-  if (site === 'ceosuite') import('./liquid-accordion.js');
+  import('./liquid-accordion.js');
   window.addEventListener('brand:visit',setupDisclosures);
 
   document.addEventListener('change',event=>{

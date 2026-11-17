@@ -23,14 +23,14 @@ window.CEO_HOME = {
 
   /* The four big image cards ("From SGD 800/mo" prices are Singapore starting prices) */
   serviceCards: [
-    { title: 'Private Offices', price: 'From SGD 800/mo', href: 'serviced-office.html', image: 'img/uploads/2026/07/Private-Office-1.png' },
-    { title: 'Meetings & Events', price: 'From SGD 100/hr', href: 'conference-facilities.html', image: 'img/uploads/2026/07/Meeting-Rooms.png' },
-    { title: 'Virtual Offices', price: 'From SGD 54/mo', href: 'virtual-offices.html', image: 'img/uploads/2026/07/Virtual-Office-2.png' },
+    { title: 'Private Offices', price: 'From SGD 800/mo', href: 'serviced-office.html', image: 'img/uploads/2026/07/Private-Office-1.webp' },
+    { title: 'Meetings & Events', price: 'From SGD 100/hr', href: 'conference-facilities.html', image: 'img/uploads/2026/07/Meeting-Rooms.webp' },
+    { title: 'Virtual Offices', price: 'From SGD 54/mo', href: 'virtual-offices.html', image: 'img/uploads/2026/07/Virtual-Office-2.webp' },
     { title: 'Coworking', price: 'From SGD 75/day', href: 'co-working.html', image: 'img/uploads/2026/07/Coworking-scaled-e1786415885172.jpeg' },
   ],
 
   support: {
-    image: 'img/uploads/2026/10/Clipboard-October-30-2026-12_17-PM-scaled.png',
+    image: 'img/uploads/2026/10/Clipboard-October-30-2026-12_17-PM-scaled.webp',
     title: 'Offices with On-Site Support',
     subtitle: 'Integrated Business & Workplace Solutions in Asia',
     text: [
