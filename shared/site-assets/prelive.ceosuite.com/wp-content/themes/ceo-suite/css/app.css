@@ -3156,28 +3156,33 @@ button.swiper-pagination-bullet{border:none;margin:0;padding:0;box-shadow:none;-
 }
 @font-face {
   font-family: "Noto Sans TC";
-  src: url("../fonts/NotoSansTC-VariableFont_wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../fonts/NotoSansTC-VariableFont_wght.woff2")
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url(../fonts/NotoSansSC-VariableFont_wght.ttf)
-    format("truetype");
+  font-display: swap;
+  src: url(../fonts/NotoSansSC-VariableFont_wght.woff2)
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans JP";
-  src: url("../fonts/NotoSansJP-VariableFont_wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../fonts/NotoSansJP-VariableFont_wght.woff2")
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans KR";
-  src: url(../fonts/NotoSansKR-VariableFont_wght.ttf)
-    format("truetype");
+  font-display: swap;
+  src: url(../fonts/NotoSansKR-VariableFont_wght.woff2)
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans Thai";
-  src: url("../fonts/NotoSansThai-VariableFont_wdth,wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../fonts/NotoSansThai-VariableFont_wdth,wght.woff2")
+    format("woff2");
 }
 :root {
   --min-vw: 360;

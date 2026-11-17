@@ -14,6 +14,17 @@
   if (site === 'ceosuite') import('./photo-glass.js');
   else import('./office-caption-sizing.js');
   const base = new URL(root.dataset.siteRoot || './', location.href);
+  for (const video of document.querySelectorAll('video[data-deferred-src]')) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          if (!video.src) video.src = video.dataset.deferredSrc;
+          video.play().catch(() => {});
+        } else video.pause();
+      }
+    }, {rootMargin:'160px'});
+    observer.observe(video);
+  }
   let params = new URLSearchParams(location.search);
   let page = (root.dataset.routePage || location.pathname).split('/').pop();
   const visit = url => {const destination=window.SiteLocale?.resolve(url)||url;return window.BrandNavigation?.visit(destination)||location.assign(destination);};
@@ -86,27 +97,7 @@
     }
   }
   function addBrandLink() {
-    if (site === 'ceosuite') {
-      const hero=document.querySelector('.concept-hero');
-      if (!hero) {
-        document.querySelectorAll('header .navbar-brand-switch').forEach(link=>link.remove());
-        return;
-      }
-      const source=hero.querySelector('[data-brand-destination="workwise"]');
-      if (!source) return;
-      document.querySelectorAll('header .navbar-brand-switch').forEach(link=>link.remove());
-      const logo=document.querySelector('header .desktop-menu .logo');
-      const mobile=document.querySelector('header .mobile-menu .primary-menu');
-      if (!logo) return;
-      const row=source.closest('.brand-switch-row');
-      source.className='navbar-brand-switch';
-      source.innerHTML='<span>Work Wise</span><span aria-hidden="true">↗</span>';
-      source.setAttribute('translate','no');
-      logo.append(source);
-      if (mobile) mobile.prepend(source.cloneNode(true));
-      row?.remove();
-      return;
-    }
+    if (site === 'ceosuite') return;
     const actions = document.querySelector('.concept-hero .concept-actions');
     if (site === 'ceosuite' || !actions || actions.querySelector('.sister-brand')) return;
     const link = document.createElement('a');

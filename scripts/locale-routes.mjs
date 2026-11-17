@@ -37,7 +37,7 @@ export function renderLocalePage({brand,locale,internal,slug}){
     try{const url=new URL(value,base);return url.origin===base.origin?url.pathname+url.search+url.hash:value;}catch{return value;}
   };
   if(!prepared){
-  source=source.replace(/\b(href|src|poster|data-lazy-src|data-product-permalink|data-product-image|data-lang-switch-base)=(['"])(.*?)\2/gi,(_,key,q,value)=>`${key}=${q}${absolute(value)}${q}`);
+  source=source.replace(/\b(href|src|poster|data-lazy-src|data-deferred-src|data-product-permalink|data-product-image|data-lang-switch-base)=(['"])(.*?)\2/gi,(_,key,q,value)=>`${key}=${q}${absolute(value)}${q}`);
   source=source.replace(/\bsrcset=(['"])(.*?)\1/gi,(_,q,value)=>`srcset=${q}${value.split(',').map(item=>{const [url,...size]=item.trim().split(/\s+/);return [absolute(url),...size].join(' ');}).join(', ')}${q}`);
   source=source.replace(/url\((['"]?)([^)'"\s]+)\1\)/gi,(_,q,value)=>`url(${q}${absolute(value)}${q})`);
   preparedPages.set(key,{modified,source});

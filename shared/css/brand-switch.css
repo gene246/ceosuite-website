@@ -1,25 +1,4 @@
 /* Homepage links use the destination brand's colour. */
-html[data-site="ceosuite"] header .navbar-brand-switch{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
- padding:9px 12px;min-height:40px;border:0;border-radius:9px;
- background:#eeedf6;color:#29246a;box-shadow:none;text-decoration:none;white-space:nowrap;
- font:600 13px/1.4 var(--ui,Arial,sans-serif);
- transition:background-color .2s ease,color .2s ease,transform .16s ease;
-}
-html[data-site="ceosuite"] header .navbar-brand-switch::before,
-html[data-site="ceosuite"] header .navbar-brand-switch::after{display:none}
-html[data-site="ceosuite"] header .navbar-brand-switch>span:last-child{transition:translate .2s ease}
-html[data-site="ceosuite"] header .navbar-brand-switch:hover{background:#29246a;color:#fff}
-html[data-site="ceosuite"] header .navbar-brand-switch:hover>span:last-child{translate:2px -2px}
-html[data-site="ceosuite"] header .navbar-brand-switch:active{transform:scale(.97)}
-html[data-site="ceosuite"] header .navbar-brand-switch:focus-visible{outline:2px solid #29246a;outline-offset:3px}
-html[data-site="ceosuite"] header .desktop-menu .navbar-brand-switch{margin-left:clamp(12px,1.5vw,24px)}
-html[data-site="ceosuite"] header .mobile-menu .navbar-brand-switch{margin:20px 20px 0}
-@media(max-width:1279px){html[data-site="ceosuite"] header .desktop-menu .navbar-brand-switch{display:none}}
-@media(prefers-reduced-motion:reduce){
- html[data-site="ceosuite"] header .navbar-brand-switch,
- html[data-site="ceosuite"] header .navbar-brand-switch>span:last-child{transition:none;transform:none;translate:none}
-}
 html[data-site] main .brand-switch-row{display:flex;margin-top:24px}
 html[data-site="workwise"] main .brand-switch-row{justify-content:center;margin-top:20px}
 html[data-site] main a.brand-switch-link{

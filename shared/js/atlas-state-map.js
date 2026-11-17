@@ -22,15 +22,27 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
   const popup=el('div',host,'','atlas-building-popup');popup.hidden=true;popup.setAttribute('role','region');popup.setAttribute('aria-label','Office Details');
   const attribution=el('a',host,'© OpenStreetMap Contributors','atlas-attribution');attribution.href='https://www.openstreetmap.org/copyright';attribution.target='_blank';attribution.rel='noopener';
   const browse=el('a',host,'View All '+state.name+' Offices ↗','atlas-state-link');browse.href=state.browseHref||stateUrl(state.name);
-  let current=null,closeTimer;
+  let current=null,lastShown=null,closeTimer,popupMotion;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const pins=state.offices.map((office,i)=>{
     const pin=el('button',layer,String(i+1),'atlas-building-pin');pin.type='button';pin.setAttribute('aria-label',office.name);pin.setAttribute('aria-expanded','false');
     pin.onpointerenter=e=>{if(e.pointerType==='mouse')show(i);};pin.onpointerleave=queueClose;
     pin.onfocus=()=>show(i);pin.onclick=()=>show(i);return pin;
   });
-  function close(){popup.hidden=true;current=null;pins.forEach(p=>p.setAttribute('aria-expanded','false'));}
+  function close(){
+    if(current===null)return;
+    current=null;pins.forEach(p=>p.setAttribute('aria-expanded','false'));
+    popupMotion?.cancel();
+    if(reducedMotion.matches){popup.hidden=true;return;}
+    popupMotion=popup.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(6px) scale(.98)'}],{duration:150,easing:'ease-in',fill:'both'});
+    popupMotion.onfinish=()=>{popup.hidden=true;popupMotion.cancel();};
+  }
   function queueClose(){clearTimeout(closeTimer);closeTimer=setTimeout(()=>{if(!popup.matches(':hover')&&!popup.contains(document.activeElement)&&!pins.some(p=>p.matches(':hover')||p===document.activeElement))close();},220);}
-  popup.onpointerenter=()=>clearTimeout(closeTimer);popup.onpointerleave=queueClose;
+  popup.onpointerenter=()=>{
+    clearTimeout(closeTimer);
+    // Keep the card open if the pointer reaches it during its closing transition.
+    if(current===null&&!popup.hidden){popupMotion?.cancel();current=lastShown;pins[current]?.setAttribute('aria-expanded','true');}
+  };popup.onpointerleave=queueClose;
   popup.addEventListener('focusout',queueClose);
   const onKey=e=>{if(e.key==='Escape'&&!popup.hidden){e.stopPropagation();const active=current;close();pins[active]?.focus();close();}};
   host.addEventListener('keydown',onKey);
@@ -44,7 +56,9 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
     popup.style.left=candidates[0][0]+'px';popup.style.top=candidates[0][1]+'px';
   }
   function show(i) {
-    clearTimeout(closeTimer);current=i;const office=state.offices[i];popup.replaceChildren();
+    clearTimeout(closeTimer);
+    if(current===i&&!popup.hidden)return;
+    popupMotion?.cancel();current=i;lastShown=i;const office=state.offices[i];popup.replaceChildren();
     const closeButton=el('button',popup,'×','atlas-popup-close');closeButton.type='button';closeButton.setAttribute('aria-label','Close Office Details');closeButton.onclick=()=>{close();};
     const photo=el('a',popup);photo.href=office.href;
     const img=el('img',photo);img.src=office.image;img.alt=office.name+' Exterior';
@@ -52,6 +66,12 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
     if(office.photoCredit&&office.photoCredit!=='CEO SUITE'){const credit=el('a',popup,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}
     const link=el('a',popup,'View More ↗');link.href=office.href;
     popup.hidden=false;pins.forEach((pin,j)=>pin.setAttribute('aria-expanded',String(i===j)));position();
+    const pin=pins[i];
+    popup.style.transformOrigin=`${parseFloat(pin.style.left)-parseFloat(popup.style.left)}px ${parseFloat(pin.style.top)-parseFloat(popup.style.top)}px`;
+    if(!reducedMotion.matches)popupMotion=popup.animate([
+      {opacity:0,transform:'translateY(10px) scale(.96)'},
+      {opacity:1,transform:'translateY(0) scale(1)'}
+    ],{duration:280,easing:'cubic-bezier(.22,.61,.36,1)'});
   }
   function draw() {
     const width=host.clientWidth,height=host.clientHeight;if(!width||!height)return;
@@ -83,5 +103,5 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
     position();
   }
   const observer=new ResizeObserver(draw);observer.observe(host);draw();
-  return ()=>{observer.disconnect();basemap?.remove();clearTimeout(closeTimer);host.removeEventListener('keydown',onKey);};
+  return ()=>{observer.disconnect();basemap?.remove();popupMotion?.cancel();clearTimeout(closeTimer);host.removeEventListener('keydown',onKey);};
 }

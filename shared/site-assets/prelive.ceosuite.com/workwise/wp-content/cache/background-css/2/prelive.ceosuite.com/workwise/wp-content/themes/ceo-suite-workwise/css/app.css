@@ -2947,28 +2947,33 @@ button.swiper-pagination-bullet{border:none;margin:0;padding:0;box-shadow:none;-
 }
 @font-face {
   font-family: "Noto Sans TC";
-  src: url("../../../../../../../../../themes/ceo-suite-workwise/fonts/NotoSansTC-VariableFont_wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../../../../../../../../../../../wp-content/themes/ceo-suite/fonts/NotoSansTC-VariableFont_wght.woff2")
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("../../../../../../../../../themes/ceo-suite-workwise/fonts/NotoSansSC-VariableFont_wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../../../../../../../../../../../wp-content/themes/ceo-suite/fonts/NotoSansSC-VariableFont_wght.woff2")
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans JP";
-  src: url("../../../../../../../../../themes/ceo-suite-workwise/fonts/NotoSansJP-VariableFont_wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../../../../../../../../../../../wp-content/themes/ceo-suite/fonts/NotoSansJP-VariableFont_wght.woff2")
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans KR";
-  src: url("../../../../../../../../../themes/ceo-suite-workwise/fonts/NotoSansKR-VariableFont_wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../../../../../../../../../../../wp-content/themes/ceo-suite/fonts/NotoSansKR-VariableFont_wght.woff2")
+    format("woff2");
 }
 @font-face {
   font-family: "Noto Sans Thai";
-  src: url("../../../../../../../../../themes/ceo-suite-workwise/fonts/NotoSansThai-VariableFont_wdth,wght.ttf")
-    format("truetype");
+  font-display: swap;
+  src: url("../../../../../../../../../../../wp-content/themes/ceo-suite/fonts/NotoSansThai-VariableFont_wdth,wght.woff2")
+    format("woff2");
 }
 :root {
   --date_picker_top:0;
