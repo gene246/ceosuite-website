@@ -7,14 +7,21 @@ panel.innerHTML=`<div class="site-search-inner"><div class="site-search-heading"
 document.body.append(panel);
 const input=panel.querySelector('input'),results=panel.querySelector('.site-search-results');
 let opened=false,opener=null,term='',pageNumber=1;
+const translated=text=>window.SiteLocale?.translate?.(text)||text;
+function searchLabel(page){
+ const labels={'serviced-office.html':'Private Offices','private-office.html':'Private Offices','virtual-offices.html':'Virtual Offices','co-working.html':'Coworking','coworking.html':'Coworking','conference-facilities.html':'Meetings & Events','meeting-room.html':'Meeting Room','contact-us.html':'Contact Us','get-in-touch.html':'Get In Touch','careers.html':'Careers','partner-page.html':'Partners','frequently-asked-questions.html':'FAQ','faqs.html':'FAQ','news.html':'News','blog.html':'Blog'};
+ const short=page.title.replace(/\s*(?:\||-)\s*(?:CEO\s*SUITE|Work\s*Wise).*$/i,'').trim();
+ const title=translated(page.title);
+ return title!==page.title?title:translated(labels[page.path.split('/').pop()]||short);
+}
 function position(){const h=document.querySelector('header.workspace-header,.ww-header');panel.style.top=Math.max(0,h?.getBoundingClientRect().bottom||0)+'px';}
 function setOpen(value){opened=value;position();panel.inert=!value;panel.classList.toggle('is-open',value);document.querySelectorAll('.header-search-btn,.site-search-trigger').forEach(b=>b.setAttribute('aria-expanded',String(value)));if(value)input.focus({preventScroll:true});else opener?.focus({preventScroll:true});}
 function render(){
  results.replaceChildren();const words=term.toLocaleLowerCase().split(/\s+/).filter(Boolean);
- const matches=(window.BRAND_PAGES||[]).filter(p=>words.length&&words.every(w=>(p.title+' '+p.path.replace(/[-/]/g,' ')).toLocaleLowerCase().includes(w)));
- const status=document.createElement('p');status.className='site-search-status';status.textContent=!term?'Enter a search term.':!matches.length?`No results for “${term}”. Try another keyword.`:`Showing ${(pageNumber-1)*10+1}–${Math.min(pageNumber*10,matches.length)} of ${matches.length} results for “${term}”`;results.append(status);
+ const matches=(window.BRAND_PAGES||[]).filter(p=>words.length&&words.every(w=>(p.title+' '+searchLabel(p)+' '+p.path.replace(/[-/]/g,' ')).toLocaleLowerCase().includes(w)));
+ const status=document.createElement('p');status.className='site-search-status';status.textContent=!term?translated('Enter a search term.'):!matches.length?translated('No results. Try another keyword.'):translated('Search results')+`: ${(pageNumber-1)*10+1}–${Math.min(pageNumber*10,matches.length)} / ${matches.length} · “${term}”`;results.append(status);
  const list=document.createElement('div');list.className='site-search-list';
- for(const item of matches.slice((pageNumber-1)*10,pageNumber*10)){const a=document.createElement('a');a.href=new URL(item.path,new URL(root.dataset.siteRoot||'./',location.href));a.textContent=item.title;list.append(a);}results.append(list);
+ for(const item of matches.slice((pageNumber-1)*10,pageNumber*10)){const a=document.createElement('a');a.href=window.SiteLocale?.link?.(item.path)||new URL(item.path,new URL(root.dataset.siteRoot||'./',location.href));a.textContent=searchLabel(item);list.append(a);}results.append(list);
  if(matches.length>10){const nav=document.createElement('nav');nav.setAttribute('aria-label','Search result pages');for(const [label,delta] of [['Previous',-1],['Next',1]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=delta<0?pageNumber===1:pageNumber*10>=matches.length;b.onclick=()=>{pageNumber+=delta;render();results.scrollIntoView({block:'nearest'});};nav.append(b);}results.append(nav);}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)list.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
 }
@@ -29,3 +36,10 @@ document.addEventListener('keydown',e=>{if(opened&&e.key==='Escape'){e.preventDe
 window.addEventListener('resize',position);window.addEventListener('scroll',()=>{if(opened)position();},{passive:true});
 window.addEventListener('brand:visit',()=>{setOpen(false);mount();});
 mount();term=new URL(location.href).searchParams.get('s')||'';if(term){input.value=term;render();setOpen(true);}
+// Deep-linked searches can mount before the locale dictionary finishes loading.
+if(root.dataset.localeReady!=='true'){
+ const ready=new MutationObserver(()=>{
+  if(root.dataset.localeReady==='true'){ready.disconnect();if(term)render();}
+ });
+ ready.observe(root,{attributes:true,attributeFilter:['data-locale-ready']});
+}

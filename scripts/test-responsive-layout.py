@@ -12,6 +12,11 @@ REPORT.parent.mkdir(exist_ok=True)
 async def main():
  failures=[]
  paths=[p.relative_to(ROOT).as_posix() for brand in ['ceosuite','workwise'] for p in (ROOT/brand).rglob('*.html') if 'partials' not in p.parts]
+ # Generated locale copies share these templates; the locale matrix checks them
+ # separately. Avoid counting them again as independent source pages.
+ def source_page(path):
+  with (ROOT/path).open('rb') as file:return not file.read(30).startswith(b'<!-- Generated locale route;')
+ paths=[path for path in paths if source_page(path)]
  if os.getenv('TEST_ROUTES'):
   selected=os.environ['TEST_ROUTES'].split(',')
   assert set(selected)<=set(paths),'Unknown route in TEST_ROUTES'

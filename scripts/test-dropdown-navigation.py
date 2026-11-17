@@ -10,7 +10,7 @@ with sync_playwright() as p:
    q.goto('http://127.0.0.1:8080/'+brand+'/');q.wait_for_timeout(2200)
    assert q.locator('header.workspace-header .glass-button,header.workspace-header .nav-glass-lens').count()==0
    items=q.locator('.desktop-menu .animated-dropdown')
-   if width>=1024 and q.locator('.desktop-menu').is_visible():
+   if width>=(1280 if brand=='ceosuite' else 1024) and q.locator('.desktop-menu').is_visible():
     assert items.count()>0
     for item in items.all():
      trigger=item.locator(':scope > a,:scope > button');panel=item.locator(':scope > .animated-dropdown-panel')

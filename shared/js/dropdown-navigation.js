@@ -64,7 +64,13 @@ function mount() {
   item.addEventListener('focusout',e=>{if(!item.contains(e.relatedTarget))close()});
   item.addEventListener('keydown',e=>{
    if(e.key==='Escape'){e.preventDefault();close();trigger.focus()}
-   if(e.key==='ArrowDown'&&e.target===trigger){e.preventDefault();open(entry);panel.querySelector('a')?.focus()}
+   if(e.key==='ArrowDown'&&e.target===trigger){
+    e.preventDefault();open(entry);
+    // Focus after the hidden-to-visible transition has entered its first frame.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(active===entry&&document.activeElement===trigger)panel.querySelector('a')?.focus();
+    }));
+   }
   });
   panel.querySelectorAll('a').forEach((link,i)=>link.style.setProperty('--nav-order',Math.min(i,5)));
  });
