@@ -66,7 +66,8 @@ with sync_playwright() as p:
         locator.scroll_into_view_if_needed();box=locator.bounding_box()
         x=box['x']+box['width']/2;y=box['y']+box['height']/2
         touch('touchStart',x,y);page.wait_for_timeout(80);touch('touchEnd',x,y)
-    for brand in ['ceosuite','workwise']:
+    # Work Wise's redesigned homepage no longer mounts the globe.
+    for brand in ['ceosuite']:
         page.goto(f'{BASE}/{brand}/index.html',wait_until='domcontentloaded')
         globe=page.locator('.atlas-map');globe.scroll_into_view_if_needed()
         before=globe.get_attribute('data-pitch');box=globe.bounding_box()

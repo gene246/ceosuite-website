@@ -99,6 +99,18 @@ html[data-site] header.workspace-header .regional-menu-options .location-country
 html[data-site] header.workspace-header .regional-menu-options>li>ul {padding-left:12px!important}
 html[data-site] header.workspace-header .regional-menu-options>li>ul a {text-align:left!important;justify-content:flex-start!important}
 
+/* Service labels inherit the same option typography as plain-text links. */
+html[data-site="ceosuite"][data-theme] header.workspace-header .header-office-and-services-menu .sub-menu a>span {
+ font:inherit!important;letter-spacing:inherit!important;
+}
+/* Match the Locations group inset without changing that reference menu. */
+html[data-site="ceosuite"][data-theme] header.workspace-header .about-links-panel>li>ul {
+ padding-left:12px!important;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .about-links-panel .about-group-label {
+ padding-inline:0!important;
+}
+
 html[data-site][data-theme="ivory"] .custom-dropdown-option li.office-country-label {
  font:600 11px/1.5 var(--ui)!important;letter-spacing:.06em;color:#772b35!important;
  padding:14px 8px 4px!important;min-height:0!important;cursor:default;background:transparent!important;pointer-events:none;
@@ -111,3 +123,36 @@ html[data-site][data-theme="ivory"] .custom-dropdown-option li.office-state-opti
  html[data-site] header.workspace-header .animated-dropdown.dropdown-open:not(.regional-menu-item)>:is(a,button)::after {transform:translateY(1px) rotate(225deg)}
 }
 @media(prefers-reduced-motion:reduce) {html[data-site] header.workspace-header .animated-dropdown>:is(a,button)::after {transition:none}}
+
+/* The compact menu is one scrolling surface, with consistent disclosure rows. */
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .primary-menu>.menu>li>:is(a,button):not(.brand-menu-toggle) {
+ box-sizing:border-box;min-height:64px;padding:18px 48px 18px 0;
+ font:400 18px/1.5 var(--ui);letter-spacing:normal;
+ border-bottom:1px solid #ccc;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .regional-menu-item>button {
+ position:relative;border-radius:0;background:transparent;justify-content:space-between;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .regional-menu-item>button::after {
+ position:absolute;right:18px;top:28px;width:8px;height:8px;
+ border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform 160ms ease;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .regional-menu-item>button[aria-expanded="true"]::after {transform:rotate(225deg)}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .brand-menu-toggle {top:10px}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .primary-menu>.menu>li>a[href*="contact-us"] {
+ padding:18px;border-bottom:0;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu :is(.sub-menu,.regional-menu-options,.about-links-panel) {
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .regional-menu-options {
+ position:static;min-width:0;width:100%;max-height:none;overflow:visible;padding:16px 12px;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu :is(.sub-menu,.regional-menu-options) a {
+ font:400 16px/1.5 var(--ui)!important;min-height:44px;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .mobile-menu .regional-menu-options>li {margin-bottom:16px}
+@media(prefers-reduced-motion:reduce) {
+ html[data-site="ceosuite"] header.workspace-header .mobile-menu .regional-menu-item>button::after {transition:none}
+}

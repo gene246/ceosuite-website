@@ -1,6 +1,7 @@
 import {boundaries} from './atlas-boundaries.js';
 import {stateUrl} from './location-directory.js';
 import {loadBasemap} from './atlas-basemap.js';
+import {mapPopupPosition} from './map-popup-position.js';
 
 let geography;
 const loadGeography=()=>geography ||= fetch(new URL('../data/atlas-geography.json',import.meta.url)).then(r=>{if(!r.ok)throw new Error('Map data unavailable');return r.json();}).catch(e=>{geography=null;throw e;});
@@ -47,24 +48,36 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
   const onKey=e=>{if(e.key==='Escape'&&!popup.hidden){e.stopPropagation();const active=current;close();pins[active]?.focus();close();}};
   host.addEventListener('keydown',onKey);
   function position() {
-    if(current===null)return;
-    const pin=pins[current],x=parseFloat(pin.style.left),y=parseFloat(pin.style.top),w=popup.offsetWidth,h=popup.offsetHeight;
-    const clamp=([left,top])=>[Math.max(10,Math.min(left,host.clientWidth-w-10)),Math.max(55,Math.min(top,host.clientHeight-h-44))];
-    const candidates=[[x+26,y-h/2],[x-w-26,y-h/2],[x-w/2,y-h-26],[x-w/2,y+26],[10,55],[host.clientWidth-w-10,55]].map(clamp);
-    const overlaps=([left,top])=>pins.filter(p=>{const px=parseFloat(p.style.left),py=parseFloat(p.style.top);return px>left-20&&px<left+w+20&&py>top-20&&py<top+h+20;}).length;
-    candidates.sort((a,b)=>overlaps(a)-overlaps(b));
-    popup.style.left=candidates[0][0]+'px';popup.style.top=candidates[0][1]+'px';
+    if(current===null||popup.hidden)return;
+    const pin=pins[current],x=parseFloat(pin.style.left),y=parseFloat(pin.style.top);
+    const bounds={left:10,right:host.clientWidth-10,top:70,bottom:host.clientHeight-44};
+    const content=popup.querySelector('.atlas-popup-content');
+    content.style.maxHeight='';
+    popup.dataset.compact=String(host.clientWidth<600);
+    const placement=mapPopupPosition({x,y,width:popup.offsetWidth,height:popup.offsetHeight,bounds});
+    if(placement.height<popup.offsetHeight-1) {
+      const chrome=popup.offsetHeight-content.offsetHeight;
+      content.style.maxHeight=Math.max(56,placement.height-chrome)+'px';
+    }
+    // Re-measure after compacting and after the Flow Button has been enhanced.
+    const final=mapPopupPosition({x,y,width:popup.offsetWidth,height:popup.offsetHeight,bounds});
+    popup.dataset.side=final.side;
+    popup.style.left=final.left+'px';popup.style.top=final.top+'px';
+    popup.style.setProperty('--popup-tip-x',final.tipX+'px');
+    popup.style.setProperty('--popup-tip-y',final.tipY+'px');
+    popup.style.transformOrigin=final.tipX+'px '+final.tipY+'px';
   }
   function show(i) {
     clearTimeout(closeTimer);
     if(current===i&&!popup.hidden)return;
     popupMotion?.cancel();current=i;lastShown=i;const office=state.offices[i];popup.replaceChildren();
     const closeButton=el('button',popup,'×','atlas-popup-close');closeButton.type='button';closeButton.setAttribute('aria-label','Close Office Details');closeButton.onclick=()=>{close();};
-    const photo=el('a',popup);photo.href=office.href;
+    const content=el('div',popup,'','atlas-popup-content');
+    const photo=el('a',content);photo.href=office.href;
     const img=el('img',photo);img.src=office.image;img.alt=office.name+' Exterior';
-    el('strong',popup,office.name);el('p',popup,office.address);
-    if(office.photoCredit&&office.photoCredit!=='CEO SUITE'){const credit=el('a',popup,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}
-    const link=el('a',popup,'View More ↗');link.href=office.href;
+    el('strong',content,office.name);el('p',content,office.address);
+    if(office.photoCredit&&office.photoCredit!=='CEO SUITE'){const credit=el('a',content,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}
+    const link=el('a',content,'View More ↗','atlas-popup-action');link.href=office.href;link.dataset.ceoButton='primary';
     popup.hidden=false;pins.forEach((pin,j)=>pin.setAttribute('aria-expanded',String(i===j)));position();
     const pin=pins[i];
     popup.style.transformOrigin=`${parseFloat(pin.style.left)-parseFloat(popup.style.left)}px ${parseFloat(pin.style.top)-parseFloat(popup.style.top)}px`;
@@ -102,6 +115,12 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
     svg.innerHTML='<g class="atlas-land">'+land+'</g><g class="atlas-state-halo">'+outline+'</g><g class="atlas-state-outline">'+outline+'</g><g class="atlas-leaders">'+lines.join('')+'</g>';
     position();
   }
-  const observer=new ResizeObserver(draw);observer.observe(host);draw();
-  return ()=>{observer.disconnect();basemap?.remove();popupMotion?.cancel();clearTimeout(closeTimer);host.removeEventListener('keydown',onKey);};
+  const observer=new ResizeObserver(draw);observer.observe(host);
+  const popupObserver=new ResizeObserver(position);popupObserver.observe(popup,{box:'border-box'});
+  // Replacing one office with an equally tall card can hide intermediate button
+  // enhancement from ResizeObserver; reposition after the DOM settles as well.
+  let placementFrame=0;
+  const contentObserver=new MutationObserver(()=>{cancelAnimationFrame(placementFrame);placementFrame=requestAnimationFrame(position);});
+  contentObserver.observe(popup,{childList:true,subtree:true});draw();
+  return ()=>{observer.disconnect();popupObserver.disconnect();contentObserver.disconnect();cancelAnimationFrame(placementFrame);basemap?.remove();popupMotion?.cancel();clearTimeout(closeTimer);host.removeEventListener('keydown',onKey);};
 }

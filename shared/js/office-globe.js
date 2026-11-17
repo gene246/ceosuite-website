@@ -3,6 +3,7 @@ import {directory,countryGroups,stateUrl} from './location-directory.js';
 import {mountPricingStars} from './pricing-stars.js';
 import {sphereRenderer} from './atlas-sphere.js';
 import {mountStateMap} from './atlas-state-map.js';
+import {mapPopupPosition} from './map-popup-position.js';
 
 const rad=Math.PI/180;
 const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;};
@@ -44,10 +45,17 @@ export function mountGlobe(after,brand,base,options={}) {
   }
   function placeTooltip() {
     if(inspected===null)return;
-    const pin=pins[inspected],tip=pin.firstElementChild,point=pin.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
-    const left=Math.max(bounds.left+8,Math.min(point.left+(point.width-tip.offsetWidth)/2,bounds.right-tip.offsetWidth-8));
-    const top=Math.max(bounds.top+8,Math.min(point.top-tip.offsetHeight-10,bounds.bottom-tip.offsetHeight-8));
-    pin.style.setProperty('--tip-offset',(left-point.left-pin.clientLeft)+'px');pin.style.setProperty('--tip-top',(top-point.top-pin.clientTop)+'px');
+    const pin=pins[inspected],tip=pin.firstElementChild,point=pin.getBoundingClientRect(),bounds=section.getBoundingClientRect();
+    const placement=mapPopupPosition({
+      x:point.left+point.width/2,y:point.top+point.height/2,
+      width:tip.offsetWidth,height:tip.offsetHeight,gap:18,
+      bounds:{left:bounds.left+8,right:bounds.right-8,top:bounds.top+8,bottom:bounds.bottom-8}
+    });
+    tip.dataset.side=placement.side;
+    tip.style.setProperty('--popup-tip-x',placement.tipX+'px');
+    tip.style.setProperty('--popup-tip-y',placement.tipY+'px');
+    pin.style.setProperty('--tip-offset',(placement.left-point.left-pin.clientLeft)+'px');
+    pin.style.setProperty('--tip-top',(placement.top-point.top-pin.clientTop)+'px');
   }
   function draw() {
     if(disposed||!map.clientWidth)return;

@@ -87,7 +87,8 @@
     element.classList.toggle('is-compact',!side&&available<260);
     element.classList.remove('is-below');
     popup.options.offset=L.point(0,7);
-    popup.update();
+    // Relayout the mounted content without rebuilding the enhanced button DOM.
+    popup._updateLayout();popup._updatePosition();
     const bounds=map.getContainer().getBoundingClientRect(), box=element.getBoundingClientRect();
     let x=box.left<bounds.left+12 ? bounds.left+12-box.left : Math.min(0,bounds.right-12-box.right);
     let y=7;
@@ -103,7 +104,8 @@
     }
     element.style.setProperty('--popup-tip-shift',(-x)+'px');
     popup.options.offset=L.point(x,y);
-    popup.update();
+    // Relayout the mounted content without rebuilding the enhanced button DOM.
+    popup._updateLayout();popup._updatePosition();
   }
   function syncCards() {
     document.querySelectorAll('[data-office-card]').forEach(card=>{
@@ -288,7 +290,7 @@
     }
     if (link) {
       const vo = escapeHtml(i18n.viewOffice || "View Office");
-      h += `<a class="ceo-leaflet-popup-button" href="${link}"${target}>${vo}</a>`;
+      h += `<a class="ceo-leaflet-popup-button" data-ceo-button="primary" href="${link}"${target}>${vo} ↗</a>`;
     }
     return h;
   }
@@ -314,7 +316,7 @@
       mk.officePosition=L.latLng(lat,lng);
       mk.connector=L.polyline([],{color:'#772b35',weight:1.5,opacity:.65,interactive:false}).addTo(markersLayer);
       mk.bindPopup(buildPopup(p), { minWidth: 200, maxWidth: 268, maxHeight: 160, autoPan:false, className: "ceo-leaflet-popup" });
-      let closeTimer, exitAnimation;
+      let closeTimer, exitAnimation, popupResize;
       const keepOpen=()=>{
         clearTimeout(closeTimer);exitAnimation?.cancel();exitAnimation=null;
         if(!mk.isPopupOpen()) mk.openPopup();
@@ -335,6 +337,9 @@
       mk.on("popupopen", () => {
         positionPreview(mk);
         const popup = mk.getPopup().getElement();
+        popupResize?.disconnect();
+        popupResize=new ResizeObserver(()=>{if(mk.isPopupOpen())positionPreview(mk);});
+        popupResize.observe(popup.querySelector('.leaflet-popup-content-wrapper'));
         popup.onmouseenter=keepOpen;popup.onmouseleave=closePreview;
         popup.onfocusin=keepOpen;popup.onfocusout=closePreview;
         if(!reducedMotion()) {
@@ -344,7 +349,7 @@
             {duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
         }
       });
-      mk.on('popupclose',()=>{clearTimeout(closeTimer);initialPreview=false;if(selected===(p.permalink||p.view_url)){selected=null;syncCards();}});
+      mk.on('popupclose',()=>{popupResize?.disconnect();clearTimeout(closeTimer);initialPreview=false;if(selected===(p.permalink||p.view_url)){selected=null;syncCards();}});
       mk.addTo(markersLayer);
       mk.getElement().addEventListener('focus',keepOpen);
       mk.getElement().addEventListener('blur',closePreview);

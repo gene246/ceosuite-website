@@ -15,7 +15,7 @@ const selector = [
   '.ceo-location-detail-available-services .grid a[href]',
   '.ceo-location-detail-available-services button.book-a-tour-button',
   '.enquiry-flow .ef-button', '.enquiry-flow .ef-text-button',
-  '.form-card button[data-channel]', '.ceo-chat .chat-action'
+  '.form-card button[data-channel]', '.ceo-chat .chat-action', '.atlas-popup-action', '.ceo-leaflet-popup-button'
 ].join(',');
 const carouselControls = '.squeeze-nav button,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.arc-controls button,.swiper-button-prev,.swiper-button-next,.office-tabs-mobile-prev,.office-tabs-mobile-next,.listing-photo-controls button,.chat-photo-controls button';
 const cards = 'main :is(.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption) :is(a[href],button)';
@@ -42,7 +42,7 @@ document.addEventListener('focusin',event=>{
 
 function enhance(el) {
   if (!el.matches('a,button,.workspace-learn')) return;
-  if (el.closest('header.workspace-header,.plan-comparison') || el.closest('.ceo-location-list') && !el.matches(carouselControls) || el.matches(excluded)) return;
+  if (el.closest('header.workspace-header,.plan-comparison') || el.closest('.ceo-location-list') && !el.matches(carouselControls + ',.ceo-leaflet-popup-button') || el.matches(excluded)) return;
   if (el.querySelector('h1,h2,h3,h4,h5,h6,input,select') || !el.textContent.trim() && !el.getAttribute('aria-label') && !el.matches(carouselControls)) return;
   // Whole photographic cards remain links, not button-shaped containers.
   if (el.querySelector('img') && !el.matches(selector + ',' + carouselControls)) return;
