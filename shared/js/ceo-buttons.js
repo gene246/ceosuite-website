@@ -20,6 +20,25 @@ const selector = [
 const cards = 'main :is(.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption) :is(a[href],button)';
 const excluded = '.brand-menu-toggle,.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger,.listing-photo-controls button';
 
+// Lock the fill to the entry point, so moving inside the button never chases
+// the pointer. Keyboard focus uses the centre; touch keeps native press feedback.
+document.addEventListener('pointerover',event=>{
+  if (event.pointerType !== 'mouse' || document.documentElement.dataset.site !== 'ceosuite') return;
+  const button=event.target.closest?.('.ceo-button[data-ceo-button="primary"]');
+  if (!button || button.contains(event.relatedTarget) || button.matches(':disabled,[aria-disabled="true"]')) return;
+  const rect=button.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  button.style.setProperty('--button-x',Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100))+'%');
+  button.style.setProperty('--button-y',Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100))+'%');
+});
+document.addEventListener('focusin',event=>{
+  const button=event.target.closest?.('.ceo-button[data-ceo-button="primary"]');
+  if (button?.matches(':focus-visible')) {
+    button.style.removeProperty('--button-x');
+    button.style.removeProperty('--button-y');
+  }
+});
+
 function enhance(el) {
   if (!el.matches('a,button,.workspace-learn')) return;
   if (el.closest('header.workspace-header,.ceo-location-list,.plan-comparison') || el.matches(excluded)) return;

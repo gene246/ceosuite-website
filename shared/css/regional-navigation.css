@@ -1,0 +1,60 @@
+/* Country/language controls share the navbar's solid surfaces and typography. */
+.regional-controls,.regional-panel{--regional-accent:#772b35;--regional-hover:#eee5df;--regional-pressed:#e5d7cf;--regional-selected-hover:#63232d}
+.regional-controls{display:flex;align-items:center;gap:4px;flex:none;position:relative;font-family:var(--ui,Arial,sans-serif)}
+header .regional-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:40px;padding:8px;border:0;border-radius:10px;background:transparent;color:inherit;font:600 13px/1 var(--ui,Arial,sans-serif);cursor:pointer;box-shadow:none;transition:background-color .18s cubic-bezier(.2,.7,.3,1),color .18s ease,transform .18s cubic-bezier(.2,.7,.3,1);-webkit-tap-highlight-color:transparent}
+header .regional-trigger:before,header .regional-trigger:after{display:none!important}
+header .regional-trigger[aria-expanded="true"]{background:var(--regional-hover);color:var(--regional-accent)}
+header .regional-trigger:active{background:var(--regional-pressed);transform:scale(.95);transition-duration:90ms}
+.regional-trigger>img{display:block;width:25px;height:18px;object-fit:contain;border:0;border-radius:2px;box-shadow:none}
+.regional-trigger>.regional-chevron{width:12px;height:12px;flex:none;transition:transform .24s cubic-bezier(.2,.7,.3,1)}
+.regional-trigger[aria-expanded="true"]>.regional-chevron{transform:rotate(180deg)}
+.regional-trigger:focus-visible,.regional-option:focus-visible,.regional-contact:focus-visible{outline:2px solid var(--regional-accent,#772b35);outline-offset:3px}
+.regional-panel{position:fixed;z-index:1100;width:min(360px,calc(100vw - 24px));padding:16px;border:0;border-radius:18px;background:#f6f1e9;color:#302b27;box-shadow:0 14px 36px #302b2726;overflow:auto;overscroll-behavior:contain;font:400 14px/1.4 var(--ui,Arial,sans-serif);opacity:0;transform:translateY(-8px);clip-path:inset(-40px -40px 100% -40px);pointer-events:none;transition:opacity .16s cubic-bezier(.2,.7,.3,1),transform .16s cubic-bezier(.2,.7,.3,1),clip-path .16s cubic-bezier(.2,.7,.3,1)}
+.regional-panel.is-open{opacity:1;transform:translateY(0);clip-path:inset(-40px);pointer-events:auto;transition-duration:.24s}
+.regional-panel[hidden]{display:none!important}
+.regional-panel-language{width:min(220px,calc(100vw - 24px))}
+.regional-panel-heading{margin:0 0 10px!important;padding:4px 8px 8px;font:600 13px/1.4 var(--ui,Arial,sans-serif)!important;letter-spacing:.015em;text-transform:none;color:var(--regional-accent)}
+.regional-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.regional-panel-language .regional-options{grid-template-columns:1fr}
+.regional-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:11px 10px;border:0;border-radius:10px;text-decoration:none;color:inherit;min-width:0;font:500 14px/1.4 var(--ui,Arial,sans-serif);text-transform:none;transition:background-color .18s ease,color .18s ease,transform .18s cubic-bezier(.2,.7,.3,1);-webkit-tap-highlight-color:transparent}
+.regional-option[aria-current="true"]{background:var(--regional-accent);color:#fff;font-weight:600}
+.regional-option>img{width:25px;height:18px;object-fit:contain;border-radius:2px;flex:none}
+.regional-option-label{min-width:0;overflow-wrap:anywhere;transition:transform .18s cubic-bezier(.2,.7,.3,1)}
+.regional-option:active{transform:scale(.97);transition-duration:90ms}
+@media(hover:hover) and (pointer:fine){
+ header .regional-trigger:hover{background:var(--regional-hover);color:var(--regional-accent)}
+ .regional-option:hover{background:var(--regional-hover);color:var(--regional-accent)}
+ .regional-option[aria-current="true"]:hover{background:var(--regional-selected-hover);color:#fff}
+ .regional-option:hover>.regional-option-label{transform:translateX(2px)}
+}
+.regional-contact-dock{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px}
+html[data-site] .regional-contact-dock>.regional-contact{position:relative!important;inset:auto!important;display:grid!important;place-items:center;flex:none;margin:0!important;padding:0!important;width:50px;height:50px;border:0;border-radius:50%;background:#772b35;color:white;box-shadow:0 4px 14px #302b2726;cursor:pointer;transition:background .18s ease,transform .18s ease;overflow:visible}
+html[data-site] .regional-contact-dock>.workspace-call{background:#55514d}html[data-site] .regional-contact-dock>.workspace-chat{background:#403b36}
+html[data-site] .regional-contact-dock>.regional-contact:is(:hover,:focus-visible){transform:translateY(-2px);filter:none}
+html[data-site] .regional-contact-dock>.regional-contact:active{transform:scale(.96)}
+.regional-contact>svg{width:25px;height:25px}.regional-contact>img{width:28px;height:28px;object-fit:contain;filter:none}
+html[data-site] .regional-contact-dock .regional-tooltip{position:absolute;right:calc(100% + 12px);top:50%;padding:10px 14px;border:0;border-radius:11px;background:#fffcf7;color:#302b27;box-shadow:0 6px 22px #302b2726;white-space:nowrap;font:500 13px/1.3 var(--ui,Arial,sans-serif);opacity:0;visibility:hidden;transform:translate(5px,-50%);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+html[data-site] .regional-contact-dock .regional-contact:is(:hover,:focus-visible)>.regional-tooltip{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.regional-qr{position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:28px;border:0;border-radius:20px;background:#fffcf7;color:#302b27;box-shadow:0 18px 64px #302b2738;text-align:center;overflow:auto;font:400 14px/1.5 var(--ui,Arial,sans-serif)}
+.regional-qr::backdrop{background:#201c1955}.regional-qr[open]{animation:regional-open .2s ease-out}.regional-qr>img{display:block;width:min(100%,240px);height:auto;margin:20px auto}.regional-qr h2{font:600 24px/1.2 var(--ui,Arial,sans-serif);margin:10px 0}.regional-qr-close{position:absolute;right:12px;top:8px;padding:4px 12px;border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}
+.regional-account{font-weight:600;overflow-wrap:anywhere}
+html[data-site="workwise"] .regional-panel,html[data-site="workwise"] .regional-qr{background:#fff;color:#24244a}
+html[data-site="workwise"] .regional-panel{--regional-accent:#29246a;--regional-hover:#eeedf6;--regional-pressed:#e2e0f0;--regional-selected-hover:#211d57}
+.ww-header .regional-controls{margin-left:auto;order:2}.ww-header .ww-nav{order:1}.ww-header .ww-menu-toggle{order:3}
+.ww-header .regional-trigger{color:white}.ww-header .regional-controls{--regional-accent:#fff;--regional-hover:#ffffff18;--regional-pressed:#ffffff28}
+html[data-site="workwise"] .regional-contact-dock>.regional-contact{background:#29246a}
+html[data-site="workwise"] .regional-contact-dock>.workspace-call{background:#575766}
+html[data-site="workwise"] .ceo-chat{background:#fff;backdrop-filter:none;color:#24244a}
+html[data-site="workwise"] .ceo-chat .chat-header{background:#29246a}
+html[lang^="zh"] .ww-hero h1{font-size:clamp(2rem,5.5vw,5rem);line-height:1.2;text-wrap:balance}
+html[lang^="ko"] #home-title{word-break:keep-all}
+@keyframes regional-open{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+/* Translated desktop labels need the full laptop width; retain the touch menu below it. */
+@media(min-width:1024px) and (max-width:1279px){
+ html[data-site="ceosuite"][data-locale] header.workspace-header .desktop-menu div:has(>nav.nav){display:none!important}
+ html[data-site="ceosuite"][data-locale] header.workspace-header .desktop-menu div:has(>.header-menu-btn){display:flex!important}
+ html[data-site="ceosuite"][data-locale] header.workspace-header .mobile-menu{display:block!important;overflow-y:auto}
+}
+@media(max-width:1200px){.ww-header .regional-controls{margin-left:auto}.ww-header-inner{gap:12px}.ww-header .ww-nav{order:4}}
+@media(max-width:600px){header .regional-trigger{min-width:34px;height:40px;padding:4px}.regional-controls{gap:0}.regional-contact-dock{right:12px;gap:8px}html[data-site] .regional-contact-dock>.regional-contact{width:44px;height:44px}.regional-contact>svg{width:22px;height:22px}.regional-panel{padding:14px}.regional-option{font-size:13px;padding:11px 6px}.regional-option>img{width:22px;height:16px}}
+@media(prefers-reduced-motion:reduce){.regional-panel,.regional-qr[open]{animation:none}html[data-site] .regional-contact-dock>.regional-contact,html[data-site] .regional-contact-dock .regional-tooltip,.regional-trigger,.regional-option,.regional-option-label,.regional-chevron{transition:none!important;transform:none!important}.regional-panel,.regional-panel.is-open{transition:none;transform:none;clip-path:none}}

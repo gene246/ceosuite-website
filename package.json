@@ -8,6 +8,7 @@
     "env": "node scripts/env.mjs",
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
+    "routes:local": "node scripts/locale-routes.mjs --local",
     "check": "node scripts/check.mjs",
     "recover": "node scripts/recover.mjs",
     "check:mirror": "node scripts/check-mirror.mjs",

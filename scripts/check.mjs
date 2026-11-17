@@ -32,13 +32,19 @@ for (const site of SITES) {
   for (const file of walk(siteDir)) {
     const text = fs.readFileSync(file, 'utf8');
     // CSS files resolve relative to themselves; HTML/JS resolve relative to the site root or the page.
-    const base = file.endsWith('.css') ? path.dirname(file) : (file.endsWith('.html') ? path.dirname(file) : siteDir);
+    let base = file.endsWith('.css') ? path.dirname(file) : (file.endsWith('.html') ? path.dirname(file) : siteDir);
+    const declaredBase = file.endsWith('.html') && text.match(/<base\b[^>]*\bhref=["']([^"']+)["']/i)?.[1];
+    if (declaredBase) {
+      const pageURL = new URL(path.relative(ROOT, file).split(path.sep).join('/'), 'http://local/');
+      const documentBase = new URL(declaredBase, pageURL);
+      if (documentBase.origin === pageURL.origin) base = path.join(ROOT, decodeURIComponent(new URL('.', documentBase).pathname));
+    }
     const refs = new Set();
     for (const m of text.matchAll(/["'(]((?:\.\.\/)*(?:img|shared)\/[^"'()\s?#<>]+\.(?:png|jpe?g|svg|webp|gif|mp4|ttf|woff2?|ico))/gi)) refs.add(m[1]);
     for (const m of text.matchAll(/(?:href|src)="((?!https?:|mailto:|tel:|#|data:)[^"#?]+\.html)(?:[?#][^"]*)?"/gi)) refs.add(m[1]);
     for (const ref of refs) {
       if (/['+]/.test(ref)) continue; // fragment of a JavaScript string being assembled (e.g. '...' + type + '.html')
-      const resolved = path.resolve(file.endsWith('.js') && !ref.startsWith('.') ? siteDir : base, ref);
+      const resolved = ref.startsWith('/') ? path.join(ROOT, ref) : path.resolve(file.endsWith('.js') && !ref.startsWith('.') ? siteDir : base, ref);
       if (!fs.existsSync(resolved)) problems.push(`${path.relative(ROOT, file)}  →  ${ref}`);
     }
   }

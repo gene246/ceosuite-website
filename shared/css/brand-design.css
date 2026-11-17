@@ -150,7 +150,7 @@ html[data-site] header.workspace-header .desktop-menu :is(.header-menu-btn,.lang
   .main-header .desktop-menu .language-div {padding:0 clamp(4px,.6vw,12px) 0 clamp(8px,1.1vw,18px)}
   .main-header .desktop-menu .language-div>div {padding:0;gap:6px}
   .main-header .desktop-menu .language-button {min-height:40px;font-size:.85rem}
-  .main-header .desktop-menu .language-div button:has(>img) {
+  .main-header .desktop-menu .language-div>button:has(>img) {
     width:24px;height:16px;box-shadow:0 0 0 1px var(--line);border-radius:2px;
   }
   .main-header .desktop-menu .language-div button>img {display:block;object-fit:cover}

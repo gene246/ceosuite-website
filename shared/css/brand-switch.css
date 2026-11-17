@@ -1,0 +1,53 @@
+/* Homepage links use the destination brand's colour. */
+html[data-site="ceosuite"] header .navbar-brand-switch{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;
+ padding:9px 12px;min-height:40px;border:0;border-radius:9px;
+ background:#eeedf6;color:#29246a;box-shadow:none;text-decoration:none;white-space:nowrap;
+ font:600 13px/1.4 var(--ui,Arial,sans-serif);
+ transition:background-color .2s ease,color .2s ease,transform .16s ease;
+}
+html[data-site="ceosuite"] header .navbar-brand-switch::before,
+html[data-site="ceosuite"] header .navbar-brand-switch::after{display:none}
+html[data-site="ceosuite"] header .navbar-brand-switch>span:last-child{transition:translate .2s ease}
+html[data-site="ceosuite"] header .navbar-brand-switch:hover{background:#29246a;color:#fff}
+html[data-site="ceosuite"] header .navbar-brand-switch:hover>span:last-child{translate:2px -2px}
+html[data-site="ceosuite"] header .navbar-brand-switch:active{transform:scale(.97)}
+html[data-site="ceosuite"] header .navbar-brand-switch:focus-visible{outline:2px solid #29246a;outline-offset:3px}
+html[data-site="ceosuite"] header .desktop-menu .navbar-brand-switch{margin-left:clamp(12px,1.5vw,24px)}
+html[data-site="ceosuite"] header .mobile-menu .navbar-brand-switch{margin:20px 20px 0}
+@media(max-width:1279px){html[data-site="ceosuite"] header .desktop-menu .navbar-brand-switch{display:none}}
+@media(prefers-reduced-motion:reduce){
+ html[data-site="ceosuite"] header .navbar-brand-switch,
+ html[data-site="ceosuite"] header .navbar-brand-switch>span:last-child{transition:none;transform:none;translate:none}
+}
+html[data-site] main .brand-switch-row{display:flex;margin-top:24px}
+html[data-site="workwise"] main .brand-switch-row{justify-content:center;margin-top:20px}
+html[data-site] main a.brand-switch-link{
+ --switch-ink:#29246a;--switch-surface:#f6f1e9;
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:18px;
+ min-height:46px;max-width:100%;padding:8px 10px 8px 18px;border:0;border-radius:12px;
+ background:var(--switch-surface);color:var(--switch-ink);box-shadow:0 3px 12px #17152b14;
+ font:600 14px/1.4 var(--ui,Arial,sans-serif);text-decoration:none;overflow:hidden;
+ transition:color .22s ease,box-shadow .22s ease;
+}
+html[data-site="workwise"] main a.brand-switch-link{--switch-ink:#772b35;--switch-surface:#f4eeeb}
+html[data-site] main a.brand-switch-link::before{
+ content:"";position:absolute;inset:-130% -20%;z-index:-1;border-radius:50%;
+ background:var(--switch-ink);transform:scale(0);transform-origin:80% 50%;
+ transition:transform .32s cubic-bezier(.22,.61,.36,1);
+}
+html[data-site] main .brand-switch-arrow{
+ display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;
+ border-radius:50%;background:var(--switch-ink);color:#fff;font:500 20px/1 var(--ui,Arial,sans-serif);
+ transition:background .22s ease,color .22s ease,translate .22s ease;
+}
+html[data-site] main a.brand-switch-link:is(:hover,:focus-visible){color:#fff;box-shadow:0 5px 16px #17152b24}
+html[data-site] main a.brand-switch-link:is(:hover,:focus-visible)::before{transform:scale(1)}
+html[data-site] main a.brand-switch-link:is(:hover,:focus-visible) .brand-switch-arrow{background:#fff;color:var(--switch-ink);translate:2px -1px}
+html[data-site] main a.brand-switch-link:focus-visible{outline:2px solid var(--switch-ink);outline-offset:4px}
+html[data-site="ceosuite"] main a.brand-switch-link:focus-visible{outline-color:#fff}
+html[data-site] main a.brand-switch-link:active .brand-switch-arrow{translate:0 0}
+@media(prefers-reduced-motion:reduce){
+ html[data-site] main a.brand-switch-link,html[data-site] main a.brand-switch-link::before,html[data-site] main .brand-switch-arrow{transition:none}
+ html[data-site] main a.brand-switch-link:is(:hover,:focus-visible) .brand-switch-arrow{translate:none}
+}

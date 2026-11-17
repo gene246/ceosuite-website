@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none">
+  <circle cx="19" cy="19" r="19" fill="#06C755"/>
+  <path d="M19 7.5C11.54 7.5 5.5 12.4 5.5 18.45c0 5.42 4.8 9.96 11.29 10.82.44.1 1.04.29 1.19.66.14.34.09.87.04 1.21l-.19 1.15c-.06.34-.27 1.33 1.17.73 1.43-.6 7.73-4.55 10.55-7.8 1.94-2.13 2.95-4.3 2.95-6.77C32.5 12.4 26.46 7.5 19 7.5Z" fill="#fff"/>
+  <text x="19" y="21.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7.4" font-weight="700" fill="#06C755">LINE</text>
+</svg>

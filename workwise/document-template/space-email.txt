@@ -1,0 +1,37 @@
+Subject: Workspace Enquiry — {space}
+
+Dear Work Wise Team,
+
+I would like to learn more about your workspace options.
+My name is {fullName}.
+I represent {company}.
+My role is {job}.
+My preferred office is {location}.
+I am considering locations in {area}.
+I am interested in {interests}.
+The workspace would accommodate {people} people.
+My preferred booking duration is {duration}.
+I would like to discuss a partnership for {property}.
+The asking rent is {askingRent}.
+My preferred dates are {dates}.
+My preferred time is {timeRange}.
+These times are in {timeZone}.
+I would like to start on {startDate}.
+The estimated total is {estimate}, subject to confirmation.
+
+{message}
+
+{remark}
+
+{notes}
+
+You can reach me by email at {email}.
+You can call me on {phone}.
+My preferred contact details are {contact}.
+
+Please provide details of suitable locations, current availability, pricing, facilities included, and relevant membership terms. I would appreciate your recommendation on an appropriate option and information about arranging a viewing.
+
+Thank you for your assistance. I look forward to hearing from you.
+
+Kind Regards,
+{fullName}

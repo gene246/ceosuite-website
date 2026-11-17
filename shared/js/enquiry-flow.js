@@ -162,10 +162,10 @@ function mount() {
     const dates=multiple?(val().dates||val().date||'').split(', ').filter(Boolean):[val()[f.name]].filter(Boolean);
     const cal=node('div',parent,'','ef-calendar'),head=node('div',cal,'','ef-calendar-head');
     button(head,'←',()=>{month.setMonth(month.getMonth()-1);render(false);}).setAttribute('aria-label','Previous Month');
-    node('strong',head,month.toLocaleDateString('en',{month:'long',year:'numeric'}));
+    node('strong',head,month.toLocaleDateString(document.documentElement.lang||'en',{month:'long',year:'numeric'}));
     button(head,'→',()=>{month.setMonth(month.getMonth()+1);render(false);}).setAttribute('aria-label','Next Month');
     const grid=node('div',cal,'','ef-days');
-    for(const d of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])node('span',grid,d,'ef-weekday');
+    for(let d=0;d<7;d++)node('span',grid,new Date(2026,0,4+d).toLocaleDateString(document.documentElement.lang||'en',{weekday:'short'}),'ef-weekday');
     for(let i=0;i<month.getDay();i++)node('span',grid);
     const end=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
     for(let n=1;n<=end;n++) {
@@ -177,7 +177,7 @@ function mount() {
         } else {val()[f.name]=iso;if(wise||steps()[index].fields.length===1)index++;}
         render(wise||steps()[index]?.fields.length===1);
       },'ef-day');
-      b.dataset.date=iso;b.setAttribute('aria-label',date.toLocaleDateString('en',{dateStyle:'full'}));b.setAttribute('aria-pressed',String(dates.includes(iso)));b.disabled=iso<today()||(!wise&&purpose==='tour'&&[0,6].includes(date.getDay()));
+      b.dataset.date=iso;b.setAttribute('aria-label',date.toLocaleDateString(document.documentElement.lang||'en',{dateStyle:'full'}));b.setAttribute('aria-pressed',String(dates.includes(iso)));b.disabled=iso<today()||(!wise&&purpose==='tour'&&[0,6].includes(date.getDay()));
       if(!wise&&iso===today()){b.setAttribute('aria-current','date');b.setAttribute('aria-label',b.getAttribute('aria-label')+' · Today');node('span',b,'Today','ef-today-label');}
     }
     if(multiple)node('p',cal,'Select One Or More Dates','ef-help');
@@ -304,8 +304,8 @@ function mount() {
         });
         if(values.estimate)node('p',body,'Estimated Total: '+values.estimate+' · Subject to Confirmation','ef-estimate');
         const send=node('div',body,'','ef-send');
-        for(const channel of ['whatsapp','email'])button(send,channel==='whatsapp'?'Open WhatsApp':'Open Email',()=>{
-          if(window.Contact.send(channel,sources.get(purpose).template,variables()))window.Contact.toast('Your app opens with the enquiry ready. Press Send there to share it.');
+        for(const channel of ['whatsapp','email'])button(send,channel==='whatsapp'?'Open WhatsApp':'Open Email',async()=>{
+          if(await window.Contact.send(channel,sources.get(purpose).template,variables()))window.Contact.toast('Your app opens with the enquiry ready. Press Send there to share it.');
         },'ef-button ef-primary');
         if (navigator.clipboard?.write && window.ClipboardItem) {
           button(send,'Copy formatted email',()=>window.Contact.copyEmail(sources.get(purpose).template,variables()),'ef-button');
@@ -331,7 +331,7 @@ function mount() {
         }
         const fieldsHost=node('div',body,'',!wise?'ef-fields ef-layout-'+step.layout:'');
         step.fields.forEach(f=>field(f,fieldsHost));
-        if(!wise&&step.fields.length===1&&!step.fields[0].required&&step.fields[0].type==='choice')button(body,'No Preference',()=>choose(step.fields[0],''),'ef-text-button');
+        if(!wise&&step.fields.length===1&&!step.fields[0].required&&step.fields[0].type==='choice')button(body,'No Preference',()=>choose(step.fields[0],''),'ef-text-button ef-no-preference');
       }
       button(footer,'← Back',()=>{editingReview=false;index--;render();},'ef-button');
       const multiDate=purpose==='booking'&&step.fields[0]?.name==='date'&&['Hourly','Full Day'].includes(val().duration);

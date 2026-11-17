@@ -9,7 +9,21 @@
 /reports/recovery/
 /reports/rebuild/original-pages/
 /reports/visual-references/
+/reports/localization/
 /reports/design-draft/
+
+# Generated source-preview locale routes (npm run routes:local / npm run build)
+/en-*/
+/zh-*/
+/fil-ph/
+/id-id/
+/ja-jp/
+/ko-kr/
+/ms-my/
+/th-th/
+/vi-vn/
+/workwise/en-*/
+/workwise/zh-*/
 
 # Build output
 /dist/

@@ -11,7 +11,7 @@ let dispose = () => {};
 function mount() {
   dispose();
   const main = document.querySelector('main');
-  if (document.documentElement.dataset.site !== 'ceosuite' || !routes.has(location.pathname.split('/').pop()) || !main) return;
+  if (document.documentElement.dataset.site !== 'ceosuite' || !routes.has((document.documentElement.dataset.routePage || location.pathname).split('/').pop()) || !main) return;
   main.classList.add('ceo-services-design');
   let hero = main.querySelector(':scope > .service-editorial-hero');
   if (!hero) {

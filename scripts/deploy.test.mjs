@@ -3,11 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildEnvScript } from './env.mjs';
+import {ROOT,regionalSettings,routeCatalog,prefix} from './locale-routes.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 test('Render export contains both brands, nested pages and shared modules only', () => {
-  assert.deepEqual(fs.readdirSync(dist).sort(), ['ceosuite', 'index.html', 'shared', 'workwise']);
+  assert.deepEqual(fs.readdirSync(dist).sort(), ['ceosuite','index.html','shared','workwise',...Object.keys(regionalSettings.ceosuite.locales)].sort());
+  for(const locale of Object.keys(regionalSettings.ceosuite.locales))assert.ok(fs.existsSync(`${dist}/${locale}/index.html`));
+  for(const locale of Object.keys(regionalSettings.workwise.locales))assert.ok(fs.existsSync(`${dist}/workwise/${locale}/index.html`));
   for (const file of [
     'ceosuite/index.html', 'ceosuite/contact-us.html',
     'ceosuite/location-listing/index--ce2f6dbda6.html',
@@ -15,6 +18,28 @@ test('Render export contains both brands, nested pages and shared modules only',
     'shared/js/navigation.js', 'shared/js/env.generated.js',
     'shared/js/office-globe.js', 'shared/css/brand-design.css',
   ]) assert.ok(fs.statSync(`${dist}/${file}`).size > 0, file);
+});
+
+test('every public locale URL has identical source-preview and Render entry pages', () => {
+  let count=0;
+  for(const brand of ['ceosuite','workwise'])for(const locale of Object.keys(regionalSettings[brand].locales)){
+    for(const [internal,row] of Object.entries(routeCatalog[brand])){
+      if(row.query)continue;
+      const route=prefix(brand,locale)+row.slug+(row.slug?'/':'')+'index.html';
+      const local=fs.readFileSync(ROOT+route,'utf8');
+      const deployed=fs.readFileSync(dist+route,'utf8');
+      assert.equal(local,deployed,route);
+      assert.ok(local.startsWith('<!-- Generated locale route;'),route);
+      // Legacy partials are HTML fragments fetched by widgets, without an html element.
+      if (/<html\b/i.test(local)) assert.ok(local.includes(`data-route-page="${internal}"`),route);
+      count++;
+    }
+  }
+  assert.ok(count>2000,'All locale routes must be covered, not only homepages');
+  const blueprint=fs.readFileSync(new URL('../render.yaml',import.meta.url),'utf8');
+  assert.match(blueprint,/buildCommand: npm run build/);
+  assert.match(blueprint,/staticPublishPath: \.\/dist/);
+  assert.doesNotMatch(blueprint,/source: ["']?\/\*/,'Do not hide missing routes behind a catch-all');
 });
 
 test('hosting contact variables override defaults without exposing unrelated secrets', () => {

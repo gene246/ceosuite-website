@@ -73,18 +73,25 @@ html[data-site] .office-comparison .oc-view:focus-visible {outline:2px solid var
 @media(prefers-reduced-motion:reduce) {html[data-site] .office-comparison .oc-view,.oc-view-arrow {transition:none;transform:none!important}}
 html[data-site] main#main.plan-comparison .office-comparison .oc-view,html[data-site] main#main.plan-comparison .office-comparison .oc-view span {color:#fff!important}
 
-/* A new colour reveals from the centre, clipped inside the fixed button edge. */
-html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add) {position:relative;isolation:isolate;overflow:hidden;background:var(--brand,#772b35);border:1px solid var(--brand,#772b35);transition:color .3s}
-html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add)::before {content:"";position:absolute;inset:0;z-index:-1;background:var(--paper,#fff);border-radius:inherit;clip-path:circle(0% at 50% 50%);opacity:0;transition:clip-path .5s cubic-bezier(.22,1,.36,1),opacity .25s ease;pointer-events:none}
-@media(hover:hover) and (pointer:fine) {
- html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):hover {background:var(--brand,#772b35);transform:none;box-shadow:none;color:var(--brand,#772b35)!important}
- html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):hover::before {clip-path:circle(150% at 50% 50%);opacity:1}
- html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):hover span {color:var(--brand,#772b35)!important;transform:none}
+/* Comparison controls use a quiet lift and tint, not a second radial reveal. */
+html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add) {
+ position:relative;isolation:isolate;overflow:hidden;background:var(--brand,#772b35);
+ border:1px solid var(--brand,#772b35);color:#fff!important;scale:1;
+ transition:background-color .24s ease,box-shadow .28s ease,scale .28s cubic-bezier(.2,.65,.3,1);
 }
-html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):focus-visible::before {clip-path:circle(150% at 50% 50%);opacity:1}
-html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):focus-visible,
-html[data-site] main#main.plan-comparison .office-comparison .oc-view:focus-visible span {color:var(--brand,#772b35)!important}
-@media(prefers-reduced-motion:reduce) {html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add)::before {transition:none}}
+html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add)::before {content:none}
+@media(hover:hover) and (pointer:fine) {
+ html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):enabled:hover,
+ html[data-site] main#main.plan-comparison .office-comparison a.oc-view:hover {
+  background:#63232d;scale:1.025;box-shadow:0 5px 14px #40232a20;color:#fff!important;
+ }
+ html[data-site] main#main.plan-comparison .office-comparison .oc-add:enabled:hover {scale:1.06}
+}
+html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):active:not(:disabled) {scale:.97}
+html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add):focus-visible {outline:2px solid var(--brand,#772b35);outline-offset:4px}
+@media(prefers-reduced-motion:reduce) {
+ html[data-site] main#main.plan-comparison .office-comparison :is(.oc-view,.oc-add) {transition:none;scale:none;transform:none}
+}
 
 /* The picker uses one reversible JS transition instead of stacked entrance effects. */
 .workspace-options[data-comparison-picker] {animation:none!important}

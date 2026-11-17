@@ -15,7 +15,10 @@ const serviceCopy={
 const consent='I consent to receive CEOSUITE news, offers, and updates by email and understand that I can withdraw consent at any time.';
 let panel, launcher, body, officePanel, composer, office, service, imageIndex=0;
 let lead={};
-const base=new URL('../../ceosuite/',import.meta.url);
+const site=document.documentElement.dataset.site;
+const brandName=site==='workwise'?'Work Wise':'CEOSUITE';
+const base=new URL('../../'+site+'/',import.meta.url);
+const availableOffices=directory.filter(o=>site==='workwise'?o.brand==='workwise':o.brand!=='workwise');
 function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text)node.textContent=text;return node;}
 function button(text,action){const node=el('button','chat-action',text);node.type='button';node.addEventListener('click',action);return node;}
 function say(text,user=false){body.append(el('p',user?'chat-message chat-user':'chat-message',text));body.scrollTop=body.scrollHeight;}
@@ -33,11 +36,11 @@ function start(){
 function countries(){
  office=service=null;officePanel.hidden=true;composer.hidden=true;
  say("Hello, I'm Claire! Which country are you interested in?");
- choices(countryGroups(directory.filter(o=>o.brand!=='workwise')).map(group=>[group.country,()=>offices(group.country)]));
+ choices(countryGroups(availableOffices).map(group=>[group.country,()=>offices(group.country)]));
 }
 function offices(country){
  service=null;composer.hidden=true;say(`${country} is a great choice!\n\nWhich office are you interested in?`);
- choices(directory.filter(o=>o.country===country&&o.brand!=='workwise').map(o=>[`${o.city} – ${o.name}`,()=>{office=o;imageIndex=0;showOffice();services();}]));
+ choices(availableOffices.filter(o=>o.country===country).map(o=>[`${o.city} – ${o.name}`,()=>{office=o;imageIndex=0;showOffice();services();}]));
 }
 function showOffice(){
  officePanel.hidden=false;officePanel.replaceChildren();const photos=[...new Set([...office.exteriorPhotos,...(office.gallery||[]).map(p=>new URL(p,base).href)])];
@@ -77,12 +80,13 @@ function requestForm(type){
  });body.append(form);form.scrollIntoView({block:'nearest'});code.focus({preventScroll:true});
 }
 function mount(){
- if(document.documentElement.dataset.site!=='ceosuite')return;
+ if(!['ceosuite','workwise'].includes(site))return;
  if(document.querySelector('.workspace-chat'))return;
- const whatsapp=document.querySelector('.workspace-whatsapp');if(!whatsapp)return;
- launcher=button('',()=>{panel.showModal();launcher.setAttribute('aria-expanded','true');});launcher.className='workspace-chat';launcher.innerHTML=icon+'<span>Chat</span>';launcher.setAttribute('aria-label','Chat');launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-expanded','false');whatsapp.after(launcher);
+ const whatsapp=document.querySelector('.workspace-whatsapp');
+ const dock=document.querySelector('.regional-contact-dock');if(!whatsapp&&!dock)return;
+ launcher=button('',()=>{panel.showModal();launcher.setAttribute('aria-expanded','true');});launcher.className='workspace-chat';launcher.innerHTML=icon+'<span>Chat</span>';launcher.setAttribute('aria-label','Chat');launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-expanded','false');if(dock)dock.append(launcher);else whatsapp.after(launcher);
  panel=el('dialog','ceo-chat');panel.setAttribute('aria-label','Chat with Sales');
- const header=el('header','chat-header');const avatar=el('div','chat-avatar','C');const heading=el('div');heading.append(el('strong','','Claire from CEOSUITE'),el('small','','Workspace consultant · Preview'));const close=button('×',()=>panel.close());close.setAttribute('aria-label','Close chat');header.append(avatar,heading,el('span','chat-language','EN'),close);
+ const header=el('header','chat-header');const avatar=el('div','chat-avatar','C');const heading=el('div');heading.append(el('strong','','Claire from '+brandName),el('small','','Workspace consultant · Preview'));const close=button('×',()=>panel.close());close.setAttribute('aria-label','Close chat');header.append(avatar,heading,el('span','chat-language','EN'),close);
  const layout=el('div','chat-layout');officePanel=el('aside','chat-office');officePanel.hidden=true;body=el('div','chat-body');body.setAttribute('role','log');body.setAttribute('aria-live','polite');layout.append(officePanel,body);
  composer=el('form','chat-composer');const input=field(composer,'Message','text','Type your question...');input.maxLength=2000;submit(composer,'Send',()=>{if(!input.value.trim())return;say(input.value,true);input.value='';say('Automated replies are unavailable in this preview. You can explore offices, request a quote, or book a tour above.');});
  panel.append(header,el('p','chat-preview-note',notice),layout,composer);document.body.append(panel);start();

@@ -1,12 +1,10 @@
 # CEO SUITE and Work Wise
 
-One static website serves CEO SUITE at `/ceosuite/` and Work Wise at `/workwise/`. The project root opens CEO SUITE. CEO SUITE uses warm ivory and burgundy with selective frosted glass. Work Wise has a separate bright blue-and-white identity, Albert Sans typography, playful photography and interactive workspace discovery. The brands retain shared booking and enquiry infrastructure. The older concept boards remain in `wireframes/`.
+One static website serves CEO SUITE at its official locale paths (such as `/en-sg/` and `/zh-hk/`) and Work Wise under `/workwise/en-hk/`, `/workwise/zh-hk/`, and its other published locale paths. The project root opens `/en-sg/`. Legacy `/ceosuite/*.html` and `/workwise/*.html` links remain available. CEO SUITE uses warm ivory and burgundy with selective frosted glass. Work Wise has a separate bright blue-and-white identity, Albert Sans typography, playful photography and interactive workspace discovery. The brands retain shared booking and enquiry infrastructure. The older concept boards remain in `wireframes/`.
 
 ## Preview
 
-Open this folder in VS Code, right-click the root `index.html`, and choose **Open with Live Server**. At the default port, open [the website](http://127.0.0.1:5500/). From CEO SUITE, follow **About Us → Our Company → Our Brands**, then select **Learn More** on the Work Wise card. The **Part of the CEO SUITE family** link in the Work Wise footer returns to CEO SUITE. No build step is required. After changing the four public contact settings in your local `.env`, run `npm run env` and refresh. Fresh builds use the public destinations in `.env.example` when there is no local override.
-
-Alternatively, run `npm run dev` and open [the website on port 8080](http://localhost:8080/). The [reference chooser](http://localhost:8080/mirror/) is available when the local archive has been downloaded. Git includes the recovery manifest and scripts. To recreate missing reference files in a fresh clone, run `npm run recover` and `npm run localize:mirror`.
+Run `npm run dev` and open [the website on port 8080](http://localhost:8080/). This server resolves locale routes directly from current source files. For VS Code **Go Live** or another plain file server, run `npm run routes:local` first; it generates the physical locale directories in the workspace, so the unchanged source-root configuration can serve `/en-sg/`, nested pages and Work Wise locales. Repeat that command after editing a page's HTML or route catalog. Shared CSS, JavaScript and translation files are still served directly from source. `npm run build` also prepares these local pages and independently generates the deployable `dist/` output for Render. Generated locale pages are ignored by Git; edit the original files under `ceosuite/` and `workwise/`, not generated copies. The country and language controls preserve the current page and its query/hash. Public enquiry settings still use `.env` and the editable brand-specific `document-template/` text files. The [reference chooser](http://localhost:8080/mirror/) is available when the local archive has been downloaded. Git includes the recovery manifest and scripts. To recreate missing reference files in a fresh clone, run `npm run recover` and `npm run localize:mirror`.
 
 | Source | Local reference |
 | --- | --- |
@@ -28,7 +26,7 @@ With the dev server on port 8080 and Playwright Chromium installed, run `python 
 
 The shared location directory is `shared/js/location-directory.js`; the existing city routes serve as state listings. The Southeast Asia and East Asia landing pages are retired. Globe exterior photos and coordinates are in `shared/js/office-globe-data.js`. `shared/js/atlas-sphere.js` renders the cropped globe at device-pixel resolution using WebGL, with a bilinear software fallback. Cached administrative outlines live in `shared/data/atlas-geography.json` (OpenStreetMap, ODbL). State maps use the existing local Leaflet library and standard OpenStreetMap tiles; a local vector fallback remains available when tiles cannot load. `scripts/refresh-atlas-geography.py` refreshes missing cached boundaries. Exterior photo provenance is recorded in `shared/data/office-photo-sources.json` and `scripts/import-office-exteriors.py`.
 
-Edit the separate `email` and `whatsapp` entries in each brand's `data/contact-templates.js` to change enquiry wording. `shared/js/contact.js` only fills fields and builds the handoff URLs. The guided flow omits contact/notes screens, requests company only for partnerships, advances single choices immediately, and provides a keyboard/touch clock in 30-minute increments.
+Edit the separate `*-email.txt` and `*-whatsapp.txt` files in [CEO SUITE's document-template folder](ceosuite/document-template/README.md) or [Work Wise's document-template folder](workwise/document-template/README.md) to change enquiry wording. Each email file includes its subject; optional sentences and paragraph breaks are editable in the same file. `data/contact-templates.js` only maps purpose keys to filenames. `shared/js/contact.js` fetches fresh text on page load, fills fields, and builds the handoff URLs. Run `node --test scripts/contact-templates.test.mjs` to validate rendering, retained details, channel lengths, and loading failures. The guided flow omits contact/notes screens, requests company only for partnerships, advances single choices immediately, and provides a keyboard/touch clock in 30-minute increments.
 
 To repeat the offline import, run `python scripts/import-design.py` with Python 3.9+ and `lxml` installed. This overwrites the 159 imported HTML pages and both generated page indexes. Make reusable template changes in the importer and the brand `partials/` folders before regenerating. The original hand-built pages replaced during import were backed up in `reports/rebuild/original-pages/`. Normal editing, preview and build require only Node.
 
@@ -97,12 +95,9 @@ No start command or dependency installation is needed. The build creates
 Do not publish the repository root or `dist-reference`: these are not the production rebuild.
 Do not add a catch-all `/* → /index.html` rewrite: the site has real HTML pages.
 
-The root URL opens CEO SUITE at `/ceosuite/`; Work Wise stays at `/workwise/` on
-the same hostname. These are **paths**, not separate subdomains. The Blueprint
-also redirects the original English landing paths `/en-sg/` and `/workwise/en-hk/`
-to these rebuilt homepages. This does not migrate every original WordPress URL.
-When configuring a Static Site manually, add those four redirect entries from
-`render.yaml` under Redirects/Rewrites if the old landing URLs are needed.
+The root URL opens `/en-sg/`; Work Wise's root redirects to `/workwise/zh-hk/`, as on the official site. The build generates real HTML directories for every configured locale and captured page, including `/en-sg/location-listing/?ceo_loc=singapore`. Do not keep the old reverse redirects from `/en-sg/` to `/ceosuite/` or `/workwise/en-hk/` to `/workwise/`: replace existing Render redirect settings with the current `render.yaml`, rather than appending the new rules.
+
+Region names, flags, available languages, phones, WhatsApp links and QR channels are editable in `shared/data/localization/regions.json`. Locale text catalogs in the same folder contain corresponding official copy and source-page URLs; `interface.json` contains translations for the custom interface. See `docs/localization.md` for coverage, source gaps and refresh instructions. Regional bubble destinations use this configuration; enquiry message destinations continue to use the configured public enquiry settings.
 
 For a custom hostname such as `prelive.your-domain.com`, add it under the same
 service's **Settings → Custom Domains**, then apply the DNS records Render supplies.

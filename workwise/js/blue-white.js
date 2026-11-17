@@ -24,6 +24,7 @@
         ${link('get-in-touch.html','Get in touch')}${link('book-a-tour.html','Come take a look <span class="ww-arrow" aria-hidden="true">↗</span>','ww-button')}
       </nav></div></header>`;
   }
+  import(new URL('../../shared/js/regional-navigation.js',moduleBase));
   import(new URL('logo-wave.js',moduleBase)).then(({mountLogoWave})=>mountLogoWave(document.querySelector('.ww-header .ww-logo')));
   import(new URL('hero-shader.js',moduleBase)).then(({mountHeroShader})=>{
     mountHeroShader();

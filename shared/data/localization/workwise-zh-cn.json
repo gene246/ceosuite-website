@@ -1,0 +1,198 @@
+{
+  "locale": "zh-cn",
+  "brand": "workwise",
+  "source": "https://www.ceosuite.com/",
+  "messages": {
+    "Privacy Policy": "隐私政策",
+    "Terms Of Use": "服务条款",
+    "Name": "姓名",
+    "Please insert your name": "请填写您的姓名",
+    "Book a Tour": "预约参观"
+  },
+  "pageMessages": {
+    "blogs.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "index.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "book-a-tour.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "booking.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "faqs.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "get-in-touch.html": {
+      "Book a Tour": "预约参观",
+      "Name": "姓名",
+      "Please insert your name": "请填写您的姓名",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "locations.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "location/nan-fung-tower.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "location/work-wise-hong-kong-2.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "privacy-policy.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "product/coworking-zone.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "product/meeting-room.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "property-owner.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "product/private-office.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "virtual-office.html": {
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款",
+      "Book a Tour": "预约参观"
+    },
+    "meeting-room.html": {
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款",
+      "Book a Tour": "预约参观"
+    },
+    "terms-of-use.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    },
+    "why-choose-us.html": {
+      "Book a Tour": "预约参观",
+      "Privacy Policy": "隐私政策",
+      "Terms Of Use": "服务条款"
+    }
+  },
+  "pages": [
+    {
+      "page": "blogs.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/blogs/",
+      "pairs": 14
+    },
+    {
+      "page": "index.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/",
+      "pairs": 18
+    },
+    {
+      "page": "book-a-tour.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/book-a-tour/",
+      "pairs": 11
+    },
+    {
+      "page": "booking.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/booking/",
+      "pairs": 12
+    },
+    {
+      "page": "faqs.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/faqs/",
+      "pairs": 16
+    },
+    {
+      "page": "get-in-touch.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/get-in-touch/",
+      "pairs": 13
+    },
+    {
+      "page": "locations.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/location-work-wise/",
+      "pairs": 11
+    },
+    {
+      "page": "location/nan-fung-tower.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/location/nan-fung-tower/",
+      "pairs": 11
+    },
+    {
+      "page": "location/work-wise-hong-kong-2.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/location/work-wise-hong-kong-2/",
+      "pairs": 11
+    },
+    {
+      "page": "privacy-policy.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/privacy-policy/",
+      "pairs": 11
+    },
+    {
+      "page": "product/coworking-zone.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/product/coworking-zone/",
+      "pairs": 23
+    },
+    {
+      "page": "product/meeting-room.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/product/meeting-room/",
+      "pairs": 11
+    },
+    {
+      "page": "property-owner.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/property-owner/",
+      "pairs": 11
+    },
+    {
+      "page": "product/private-office.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/product/private-office/",
+      "pairs": 11
+    },
+    {
+      "page": "virtual-office.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/space/presence-without-the-overhead/",
+      "pairs": 17
+    },
+    {
+      "page": "meeting-room.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/space/spaces-for-collaboration-and-conversation/",
+      "pairs": 17
+    },
+    {
+      "page": "terms-of-use.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/terms-of-use/",
+      "pairs": 11
+    },
+    {
+      "page": "why-choose-us.html",
+      "url": "https://www.ceosuite.com/workwise/zh-cn/why-choose-us/",
+      "pairs": 11
+    }
+  ]
+}

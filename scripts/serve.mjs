@@ -4,8 +4,8 @@
  *   npm run dev            → http://localhost:8080
  *   PORT=3000 npm run dev  → custom port
  *
- * It simply serves the project folder as static files. The ONE special case is
- * /shared/js/env.generated.js: it is rebuilt from `.env` on every request, so
+ * Serves source assets and renders clean locale routes from the route catalog.
+ * /shared/js/env.generated.js is rebuilt from `.env` on every request, so
  * you can edit `.env`, refresh the browser, and see the new WhatsApp / email
  * values instantly (no restart needed).
  * ---------------------------------------------------------------------------
@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildEnvScript, writeEnvFile } from './env.mjs';
+import { resolveLocaleRoute, renderLocalePage } from './locale-routes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 8080;
@@ -37,10 +38,22 @@ http.createServer((req, res) => {
     res.writeHead(403); return res.end('Forbidden');
   }
 
+  if(urlPath === '/ceosuite/' || urlPath === '/workwise/'){
+    const destination=urlPath === '/ceosuite/'?'/en-sg/':'/workwise/zh-hk/';
+    res.writeHead(302,{'Location':destination+new URL(req.url,'http://local').search});
+    return res.end();
+  }
+
   // Always-fresh env file (see header comment)
   if (urlPath === '/shared/js/env.generated.js') {
     res.writeHead(200, { 'Content-Type': MIME['.js'], 'Cache-Control': 'no-store' });
     return res.end(buildEnvScript());
+  }
+
+  const localized = resolveLocaleRoute(req.url);
+  if (localized) {
+    res.writeHead(200, {'Content-Type':MIME['.html'],'Cache-Control':'no-store'});
+    return res.end(req.method === 'HEAD' ? '' : renderLocalePage(localized));
   }
 
   let file = path.join(ROOT, urlPath);

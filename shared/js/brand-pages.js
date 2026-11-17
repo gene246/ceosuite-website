@@ -5,32 +5,18 @@
   const pages = window.BRAND_PAGES || [];
   const site = root.dataset.site;
   if (site === 'ceosuite') {
-    // Language and region are separate: this site no longer offers region flags.
-    document.querySelectorAll('header .language-div button').forEach(button => {
-      if (button.querySelector('img')) button.remove();
-    });
-    document.getElementById('region-modal')?.remove();
-    // English only until translated local content is ready; remove legacy external links.
-    document.querySelectorAll('header .language-button').forEach(button => {
-      button.parentElement.querySelector('[x-show="isLangOpen"]')?.remove();
-      const label = document.createElement('span');
-      label.className = button.className;
-      label.textContent = 'EN';
-      label.setAttribute('aria-label', 'Language: English');
-      label.setAttribute('title', 'English');
-      button.replaceWith(label);
-    });
     import('./page-arrival.js');
     import('./service-design.js');
     import('./chat-preview.js');
   }
   import('./section-flow.js');
+  import('./regional-navigation.js');
   if (site === 'ceosuite') import('./photo-glass.js');
   else import('./office-caption-sizing.js');
   const base = new URL(root.dataset.siteRoot || './', location.href);
   let params = new URLSearchParams(location.search);
-  let page = location.pathname.split('/').pop();
-  const visit = url => window.BrandNavigation?.visit(url) || location.assign(url);
+  let page = (root.dataset.routePage || location.pathname).split('/').pop();
+  const visit = url => {const destination=window.SiteLocale?.resolve(url)||url;return window.BrandNavigation?.visit(destination)||location.assign(destination);};
   const local = path => new URL(path, base).href;
   // Country headings contain only states with available offices.
   if (site === 'ceosuite' || site === 'workwise') {
@@ -100,6 +86,27 @@
     }
   }
   function addBrandLink() {
+    if (site === 'ceosuite') {
+      const hero=document.querySelector('.concept-hero');
+      if (!hero) {
+        document.querySelectorAll('header .navbar-brand-switch').forEach(link=>link.remove());
+        return;
+      }
+      const source=hero.querySelector('[data-brand-destination="workwise"]');
+      if (!source) return;
+      document.querySelectorAll('header .navbar-brand-switch').forEach(link=>link.remove());
+      const logo=document.querySelector('header .desktop-menu .logo');
+      const mobile=document.querySelector('header .mobile-menu .primary-menu');
+      if (!logo) return;
+      const row=source.closest('.brand-switch-row');
+      source.className='navbar-brand-switch';
+      source.innerHTML='<span>Work Wise</span><span aria-hidden="true">↗</span>';
+      source.setAttribute('translate','no');
+      logo.append(source);
+      if (mobile) mobile.prepend(source.cloneNode(true));
+      row?.remove();
+      return;
+    }
     const actions = document.querySelector('.concept-hero .concept-actions');
     if (site === 'ceosuite' || !actions || actions.querySelector('.sister-brand')) return;
     const link = document.createElement('a');
@@ -467,7 +474,7 @@
   window.addEventListener('blur',releasePress);
 
   function mountContactDock() {
-    if(site!=='ceosuite')return;
+    if(site!=='ceosuite'||document.querySelector('.regional-contact-dock'))return;
     const source=document.querySelector('header a[href^="tel:"]');
     const whatsapp=document.querySelector('.workspace-whatsapp');
     if(!source||!whatsapp)return;
@@ -1205,13 +1212,15 @@
   function cityUrl(city, service) {
     const key = slugify(city);
     const captured = pages.find(item => item.city === key);
-    const url = new URL(captured ? captured.path : 'locations.html', base);
+    const url = root.dataset.locale
+      ? new URL((site==='workwise'?'/workwise':'')+'/'+root.dataset.locale+'/location-listing/',location.origin)
+      : new URL(captured ? captured.path : 'locations.html', base);
     if (key) url.searchParams.set('ceo_loc', key);
     if (service) url.searchParams.set('service', service);
     return url.href;
   }
   const requestedCity = params.get('city') || params.get('ceo_loc');
-  if (page === 'locations.html' && site === 'ceosuite' && pages.some(item => item.city && item.city === slugify(requestedCity))) {
+  if (!root.dataset.routePage && page === 'locations.html' && site === 'ceosuite' && pages.some(item => item.city && item.city === slugify(requestedCity))) {
     location.replace(cityUrl(requestedCity, params.get('service') || params.get('ceo_svc')));
     return;
   }
@@ -1272,7 +1281,7 @@
     if (!listing.querySelector('.directory-toolbar')) {
       const filters = listing.querySelector('.location-left-inner-container > .flex');
       filters.classList.add('directory-toolbar');
-      if (document.documentElement.dataset.page?.startsWith('location-listing/')) {
+      if (document.documentElement.dataset.page?.startsWith('location-listing/') || params.has('ceo_loc')) {
         filters.querySelectorAll('.custom-dropdown').forEach(dropdown => dropdown.remove());
       }
       listing.prepend(filters);
@@ -1366,7 +1375,7 @@
         card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focus();}});
         card.querySelector('a[href^="tel:"]')?.parentElement.classList.add('listing-phone');
       }
-      card.hidden = Boolean(pattern && office && !office.prices.some(price => pattern.test(price.service)));
+      card.hidden = Boolean((city && entry && slugify(entry.city)!==city) || (pattern && office && !office.prices.some(price => pattern.test(price.service))));
       if (!card.hidden) products.push(product);
     }
     const titleOrder = new Intl.Collator('en', {numeric:true, sensitivity:'base'});
@@ -1888,7 +1897,7 @@
   }
   window.addEventListener('brand:visit', event => {
     params = new URLSearchParams(location.search);
-    page = location.pathname.split('/').pop();
+    page = (root.dataset.routePage || location.pathname).split('/').pop();
     filterLocations();
     if (!event.detail.restoring) bookingSteps();
   });

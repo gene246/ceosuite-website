@@ -1,0 +1,59 @@
+# Work Wise message templates
+
+Edit the `.txt` files in this folder to change enquiry messages. No JavaScript wording changes are needed.
+
+1. Choose the purpose below.
+2. Edit its `-email.txt` or `-whatsapp.txt` file and save as UTF-8.
+3. Refresh the website. For the live site, publish the updated files through the normal deployment first.
+
+The website fetches these files on each page load with browser caching disabled. They are then reused for that page's messages. The static build copies this folder into `dist/workwise/document-template/`.
+
+## Files
+
+| Purpose used by the website | Email | WhatsApp |
+| --- | --- | --- |
+| general | [general-email.txt](general-email.txt) | [general-whatsapp.txt](general-whatsapp.txt) |
+| space | [space-email.txt](space-email.txt) | [space-whatsapp.txt](space-whatsapp.txt) |
+| location | [location-email.txt](location-email.txt) | [location-whatsapp.txt](location-whatsapp.txt) |
+| tour | [tour-email.txt](tour-email.txt) | [tour-whatsapp.txt](tour-whatsapp.txt) |
+| contact | [contact-email.txt](contact-email.txt) | [contact-whatsapp.txt](contact-whatsapp.txt) |
+| booking | [booking-email.txt](booking-email.txt) | [booking-whatsapp.txt](booking-whatsapp.txt) |
+| partner | [partner-email.txt](partner-email.txt) | [partner-whatsapp.txt](partner-whatsapp.txt) |
+
+## Writing paragraphs
+
+Email files start with `Subject: Your subject`, followed by a blank line and the message. WhatsApp files contain only the message.
+
+Use a blank line between paragraphs. Within a paragraph, each line is an optional sentence; the website joins these sentences with spaces. A sentence containing placeholders is omitted when all of those fields are empty. Keep independently optional fields in separate sentences to avoid unfinished phrases.
+
+For example:
+
+```text
+My name is {fullName}.
+I represent {company}.
+
+My preferred office is {location}.
+My preferred dates are {dates}.
+```
+
+If no company is supplied, the company sentence disappears. Keep the braces around field names; change the surrounding wording freely. Do not use `Name:`, `Email:`, or other field lists in the message body.
+
+## Supported fields
+
+| Fields | What they contain |
+| --- | --- |
+| `{fullName}`, `{company}`, `{job}` | Visitor name, company, and role. In career templates, job is the role being applied for. |
+| `{location}`, `{area}`, `{interests}` | Office, combined city/country, and selected workspace or service interests. |
+| `{people}`, `{duration}`, `{estimate}` | Attendee count, booking duration, and indicative price. Keep “subject to confirmation” beside estimates. |
+| `{dates}`, `{timeRange}`, `{timeZone}`, `{startDate}` | Selected dates, time or time range, office time zone, and proposed starting date. |
+| `{property}`, `{askingRent}` | Partnership details. |
+| `{email}`, `{phone}`, `{contact}` | Contact details, when provided by the form. |
+| `{message}`, `{remark}`, `{notes}` | Additional visitor text. |
+
+The subject can also use original fields such as `{service}`, `{space}`, and `{interest}`. Missing values are removed. The site retains the office time zone selected in the enquiry.
+
+WhatsApp inserts supplied values in bold. Email app links support plain text; the existing **Copy formatted email** action includes bold values for pasting into an email. HTML in a template is treated as text, not executable markup.
+
+Keep WhatsApp concise. Use email for a fuller explanation, requested information, and a professional closing. Do not remove booking details needed to understand the enquiry.
+
+Missing or malformed files stop the handoff and show a retry message; the site does not silently send an outdated template. To introduce a new purpose, its filename must also be mapped in `../data/contact-templates.js`.

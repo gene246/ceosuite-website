@@ -7,16 +7,9 @@ services:
     buildCommand: npm run build
     staticPublishPath: ./dist
     routes:
-      # Compatibility with the original English landing-page URLs.
       - type: redirect
-        source: /en-sg
-        destination: /ceosuite/
+        source: /ceosuite/
+        destination: /en-sg/
       - type: redirect
-        source: /en-sg/
-        destination: /ceosuite/
-      - type: redirect
-        source: /workwise/en-hk
-        destination: /workwise/
-      - type: redirect
-        source: /workwise/en-hk/
-        destination: /workwise/
+        source: /workwise/
+        destination: /workwise/zh-hk/

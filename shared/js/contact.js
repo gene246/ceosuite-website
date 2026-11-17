@@ -13,9 +13,9 @@
  *   (CEOSUITE_WHATSAPP_NUMBER / CEOSUITE_CONTACT_EMAIL and the WORKWISE_ pair)
  *
  * Where does the message text come from?
- *   `window.CONTACT_TEMPLATES` - defined per site in
- *   ceosuite/data/contact-templates.js and workwise/data/contact-templates.js.
- *   Edit those files to change the wording; no code changes needed.
+ *   ceosuite/document-template/*.txt and workwise/document-template/*.txt.
+ *   Each purpose has an email and WhatsApp file. data/contact-templates.js maps
+ *   existing template keys to filenames. Fresh wording is fetched on page load.
  *
  * ---------------------------------------------------------------------------
  * HOW TO USE IT IN HTML
@@ -38,15 +38,14 @@
  *      </form>
  *
  * ---------------------------------------------------------------------------
- * TEMPLATE SYNTAX  (see ceosuite/data/contact-templates.js)
+ * TEMPLATE SYNTAX (see each document-template/README.md)
  * ---------------------------------------------------------------------------
- *   subject: 'Enquiry: {interest}'
- *   body:    'Hello, I would like to enquire.\n\n{details}'
- *   - {details} creates paragraphs from the supplied enquiry fields.
- *   - WhatsApp values are bold; formatted email HTML is available for copying.
- *   - {name} is replaced by the form field / data-var-name value.
- *   - A line whose placeholders are ALL empty is dropped, so optional fields
- *     (e.g. company) never leave an ugly "from ." in the message.
+ *   Email starts with Subject: followed by a blank line and the message.
+ *   {name} is replaced by a form field / data-var-name value.
+ *   Lines with only empty placeholders are omitted. Single newlines join
+ *   sentences into paragraphs; blank lines separate paragraphs.
+ *   WhatsApp values are bold; formatted email HTML is available for copying.
+ *   Await Contact.ready or Contact.loadTemplate() before synchronous rendering.
  * ===========================================================================
  */
 (function () {
@@ -54,7 +53,49 @@
 
   var SITE = document.documentElement.getAttribute('data-site'); // 'ceosuite' | 'workwise'
   var ENV = ((window.__ENV__ || {})[SITE]) || {};
-  var TEMPLATES = window.CONTACT_TEMPLATES || {};
+  var TEMPLATE_FILES = window.CONTACT_TEMPLATE_FILES || {};
+  var TEMPLATE_BASE = window.CONTACT_TEMPLATE_BASE;
+  var TEMPLATES = {};
+  var pendingTemplates = new Map();
+
+  /** Fetch editable wording once per page; failed loads can be retried. */
+  function loadTemplate(templateKey, channel) {
+    const key = Object.hasOwn(TEMPLATE_FILES, templateKey) ? templateKey : 'general';
+    if (channel !== 'email' && channel !== 'whatsapp') return Promise.reject(new Error('Unknown contact channel'));
+    if (TEMPLATES[key]?.[channel]) return Promise.resolve(TEMPLATES[key][channel]);
+    const id = key + ':' + channel;
+    if (pendingTemplates.has(id)) return pendingTemplates.get(id);
+    const task = (async () => {
+      if (!TEMPLATE_BASE || !TEMPLATE_FILES[key]) throw new Error('Missing template configuration');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch(new URL(TEMPLATE_FILES[key] + '-' + channel + '.txt', TEMPLATE_BASE), {
+          cache: 'no-store', signal: controller.signal
+        });
+        if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw new Error('Template unavailable');
+        const text = (await response.text()).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
+        if (!text) throw new Error('Empty template');
+        let entry = {body:text};
+        if (channel === 'email') {
+          const match = text.match(/^Subject:[ \t]*([^\n]+)\n\s*\n([\s\S]+)$/);
+          if (!match) throw new Error('Email template needs a Subject line and message');
+          entry = {subject:match[1].trim(),body:match[2].trim()};
+        }
+        (TEMPLATES[key] ||= {})[channel] = entry;
+        return entry;
+      } finally {
+        clearTimeout(timeout);
+      }
+    })();
+    pendingTemplates.set(id, task);
+    task.finally(() => pendingTemplates.delete(id)).catch(() => {});
+    return task;
+  }
+  // Preload both channels so normal handoffs stay within the user's click.
+  var ready = Promise.allSettled(Object.keys(TEMPLATE_FILES).flatMap(key =>
+    ['email','whatsapp'].map(channel => loadTemplate(key,channel))
+  ));
 
   /* ---------- 1. Message building ---------------------------------------- */
 
@@ -72,10 +113,11 @@
 
   /** Fill a multi-line template; drops lines whose placeholders are all empty. */
   function fillMultiline(str, vars) {
-    return String(str).split('\n').map(function (line) { return fill(line, vars); })
-      .filter(function (r) { return !r.allEmpty; })
-      .map(function (r) { return r.text; })
-      .join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    return String(str).split(/\n\s*\n/).map(function (paragraph) {
+      return paragraph.split('\n').map(function (line) { return fill(line, vars); })
+        .filter(function (r) { return !r.allEmpty; })
+        .map(function (r) { return r.text; }).join(' ').trim();
+    }).filter(Boolean).join('\n\n');
   }
 
   /** Public: build {subject, body} for a template key + values. */
@@ -83,47 +125,23 @@
     return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  function enquiryDetails(vars) {
-    const paragraphs = [], identity = [], preferences = [], schedule = [], contact = [];
-    if (vars.fullName) identity.push('My name is ' + vars.fullName + (vars.company ? ', and I represent ' + vars.company : '') + '.');
-    else if (vars.company) identity.push('I represent ' + vars.company + '.');
-    if (vars.job) identity.push('My position is ' + vars.job + '.');
-    const area = [...new Set([vars.cityChoice, vars.country].filter(Boolean))].join(', ');
-    if (vars.location) preferences.push('My preferred office is ' + vars.location + (area ? ' in ' + area : '') + '.');
-    else if (area) preferences.push('I am interested in options in ' + area + '.');
-    const interests = [...new Set([vars.interest, vars.service, vars.space].filter(Boolean))];
-    if (interests.length) preferences.push('I am interested in ' + interests.join(', ') + '.');
-    if (vars.people) preferences.push('The space would accommodate ' + vars.people + ' people.');
-    if (vars.duration) preferences.push('My preferred booking duration is ' + vars.duration + '.');
-    if (vars.property) preferences.push('I would like to discuss a partnership for ' + vars.property + '.');
-    if (vars.askingRent) preferences.push('The asking rent is ' + vars.askingRent + '.');
-    const dates = vars.dates || vars.date, time = vars.timeRange || vars.time;
-    if (dates) schedule.push('My preferred ' + (vars.dates ? 'dates are ' : 'date is ') + dates + (time ? ', at ' + time : '') + '.');
-    else if (time) schedule.push('My preferred time is ' + time + '.');
-    if (vars.startDate) schedule.push('I would like to start on ' + vars.startDate + '.');
-    if (vars.timeZone) schedule.push('These times are in ' + vars.timeZone + '.');
-    if (vars.estimate) schedule.push('The estimated total is ' + vars.estimate + ', subject to confirmation.');
-    if (vars.email || vars.phone) contact.push('You can reach me ' + [vars.email && 'by email at ' + vars.email, vars.phone && 'by phone on ' + vars.phone].filter(Boolean).join(' or ') + '.');
-    if (vars.contact) contact.push('My preferred contact details are ' + vars.contact + '.');
-    const introduction = [...identity, ...preferences, ...schedule];
-    if (introduction.length) paragraphs.push(introduction.join(' '));
-    for (const key of ['message','remark','notes']) if (vars[key]) paragraphs.push(vars[key]);
-    if (contact.length) paragraphs.push(contact.join(' '));
-    return paragraphs.join('\n\n');
-  }
 
   function buildMessage(templateKey, vars, channel = 'email') {
-    vars = { ...(vars || {}) };
-    vars.fullName = vars.name || [vars.firstName, vars.lastName].filter(Boolean).join(' ');
-    var entry = TEMPLATES[templateKey] || TEMPLATES.general || { subject: 'Enquiry', body: 'Hello, I would like to know more.' };
-    var tpl = entry[channel] || entry;
+    vars = Object.fromEntries(Object.entries(vars || {}).map(([key,value]) => [key,value == null ? '' : String(value).trim()]));
+    vars.fullName = vars.name || vars.fullName || [vars.firstName, vars.lastName].filter(Boolean).join(' ');
+    vars.area = [...new Set([vars.cityChoice,vars.country].filter(Boolean))].join(', ');
+    vars.interests = [...new Set([vars.interest,vars.service,vars.space].filter(Boolean))].join(', ');
+    vars.dates = vars.dates || vars.date;
+    vars.timeRange = vars.timeRange || vars.time;
+    const key = Object.hasOwn(TEMPLATE_FILES, templateKey) ? templateKey : 'general';
+    var tpl = TEMPLATES[key]?.[channel];
+    if (!tpl) throw new Error('Message template is not loaded');
     function render(format) {
       const values = {};
       for (const [key, value] of Object.entries(vars)) {
         const text = value == null ? '' : String(value).trim();
         values[key] = !text ? '' : format === 'html' ? '<strong>' + escapeHtml(text) + '</strong>' : format === 'whatsapp' ? '*' + text + '*' : text;
       }
-      values.details = enquiryDetails(values);
       const body = fillMultiline(format === 'html' ? escapeHtml(tpl.body || '') : tpl.body || '', values);
       return format === 'html' ? body.split('\n\n').map(p => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('') : body;
     }
@@ -136,6 +154,7 @@
 
   async function copyEmail(templateKey, vars) {
     try {
+      await loadTemplate(templateKey, 'email');
       const msg = buildMessage(templateKey, vars, 'email');
       await navigator.clipboard.write([new ClipboardItem({
         'text/html': new Blob([msg.html], {type:'text/html'}),
@@ -194,13 +213,35 @@
     console.warn('[contact] ' + key + ' is empty in .env');
   }
 
-  /** Open the channel. Returns false if .env is not filled in. */
-  function send(channel, templateKey, vars) {
+  /** Load the template and open a draft; never send a message automatically. */
+  async function send(channel, templateKey, vars) {
     if (!isConfigured(channel)) { notConfigured(channel); return false; }
-    var url = urlFor(channel, templateKey, vars);
-    if (channel === 'whatsapp') window.open(url, '_blank', 'noopener');
-    else window.location.href = url;
-    return true;
+    const key = Object.hasOwn(TEMPLATE_FILES, templateKey) ? templateKey : 'general';
+    let draftWindow = null;
+    const needsLoad = !TEMPLATES[key]?.[channel];
+    if (needsLoad && channel === 'whatsapp') {
+      // Reserve a tab during the click so a slow fetch does not trigger popup blocking.
+      draftWindow = window.open('about:blank', '_blank');
+      if (draftWindow) draftWindow.opener = null;
+    }
+    try {
+      if (needsLoad) await loadTemplate(key, channel);
+      const url = urlFor(channel, key, vars);
+      if (channel === 'whatsapp') {
+        if (needsLoad) {
+          if (!draftWindow || draftWindow.closed) {
+            toast('Your message is ready. Please select WhatsApp again to open it.');
+            return false;
+          }
+          draftWindow.location.href = url;
+        } else window.open(url, '_blank', 'noopener');
+      } else window.location.href = url;
+      return true;
+    } catch (_) {
+      draftWindow?.close();
+      toast('Your message could not be loaded. Please try again.');
+      return false;
+    }
   }
 
   /* ---------- 4. DOM wiring ---------------------------------------------- */
@@ -233,18 +274,28 @@
 
   /** Standalone links/buttons:  <a data-contact="whatsapp" data-template="tour"> */
   function wireLink(el) {
-    if (el.__wired) return; el.__wired = true; // safe to call Contact.init() again after rendering new HTML
+    if (el.__wired) return; el.__wired = true;
     var channel = el.getAttribute('data-contact');
     var tpl = el.getAttribute('data-template') || 'general';
     if (el.hasAttribute('data-source-contact') && !isConfigured(channel)) return;
-    // Real href so right-click / copy-link / open-in-new-tab work too.
-    if (isConfigured(channel) && el.tagName === 'A') {
-      el.href = urlFor(channel, tpl, varsFromDataset(el));
-      if (channel === 'whatsapp') { el.target = '_blank'; el.rel = 'noopener'; }
+    let loaded = false;
+    if (isConfigured(channel)) {
+      el.setAttribute('aria-busy','true');
+      if (el.tagName === 'A') el.removeAttribute('href');
+      loadTemplate(tpl,channel).then(() => {
+        loaded = true;
+        if (el.tagName === 'A') {
+          el.href = urlFor(channel,tpl,varsFromDataset(el));
+          if (channel === 'whatsapp') {el.target='_blank';el.rel='noopener';}
+        }
+      }).catch(() => {}).finally(() => el.removeAttribute('aria-busy'));
     }
     el.addEventListener('click', function (e) {
-      if (!isConfigured(channel)) { e.preventDefault(); notConfigured(channel); }
-      else if (el.tagName !== 'A') { e.preventDefault(); send(channel, tpl, varsFromDataset(el)); }
+      if (!isConfigured(channel)) {e.preventDefault();notConfigured(channel);}
+      else if (el.tagName !== 'A' || !loaded) {
+        e.preventDefault();
+        send(channel,tpl,varsFromDataset(el));
+      } else el.href = urlFor(channel,tpl,varsFromDataset(el));
     });
   }
 
@@ -254,9 +305,9 @@
     var tpl = form.getAttribute('data-template') || 'general';
     var fallback = form.getAttribute('data-default-channel') || 'whatsapp';
 
-    function submitVia(channel) {
+    async function submitVia(channel) {
       if (!form.reportValidity()) return; // native browser validation (required, type=email...)
-      if (send(channel, tpl, varsFromForm(form))) {
+      if (await send(channel, tpl, varsFromForm(form))) {
         toast(channel === 'whatsapp' ? 'Opening WhatsApp with your message…' : 'Opening your email app…');
       }
     }
@@ -272,7 +323,7 @@
   }
 
   // Public API (handy from the console or other scripts, e.g. Contact.send('whatsapp','general',{}))
-  window.Contact = { buildMessage: buildMessage, copyEmail: copyEmail, urlFor: urlFor, send: send, isConfigured: isConfigured, toast: toast, init: init };
+  window.Contact = { ready: ready, loadTemplate: loadTemplate, buildMessage: buildMessage, copyEmail: copyEmail, urlFor: urlFor, send: send, isConfigured: isConfigured, toast: toast, init: init };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

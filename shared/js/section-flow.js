@@ -27,7 +27,10 @@ function mount(){
     section.querySelector(':scope > .section-seam')?.remove();
     const style=getComputedStyle(section),colour=style.backgroundColor;
     const solid=colour!=='rgba(0, 0, 0, 0)'&&colour!=='transparent';
-    if(previous&&solid&&previous!==colour&&parseFloat(style.paddingTop)>=32&&style.backgroundImage==='none'){
+    // The statistics backdrop must meet the hero directly. A flat seam here
+    // covers the ambient background and creates a mismatched horizontal strip.
+    const heroStats=section.matches('.concept-hero + .ceo-trust-by-counter');
+    if(!heroStats&&previous&&solid&&previous!==colour&&parseFloat(style.paddingTop)>=32&&style.backgroundImage==='none'){
       if(style.position==='static')section.classList.add('section-flow-surface');
       const seam=document.createElement('span');seam.className='section-seam';seam.setAttribute('aria-hidden','true');
       seam.style.setProperty('--seam-from',previous);seam.style.setProperty('--seam-to',colour);
