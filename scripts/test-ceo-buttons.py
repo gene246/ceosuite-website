@@ -8,7 +8,10 @@ from playwright.sync_api import sync_playwright, expect, TimeoutError as Playwri
 
 BASE = os.environ.get('TEST_BASE_URL', 'http://127.0.0.1:8080').rstrip('/')
 ROUTES = ('index.html', 'office-services.html', 'conference-facilities.html',
-          'our-brands.html', 'frequently-asked-questions.html', 'location/centennial-tower.html')
+          'serviced-office.html', 'co-working.html', 'virtual-offices.html', 'services.html',
+          'about-us.html', 'our-brands.html', 'frequently-asked-questions.html',
+          'blog.html', 'news.html', 'careers.html', 'partner-page.html', 'contact-us.html',
+          'compare-plans.html', 'locations.html', 'location/centennial-tower.html')
 
 def visit(page, route):
     page.goto(f'{BASE}/{route}', wait_until='domcontentloaded')
@@ -23,7 +26,7 @@ def visit(page, route):
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for width in (320, 768, 1440):
+    for width in (() if os.environ.get('TEST_INTERACTIONS_ONLY') else (320, 768, 1440)):
         page = browser.new_page(viewport={'width':width, 'height':950}, reduced_motion='reduce')
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -39,6 +42,17 @@ with sync_playwright() as p:
               return bad?[e.textContent.trim()]:[];
             })''')
             assert not problems, (width, route, problems)
+            controls = page.locator('.swiper-button-prev,.swiper-button-next,.arc-controls button,.squeeze-nav button,.stagger-controls button,.orbit-controls button,.listing-photo-controls button')
+            assert controls.evaluate_all("""es=>es.every(e=>e.classList.contains('ceo-carousel-control'))"""), (width, route, 'unenhanced control')
+            spotlights = page.locator('[data-premium-spotlight]')
+            assert spotlights.evaluate_all("""es=>es.every(e=>
+              !e.closest('.swiper,.swiper-slide,[aria-roledescription="carousel"],.office-arc,.stagger-stories,.orbit-gallery') &&
+              e.querySelectorAll(':scope > .premium-spotlight').length===1
+            )"""), (width, route, 'spotlight in carousel or duplicate')
+            assert page.locator('.ceo-button--flow').evaluate_all("""es=>es.every(e=>
+              e.querySelectorAll(':scope > .ceo-button__flow-arrow').length===2 &&
+              getComputedStyle(e,'::before').display!=='none'
+            )"""), (width, route, 'missing flow layers')
             assert not page.evaluate("performance.getEntriesByType('resource').some(e=>/reference-glass|liquid-metal-button|liquid-reference-button/.test(e.name))")
         assert not errors, errors
         print('PASS responsive solid buttons', width, flush=True)
@@ -48,34 +62,62 @@ with sync_playwright() as p:
     visit(page, 'ceosuite/index.html')
     expect(page.locator('.atlas-back')).not_to_be_visible()
     # Use a stationary action, independent of the homepage card entrance motion.
-    visit(page, 'ceosuite/services.html')
-    action = page.locator('.service-hero-explore').first
+    visit(page, 'ceosuite/index.html')
+    action = page.locator('.flow-wise-link').first
     action.scroll_into_view_if_needed()
     page.mouse.move(0, 0)
     page.wait_for_timeout(800)
     before = action.bounding_box()
     action.hover()
-    # Sample a rendered intermediate frame rather than assuming the browser
-    # has painted within 100ms while other page animations are initializing.
-    page.wait_for_function("""()=>{
-      const clip=getComputedStyle(document.querySelector('.service-hero-explore'),'::before').clipPath;
-      const radius=Number(clip.match(/circle\\(([\\d.]+)/)?.[1]);
-      return radius>0 && radius<150;
-    }""", timeout=2000)
-    page.wait_for_timeout(500)
+    # Verify the rendered end state and motion settings without racing one frame.
+    page.wait_for_timeout(750)
+    assert action.evaluate("e=>getComputedStyle(e,'::before').transitionDuration") != '0s'
     assert action.evaluate("e=>getComputedStyle(e,'::before').clipPath") == 'circle(150% at 50% 50%)'
-    assert action.evaluate('e=>getComputedStyle(e).color') == 'rgb(255, 252, 247)'
+    assert action.evaluate('e=>getComputedStyle(e).color') == 'rgb(255, 255, 255)'
     after = action.bounding_box()
-    assert all(abs(before[k]-after[k]) < 1 for k in ('width','height')), (before, after)
+    assert 1.015 < after['width'] / before['width'] < 1.04, (before, after)
     page.mouse.move(0, 0)
-    page.wait_for_function("getComputedStyle(document.querySelector('.service-hero-explore'),'::before').clipPath === 'circle(0% at 50% 50%)'", timeout=2000)
+    page.wait_for_function("getComputedStyle(document.querySelector('.flow-wise-link'),'::before').clipPath === 'circle(0% at 50% 50%)'", timeout=2000)
     assert action.evaluate("e=>getComputedStyle(e,'::before').clipPath") == 'circle(0% at 50% 50%)'
     page.emulate_media(reduced_motion='reduce')
     assert action.evaluate("e=>getComputedStyle(e,'::before').transitionDuration") == '0s'
     primary = page.locator('main .ceo-button[data-ceo-button="primary"]').first
+    page.keyboard.press('Tab')
     primary.focus()
     assert primary.evaluate('e=>getComputedStyle(e).outlineStyle') == 'solid'
     assert primary.get_attribute('href')
+
+    visit(page, 'ceosuite/index.html')
+    page.emulate_media(reduced_motion='no-preference')
+    for selector in ('.squeeze-nav', '.orbit-controls', '.stagger-controls'):
+        controls = page.locator(selector)
+        count_before = controls.inner_text()
+        next_button = controls.locator('button').last
+        next_button.click()
+        page.wait_for_timeout(700)
+        assert controls.inner_text() != count_before, selector
+        assert next_button.evaluate('e=>getComputedStyle(e).backgroundColor') == 'rgb(84, 32, 42)'
+        page.keyboard.press('Tab')
+        next_button.focus()
+        assert next_button.evaluate('e=>getComputedStyle(e).outlineStyle') == 'solid'
+        box = next_button.bounding_box()
+        page.mouse.move(box['x'] + box['width']/2, box['y'] + box['height']/2)
+        page.mouse.down()
+        page.wait_for_timeout(350)
+        assert float(next_button.evaluate('e=>getComputedStyle(e).scale')) < 1
+        page.mouse.up()
+
+    visit(page, 'ceosuite/conference-facilities.html')
+    card = page.locator('.ceo-choose-perfect-meeting-plan [data-premium-spotlight]').first
+    card.hover(position={'x':110,'y':140})
+    page.wait_for_timeout(400)
+    assert card.evaluate("e=>getComputedStyle(e).borderTopColor") == 'rgb(119, 43, 53)'
+    assert card.evaluate("e=>getComputedStyle(e).overflow") == 'hidden'
+    assert card.locator(':scope > .premium-spotlight').evaluate("e=>getComputedStyle(e).opacity") == '1'
+    assert card.evaluate("e=>e.style.getPropertyValue('--spotlight-x')") != ''
+    page.emulate_media(reduced_motion='reduce')
+    assert card.locator(':scope > .premium-spotlight').evaluate("e=>getComputedStyle(e).transitionDuration") == '0s'
+    page.emulate_media(reduced_motion='no-preference')
 
     visit(page, 'ceosuite/frequently-asked-questions.html')
     tab = page.locator('.faq-tab').nth(1)

@@ -1,13 +1,13 @@
 /* CEO SUITE: motion follows the action rather than repeating one effect.
    Primary fills start at pointer entry; secondary, icon and tab controls stay quiet. */
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button {
-  --button-bg:var(--ceo-yellow,#f3cf40);
-  --button-ink:#242424;
-  --button-reveal:var(--ceo-yellow-hover,#e4bd25);
-  --button-hover-ink:#242424;
+  --button-bg:#772b35;
+  --button-ink:#fff;
+  --button-reveal:#54202a;
+  --button-hover-ink:#fff;
   --button-hover-bg:var(--button-bg);
   --button-scale:1.025;
-  --button-icon:brightness(0);
+  --button-icon:brightness(0) invert(1);
   position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
   gap:10px;min-height:46px;max-width:100%;padding:12px 22px;
   border:1px solid transparent!important;border-radius:12px!important;
@@ -38,8 +38,8 @@ html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat)
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="secondary"],
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="tab"],
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"] {
-  --button-bg:#fff;--button-ink:#242424;--button-reveal:var(--ceo-yellow,#f3cf40);--button-icon:brightness(0);
-  --button-hover-ink:#242424;--button-hover-bg:var(--ceo-accent-tint,#fff8d9);--button-scale:1.015;
+  --button-bg:#fff;--button-ink:#772b35;--button-reveal:#772b35;--button-icon:brightness(0);
+  --button-hover-ink:#772b35;--button-hover-bg:#f0e5df;--button-scale:1.015;
   border-color:#dedede!important;
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"] {
@@ -47,12 +47,12 @@ html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat)
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="tab"] {min-height:44px;padding:10px 18px}
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button:is(.active,[aria-selected="true"],[aria-current="page"]) {
-  --button-bg:var(--ceo-yellow,#f3cf40);--button-ink:#242424;--button-reveal:var(--ceo-yellow-hover,#e4bd25);--button-icon:brightness(0);
-  --button-hover-bg:var(--ceo-yellow-hover,#e4bd25);--button-hover-ink:#242424;
+  --button-bg:#772b35;--button-ink:#fff;--button-reveal:#54202a;--button-icon:brightness(0) invert(1);
+  --button-hover-bg:#54202a;--button-hover-ink:#fff;
 }
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button .ceo-button__arrow {display:inline-block;flex-shrink:0;transition:translate 280ms cubic-bezier(.2,.65,.3,1)}
 /* Reserve the expanding fill for primary actions. */
-html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button:not([data-ceo-button="primary"])::before {display:none!important}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button:not([data-ceo-button="primary"]):not(.ceo-button--flow)::before {display:none!important}
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="tab"] {--button-scale:1;box-shadow:none!important}
 html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button[data-ceo-button="icon"] {--button-scale:1.06}
 html[data-site="ceosuite"][data-theme] main .workspace-learn.ceo-button {--button-scale:1}
@@ -83,6 +83,57 @@ html[data-site="ceosuite"][data-theme] main .workspace-learn.ceo-button {display
 html[data-site="ceosuite"][data-theme] main .squeeze-caption .ceo-button {padding:10px 16px;min-height:44px;font-size:13px}
 html[data-site="ceosuite"][data-theme] main .service-glass-card .ceo-button {align-self:flex-start;width:auto;margin-top:0;white-space:normal}
 html[data-site="ceosuite"][data-theme] main .ceo-service-enquiry-list .ceo-button {display:flex;min-height:48px}
+/* Flow Button: exchanged arrows, a centred circular fill and restrained growth. */
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow {
+  --button-scale:1.025;--button-hover-ink:#fff;--button-hover-bg:var(--button-bg);
+  padding:13px 48px!important;border-radius:100px!important;
+  border-color:#772b3580!important;
+  transition:color .4s,border-radius .6s cubic-bezier(.23,1,.32,1),border-color .4s,scale .4s,box-shadow .4s;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow::before {
+  display:block!important;clip-path:circle(0% at 50% 50%);
+  transition:clip-path .6s cubic-bezier(.19,1,.22,1);
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow .ceo-button__label {
+  translate:-8px 0;transition:translate .6s cubic-bezier(.23,1,.32,1);
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button .ceo-button__flow-arrow {
+  position:absolute;top:50%;width:18px;height:18px;z-index:2;display:block;
+  margin-top:-9px;transition:translate .6s cubic-bezier(.34,1.56,.64,1),opacity .3s;
+}
+.ceo-button__flow-arrow svg {display:block;width:100%;height:100%}
+.ceo-button__flow-arrow--in {left:18px;translate:-48px 0;opacity:0}
+.ceo-button__flow-arrow--out {right:18px;translate:0 0;opacity:1}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow:focus-visible {
+  border-radius:12px!important;color:#fff!important;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:focus-visible::before {clip-path:circle(150% at 50% 50%)}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:focus-visible .ceo-button__label {translate:8px 0}
+html[data-site="ceosuite"][data-theme] .ceo-button--flow:focus-visible .ceo-button__flow-arrow--in {translate:0 0;opacity:1}
+html[data-site="ceosuite"][data-theme] .ceo-button--flow:focus-visible .ceo-button__flow-arrow--out {translate:48px 0;opacity:0}
+/* All carousel families share a solid, high-contrast burgundy control. */
+html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-button.ceo-carousel-control {
+  --button-bg:#772b35;--button-ink:#fff;--button-hover-bg:#54202a;--button-hover-ink:#fff;--button-scale:1.045;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-height:none!important;
+  padding:0!important;border:1px solid #772b35!important;flex:0 0 44px;
+  background:#772b35!important;color:#fff!important;
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control .ceo-button__label {font:400 22px/1 var(--ui);color:inherit!important}
+html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control:is(:disabled,[aria-disabled="true"],.swiper-button-disabled) {opacity:.4;pointer-events:none}
+html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control.swiper-button-lock {display:none!important}
+@media(hover:hover) and (pointer:fine) {
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-radius:12px!important;border-color:transparent!important;color:#fff!important;scale:1.025;translate:none!important;
+  }
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:hover::before {clip-path:circle(150% at 50% 50%)}
+  html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button--flow:hover .ceo-button__label {translate:8px 0}
+  html[data-site="ceosuite"][data-theme] .ceo-button--flow:hover .ceo-button__flow-arrow--in {translate:0 0;opacity:1}
+  html[data-site="ceosuite"][data-theme] .ceo-button--flow:hover .ceo-button__flow-arrow--out {translate:48px 0;opacity:0}
+  html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control:hover .ceo-button__label {translate:2px 0}
+  html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control.ceo-button--previous:hover .ceo-button__label {translate:-2px 0}
+}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow:active:not(:disabled),
+html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-button.ceo-carousel-control:active:not(:disabled) {scale:.97}
 @media(prefers-reduced-motion:reduce) {
   html[data-site="ceosuite"] .ceo-button,
   html[data-site="ceosuite"] .ceo-button::before,
