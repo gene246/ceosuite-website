@@ -298,25 +298,37 @@ html[data-site="ceosuite"] #guided-enquiry .ef-country-group .ef-choices {margin
 @media(max-width:600px){html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {grid-template-columns:1fr;gap:24px}}
 
 /* A real fill layer avoids competing theme pseudo-elements hiding the reveal. */
-html[data-site="ceosuite"] #guided-enquiry {overflow-x:clip}
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button {isolation:isolate;position:relative;overflow:hidden;background:#f6f1e9!important;color:#772b35!important;transform:none;scale:1;transition:scale .28s cubic-bezier(.22,1,.36,1),border-color .25s}
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button::before {display:none!important}
-html[data-site="ceosuite"] #guided-enquiry .ef-motion-button>.ef-motion-fill {position:absolute;inset:0;z-index:0;pointer-events:none;background:#772b35;border-radius:inherit;clip-path:circle(0% at var(--ef-fill-x,50%) var(--ef-fill-y,50%));transition:clip-path .42s cubic-bezier(.22,1,.36,1)}
-html[data-site="ceosuite"] #guided-enquiry .ef-motion-button>:not(.ef-motion-fill) {position:relative;z-index:1;color:inherit;transition:color .24s ease,scale .3s ease,opacity .24s ease;transform-origin:left center}
-html[data-site="ceosuite"] #guided-enquiry .ef-motion-button.ef-purpose>b {position:absolute}
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button[aria-pressed="true"] {background:#772b35!important;color:white!important}
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-motion-button:focus-visible:not(:disabled) {color:white!important}
-html[data-site="ceosuite"] #guided-enquiry .ef-motion-button:focus-visible>.ef-motion-fill {clip-path:circle(150% at 50% 50%)}
+html[data-site] #guided-enquiry {--ef-button-surface:#f6f1e9;--ef-button-accent:#772b35;overflow-x:clip}
+html[data-site="workwise"] #guided-enquiry {--ef-button-surface:#f0f1f8;--ef-button-accent:#29246a}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow button.ef-motion-button {isolation:isolate;position:relative;overflow:hidden;background:var(--ef-button-surface)!important;color:var(--ef-button-accent)!important;transform:none;scale:1;transition:scale .28s cubic-bezier(.22,1,.36,1),border-color .25s}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow button.ef-motion-button::before {display:none!important}
+html[data-site] #guided-enquiry .ef-motion-button>.ef-motion-fill {position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--ef-button-accent);border-radius:inherit;clip-path:circle(0% at var(--ef-fill-x,50%) var(--ef-fill-y,50%));transition:clip-path .42s cubic-bezier(.22,1,.36,1)}
+html[data-site] #guided-enquiry .ef-motion-button>:not(.ef-motion-fill) {position:relative;z-index:1;color:inherit;transition:color .24s ease,scale .3s ease,opacity .24s ease;transform-origin:left center}
+html[data-site] #guided-enquiry .ef-motion-button.ef-purpose>b {position:absolute}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow button.ef-motion-button[aria-pressed="true"] {background:var(--ef-button-accent)!important;color:white!important}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-motion-button:focus-visible:not(:disabled) {color:white!important}
+html[data-site] #guided-enquiry .ef-motion-button:focus-visible>.ef-motion-fill {clip-path:circle(150% at 50% 50%)}
 @media(hover:hover){
- html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-motion-button:hover:not(:disabled) {scale:1.015;color:white!important;transform:none}
- html[data-site="ceosuite"] #guided-enquiry .ef-motion-button:hover:not(:disabled)>.ef-motion-fill {clip-path:circle(150% at var(--ef-fill-x,50%) var(--ef-fill-y,50%))}
- html[data-site="ceosuite"] #guided-enquiry .ef-motion-button:hover:not(:disabled)>:not(.ef-motion-fill) {scale:1.02;animation:ef-label-fade .3s ease both}
+ html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-motion-button:hover:not(:disabled) {scale:1.015;color:white!important;transform:none}
+ html[data-site] #guided-enquiry .ef-motion-button:hover:not(:disabled)>.ef-motion-fill {clip-path:circle(150% at var(--ef-fill-x,50%) var(--ef-fill-y,50%))}
+ html[data-site] #guided-enquiry .ef-motion-button:hover:not(:disabled)>:not(.ef-motion-fill) {scale:1.02;animation:ef-label-fade .3s ease both}
 }
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button:active:not(:disabled) {scale:.975;transform:none}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow button.ef-motion-button:active:not(:disabled) {scale:.975;transform:none}
 @keyframes ef-label-fade {0%{opacity:1}40%{opacity:.55}100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){html[data-site="ceosuite"] #guided-enquiry .ef-motion-button,html[data-site="ceosuite"] #guided-enquiry .ef-motion-button>* {transition:none!important;animation:none!important;scale:1!important}}
+@media(prefers-reduced-motion:reduce){html[data-site] #guided-enquiry .ef-motion-button,html[data-site] #guided-enquiry .ef-motion-button>* {transition:none!important;animation:none!important;scale:1!important}}
 
 /* Calendar20: centered calendar with a time-preset rail, stacked on phones. */
+html[data-site] #guided-enquiry .ef-review :is(th,td) {font-size:1rem;line-height:1.5;vertical-align:middle}
+html[data-site] #guided-enquiry .ef-review th {font-weight:700;color:var(--ef-button-accent)}
+html[data-site] #guided-enquiry.enquiry-flow .ef-review button {min-height:40px;padding:8px 14px;border:1px solid var(--ef-button-accent);border-radius:10px;text-decoration:none}
+@media(max-width:480px){
+ html[data-site] #guided-enquiry .ef-review,html[data-site] #guided-enquiry .ef-review tbody {display:block}
+ html[data-site] #guided-enquiry .ef-review tr {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:14px 0}
+ html[data-site] #guided-enquiry .ef-review :is(th,td) {display:block;width:auto;padding:0;text-align:left;overflow-wrap:anywhere}
+ html[data-site] #guided-enquiry .ef-review th {grid-column:1;grid-row:1;margin-bottom:4px}
+ html[data-site] #guided-enquiry .ef-review td:not(.ef-review-action) {grid-column:1;grid-row:2}
+ html[data-site] #guided-enquiry .ef-review .ef-review-action {grid-column:2;grid-row:1 / 3;align-self:center}
+}
 html[data-site] #guided-enquiry.enquiry-flow .ef-layout-schedule {display:grid;grid-template-columns:minmax(0,1fr);max-width:680px;width:100%;margin-inline:auto;gap:24px}
 html[data-site] #guided-enquiry .ef-schedule-card {--schedule-accent:#772b35;--schedule-soft:#f6f1e9;display:grid;grid-template-columns:minmax(0,1fr) 184px;width:100%;max-width:680px;margin-inline:auto;border:1px solid #e1dcd5;border-radius:20px;background:#fff;box-shadow:0 8px 28px #28231f08;overflow:hidden;font:400 14px/1.4 var(--ui,sans-serif);color:#28231f}
 html[data-site="workwise"] #guided-enquiry .ef-schedule-card {--schedule-accent:#29246a;--schedule-soft:#f0f1f8;border-color:#dedfea}

@@ -157,7 +157,7 @@ function mount() {
       const grid=node('div',groupHost,'','ef-choices');grid.setAttribute('role','group');grid.setAttribute('aria-label',group.country||f.label);
       for(const item of group.options) {
         const b=button(grid,item.label,()=>choose(f,item.value),'ef-choice');b.dataset.value=item.value;
-        if(wise||steps()[index].fields.length!==1)b.setAttribute('aria-pressed',String(val()[f.name]===item.value));b.disabled=!!item.disabled;
+        if(steps()[index].fields.length!==1)b.setAttribute('aria-pressed',String(val()[f.name]===item.value));b.disabled=!!item.disabled;
       }
     }
   }
@@ -344,7 +344,7 @@ function mount() {
       const replacement=[...host.querySelectorAll('button,summary')].find(e=>activeLabel?e.getAttribute('aria-label')===activeLabel:e.textContent===activeText);
       replacement?.focus({preventScroll:true});
     }
-    if(!wise)host.querySelectorAll('button:not(.ef-motion-button)').forEach(b=>{
+    host.querySelectorAll('button:not(.ef-motion-button)').forEach(b=>{
       if(b.closest('.ef-departing'))return;
       b.classList.add('ef-motion-button');
       if(!b.classList.contains('ef-purpose')){const label=node('span',null,'','ef-motion-label');label.append(...b.childNodes);b.append(label);}

@@ -7,7 +7,9 @@ with sync_playwright() as p:
  for brand in ['ceosuite','workwise']:
   for width in [1440,1024,768,390,320]:
    q=b.new_page(viewport={'width':width,'height':900});errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
+   q.route('https://**/*',lambda route:route.abort())
    q.goto('http://127.0.0.1:8080/'+brand+'/');q.wait_for_timeout(2200)
+   q.keyboard.press('Escape')
    assert q.locator('header.workspace-header .glass-button,header.workspace-header .nav-glass-lens').count()==0
    items=q.locator('.desktop-menu .animated-dropdown')
    if width>=(1280 if brand=='ceosuite' else 1024) and q.locator('.desktop-menu').is_visible():

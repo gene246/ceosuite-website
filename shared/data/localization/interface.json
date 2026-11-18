@@ -232,7 +232,9 @@
     "Start Time": "開始時間",
     "End Time": "結束時間",
     "Previous Month": "上一個月",
-    "Next Month": "下一個月"
+    "Next Month": "下一個月",
+    "State": "城市",
+    "Tour Time (Hong Kong)": "參觀時間（香港）"
   },
   "zh-Hans": {
     "Make yourself at work.": "自在工作，从这里开始。",
@@ -465,7 +467,9 @@
     "Start Time": "开始时间",
     "End Time": "结束时间",
     "Previous Month": "上个月",
-    "Next Month": "下个月"
+    "Next Month": "下个月",
+    "State": "城市",
+    "Tour Time (Hong Kong)": "参观时间（香港）"
   },
   "ko": {
     "Home": "홈",
@@ -604,7 +608,9 @@
     "Start Time": "시작 시간",
     "End Time": "종료 시간",
     "Previous Month": "이전 달",
-    "Next Month": "다음 달"
+    "Next Month": "다음 달",
+    "State": "도시",
+    "Tour Time (Hong Kong)": "투어 시간 (홍콩)"
   },
   "ja": {
     "Home": "ホーム",
@@ -743,7 +749,9 @@
     "Start Time": "開始時間",
     "End Time": "終了時間",
     "Previous Month": "前の月",
-    "Next Month": "次の月"
+    "Next Month": "次の月",
+    "State": "都市",
+    "Tour Time (Hong Kong)": "見学時間（香港）"
   },
   "ms": {
     "Home": "Utama",
@@ -882,7 +890,9 @@
     "Start Time": "Masa Mula",
     "End Time": "Masa Tamat",
     "Previous Month": "Bulan Sebelumnya",
-    "Next Month": "Bulan Seterusnya"
+    "Next Month": "Bulan Seterusnya",
+    "State": "Bandar",
+    "Tour Time (Hong Kong)": "Masa Lawatan (Hong Kong)"
   },
   "id": {
     "Home": "Beranda",
@@ -1021,7 +1031,9 @@
     "Start Time": "Waktu Mulai",
     "End Time": "Waktu Selesai",
     "Previous Month": "Bulan Sebelumnya",
-    "Next Month": "Bulan Berikutnya"
+    "Next Month": "Bulan Berikutnya",
+    "State": "Kota",
+    "Tour Time (Hong Kong)": "Waktu Tur (Hong Kong)"
   },
   "fil": {
     "Home": "Home",
@@ -1160,7 +1172,9 @@
     "Start Time": "Oras ng Simula",
     "End Time": "Oras ng Pagtatapos",
     "Previous Month": "Nakaraang Buwan",
-    "Next Month": "Susunod na Buwan"
+    "Next Month": "Susunod na Buwan",
+    "State": "Lungsod",
+    "Tour Time (Hong Kong)": "Oras ng Pagbisita (Hong Kong)"
   },
   "th": {
     "Home": "หน้าแรก",
@@ -1299,7 +1313,9 @@
     "Start Time": "เวลาเริ่มต้น",
     "End Time": "เวลาสิ้นสุด",
     "Previous Month": "เดือนก่อนหน้า",
-    "Next Month": "เดือนถัดไป"
+    "Next Month": "เดือนถัดไป",
+    "State": "เมือง",
+    "Tour Time (Hong Kong)": "เวลาเยี่ยมชม (ฮ่องกง)"
   },
   "vi": {
     "Home": "Trang chủ",
@@ -1438,6 +1454,8 @@
     "Start Time": "Giờ Bắt Đầu",
     "End Time": "Giờ Kết Thúc",
     "Previous Month": "Tháng Trước",
-    "Next Month": "Tháng Sau"
+    "Next Month": "Tháng Sau",
+    "State": "Thành phố",
+    "Tour Time (Hong Kong)": "Giờ tham quan (Hồng Kông)"
   }
 }
