@@ -16,6 +16,18 @@ html[data-site="workwise"] *,html[data-site="workwise"] *::before,html[data-site
 html[data-site="workwise"] :focus-visible{outline:3px solid var(--blue);outline-offset:5px}
 html[data-site="workwise"] ::selection{background:#dfe3ef;color:#201c52}
 html[data-site="workwise"] img{max-width:100%}
+/* Keep amenity artwork compact instead of stretching to the grid column. */
+html[data-site="workwise"] .workwise-inclusions{padding-block:48px}
+html[data-site="workwise"] .workwise-inclusions .grid{gap:16px}
+html[data-site="workwise"] .workwise-inclusions .grid>div{padding:12px 8px}
+html[data-site="workwise"] .workwise-inclusions .grid>div>img{width:64px;height:64px;max-width:64px;object-fit:contain;margin-inline:auto}
+html[data-site="workwise"] .workwise-inclusions .grid>div>div{font-size:15px;line-height:1.5;margin-top:12px}
+@media(max-width:600px){
+  html[data-site="workwise"] .workwise-inclusions{padding-block:36px}
+  html[data-site="workwise"] .workwise-inclusions .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  html[data-site="workwise"] .workwise-inclusions .grid>div>img{width:56px;height:56px;max-width:56px}
+  html[data-site="workwise"] .workwise-inclusions .grid>div>div{font-size:14px}
+}
 html[data-site="workwise"] [hidden]{display:none!important}
 html[data-site="workwise"] .workspace-intro{display:none!important}
 html[data-site="workwise"] main :is(.architectural-backdrop,.photo-glass-light,.liquid-card-surface,.section-flow-shape){display:none!important}
