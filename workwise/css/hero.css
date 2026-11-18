@@ -3,7 +3,20 @@
 .ww-hero-scroll::after{content:'';display:block;height:var(--hero-travel)}
 .ww-hero-branded .ww-kicker::before{display:none}
 .ww-hero-branded{position:sticky;top:var(--hero-top,var(--hero-header));isolation:isolate;display:flex;align-items:center;min-height:calc(100svh - var(--hero-header));padding:64px 0 94px;background:#fff;transform-origin:50% 35%;border-radius:0;will-change:transform;border-bottom:1px solid #29246a12}
-.ww-hero-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 30%,#c9c7ec85,transparent 43%),radial-gradient(ellipse at 75% 0%,#d6ddf48c,transparent 44%),radial-gradient(ellipse at 88% 100%,#e1def78c,transparent 35%),#fff}
+/* Light-blue interpretation of 21st / Manu Arora's Wavy Background.
+   SVG bands keep the effect lightweight without a canvas or React dependency. */
+.ww-hero-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(120deg,#f5f6ff,#f9fbff 55%,#e6edfb)}
+.ww-hero-waves{position:absolute;inset:-5%;width:110%;height:110%;max-width:none}
+.ww-hero-atmosphere::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 48%,#ffffffd9 0%,#ffffff94 27%,transparent 60%);pointer-events:none}
+.ww-wave{transform-box:view-box;transform-origin:center;animation:ww-wave-drift 19s ease-in-out infinite alternate;animation-play-state:paused}
+.ww-wave-back{opacity:.24}
+.ww-wave-front{opacity:.3;animation-duration:24s;animation-delay:-9s}
+.ww-wave-ribbon{opacity:.16;animation-duration:28s;animation-delay:-15s}
+.ww-hero-scroll[data-waves-running] .ww-wave{animation-play-state:running}
+@keyframes ww-wave-drift{from{transform:translate(-2%,-1.5%) rotate(-2deg) scaleY(.96)}to{transform:translate(2%,2%) rotate(2deg) scaleY(1.05)}}
+@media(max-width:850px){.ww-hero-atmosphere::after{background:radial-gradient(ellipse at 50% 30%,#fffffff0 0%,#ffffffb3 25%,transparent 65%)}.ww-wave-front{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.ww-hero-scroll .ww-wave{animation:none;transform:none}}
+@media(forced-colors:active){.ww-hero-waves{display:none}}
 .ww-hero-branded .ww-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);min-height:0;align-items:center}
 .ww-hero-branded .ww-hero-copy{max-width:650px;margin:0;text-align:left;min-width:0;animation:none}
 .ww-hero-branded .ww-kicker{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;padding:9px 16px;margin:0;border:1px solid #29246a24;border-radius:999px;background:#ffffffa8;color:var(--blue);font-size:12px;font-weight:500;letter-spacing:.015em;text-transform:none}

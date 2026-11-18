@@ -18,6 +18,13 @@ with sync_playwright() as pw:
         page.keyboard.press('Escape')
         page.wait_for_function("!document.documentElement.hasAttribute('data-wise-intro')")
         hero=page.locator('.ww-hero-branded')
+        wave=page.locator('.ww-wave').first
+        expect(page.locator('.ww-hero-waves')).to_have_count(1)
+        expect(page.locator('.ww-hero-atmosphere')).to_have_attribute('aria-hidden','true')
+        page.wait_for_function("document.querySelector('.ww-hero-scroll').hasAttribute('data-waves-running')")
+        wave_before=wave.evaluate('e=>getComputedStyle(e).transform')
+        page.wait_for_timeout(150)
+        assert wave.evaluate('e=>getComputedStyle(e).transform')!=wave_before,(locale,'waves not moving')
         for width,height in [(1440,1000),(768,1024),(390,844),(320,568)]:
             page.set_viewport_size({'width':width,'height':height})
             page.evaluate("scrollTo({top:0,behavior:'instant'})")
@@ -50,6 +57,10 @@ with sync_playwright() as pw:
         page.wait_for_timeout(100)
         assert hero.evaluate('e=>getComputedStyle(e).transform')=='none'
         assert hero.evaluate('e=>getComputedStyle(e).position')=='relative'
+        assert wave.evaluate('e=>getComputedStyle(e).animationName')=='none',(locale,'reduced motion waves')
+        page.evaluate("scrollTo({top:document.body.scrollHeight,behavior:'instant'})")
+        page.wait_for_timeout(150)
+        assert not page.locator('.ww-hero-scroll').evaluate("e=>e.hasAttribute('data-waves-running')"),(locale,'offscreen waves')
         page.emulate_media(reduced_motion='no-preference')
         print('PASS hero',locale,'desktop/tablet/mobile, scroll, anchor, reduced motion',flush=True)
     page.goto(BASE+'/workwise/en-hk/spaces/')

@@ -24,13 +24,14 @@ export function mountHeroScroll() {
     hero.style.borderRadius=`${progress*(small?16:28)}px`;
   }
   function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(paint);}
-  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule();});observer.observe(stage);
+  function syncWaves(){stage.toggleAttribute('data-waves-running',visible&&!document.hidden&&!reduced.matches);}
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncWaves();if(visible)schedule();});observer.observe(stage);
   const sizes=new ResizeObserver(schedule);sizes.observe(hero);
   const header=document.querySelector('.ww-header');if(header)sizes.observe(header);
   window.addEventListener('scroll',schedule,{...options,passive:true});
   window.addEventListener('resize',schedule,options);
-  document.addEventListener('visibilitychange',schedule,options);
-  reduced.addEventListener('change',()=>{paint();schedule();},options);
-  dispose=()=>{events.abort();observer.disconnect();sizes.disconnect();cancelAnimationFrame(frame);};
+  document.addEventListener('visibilitychange',()=>{syncWaves();schedule();},options);
+  reduced.addEventListener('change',()=>{syncWaves();paint();schedule();},options);
+  dispose=()=>{events.abort();observer.disconnect();sizes.disconnect();cancelAnimationFrame(frame);stage.removeAttribute('data-waves-running');};
   paint();
 }
