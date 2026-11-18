@@ -2227,7 +2227,8 @@ html[data-site="ceosuite"] .ceo-location-list .ceo-leaflet-popup a.leaflet-popup
 
 /* Office workspace cards retain ordinary disclosures, without the floating bubble. */
 html[data-site="ceosuite"] .ceo-location-detail-available-services .available-service-button-collpase {
- background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;
+ background:var(--wash,#f7f3ee)!important;border:0!important;border-top:1px solid #ded5ca!important;border-radius:0 0 24px 24px!important;box-shadow:none!important;backdrop-filter:none!important;
+ margin:0!important;min-width:0;max-width:100%;overflow:hidden;
 }
 html[data-site="ceosuite"] .ceo-location-detail-available-services .available-service-button-collpase::before,
 html[data-site="ceosuite"] .ceo-location-detail-available-services .available-service-button-collpase::after {display:none!important}
