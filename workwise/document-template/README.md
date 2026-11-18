@@ -24,26 +24,31 @@ The website fetches these files on each page load with browser caching disabled.
 
 Email files start with `Subject: Your subject`, followed by a blank line and the message. WhatsApp files contain only the message.
 
-Use a blank line between paragraphs. Within a paragraph, each line is an optional sentence; the website joins these sentences with spaces. A sentence containing placeholders is omitted when all of those fields are empty. Keep independently optional fields in separate sentences to avoid unfinished phrases.
+Use a blank line between paragraphs. Within an introduction or contact paragraph, each line is an optional sentence; the website joins these sentences with spaces. Detail rows written as `Label: {field}` stay on separate lines, including in WhatsApp and copied formatted email. A sentence containing placeholders is omitted when all of those fields are empty. Keep independently optional fields in separate sentences to avoid unfinished phrases.
 
 For example:
 
 ```text
 My name is {fullName}.
-I represent {company}.
+You can reach me by email at {email}.
 
-My preferred office is {location}.
-My preferred dates are {dates}.
+Company Name: {company}
+Country: {country}
+State: {state}
+Building Name: {location}
+Number Of Pax: {people}
+Preferred Dates: {dates}
 ```
 
-If no company is supplied, the company sentence disappears. Keep the braces around field names; change the surrounding wording freely. Do not use `Name:`, `Email:`, or other field lists in the message body.
+If no company is supplied, the Company Name row disappears. Keep personal introductions and contact information in paragraphs; use labeled rows for formal enquiry and booking details. Keep the braces around field names; change the surrounding wording freely.
 
 ## Supported fields
 
 | Fields | What they contain |
 | --- | --- |
 | `{fullName}`, `{company}`, `{job}` | Visitor name, company, and role. In career templates, job is the role being applied for. |
-| `{location}`, `{area}`, `{interests}` | Office, combined city/country, and selected workspace or service interests. |
+| `{location}`, `{officeName}` | Selected office/building and a separate office name, when supplied. |
+| `{country}`, `{state}`, `{area}`, `{interests}` | Country, state (from `cityChoice` when needed), combined city/country, and selected workspace or service interests. |
 | `{people}`, `{duration}`, `{estimate}` | Attendee count, booking duration, and indicative price. Keep “subject to confirmation” beside estimates. |
 | `{dates}`, `{timeRange}`, `{timeZone}`, `{startDate}` | Selected dates, time or time range, office time zone, and proposed starting date. |
 | `{property}`, `{askingRent}` | Partnership details. |

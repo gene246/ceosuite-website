@@ -43,7 +43,8 @@
  *   Email starts with Subject: followed by a blank line and the message.
  *   {name} is replaced by a form field / data-var-name value.
  *   Lines with only empty placeholders are omitted. Single newlines join
- *   sentences into paragraphs; blank lines separate paragraphs.
+ *   sentences into paragraphs; labeled detail rows retain their line breaks.
+ *   Blank lines separate paragraphs.
  *   WhatsApp values are bold; formatted email HTML is available for copying.
  *   Await Contact.ready or Contact.loadTemplate() before synchronous rendering.
  * ===========================================================================
@@ -114,9 +115,12 @@
   /** Fill a multi-line template; drops lines whose placeholders are all empty. */
   function fillMultiline(str, vars) {
     return String(str).split(/\n\s*\n/).map(function (paragraph) {
-      return paragraph.split('\n').map(function (line) { return fill(line, vars); })
+      return paragraph.split('\n').map(function (line) { return { ...fill(line, vars), source: line }; })
         .filter(function (r) { return !r.allEmpty; })
-        .map(function (r) { return r.text; }).join(' ').trim();
+        .reduce(function (text, r, index, rows) {
+          const isDetail = line => /^[A-Za-z][A-Za-z ()/]*:\s*\{\w+\}/.test(line.trim());
+          return text + (index ? (isDetail(r.source) || isDetail(rows[index - 1].source) ? '\n' : ' ') : '') + r.text;
+        }, '').trim();
     }).filter(Boolean).join('\n\n');
   }
 
@@ -129,6 +133,7 @@
   function buildMessage(templateKey, vars, channel = 'email') {
     vars = Object.fromEntries(Object.entries(vars || {}).map(([key,value]) => [key,value == null ? '' : String(value).trim()]));
     vars.fullName = vars.name || vars.fullName || [vars.firstName, vars.lastName].filter(Boolean).join(' ');
+    vars.state = vars.state || vars.cityChoice;
     vars.area = [...new Set([vars.cityChoice,vars.country].filter(Boolean))].join(', ');
     vars.interests = [...new Set([vars.interest,vars.service,vars.space].filter(Boolean))].join(', ');
     vars.dates = vars.dates || vars.date;

@@ -38,7 +38,7 @@ function setup(brand, respond) {
 }
 
 for(const brand of ['ceosuite','workwise']) {
-  test(brand+': every external template renders paragraphs, retains details and uses shorter WhatsApp copy',async()=>{
+  test(brand+': every external template renders introductions and labeled details with shorter WhatsApp copy',async()=>{
     const {api,context,requests}=setup(brand);
     await api.ready;
     const vars={
@@ -53,11 +53,17 @@ for(const brand of ['ceosuite','workwise']) {
     };
     for(const key of Object.keys(context.window.CONTACT_TEMPLATE_FILES)) {
       const email=api.buildMessage(key,vars),wa=api.buildMessage(key,vars,'whatsapp');
-      assert.ok(email.body.includes('My name is Alex <Lee>. I represent A & B.'),key);
+      assert.ok(email.body.includes('My name is Alex <Lee>.'),key);
+      assert.ok(!email.body.includes('I represent A & B.'));
+      assert.ok(email.body.includes('Company Name: A & B\nCountry: Hong Kong\nState: Hong Kong\nBuilding Name: Chinachem Tower'));
+      assert.ok(email.body.includes('\nNumber Of Pax: 4\n'));
+      assert.ok(email.html.includes('Country: <strong>Hong Kong</strong><br>State: <strong>Hong Kong</strong>'));
       assert.ok(!email.body.includes('Hong Kong, Hong Kong'));
       assert.ok(wa.body.length<email.body.length,key+' WhatsApp should be shorter');
       for(const message of [email,wa]) {
-        assert.ok(!/^(Name|Email|Phone|Contact|Office|Preferred Date):/m.test(message.body));
+        assert.ok(!/^(Name|Email|Phone|Contact):/m.test(message.body));
+        assert.ok(/^Company Name: .+\nCountry: .+\nState: .+\nBuilding Name: .+$/m.test(message.body));
+        assert.ok(!/^Office Name:/m.test(message.body));
         assert.ok(!/\{\w+\}|undefined|null/.test(message.body));
         for(const value of ['Chinachem Tower','2026-11-21, 2026-11-22','09:00–18:00','Asia/Hong_Kong','HKD 312','alex@example.com','+852 12345678','Step-free access']) assert.ok(message.body.includes(value),key+' missing '+value);
         assert.equal(message.body.split('2026-11-21').length,2);
@@ -74,10 +80,19 @@ for(const brand of ['ceosuite','workwise']) {
         const empty=api.buildMessage(key,{},channel);
         assert.ok(!/\{\w+\}|undefined|null|My name is|My preferred office|I'm with/.test(empty.body));
         assert.ok(!/[-–—]\s*$/.test(empty.subject));
+        assert.ok(!/^(Company Name|Country|State|Building Name|Office Name|Number Of Pax|Preferred Dates|Preferred Time|Time Zone|Estimated Total):/m.test(empty.body));
       }
     }
     assert.equal(requests.length,Object.keys(context.window.CONTACT_TEMPLATE_FILES).length*2);
     assert.ok(requests.every(r=>r.url.includes('/'+brand+'/document-template/')&&r.options.cache==='no-store'&&!r.url.includes('Alex')));
+  });
+
+  test(brand+': optional detail rows preserve paragraphs and explicit office fields',async()=>{
+    const {api}=setup(brand,path=>path.endsWith('/general-email.txt')?{text:'Subject: Enquiry\n\nHello team,\nMy name is {fullName}.\n\nCompany Name: {company}\nCountry: {country}\nState: {state}\nOffice Name: {officeName}\nNumber Of Pax: {people}\n\nPlease email me at {email}.\nYou can call me on {phone}.'}:undefined);
+    await api.ready;
+    const message=api.buildMessage('general',{name:'Jamie',state:'Selangor',cityChoice:'Kuala Lumpur',officeName:'Suite 8',people:0,email:'jamie@example.com',phone:'1234'});
+    assert.equal(message.body,'Hello team, My name is Jamie.\n\nState: Selangor\nOffice Name: Suite 8\nNumber Of Pax: 0\n\nPlease email me at jamie@example.com. You can call me on 1234.');
+    assert.ok(message.html.includes('State: <strong>Selangor</strong><br>Office Name: <strong>Suite 8</strong><br>Number Of Pax: <strong>0</strong>'));
   });
 
   test(brand+': edited text is fetched without a JavaScript wording change',async()=>{

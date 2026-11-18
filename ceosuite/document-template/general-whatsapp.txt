@@ -1,19 +1,22 @@
 Hello CEO SUITE team, I'd like to know more about your workspace options.
 I'm {fullName}.
-I'm with {company}.
-My role is {job}.
-I'd prefer {location}.
-I'm looking in {area}.
-I'm interested in {interests}.
-We need space for {people} people.
-I'd like to book for {duration}.
-I'd like to discuss {property}.
-The asking rent is {askingRent}.
-I'd prefer {dates}.
-The time would be {timeRange}.
-That's in {timeZone}.
-I'd like to start on {startDate}.
-The estimate is {estimate}, subject to confirmation.
+
+Company Name: {company}
+Country: {country}
+State: {state}
+Building Name: {location}
+Office Name: {officeName}
+Role: {job}
+Interested In: {interests}
+Number Of Pax: {people}
+Booking Duration: {duration}
+Property Name: {property}
+Asking Rent: {askingRent}
+Preferred Dates: {dates}
+Preferred Time: {timeRange}
+Time Zone: {timeZone}
+Start Date: {startDate}
+Estimated Total: {estimate}, subject to confirmation.
 
 {message}
 

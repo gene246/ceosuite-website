@@ -226,6 +226,7 @@ function mount() {
   function variables() {
     const values={...val()};
     const office=directory.find(o=>o.name===values.location),state=values.cityChoice||office?.city||values.location;
+    values.state=state||'';
     values.country=purpose==='partner'?'':directory.find(o=>o.city===state)?.country||'';
     if(!wise&&values.time)values.timeZone=officeZones[office?.country]||'Asia/Singapore';
     if(purpose==='booking') {

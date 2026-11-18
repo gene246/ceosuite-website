@@ -4,20 +4,23 @@ Dear CEO SUITE Team,
 
 I would like to visit your office to assess its suitability for my workspace requirements.
 My name is {fullName}.
-I represent {company}.
-My role is {job}.
-My preferred office is {location}.
-I am considering locations in {area}.
-I am interested in {interests}.
-The workspace would accommodate {people} people.
-My preferred booking duration is {duration}.
-I would like to discuss a partnership for {property}.
-The asking rent is {askingRent}.
-My preferred dates are {dates}.
-My preferred time is {timeRange}.
-These times are in {timeZone}.
-I would like to start on {startDate}.
-The estimated total is {estimate}, subject to confirmation.
+
+Company Name: {company}
+Country: {country}
+State: {state}
+Building Name: {location}
+Office Name: {officeName}
+Role: {job}
+Interested In: {interests}
+Number Of Pax: {people}
+Booking Duration: {duration}
+Property Name: {property}
+Asking Rent: {askingRent}
+Preferred Dates: {dates}
+Preferred Time: {timeRange}
+Time Zone: {timeZone}
+Start Date: {startDate}
+Estimated Total: {estimate}, subject to confirmation.
 
 {message}
 
