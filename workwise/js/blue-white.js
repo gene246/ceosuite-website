@@ -70,6 +70,10 @@
     window.addEventListener('brand:visit',mountMotion);
   });
   window.addEventListener('brand:visit',mountSpaceDirectory);
+  import(new URL('ambient.js',moduleBase)).then(({mountAmbient})=>{
+    mountAmbient();
+    window.addEventListener('brand:visit',mountAmbient);
+  });
   const main = document.querySelector('main');
   if (main) {
     main.id ||= 'main';

@@ -1,0 +1,17 @@
+/* Quiet variations of the homepage waves and footer geometry. */
+html[data-site="workwise"] main [data-ww-ambient]{position:relative;isolation:isolate}
+.ww-ambient-layer{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;--ambient-fill:#777dbb10;--ambient-line:#777dbb24}
+.ww-ambient-layer::before,.ww-ambient-layer::after{content:'';position:absolute;pointer-events:none;animation:ww-ambient-drift 32s ease-in-out infinite alternate;animation-play-state:paused}
+.ww-ambient-layer::after{animation-duration:41s;animation-delay:-17s}
+[data-ww-ambient="waves"]>.ww-ambient-layer::before{width:115%;height:230px;left:-25%;bottom:-160px;border-radius:50%;background:var(--ambient-fill);border:1px solid var(--ambient-line);transform:rotate(-8deg)}
+[data-ww-ambient="waves"]>.ww-ambient-layer::after{width:95%;height:200px;right:-30%;top:-150px;border-radius:50%;border:1px solid var(--ambient-line);background:var(--ambient-fill)}
+[data-ww-ambient="arcs"]>.ww-ambient-layer::before{width:420px;height:420px;right:-270px;top:-130px;border-radius:50%;border:40px solid var(--ambient-fill);outline:1px solid var(--ambient-line);outline-offset:28px}
+[data-ww-ambient="arcs"]>.ww-ambient-layer::after{width:250px;height:250px;left:-190px;bottom:-160px;border-radius:50%;border:1px solid var(--ambient-line);box-shadow:0 0 0 24px var(--ambient-fill)}
+[data-ww-ambient="facets"]>.ww-ambient-layer::before{inset:0 0 0 65%;background:var(--ambient-fill);clip-path:polygon(50% 0,100% 0,100% 100%,0 100%)}
+[data-ww-ambient="facets"]>.ww-ambient-layer::after{width:220px;height:320px;left:-165px;top:0;background:var(--ambient-fill);transform:rotate(25deg)}
+[data-ww-ambient-tone="dark"]>.ww-ambient-layer{--ambient-fill:#a4b7f00d;--ambient-line:#c3d2ff20}
+[data-ww-ambient-running]>.ww-ambient-layer::before,[data-ww-ambient-running]>.ww-ambient-layer::after{animation-play-state:running}
+@keyframes ww-ambient-drift{from{translate:-8px -4px}to{translate:12px 9px}}
+@media(max-width:700px){.ww-ambient-layer{--ambient-fill:#777dbb0c;--ambient-line:#777dbb1c}[data-ww-ambient="arcs"]>.ww-ambient-layer::before{right:-320px}}
+@media(prefers-reduced-motion:reduce){.ww-ambient-layer::before,.ww-ambient-layer::after{animation:none!important}}
+@media(forced-colors:active){.ww-ambient-layer{display:none}}
