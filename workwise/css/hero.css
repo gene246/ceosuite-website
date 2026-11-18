@@ -1,38 +1,60 @@
-/* Work Wise homepage: centered content and scroll-driven hero exit. */
-.ww-hero-scroll{--hero-header:86px;--hero-travel:50svh;position:relative;background:var(--blue,#29246a);isolation:isolate}
+/* Work Wise homepage: workspace photography and scroll-driven hero exit. */
+.ww-hero-scroll{--hero-header:86px;--hero-travel:50svh;position:relative;background:var(--blue,#29246a);isolation:isolate;overflow-x:clip}
 .ww-hero-scroll::after{content:'';display:block;height:var(--hero-travel)}
 .ww-hero-branded .ww-kicker::before{display:none}
-.ww-hero-branded{position:sticky;top:var(--hero-top,var(--hero-header));isolation:isolate;display:flex;align-items:center;min-height:calc(100svh - var(--hero-header));padding:76px 0 94px;background:#fff;transform-origin:50% 35%;border-radius:0;will-change:transform;border-bottom:1px solid #29246a12}
+.ww-hero-branded{position:sticky;top:var(--hero-top,var(--hero-header));isolation:isolate;display:flex;align-items:center;min-height:calc(100svh - var(--hero-header));padding:64px 0 94px;background:#fff;transform-origin:50% 35%;border-radius:0;will-change:transform;border-bottom:1px solid #29246a12}
 .ww-hero-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 30%,#c9c7ec85,transparent 43%),radial-gradient(ellipse at 75% 0%,#d6ddf48c,transparent 44%),radial-gradient(ellipse at 88% 100%,#e1def78c,transparent 35%),#fff}
-.ww-hero-branded .ww-hero-grid{display:block;min-height:0}
-.ww-hero-branded .ww-hero-copy{max-width:980px;margin:auto;text-align:center;animation:none}
+.ww-hero-branded .ww-hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);min-height:0;align-items:center}
+.ww-hero-branded .ww-hero-copy{max-width:650px;margin:0;text-align:left;min-width:0;animation:none}
 .ww-hero-branded .ww-kicker{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;padding:9px 16px;margin:0;border:1px solid #29246a24;border-radius:999px;background:#ffffffa8;color:var(--blue);font-size:12px;font-weight:500;letter-spacing:.015em;text-transform:none}
 .ww-hero-location-dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #29246a0a}
-html[data-site="workwise"] .ww-home .ww-hero-branded h1{max-width:none;font-size:clamp(54px,6.7vw,96px);line-height:1.04;letter-spacing:-.055em;font-weight:650;margin:28px 0 24px;text-wrap:balance}
-.ww-hero-branded h1 span{color:#57538c}
-.ww-hero-branded .ww-hero-copy>p:not(.ww-kicker){max-width:550px;margin-inline:auto;font-size:19px;line-height:1.65;color:#596171;text-wrap:pretty}
-.ww-hero-branded .ww-hero-actions{justify-content:center;gap:14px;margin-top:30px}
+html[data-site="workwise"] .ww-home .ww-hero-branded h1{max-width:none;font-size:clamp(54px,5.3vw,80px);line-height:1.04;letter-spacing:-.055em;font-weight:650;margin:28px 0 24px;text-wrap:balance}
+.ww-hero-branded h1 span{color:var(--blue)}
+.ww-hero-branded .ww-hero-copy>p:not(.ww-kicker){max-width:490px;margin-inline:0;font-size:19px;line-height:1.65;color:#596171;text-wrap:pretty}
+.ww-hero-branded .ww-hero-actions{justify-content:flex-start;gap:14px;margin-top:30px}
 html[data-site="workwise"] .ww-hero-branded .ww-button{min-height:52px;padding:14px 23px;font-size:16px;gap:20px;transition:background .25s,color .25s,border-color .25s,scale .25s,box-shadow .25s;transform:none}
 html[data-site="workwise"] .ww-hero-branded .ww-button-outline{background:#fff;color:var(--blue);border-color:#29246a40}
 @media(hover:hover){html[data-site="workwise"] .ww-hero-branded .ww-button:hover{scale:1.025;background:var(--deep-blue);color:#fff;border-color:var(--deep-blue);transform:none;box-shadow:0 7px 20px #29246a18}}
 html[data-site="workwise"] .ww-hero-branded .ww-button:active{scale:.97;transform:none;box-shadow:none}
 .ww-hero-branded .ww-button:focus-visible,.ww-hero-scroll-cue:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
-.ww-hero-branded .ww-hero-copy>p.ww-small-note{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:5px;margin:22px auto 0;font-size:13px}
+.ww-hero-branded .ww-hero-copy>p.ww-small-note{display:flex;justify-content:flex-start;align-items:baseline;flex-wrap:wrap;gap:5px;margin:22px 0 0;font-size:13px}
 .ww-hero-branded .ww-small-note strong{font-weight:650;color:var(--blue)}
-.ww-hero-branded .brand-switch-row{justify-content:center;margin-top:20px}
+html[data-site="workwise"] main .ww-hero-branded .brand-switch-row{justify-content:flex-start;margin-top:20px}
 .ww-hero-branded .brand-switch-link{font-size:12px}
 .ww-hero-scroll-cue{position:absolute;bottom:24px;left:calc(50% - 20px);width:40px;height:40px;display:grid;place-items:center;border:1px solid #29246a30;border-radius:50%;background:#fff;color:var(--blue);font-size:21px;text-decoration:none;transition:scale .25s,background .25s,color .25s}
 .ww-hero-scroll-cue:hover{background:var(--blue);color:#fff;scale:1.06}
 .ww-hero-scroll-cue:active{scale:.94}
 .ww-hero-scroll+.ww-ribbon{position:relative;z-index:2;margin-top:-50svh}
 .ww-home #find-your-space{position:relative;z-index:2;background:#fff;scroll-margin-top:24px}
+.ww-hero-visual{position:relative;min-width:0;padding:0 0 56px 28px}
+.ww-hero-visual::before{content:'';position:absolute;inset:22px -12px 28px 48px;border:1px solid #29246a30;border-radius:28px 110px 28px 28px;pointer-events:none}
+.ww-hero-photo{position:relative;aspect-ratio:1/1.12;border-radius:24px 100px 24px 24px;overflow:hidden;background:#e7e9f1;box-shadow:0 24px 50px #29246a20}
+.ww-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% center}
+.ww-hero-detail{position:absolute;bottom:0;left:0;width:46%;aspect-ratio:1.35;border:6px solid #fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #29246a24;transform:rotate(-5deg)}
+.ww-hero-detail img{width:100%;height:100%;object-fit:cover;object-position:25% center}
+.ww-hero-place{position:absolute;bottom:78px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:calc(100% - 72px);padding:14px 18px;background:#fff;color:var(--blue);border-radius:12px;box-shadow:0 4px 18px #29246a18;font-size:14px;font-weight:600;text-decoration:none;transition:background .25s,color .25s,scale .25s}
+.ww-hero-place:hover{background:var(--blue);color:#fff;scale:1.025}
+.ww-hero-place:active{scale:.97}
+.ww-hero-place:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+@media(max-width:1050px) and (min-width:851px){html[data-site="workwise"] .ww-home .ww-hero-branded h1{font-size:56px}.ww-hero-branded .ww-kicker{font-size:11px}.ww-hero-place{bottom:76px}}
 @media(max-width:850px){
+ .ww-hero-branded .ww-hero-grid{grid-template-columns:1fr;gap:38px}
+ .ww-hero-branded .ww-hero-copy{max-width:650px;margin:auto;text-align:center}
+ .ww-hero-branded .ww-hero-copy>p:not(.ww-kicker){margin-inline:auto}
+ .ww-hero-branded .ww-hero-actions,html[data-site="workwise"] main .ww-hero-branded .brand-switch-row,.ww-hero-branded .ww-hero-copy>p.ww-small-note{justify-content:center}
+ .ww-hero-visual{width:min(540px,100%);margin:auto;padding:0 12px 40px 18px}
+ .ww-hero-photo{aspect-ratio:1.6;border-top-right-radius:70px}
+ .ww-hero-visual::before{right:0;bottom:18px;border-top-right-radius:80px}
+ .ww-hero-detail{width:35%;border-width:4px}
+ .ww-hero-place{bottom:56px;right:26px}
  .ww-hero-scroll{--hero-header:76px;--hero-travel:35svh}
  .ww-hero-scroll+.ww-ribbon{margin-top:-35svh}
  .ww-hero-branded{padding:62px 0 88px}
  html[data-site="workwise"] .ww-home .ww-hero-branded h1{font-size:clamp(46px,8.5vw,76px)}
 }
 @media(max-width:520px){
+ .ww-hero-detail{display:none}
+ .ww-hero-place{right:70px;max-width:calc(100% - 96px);font-size:13px;gap:12px;padding:12px 14px}
  .ww-hero-branded{padding:48px 0 80px}
  .ww-hero-branded .ww-kicker{font-size:11px;padding:8px 12px;line-height:1.5;gap:8px}
  html[data-site="workwise"] .ww-home .ww-hero-branded h1{font-size:clamp(40px,10.8vw,56px);margin:25px 0 20px}

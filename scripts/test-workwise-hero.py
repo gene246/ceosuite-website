@@ -24,6 +24,10 @@ with sync_playwright() as pw:
             page.wait_for_timeout(160)
             assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),(locale,width)
             expect(page.locator('.ww-hero-actions a')).to_have_count(2)
+            assert page.locator('.ww-hero-visual img').evaluate_all('(els)=>els.every(e=>e.complete&&e.naturalWidth>0)'),(locale,'hero images')
+            place=page.locator('.ww-hero-place')
+            assert '/location/nan-fung-tower' in place.get_attribute('href'),(locale,'location link')
+            assert place.evaluate('''e=>{const r=e.getBoundingClientRect();const y=r.top+r.height/2;if(y<100||y>innerHeight)return true;return [.2,.8,.95].every(t=>e.contains(document.elementFromPoint(r.left+r.width*t,y)));}'''),(locale,width,'covered location link')
             for action in page.locator('.ww-hero-actions a').all():
                 box=action.bounding_box()
                 assert box['x']>=0 and box['x']+box['width']<=width+1,(locale,width)
