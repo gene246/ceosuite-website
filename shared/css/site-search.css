@@ -1,6 +1,9 @@
 .site-search{--search-accent:#772b35;--search-tint:#f6f1e9;position:fixed;left:0;right:0;z-index:1000;background:white;color:#28231f;box-shadow:0 12px 24px #00000012;max-height:calc(100dvh - 80px);overflow:auto;visibility:hidden;opacity:0;transform:translateY(-24px);clip-path:inset(0 0 100%);transition:transform .3s ease,opacity .25s ease,clip-path .3s ease,visibility .3s;pointer-events:none;font-family:var(--ui,Arial,sans-serif)}
 html[data-site="workwise"] .site-search{--search-accent:#29246a;--search-tint:#eeedf6}
-html[data-site="workwise"] .ww-header .site-search-trigger{background:#fff;color:#29246a;border-radius:12px;flex:0 0 44px;width:44px;height:44px;padding:10px;order:2}
+html[data-site="workwise"] .ww-header .site-search-trigger{background:transparent;color:#fff;border-radius:50%;flex:0 0 44px;width:44px;height:44px;padding:12px;order:2}
+html[data-site="workwise"] .ww-header .site-search-trigger svg{width:20px;height:20px}
+html[data-site="workwise"] .ww-header .site-search-trigger:hover{background:#ffffff1a}
+html[data-site="workwise"] .ww-header .site-search-trigger:focus-visible{outline-color:#fff}
 .site-search.is-open{visibility:visible;opacity:1;transform:none;clip-path:inset(0);pointer-events:auto}
 .site-search-inner{width:min(1200px,calc(100% - 40px));margin:auto;padding:28px 0}
 .site-search-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.site-search h2{font-size:28px;margin:0}
