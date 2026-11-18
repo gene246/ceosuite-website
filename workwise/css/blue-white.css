@@ -356,9 +356,9 @@ html[data-site="workwise"] .ww-intro-skip:focus-visible{outline:3px solid curren
 html[data-wise-intro] .ww-hero-copy,html[data-wise-intro] .ww-photo-playground{animation-play-state:paused}
 
 /* Kiln's geometric wordmark, re-inked in Work Wise blue and white. */
-footer.ww-footer.ww-kiln{position:relative;isolation:isolate;overflow:hidden;background:#201c52;padding:48px 0 24px;color:#fff}
+footer.ww-footer.ww-kiln{position:relative;isolation:isolate;overflow:hidden;background:#201c52;padding:36px 0 20px;color:#fff}
 .ww-kiln-tile{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;fill:#29246a}
-.ww-kiln-top{display:flex;align-items:start;justify-content:space-between;gap:30px;padding-bottom:80px}
+.ww-kiln-top{display:flex;align-items:start;justify-content:space-between;gap:30px;padding-bottom:40px}
 .ww-kiln .ww-kiln-top h2{font:750 clamp(40px,5.5vw,78px)/.97 var(--ui);letter-spacing:-.055em;margin:0;text-transform:uppercase;max-width:700px;color:#fff}
 .ww-kiln-controls{display:flex;gap:16px;align-items:start}
 .ww-kiln-controls button{cursor:pointer;font:600 15px var(--ui);color:#fff;border:1px solid transparent;background:transparent;border-radius:999px;min-height:48px;padding:12px 18px;transition:background .2s,transform .2s}
@@ -366,7 +366,7 @@ footer.ww-footer.ww-kiln{position:relative;isolation:isolate;overflow:hidden;bac
 .ww-kiln-controls button:hover{background:#fff;color:var(--blue);transform:translateY(-3px)}
 .ww-kiln-controls .ww-to-top:hover{border-radius:999px}
 .ww-kiln :focus-visible{outline:3px solid #fff!important;outline-offset:5px}
-.ww-kiln .ww-footer-grid{gap:30px;border-top:1px solid transparent;padding-top:30px}
+.ww-kiln .ww-footer-grid{gap:30px;border-top:1px solid transparent;padding-top:20px}
 .ww-kiln .ww-footer-grid a{display:inline-block;transition:transform .2s}
 .ww-kiln .ww-footer-grid a:hover{transform:translateX(4px)}
 .ww-kiln .ww-wordmark-hint{max-width:none;font-size:13px;color:#fff;text-align:right;margin:40px 0 16px}
@@ -379,13 +379,13 @@ footer.ww-footer.ww-kiln{position:relative;isolation:isolate;overflow:hidden;bac
 html[data-site="workwise"] .ww-kiln-letter[role="button"]:focus{outline:none!important}
 .ww-kiln-letter[role="button"]:focus-visible{fill:#b8d7ff}
 .ww-kiln-letter[role="button"]:focus-visible path{stroke:currentColor;stroke-width:2px;vector-effect:non-scaling-stroke}
-.ww-kiln .ww-footer-bottom{border:1px solid transparent;padding:15px 20px;margin-top:32px;border-radius:16px;color:#fff}
+.ww-kiln .ww-footer-bottom{border:1px solid transparent;padding:15px 20px;margin-top:20px;border-radius:16px;color:#fff}
 @media(max-width:1000px){
   .ww-directory-image{height:230px}.ww-directory-copy{padding:24px}.ww-directory-copy>p{font-size:16px}.ww-directory-bottom{align-items:start;flex-direction:column;gap:20px}.ww-directory-actions{width:100%;justify-content:space-between}
 }
 @media(max-width:700px){
   .ww-directory{padding:55px 0}.ww-directory-heading{display:block}.ww-directory-heading>p{max-width:320px;margin-top:20px;font-size:18px}.ww-directory-grid{grid-template-columns:1fr;gap:28px}.ww-directory-image{height:250px}.ww-directory-bottom{flex-direction:row;align-items:center}.ww-directory-actions{width:auto}.ww-directory-copy{padding:24px}
-  .ww-kiln-top{padding-bottom:50px;flex-direction:column}.ww-kiln .ww-kiln-top h2{font-size:50px}.ww-kiln-controls{width:100%;justify-content:space-between;align-items:center}.ww-kiln-controls .ww-to-top{width:48px;height:64px;min-height:64px;font-size:40px}.ww-kiln .ww-wordmark-hint{font-size:12px;text-align:left;margin-top:30px}.ww-kiln .ww-footer-bottom{padding:16px;margin-top:25px}.ww-intro-skip{right:20px;bottom:24px}
+  .ww-kiln-top{padding-bottom:28px;flex-direction:column}.ww-kiln .ww-kiln-top h2{font-size:50px}.ww-kiln-controls{width:100%;justify-content:space-between;align-items:center}.ww-kiln-controls .ww-to-top{width:48px;height:64px;min-height:64px;font-size:40px}.ww-kiln .ww-wordmark-hint{font-size:12px;text-align:left;margin-top:30px}.ww-kiln .ww-footer-bottom{padding:16px;margin-top:25px}.ww-intro-skip{right:20px;bottom:24px}
 }
 @media(max-width:400px){
   .ww-directory-copy{padding:20px}.ww-directory-image{height:225px}.ww-directory-image>span{left:14px;top:14px;font-size:12px}.ww-directory-price strong{font-size:23px}.ww-directory-actions{width:100%}html[data-site="workwise"] main .ww-directory-copy h3{font-size:30px}.ww-directory-copy>ul{gap:6px}.ww-directory-copy>ul>li{font-size:12px;padding:5px 8px}.ww-kiln .ww-kiln-top h2{font-size:43px}
@@ -393,7 +393,7 @@ html[data-site="workwise"] .ww-kiln-letter[role="button"]:focus{outline:none!imp
 @media(prefers-reduced-motion:reduce){.ww-intro{display:none}.ww-kiln-letter{transform:none;transition:none}}
 /* Source motion restored at the point where each element becomes visible. */
 .ww-wordmark-window{overflow:hidden;padding-block:10px}
-.ww-footer .ww-wordmark-window{margin-top:44px}
+.ww-footer .ww-wordmark-window{margin-top:28px}
 .ww-footer-grid>div{min-width:0}
 .ww-footer-grid a{overflow-wrap:anywhere}
 .ww-kiln-fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--fade-delay,0ms)}
