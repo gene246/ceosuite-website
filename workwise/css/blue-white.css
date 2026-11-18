@@ -556,3 +556,6 @@ html[data-site="workwise"] main .wise-common-banner .display2 code {margin-inlin
   html[data-site="workwise"] main .ceo-faq .faq-tab span {margin:0}
   html[data-site="workwise"] main .ceo-faq .faq-tab img {display:none}
 }
+/* Keep directory actions clear of the floating contact controls on phones. */
+@media(max-width:600px){.ww-directory-actions{justify-content:flex-start;gap:12px}}
+@media(max-width:360px){.ww-directory-actions{flex-direction:column;align-items:flex-start}}

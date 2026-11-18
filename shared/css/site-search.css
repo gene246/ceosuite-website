@@ -12,3 +12,28 @@ html[data-site="workwise"] .ww-header .site-search-trigger{background:#fff;color
 .site-search-results nav{display:flex;justify-content:space-between;margin-top:16px}.site-search-results nav button{padding:8px 18px;border:1px solid var(--search-accent);border-radius:10px}.site-search button:disabled{opacity:.4;cursor:default}
 @media(max-width:600px){.site-search-inner{width:calc(100% - 32px);padding:18px 0}.site-search-field{gap:12px}.site-search input{font-size:16px;padding:16px}.ww-header-inner>.site-search-trigger{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.site-search{transition:none}}
+/* Shared utility actions also get visible keyboard, hover and press feedback. */
+html[data-site="ceosuite"] {--utility-accent:#772b35;--utility-dark:#54202a;--utility-tint:#f6f1e9}
+html[data-site="workwise"] {--utility-accent:#29246a;--utility-dark:#201c52;--utility-tint:#eeedf6}
+html[data-site] :is(.site-search button,.site-search-trigger,.header-search-btn) {border-radius:10px;transition:background-color .22s ease,color .22s ease,scale .22s ease;scale:1}
+html[data-site] .site-search button:not(:disabled) {background:var(--utility-tint);color:var(--utility-accent)}
+html[data-site] :is(.site-search button,.site-search-trigger,.header-search-btn):focus-visible {outline:2px solid var(--utility-accent);outline-offset:3px}
+html[data-site] :is(.site-search-list a) {transition:background-color .22s ease,scale .22s ease;scale:1}
+html[data-site] :is(.faq-directory-search button,.ceo-faq form button,.article-search-submit) {transition:background-color .22s ease,scale .22s ease;scale:1}
+html[data-site="workwise"] main .faq-tab {transition:background-color .22s ease,color .22s ease,scale .22s ease;scale:1}
+html[data-site="workwise"] .ww-directory-enquire {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #d7d4e6;border-radius:12px;background:#eeedf6;color:#29246a;text-decoration:none;transition:background-color .22s ease,color .22s ease,scale .22s ease;scale:1}
+@media(hover:hover){
+ html[data-site] :is(.site-search button,.site-search-trigger,.header-search-btn):hover:not(:disabled) {background:var(--utility-accent);color:white;scale:1.04}
+ html[data-site] .header-search-btn:hover img {filter:brightness(0) invert(1)}
+ html[data-site] .site-search-list a:hover {background:var(--utility-tint);scale:1.01}
+ html[data-site] :is(.faq-directory-search button,.ceo-faq form button):hover:not(:disabled),html[data-site="workwise"] main .ww-article-filters button.article-search-submit[type="submit"]:hover {background:var(--utility-dark);scale:1.04}
+ html[data-site="workwise"] main .faq-tab:hover {background:#29246a;color:white;scale:1.02}
+ html[data-site="workwise"] .ww-directory-enquire:hover {background:#29246a;color:white;scale:1.025}
+}
+html[data-site] :is(.site-search button,.site-search-trigger,.header-search-btn,.site-search-list a,.faq-directory-search button,.ceo-faq form button,.article-search-submit,.faq-tab,.ww-directory-enquire):active:not(:disabled) {scale:.96}
+html[data-site] :is(.faq-directory-search button,.ceo-faq form button,.article-search-submit,.faq-tab,.ww-directory-enquire):focus-visible {outline:2px solid var(--utility-accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html[data-site] :is(.site-search button,.site-search-trigger,.header-search-btn,.site-search-list a,.faq-directory-search button,.ceo-faq form button,.article-search-submit,.faq-tab,.ww-directory-enquire){transition:none!important;scale:1!important}}
+html.brand-page-moving{overflow-x:clip}
+@media(hover:hover){html[data-site="workwise"] main .faq-tab:hover img{filter:brightness(0) invert(1)}}
+html[data-site] header .header-search-btn{filter:none!important}
+html[data-site="workwise"] main .ww-article-filters button.article-search-submit[type="submit"]:active{scale:.96}

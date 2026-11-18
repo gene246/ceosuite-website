@@ -37,7 +37,7 @@ function mount() {
       // enquiry route, with normal link behaviour and seamless navigation.
       const link = document.createElement('a');
       link.className = 'service-hero-explore'; link.textContent = action.textContent.trim();
-      link.href = new URL('contact-us.html#enquiry', location.href).href;
+      link.href = new URL('contact-us.html#enquiry', new URL(document.documentElement.dataset.siteRoot || './', location.href)).href;
       copy.append(link);
     }
     else {

@@ -1,12 +1,32 @@
-// A short content-only entrance shared by both navigation paths.
+// Content-only motion keeps the header and page geometry stable.
 import(new URL('site-search.js',document.currentScript.src));
-window.BrandPageTransition = function () {
-  const main = document.querySelector('main');
-  if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  main.getAnimations().filter(animation => animation.id === 'brand-page-fade').forEach(animation => animation.cancel());
-  main.animate([{opacity:0},{opacity:1}], {
-    id:'brand-page-fade',duration:220,easing:'ease-out'
-  });
+let pageMotion=0;
+function trackPageMotion(animation){
+  const token=++pageMotion;
+  document.documentElement.classList.add('brand-page-moving');
+  animation.finished.catch(()=>{}).then(()=>{if(token===pageMotion)document.documentElement.classList.remove('brand-page-moving');});
+}
+let motionEntry=window.navigation?.currentEntry?.index;
+window.BrandPageRemember=()=>{motionEntry=window.navigation?.currentEntry?.index;};
+window.BrandPageDirection=function(traverse=false){
+  const next=window.navigation?.currentEntry?.index;
+  return traverse?(Number.isFinite(next)&&Number.isFinite(motionEntry)&&next!==motionEntry?Math.sign(next-motionEntry):-1):1;
+};
+window.BrandPageExit=async function(direction=1){
+  const main=document.querySelector('main');
+  if(!main||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  main.getAnimations().filter(a=>a.id?.startsWith('brand-page-')).forEach(a=>a.cancel());
+  const animation=main.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:(-direction*18)+'px 0'}],{id:'brand-page-exit',duration:140,easing:'ease-in'});
+  trackPageMotion(animation);
+  await animation.finished.catch(()=>{});
+};
+window.BrandPageTransition=function(direction=1){
+  motionEntry=window.navigation?.currentEntry?.index;
+  const main=document.querySelector('main');
+  if(!main||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  main.getAnimations().filter(a=>a.id?.startsWith('brand-page-')).forEach(a=>a.cancel());
+  const animation=main.animate([{opacity:0,translate:(direction*24)+'px 0'},{opacity:1,translate:'0 0'}],{id:'brand-page-enter',duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
+  trackPageMotion(animation);
 };
 
 /* Replace the main content of compatible pages. The recovered widget bundles
@@ -260,6 +280,9 @@ window.BrandPageTransition = function () {
       if (!next || doc.documentElement.dataset.site !== site || doc.documentElement.lang !== root.lang || !doc.querySelector('header')) throw Error('Different layout');
       await prepareArticles(doc,url);
       if (request.signal.aborted) return;
+      const direction=window.BrandPageDirection(traverse);
+      await window.BrandPageExit(direction);
+      if(request.signal.aborted)return;
       const restoring = matchesEntry(url);
       const listing = !restoring && directory(relative(url)) && directory(relative(rendered));
       if (current === entryMain && !listing) entryUrl = rendered;
@@ -289,7 +312,7 @@ window.BrandPageTransition = function () {
         window.Contact?.init();
       }
       rendered = url;
-      if (!listing) window.BrandPageTransition();
+      window.BrandPageTransition(direction);
       window.dispatchEvent(new CustomEvent('brand:visit',{detail:{restoring}}));
       if (listing) window.ceoSuiteAfterLocationListRendered?.();
       if (!listing || traverse || url.hash) focusPage(url,traverse ? previousScroll.get(url.href) : null);

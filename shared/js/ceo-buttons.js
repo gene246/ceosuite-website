@@ -7,7 +7,7 @@ sheet.href = new URL('../css/ceo-buttons.css', import.meta.url).href;
 document.head.append(sheet);
 
 const selector = [
-  '[data-ceo-button]', '.ceo-service-enquiry-list a', '.service-hero-explore',
+  '[data-ceo-button]', '.service-tab-content a.bg-red', '.ceo-service-enquiry-list a', '.service-hero-explore',
   '.ceo-choose-perfect-meeting-plan a', '.office-tour-controls>a', '.flow-button',
   '.squeeze-nav button', '.oc-names a', '.workspace-learn', '.sister-brand', '.concept-actions>a:first-child',
   '.stagger-controls button', '.orbit-controls button', '.country-stack-controls button',

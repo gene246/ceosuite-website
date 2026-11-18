@@ -3,6 +3,7 @@
 export function createBrandView() {
   const views = new Map();
   let active, pending, host;
+  let motionVisit=0;
   let lastHostUrl = location.href, lastHostState = history.state;
   const pageMeta = 'link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="canonical"], meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]';
   const isSamePage = (a,b) => a.replace(/\/index\.html(?=[?#]|$)/,'/') === b.replace(/\/index\.html(?=[?#]|$)/,'/');
@@ -39,7 +40,10 @@ export function createBrandView() {
     active = null;
   }
 
-  function restoreHost(traverse) {
+  async function restoreHost(traverse) {
+    const visit=motionVisit,previousHost=host,direction=window.BrandPageDirection?.(traverse)||1;
+    await active?.frame.contentWindow.BrandPageExit?.(direction);
+    if(visit!==motionVisit||host!==previousHost)return;
     hideActive();
     host.baseElement.remove();
     document.head.querySelectorAll(pageMeta).forEach(el=>el.remove());
@@ -56,13 +60,14 @@ export function createBrandView() {
       main.focus({preventScroll:true});
     }
     window.scrollTo(0,traverse ? host.scroll : 0);
-    window.BrandPageTransition?.();
+    window.BrandPageTransition?.(direction);
     host = null;
     lastHostUrl = location.href;
     lastHostState = history.state;
   }
 
   function cancel() {
+    motionVisit++;
     if (!pending) return;
     clearTimeout(pending.timer);
     pending.source.removeAttribute('aria-busy');
@@ -86,7 +91,10 @@ export function createBrandView() {
     }
   }
 
-  function reveal(view,url,traverse) {
+  async function reveal(view,url,traverse) {
+    const visit=motionVisit,direction=window.BrandPageDirection?.(traverse)||1;
+    await (active?.frame.contentWindow||window).BrandPageExit?.(direction);
+    if(visit!==motionVisit||!view.frame.isConnected)return false;
     if (!host) { host = rememberHost(traverse); hideHost(); }
     if (!traverse) history.pushState({brandView:true,brand:view.brand},'',url);
     if (active !== view) hideActive();
@@ -99,7 +107,8 @@ export function createBrandView() {
     metadata(view);
     const child = view.frame.contentWindow;
     child.dispatchEvent(new Event('brand:visibility'));
-    child.BrandPageTransition?.();
+    window.BrandPageRemember?.();
+    child.BrandPageTransition?.(direction);
     child.focus();
     if (!traverse) {
       const main = child.document.querySelector('main');
@@ -141,13 +150,15 @@ export function createBrandView() {
       cancel();
       if (traverse) location.replace(url); else location.assign(url);
     }
-    function ready() {
-      if (pending !== view) return;
+    async function ready() {
+      if (pending !== view || view.revealing) return;
+      view.revealing=true;
       try {
         const doc = frame.contentDocument;
         if (!doc || doc.documentElement.dataset.site !== brand || !doc.querySelector('main')) return fallback();
         clearTimeout(view.timer);
-        reveal(view,new URL(frame.contentWindow.location.href),traverse);
+        if(await reveal(view,new URL(frame.contentWindow.location.href),traverse)===false)return;
+        if(pending!==view)return;
         view.source.removeAttribute('aria-busy');
         delete view.source;
         pending = null;

@@ -261,7 +261,7 @@ function mount() {
   let renderedIndex=null;
   function render(focus=true) {
     scheduleControl?.destroy();scheduleControl=null;
-    const slide=!wise&&focus&&renderedIndex!==null&&renderedIndex!==index&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const slide=focus&&renderedIndex!==null&&renderedIndex!==index&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
     const direction=index<(renderedIndex??index)?-1:1;
     host.querySelectorAll('.ef-departing').forEach(e=>e.remove());
     body.getAnimations().forEach(a=>a.cancel());

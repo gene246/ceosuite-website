@@ -148,8 +148,8 @@ html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-c
   html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control:hover .ceo-button__label {translate:2px 0}
   html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-carousel-control.ceo-button--previous:hover .ceo-button__label {translate:-2px 0}
 }
-html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow:active:not(:disabled),
-html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-button.ceo-carousel-control:active:not(:disabled) {scale:.97}
+html[data-site="ceosuite"][data-theme] :is(main,#main,#guided-enquiry,.ceo-chat) .ceo-button.ceo-button--flow:active:not(:disabled):not([aria-disabled="true"]),
+html[data-site="ceosuite"][data-theme] :is(main,#main,.ceo-chat) .ceo-button.ceo-carousel-control:active:not(:disabled):not([aria-disabled="true"]) {scale:.97}
 @media(prefers-reduced-motion:reduce) {
   html[data-site="ceosuite"] .ceo-button,
   html[data-site="ceosuite"] .ceo-button::before,

@@ -17,9 +17,9 @@
 
 /* ---------- 1. Design tokens ------------------------------------------------ */
 :root {
-  --navy: #515151;          /* primary brand colour */
-  --navy-dark: #3a3a3a;
-  --navy-light: #6a6a6a;
+  --navy: #29246a;          /* primary brand colour */
+  --navy-dark: #201c52;
+  --navy-light: #494185;
   --mint: #dbdbdb;          /* accent / buttons */
   --mint-dark: #c4c4c4;
   --accent: var(--navy);    /* used by base.css form labels */
@@ -28,7 +28,7 @@
   --bg: #fff;
   --bg-soft: #f8f8f8;
   --line: #e4e4e4;
-  --focus: #515151;
+  --focus: #29246a;
   --radius: 14px;
   --radius-sm: 10px;
   --container: 1150px;
@@ -312,3 +312,6 @@ p + p { margin-top: 1em; }
   .strip { grid-template-columns: repeat(2, 1fr); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
+.btn:active {transform:scale(.97)}
+.btn:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover,.btn:active{transform:none}}
