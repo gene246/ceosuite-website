@@ -62,6 +62,7 @@ html[data-site][data-theme="ivory"] main:is(#main,main) .country-photo-caption.p
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery.photo-glass {position:absolute;background:#28231f!important}
 /* Hero captions use dark glass; card captions use light glass. */
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery.photo-glass :is(a,button,.gallery-count) {color:#fffcf7!important}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .concept-hero .concept-gallery.photo-glass .gallery-count {color:#ff6b6b!important}
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery.photo-glass a {text-decoration-color:#fffcf780}
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery.photo-glass a::after {color:#fffcf7}
 html[data-site][data-theme="ivory"] main:is(#main,main) .concept-gallery.photo-glass button {border-color:#772b3533}
