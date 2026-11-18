@@ -284,6 +284,18 @@ html[data-site="workwise"] .enquiry-flow :is(.ef-purpose,.ef-choice,.ef-button){
 html[data-site="workwise"] .enquiry-flow :is(.ef-purpose:hover,.ef-choice:hover){background:var(--sky)}
 html[data-site="workwise"] main :is(.squeeze-panel,.arc-card){--card-shadow-x:6px;border:0;box-shadow:var(--card-shadow-x) 10px 28px #172b4d18}
 html[data-site="workwise"] main :is(.squeeze-panel,.arc-card):nth-child(even){--card-shadow-x:-6px}
+/* Keep caption rows steady as the location photos expand and contract. */
+html[data-site="workwise"] main .office-squeeze .squeeze-panel{transition:flex-grow .85s cubic-bezier(.22,.61,.36,1)}
+html[data-site="workwise"] main .office-squeeze .squeeze-panel:not(.expanded):hover{flex-grow:1}
+html[data-site="workwise"] main .office-squeeze .squeeze-caption h3{font-size:clamp(26px,2.3vw,34px);line-height:1.12;min-height:2.24em}
+html[data-site="workwise"] main .office-squeeze .squeeze-caption p{line-height:1.5;min-height:3em}
+@media(max-width:700px){
+ html[data-site="workwise"] main .office-squeeze .squeeze-track{overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;height:460px}
+ html[data-site="workwise"] main .office-squeeze .squeeze-panel,
+ html[data-site="workwise"] main .office-squeeze .squeeze-panel:is(.expanded,:not(.expanded):hover){flex:0 0 88%;scroll-snap-align:center;transition:none}
+ html[data-site="workwise"] main .office-squeeze .squeeze-caption{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){html[data-site="workwise"] main .office-squeeze .squeeze-panel{transition:none}}
 html[data-site="workwise"] main :is(.squeeze-caption,.arc-caption){border:0!important;box-shadow:none!important}
 html[data-site="workwise"] .enquiry-flow .ef-purpose{--card-shadow-x:5px;border:0;background:#f2f3f5;box-shadow:var(--card-shadow-x) 7px 20px #172b4d0c;transition:background .25s,box-shadow .25s,transform .25s}
 html[data-site="workwise"] .enquiry-flow .ef-purpose:nth-child(even){--card-shadow-x:-5px}
