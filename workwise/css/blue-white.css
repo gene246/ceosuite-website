@@ -113,7 +113,8 @@ html[data-site="workwise"] .ww-space-copy h3{font-size:38px;line-height:1.1;colo
 .ww-good-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:center}
 .ww-good-intro p{font-size:19px;color:var(--muted);margin-top:24px;max-width:350px}
 .ww-benefits{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
-.ww-benefit-icon{width:52px;height:52px;border:1.5px solid var(--blue);color:var(--blue);border-radius:16px;display:grid;place-items:center;margin-bottom:14px;font-size:27px;transform:rotate(-6deg)}
+.ww-benefit-icon{width:52px;height:52px;border:1.5px solid var(--blue);color:var(--blue);border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.ww-benefit-icon svg{display:block;width:24px;height:24px;color:inherit;flex:none}
 html[data-site="workwise"] .ww-benefits h3{font-size:23px;color:var(--blue);margin:0 0 7px;letter-spacing:-.03em;font-weight:650}
 .ww-benefits p{font-size:16px;color:var(--muted);max-width:245px}
 .ww-locations{display:grid;grid-template-columns:1fr 1fr;gap:28px}

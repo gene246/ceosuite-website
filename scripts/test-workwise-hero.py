@@ -18,6 +18,11 @@ with sync_playwright() as pw:
         page.keyboard.press('Escape')
         page.wait_for_function("!document.documentElement.hasAttribute('data-wise-intro')")
         hero=page.locator('.ww-hero-branded')
+        expect(hero.locator('.ww-small-note,.brand-switch-row')).to_have_count(0)
+        icons=page.locator('.ww-benefit-icon svg')
+        expect(icons).to_have_count(4)
+        styles=icons.evaluate_all("(els)=>els.map(e=>{const s=getComputedStyle(e);return [s.width,s.height,s.color,s.strokeWidth]})")
+        assert all(s==['24px','24px','rgb(41, 36, 106)','1.75px'] for s in styles),(locale,'icon consistency',styles)
         wave=page.locator('.ww-wave').first
         expect(page.locator('.ww-hero-waves')).to_have_count(1)
         expect(page.locator('.ww-hero-atmosphere')).to_have_attribute('aria-hidden','true')
