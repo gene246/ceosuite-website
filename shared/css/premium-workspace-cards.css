@@ -52,7 +52,7 @@ html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-prem
 }
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price {
  color:#772b35!important;background:transparent;clip-path:none;transform-origin:50% 70%;
- transition:transform .32s cubic-bezier(.22,.75,.25,1);font-size:40px;margin-inline:5px;
+ transition:transform .32s cubic-bezier(.22,.75,.25,1);font-size:40px;font-weight:700;margin-inline:5px;
 }
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price::after {display:none!important;animation:none!important}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace a.group:is(:hover,:focus-visible) .workspace-price {transform:scale(1.08)}
