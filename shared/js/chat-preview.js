@@ -18,7 +18,14 @@ let lead={};
 const site=document.documentElement.dataset.site;
 const brandName=site==='workwise'?'Work Wise':'CEOSUITE';
 const base=new URL('../../'+site+'/',import.meta.url);
-const availableOffices=directory.filter(o=>site==='workwise'?o.brand==='workwise':o.brand!=='workwise');
+// Work Wise pages do not load CEO_LOCATIONS or its brand/price metadata.
+// Use the same location catalogue as the Work Wise location pages instead.
+if(site==='workwise')await import('../../workwise/data/locations.js');
+const availableOffices=site==='workwise'?(window.WW_LOCATIONS||[]).map(o=>({
+ ...o,country:'Hong Kong',image:new URL(o.heroImage,base).href,
+ exteriorPhotos:[o.heroImage,o.cardImage].filter(Boolean).map(p=>new URL(p,base).href),
+ services:o.solutions.map(s=>s.title==='Private offices'?'Private Offices':s.title)
+})):directory.filter(o=>o.brand!=='workwise'&&!o.href.includes('/workwise/'));
 function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text)node.textContent=text;return node;}
 function button(text,action){const node=el('button','chat-action',text);node.type='button';node.addEventListener('click',action);return node;}
 function say(text,user=false){body.append(el('p',user?'chat-message chat-user':'chat-message',text));body.scrollTop=body.scrollHeight;}
@@ -46,12 +53,12 @@ function showOffice(){
  officePanel.hidden=false;officePanel.replaceChildren();const photos=[...new Set([...office.exteriorPhotos,...(office.gallery||[]).map(p=>new URL(p,base).href)])];
  const photo=el('img');photo.src=photos[imageIndex%photos.length]||office.image;photo.alt=office.name;officePanel.append(photo);
  const controls=el('div','chat-photo-controls');for(const [label,step,glyph] of [['Previous office image',-1,'←'],['Next office image',1,'→']]){const b=button(glyph,()=>{imageIndex=(imageIndex+step+photos.length)%photos.length;showOffice();});b.setAttribute('aria-label',label);b.disabled=photos.length<2;controls.append(b);}officePanel.append(controls,el('h3','',office.name),el('p','',office.address||''));
- if(service){const price=office.prices?.find(p=>p.service===service)?.price;officePanel.append(el('p','chat-price',price||'Starting price unavailable'));}
+ if(service){const price=office.prices?.find(p=>p.service===service)?.price;officePanel.append(el('p','chat-price',price||'Pricing available on request'));}
  const close=button('×',()=>officePanel.hidden=true);close.classList.add('chat-office-close');close.setAttribute('aria-label','Close office card');officePanel.append(close);
 }
 function services(){
  say(`${office.name} is a great choice!\n\nWhat type of workspace are you looking for?`);
- const available=office.prices?.map(p=>p.service)||[];
+ const available=office.services||office.prices?.map(p=>p.service)||[];
  if(!available.length){say('Workspace availability is not included in this local preview.');actions();return;}
  choices([...new Set(available)].map(name=>[name,()=>{service=name;showOffice();if(serviceCopy[name])say(serviceCopy[name]);say('You can ask me a question, request a quote, or book a tour.');composer.hidden=false;actions();}]));
 }
@@ -61,7 +68,7 @@ function dateValue(date){return `${date.getFullYear()}-${String(date.getMonth()+
 function requestForm(type){
  composer.hidden=true;officePanel.hidden=true;const form=el('form','chat-request');const callback=type==='callback',tour=type==='tour';
  form.append(el('h3','',callback?'Request a callback':tour?'Tour details':'Quote details'));
- const phoneRow=el('div','chat-phone-row');form.append(phoneRow);const code=field(phoneRow,'Country code','tel','+65'),phone=field(phoneRow,'Phone number','tel');code.pattern='\\+[0-9]{1,3}';code.autocomplete='tel-country-code';phone.pattern=String.raw`[0-9 \(\)\-]{6,20}`;phone.autocomplete='tel-national';
+ const phoneRow=el('div','chat-phone-row');form.append(phoneRow);const code=field(phoneRow,'Country code','tel',site==='workwise'?'+852':'+65'),phone=field(phoneRow,'Phone number','tel');code.pattern='\\+[0-9]{1,3}';code.autocomplete='tel-country-code';phone.pattern=String.raw`[0-9 \(\)\-]{6,20}`;phone.autocomplete='tel-national';
  if(callback){
   const times=Array.from({length:16},(_,i)=>`${String(9+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`);
   const from=select(form,'Preferred callback range',times.slice(0,-1)),to=select(form,'End time',times.slice(1));
@@ -72,7 +79,7 @@ function requestForm(type){
   if(tour)select(form,'Time',Array.from({length:17},(_,i)=>{const hour=9+Math.floor(i/2);return `${(hour+11)%12+1}:${i%2?'30':'00'} ${hour>=12?'PM':'AM'}`;}));
   else{const term=select(form,'Contract Term',['Select term',...Array.from({length:12},(_,i)=>`${i+1} ${i?'months':'month'}`)]);term.options[0].value='';term.options[0].disabled=true;}
   const label=el('label','chat-field');label.append(el('span','','Final remarks'));const remarks=el('textarea');remarks.name='Final remarks';remarks.rows=3;remarks.placeholder=tour?'Preferred start date, term, or other details.':'Layout, amenities, or anything else we should know.';label.append(remarks);form.append(label);
-  const opt=el('label','chat-consent');const checkbox=el('input');checkbox.type='checkbox';checkbox.name='Email updates';opt.append(checkbox,el('span','',consent));form.append(opt);
+  const opt=el('label','chat-consent');const checkbox=el('input');checkbox.type='checkbox';checkbox.name='Email updates';opt.append(checkbox,el('span','',consent.replace('CEOSUITE',brandName)));form.append(opt);
  }
  submit(form,callback?'Request callback':'Submit',()=>{
   const summary=el('dl','chat-summary');for(const [key,value] of [...Object.entries(lead),...new FormData(form)]){summary.append(el('dt','',key),el('dd','',value));}
