@@ -33,7 +33,7 @@
   const footer = document.querySelector('footer') || document.getElementById('ww-footer');
   if (footer) {
     footer.outerHTML = `<footer class="ww-footer"><div class="ww-wrap">
-      <div class="ww-footer-grid"><div>${link('index.html',logo,'ww-logo')}<p>A little space. A lot of possibility.<br>Flexible workspaces in Hong Kong.</p>${link('../ceosuite/','Part of the CEO SUITE family ↗')}</div>
+      <div class="ww-footer-grid">
       <div><h2>Find your space</h2><nav aria-label="Workspace links">${link('coworking.html','Coworking')}${link('private-offices.html','Private offices')}${link('meeting-room.html','Meeting rooms')}${link('virtual-office.html','Virtual offices')}${link('booking.html','Book a workspace')}</nav></div>
       <div><h2>Get to know us</h2><nav aria-label="About Work Wise">${link('why-choose-us.html','Why Work Wise?')}${link('locations.html','Our locations')}${link('blogs.html','Stories & ideas')}${link('faqs.html','FAQs')}${link('property-owner.html','Partner with us')}</nav></div>
       <div><h2>Come say hello</h2><nav aria-label="Contact Work Wise">${link('book-a-tour.html','Book a tour')}${link('get-in-touch.html','Get in touch')}<a href="tel:+85267953268">+852 6795 3268</a><a href="https://www.instagram.com/ceosuite/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/company/ceo-suite" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav></div></div>

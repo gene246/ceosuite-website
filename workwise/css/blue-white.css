@@ -146,7 +146,7 @@ html[data-site="workwise"] .ww-community h2{color:#fff;font-size:52px}
 .ww-final p{color:var(--muted);font-size:19px;margin:20px auto 28px}
 .ww-final .ww-button{margin:0 6px 10px}
 footer.ww-footer{padding:65px 0 24px;background:var(--blue);color:#fff}
-.ww-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:45px}
+.ww-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:45px}
 .ww-footer .ww-logo{width:110px;filter:brightness(0) invert(1)}
 .ww-footer .ww-logo img{width:110px;height:66px}
 .ww-footer p{font-size:15px;max-width:240px;color:#e2ecff;margin:20px 0}
@@ -259,7 +259,7 @@ html[data-site="workwise"] .ww-home .ww-section{content-visibility:auto;contain-
   .ww-hero-grid{grid-template-columns:1fr;gap:24px}.ww-hero{padding:40px 0 55px}.ww-hero-copy>p:not(.ww-kicker){max-width:440px}html[data-site="workwise"] .ww-hero h1{font-size:clamp(62px,11vw,86px);max-width:620px}.ww-photo-playground{width:min(550px,96%);margin:auto;min-height:480px}.ww-photo-main{height:340px}.ww-photo-small{height:190px;right:0}.ww-sticker{right:0}.ww-asterisk{left:-8px}
   .ww-ribbon-track{font-size:17px;gap:18px;flex-wrap:wrap;padding:0 20px;white-space:normal}.ww-ribbon-track b:nth-of-type(2){display:none}.ww-ribbon-track span{white-space:nowrap}
   .ww-section{padding:68px 0}.ww-section-heading{align-items:start}.ww-section-heading>p{max-width:230px;font-size:16px}.ww-space-panel{grid-template-columns:1fr}.ww-space-photo{min-height:330px}.ww-space-copy{padding:32px}.ww-space-copy>p{max-width:none}.ww-good-grid{grid-template-columns:1fr;gap:35px}.ww-good-intro p{max-width:500px}.ww-benefits{gap:30px}.ww-community h2{font-size:42px!important}.ww-community-copy{padding:30px}.ww-community-photo{min-height:390px}.ww-faq-grid{grid-template-columns:1fr;gap:25px}.ww-faq-intro p{max-width:500px}.ww-location-meta{display:block}.ww-location-tag{display:inline-block;margin-top:14px}
-  .ww-footer-grid{grid-template-columns:1fr 1fr;gap:32px}.ww-footer-bottom{flex-direction:column;gap:12px}.ww-footer{padding-bottom:90px!important}
+  .ww-footer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.ww-footer-bottom{flex-direction:column;gap:12px}.ww-footer{padding-bottom:90px!important}
 }
 @media(max-width:500px){
   html[data-site="workwise"] main ul.products{grid-template-columns:1fr}
@@ -268,7 +268,7 @@ html[data-site="workwise"] .ww-home .ww-section{content-visibility:auto;contain-
   html[data-site="workwise"][data-theme="wise"] main .interior-hero:not(.interior-hero--feature)>img{position:static;width:100%;height:170px}
   .ww-hero{padding-top:32px}.ww-kicker{font-size:13px}html[data-site="workwise"] .ww-hero h1{font-size:clamp(43px,13.8vw,56px);line-height:1.02;margin:22px 0}.ww-hero-copy>p:not(.ww-kicker){font-size:18px;max-width:310px}.ww-hero-actions{gap:16px}.ww-hero-actions .ww-button{padding:14px 18px;font-size:15px;gap:14px}.ww-text-link{font-size:14px}.ww-photo-playground{min-height:365px;margin-top:10px}.ww-photo-main{top:34px;height:255px;border-width:5px;border-top-left-radius:75px;width:94%;left:0}.ww-photo-small{height:140px;width:43%;bottom:0;border-width:5px}.ww-sticker{width:90px;height:90px;font-size:12px;top:7px;right:3px;outline-width:4px}.ww-sticker strong{font-size:26px}.ww-asterisk{font-size:72px;top:0}.ww-doodle{font-size:16px;left:7%;bottom:12px}.ww-doodle svg{width:65px;height:40px}.ww-small-note{font-size:13px!important}
   .ww-ribbon{padding:21px 0}.ww-ribbon-track{font-size:14px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px 15px;text-align:center}.ww-ribbon-track b:nth-of-type(2){display:none}.ww-ribbon-track b{font-size:24px}
-  .ww-section-heading{display:block}.ww-section-heading>p{max-width:300px;margin-top:20px}html[data-site="workwise"] .ww-home h2{font-size:43px}.ww-tabs{gap:8px}.ww-tabs button{font-size:14px;padding:11px 15px}.ww-space-panel{border-radius:22px}.ww-space-photo{min-height:235px}.ww-space-copy{padding:26px}.ww-space-copy h3{font-size:30px!important}.ww-space-bottom{gap:18px}.ww-space-bottom .ww-button{font-size:15px;padding:12px 19px}.ww-perks{font-size:13px;gap:8px 12px}.ww-benefits{column-gap:22px}.ww-benefits h3{font-size:21px!important}.ww-benefits p{font-size:15px}.ww-locations{grid-template-columns:1fr;gap:12px}.ww-location-meta{display:flex;gap:10px}.ww-location h3{font-size:24px!important}.ww-location-tag{font-size:11px;margin-top:0;padding:6px 9px}.ww-location-meta p{font-size:13px}.ww-community{grid-template-columns:1fr;border-radius:24px}.ww-community-photo{min-height:0;height:270px}.ww-community-copy{padding:32px}.ww-community-copy h2{font-size:43px!important}.ww-faqs summary{font-size:19px}.ww-final{padding:65px 22px}.ww-final .ww-button{font-size:16px}.ww-footer-grid{gap:30px 20px}.ww-footer-grid>div:first-child{grid-column:1/-1}.ww-footer p{max-width:290px}.ww-footer-bottom div{gap:15px}.ww-footer-bottom{margin-top:35px}
+  .ww-section-heading{display:block}.ww-section-heading>p{max-width:300px;margin-top:20px}html[data-site="workwise"] .ww-home h2{font-size:43px}.ww-tabs{gap:8px}.ww-tabs button{font-size:14px;padding:11px 15px}.ww-space-panel{border-radius:22px}.ww-space-photo{min-height:235px}.ww-space-copy{padding:26px}.ww-space-copy h3{font-size:30px!important}.ww-space-bottom{gap:18px}.ww-space-bottom .ww-button{font-size:15px;padding:12px 19px}.ww-perks{font-size:13px;gap:8px 12px}.ww-benefits{column-gap:22px}.ww-benefits h3{font-size:21px!important}.ww-benefits p{font-size:15px}.ww-locations{grid-template-columns:1fr;gap:12px}.ww-location-meta{display:flex;gap:10px}.ww-location h3{font-size:24px!important}.ww-location-tag{font-size:11px;margin-top:0;padding:6px 9px}.ww-location-meta p{font-size:13px}.ww-community{grid-template-columns:1fr;border-radius:24px}.ww-community-photo{min-height:0;height:270px}.ww-community-copy{padding:32px}.ww-community-copy h2{font-size:43px!important}.ww-faqs summary{font-size:19px}.ww-final{padding:65px 22px}.ww-final .ww-button{font-size:16px}.ww-footer-grid{grid-template-columns:1fr;gap:30px}.ww-footer p{max-width:290px}.ww-footer-bottom div{gap:15px}.ww-footer-bottom{margin-top:35px}
 }
 @media(prefers-reduced-motion:reduce){
   html[data-site="workwise"]{scroll-behavior:auto!important}
@@ -393,6 +393,9 @@ html[data-site="workwise"] .ww-kiln-letter[role="button"]:focus{outline:none!imp
 @media(prefers-reduced-motion:reduce){.ww-intro{display:none}.ww-kiln-letter{transform:none;transition:none}}
 /* Source motion restored at the point where each element becomes visible. */
 .ww-wordmark-window{overflow:hidden;padding-block:10px}
+.ww-footer .ww-wordmark-window{margin-top:44px}
+.ww-footer-grid>div{min-width:0}
+.ww-footer-grid a{overflow-wrap:anywhere}
 .ww-kiln-fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--fade-delay,0ms)}
 .ww-kiln-fade.ww-kiln-entered{opacity:1;transform:none}
 .ww-kiln-controls .ww-to-top{overflow:hidden;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-radius .35s}
