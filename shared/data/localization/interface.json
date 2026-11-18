@@ -228,7 +228,11 @@
     "No results. Try another keyword.": "沒有結果，請嘗試其他關鍵字。",
     "Search results": "搜尋結果",
     "What are you looking for?": "您在尋找甚麼？",
-    "Search": "搜尋"
+    "Search": "搜尋",
+    "Start Time": "開始時間",
+    "End Time": "結束時間",
+    "Previous Month": "上一個月",
+    "Next Month": "下一個月"
   },
   "zh-Hans": {
     "Make yourself at work.": "自在工作，从这里开始。",
@@ -457,7 +461,11 @@
     "No results. Try another keyword.": "没有结果，请尝试其他关键词。",
     "Search results": "搜索结果",
     "What are you looking for?": "您在寻找什么？",
-    "Search": "搜索"
+    "Search": "搜索",
+    "Start Time": "开始时间",
+    "End Time": "结束时间",
+    "Previous Month": "上个月",
+    "Next Month": "下个月"
   },
   "ko": {
     "Home": "홈",
@@ -592,7 +600,11 @@
     "No results. Try another keyword.": "결과가 없습니다. 다른 검색어를 입력하세요.",
     "Search results": "검색 결과",
     "What are you looking for?": "무엇을 찾고 계신가요?",
-    "Search": "검색"
+    "Search": "검색",
+    "Start Time": "시작 시간",
+    "End Time": "종료 시간",
+    "Previous Month": "이전 달",
+    "Next Month": "다음 달"
   },
   "ja": {
     "Home": "ホーム",
@@ -727,7 +739,11 @@
     "No results. Try another keyword.": "結果がありません。別のキーワードをお試しください。",
     "Search results": "検索結果",
     "What are you looking for?": "何をお探しですか？",
-    "Search": "検索"
+    "Search": "検索",
+    "Start Time": "開始時間",
+    "End Time": "終了時間",
+    "Previous Month": "前の月",
+    "Next Month": "次の月"
   },
   "ms": {
     "Home": "Utama",
@@ -862,7 +878,11 @@
     "No results. Try another keyword.": "Tiada hasil. Cuba kata kunci lain.",
     "Search results": "Hasil carian",
     "What are you looking for?": "Apakah yang anda cari?",
-    "Search": "Cari"
+    "Search": "Cari",
+    "Start Time": "Masa Mula",
+    "End Time": "Masa Tamat",
+    "Previous Month": "Bulan Sebelumnya",
+    "Next Month": "Bulan Seterusnya"
   },
   "id": {
     "Home": "Beranda",
@@ -997,7 +1017,11 @@
     "No results. Try another keyword.": "Tidak ada hasil. Coba kata kunci lain.",
     "Search results": "Hasil pencarian",
     "What are you looking for?": "Apa yang Anda cari?",
-    "Search": "Cari"
+    "Search": "Cari",
+    "Start Time": "Waktu Mulai",
+    "End Time": "Waktu Selesai",
+    "Previous Month": "Bulan Sebelumnya",
+    "Next Month": "Bulan Berikutnya"
   },
   "fil": {
     "Home": "Home",
@@ -1132,7 +1156,11 @@
     "No results. Try another keyword.": "Walang resulta. Subukan ang ibang salita.",
     "Search results": "Mga resulta ng paghahanap",
     "What are you looking for?": "Ano ang hinahanap ninyo?",
-    "Search": "Maghanap"
+    "Search": "Maghanap",
+    "Start Time": "Oras ng Simula",
+    "End Time": "Oras ng Pagtatapos",
+    "Previous Month": "Nakaraang Buwan",
+    "Next Month": "Susunod na Buwan"
   },
   "th": {
     "Home": "หน้าแรก",
@@ -1267,7 +1295,11 @@
     "No results. Try another keyword.": "ไม่พบผลลัพธ์ ลองใช้คำค้นหาอื่น",
     "Search results": "ผลการค้นหา",
     "What are you looking for?": "คุณกำลังมองหาอะไร",
-    "Search": "ค้นหา"
+    "Search": "ค้นหา",
+    "Start Time": "เวลาเริ่มต้น",
+    "End Time": "เวลาสิ้นสุด",
+    "Previous Month": "เดือนก่อนหน้า",
+    "Next Month": "เดือนถัดไป"
   },
   "vi": {
     "Home": "Trang chủ",
@@ -1402,6 +1434,10 @@
     "No results. Try another keyword.": "Không có kết quả. Hãy thử từ khóa khác.",
     "Search results": "Kết quả tìm kiếm",
     "What are you looking for?": "Bạn đang tìm gì?",
-    "Search": "Tìm kiếm"
+    "Search": "Tìm kiếm",
+    "Start Time": "Giờ Bắt Đầu",
+    "End Time": "Giờ Kết Thúc",
+    "Previous Month": "Tháng Trước",
+    "Next Month": "Tháng Sau"
   }
 }

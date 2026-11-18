@@ -19,7 +19,7 @@ const selector = [
 ].join(',');
 const carouselControls = '.squeeze-nav button,.stagger-controls button,.orbit-controls button,.country-stack-controls button,.arc-controls button,.swiper-button-prev,.swiper-button-next,.office-tabs-mobile-prev,.office-tabs-mobile-next,.listing-photo-controls button,.chat-photo-controls button';
 const cards = 'main :is(.liquid-card,.service-glass-card,.workspace-card-details,.arc-caption,.squeeze-caption,.country-photo-caption) :is(a[href],button)';
-const excluded = '.brand-menu-toggle,.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger';
+const excluded = '.brand-menu-toggle,.squeeze-strip,.disclosure-button,.faq-question,.accordion__trigger,.enquiry-flow button';
 
 // Lock the fill to the entry point, so moving inside the button never chases
 // the pointer. Keyboard focus uses the centre; touch keeps native press feedback.

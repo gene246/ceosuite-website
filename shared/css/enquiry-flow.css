@@ -295,7 +295,72 @@ html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {grid-template-colum
 html[data-site="ceosuite"] #guided-enquiry .ef-state-column {display:flex;flex-direction:column;gap:24px;min-width:0}
 html[data-site="ceosuite"] #guided-enquiry .ef-country-group {padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 html[data-site="ceosuite"] #guided-enquiry .ef-country-group .ef-choices {margin-left:20px}
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-choice::before {background:#772b35;opacity:1;clip-path:circle(0 at var(--choice-x,50%) var(--choice-y,50%));transition:clip-path .55s cubic-bezier(.22,1,.36,1)}
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-choice:is(:hover,:focus-visible):not(:disabled)::before {clip-path:circle(150% at var(--choice-x,50%) var(--choice-y,50%))}
-html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-choice:is(:hover,:focus-visible):not(:disabled) {color:#fff;border-color:#772b35}
 @media(max-width:600px){html[data-site="ceosuite"] #guided-enquiry .ef-state-groups {grid-template-columns:1fr;gap:24px}}
+
+/* A real fill layer avoids competing theme pseudo-elements hiding the reveal. */
+html[data-site="ceosuite"] #guided-enquiry {overflow-x:clip}
+html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button {isolation:isolate;position:relative;overflow:hidden;background:#f6f1e9!important;color:#772b35!important;transform:none;scale:1;transition:scale .28s cubic-bezier(.22,1,.36,1),border-color .25s}
+html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button::before {display:none!important}
+html[data-site="ceosuite"] #guided-enquiry .ef-motion-button>.ef-motion-fill {position:absolute;inset:0;z-index:0;pointer-events:none;background:#772b35;border-radius:inherit;clip-path:circle(0% at var(--ef-fill-x,50%) var(--ef-fill-y,50%));transition:clip-path .42s cubic-bezier(.22,1,.36,1)}
+html[data-site="ceosuite"] #guided-enquiry .ef-motion-button>:not(.ef-motion-fill) {position:relative;z-index:1;color:inherit;transition:color .24s ease,scale .3s ease,opacity .24s ease;transform-origin:left center}
+html[data-site="ceosuite"] #guided-enquiry .ef-motion-button.ef-purpose>b {position:absolute}
+html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button[aria-pressed="true"] {background:#772b35!important;color:white!important}
+html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-motion-button:focus-visible:not(:disabled) {color:white!important}
+html[data-site="ceosuite"] #guided-enquiry .ef-motion-button:focus-visible>.ef-motion-fill {clip-path:circle(150% at 50% 50%)}
+@media(hover:hover){
+ html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow .ef-motion-button:hover:not(:disabled) {scale:1.015;color:white!important;transform:none}
+ html[data-site="ceosuite"] #guided-enquiry .ef-motion-button:hover:not(:disabled)>.ef-motion-fill {clip-path:circle(150% at var(--ef-fill-x,50%) var(--ef-fill-y,50%))}
+ html[data-site="ceosuite"] #guided-enquiry .ef-motion-button:hover:not(:disabled)>:not(.ef-motion-fill) {scale:1.02;animation:ef-label-fade .3s ease both}
+}
+html[data-site="ceosuite"][data-theme="ivory"] #guided-enquiry.enquiry-flow button.ef-motion-button:active:not(:disabled) {scale:.975;transform:none}
+@keyframes ef-label-fade {0%{opacity:1}40%{opacity:.55}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-site="ceosuite"] #guided-enquiry .ef-motion-button,html[data-site="ceosuite"] #guided-enquiry .ef-motion-button>* {transition:none!important;animation:none!important;scale:1!important}}
+
+/* Calendar20: centered calendar with a time-preset rail, stacked on phones. */
+html[data-site] #guided-enquiry.enquiry-flow .ef-layout-schedule {display:grid;grid-template-columns:minmax(0,1fr);max-width:680px;width:100%;margin-inline:auto;gap:24px}
+html[data-site] #guided-enquiry .ef-schedule-card {--schedule-accent:#772b35;--schedule-soft:#f6f1e9;display:grid;grid-template-columns:minmax(0,1fr) 184px;width:100%;max-width:680px;margin-inline:auto;border:1px solid #e1dcd5;border-radius:20px;background:#fff;box-shadow:0 8px 28px #28231f08;overflow:hidden;font:400 14px/1.4 var(--ui,sans-serif);color:#28231f}
+html[data-site="workwise"] #guided-enquiry .ef-schedule-card {--schedule-accent:#29246a;--schedule-soft:#f0f1f8;border-color:#dedfea}
+html[data-site] #guided-enquiry .ef-schedule-card.ef-schedule-date-only {grid-template-columns:minmax(0,1fr);max-width:440px}
+html[data-site] #guided-enquiry .ef-schedule-calendar {padding:24px;min-width:0}
+html[data-site] #guided-enquiry .ef-schedule-month {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
+html[data-site] #guided-enquiry .ef-schedule-month strong {font:600 16px/1.4 var(--ui,sans-serif);text-align:center;text-transform:none}
+html[data-site] #guided-enquiry .ef-schedule-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+html[data-site] #guided-enquiry .ef-schedule-weekday {font-size:12px;text-align:center;color:#655b55;padding-bottom:8px;overflow:hidden}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button.ef-motion-button {position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;width:100%;padding:8px 4px;background:var(--schedule-soft)!important;color:var(--schedule-accent)!important;border:1px solid transparent;border-radius:9px;box-shadow:none!important;font:500 14px/1.25 var(--ui,sans-serif)!important;transform:none;scale:1;transition:scale .25s ease,color .2s ease,border-color .2s ease;cursor:pointer}
+html[data-site] #guided-enquiry .ef-schedule-card .ef-motion-label {position:relative;z-index:1;pointer-events:none;transition:scale .25s ease,color .2s ease}
+html[data-site] #guided-enquiry .ef-schedule-card .ef-motion-fill {position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--schedule-accent);clip-path:circle(0% at var(--ef-fill-x,50%) var(--ef-fill-y,50%));transition:clip-path .4s cubic-bezier(.22,1,.36,1)}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button.ef-schedule-month-button {width:36px;min-height:36px;flex:none;background:transparent!important;font-size:24px!important}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button[aria-current="date"] {border-color:var(--schedule-accent);box-shadow:inset 0 0 0 1px var(--schedule-accent)!important}
+html[data-site] #guided-enquiry .ef-schedule-card button[aria-current="date"]::after {content:'';position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;background:currentColor;border-radius:50%;z-index:1}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button[aria-pressed="true"] {background:var(--schedule-accent)!important;color:white!important}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button:disabled {opacity:.36;cursor:not-allowed;scale:1!important}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button:focus-visible {outline:2px solid var(--schedule-accent);outline-offset:-2px;color:white!important}
+html[data-site] #guided-enquiry .ef-schedule-card button:focus-visible>.ef-motion-fill {clip-path:circle(150% at 50% 50%)}
+html[data-site] #guided-enquiry .ef-schedule-times {min-width:0;padding:24px 18px;border-left:1px solid #e1dcd5;display:flex;flex-direction:column;gap:12px;position:relative}
+html[data-site] #guided-enquiry .ef-schedule-time-heading {display:flex;flex-direction:column;gap:3px;font-size:14px}
+html[data-site] #guided-enquiry .ef-schedule-zone {font-size:11px;color:#655b55;overflow-wrap:anywhere}
+html[data-site] #guided-enquiry .ef-schedule-slots {display:grid;gap:8px;overflow-y:auto;max-height:268px;padding:3px;scrollbar-width:thin;scrollbar-color:#cfc7bd transparent;overscroll-behavior:contain}
+html[data-site] #guided-enquiry .ef-schedule-time-tabs {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-time-tabs button {font-size:11px!important;min-height:36px}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button.ef-schedule-flexible {width:auto;padding:10px 16px;margin:18px auto 0}
+@media(hover:hover){
+ html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button:hover:not(:disabled) {color:white!important;scale:1.035}
+ html[data-site] #guided-enquiry .ef-schedule-card button:hover:not(:disabled)>.ef-motion-fill {clip-path:circle(150% at var(--ef-fill-x,50%) var(--ef-fill-y,50%))}
+ html[data-site] #guided-enquiry .ef-schedule-card button:hover:not(:disabled)>.ef-motion-label {scale:1.02}
+}
+html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button:active:not(:disabled) {scale:.96!important}
+@media(max-width:600px){
+ html[data-site] #guided-enquiry .ef-schedule-card {grid-template-columns:minmax(0,1fr);max-width:380px;border-radius:16px}
+ html[data-site] #guided-enquiry .ef-schedule-calendar {padding:16px 12px}
+ html[data-site] #guided-enquiry .ef-schedule-days {gap:4px}
+ html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card button.ef-schedule-day {min-height:38px;font-size:13px!important}
+ html[data-site] #guided-enquiry .ef-schedule-times {border-left:0;border-top:1px solid #e1dcd5;padding:16px}
+ html[data-site] #guided-enquiry .ef-schedule-time-heading {flex-direction:row;align-items:center;justify-content:space-between}
+ html[data-site] #guided-enquiry .ef-schedule-slots {grid-template-columns:repeat(3,minmax(0,1fr));max-height:200px;gap:8px}
+ html[data-site] #guided-enquiry .ef-schedule-time-tabs {max-width:240px;width:100%;align-self:center}
+}
+@media(prefers-reduced-motion:reduce){html[data-site] #guided-enquiry .ef-schedule-card button,html[data-site] #guided-enquiry .ef-schedule-card button>* {animation:none!important;transition:none!important;scale:1!important}}
+@media(max-width:700px){
+ html[data-site]:has(main.has-enquiry-flow) .regional-contact-dock {position:static!important;inset:auto!important;display:flex!important;flex-direction:row!important;width:fit-content!important;max-width:100%;margin:24px auto!important;gap:12px}
+ html[data-site]:has(main.has-enquiry-flow) .regional-contact-dock :is(.workspace-call,.workspace-whatsapp,.workspace-chat) {position:static!important;inset:auto!important;margin:0!important;width:44px!important;height:44px!important}
+}

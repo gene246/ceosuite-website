@@ -25,7 +25,7 @@ with sync_playwright() as pw:
   page.locator('#ef-name').fill('Layout Verification')
   page.locator('.ef-footer .ef-primary').click()
   expect(page.locator('.ef-send button')).to_have_count(2)
-  page.wait_for_function("document.querySelector('.ef-review button')?.dataset.ceoButton==='primary'")
+  page.wait_for_function("document.querySelector('.ef-review button')?.classList.contains('ef-motion-button')")
   assert page.locator('.ef-send').evaluate('(e)=>getComputedStyle(e).justifyContent')=='flex-start'
   assert page.locator('.ef-review').evaluate('(e)=>getComputedStyle(e.querySelector("th")).fontSize===getComputedStyle(e.querySelector("td")).fontSize')
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1')
