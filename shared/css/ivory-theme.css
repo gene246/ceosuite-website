@@ -425,7 +425,7 @@ html[data-site="ceosuite"][data-theme="ivory"] header.workspace-header .nav-menu
 html[data-site="ceosuite"][data-theme="ivory"] main .ceo-client::before {content:none}
 html[data-site="ceosuite"][data-theme="ivory"] main .ceo-client>.section-seam {display:none}
 html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure:is([data-side="-1"],[data-side="1"]) {background:#e8d9d8;color:#493338;opacity:1;box-shadow:0 10px 26px #542b3420}
-html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure[data-side="0"] {background:var(--paper);color:var(--ink)}
+html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure[data-side="0"] {background:#e5e9ed;color:var(--ink);border-color:#772b3566;box-shadow:0 16px 36px #28231f24}
 
 /* CEO SUITE: white surfaces with the original burgundy and muted brass accents.
    Keep the legacy theme attribute so all existing component rules still apply. */
