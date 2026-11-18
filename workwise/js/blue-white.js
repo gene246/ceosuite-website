@@ -74,6 +74,33 @@
     mountAmbient();
     window.addEventListener('brand:visit',mountAmbient);
   });
+  function mountLocationHero(){
+    const hero=document.querySelector('main > #workwise-location-detail-banner-slider');
+    if(!hero||hero.classList.contains('ww-location-hero'))return;
+    const layout=hero.firstElementChild, media=layout?.children[0], copy=layout?.children[1];
+    if(!media||!copy)return;
+    hero.classList.add('ww-location-hero');
+    layout.classList.add('ww-location-hero-layout');
+    media.classList.add('ww-location-hero-media');
+    copy.classList.add('ww-location-hero-copy');
+    const title=copy.querySelector('h2');
+    if(title){const h1=document.createElement('h1');h1.className=title.className;h1.textContent=title.textContent;title.replaceWith(h1);}
+    const description=copy.querySelector('h1 + div');
+    description?.classList.add('ww-location-description');
+    description?.querySelectorAll('p').forEach(p=>{if(!p.textContent.trim())p.remove();});
+    const contacts=description?.nextElementSibling;
+    contacts?.classList.add('ww-location-contacts');
+    if(contacts&&!contacts.querySelector('a'))contacts.hidden=true;
+    const actions=contacts?.nextElementSibling;
+    if(actions){
+      actions.classList.add('ww-location-actions');
+      const tour=document.createElement('a');tour.href=local('book-a-tour.html');tour.className='ww-button';tour.textContent='Book a tour';
+      actions.prepend(tour);
+    }
+    if(media.querySelectorAll('.swiper-slide').length<2)media.querySelectorAll('button').forEach(button=>{button.hidden=true;});
+  }
+  mountLocationHero();
+  window.addEventListener('brand:visit',mountLocationHero);
   const main = document.querySelector('main');
   if (main) {
     main.id ||= 'main';

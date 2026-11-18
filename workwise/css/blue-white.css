@@ -1,5 +1,6 @@
 @import url('../../shared/css/typography.css');
 @import url('./ambient.css');
+@import url('./location-hero.css');
 /* Work Wise owns its visual language. CEO SUITE never loads this sheet. */
 html[data-site="workwise"][data-theme="wise"]{
   --blue:#29246a;--deep-blue:#201c52;--sky:#f1f3f8;--ink:#172b4d;--paper:#fff;--wash:#f6f7f9;

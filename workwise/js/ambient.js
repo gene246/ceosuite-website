@@ -5,7 +5,7 @@ export function mountAmbient(){
   if(document.documentElement.dataset.site!=='workwise')return;
   const main=document.querySelector('main');
   if(!main)return;
-  const selector='.ww-section,.ww-final,.ww-directory,.ww-editorial-header,.wise-common-banner,.workwise-inclusions,.wise-content-card-with-icon,.wise-text-image-card-small,.wise-text-image-card-v2,.wise-text-image-card,.wise-ready-to-work,.concept-contact-banner,.office-squeeze';
+  const selector='.ww-section,.ww-final,.ww-directory,.ww-editorial-header,.ww-location-hero,.wise-common-banner,.workwise-inclusions,.wise-content-card-with-icon,.wise-text-image-card-small,.wise-text-image-card-v2,.wise-text-image-card,.wise-ready-to-work,.concept-contact-banner,.office-squeeze';
   const variants=['waves','arcs','facets'],sections=new Map();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const events=new AbortController();
