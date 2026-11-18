@@ -81,6 +81,11 @@
       "id": "ceo-subtle-section-backgrounds",
       "decision": "Use section-specific warm refraction, silk waves, sparse contours, soft glints and quiet reading surfaces for CEO SUITE. Reuse architectural-glass pointer, scroll and visibility handling. Keep Work Wise unchanged, footer black, text opaque, and reduced-motion/transparency fallbacks.",
       "source": "User request for subtle interactive backgrounds; public 21st Glass Refraction Hero, Gradient Wave and Elegant Dark Pattern previews, November 2026"
+    },
+    {
+      "id": "workwise-centered-scroll-hero",
+      "decision": "Work Wise homepage only: centered headline, soft blue atmosphere and clear paired actions inspired by Jahed Hero 1. The hero recedes and tilts behind the next section during native scrolling, inspired by UI Layout Hero scroll animation. Use smaller motion on mobile, a static reduced-motion fallback and existing brand fonts. Other page layouts remain unchanged.",
+      "source": "User-selected 21st references, 2026-11-18"
     }
   ],
   "evidence": [],

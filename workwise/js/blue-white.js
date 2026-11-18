@@ -26,9 +26,9 @@
   }
   import(new URL('../../shared/js/regional-navigation.js',moduleBase));
   import(new URL('logo-wave.js',moduleBase)).then(({mountLogoWave})=>mountLogoWave(document.querySelector('.ww-header .ww-logo')));
-  import(new URL('hero-shader.js',moduleBase)).then(({mountHeroShader})=>{
-    mountHeroShader();
-    window.addEventListener('brand:visit',mountHeroShader);
+  import(new URL('hero-scroll.js',moduleBase)).then(({mountHeroScroll})=>{
+    mountHeroScroll();
+    window.addEventListener('brand:visit',mountHeroScroll);
   });
   const footer = document.querySelector('footer') || document.getElementById('ww-footer');
   if (footer) {
