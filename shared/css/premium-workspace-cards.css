@@ -1,11 +1,11 @@
-/* White cards, softly faded photographs, and a burgundy spotlight.
+/* Cream workspace cards, softly faded photographs, and a burgundy spotlight.
    Scoped to the CEO SUITE homepage; service and location cards keep their skins. */
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .container-sm {display:block}
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .container-sm>h5+div {
  max-width:none;min-width:0;margin:0;border:0;padding:39px 0 0;
 }
 
-/* Meeting plans share the homepage material while preserving their booking links. */
+/* Meeting plans retain their white surfaces and existing booking links. */
 html[data-site="ceosuite"][data-theme="ivory"] main#main .ceo-choose-perfect-meeting-plan .grid>div {
  position:relative;isolation:isolate;display:flex;flex-direction:column;padding:0;border:1px solid #772b3529;border-radius:22px;
  background:var(--paper,#fff)!important;backdrop-filter:none;box-shadow:0 6px 22px #28231f0a;translate:none!important;overflow:hidden;
@@ -27,7 +27,7 @@ html[data-site="ceosuite"] main#main .ceo-choose-perfect-meeting-plan .photo-gla
 html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .swiper-slide>a.group {
  --spotlight-x:50%;--spotlight-y:25%;position:relative;isolation:isolate;
  padding:0;border:1px solid #772b3529;border-radius:22px;overflow:hidden;
- background:var(--paper,#fff)!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+ background:#f6f1e9!important;backdrop-filter:none;-webkit-backdrop-filter:none;
  box-shadow:0 6px 22px #28231f0a;translate:none!important;
  transition:border-color .3s,box-shadow .3s;
 }
@@ -71,6 +71,13 @@ html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-prem
 @media(prefers-reduced-motion:reduce){
  html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-price {transition:none;transform:none!important}
  .ceo-home-flow .ceo-premium-workspace .premium-spotlight {transition:none}
+}
+
+/* Solid actions contrast with the cream card; retain the shared Flow animation. */
+html[data-site="ceosuite"][data-theme="ivory"] main#main.ceo-home-flow .ceo-premium-workspace .workspace-learn.ceo-button.ceo-button--flow {
+ --button-bg:#772b35;--button-ink:#fff;--button-reveal:#54202a;
+ --button-hover-bg:#772b35;--button-hover-ink:#fff;
+ border-color:transparent!important;
 }
 
 /* One continuous rounded edge. No masked border layers or competing red seams. */
