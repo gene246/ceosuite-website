@@ -17,12 +17,30 @@ async function start(){
   const [settings,routes]=await Promise.all([json('regions.json'),json('routes.json')]);
   const config=settings[brand];
   const urlLocale=location.pathname.split('/')[brand==='workwise'?2:1];
-  const locale=config.locales[root.dataset.locale||urlLocale]?root.dataset.locale||urlLocale:(brand==='workwise'?'en-hk':config.defaultLocale);
+  const locale=config.locales[root.dataset.locale||urlLocale]?root.dataset.locale||urlLocale:config.defaultLocale;
   const current=config.locales[locale];
+  const selectedLanguage=current.language||(locale==='zh-hk'?'zh-Hant':locale.startsWith('zh-')?'zh-Hans':'en');
+  const otherLocale=site=>{
+    if(site===brand)return locale;
+    if(site==='workwise')return selectedLanguage==='zh-Hans'?'zh-hans':selectedLanguage==='zh-Hant'?'zh-hk':'en-hk';
+    if(settings.ceosuite.locales[locale])return locale;
+    return selectedLanguage==='zh-Hans'?'zh-hans-hk':selectedLanguage==='zh-Hant'?'zh-hant-hk':'en-hk';
+  };
   root.dataset.locale=locale;root.lang=locale;
+  const contactCountry=settings.ceosuite.regions.find(r=>r.code===current.region)?.name||'Hong Kong';
+  const {messaging,formatPriceText}=await import('./regional-settings.js');
+  const supported=messaging[contactCountry]||messaging.default;
+  const channels=current.channels.filter(c=>supported.includes(c.label.toLowerCase().replace(/\s/g,'')));
+  const env=window.__ENV__?.[brand];
+  const emailAddress=current.email||env?.email;
+  if(!channels.some(c=>c.icon==='whatsapp')&&env?.whatsapp)channels.unshift({label:'WhatsApp',icon:'whatsapp',href:'https://wa.me/'+env.whatsapp.replace(/\D/g,'')});
   const selectedCity=new URLSearchParams(location.search).get('ceo_loc');
   const selectedState=brand==='ceosuite'&&selectedCity?Object.entries(routes.ceosuite).find(([,r])=>new URLSearchParams(r.query).get('ceo_loc')===selectedCity):null;
-  const internal=()=>selectedState?.[0]||root.dataset.routePage||((root.dataset.page||'index').replace(/\.html$/,'')+'.html');
+  const internal=()=>{
+    const city=new URLSearchParams(location.search).get('ceo_loc');
+    const state=brand==='ceosuite'&&city?Object.entries(routes.ceosuite).find(([,r])=>new URLSearchParams(r.query).get('ceo_loc')===city):null;
+    return state?.[0]||root.dataset.routePage||((root.dataset.page||'index').replace(/\.html$/,'')+'.html');
+  };
   if(selectedState?.[1].hero&&document.querySelector('.ceo-location-banner')){
     const hero=selectedState[1].hero;
     document.querySelector('.js-hero-subtitle').textContent=hero.city;
@@ -37,6 +55,13 @@ async function start(){
     url.search=search||row.query;url.hash=hash;return url;
   };
   const currentUrl=selected=>publicUrl(brand,internal(),selected,location.search,location.hash)||new URL(prefix(brand,selected),location.origin);
+  const sister=brand==='ceosuite'?'workwise':'ceosuite';
+  const sisterLink=node('a','regional-sister-brand');
+  sisterLink.href=publicUrl(sister,'index.html',otherLocale(sister)).href;
+  sisterLink.setAttribute('aria-label',sister==='workwise'?'Work Wise homepage':'CEO SUITE homepage');
+  sisterLink.title=sister==='workwise'?'Visit Work Wise':'Visit CEO SUITE';
+  sisterLink.append(image(sister==='workwise'?'/workwise/img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg':'/ceosuite/img/uploads/2026/10/Group-11.svg',sister==='workwise'?'Work Wise':'CEO SUITE'));
+
   const localizeLink=anchor=>{
     if(anchor.closest('[data-no-localize]')||anchor.hasAttribute('download'))return;
     const raw=anchor.getAttribute('href');if(!raw||raw==='#')return;
@@ -45,7 +70,7 @@ async function start(){
     if(url.origin!==location.origin)return;
     const match=url.pathname.match(/^\/(ceosuite|workwise)\/(.*)$/);if(!match)return;
     const site=match[1],file=match[2]||'index.html';
-    const selected=site===brand?locale:(site==='workwise'?(locale.startsWith('zh-')?'zh-hk':'en-hk'):(settings.ceosuite.locales[locale]?locale:'en-sg'));
+    const selected=otherLocale(site);
     const next=publicUrl(site,file,selected,url.search,url.hash);
     if(next&&next.href!==anchor.href)anchor.href=next.href;
   };
@@ -82,10 +107,10 @@ async function start(){
     else closeTimers.set(panel,setTimeout(()=>{if(!panel.classList.contains('is-open'))panel.hidden=true;},200));
     if(restore)trigger?.focus();
   }
-  const controls=node('div','regional-controls');controls.dataset.noLocalize='';controls.setAttribute('aria-label','Country and language');
+  const controls=node('div','regional-controls');controls.setAttribute('aria-label','Country and language');
   const menu=(kind,label,items)=>{
     const button=node('button','regional-trigger');button.type='button';button.setAttribute('aria-label',label);button.title=label;button.setAttribute('aria-expanded','false');
-    const panel=node('div',`regional-panel regional-panel-${kind}`);panel.hidden=true;panel.inert=true;panel.setAttribute('aria-hidden','true');panel.id='regional-'+kind;panel.dataset.noLocalize='';panel.setAttribute('aria-label',label);panel.setAttribute('role','navigation');button.setAttribute('aria-controls',panel.id);
+    const panel=node('div',`regional-panel regional-panel-${kind}`);panel.hidden=true;panel.inert=true;panel.setAttribute('aria-hidden','true');panel.id='regional-'+kind;panel.setAttribute('aria-label',label);panel.setAttribute('role','navigation');button.setAttribute('aria-controls',panel.id);
     panel.append(node('p','regional-panel-heading',kind==='region'?'Choose Your Country':'Choose Your Language'));
     const list=node('div','regional-options');
     for(const item of items){const a=node('a','regional-option');a.href=item.href;if(item.locale)a.dataset.locale=item.locale;if(item.active)a.setAttribute('aria-current','true');if(item.flag)a.append(image(item.flag));a.append(node('span','regional-option-label',item.label));list.append(a);}
@@ -124,12 +149,18 @@ async function start(){
     controls.append(button);return button;
   };
   const region=config.regions.find(r=>r.code===current.region)||{
-    ...settings.ceosuite.regions.find(r=>r.code===current.region),locales:[locale],defaultLocale:locale
+    ...[...settings.ceosuite.regions,...(settings.ceosuite.legacyRegions||[])].find(r=>r.code===current.region),locales:[locale],defaultLocale:locale
   };
   const flag=menu('region',`Country: ${region.name}`,config.regions.map(r=>{
-    const same=r.locales.find(l=>l.split('-')[0]===locale.split('-')[0]);
-    return {label:r.name,flag:r.flag,active:r.code===current.region,locale:same||r.defaultLocale,href:currentUrl(same||r.defaultLocale).href};
+    const languageOf=l=>config.locales[l].language||(l==='zh-hk'?'zh-Hant':l.startsWith('zh-')?'zh-Hans':l.split('-')[0]);
+    const same=r.locales.find(l=>languageOf(l)===languageOf(locale));
+    return {label:r.code==='hk'&&locale.startsWith('zh-')?(current.language==='zh-Hant'||locale==='zh-hk'?'中國 · 香港':'中国 · 香港'):r.name,flag:r.flag,active:r.code===current.region,locale:same||r.defaultLocale,href:currentUrl(same||r.defaultLocale).href};
   }));flag.append(image(region.flag,region.name));flag.insertAdjacentHTML('beforeend',chevronIcon);
+  if(brand==='workwise'){
+    const display=node('span','regional-fixed-region');display.title='Hong Kong';
+    display.append(image('/shared/assets/regional/hk.svg','Hong Kong'));
+    flag.replaceWith(display);document.getElementById('regional-region')?.remove();
+  }
   const language=menu('language',`Language: ${current.label}`,region.locales.map(l=>({label:config.locales[l].label,active:l===locale,locale:l,href:currentUrl(l).href})));
   language.append(node('span','',current.shortLabel));language.insertAdjacentHTML('beforeend',chevronIcon);
   const ceoSlot=document.querySelector('header .language-div');
@@ -137,6 +168,7 @@ async function start(){
   if(ceoSlot)ceoSlot.append(controls);
   else if(wiseSlot)wiseSlot.insertBefore(controls,wiseSlot.querySelector('.ww-menu-toggle'));
   else document.querySelector('header')?.append(controls);
+  controls.before(sisterLink);
   document.addEventListener('pointerdown',event=>{if(openPanel&&!openPanel.contains(event.target)&&!controls.contains(event.target))closePanel();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape')closePanel(true);});
   document.addEventListener('focusin',event=>{if(openPanel&&!openPanel.contains(event.target)&&!controls.contains(event.target))closePanel();});
@@ -145,7 +177,8 @@ async function start(){
   const dock=node('aside','regional-contact-dock');dock.setAttribute('aria-label','Contact options');dock.dataset.noLocalize='';
   document.querySelectorAll('.workspace-call,.workspace-whatsapp').forEach(el=>el.remove());
   const call=node('a','regional-contact workspace-call');call.href=current.phone;call.innerHTML=phoneIcon;call.append(node('span','regional-tooltip','Phone'));call.setAttribute('aria-label',`Phone ${current.phoneLabel}`);dock.append(call);
-  for(const channel of current.channels){
+  if(emailAddress){const email=node('a','regional-contact','@');email.href='mailto:'+emailAddress;email.setAttribute('aria-label','Email');dock.append(email);}
+  for(const channel of channels){
     const control=node(channel.href?'a':'button','regional-contact'+(channel.icon==='whatsapp'?' workspace-whatsapp':''));
     if(channel.href){control.href=channel.href;control.target='_blank';control.rel='noopener noreferrer';}else{control.type='button';control.setAttribute('aria-haspopup','dialog');}
     control.append(image(channel.icon==='whatsapp'?whatsappIcon:channel.icon));
@@ -169,16 +202,27 @@ async function start(){
   // Whole-document navigation keeps locale-specific data and legacy widgets isolated.
   // Rewrite only page links, leaving assets, external services and enquiry actions intact.
   rewriteLinks(document);
+  const footerLocations=[...document.querySelectorAll('footer a[href*="ceo_loc="]')];
+  const slots=footerLocations.map(a=>a.parentElement);
+  const sorted=[...footerLocations].sort((a,b)=>a.textContent.trim().localeCompare(b.textContent.trim(),'en'));
+  slots.forEach((slot,i)=>slot.replaceChildren(sorted[i]));
   new MutationObserver(changes=>{for(const change of changes){if(change.type==='attributes')localizeLink(change.target);else change.addedNodes.forEach(n=>{if(n.nodeType===1)rewriteLinks(n);});}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
 
   if(!locale.startsWith('en-')){
-    const [catalog,custom]=await Promise.all([json(`${brand}-${locale}.json`).catch(()=>null),json('interface.json')]);
-    const languageKey=locale.startsWith('zh-')?(locale==='zh-hk'?'zh-Hant':'zh-Hans'):locale.split('-')[0];
+    const [catalog,custom]=await Promise.all([json(`${brand}-${current.catalogLocale||locale}.json`).catch(()=>null),json('interface.json')]);
+    const languageKey=current.language||(locale.startsWith('zh-')?(locale==='zh-hk'?'zh-Hant':'zh-Hans'):locale.split('-')[0]);
     const fallback=brand==='workwise'&&locale==='zh-cn'?await json('workwise-zh-hans.json'):null;
-    const entries={...fallback?.messages,...fallback?.pageMessages?.[internal()],...catalog?.messages,...catalog?.pageMessages?.['index.html'],...catalog?.pageMessages?.[internal()],...custom[languageKey]};
-    const messages=new Map(Object.entries(entries).map(([a,b])=>[normalize(a),b]));
+    const entries=()=>({...fallback?.messages,...fallback?.pageMessages?.[internal()],...catalog?.messages,...catalog?.pageMessages?.['index.html'],...catalog?.pageMessages?.[internal()],...custom[languageKey]});
+    const messages=new Map(Object.entries(entries()).map(([a,b])=>[normalize(a),b]));
     const translate=text=>{
       const direct=messages.get(normalize(text));if(direct)return direct;
+      if(text.startsWith('Edit '))return (messages.get(normalize('Edit'))||'Edit')+' '+(translate(text.slice(5))||text.slice(5));
+      if(text.includes(': ')){
+        const [label,...parts]=text.split(': '),translated=messages.get(normalize(label));
+        if(translated)return translated+': '+(translate(parts.join(': '))||parts.join(': '));
+      }
+      const priced=text.replace(/\b(Per Month|Per Day|Per Hour|Billed Annually|You save|per year)\b/gi,part=>messages.get(normalize(part))||part);
+      if(priced!==text)return priced;
       if(text.includes(' · '))return text.split(' · ').map(part=>messages.get(normalize(part))||part).join(' · ');
       const decorated=text.match(/^([←−]\s*)?(.+?)(\s*\*|\s*→)?$/);
       const inner=decorated&&messages.get(normalize(decorated[2]));
@@ -191,16 +235,31 @@ async function start(){
       const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:text=>text.parentElement?.closest(skipped)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
       const texts=[];if(scope.nodeType===3)texts.push(scope);else while(walker.nextNode())texts.push(walker.currentNode);
       for(const text of texts){if(text.parentElement?.closest(skipped))continue;const translated=translate(text.nodeValue.trim());if(translated&&text.nodeValue.trim()!==translated)text.nodeValue=text.nodeValue.replace(/\S[\s\S]*\S|\S/,()=>translated);}
-      scope.querySelectorAll?.('[placeholder]').forEach(el=>{const value=messages.get(normalize(el.placeholder));if(value)el.placeholder=value;});
+      scope.querySelectorAll?.('[placeholder],[aria-label],[title]').forEach(el=>{for(const attribute of ['placeholder','aria-label','title']){const text=el.getAttribute(attribute);if(text){const value=translate(text);if(value)el.setAttribute(attribute,value);}}});
     };
     const hero=document.querySelector('#home-title');
     const heading=messages.get(normalize('Asia’s Premium Serviced Offices for Rent'));
     if(hero&&heading)hero.textContent=heading;
     apply(document.body);
+    window.addEventListener('brand:visit',()=>{
+      messages.clear();for(const [a,b] of Object.entries(entries()))messages.set(normalize(a),b);
+      apply(document.querySelector('main')||document.body);
+    });
     new MutationObserver(changes=>{for(const change of changes){if(change.type==='characterData')apply(change.target);else change.addedNodes.forEach(apply);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
     root.dataset.translationSource='official-catalog';
   }
   root.dataset.localeReady='true';
+  const formatPrices=scope=>{
+    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
+    const texts=[];if(scope.nodeType===3)texts.push(scope);else while(walker.nextNode())texts.push(walker.currentNode);
+    for(const text of texts){
+      if(text.parentElement?.closest('script,style,textarea,code,.price-reels,[translate="no"]'))continue;
+      const formatted=formatPriceText(text.nodeValue,locale);
+      if(formatted!==text.nodeValue)text.nodeValue=formatted;
+    }
+  };
+  formatPrices(document.body);
+  new MutationObserver(changes=>{for(const change of changes){if(change.type==='characterData')formatPrices(change.target);else change.addedNodes.forEach(formatPrices);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
   window.dispatchEvent(new CustomEvent('locale:ready',{detail:{brand,locale}}));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>start().catch(console.error),{once:true});

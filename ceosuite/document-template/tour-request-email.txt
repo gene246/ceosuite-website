@@ -36,5 +36,4 @@ Please confirm whether a tour can be arranged at my preferred date and time, or 
 
 Thank you for your assistance. I look forward to hearing from you.
 
-Kind Regards,
-{fullName}
+Kind Regards

@@ -109,6 +109,24 @@
   }
   addBrandLink();
   window.addEventListener('brand:visit',addBrandLink);
+  function linkBrandPhotos() {
+    for (const card of document.querySelectorAll('main .brand-card')) {
+      const media=card.querySelector('.brand-card-media'),button=card.querySelector('.brand-card-copy a');
+      if(!media||!button)continue;
+      const wise=!!card.querySelector('#work-wise-brand');
+      const destination=new URL(wise?'../workwise/index.html':'index.html',new URL('our-brands.html',base));
+      button.href=destination.href;
+      card.dataset.brandPhoto=wise?'workwise':'ceosuite';
+      if(media.tagName!=='A') {
+        const link=document.createElement('a');
+        link.className=media.className;link.href=button.href;
+        link.setAttribute('aria-label',wise?'Work Wise homepage':'CEO SUITE homepage');
+        link.append(...media.childNodes);media.replaceWith(link);
+      }
+    }
+  }
+  linkBrandPhotos();
+  window.addEventListener('brand:visit',linkBrandPhotos);
   function setupEnquiryOptions() {
     const container = document.querySelector('[data-enquiry-options]');
     if (!container || container.dataset.ready) return;

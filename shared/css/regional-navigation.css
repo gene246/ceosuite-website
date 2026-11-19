@@ -58,3 +58,48 @@ html[lang^="ko"] #home-title{word-break:keep-all}
 @media(max-width:1200px){.ww-header .regional-controls{margin-left:auto}.ww-header-inner{gap:12px}.ww-header .ww-nav{order:4}}
 @media(max-width:600px){header .regional-trigger{min-width:34px;height:40px;padding:4px}.regional-controls{gap:0}.regional-contact-dock{right:12px;gap:8px}html[data-site] .regional-contact-dock>.regional-contact{width:44px;height:44px}.regional-contact>svg{width:22px;height:22px}.regional-panel{padding:14px}.regional-option{font-size:13px;padding:11px 6px}.regional-option>img{width:22px;height:16px}}
 @media(prefers-reduced-motion:reduce){.regional-panel,.regional-qr[open]{animation:none}html[data-site] .regional-contact-dock>.regional-contact,html[data-site] .regional-contact-dock .regional-tooltip,.regional-trigger,.regional-option,.regional-option-label,.regional-chevron{transition:none!important;transform:none!important}.regional-panel,.regional-panel.is-open{transition:none;transform:none;clip-path:none}}
+
+@media(max-width:600px){html[data-site="workwise"] .ww-header-inner{gap:8px}html[data-site="workwise"] .ww-menu-toggle{flex-shrink:0}}
+/* Keep the brand/language cluster at its intrinsic width beside search. */
+html[data-site="ceosuite"] header.workspace-header .desktop-menu .language-div{flex:0 0 auto;width:max-content;min-width:max-content}
+html[data-site="ceosuite"] header.workspace-header .desktop-menu .header-search-btn{flex-shrink:0}
+@media(max-width:380px){
+ html[data-site] header .regional-trigger{gap:2px;padding-inline:2px}
+ html[data-site="ceosuite"] header.workspace-header .desktop-menu .language-div{padding-inline:4px!important}
+ html[data-site="ceosuite"] header.workspace-header .desktop-menu .logo{padding-right:8px!important}
+ html[data-site="ceosuite"] header.workspace-header .desktop-menu .logo img{width:80px!important;height:auto}
+ html[data-site="workwise"] .ww-header-inner{gap:4px}
+ html[data-site="workwise"] .ww-header .ww-logo,html[data-site="workwise"] .ww-header .ww-logo img{width:64px}
+}
+/* Cross-brand navigation: balanced wordmarks, tactile states and a fixed HK indicator. */
+html[data-site] header .regional-sister-brand{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;box-sizing:border-box;height:44px;margin-inline:6px;padding:7px 10px;border:1px solid #29246a24;border-radius:12px;background:#f5f5fb;color:#29246a;box-shadow:0 2px 5px #29246a08;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+html[data-site] header .regional-sister-brand img{width:54px;height:30px;object-fit:contain}
+html[data-site] header .regional-sister-brand::after{display:none}
+html[data-site="workwise"] header .regional-sister-brand{background:#fffaf8;border-color:#ffffff70;color:#8b1824}
+html[data-site="workwise"] header .regional-sister-brand img{width:90px;height:24px}
+html[data-site="workwise"] header .regional-sister-brand::after{display:none}
+html[data-site] header .regional-sister-brand:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html[data-site] header .regional-sister-brand:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+ html[data-site] header .regional-sister-brand:hover{background:#e9e9f8;border-color:#29246a66;box-shadow:0 4px 12px #29246a18;transform:translateY(-1px)}
+ html[data-site="workwise"] header .regional-sister-brand:hover{background:#fff0eb;border-color:#f4c8bf;box-shadow:0 4px 12px #11112b24}
+ html[data-site] header .regional-sister-brand:hover::after{transform:translate(1px,-1px)}
+}
+.regional-fixed-region{display:inline-flex;align-items:center;justify-content:center;flex:none;width:29px;height:40px;cursor:default}
+.regional-fixed-region img{display:block;width:25px;height:18px;object-fit:contain}
+@media(max-width:600px){
+ html[data-site] header .regional-sister-brand{height:38px;margin-inline:2px;padding:5px 6px;border-radius:9px;gap:0}
+ html[data-site] header .regional-sister-brand::after{display:none}
+ html[data-site] header .regional-sister-brand img{width:40px;height:28px}
+ html[data-site="workwise"] header .regional-sister-brand img{width:72px;height:22px}
+}
+@media(max-width:480px){
+ html[data-site="workwise"] .ww-header-inner{display:grid;grid-template-columns:minmax(0,1fr) 40px auto;column-gap:8px;row-gap:4px;padding-block:8px}
+ html[data-site="workwise"] .ww-header .ww-logo{grid-column:1;grid-row:1;width:80px}
+ html[data-site="workwise"] .ww-header .ww-menu-toggle{grid-column:3;grid-row:1;justify-self:end}
+ html[data-site="workwise"] .ww-header .regional-sister-brand{grid-column:1;grid-row:2;justify-self:start;margin:0}
+ html[data-site="workwise"] .ww-header .site-search-trigger{grid-column:2;grid-row:2;width:40px;height:40px}
+ html[data-site="workwise"] .ww-header .regional-controls{grid-column:3;grid-row:2;margin:0;justify-self:end}
+}
+html[data-site="workwise"] header .regional-sister-brand:focus-visible{outline-color:#fff;box-shadow:0 0 0 1px #8b1824}
+@media(prefers-reduced-motion:reduce){html[data-site] header .regional-sister-brand,html[data-site] header .regional-sister-brand::after{transition:none!important;transform:none!important}}

@@ -12,4 +12,4 @@ services:
         destination: /en-sg/
       - type: redirect
         source: /workwise/
-        destination: /workwise/zh-hk/
+        destination: /workwise/en-hk/

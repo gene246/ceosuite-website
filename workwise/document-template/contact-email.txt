@@ -36,5 +36,4 @@ Please review my preferences and recommend the most appropriate locations and se
 
 Thank you for your assistance. I look forward to hearing from you.
 
-Kind Regards,
-{fullName}
+Kind Regards

@@ -36,5 +36,4 @@ Please confirm whether the selected workspace and location are available for the
 
 Thank you for your assistance. I look forward to hearing from you.
 
-Kind Regards,
-{fullName}
+Kind Regards

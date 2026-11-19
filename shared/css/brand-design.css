@@ -249,7 +249,11 @@ main [data-disclosure] .disclosure-clip > .position-content {
   max-height:none;border-width:1px;padding-block:2rem;transition:none;
 }
 main .available-service-button-collpase > .disclosure-track {
-  position:absolute;inset:100% 0 auto;z-index:2;
+  position:relative;inset:auto;z-index:2;
+}
+/* The disclosure title already supplies the expand indicator. */
+html[data-site="ceosuite"] main .available-service-button-collpase .button-collpase > .flex > img {
+  display:none;
 }
 main [data-disclosure] .disclosure-clip > .available-service-button-collpase-content {
   position:static;max-height:none;opacity:1;transition:none;
@@ -2344,3 +2348,14 @@ html[data-site="ceosuite"] .ceo-location-list .directory-toolbar .selected-text:
  html[data-site="ceosuite"]:has(.ceo-location-list) :is(.workspace-call,.workspace-whatsapp,.workspace-chat) {position:relative!important;inset:auto!important;display:inline-flex!important;vertical-align:middle;margin:16px 8px;width:48px;height:48px}
  html[data-site="ceosuite"]:has(.ceo-location-list) .workspace-call {margin-left:20px}
 }
+/* Brand photographs share their homepage destination with the card action. */
+html[data-site] main .brand-card[data-brand-photo] .brand-card-media {display:block;position:relative}
+html[data-site] main .brand-card[data-brand-photo] .brand-card-media>div:nth-child(2) {background:rgb(235 235 235 / 65%)!important}
+html[data-site] main .brand-card[data-brand-photo="workwise"] .brand-card-media>div:nth-child(2) {background:rgb(41 36 106 / 65%)!important}
+html[data-site] main .brand-card[data-brand-photo] .brand-card-media:is(:hover,:focus-visible)>div:nth-child(n+2) {opacity:1}
+html[data-site] main .brand-card[data-brand-photo="ceosuite"] .brand-card-media>div:last-child img {filter:brightness(0) saturate(100%) invert(12%) sepia(72%) saturate(2846%) hue-rotate(340deg) brightness(90%) contrast(110%)}
+html[data-site] main .brand-card[data-brand-photo="workwise"] .brand-card-media>div:last-child img {filter:brightness(0) invert(1)}
+html[data-site] main .brand-card[data-brand-photo] .brand-card-media:focus-visible {outline:3px solid #772b35;outline-offset:3px}
+/* Work Wise promotional cards retain Work Wise's primary brand colour. */
+html[data-site] main .brand-card[data-brand-photo="workwise"] .brand-card-copy .text-red {color:#29246a!important}
+html[data-site] main .brand-card[data-brand-photo="workwise"] .brand-card-copy a[data-ceo-button] {background:#29246a!important;border-color:#29246a!important;color:#fff!important;--brand:#29246a}

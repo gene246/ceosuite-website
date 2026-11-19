@@ -20,20 +20,26 @@ test('Render export contains both brands, nested pages and shared modules only',
   ]) assert.ok(fs.statSync(`${dist}/${file}`).size > 0, file);
 });
 
-test('every public locale URL has identical source-preview and Render entry pages', () => {
+test('every public locale URL has identical source-preview and Render entry pages', async () => {
   let count=0;
+  const pages=[];
   for(const brand of ['ceosuite','workwise'])for(const locale of Object.keys(regionalSettings[brand].locales)){
     for(const [internal,row] of Object.entries(routeCatalog[brand])){
       if(row.query)continue;
       const route=prefix(brand,locale)+row.slug+(row.slug?'/':'')+'index.html';
-      const local=fs.readFileSync(ROOT+route,'utf8');
-      const deployed=fs.readFileSync(dist+route,'utf8');
+      pages.push({route,internal});
+    }
+  }
+  // Bound concurrent reads so regional expansion does not serialize thousands of disk waits.
+  for(let offset=0;offset<pages.length;offset+=16){
+    await Promise.all(pages.slice(offset,offset+16).map(async ({route,internal})=>{
+      const [local,deployed]=await Promise.all([fs.promises.readFile(ROOT+route,'utf8'),fs.promises.readFile(dist+route,'utf8')]);
       assert.equal(local,deployed,route);
       assert.ok(local.startsWith('<!-- Generated locale route;'),route);
       // Legacy partials are HTML fragments fetched by widgets, without an html element.
       if (/<html\b/i.test(local)) assert.ok(local.includes(`data-route-page="${internal}"`),route);
       count++;
-    }
+    }));
   }
   assert.ok(count>2000,'All locale routes must be covered, not only homepages');
   const blueprint=fs.readFileSync(new URL('../render.yaml',import.meta.url),'utf8');

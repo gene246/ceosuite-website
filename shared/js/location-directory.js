@@ -1,8 +1,9 @@
 import {cities} from './office-globe-data.js';
+import {compareLocations,displayCountry} from './regional-settings.js';
 
 const countries={Singapore:'Singapore',Beijing:'China',Hangzhou:'China',Shanghai:'China','Hong Kong':'Hong Kong',Jakarta:'Indonesia','Kuala Lumpur':'Malaysia',Manila:'Philippines',Seoul:'South Korea',Bangkok:'Thailand',Hanoi:'Vietnam','Ho Chi Minh City':'Vietnam'};
 export const slug=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-export const countryOrder=(a,b)=>(a==='Singapore'?-1:b==='Singapore'?1:a.localeCompare(b,'en'));
+export const countryOrder=compareLocations;
 const ceoRoot=new URL('../../ceosuite/',import.meta.url);
 // Existing map embeds are the source of building coordinates. Explicit coordinates
 // are maintained in office-globe-data for offices whose embed has only a place ID.
@@ -18,6 +19,8 @@ export const directory=cities.flatMap(state=>state.offices.map(office=>{
 })).sort((a,b)=>countryOrder(a.country,b.country)||a.city.localeCompare(b.city,'en')||a.name.localeCompare(b.name,'en'));
 
 export function countryGroups(offices=directory) {
+  const locale=document.documentElement.lang;
+  offices=offices.map(o=>({...o,country:displayCountry(o.country,locale)}));
   const groups=[];
   for(const country of [...new Set(offices.map(o=>o.country))].sort(countryOrder)) {
     const states=[...new Set(offices.filter(o=>o.country===country).map(o=>o.city))].sort((a,b)=>a.localeCompare(b,'en')).map(name=>({name,offices:offices.filter(o=>o.country===country&&o.city===name)}));

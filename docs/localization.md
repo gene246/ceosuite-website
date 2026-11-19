@@ -1,9 +1,9 @@
 # Locale routes, languages and regional contacts
 
-The public route pattern follows the current official sites, audited on 17 November 2026:
+The route catalog uses the original site slugs. Advertised languages and regions follow the client development checklist:
 
-- CEO SUITE: `/en-sg/`, `/zh-sg/`, `/en-hk/`, `/zh-hk/`, and the English/native locale pairs for China, Malaysia, Korea, Indonesia, Philippines, Thailand, Vietnam and Japan.
-- Work Wise: `/workwise/zh-hk/` and `/workwise/en-hk/`, plus the other locale URLs published in its hreflang links. Only Hong Kong and Singapore are selectable countries, matching the working links in its current country menu. The remaining published locale URLs remain addressable.
+- CEO SUITE advertises English, Simplified Chinese (`zh-hans-<region>`) and Traditional Chinese (`zh-hant-<region>`) for each operating region. Existing native-language and historical locale routes remain available for compatibility. Region defaults and catalog aliases are defined in `regions.json`.
+- Work Wise operates in Hong Kong only, defaults to English (`en-hk`), and offers Traditional Chinese (`zh-hk`) and Simplified Chinese (`zh-hans`). Historical locale URLs remain available but use Hong Kong contact details.
 - Deep pages retain official slugs, for example `/en-sg/serviced-office/` and `/workwise/zh-hk/space/coworking/`. State listings retain `location-listing/?ceo_loc=...` rather than exposing the old capture hashes.
 - Legacy brand HTML URLs remain functional. No account, cart, checkout or uncaptured WordPress endpoint is recreated.
 
@@ -14,10 +14,13 @@ Internal navigation uses `SiteLocale.identify(url)` to map public locale URLs ba
 | File | What to edit |
 | --- | --- |
 | `shared/data/localization/regions.json` | Country labels, flag files, default/available languages, phone numbers, social links, QR images and account IDs |
+| `shared/js/regional-settings.js` | Operational location order, Chinese Hong Kong classification, ISO currencies and messaging capabilities |
 | `shared/data/localization/routes.json` | Internal page to public slug/query mapping and state-specific hero content |
 | `shared/data/localization/ceosuite-*.json`, `workwise-*.json` | Official text pairs, page-specific overrides and their source URLs |
 | `shared/data/localization/interface.json` | Authored translations for the redesigned navigation, homepage and enquiry interface |
 | `shared/assets/regional/` | Local copies of the verified flags, channel icons and QR artwork |
+
+Locale entries can optionally set `email` to override the brand email. Messaging destinations, account names and QR files remain editable in each locale’s `channels` list; the capability list in `regional-settings.js` controls which platform types can appear. Missing WhatsApp/email destinations fall back to the existing brand environment configuration.
 
 Edit values without renaming the existing configuration keys. Catalog values are plain text, never HTML. Page-specific text takes precedence over shared source text; interface text takes precedence where the new design uses different wording. Refresh the page after edits. Build/deploy the updated files to change the live site.
 
@@ -39,7 +42,7 @@ The chat remains the existing clearly labelled **preview**, without a messaging 
 
 ## Build and preview
 
-`npm run dev` resolves clean routes directly from current source. Plain file servers cannot execute that resolver, so `npm run routes:local` generates the same 2,792 locale HTML pages as physical directories in the workspace. This supports VS Code Go Live with its original `/` root, including direct links and refreshes. Regenerate after changing original page HTML or the route catalog; shared CSS, JavaScript and translation catalogs remain live source assets. Generated directories are Git-ignored and marked; the generator refuses to overwrite hand-authored pages. `npm run build` independently exports the routes into `dist/` for Render and also refreshes the local copies. Render publishes `dist/`; no catch-all SPA rewrite, runtime translation API or frontend dependency is required.
+`npm run dev` resolves clean routes directly from current source. Plain file servers cannot execute that resolver, so `npm run routes:local` generates the configured locale HTML pages as physical directories in the workspace. This supports VS Code Go Live with its original `/` root, including direct links and refreshes. Regenerate after changing original page HTML or the route catalog; shared CSS, JavaScript and translation catalogs remain live source assets. Generated directories are Git-ignored and marked; the generator refuses to overwrite hand-authored pages. `npm run build` independently exports the routes into `dist/` for Render and also refreshes the local copies. Render publishes `dist/`; no catch-all SPA rewrite, runtime translation API or frontend dependency is required.
 
 Replace obsolete Render locale-to-legacy redirects with the current `render.yaml` rules. Appending the new redirects while retaining the old reverse rules can create a redirect loop. No deployment or DNS changes are performed by the localization tools.
 

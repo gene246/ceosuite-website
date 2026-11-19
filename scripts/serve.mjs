@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildEnvScript, writeEnvFile } from './env.mjs';
-import { resolveLocaleRoute, renderLocalePage } from './locale-routes.mjs';
+import { resolveLocaleRoute, renderLocalePage, regionalSettings, prefix } from './locale-routes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT) || 8080;
@@ -39,7 +39,8 @@ http.createServer((req, res) => {
   }
 
   if(urlPath === '/ceosuite/' || urlPath === '/workwise/'){
-    const destination=urlPath === '/ceosuite/'?'/en-sg/':'/workwise/zh-hk/';
+    const site=urlPath === '/ceosuite/'?'ceosuite':'workwise';
+    const destination=prefix(site,regionalSettings[site].defaultLocale);
     res.writeHead(302,{'Location':destination+new URL(req.url,'http://local').search});
     return res.end();
   }

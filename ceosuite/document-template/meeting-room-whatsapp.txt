@@ -5,6 +5,7 @@ Company Name: {company}
 Country: {country}
 State: {state}
 Building Name: {location}
+Meeting Room: {room}
 Office Name: {officeName}
 Role: {job}
 Interested In: {interests}

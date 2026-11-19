@@ -52,7 +52,7 @@ If no company is supplied, the Company Name row disappears. Keep personal introd
 | Fields | What they contain |
 | --- | --- |
 | `{fullName}`, `{company}`, `{job}` | Visitor name, company, and role. In career templates, job is the role being applied for. |
-| `{location}`, `{officeName}` | Selected office/building and a separate office name, when supplied. |
+| `{location}`, `{officeName}`, `{room}` | Selected office/building, a separate office name, and the selected meeting room, when supplied. |
 | `{country}`, `{state}`, `{area}`, `{interests}` | Country, state (from `cityChoice` when needed), combined city/country, and selected workspace or service interests. |
 | `{people}`, `{duration}`, `{estimate}` | Attendee count, booking duration, and indicative price. Keep “subject to confirmation” beside estimates. |
 | `{dates}`, `{timeRange}`, `{timeZone}`, `{startDate}` | Selected dates, time or time range, office time zone, and proposed starting date. |

@@ -36,5 +36,4 @@ Please recommend suitable workspace options and share current availability, pric
 
 Thank you for your assistance. I look forward to hearing from you.
 
-Kind Regards,
-{fullName}
+Kind Regards

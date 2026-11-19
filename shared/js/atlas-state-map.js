@@ -89,7 +89,9 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
   function draw() {
     const width=host.clientWidth,height=host.clientHeight;if(!width||!height)return;
     const fallback=[Math.min(...state.offices.map(o=>o.lat))-.03,Math.max(...state.offices.map(o=>o.lat))+.03,Math.min(...state.offices.map(o=>o.lon))-.03,Math.max(...state.offices.map(o=>o.lon))+.03];
-    const [south,north,west,east]=data?.bounds||fallback;
+    const bounds=data?.bounds||fallback;
+    const south=Math.min(bounds[0],fallback[0]),north=Math.max(bounds[1],fallback[1]);
+    const west=Math.min(bounds[2],fallback[2]),east=Math.max(bounds[3],fallback[3]);
     const cy=(south+north)/2,cx=(west+east)/2,cos=Math.cos(cy*Math.PI/180);
     const scale=Math.min((width-72)/((east-west)*cos),(height-130)/(north-south));
     if(basemap){basemap.invalidateSize({pan:false});basemap.fitBounds([[south,west],[north,east]],{paddingTopLeft:[36,70],paddingBottomRight:[36,55],animate:false});}

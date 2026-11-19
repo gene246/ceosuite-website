@@ -54,6 +54,7 @@ for(const brand of ['ceosuite','workwise']) {
     for(const key of Object.keys(context.window.CONTACT_TEMPLATE_FILES)) {
       const email=api.buildMessage(key,vars),wa=api.buildMessage(key,vars,'whatsapp');
       assert.ok(email.body.includes('My name is Alex <Lee>.'),key);
+      assert.equal(email.body.split('Alex <Lee>').length,2,key+' must include the customer name once');
       assert.ok(!email.body.includes('I represent A & B.'));
       assert.ok(email.body.includes('Company Name: A & B\nCountry: Hong Kong\nState: Hong Kong\nBuilding Name: Chinachem Tower'));
       assert.ok(email.body.includes('\nNumber Of Pax: 4\n'));

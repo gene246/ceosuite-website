@@ -36,5 +36,4 @@ Please advise on the scope of the selected service, the information needed to ge
 
 Thank you for your assistance. I look forward to hearing from you.
 
-Kind Regards,
-{fullName}
+Kind Regards

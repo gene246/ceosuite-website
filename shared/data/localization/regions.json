@@ -10,27 +10,30 @@
         "defaultLocale": "en-sg",
         "locales": [
           "en-sg",
-          "zh-sg"
+          "zh-hans-sg",
+          "zh-hant-sg"
         ]
       },
       {
         "code": "hk",
         "name": "Hong Kong",
         "flag": "/shared/assets/regional/hk.svg",
-        "defaultLocale": "en-hk",
+        "defaultLocale": "zh-hant-hk",
         "locales": [
           "en-hk",
-          "zh-hk"
+          "zh-hans-hk",
+          "zh-hant-hk"
         ]
       },
       {
         "code": "kr",
         "name": "South Korea",
         "flag": "/shared/assets/regional/kr.svg",
-        "defaultLocale": "ko-kr",
+        "defaultLocale": "en-kr",
         "locales": [
           "en-kr",
-          "ko-kr"
+          "zh-hans-kr",
+          "zh-hant-kr"
         ]
       },
       {
@@ -40,17 +43,19 @@
         "defaultLocale": "en-my",
         "locales": [
           "en-my",
-          "ms-my"
+          "zh-hans-my",
+          "zh-hant-my"
         ]
       },
       {
         "code": "id",
         "name": "Indonesia",
         "flag": "/shared/assets/regional/id.svg",
-        "defaultLocale": "id-id",
+        "defaultLocale": "en-id",
         "locales": [
           "en-id",
-          "id-id"
+          "zh-hans-id",
+          "zh-hant-id"
         ]
       },
       {
@@ -60,47 +65,41 @@
         "defaultLocale": "en-ph",
         "locales": [
           "en-ph",
-          "fil-ph"
+          "zh-hans-ph",
+          "zh-hant-ph"
         ]
       },
       {
         "code": "th",
         "name": "Thailand",
         "flag": "/shared/assets/regional/th.svg",
-        "defaultLocale": "th-th",
+        "defaultLocale": "en-th",
         "locales": [
           "en-th",
-          "th-th"
+          "zh-hans-th",
+          "zh-hant-th"
         ]
       },
       {
         "code": "vn",
         "name": "Vietnam",
         "flag": "/shared/assets/regional/vn.svg",
-        "defaultLocale": "vi-vn",
+        "defaultLocale": "en-vn",
         "locales": [
           "en-vn",
-          "vi-vn"
+          "zh-hans-vn",
+          "zh-hant-vn"
         ]
       },
       {
         "code": "cn",
         "name": "China",
         "flag": "/shared/assets/regional/cn.svg",
-        "defaultLocale": "zh-cn",
+        "defaultLocale": "zh-hans-cn",
         "locales": [
           "en-cn",
-          "zh-cn"
-        ]
-      },
-      {
-        "code": "jp",
-        "name": "Japan",
-        "flag": "/shared/assets/regional/jp.svg",
-        "defaultLocale": "ja-jp",
-        "locales": [
-          "en-jp",
-          "ja-jp"
+          "zh-hans-cn",
+          "zh-hant-cn"
         ]
       }
     ],
@@ -436,29 +435,405 @@
           }
         ],
         "source": "https://www.ceosuite.com/ja-jp/"
+      },
+      "zh-hans-sg": {
+        "region": "sg",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+6591829667",
+        "phoneLabel": "+65 9182 9667",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/6591829667",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-sg/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-sg": {
+        "region": "sg",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+6591829667",
+        "phoneLabel": "+65 9182 9667",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/6591829667",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-sg/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-hk": {
+        "region": "hk",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+85260866673",
+        "phoneLabel": "+852 6086 6673",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/85260866673",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-hk/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-hk": {
+        "region": "hk",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+85260866673",
+        "phoneLabel": "+852 6086 6673",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/85260866673",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-hk/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-kr": {
+        "region": "kr",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+821096325755",
+        "phoneLabel": "+82 10 9632 5755",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/821096325755",
+            "icon": "whatsapp"
+          },
+          {
+            "label": "Kakao Talk",
+            "icon": "/shared/assets/regional/kakaotalk.svg",
+            "qr": "/shared/assets/regional/kakaotalk-qr.png",
+            "account": "CEOSUITEKYB"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-kr/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-kr": {
+        "region": "kr",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+821096325755",
+        "phoneLabel": "+82 10 9632 5755",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/821096325755",
+            "icon": "whatsapp"
+          },
+          {
+            "label": "Kakao Talk",
+            "icon": "/shared/assets/regional/kakaotalk.svg",
+            "qr": "/shared/assets/regional/kakaotalk-qr.png",
+            "account": "CEOSUITEKYB"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-kr/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-my": {
+        "region": "my",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+60326150000",
+        "phoneLabel": "+603 2615 0000",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60123606982",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-my/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-my": {
+        "region": "my",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+60326150000",
+        "phoneLabel": "+603 2615 0000",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60123606982",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-my/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-id": {
+        "region": "id",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+628111508481",
+        "phoneLabel": "+62 811 1508 481",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/628111508481",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-id/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-id": {
+        "region": "id",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+628111508481",
+        "phoneLabel": "+62 811 1508 481",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/628111508481",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-id/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-ph": {
+        "region": "ph",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+639399327673",
+        "phoneLabel": "+63 939 932 7673",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/639399327673",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-ph/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-ph": {
+        "region": "ph",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+639399327673",
+        "phoneLabel": "+63 939 932 7673",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/639399327673",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-ph/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-th": {
+        "region": "th",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+66830678870",
+        "phoneLabel": "+66 83 067 8870",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/66830678870",
+            "icon": "whatsapp"
+          },
+          {
+            "label": "Line",
+            "icon": "/shared/assets/regional/line.svg",
+            "qr": "/shared/assets/regional/line-qr.jpeg"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-th/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-th": {
+        "region": "th",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+66830678870",
+        "phoneLabel": "+66 83 067 8870",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/66830678870",
+            "icon": "whatsapp"
+          },
+          {
+            "label": "Line",
+            "icon": "/shared/assets/regional/line.svg",
+            "qr": "/shared/assets/regional/line-qr.jpeg"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-th/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-vn": {
+        "region": "vn",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+84837048668",
+        "phoneLabel": "+84 83 704 8668",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/84837048668",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-vn/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-vn": {
+        "region": "vn",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+84837048668",
+        "phoneLabel": "+84 83 704 8668",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/84837048668",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-vn/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-cn": {
+        "region": "cn",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+8615900521427",
+        "phoneLabel": "+86 159 0052 1427",
+        "channels": [
+          {
+            "label": "WeChat",
+            "icon": "/shared/assets/regional/wechat.svg",
+            "qr": "/shared/assets/regional/wechat-qr.jpeg"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-cn/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-cn": {
+        "region": "cn",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+8615900521427",
+        "phoneLabel": "+86 159 0052 1427",
+        "channels": [
+          {
+            "label": "WeChat",
+            "icon": "/shared/assets/regional/wechat.svg",
+            "qr": "/shared/assets/regional/wechat-qr.jpeg"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-cn/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
+      },
+      "zh-hans-jp": {
+        "region": "jp",
+        "label": "简体中文",
+        "shortLabel": "简",
+        "phone": "tel:+60327319333",
+        "phoneLabel": "+60 (3) 2731 9333",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60327319333",
+            "icon": "whatsapp"
+          },
+          {
+            "label": "Line",
+            "icon": "/shared/assets/regional/line.svg",
+            "qr": "/shared/assets/regional/line-qr.jpeg"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-jp/",
+        "language": "zh-Hans",
+        "catalogLocale": "zh-cn"
+      },
+      "zh-hant-jp": {
+        "region": "jp",
+        "label": "繁體中文",
+        "shortLabel": "繁",
+        "phone": "tel:+60327319333",
+        "phoneLabel": "+60 (3) 2731 9333",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60327319333",
+            "icon": "whatsapp"
+          },
+          {
+            "label": "Line",
+            "icon": "/shared/assets/regional/line.svg",
+            "qr": "/shared/assets/regional/line-qr.jpeg"
+          }
+        ],
+        "source": "https://www.ceosuite.com/en-jp/",
+        "language": "zh-Hant",
+        "catalogLocale": "zh-hk"
       }
-    }
+    },
+    "legacyRegions": [
+      {
+        "code": "jp",
+        "name": "Japan",
+        "flag": "/shared/assets/regional/jp.svg",
+        "defaultLocale": "ja-jp",
+        "locales": [
+          "en-jp",
+          "ja-jp"
+        ]
+      }
+    ]
   },
   "workwise": {
-    "defaultLocale": "zh-hk",
+    "defaultLocale": "en-hk",
     "regions": [
       {
         "code": "hk",
         "name": "Hong Kong",
         "flag": "/shared/assets/regional/hk.svg",
-        "defaultLocale": "zh-hk",
+        "defaultLocale": "en-hk",
         "locales": [
+          "en-hk",
           "zh-hk",
-          "en-hk"
-        ]
-      },
-      {
-        "code": "sg",
-        "name": "Singapore",
-        "flag": "/shared/assets/regional/sg.svg",
-        "defaultLocale": "en-sg",
-        "locales": [
-          "en-sg"
+          "zh-hans"
         ]
       }
     ],
@@ -496,24 +871,37 @@
         "source": "https://www.ceosuite.com/workwise/zh-hk/"
       },
       "en-sg": {
-        "region": "sg",
+        "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+6591829667",
-        "phoneLabel": "+65 9182 9667",
-        "phoneSource": "CEO SUITE regional team (Work Wise publishes no regional phone)",
-        "channels": [],
+        "phone": "tel:+85267953268",
+        "phoneLabel": "+852 6795 3268",
+        "phoneSource": "Work Wise Hong Kong office directory",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60123606982",
+            "icon": "whatsapp"
+          }
+        ],
         "source": "https://www.ceosuite.com/workwise/en-sg/"
       },
       "zh-cn": {
-        "region": "cn",
+        "region": "hk",
         "label": "简体中文",
         "shortLabel": "ZH",
-        "phone": "tel:+8615900521427",
-        "phoneLabel": "+86 159 0052 1427",
-        "phoneSource": "CEO SUITE regional team (Work Wise publishes no regional phone)",
-        "channels": [],
-        "source": "https://www.ceosuite.com/workwise/zh-cn/"
+        "phone": "tel:+85267953268",
+        "phoneLabel": "+852 6795 3268",
+        "phoneSource": "Work Wise Hong Kong office directory",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60123606982",
+            "icon": "whatsapp"
+          }
+        ],
+        "source": "https://www.ceosuite.com/workwise/zh-cn/",
+        "catalogLocale": "zh-hans"
       },
       "zh-hans": {
         "region": "hk",
@@ -532,23 +920,35 @@
         "source": "https://www.ceosuite.com/workwise/zh-hans/"
       },
       "en-th": {
-        "region": "th",
+        "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+66830678870",
-        "phoneLabel": "+66 83 067 8870",
-        "phoneSource": "CEO SUITE regional team (Work Wise publishes no regional phone)",
-        "channels": [],
+        "phone": "tel:+85267953268",
+        "phoneLabel": "+852 6795 3268",
+        "phoneSource": "Work Wise Hong Kong office directory",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60123606982",
+            "icon": "whatsapp"
+          }
+        ],
         "source": "https://www.ceosuite.com/workwise/en-th/"
       },
       "en-vn": {
-        "region": "vn",
+        "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+84837048668",
-        "phoneLabel": "+84 83 704 8668",
-        "phoneSource": "CEO SUITE regional team (Work Wise publishes no regional phone)",
-        "channels": [],
+        "phone": "tel:+85267953268",
+        "phoneLabel": "+852 6795 3268",
+        "phoneSource": "Work Wise Hong Kong office directory",
+        "channels": [
+          {
+            "label": "WhatsApp",
+            "href": "https://wa.me/60123606982",
+            "icon": "whatsapp"
+          }
+        ],
         "source": "https://www.ceosuite.com/workwise/en-vn/"
       }
     }

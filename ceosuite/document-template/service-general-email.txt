@@ -36,5 +36,4 @@ Please provide an overview of the available arrangements, service inclusions, fe
 
 Thank you for your assistance. I look forward to hearing from you.
 
-Kind Regards,
-{fullName}
+Kind Regards

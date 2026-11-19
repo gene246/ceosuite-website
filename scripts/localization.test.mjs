@@ -65,8 +65,8 @@ test('regional contacts have valid destinations and local QR/flag assets',()=>{
 test('native language catalogs are present, source attributed and plain text',()=>{
   for(const brand of ['ceosuite','workwise'])for(const locale of Object.keys(regionalSettings[brand].locales)){
     if(locale.startsWith('en-'))continue;
-    const data=JSON.parse(fs.readFileSync(path.join(ROOT,'shared/data/localization',`${brand}-${locale}.json`),'utf8'));
-    assert.equal(data.locale,locale);assert.ok(data.pages.length>0);assert.match(data.source,/^https:\/\/www.ceosuite.com/);
+    const data=JSON.parse(fs.readFileSync(path.join(ROOT,'shared/data/localization',`${brand}-${regionalSettings[brand].locales[locale].catalogLocale||locale}.json`),'utf8'));
+    assert.equal(data.locale,regionalSettings[brand].locales[locale].catalogLocale||locale);assert.ok(data.pages.length>0);assert.match(data.source,/^https:\/\/www.ceosuite.com/);
     for(const rows of [data.messages,...Object.values(data.pageMessages)])for(const value of Object.values(rows)){
       assert.doesNotMatch(value,/<script|<iframe/i);
       if(!locale.startsWith('th-'))assert.doesNotMatch(value,/[\u0e00-\u0e7f]/,`${brand}/${locale}: unrelated Thai text`);

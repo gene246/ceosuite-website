@@ -1,4 +1,5 @@
 /* Progressive enquiry UI. Source forms remain the schema and no-script fallback. */
+import {formatPrice} from './regional-settings.js';
 import {countryGroups, directory} from './location-directory.js';
 import {mountSchedule,scheduleValid} from './enquiry-schedule.js';
 const sheet = new URL('../css/enquiry-flow.css', import.meta.url);
@@ -47,6 +48,7 @@ function mount() {
       if(option.value==='partner')fields.find(f=>f.name==='location').label='Property Location';
       if(option.value==='meetingRoom')fields.push({name:'duration',label:'Duration',type:'choice',options:['30 Minutes','1 Hour','2 Hours','Half Day','Full Day'].map(value=>({value,label:value})),required:false});
     }
+    if(wise){const state=fields.find(f=>f.name==='cityChoice');if(state?.options?.length===1)state.value=state.options[0].value;}
     sources.set(option.value,{title:option.label,template:form.dataset.template,fields,hosted:form.querySelector('.workwise-source-link')?.href});
     answers.set(option.value,Object.fromEntries(fields.map(f=>[f.name,f.value||''])));
   }
@@ -63,7 +65,10 @@ function mount() {
   }
   // Snapshot URL-prefilled fields, including room notes, before hiding originals.
   const query=new URLSearchParams(location.search);
-  for(const values of answers.values())if(query.has('room'))values.message=query.get('room');
+  if(query.has('room')&&sources.has('meetingRoom')) {
+    sources.get('meetingRoom').fields.push({name:'room',label:'Meeting Room',type:'text',required:false});
+    answers.get('meetingRoom').room=query.get('room');
+  }
   if(!wise&&query.has('location')) {
     const office=window.CEO_LOCATIONS?.find(o=>o.slug===query.get('location'));
     if(office)for(const [key,schema] of sources)if(schema.fields.some(f=>f.name==='location'&&f.fill==='cities'))answers.get(key).location=office.city;
@@ -98,6 +103,7 @@ function mount() {
         add(purpose==='general'?'What Are You Interested In?':'Choose A Service',['interest','service']);
         add('Choose A State',fields.some(f=>f.name==='cityChoice')?['cityChoice']:['location']);
         if(fields.some(f=>f.name==='cityChoice'))add('Choose An Office',['location']);
+        if(purpose==='meetingRoom')add('Meeting Room',['room'],'details');
         if(['tour','meetingRoom'].includes(purpose))add('Your Preferred Schedule',['date','time','duration','people'],'schedule');
         if(purpose==='serviceBooking') {
           add('Your Details',[...identity,'startDate'],'start-details');
@@ -112,7 +118,7 @@ function mount() {
       return (priority(a)<0?50:priority(a))-(priority(b)<0?50:priority(b));
     });
     for(const f of ordered) {
-      if(identity.includes(f.name))continue;
+      if(identity.includes(f.name)||(f.name==='cityChoice'&&f.options?.length===1))continue;
       if(['time','endTime'].includes(f.name))continue;
       if(f.type==='date'){
         const timed=purpose!=='booking'||val().duration==='Hourly';
@@ -245,7 +251,7 @@ function mount() {
       const rate=spaceRules.find(s=>s.value===values.space)?.rate;
       values.timeRange=hourly?`${values.time} – ${values.endTime}`:'';
       if(!hourly){delete values.time;delete values.endTime;}
-      values.estimate=rate&&units>0?'HKD '+(rate*units).toLocaleString('en-HK'):'';
+      values.estimate=rate&&units>0?formatPrice(rate*units,'Hong Kong',document.documentElement.lang):'';
     }
     return values;
   }
@@ -368,7 +374,40 @@ function mount() {
     if(event.key==='Enter'&&event.target.tagName==='INPUT'&&event.target.type!=='search') {event.preventDefault();if(valid()){advance();render();}}
     if(event.key==='Escape')host.querySelectorAll('details[open]').forEach(d=>d.open=false);
   });
+  const draftKey='enquiry-language-draft-'+(wise?'workwise':'ceosuite');
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(draftKey)||'null');
+    if(saved&&saved.locale!==document.documentElement.lang&&sources.has(saved.purpose)) {
+      for(const [key,values] of saved.answers)if(answers.has(key))Object.assign(answers.get(key),values);
+      purpose=saved.purpose;index=Math.min(saved.index,steps().length-1);
+    }
+  }catch{}
+  const saveDraft=()=>{
+    if(!main.isConnected)return;
+    try{sessionStorage.setItem(draftKey,JSON.stringify({locale:document.documentElement.lang,purpose,index,answers:[...answers]}));}catch{}
+  };
+  window.addEventListener('pagehide',saveDraft);
+  if(query.has('location')&&purpose){
+    const sequence=steps();
+    while(index<sequence.length-1&&sequence[index].fields.every(f=>['cityChoice','location'].includes(f.name)&&val()[f.name]))index++;
+  }
   render(false);
+  const resetOnNavbarClick=event=>{
+    if(!main.isConnected){document.removeEventListener('click',resetOnNavbarClick,true);return;}
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const link=event.target.closest('header a[href],nav a[href]');
+    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+    const url=new URL(link.href,location.href),current=new URL(location.href);
+    if(url.origin!==current.origin||url.pathname!==current.pathname||!['','#enquiry','#workspace-booking'].includes(url.hash))return;
+    event.preventDefault();event.stopImmediatePropagation();
+    for(const [key,schema] of sources)answers.set(key,Object.fromEntries(schema.fields.map(f=>[f.name,''])));
+    purpose=null;index=-1;editingReview=false;
+    try{sessionStorage.removeItem(draftKey);}catch{}
+    history.replaceState(history.state,'',url.pathname);
+    render(false);
+    host.scrollIntoView({block:'start'});
+  };
+  document.addEventListener('click',resetOnNavbarClick,true);
   if(query.has('type')||location.hash==='#enquiry'||location.hash==='#workspace-booking')requestAnimationFrame(()=>host.scrollIntoView({block:'start'}));
 }
 mount();
