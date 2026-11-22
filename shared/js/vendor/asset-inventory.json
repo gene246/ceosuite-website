@@ -1,0 +1,454 @@
+{
+  "format": 1,
+  "description": "Local vendored asset inventory. Empty version evidence is an explicit unknown upstream package release, not an invented version.",
+  "assets": [
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/intlTelInput.min.css",
+      "sha256": "078832dcb6a6adfbf56d233760efad1fb067c78d72527fb000bedfe42b962196",
+      "bytes": 65004,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:078832dcb6a6adfbf56d233760efad1fb067c78d72527fb000bedfe42b962196"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-foundation.min.css",
+      "sha256": "cdc33d362b1699556d788eb42fd4ee9de41a7380eadcc5ba40eb919b654c7d1a",
+      "bytes": 50273,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:cdc33d362b1699556d788eb42fd4ee9de41a7380eadcc5ba40eb919b654c7d1a"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/css/woocommerce.css",
+      "sha256": "cb576d4fab2f17a54a16850d25f0c8f974740a7f9a3dff9da589a5c85e53e4fd",
+      "bytes": 87796,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:cb576d4fab2f17a54a16850d25f0c8f974740a7f9a3dff9da589a5c85e53e4fd"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/css/app.css",
+      "sha256": "e6293576418b8fb524edb74f14f7d443c188ac6bd8bef68c4b99d005f5e6bbf7",
+      "bytes": 549946,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:e6293576418b8fb524edb74f14f7d443c188ac6bd8bef68c4b99d005f5e6bbf7"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/resources/leaflet/leaflet.css",
+      "sha256": "a2543f041a92aff253857ed7938a7f6db9c104d6496a6b549ce0f42ef3ecd302",
+      "bytes": 14930,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:a2543f041a92aff253857ed7938a7f6db9c104d6496a6b549ce0f42ef3ecd302"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/gfphone.css",
+      "sha256": "a1cbdc8ac34007f94f6977fbea72feae02c88960f410c4e93f8e7572fb23c422",
+      "bytes": 140,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:a1cbdc8ac34007f94f6977fbea72feae02c88960f410c4e93f8e7572fb23c422"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-orbital-theme.min.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-framework.min.css",
+      "sha256": "b0714e6b04d78cfea24f759e69ec1ef8cb77e2badd1b7fb8799172196f899755",
+      "bytes": 350712,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:b0714e6b04d78cfea24f759e69ec1ef8cb77e2badd1b7fb8799172196f899755"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-reset.min.css",
+      "sha256": "34ed8418c93318b960de1134c054e44b3e2eb1751c10626963962d52c074f608",
+      "bytes": 2579,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:34ed8418c93318b960de1134c054e44b3e2eb1751c10626963962d52c074f608"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce-multilingual/templates/currency-switchers/legacy-dropdown/style.css",
+      "sha256": "b1747780e106b1a5591bbc7316ba0f9d6343ff08f3f2a50510627b84e4eb74ac",
+      "bytes": 1775,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:b1747780e106b1a5591bbc7316ba0f9d6343ff08f3f2a50510627b84e4eb74ac"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css",
+      "sha256": "29e61ebc83ffbbee03f4d2eb315fd09e01bc2e133f88e82dc16e78a0122a974e",
+      "bytes": 14008,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:29e61ebc83ffbbee03f4d2eb315fd09e01bc2e133f88e82dc16e78a0122a974e"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css",
+      "sha256": "f08ac78e030bcc5a564b31c82abdf7f94fc7157132a4c3d1cb3e8d1648f13537",
+      "bytes": 19755,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:f08ac78e030bcc5a564b31c82abdf7f94fc7157132a4c3d1cb3e8d1648f13537"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css",
+      "sha256": "f9600d57ec220ac283234eeaa0ed2ed4bf1aeeb5bf38ecf0188efd7c43e79996",
+      "bytes": 8630,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:f9600d57ec220ac283234eeaa0ed2ed4bf1aeeb5bf38ecf0188efd7c43e79996"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js",
+      "sha256": "f40767552e5e94b2d5f9a65d7f640cfa7d225298023dbd682095e040809a3d1a",
+      "bytes": 8892,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:f40767552e5e94b2d5f9a65d7f640cfa7d225298023dbd682095e040809a3d1a"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/blocks/ceo-location-list/ceo-location-list-compare.js",
+      "sha256": "5ef95762810fa734091f3f4b6134a7623b332f381b850e626aeb7f46e7fc60e2",
+      "bytes": 14435,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:5ef95762810fa734091f3f4b6134a7623b332f381b850e626aeb7f46e7fc60e2"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/blocks/ceo-location-list/ceo-location-list-filter.js",
+      "sha256": "a698ede6121671916f872f4860e8f6e77ee80a538c32d9b8bde16abdcf72898c",
+      "bytes": 20851,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:a698ede6121671916f872f4860e8f6e77ee80a538c32d9b8bde16abdcf72898c"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/blocks/ceo-location-list/ceo-location-list-map.js",
+      "sha256": "48cbad0de283ac441a8bb74568abb71dc78ae5d6f77c30739dffee3d7ea3c940",
+      "bytes": 3656,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:48cbad0de283ac441a8bb74568abb71dc78ae5d6f77c30739dffee3d7ea3c940"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/js/app.js",
+      "sha256": "2fe0cd0accf2146de46a780554f2e98ee2fc11f1ca34efa2e54003bc0b8de3bd",
+      "bytes": 752401,
+      "versionEvidence": [
+        "Swiper 14.4.0",
+        "International Telephone Input v25.3.0"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/js/directives.js",
+      "sha256": "2ed1e5632a8e47f005a989a14fbcffe156d1675d8c67cfe1cfa8012d564f0c1f",
+      "bytes": 5008,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:2ed1e5632a8e47f005a989a14fbcffe156d1675d8c67cfe1cfa8012d564f0c1f"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/public/js/_alpine-morph.min.js",
+      "sha256": "e437d7cf707d98d4e0caa865190d91f5511c7a3f1848eee04aa301711f4e5015",
+      "bytes": 3969,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:e437d7cf707d98d4e0caa865190d91f5511c7a3f1848eee04aa301711f4e5015"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/public/js/_alpine.min.js",
+      "sha256": "48c170c92032e527cbae71b8ce75cf1f96ca06fa869a6120ef0fe438d8e92c36",
+      "bytes": 72242,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:48c170c92032e527cbae71b8ce75cf1f96ca06fa869a6120ef0fe438d8e92c36"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/resources/js/booking.js",
+      "sha256": "24a227e3f082dda3ec430bf01d6fd9726fd92e02f046782c7a598aef31cd7040",
+      "bytes": 40524,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:24a227e3f082dda3ec430bf01d6fd9726fd92e02f046782c7a598aef31cd7040"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/resources/leaflet/leaflet.js",
+      "sha256": "a4f466d139ec76d246b78979b25128d09ee337cedbd10cda000f34debb046f9b",
+      "bytes": 147568,
+      "versionEvidence": [
+        "Leaflet 1.9.4+v1.d15112c"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/jquery-migrate.min.js",
+      "sha256": "16496529f57ac8915f194e00479b04af942c33d7897bcfd9a55dd072bbec1411",
+      "bytes": 13579,
+      "versionEvidence": [
+        "jQuery 3.x-4.x"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/jquery.min.js",
+      "sha256": "8691c19f329f1b848d226d5322b09dc8ea1b6861f83a93e141d95ad4379a8120",
+      "bytes": 87555,
+      "versionEvidence": [
+        "jQuery v3.7.1"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/ui/core.min.js",
+      "sha256": "25e7d5dcbed35e17315daf1058f213a550a63793d843363e3741d787fa63f7dc",
+      "bytes": 18724,
+      "versionEvidence": [
+        "jQuery UI Widget 1.14.2",
+        "jQuery UI Position 1.14.2"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/ui/datepicker.min.js",
+      "sha256": "e2fdbf1523da65f00e9210b2320ec1267a45101cae0dcacf358eff590bb0555e",
+      "bytes": 36748,
+      "versionEvidence": [
+        "jQuery UI Datepicker 1.14.2"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/d-menu-icons/css/extra.min.css",
+      "sha256": "968ab8ae6f33119ee267a11ce60920934e0d5e9d4714a3eb6b47cb9f05e42a0f",
+      "bytes": 815,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:968ab8ae6f33119ee267a11ce60920934e0d5e9d4714a3eb6b47cb9f05e42a0f"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/gfphone.css",
+      "sha256": "a1cbdc8ac34007f94f6977fbea72feae02c88960f410c4e93f8e7572fb23c422",
+      "bytes": 140,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:a1cbdc8ac34007f94f6977fbea72feae02c88960f410c4e93f8e7572fb23c422"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/intlTelInput.min.css",
+      "sha256": "c768457a101b2095511f696c6ad29d8126e13974709b03d0aa203f7491d184af",
+      "bytes": 64780,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:c768457a101b2095511f696c6ad29d8126e13974709b03d0aa203f7491d184af"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-orbital-theme.min.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-foundation.min.css",
+      "sha256": "1d7b99004997b7a282d1c159c3e479d88298c5f28f681249d4191a59edddc6c4",
+      "bytes": 50256,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:1d7b99004997b7a282d1c159c3e479d88298c5f28f681249d4191a59edddc6c4"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-framework.min.css",
+      "sha256": "b0714e6b04d78cfea24f759e69ec1ef8cb77e2badd1b7fb8799172196f899755",
+      "bytes": 350712,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:b0714e6b04d78cfea24f759e69ec1ef8cb77e2badd1b7fb8799172196f899755"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-reset.min.css",
+      "sha256": "34ed8418c93318b960de1134c054e44b3e2eb1751c10626963962d52c074f608",
+      "bytes": 2579,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:34ed8418c93318b960de1134c054e44b3e2eb1751c10626963962d52c074f608"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce-multilingual/templates/currency-switchers/legacy-dropdown/style.css",
+      "sha256": "b1747780e106b1a5591bbc7316ba0f9d6343ff08f3f2a50510627b84e4eb74ac",
+      "bytes": 1775,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:b1747780e106b1a5591bbc7316ba0f9d6343ff08f3f2a50510627b84e4eb74ac"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css",
+      "sha256": "29e61ebc83ffbbee03f4d2eb315fd09e01bc2e133f88e82dc16e78a0122a974e",
+      "bytes": 14008,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:29e61ebc83ffbbee03f4d2eb315fd09e01bc2e133f88e82dc16e78a0122a974e"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css",
+      "sha256": "f08ac78e030bcc5a564b31c82abdf7f94fc7157132a4c3d1cb3e8d1648f13537",
+      "bytes": 19755,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:f08ac78e030bcc5a564b31c82abdf7f94fc7157132a4c3d1cb3e8d1648f13537"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css",
+      "sha256": "f9600d57ec220ac283234eeaa0ed2ed4bf1aeeb5bf38ecf0188efd7c43e79996",
+      "bytes": 8630,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:f9600d57ec220ac283234eeaa0ed2ed4bf1aeeb5bf38ecf0188efd7c43e79996"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css",
+      "sha256": "35f84d447688444c7964b6e7896777c1ff0061c3f4bb091c9cdc36c5ccc05f3d",
+      "bytes": 87405,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:35f84d447688444c7964b6e7896777c1ff0061c3f4bb091c9cdc36c5ccc05f3d"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/blocks/ceo-location-list/ceo-location-list-compare.js",
+      "sha256": "5ef95762810fa734091f3f4b6134a7623b332f381b850e626aeb7f46e7fc60e2",
+      "bytes": 14435,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:5ef95762810fa734091f3f4b6134a7623b332f381b850e626aeb7f46e7fc60e2"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/blocks/ceo-location-list/ceo-location-list-filter.js",
+      "sha256": "2fce590d0bd1c1e88ad3c8943964a2c68511932d635b6b3de913d4d3007ddf63",
+      "bytes": 29468,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:2fce590d0bd1c1e88ad3c8943964a2c68511932d635b6b3de913d4d3007ddf63"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/blocks/ceo-location-list/ceo-location-list-map.js",
+      "sha256": "7a536595c3a819f9ef4ca085db15a275556ea4d745fcfb9965373ea8036a8683",
+      "bytes": 18840,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:7a536595c3a819f9ef4ca085db15a275556ea4d745fcfb9965373ea8036a8683"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/css/app.css",
+      "sha256": "47b750cb37acefe081b28bcc29fae30931da89c7818ddfa5c36fd60fccedc4bf",
+      "bytes": 595537,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:47b750cb37acefe081b28bcc29fae30931da89c7818ddfa5c36fd60fccedc4bf"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/js/app.js",
+      "sha256": "47f0a06de423a5feb3566fb0118f2e9b847c00d26c8ecc6065927a4f609d7fe1",
+      "bytes": 828114,
+      "versionEvidence": [
+        "Swiper 14.4.0",
+        "International Telephone Input v25.3.0"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/js/directives.js",
+      "sha256": "2ed1e5632a8e47f005a989a14fbcffe156d1675d8c67cfe1cfa8012d564f0c1f",
+      "bytes": 5008,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:2ed1e5632a8e47f005a989a14fbcffe156d1675d8c67cfe1cfa8012d564f0c1f"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/public/js/_alpine-morph.min.js",
+      "sha256": "e437d7cf707d98d4e0caa865190d91f5511c7a3f1848eee04aa301711f4e5015",
+      "bytes": 3969,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:e437d7cf707d98d4e0caa865190d91f5511c7a3f1848eee04aa301711f4e5015"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/public/js/_alpine.min.js",
+      "sha256": "48c170c92032e527cbae71b8ce75cf1f96ca06fa869a6120ef0fe438d8e92c36",
+      "bytes": 72242,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:48c170c92032e527cbae71b8ce75cf1f96ca06fa869a6120ef0fe438d8e92c36"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/js/embed.js",
+      "sha256": "fd32a876c90c5653144318cec82af842cc9d2f91939df14a0ce7c3cc2d65249b",
+      "bytes": 2233,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:fd32a876c90c5653144318cec82af842cc9d2f91939df14a0ce7c3cc2d65249b"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/leaflet/leaflet.css",
+      "sha256": "50fae76afcc443ee602bb39bc857f056f1e0662d35139125d23abd1d7d713dc6",
+      "bytes": 14812,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:50fae76afcc443ee602bb39bc857f056f1e0662d35139125d23abd1d7d713dc6"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/leaflet/leaflet.js",
+      "sha256": "a4f466d139ec76d246b78979b25128d09ee337cedbd10cda000f34debb046f9b",
+      "bytes": 147568,
+      "versionEvidence": [
+        "Leaflet 1.9.4+v1.d15112c"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/css/dashicons.min.css",
+      "sha256": "a85a3b067b35ab026971a55ae7f9d559d0741afc5f48b8117b0a2153010b25bc",
+      "bytes": 58906,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:a85a3b067b35ab026971a55ae7f9d559d0741afc5f48b8117b0a2153010b25bc"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/jquery-migrate.min.js",
+      "sha256": "16496529f57ac8915f194e00479b04af942c33d7897bcfd9a55dd072bbec1411",
+      "bytes": 13579,
+      "versionEvidence": [
+        "jQuery 3.x-4.x"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/jquery.min.js",
+      "sha256": "8691c19f329f1b848d226d5322b09dc8ea1b6861f83a93e141d95ad4379a8120",
+      "bytes": 87555,
+      "versionEvidence": [
+        "jQuery v3.7.1"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/ui/core.min.js",
+      "sha256": "25e7d5dcbed35e17315daf1058f213a550a63793d843363e3741d787fa63f7dc",
+      "bytes": 18724,
+      "versionEvidence": [
+        "jQuery UI Widget 1.14.2",
+        "jQuery UI Position 1.14.2"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/ui/datepicker.min.js",
+      "sha256": "e2fdbf1523da65f00e9210b2320ec1267a45101cae0dcacf358eff590bb0555e",
+      "bytes": 36748,
+      "versionEvidence": [
+        "jQuery UI Datepicker 1.14.2"
+      ],
+      "identity": "version evidence plus exact local hash"
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shader-mount.js",
+      "sha256": "caf937fc64f54e72edca755bca304340d5543b210daa7c6a28c6b1fd3337e268",
+      "bytes": 22347,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:caf937fc64f54e72edca755bca304340d5543b210daa7c6a28c6b1fd3337e268"
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shader-sizing.js",
+      "sha256": "43967cfb9b6a5d4ec9c7aa83e055e42255e2839e63d70273c7b1b2948b1778c5",
+      "bytes": 796,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:43967cfb9b6a5d4ec9c7aa83e055e42255e2839e63d70273c7b1b2948b1778c5"
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shader-utils.js",
+      "sha256": "c1fac8dd76a025beed6461d39fe09f5f45f71d05e6a1226c0204291043f01a5f",
+      "bytes": 3800,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:c1fac8dd76a025beed6461d39fe09f5f45f71d05e6a1226c0204291043f01a5f"
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shaders/liquid-metal.js",
+      "sha256": "3c30f2d1b8286d26f8874d0124a37c4bfe5164a4fbdfc5987670af65b6c1245b",
+      "bytes": 23564,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:3c30f2d1b8286d26f8874d0124a37c4bfe5164a4fbdfc5987670af65b6c1245b"
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/vertex-shader.js",
+      "sha256": "f5b3b97226c9f1b05631f5b206c93fae7818fa5e85c048bc3c9578f33c4887ec",
+      "bytes": 5530,
+      "versionEvidence": [],
+      "identity": "recovered/adapted source snapshot; exact identity is sha256:f5b3b97226c9f1b05631f5b206c93fae7818fa5e85c048bc3c9578f33c4887ec"
+    }
+  ]
+}

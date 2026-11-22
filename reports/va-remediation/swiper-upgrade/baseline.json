@@ -1,0 +1,368 @@
+[
+  {
+    "key": "1440-0-0",
+    "route": "/en-sg/",
+    "metrics": {
+      "width": 1296,
+      "height": 564,
+      "slides": 4,
+      "perView": 4,
+      "space": 25,
+      "effect": "slide",
+      "slideWidths": [
+        305,
+        305,
+        305,
+        305
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-1-0",
+    "route": "/en-sg/office-amp-services-coworking/",
+    "metrics": {
+      "width": 1440,
+      "height": 533,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        1440,
+        1440,
+        1440,
+        1440
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-1-1",
+    "route": "/en-sg/office-amp-services-coworking/",
+    "metrics": {
+      "width": 605,
+      "height": 345,
+      "slides": 3,
+      "perView": 1,
+      "space": 0,
+      "effect": "slide",
+      "slideWidths": [
+        605,
+        605,
+        605
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-2-0",
+    "route": "/en-sg/location/athenee-tower/",
+    "metrics": {
+      "width": 1162,
+      "height": 484,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        1162,
+        1162,
+        1162,
+        1162
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-3-0",
+    "route": "/en-sg/about-us/",
+    "metrics": {
+      "width": 1440,
+      "height": 824,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        1440,
+        1440,
+        1440,
+        1440
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-4-0",
+    "route": "/en-sg/partner-page/",
+    "metrics": {
+      "width": 1162,
+      "height": 307,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        1162,
+        1162,
+        1162,
+        1162
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-5-0",
+    "route": "/en-sg/booking-detail/",
+    "metrics": {
+      "width": 561,
+      "height": 489,
+      "slides": 2,
+      "perView": 1,
+      "space": 12,
+      "effect": "slide",
+      "slideWidths": [
+        561,
+        561
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-6-0",
+    "route": "/workwise/en-hk/location/nan-fung-tower/",
+    "metrics": {
+      "width": 646,
+      "height": 547,
+      "slides": 1,
+      "perView": 1,
+      "space": 10,
+      "effect": "slide",
+      "slideWidths": [
+        646
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-7-0",
+    "route": "/workwise/en-hk/space/coworking/",
+    "metrics": {
+      "width": 792,
+      "height": 480,
+      "slides": 2,
+      "perView": 1.22,
+      "space": 30,
+      "effect": "slide",
+      "slideWidths": [
+        644,
+        644
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "1440-8-0",
+    "route": "/workwise/en-hk/workplace-solution-landing-page/",
+    "metrics": {
+      "width": 1440,
+      "height": 162,
+      "slides": 5,
+      "perView": 5,
+      "space": 0,
+      "effect": "slide",
+      "slideWidths": [
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-0-0",
+    "route": "/en-sg/",
+    "metrics": {
+      "width": 343,
+      "height": 576,
+      "slides": 4,
+      "perView": 1.22,
+      "space": 12,
+      "effect": "slide",
+      "slideWidths": [
+        279,
+        279,
+        279,
+        279
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-1-0",
+    "route": "/en-sg/office-amp-services-coworking/",
+    "metrics": {
+      "width": 390,
+      "height": 350,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        390,
+        390,
+        390,
+        390
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-1-1",
+    "route": "/en-sg/office-amp-services-coworking/",
+    "metrics": {
+      "width": 350,
+      "height": 200,
+      "slides": 3,
+      "perView": 1,
+      "space": 0,
+      "effect": "slide",
+      "slideWidths": [
+        350,
+        350,
+        350
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-2-0",
+    "route": "/en-sg/location/athenee-tower/",
+    "metrics": {
+      "width": 350,
+      "height": 226,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-3-0",
+    "route": "/en-sg/about-us/",
+    "metrics": {
+      "width": 390,
+      "height": 824,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        390,
+        390,
+        390,
+        390
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-4-0",
+    "route": "/en-sg/partner-page/",
+    "metrics": {
+      "width": 350,
+      "height": 424,
+      "slides": 4,
+      "perView": 1,
+      "space": 0,
+      "effect": "fade",
+      "slideWidths": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-5-0",
+    "route": "/en-sg/booking-detail/",
+    "metrics": {
+      "width": 350,
+      "height": 305,
+      "slides": 2,
+      "perView": 1,
+      "space": 12,
+      "effect": "slide",
+      "slideWidths": [
+        350,
+        350
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-6-0",
+    "route": "/workwise/en-hk/location/nan-fung-tower/",
+    "metrics": {
+      "width": 350,
+      "height": 240,
+      "slides": 1,
+      "perView": 1,
+      "space": 10,
+      "effect": "slide",
+      "slideWidths": [
+        350
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-7-0",
+    "route": "/workwise/en-hk/space/coworking/",
+    "metrics": {
+      "width": 350,
+      "height": 261,
+      "slides": 2,
+      "perView": 1,
+      "space": 30,
+      "effect": "slide",
+      "slideWidths": [
+        350,
+        350
+      ],
+      "navigationIcons": 0
+    }
+  },
+  {
+    "key": "390-8-0",
+    "route": "/workwise/en-hk/workplace-solution-landing-page/",
+    "metrics": {
+      "width": 390,
+      "height": 110,
+      "slides": 5,
+      "perView": 2,
+      "space": 0,
+      "effect": "slide",
+      "slideWidths": [
+        195,
+        195,
+        195,
+        195,
+        195
+      ],
+      "navigationIcons": 0
+    }
+  }
+]

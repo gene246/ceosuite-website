@@ -15,7 +15,7 @@
   el.innerHTML =
     '<a class="link-arrow" style="margin-bottom:18px" href="careers.html">All positions</a>' +
     '<h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:24px">' + E(job.title) + '</h1>' +
-    '<div class="prose">' + job.html + '</div>' +
+    '<div class="prose">' + SafeContent.html(job.html) + '</div>' +
     '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">' +
       '<a class="btn btn--primary" href="#" data-contact="email" data-template="career" data-var-job="' + E(job.title) + '">Apply by email</a>' +
       '<a class="btn btn--whatsapp" href="#" data-contact="whatsapp" data-template="career" data-var-job="' + E(job.title) + '">Apply via WhatsApp</a></div>';

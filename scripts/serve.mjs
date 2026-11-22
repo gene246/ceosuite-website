@@ -11,6 +11,8 @@
  * ---------------------------------------------------------------------------
  */
 import http from 'node:http';
+import {securityHeaders} from './security-policy.mjs';
+import {isPublicPath,isPublicRealPath} from './preview-policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,11 +32,14 @@ const MIME = {
 writeEnvFile(); // make sure the generated file exists on first start
 
 http.createServer((req, res) => {
+  for(const [name,value] of Object.entries(securityHeaders))res.setHeader(name,value);
   let urlPath;
   try { urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
   catch { res.writeHead(400); return res.end('Invalid URL'); }
   if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); return res.end('Static preview: submissions are unavailable'); }
-  if (urlPath.split(/[\\/\\\\]/).some(part => part.startsWith('.')) || /^\/(?:scripts|reports)(?:\/|$)/.test(urlPath)) {
+  // Normalize before policy checks: Windows accepts backslashes and ignores case.
+  urlPath=urlPath.replace(/\\/g,'/');
+  if(!isPublicPath(urlPath,Object.keys(regionalSettings.ceosuite.locales))) {
     res.writeHead(403); return res.end('Forbidden');
   }
 
@@ -53,8 +58,14 @@ http.createServer((req, res) => {
 
   const localized = resolveLocaleRoute(req.url);
   if (localized) {
+    let source;
+    try{source=renderLocalePage(localized);}catch(error){
+      console.error(error.message);
+      res.writeHead(500,{'Content-Type':'text/plain; charset=utf-8'});
+      return res.end('Official content needs regeneration after a template change.');
+    }
     res.writeHead(200, {'Content-Type':MIME['.html'],'Cache-Control':'no-store'});
-    return res.end(req.method === 'HEAD' ? '' : renderLocalePage(localized));
+    return res.end(req.method === 'HEAD' ? '' : source);
   }
 
   let file = path.join(ROOT, urlPath);
@@ -64,6 +75,8 @@ http.createServer((req, res) => {
     res.writeHead(404, { 'Content-Type': MIME['.html'] });
     return res.end('<h1>404 - not found</h1>');
   }
+  const realFile=fs.realpathSync(file),realRoot=fs.realpathSync(ROOT);
+  if(!isPublicRealPath(realRoot,realFile,Object.keys(regionalSettings.ceosuite.locales))){res.writeHead(403);return res.end('Forbidden');}
   const headers = { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' };
   if (urlPath.startsWith('/mirror/')) headers['Content-Security-Policy'] = "form-action 'none'; connect-src 'self'";
   res.writeHead(200, headers);

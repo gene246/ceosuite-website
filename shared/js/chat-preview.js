@@ -97,7 +97,7 @@ function mount(){
  const layout=el('div','chat-layout');officePanel=el('aside','chat-office');officePanel.hidden=true;body=el('div','chat-body');body.setAttribute('role','log');body.setAttribute('aria-live','polite');layout.append(officePanel,body);
  composer=el('form','chat-composer');const input=field(composer,'Message','text','Type your question...');input.maxLength=2000;submit(composer,'Send',()=>{if(!input.value.trim())return;say(input.value,true);input.value='';say('Automated replies are unavailable in this preview. You can explore offices, request a quote, or book a tour above.');});
  panel.append(header,el('p','chat-preview-note',notice),layout,composer);document.body.append(panel);start();
- panel.addEventListener('close',()=>{launcher.setAttribute('aria-expanded','false');launcher.focus();});
+ panel.addEventListener('close',()=>{lead={};composer.reset();start();launcher.setAttribute('aria-expanded','false');launcher.focus();});
  panel.addEventListener('click',event=>{if(event.target===panel){const r=panel.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)panel.close();}});
 }
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/chat-preview.css',import.meta.url);document.head.append(sheet);

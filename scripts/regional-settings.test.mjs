@@ -18,11 +18,12 @@ test('advertised regional language choices and Work Wise footprint',()=>{
  const wise=regionalSettings.workwise;
  assert.equal(wise.defaultLocale,'en-hk');assert.equal(wise.regions.length,1);
  assert.equal(wise.regions[0].code,'hk');assert.equal(wise.regions[0].locales.length,3);
+ const native={sg:'zh-sg',hk:'zh-hk',kr:'ko-kr',my:'ms-my',id:'id-id',ph:'fil-ph',th:'th-th',vn:'vi-vn',cn:'zh-cn',jp:'ja-jp'};
+ assert.equal(regionalSettings.ceosuite.regions.length,10);
  for(const region of regionalSettings.ceosuite.regions){
-  assert.equal(region.locales.length,3);
-  assert.ok(region.locales.some(l=>l.startsWith('en-')));
-  assert.ok(region.locales.some(l=>l.includes('hans')));
-  assert.ok(region.locales.some(l=>l.includes('hant')));
+  assert.equal(region.locales.length,2);
+  assert.ok(region.locales.includes('en-'+region.code));
+  assert.ok(region.locales.includes(native[region.code]));
  }
  assert.ok(messaging.China.includes('wechat'));assert.ok(messaging.Thailand.includes('line'));
  assert.ok(messaging['South Korea'].includes('kakaotalk'));

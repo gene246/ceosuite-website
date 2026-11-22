@@ -68,16 +68,16 @@ export function buildEnvScript() {
 }
 
 /** Writes shared/js/env.generated.js and prints a short status report. */
-export function writeEnvFile() {
+export function writeEnvFile(outputFile = OUT_FILE) {
   const script = buildEnvScript();
-  fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-  fs.writeFileSync(OUT_FILE, script);
+  fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+  fs.writeFileSync(outputFile, script);
   const cfg = JSON.parse(script.slice(script.indexOf('{'), script.lastIndexOf('}') + 1));
   for (const [site, c] of Object.entries(cfg)) {
     const missing = [!c.whatsapp && 'WhatsApp number', !c.email && 'email'].filter(Boolean);
     console.log(`[env] ${site.padEnd(8)} ${missing.length ? '⚠ missing: ' + missing.join(', ') : '✓ WhatsApp + email set'}`);
   }
-  return OUT_FILE;
+  return outputFile;
 }
 
 // Run directly:  node scripts/env.mjs

@@ -1683,4937 +1683,10516 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   !*** ./resources/js/_swiper-bundle.min.js ***!
   \********************************************/
 /***/ (() => {
-
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
-function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
-function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : String(i); }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+/* BEGIN PINNED SWIPER */
 /**
- * Swiper 11.0.7
+ * Swiper 14.4.0
  * Most modern mobile touch slider and framework with hardware accelerated transitions
  * https://swiperjs.com
  *
- * Copyright 2014-2024 Vladimir Kharlampidi
+ * Copyright 2014-2026 Vladimir Kharlampidi
  *
  * Released under the MIT License
  *
- * Released on: February 27, 2024
+ * Released on: October 30, 2026
  */
 
-window.Swiper = function () {
-  "use strict";
+var Swiper = (function () {
+    'use strict';
 
-  function e(e) {
-    return null !== e && "object" == _typeof(e) && "constructor" in e && e.constructor === Object;
-  }
-  function t(s, a) {
-    void 0 === s && (s = {}), void 0 === a && (a = {}), Object.keys(a).forEach(function (i) {
-      void 0 === s[i] ? s[i] = a[i] : e(a[i]) && e(s[i]) && Object.keys(a[i]).length > 0 && t(s[i], a[i]);
-    });
-  }
-  var s = {
-    body: {},
-    addEventListener: function addEventListener() {},
-    removeEventListener: function removeEventListener() {},
-    activeElement: {
-      blur: function blur() {},
-      nodeName: ""
-    },
-    querySelector: function querySelector() {
-      return null;
-    },
-    querySelectorAll: function querySelectorAll() {
-      return [];
-    },
-    getElementById: function getElementById() {
-      return null;
-    },
-    createEvent: function createEvent() {
-      return {
-        initEvent: function initEvent() {}
-      };
-    },
-    createElement: function createElement() {
-      return {
-        children: [],
-        childNodes: [],
-        style: {},
-        setAttribute: function setAttribute() {},
-        getElementsByTagName: function getElementsByTagName() {
-          return [];
-        }
-      };
-    },
-    createElementNS: function createElementNS() {
-      return {};
-    },
-    importNode: function importNode() {
-      return null;
-    },
-    location: {
-      hash: "",
-      host: "",
-      hostname: "",
-      href: "",
-      origin: "",
-      pathname: "",
-      protocol: "",
-      search: ""
+    function classesToTokens(classes = '') {
+        return classes
+            .trim()
+            .split(' ')
+            .filter((c) => !!c.trim());
     }
-  };
-  function a() {
-    var e = "undefined" != typeof document ? document : {};
-    return t(e, s), e;
-  }
-  var i = {
-    document: s,
-    navigator: {
-      userAgent: ""
-    },
-    location: {
-      hash: "",
-      host: "",
-      hostname: "",
-      href: "",
-      origin: "",
-      pathname: "",
-      protocol: "",
-      search: ""
-    },
-    history: {
-      replaceState: function replaceState() {},
-      pushState: function pushState() {},
-      go: function go() {},
-      back: function back() {}
-    },
-    CustomEvent: function CustomEvent() {
-      return this;
-    },
-    addEventListener: function addEventListener() {},
-    removeEventListener: function removeEventListener() {},
-    getComputedStyle: function getComputedStyle() {
-      return {
-        getPropertyValue: function getPropertyValue() {
-          return "";
-        }
-      };
-    },
-    Image: function Image() {},
-    Date: function Date() {},
-    screen: {},
-    setTimeout: function setTimeout() {},
-    clearTimeout: function clearTimeout() {},
-    matchMedia: function matchMedia() {
-      return {};
-    },
-    requestAnimationFrame: function requestAnimationFrame(e) {
-      return "undefined" == typeof setTimeout ? (e(), null) : setTimeout(e, 0);
-    },
-    cancelAnimationFrame: function cancelAnimationFrame(e) {
-      "undefined" != typeof setTimeout && clearTimeout(e);
-    }
-  };
-  function r() {
-    var e = "undefined" != typeof window ? window : {};
-    return t(e, i), e;
-  }
-  function n(e) {
-    return void 0 === e && (e = ""), e.trim().split(" ").filter(function (e) {
-      return !!e.trim();
-    });
-  }
-  function l(e, t) {
-    return void 0 === t && (t = 0), setTimeout(e, t);
-  }
-  function o() {
-    return Date.now();
-  }
-  function d(e, t) {
-    void 0 === t && (t = "x");
-    var s = r();
-    var a, i, n;
-    var l = function (e) {
-      var t = r();
-      var s;
-      return t.getComputedStyle && (s = t.getComputedStyle(e, null)), !s && e.currentStyle && (s = e.currentStyle), s || (s = e.style), s;
-    }(e);
-    return s.WebKitCSSMatrix ? (i = l.transform || l.webkitTransform, i.split(",").length > 6 && (i = i.split(", ").map(function (e) {
-      return e.replace(",", ".");
-    }).join(", ")), n = new s.WebKitCSSMatrix("none" === i ? "" : i)) : (n = l.MozTransform || l.OTransform || l.MsTransform || l.msTransform || l.transform || l.getPropertyValue("transform").replace("translate(", "matrix(1, 0, 0, 1,"), a = n.toString().split(",")), "x" === t && (i = s.WebKitCSSMatrix ? n.m41 : 16 === a.length ? parseFloat(a[12]) : parseFloat(a[4])), "y" === t && (i = s.WebKitCSSMatrix ? n.m42 : 16 === a.length ? parseFloat(a[13]) : parseFloat(a[5])), i || 0;
-  }
-  function c(e) {
-    return "object" == _typeof(e) && null !== e && e.constructor && "Object" === Object.prototype.toString.call(e).slice(8, -1);
-  }
-  function p() {
-    var e = Object(arguments.length <= 0 ? void 0 : arguments[0]),
-      t = ["__proto__", "constructor", "prototype"];
-    for (var _a = 1; _a < arguments.length; _a += 1) {
-      var _i = _a < 0 || arguments.length <= _a ? void 0 : arguments[_a];
-      if (null != _i && (s = _i, !("undefined" != typeof window && void 0 !== window.HTMLElement ? s instanceof HTMLElement : s && (1 === s.nodeType || 11 === s.nodeType)))) {
-        var _s = Object.keys(Object(_i)).filter(function (e) {
-          return t.indexOf(e) < 0;
-        });
-        for (var _t = 0, _a2 = _s.length; _t < _a2; _t += 1) {
-          var _a3 = _s[_t],
-            _r = Object.getOwnPropertyDescriptor(_i, _a3);
-          void 0 !== _r && _r.enumerable && (c(e[_a3]) && c(_i[_a3]) ? _i[_a3].__swiper__ ? e[_a3] = _i[_a3] : p(e[_a3], _i[_a3]) : !c(e[_a3]) && c(_i[_a3]) ? (e[_a3] = {}, _i[_a3].__swiper__ ? e[_a3] = _i[_a3] : p(e[_a3], _i[_a3])) : e[_a3] = _i[_a3]);
-        }
-      }
-    }
-    var s;
-    return e;
-  }
-  function u(e, t, s) {
-    e.style.setProperty(t, s);
-  }
-  function m(e) {
-    var t = e.swiper,
-      s = e.targetPosition,
-      a = e.side;
-    var i = r(),
-      n = -t.translate;
-    var l,
-      o = null;
-    var d = t.params.speed;
-    t.wrapperEl.style.scrollSnapType = "none", i.cancelAnimationFrame(t.cssModeFrameID);
-    var c = s > n ? "next" : "prev",
-      p = function p(e, t) {
-        return "next" === c && e >= t || "prev" === c && e <= t;
-      },
-      u = function u() {
-        l = new Date().getTime(), null === o && (o = l);
-        var e = Math.max(Math.min((l - o) / d, 1), 0),
-          r = .5 - Math.cos(e * Math.PI) / 2;
-        var c = n + r * (s - n);
-        if (p(c, s) && (c = s), t.wrapperEl.scrollTo(_defineProperty({}, a, c)), p(c, s)) return t.wrapperEl.style.overflow = "hidden", t.wrapperEl.style.scrollSnapType = "", setTimeout(function () {
-          t.wrapperEl.style.overflow = "", t.wrapperEl.scrollTo(_defineProperty({}, a, c));
-        }), void i.cancelAnimationFrame(t.cssModeFrameID);
-        t.cssModeFrameID = i.requestAnimationFrame(u);
-      };
-    u();
-  }
-  function h(e) {
-    return e.querySelector(".swiper-slide-transform") || e.shadowRoot && e.shadowRoot.querySelector(".swiper-slide-transform") || e;
-  }
-  function f(e, t) {
-    return void 0 === t && (t = ""), _toConsumableArray(e.children).filter(function (e) {
-      return e.matches(t);
-    });
-  }
-  function g(e) {
-    try {
-      return void console.warn(e);
-    } catch (e) {}
-  }
-  function v(e, t) {
-    var _s$classList;
-    void 0 === t && (t = []);
-    var s = document.createElement(e);
-    return (_s$classList = s.classList).add.apply(_s$classList, _toConsumableArray(Array.isArray(t) ? t : n(t))), s;
-  }
-  function w(e) {
-    var t = r(),
-      s = a(),
-      i = e.getBoundingClientRect(),
-      n = s.body,
-      l = e.clientTop || n.clientTop || 0,
-      o = e.clientLeft || n.clientLeft || 0,
-      d = e === t ? t.scrollY : e.scrollTop,
-      c = e === t ? t.scrollX : e.scrollLeft;
-    return {
-      top: i.top + d - l,
-      left: i.left + c - o
-    };
-  }
-  function b(e, t) {
-    return r().getComputedStyle(e, null).getPropertyValue(t);
-  }
-  function y(e) {
-    var t,
-      s = e;
-    if (s) {
-      for (t = 0; null !== (s = s.previousSibling);) 1 === s.nodeType && (t += 1);
-      return t;
-    }
-  }
-  function E(e, t) {
-    var s = [];
-    var a = e.parentElement;
-    for (; a;) t ? a.matches(t) && s.push(a) : s.push(a), a = a.parentElement;
-    return s;
-  }
-  function x(e, t) {
-    t && e.addEventListener("transitionend", function s(a) {
-      a.target === e && (t.call(e, a), e.removeEventListener("transitionend", s));
-    });
-  }
-  function S(e, t, s) {
-    var a = r();
-    return s ? e["width" === t ? "offsetWidth" : "offsetHeight"] + parseFloat(a.getComputedStyle(e, null).getPropertyValue("width" === t ? "margin-right" : "margin-top")) + parseFloat(a.getComputedStyle(e, null).getPropertyValue("width" === t ? "margin-left" : "margin-bottom")) : e.offsetWidth;
-  }
-  function T(e) {
-    return (Array.isArray(e) ? e : [e]).filter(function (e) {
-      return !!e;
-    });
-  }
-  var M, C, P;
-  function L() {
-    return M || (M = function () {
-      var e = r(),
-        t = a();
-      return {
-        smoothScroll: t.documentElement && t.documentElement.style && "scrollBehavior" in t.documentElement.style,
-        touch: !!("ontouchstart" in e || e.DocumentTouch && t instanceof e.DocumentTouch)
-      };
-    }()), M;
-  }
-  function I(e) {
-    return void 0 === e && (e = {}), C || (C = function (e) {
-      var _ref = void 0 === e ? {} : e,
-        t = _ref.userAgent;
-      var s = L(),
-        a = r(),
-        i = a.navigator.platform,
-        n = t || a.navigator.userAgent,
-        l = {
-          ios: !1,
-          android: !1
-        },
-        o = a.screen.width,
-        d = a.screen.height,
-        c = n.match(/(Android);?[\s\/]+([\d.]+)?/);
-      var p = n.match(/(iPad).*OS\s([\d_]+)/);
-      var u = n.match(/(iPod)(.*OS\s([\d_]+))?/),
-        m = !p && n.match(/(iPhone\sOS|iOS)\s([\d_]+)/),
-        h = "Win32" === i;
-      var f = "MacIntel" === i;
-      return !p && f && s.touch && ["1024x1366", "1366x1024", "834x1194", "1194x834", "834x1112", "1112x834", "768x1024", "1024x768", "820x1180", "1180x820", "810x1080", "1080x810"].indexOf("".concat(o, "x").concat(d)) >= 0 && (p = n.match(/(Version)\/([\d.]+)/), p || (p = [0, 1, "13_0_0"]), f = !1), c && !h && (l.os = "android", l.android = !0), (p || m || u) && (l.os = "ios", l.ios = !0), l;
-    }(e)), C;
-  }
-  function z() {
-    return P || (P = function () {
-      var e = r(),
-        t = I();
-      var s = !1;
-      function a() {
-        var t = e.navigator.userAgent.toLowerCase();
-        return t.indexOf("safari") >= 0 && t.indexOf("chrome") < 0 && t.indexOf("android") < 0;
-      }
-      if (a()) {
-        var _t2 = String(e.navigator.userAgent);
-        if (_t2.includes("Version/")) {
-          var _t2$split$1$split$0$s = _t2.split("Version/")[1].split(" ")[0].split(".").map(function (e) {
-              return Number(e);
-            }),
-            _t2$split$1$split$0$s2 = _slicedToArray(_t2$split$1$split$0$s, 2),
-            _e = _t2$split$1$split$0$s2[0],
-            _a4 = _t2$split$1$split$0$s2[1];
-          s = _e < 16 || 16 === _e && _a4 < 2;
-        }
-      }
-      var i = /(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(e.navigator.userAgent),
-        n = a();
-      return {
-        isSafari: s || n,
-        needPerspectiveFix: s,
-        need3dFix: n || i && t.ios,
-        isWebView: i
-      };
-    }()), P;
-  }
-  var A = {
-    on: function on(e, t, s) {
-      var a = this;
-      if (!a.eventsListeners || a.destroyed) return a;
-      if ("function" != typeof t) return a;
-      var i = s ? "unshift" : "push";
-      return e.split(" ").forEach(function (e) {
-        a.eventsListeners[e] || (a.eventsListeners[e] = []), a.eventsListeners[e][i](t);
-      }), a;
-    },
-    once: function once(e, t, s) {
-      var a = this;
-      if (!a.eventsListeners || a.destroyed) return a;
-      if ("function" != typeof t) return a;
-      function i() {
-        a.off(e, i), i.__emitterProxy && delete i.__emitterProxy;
-        for (var s = arguments.length, r = new Array(s), n = 0; n < s; n++) r[n] = arguments[n];
-        t.apply(a, r);
-      }
-      return i.__emitterProxy = t, a.on(e, i, s);
-    },
-    onAny: function onAny(e, t) {
-      var s = this;
-      if (!s.eventsListeners || s.destroyed) return s;
-      if ("function" != typeof e) return s;
-      var a = t ? "unshift" : "push";
-      return s.eventsAnyListeners.indexOf(e) < 0 && s.eventsAnyListeners[a](e), s;
-    },
-    offAny: function offAny(e) {
-      var t = this;
-      if (!t.eventsListeners || t.destroyed) return t;
-      if (!t.eventsAnyListeners) return t;
-      var s = t.eventsAnyListeners.indexOf(e);
-      return s >= 0 && t.eventsAnyListeners.splice(s, 1), t;
-    },
-    off: function off(e, t) {
-      var s = this;
-      return !s.eventsListeners || s.destroyed ? s : s.eventsListeners ? (e.split(" ").forEach(function (e) {
-        void 0 === t ? s.eventsListeners[e] = [] : s.eventsListeners[e] && s.eventsListeners[e].forEach(function (a, i) {
-          (a === t || a.__emitterProxy && a.__emitterProxy === t) && s.eventsListeners[e].splice(i, 1);
-        });
-      }), s) : s;
-    },
-    emit: function emit() {
-      var e = this;
-      if (!e.eventsListeners || e.destroyed) return e;
-      if (!e.eventsListeners) return e;
-      var t, s, a;
-      for (var i = arguments.length, r = new Array(i), n = 0; n < i; n++) r[n] = arguments[n];
-      "string" == typeof r[0] || Array.isArray(r[0]) ? (t = r[0], s = r.slice(1, r.length), a = e) : (t = r[0].events, s = r[0].data, a = r[0].context || e), s.unshift(a);
-      return (Array.isArray(t) ? t : t.split(" ")).forEach(function (t) {
-        e.eventsAnyListeners && e.eventsAnyListeners.length && e.eventsAnyListeners.forEach(function (e) {
-          e.apply(a, [t].concat(_toConsumableArray(s)));
-        }), e.eventsListeners && e.eventsListeners[t] && e.eventsListeners[t].forEach(function (e) {
-          e.apply(a, s);
-        });
-      }), e;
-    }
-  };
-  var $ = function $(e, t) {
-      if (!e || e.destroyed || !e.params) return;
-      var s = t.closest(e.isElement ? "swiper-slide" : ".".concat(e.params.slideClass));
-      if (s) {
-        var _t3 = s.querySelector(".".concat(e.params.lazyPreloaderClass));
-        !_t3 && e.isElement && (s.shadowRoot ? _t3 = s.shadowRoot.querySelector(".".concat(e.params.lazyPreloaderClass)) : requestAnimationFrame(function () {
-          s.shadowRoot && (_t3 = s.shadowRoot.querySelector(".".concat(e.params.lazyPreloaderClass)), _t3 && _t3.remove());
-        })), _t3 && _t3.remove();
-      }
-    },
-    k = function k(e, t) {
-      if (!e.slides[t]) return;
-      var s = e.slides[t].querySelector('[loading="lazy"]');
-      s && s.removeAttribute("loading");
-    },
-    O = function O(e) {
-      if (!e || e.destroyed || !e.params) return;
-      var t = e.params.lazyPreloadPrevNext;
-      var s = e.slides.length;
-      if (!s || !t || t < 0) return;
-      t = Math.min(t, s);
-      var a = "auto" === e.params.slidesPerView ? e.slidesPerViewDynamic() : Math.ceil(e.params.slidesPerView),
-        i = e.activeIndex;
-      if (e.params.grid && e.params.grid.rows > 1) {
-        var _s2 = i,
-          _r2 = [_s2 - t];
-        return _r2.push.apply(_r2, _toConsumableArray(Array.from({
-          length: t
-        }).map(function (e, t) {
-          return _s2 + a + t;
-        }))), void e.slides.forEach(function (t, s) {
-          _r2.includes(t.column) && k(e, s);
-        });
-      }
-      var r = i + a - 1;
-      if (e.params.rewind || e.params.loop) for (var _a5 = i - t; _a5 <= r + t; _a5 += 1) {
-        var _t4 = (_a5 % s + s) % s;
-        (_t4 < i || _t4 > r) && k(e, _t4);
-      } else for (var _a6 = Math.max(i - t, 0); _a6 <= Math.min(r + t, s - 1); _a6 += 1) _a6 !== i && (_a6 > r || _a6 < i) && k(e, _a6);
-    };
-  var D = {
-    updateSize: function updateSize() {
-      var e = this;
-      var t, s;
-      var a = e.el;
-      t = void 0 !== e.params.width && null !== e.params.width ? e.params.width : a.clientWidth, s = void 0 !== e.params.height && null !== e.params.height ? e.params.height : a.clientHeight, 0 === t && e.isHorizontal() || 0 === s && e.isVertical() || (t = t - parseInt(b(a, "padding-left") || 0, 10) - parseInt(b(a, "padding-right") || 0, 10), s = s - parseInt(b(a, "padding-top") || 0, 10) - parseInt(b(a, "padding-bottom") || 0, 10), Number.isNaN(t) && (t = 0), Number.isNaN(s) && (s = 0), Object.assign(e, {
-        width: t,
-        height: s,
-        size: e.isHorizontal() ? t : s
-      }));
-    },
-    updateSlides: function updateSlides() {
-      var e = this;
-      function t(t, s) {
-        return parseFloat(t.getPropertyValue(e.getDirectionLabel(s)) || 0);
-      }
-      var s = e.params,
-        a = e.wrapperEl,
-        i = e.slidesEl,
-        r = e.size,
-        n = e.rtlTranslate,
-        l = e.wrongRTL,
-        o = e.virtual && s.virtual.enabled,
-        d = o ? e.virtual.slides.length : e.slides.length,
-        c = f(i, ".".concat(e.params.slideClass, ", swiper-slide")),
-        p = o ? e.virtual.slides.length : c.length;
-      var m = [];
-      var h = [],
-        g = [];
-      var v = s.slidesOffsetBefore;
-      "function" == typeof v && (v = s.slidesOffsetBefore.call(e));
-      var w = s.slidesOffsetAfter;
-      "function" == typeof w && (w = s.slidesOffsetAfter.call(e));
-      var y = e.snapGrid.length,
-        E = e.slidesGrid.length;
-      var x = s.spaceBetween,
-        T = -v,
-        M = 0,
-        C = 0;
-      if (void 0 === r) return;
-      "string" == typeof x && x.indexOf("%") >= 0 ? x = parseFloat(x.replace("%", "")) / 100 * r : "string" == typeof x && (x = parseFloat(x)), e.virtualSize = -x, c.forEach(function (e) {
-        n ? e.style.marginLeft = "" : e.style.marginRight = "", e.style.marginBottom = "", e.style.marginTop = "";
-      }), s.centeredSlides && s.cssMode && (u(a, "--swiper-centered-offset-before", ""), u(a, "--swiper-centered-offset-after", ""));
-      var P = s.grid && s.grid.rows > 1 && e.grid;
-      var L;
-      P ? e.grid.initSlides(c) : e.grid && e.grid.unsetSlides();
-      var I = "auto" === s.slidesPerView && s.breakpoints && Object.keys(s.breakpoints).filter(function (e) {
-        return void 0 !== s.breakpoints[e].slidesPerView;
-      }).length > 0;
-      for (var _a7 = 0; _a7 < p; _a7 += 1) {
-        var _i2 = void 0;
-        if (L = 0, c[_a7] && (_i2 = c[_a7]), P && e.grid.updateSlide(_a7, _i2, c), !c[_a7] || "none" !== b(_i2, "display")) {
-          if ("auto" === s.slidesPerView) {
-            I && (c[_a7].style[e.getDirectionLabel("width")] = "");
-            var _r3 = getComputedStyle(_i2),
-              _n = _i2.style.transform,
-              _l = _i2.style.webkitTransform;
-            if (_n && (_i2.style.transform = "none"), _l && (_i2.style.webkitTransform = "none"), s.roundLengths) L = e.isHorizontal() ? S(_i2, "width", !0) : S(_i2, "height", !0);else {
-              var _e2 = t(_r3, "width"),
-                _s3 = t(_r3, "padding-left"),
-                _a8 = t(_r3, "padding-right"),
-                _n2 = t(_r3, "margin-left"),
-                _l2 = t(_r3, "margin-right"),
-                _o = _r3.getPropertyValue("box-sizing");
-              if (_o && "border-box" === _o) L = _e2 + _n2 + _l2;else {
-                var _i3 = _i2,
-                  _t5 = _i3.clientWidth,
-                  _r4 = _i3.offsetWidth;
-                L = _e2 + _s3 + _a8 + _n2 + _l2 + (_r4 - _t5);
-              }
+
+    function deleteProps(obj) {
+        Object.keys(obj).forEach((key) => {
+            try {
+                obj[key] = null;
             }
-            _n && (_i2.style.transform = _n), _l && (_i2.style.webkitTransform = _l), s.roundLengths && (L = Math.floor(L));
-          } else L = (r - (s.slidesPerView - 1) * x) / s.slidesPerView, s.roundLengths && (L = Math.floor(L)), c[_a7] && (c[_a7].style[e.getDirectionLabel("width")] = "".concat(L, "px"));
-          c[_a7] && (c[_a7].swiperSlideSize = L), g.push(L), s.centeredSlides ? (T = T + L / 2 + M / 2 + x, 0 === M && 0 !== _a7 && (T = T - r / 2 - x), 0 === _a7 && (T = T - r / 2 - x), Math.abs(T) < .001 && (T = 0), s.roundLengths && (T = Math.floor(T)), C % s.slidesPerGroup == 0 && m.push(T), h.push(T)) : (s.roundLengths && (T = Math.floor(T)), (C - Math.min(e.params.slidesPerGroupSkip, C)) % e.params.slidesPerGroup == 0 && m.push(T), h.push(T), T = T + L + x), e.virtualSize += L + x, M = L, C += 1;
-        }
-      }
-      if (e.virtualSize = Math.max(e.virtualSize, r) + w, n && l && ("slide" === s.effect || "coverflow" === s.effect) && (a.style.width = "".concat(e.virtualSize + x, "px")), s.setWrapperSize && (a.style[e.getDirectionLabel("width")] = "".concat(e.virtualSize + x, "px")), P && e.grid.updateWrapperSize(L, m), !s.centeredSlides) {
-        var _t6 = [];
-        for (var _a9 = 0; _a9 < m.length; _a9 += 1) {
-          var _i4 = m[_a9];
-          s.roundLengths && (_i4 = Math.floor(_i4)), m[_a9] <= e.virtualSize - r && _t6.push(_i4);
-        }
-        m = _t6, Math.floor(e.virtualSize - r) - Math.floor(m[m.length - 1]) > 1 && m.push(e.virtualSize - r);
-      }
-      if (o && s.loop) {
-        var _t7 = g[0] + x;
-        if (s.slidesPerGroup > 1) {
-          var _a10 = Math.ceil((e.virtual.slidesBefore + e.virtual.slidesAfter) / s.slidesPerGroup),
-            _i5 = _t7 * s.slidesPerGroup;
-          for (var _e3 = 0; _e3 < _a10; _e3 += 1) m.push(m[m.length - 1] + _i5);
-        }
-        for (var _a11 = 0; _a11 < e.virtual.slidesBefore + e.virtual.slidesAfter; _a11 += 1) 1 === s.slidesPerGroup && m.push(m[m.length - 1] + _t7), h.push(h[h.length - 1] + _t7), e.virtualSize += _t7;
-      }
-      if (0 === m.length && (m = [0]), 0 !== x) {
-        var _t8 = e.isHorizontal() && n ? "marginLeft" : e.getDirectionLabel("marginRight");
-        c.filter(function (e, t) {
-          return !(s.cssMode && !s.loop) || t !== c.length - 1;
-        }).forEach(function (e) {
-          e.style[_t8] = "".concat(x, "px");
+            catch {
+                // no getter for object
+            }
+            try {
+                delete obj[key];
+            }
+            catch {
+                // something got wrong
+            }
         });
-      }
-      if (s.centeredSlides && s.centeredSlidesBounds) {
-        var _e4 = 0;
-        g.forEach(function (t) {
-          _e4 += t + (x || 0);
-        }), _e4 -= x;
-        var _t9 = _e4 - r;
-        m = m.map(function (e) {
-          return e <= 0 ? -v : e > _t9 ? _t9 + w : e;
-        });
-      }
-      if (s.centerInsufficientSlides) {
-        var _e5 = 0;
-        if (g.forEach(function (t) {
-          _e5 += t + (x || 0);
-        }), _e5 -= x, _e5 < r) {
-          var _t10 = (r - _e5) / 2;
-          m.forEach(function (e, s) {
-            m[s] = e - _t10;
-          }), h.forEach(function (e, s) {
-            h[s] = e + _t10;
-          });
+    }
+    function nextTick(callback, delay = 0) {
+        return setTimeout(callback, delay);
+    }
+    function now() {
+        return Date.now();
+    }
+    function getComputedStyle$1(el) {
+        return window.getComputedStyle(el, null);
+    }
+    function getTranslate(el, axis = 'x') {
+        const style = getComputedStyle$1(el);
+        const transform = style.transform || style.webkitTransform;
+        if (!transform || transform === 'none')
+            return 0;
+        const matrix = new DOMMatrixReadOnly(transform);
+        return axis === 'x' ? matrix.m41 : matrix.m42;
+    }
+    function isObject(o) {
+        // `constructor === Object` would be false for a plain object created in another realm
+        // (params built in the parent page, Swiper running inside an iframe), which makes extend()
+        // replace a nested defaults object instead of merging into it.
+        return (typeof o === 'object' &&
+            o !== null &&
+            !!o.constructor &&
+            Object.prototype.toString.call(o).slice(8, -1) === 'Object');
+    }
+    function isHTMLElement(el) {
+        // A bare `instanceof HTMLElement` is false for an element from another window (same-origin
+        // iframe, e.g. the WordPress block editor canvas), so check against the element's own realm.
+        if (!el || typeof el !== 'object')
+            return false;
+        const view = el.ownerDocument?.defaultView;
+        const Ctor = view?.HTMLElement ?? (typeof HTMLElement !== 'undefined' ? HTMLElement : undefined);
+        return !!Ctor && el instanceof Ctor;
+    }
+    function isNode(node) {
+        if (typeof HTMLElement !== 'undefined' && node instanceof HTMLElement)
+            return true;
+        return (!!node &&
+            typeof node === 'object' &&
+            (node.nodeType === 1 || node.nodeType === 11));
+    }
+    function extend(target, ...sources) {
+        const to = Object(target);
+        for (let i = 0; i < sources.length; i += 1) {
+            const nextSource = sources[i];
+            if (nextSource === undefined || nextSource === null || isNode(nextSource))
+                continue;
+            const sourceObj = nextSource;
+            const keysArray = Object.keys(Object(sourceObj));
+            for (let nextIndex = 0, len = keysArray.length; nextIndex < len; nextIndex += 1) {
+                const nextKey = keysArray[nextIndex];
+                if (nextKey === '__proto__' || nextKey === 'constructor' || nextKey === 'prototype') {
+                    continue;
+                }
+                const desc = Object.getOwnPropertyDescriptor(sourceObj, nextKey);
+                if (!desc || !desc.enumerable)
+                    continue;
+                const sourceVal = sourceObj[nextKey];
+                if (isObject(to[nextKey]) && isObject(sourceVal)) {
+                    if (sourceVal.__swiper__) {
+                        to[nextKey] = sourceVal;
+                    }
+                    else {
+                        extend(to[nextKey], sourceVal);
+                    }
+                }
+                else if (!isObject(to[nextKey]) && isObject(sourceVal)) {
+                    to[nextKey] = {};
+                    if (sourceVal.__swiper__) {
+                        to[nextKey] = sourceVal;
+                    }
+                    else {
+                        extend(to[nextKey], sourceVal);
+                    }
+                }
+                else {
+                    to[nextKey] = sourceVal;
+                }
+            }
         }
-      }
-      if (Object.assign(e, {
-        slides: c,
-        snapGrid: m,
-        slidesGrid: h,
-        slidesSizesGrid: g
-      }), s.centeredSlides && s.cssMode && !s.centeredSlidesBounds) {
-        u(a, "--swiper-centered-offset-before", -m[0] + "px"), u(a, "--swiper-centered-offset-after", e.size / 2 - g[g.length - 1] / 2 + "px");
-        var _t11 = -e.snapGrid[0],
-          _s4 = -e.slidesGrid[0];
-        e.snapGrid = e.snapGrid.map(function (e) {
-          return e + _t11;
-        }), e.slidesGrid = e.slidesGrid.map(function (e) {
-          return e + _s4;
-        });
-      }
-      if (p !== d && e.emit("slidesLengthChange"), m.length !== y && (e.params.watchOverflow && e.checkOverflow(), e.emit("snapGridLengthChange")), h.length !== E && e.emit("slidesGridLengthChange"), s.watchSlidesProgress && e.updateSlidesOffset(), e.emit("slidesUpdated"), !(o || s.cssMode || "slide" !== s.effect && "fade" !== s.effect)) {
-        var _t12 = "".concat(s.containerModifierClass, "backface-hidden"),
-          _a12 = e.el.classList.contains(_t12);
-        p <= s.maxBackfaceHiddenSlides ? _a12 || e.el.classList.add(_t12) : _a12 && e.el.classList.remove(_t12);
-      }
-    },
-    updateAutoHeight: function updateAutoHeight(e) {
-      var t = this,
-        s = [],
-        a = t.virtual && t.params.virtual.enabled;
-      var i,
-        r = 0;
-      "number" == typeof e ? t.setTransition(e) : !0 === e && t.setTransition(t.params.speed);
-      var n = function n(e) {
-        return a ? t.slides[t.getSlideIndexByData(e)] : t.slides[e];
-      };
-      if ("auto" !== t.params.slidesPerView && t.params.slidesPerView > 1) {
-        if (t.params.centeredSlides) (t.visibleSlides || []).forEach(function (e) {
-          s.push(e);
-        });else for (i = 0; i < Math.ceil(t.params.slidesPerView); i += 1) {
-          var _e6 = t.activeIndex + i;
-          if (_e6 > t.slides.length && !a) break;
-          s.push(n(_e6));
+        return to;
+    }
+    function setCSSProperty(el, varName, varValue) {
+        el.style.setProperty(varName, varValue);
+    }
+    function getSlideTransformEl(slideEl) {
+        const direct = slideEl.querySelector('.swiper-slide-transform');
+        if (direct)
+            return direct;
+        if (slideEl.shadowRoot) {
+            const shadowed = slideEl.shadowRoot.querySelector('.swiper-slide-transform');
+            if (shadowed)
+                return shadowed;
         }
-      } else s.push(n(t.activeIndex));
-      for (i = 0; i < s.length; i += 1) if (void 0 !== s[i]) {
-        var _e7 = s[i].offsetHeight;
-        r = _e7 > r ? _e7 : r;
-      }
-      (r || 0 === r) && (t.wrapperEl.style.height = "".concat(r, "px"));
-    },
-    updateSlidesOffset: function updateSlidesOffset() {
-      var e = this,
-        t = e.slides,
-        s = e.isElement ? e.isHorizontal() ? e.wrapperEl.offsetLeft : e.wrapperEl.offsetTop : 0;
-      for (var _a13 = 0; _a13 < t.length; _a13 += 1) t[_a13].swiperSlideOffset = (e.isHorizontal() ? t[_a13].offsetLeft : t[_a13].offsetTop) - s - e.cssOverflowAdjustment();
-    },
-    updateSlidesProgress: function updateSlidesProgress(e) {
-      void 0 === e && (e = this && this.translate || 0);
-      var t = this,
-        s = t.params,
-        a = t.slides,
-        i = t.rtlTranslate,
-        r = t.snapGrid;
-      if (0 === a.length) return;
-      void 0 === a[0].swiperSlideOffset && t.updateSlidesOffset();
-      var n = -e;
-      i && (n = e), a.forEach(function (e) {
-        e.classList.remove(s.slideVisibleClass, s.slideFullyVisibleClass);
-      }), t.visibleSlidesIndexes = [], t.visibleSlides = [];
-      var l = s.spaceBetween;
-      "string" == typeof l && l.indexOf("%") >= 0 ? l = parseFloat(l.replace("%", "")) / 100 * t.size : "string" == typeof l && (l = parseFloat(l));
-      for (var _e8 = 0; _e8 < a.length; _e8 += 1) {
-        var _o2 = a[_e8];
-        var _d = _o2.swiperSlideOffset;
-        s.cssMode && s.centeredSlides && (_d -= a[0].swiperSlideOffset);
-        var _c = (n + (s.centeredSlides ? t.minTranslate() : 0) - _d) / (_o2.swiperSlideSize + l),
-          _p = (n - r[0] + (s.centeredSlides ? t.minTranslate() : 0) - _d) / (_o2.swiperSlideSize + l),
-          _u = -(n - _d),
-          _m = _u + t.slidesSizesGrid[_e8],
-          _h = _u >= 0 && _u <= t.size - t.slidesSizesGrid[_e8];
-        (_u >= 0 && _u < t.size - 1 || _m > 1 && _m <= t.size || _u <= 0 && _m >= t.size) && (t.visibleSlides.push(_o2), t.visibleSlidesIndexes.push(_e8), a[_e8].classList.add(s.slideVisibleClass)), _h && a[_e8].classList.add(s.slideFullyVisibleClass), _o2.progress = i ? -_c : _c, _o2.originalProgress = i ? -_p : _p;
-      }
-    },
-    updateProgress: function updateProgress(e) {
-      var t = this;
-      if (void 0 === e) {
-        var _s5 = t.rtlTranslate ? -1 : 1;
-        e = t && t.translate && t.translate * _s5 || 0;
-      }
-      var s = t.params,
-        a = t.maxTranslate() - t.minTranslate();
-      var i = t.progress,
-        r = t.isBeginning,
-        n = t.isEnd,
-        l = t.progressLoop;
-      var o = r,
-        d = n;
-      if (0 === a) i = 0, r = !0, n = !0;else {
-        i = (e - t.minTranslate()) / a;
-        var _s6 = Math.abs(e - t.minTranslate()) < 1,
-          _l3 = Math.abs(e - t.maxTranslate()) < 1;
-        r = _s6 || i <= 0, n = _l3 || i >= 1, _s6 && (i = 0), _l3 && (i = 1);
-      }
-      if (s.loop) {
-        var _s7 = t.getSlideIndexByData(0),
-          _a14 = t.getSlideIndexByData(t.slides.length - 1),
-          _i6 = t.slidesGrid[_s7],
-          _r5 = t.slidesGrid[_a14],
-          _n3 = t.slidesGrid[t.slidesGrid.length - 1],
-          _o3 = Math.abs(e);
-        l = _o3 >= _i6 ? (_o3 - _i6) / _n3 : (_o3 + _n3 - _r5) / _n3, l > 1 && (l -= 1);
-      }
-      Object.assign(t, {
-        progress: i,
-        progressLoop: l,
-        isBeginning: r,
-        isEnd: n
-      }), (s.watchSlidesProgress || s.centeredSlides && s.autoHeight) && t.updateSlidesProgress(e), r && !o && t.emit("reachBeginning toEdge"), n && !d && t.emit("reachEnd toEdge"), (o && !r || d && !n) && t.emit("fromEdge"), t.emit("progress", i);
-    },
-    updateSlidesClasses: function updateSlidesClasses() {
-      var e = this,
-        t = e.slides,
-        s = e.params,
-        a = e.slidesEl,
-        i = e.activeIndex,
-        r = e.virtual && s.virtual.enabled,
-        n = e.grid && s.grid && s.grid.rows > 1,
-        l = function l(e) {
-          return f(a, ".".concat(s.slideClass).concat(e, ", swiper-slide").concat(e))[0];
+        return slideEl;
+    }
+    function elementChildren(element, selector = '') {
+        const children = [...element.children];
+        if (element instanceof HTMLSlotElement) {
+            children.push(...element.assignedElements());
+        }
+        return selector ? children.filter((el) => el.matches(selector)) : children;
+    }
+    function elementIsChildOfSlot(el, slot) {
+        const queue = [slot];
+        while (queue.length > 0) {
+            const cur = queue.shift();
+            if (el === cur)
+                return true;
+            queue.push(...cur.children, ...(cur.shadowRoot ? cur.shadowRoot.children : []), ...(cur.assignedElements
+                ? cur.assignedElements()
+                : []));
+        }
+        return false;
+    }
+    function elementIsChildOf(el, parent) {
+        let isChild = parent.contains(el);
+        if (!isChild && parent instanceof HTMLSlotElement) {
+            const children = [...parent.assignedElements()];
+            isChild = children.includes(el);
+            if (!isChild)
+                isChild = elementIsChildOfSlot(el, parent);
+        }
+        return isChild;
+    }
+    function showWarning(text) {
+        try {
+            console.warn(text);
+        }
+        catch {
+            // err
+        }
+    }
+    function createElement(tag, classes = []) {
+        const el = document.createElement(tag);
+        el.classList.add(...(Array.isArray(classes) ? classes : classesToTokens(classes)));
+        return el;
+    }
+    // Viewport-relative on purpose: every caller either compares against viewport quantities
+    // or adds window.scrollX/Y itself, so folding the scroll offset in here double-counts.
+    function elementOffset(el) {
+        const box = el.getBoundingClientRect();
+        return {
+            top: box.top - (el.clientTop || 0),
+            left: box.left - (el.clientLeft || 0),
         };
-      var o, d, c;
-      if (t.forEach(function (e) {
-        e.classList.remove(s.slideActiveClass, s.slideNextClass, s.slidePrevClass);
-      }), r) {
-        if (s.loop) {
-          var _t13 = i - e.virtual.slidesBefore;
-          _t13 < 0 && (_t13 = e.virtual.slides.length + _t13), _t13 >= e.virtual.slides.length && (_t13 -= e.virtual.slides.length), o = l("[data-swiper-slide-index=\"".concat(_t13, "\"]"));
-        } else o = l("[data-swiper-slide-index=\"".concat(i, "\"]"));
-      } else n ? (o = t.filter(function (e) {
-        return e.column === i;
-      })[0], c = t.filter(function (e) {
-        return e.column === i + 1;
-      })[0], d = t.filter(function (e) {
-        return e.column === i - 1;
-      })[0]) : o = t[i];
-      o && (o.classList.add(s.slideActiveClass), n ? (c && c.classList.add(s.slideNextClass), d && d.classList.add(s.slidePrevClass)) : (c = function (e, t) {
-        var s = [];
-        for (; e.nextElementSibling;) {
-          var _a15 = e.nextElementSibling;
-          t ? _a15.matches(t) && s.push(_a15) : s.push(_a15), e = _a15;
-        }
-        return s;
-      }(o, ".".concat(s.slideClass, ", swiper-slide"))[0], s.loop && !c && (c = t[0]), c && c.classList.add(s.slideNextClass), d = function (e, t) {
-        var s = [];
-        for (; e.previousElementSibling;) {
-          var _a16 = e.previousElementSibling;
-          t ? _a16.matches(t) && s.push(_a16) : s.push(_a16), e = _a16;
-        }
-        return s;
-      }(o, ".".concat(s.slideClass, ", swiper-slide"))[0], s.loop && 0 === !d && (d = t[t.length - 1]), d && d.classList.add(s.slidePrevClass))), e.emitSlidesClasses();
-    },
-    updateActiveIndex: function updateActiveIndex(e) {
-      var t = this,
-        s = t.rtlTranslate ? t.translate : -t.translate,
-        a = t.snapGrid,
-        i = t.params,
-        r = t.activeIndex,
-        n = t.realIndex,
-        l = t.snapIndex;
-      var o,
-        d = e;
-      var c = function c(e) {
-        var s = e - t.virtual.slidesBefore;
-        return s < 0 && (s = t.virtual.slides.length + s), s >= t.virtual.slides.length && (s -= t.virtual.slides.length), s;
-      };
-      if (void 0 === d && (d = function (e) {
-        var t = e.slidesGrid,
-          s = e.params,
-          a = e.rtlTranslate ? e.translate : -e.translate;
-        var i;
-        for (var _e9 = 0; _e9 < t.length; _e9 += 1) void 0 !== t[_e9 + 1] ? a >= t[_e9] && a < t[_e9 + 1] - (t[_e9 + 1] - t[_e9]) / 2 ? i = _e9 : a >= t[_e9] && a < t[_e9 + 1] && (i = _e9 + 1) : a >= t[_e9] && (i = _e9);
-        return s.normalizeSlideIndex && (i < 0 || void 0 === i) && (i = 0), i;
-      }(t)), a.indexOf(s) >= 0) o = a.indexOf(s);else {
-        var _e10 = Math.min(i.slidesPerGroupSkip, d);
-        o = _e10 + Math.floor((d - _e10) / i.slidesPerGroup);
-      }
-      if (o >= a.length && (o = a.length - 1), d === r && !t.params.loop) return void (o !== l && (t.snapIndex = o, t.emit("snapIndexChange")));
-      if (d === r && t.params.loop && t.virtual && t.params.virtual.enabled) return void (t.realIndex = c(d));
-      var p = t.grid && i.grid && i.grid.rows > 1;
-      var u;
-      if (t.virtual && i.virtual.enabled && i.loop) u = c(d);else if (p) {
-        var _e11 = t.slides.filter(function (e) {
-          return e.column === d;
-        })[0];
-        var _s8 = parseInt(_e11.getAttribute("data-swiper-slide-index"), 10);
-        Number.isNaN(_s8) && (_s8 = Math.max(t.slides.indexOf(_e11), 0)), u = Math.floor(_s8 / i.grid.rows);
-      } else if (t.slides[d]) {
-        var _e12 = t.slides[d].getAttribute("data-swiper-slide-index");
-        u = _e12 ? parseInt(_e12, 10) : d;
-      } else u = d;
-      Object.assign(t, {
-        previousSnapIndex: l,
-        snapIndex: o,
-        previousRealIndex: n,
-        realIndex: u,
-        previousIndex: r,
-        activeIndex: d
-      }), t.initialized && O(t), t.emit("activeIndexChange"), t.emit("snapIndexChange"), (t.initialized || t.params.runCallbacksOnInit) && (n !== u && t.emit("realIndexChange"), t.emit("slideChange"));
-    },
-    updateClickedSlide: function updateClickedSlide(e, t) {
-      var s = this,
-        a = s.params;
-      var i = e.closest(".".concat(a.slideClass, ", swiper-slide"));
-      !i && s.isElement && t && t.length > 1 && t.includes(e) && _toConsumableArray(t.slice(t.indexOf(e) + 1, t.length)).forEach(function (e) {
-        !i && e.matches && e.matches(".".concat(a.slideClass, ", swiper-slide")) && (i = e);
-      });
-      var r,
-        n = !1;
-      if (i) for (var _e13 = 0; _e13 < s.slides.length; _e13 += 1) if (s.slides[_e13] === i) {
-        n = !0, r = _e13;
-        break;
-      }
-      if (!i || !n) return s.clickedSlide = void 0, void (s.clickedIndex = void 0);
-      s.clickedSlide = i, s.virtual && s.params.virtual.enabled ? s.clickedIndex = parseInt(i.getAttribute("data-swiper-slide-index"), 10) : s.clickedIndex = r, a.slideToClickedSlide && void 0 !== s.clickedIndex && s.clickedIndex !== s.activeIndex && s.slideToClickedSlide();
     }
-  };
-  var G = {
-    getTranslate: function getTranslate(e) {
-      void 0 === e && (e = this.isHorizontal() ? "x" : "y");
-      var t = this.params,
-        s = this.rtlTranslate,
-        a = this.translate,
-        i = this.wrapperEl;
-      if (t.virtualTranslate) return s ? -a : a;
-      if (t.cssMode) return a;
-      var r = d(i, e);
-      return r += this.cssOverflowAdjustment(), s && (r = -r), r || 0;
-    },
-    setTranslate: function setTranslate(e, t) {
-      var s = this,
-        a = s.rtlTranslate,
-        i = s.params,
-        r = s.wrapperEl,
-        n = s.progress;
-      var l,
-        o = 0,
-        d = 0;
-      s.isHorizontal() ? o = a ? -e : e : d = e, i.roundLengths && (o = Math.floor(o), d = Math.floor(d)), s.previousTranslate = s.translate, s.translate = s.isHorizontal() ? o : d, i.cssMode ? r[s.isHorizontal() ? "scrollLeft" : "scrollTop"] = s.isHorizontal() ? -o : -d : i.virtualTranslate || (s.isHorizontal() ? o -= s.cssOverflowAdjustment() : d -= s.cssOverflowAdjustment(), r.style.transform = "translate3d(".concat(o, "px, ").concat(d, "px, 0px)"));
-      var c = s.maxTranslate() - s.minTranslate();
-      l = 0 === c ? 0 : (e - s.minTranslate()) / c, l !== n && s.updateProgress(e), s.emit("setTranslate", s.translate, t);
-    },
-    minTranslate: function minTranslate() {
-      return -this.snapGrid[0];
-    },
-    maxTranslate: function maxTranslate() {
-      return -this.snapGrid[this.snapGrid.length - 1];
-    },
-    translateTo: function translateTo(e, t, s, a, i) {
-      void 0 === e && (e = 0), void 0 === t && (t = this.params.speed), void 0 === s && (s = !0), void 0 === a && (a = !0);
-      var r = this,
-        n = r.params,
-        l = r.wrapperEl;
-      if (r.animating && n.preventInteractionOnTransition) return !1;
-      var o = r.minTranslate(),
-        d = r.maxTranslate();
-      var c;
-      if (c = a && e > o ? o : a && e < d ? d : e, r.updateProgress(c), n.cssMode) {
-        var _e14 = r.isHorizontal();
-        if (0 === t) l[_e14 ? "scrollLeft" : "scrollTop"] = -c;else {
-          if (!r.support.smoothScroll) return m({
-            swiper: r,
-            targetPosition: -c,
-            side: _e14 ? "left" : "top"
-          }), !0;
-          l.scrollTo(_defineProperty(_defineProperty({}, _e14 ? "left" : "top", -c), "behavior", "smooth"));
+    function elementPrevAll(el, selector) {
+        const prevEls = [];
+        let prev = el.previousElementSibling;
+        while (prev) {
+            if (!selector || prev.matches(selector))
+                prevEls.push(prev);
+            prev = prev.previousElementSibling;
         }
-        return !0;
-      }
-      return 0 === t ? (r.setTransition(0), r.setTranslate(c), s && (r.emit("beforeTransitionStart", t, i), r.emit("transitionEnd"))) : (r.setTransition(t), r.setTranslate(c), s && (r.emit("beforeTransitionStart", t, i), r.emit("transitionStart")), r.animating || (r.animating = !0, r.onTranslateToWrapperTransitionEnd || (r.onTranslateToWrapperTransitionEnd = function (e) {
-        r && !r.destroyed && e.target === this && (r.wrapperEl.removeEventListener("transitionend", r.onTranslateToWrapperTransitionEnd), r.onTranslateToWrapperTransitionEnd = null, delete r.onTranslateToWrapperTransitionEnd, s && r.emit("transitionEnd"));
-      }), r.wrapperEl.addEventListener("transitionend", r.onTranslateToWrapperTransitionEnd))), !0;
+        return prevEls;
     }
-  };
-  function N(e) {
-    var t = e.swiper,
-      s = e.runCallbacks,
-      a = e.direction,
-      i = e.step;
-    var r = t.activeIndex,
-      n = t.previousIndex;
-    var l = a;
-    if (l || (l = r > n ? "next" : r < n ? "prev" : "reset"), t.emit("transition".concat(i)), s && r !== n) {
-      if ("reset" === l) return void t.emit("slideResetTransition".concat(i));
-      t.emit("slideChangeTransition".concat(i)), "next" === l ? t.emit("slideNextTransition".concat(i)) : t.emit("slidePrevTransition".concat(i));
+    function elementNextAll(el, selector) {
+        const nextEls = [];
+        let next = el.nextElementSibling;
+        while (next) {
+            if (!selector || next.matches(selector))
+                nextEls.push(next);
+            next = next.nextElementSibling;
+        }
+        return nextEls;
     }
-  }
-  var H = {
-    slideTo: function slideTo(e, t, s, a, i) {
-      void 0 === e && (e = 0), void 0 === t && (t = this.params.speed), void 0 === s && (s = !0), "string" == typeof e && (e = parseInt(e, 10));
-      var r = this;
-      var n = e;
-      n < 0 && (n = 0);
-      var l = r.params,
-        o = r.snapGrid,
-        d = r.slidesGrid,
-        c = r.previousIndex,
-        p = r.activeIndex,
-        u = r.rtlTranslate,
-        h = r.wrapperEl,
-        f = r.enabled;
-      if (r.animating && l.preventInteractionOnTransition || !f && !a && !i || r.destroyed) return !1;
-      var g = Math.min(r.params.slidesPerGroupSkip, n);
-      var v = g + Math.floor((n - g) / r.params.slidesPerGroup);
-      v >= o.length && (v = o.length - 1);
-      var w = -o[v];
-      if (l.normalizeSlideIndex) for (var _e15 = 0; _e15 < d.length; _e15 += 1) {
-        var _t14 = -Math.floor(100 * w),
-          _s9 = Math.floor(100 * d[_e15]),
-          _a17 = Math.floor(100 * d[_e15 + 1]);
-        void 0 !== d[_e15 + 1] ? _t14 >= _s9 && _t14 < _a17 - (_a17 - _s9) / 2 ? n = _e15 : _t14 >= _s9 && _t14 < _a17 && (n = _e15 + 1) : _t14 >= _s9 && (n = _e15);
-      }
-      if (r.initialized && n !== p) {
-        if (!r.allowSlideNext && (u ? w > r.translate && w > r.minTranslate() : w < r.translate && w < r.minTranslate())) return !1;
-        if (!r.allowSlidePrev && w > r.translate && w > r.maxTranslate() && (p || 0) !== n) return !1;
-      }
-      var b;
-      if (n !== (c || 0) && s && r.emit("beforeSlideChangeStart"), r.updateProgress(w), b = n > p ? "next" : n < p ? "prev" : "reset", u && -w === r.translate || !u && w === r.translate) return r.updateActiveIndex(n), l.autoHeight && r.updateAutoHeight(), r.updateSlidesClasses(), "slide" !== l.effect && r.setTranslate(w), "reset" !== b && (r.transitionStart(s, b), r.transitionEnd(s, b)), !1;
-      if (l.cssMode) {
-        var _e16 = r.isHorizontal(),
-          _s10 = u ? w : -w;
-        if (0 === t) {
-          var _t15 = r.virtual && r.params.virtual.enabled;
-          _t15 && (r.wrapperEl.style.scrollSnapType = "none", r._immediateVirtual = !0), _t15 && !r._cssModeVirtualInitialSet && r.params.initialSlide > 0 ? (r._cssModeVirtualInitialSet = !0, requestAnimationFrame(function () {
-            h[_e16 ? "scrollLeft" : "scrollTop"] = _s10;
-          })) : h[_e16 ? "scrollLeft" : "scrollTop"] = _s10, _t15 && requestAnimationFrame(function () {
-            r.wrapperEl.style.scrollSnapType = "", r._immediateVirtual = !1;
-          });
-        } else {
-          if (!r.support.smoothScroll) return m({
-            swiper: r,
-            targetPosition: _s10,
-            side: _e16 ? "left" : "top"
-          }), !0;
-          h.scrollTo(_defineProperty(_defineProperty({}, _e16 ? "left" : "top", _s10), "behavior", "smooth"));
+    function elementStyle(el, prop) {
+        return window.getComputedStyle(el, null).getPropertyValue(prop);
+    }
+    function elementIndex(el) {
+        if (!el || !el.parentNode)
+            return undefined;
+        return [...el.parentNode.children].indexOf(el);
+    }
+    function elementParents(el, selector) {
+        const parents = [];
+        let parent = el.parentElement;
+        while (parent) {
+            if (!selector || parent.matches(selector))
+                parents.push(parent);
+            parent = parent.parentElement;
         }
-        return !0;
-      }
-      return r.setTransition(t), r.setTranslate(w), r.updateActiveIndex(n), r.updateSlidesClasses(), r.emit("beforeTransitionStart", t, a), r.transitionStart(s, b), 0 === t ? r.transitionEnd(s, b) : r.animating || (r.animating = !0, r.onSlideToWrapperTransitionEnd || (r.onSlideToWrapperTransitionEnd = function (e) {
-        r && !r.destroyed && e.target === this && (r.wrapperEl.removeEventListener("transitionend", r.onSlideToWrapperTransitionEnd), r.onSlideToWrapperTransitionEnd = null, delete r.onSlideToWrapperTransitionEnd, r.transitionEnd(s, b));
-      }), r.wrapperEl.addEventListener("transitionend", r.onSlideToWrapperTransitionEnd)), !0;
-    },
-    slideToLoop: function slideToLoop(e, t, s, a) {
-      if (void 0 === e && (e = 0), void 0 === t && (t = this.params.speed), void 0 === s && (s = !0), "string" == typeof e) {
-        e = parseInt(e, 10);
-      }
-      var i = this;
-      if (i.destroyed) return;
-      var r = i.grid && i.params.grid && i.params.grid.rows > 1;
-      var n = e;
-      if (i.params.loop) if (i.virtual && i.params.virtual.enabled) n += i.virtual.slidesBefore;else {
-        var _e17;
-        if (r) {
-          var _t16 = n * i.params.grid.rows;
-          _e17 = i.slides.filter(function (e) {
-            return 1 * e.getAttribute("data-swiper-slide-index") === _t16;
-          })[0].column;
-        } else _e17 = i.getSlideIndexByData(n);
-        var _t17 = r ? Math.ceil(i.slides.length / i.params.grid.rows) : i.slides.length,
-          _s11 = i.params.centeredSlides;
-        var _a18 = i.params.slidesPerView;
-        "auto" === _a18 ? _a18 = i.slidesPerViewDynamic() : (_a18 = Math.ceil(parseFloat(i.params.slidesPerView, 10)), _s11 && _a18 % 2 == 0 && (_a18 += 1));
-        var _l4 = _t17 - _e17 < _a18;
-        if (_s11 && (_l4 = _l4 || _e17 < Math.ceil(_a18 / 2)), _l4) {
-          var _a19 = _s11 ? _e17 < i.activeIndex ? "prev" : "next" : _e17 - i.activeIndex - 1 < i.params.slidesPerView ? "next" : "prev";
-          i.loopFix({
-            direction: _a19,
-            slideTo: !0,
-            activeSlideIndex: "next" === _a19 ? _e17 + 1 : _e17 - _t17 + 1,
-            slideRealIndex: "next" === _a19 ? i.realIndex : void 0
-          });
-        }
-        if (r) {
-          var _e18 = n * i.params.grid.rows;
-          n = i.slides.filter(function (t) {
-            return 1 * t.getAttribute("data-swiper-slide-index") === _e18;
-          })[0].column;
-        } else n = i.getSlideIndexByData(n);
-      }
-      return requestAnimationFrame(function () {
-        i.slideTo(n, t, s, a);
-      }), i;
-    },
-    slideNext: function slideNext(e, t, s) {
-      void 0 === e && (e = this.params.speed), void 0 === t && (t = !0);
-      var a = this,
-        i = a.enabled,
-        r = a.params,
-        n = a.animating;
-      if (!i || a.destroyed) return a;
-      var l = r.slidesPerGroup;
-      "auto" === r.slidesPerView && 1 === r.slidesPerGroup && r.slidesPerGroupAuto && (l = Math.max(a.slidesPerViewDynamic("current", !0), 1));
-      var o = a.activeIndex < r.slidesPerGroupSkip ? 1 : l,
-        d = a.virtual && r.virtual.enabled;
-      if (r.loop) {
-        if (n && !d && r.loopPreventsSliding) return !1;
-        if (a.loopFix({
-          direction: "next"
-        }), a._clientLeft = a.wrapperEl.clientLeft, a.activeIndex === a.slides.length - 1 && r.cssMode) return requestAnimationFrame(function () {
-          a.slideTo(a.activeIndex + o, e, t, s);
-        }), !0;
-      }
-      return r.rewind && a.isEnd ? a.slideTo(0, e, t, s) : a.slideTo(a.activeIndex + o, e, t, s);
-    },
-    slidePrev: function slidePrev(e, t, s) {
-      void 0 === e && (e = this.params.speed), void 0 === t && (t = !0);
-      var a = this,
-        i = a.params,
-        r = a.snapGrid,
-        n = a.slidesGrid,
-        l = a.rtlTranslate,
-        o = a.enabled,
-        d = a.animating;
-      if (!o || a.destroyed) return a;
-      var c = a.virtual && i.virtual.enabled;
-      if (i.loop) {
-        if (d && !c && i.loopPreventsSliding) return !1;
-        a.loopFix({
-          direction: "prev"
-        }), a._clientLeft = a.wrapperEl.clientLeft;
-      }
-      function p(e) {
-        return e < 0 ? -Math.floor(Math.abs(e)) : Math.floor(e);
-      }
-      var u = p(l ? a.translate : -a.translate),
-        m = r.map(function (e) {
-          return p(e);
+        return parents;
+    }
+    function elementTransitionEnd(el, callback) {
+        if (!callback)
+            return;
+        el.addEventListener('transitionend', function fireCallBack(e) {
+            if (e.target !== el)
+                return;
+            el.removeEventListener('transitionend', fireCallBack);
+            callback.call(el, e);
         });
-      var h = r[m.indexOf(u) - 1];
-      if (void 0 === h && i.cssMode) {
-        var _e19;
-        r.forEach(function (t, s) {
-          u >= t && (_e19 = s);
-        }), void 0 !== _e19 && (h = r[_e19 > 0 ? _e19 - 1 : _e19]);
-      }
-      var f = 0;
-      if (void 0 !== h && (f = n.indexOf(h), f < 0 && (f = a.activeIndex - 1), "auto" === i.slidesPerView && 1 === i.slidesPerGroup && i.slidesPerGroupAuto && (f = f - a.slidesPerViewDynamic("previous", !0) + 1, f = Math.max(f, 0))), i.rewind && a.isBeginning) {
-        var _i7 = a.params.virtual && a.params.virtual.enabled && a.virtual ? a.virtual.slides.length - 1 : a.slides.length - 1;
-        return a.slideTo(_i7, e, t, s);
-      }
-      return i.loop && 0 === a.activeIndex && i.cssMode ? (requestAnimationFrame(function () {
-        a.slideTo(f, e, t, s);
-      }), !0) : a.slideTo(f, e, t, s);
-    },
-    slideReset: function slideReset(e, t, s) {
-      void 0 === e && (e = this.params.speed), void 0 === t && (t = !0);
-      var a = this;
-      if (!a.destroyed) return a.slideTo(a.activeIndex, e, t, s);
-    },
-    slideToClosest: function slideToClosest(e, t, s, a) {
-      void 0 === e && (e = this.params.speed), void 0 === t && (t = !0), void 0 === a && (a = .5);
-      var i = this;
-      if (i.destroyed) return;
-      var r = i.activeIndex;
-      var n = Math.min(i.params.slidesPerGroupSkip, r),
-        l = n + Math.floor((r - n) / i.params.slidesPerGroup),
-        o = i.rtlTranslate ? i.translate : -i.translate;
-      if (o >= i.snapGrid[l]) {
-        var _e20 = i.snapGrid[l];
-        o - _e20 > (i.snapGrid[l + 1] - _e20) * a && (r += i.params.slidesPerGroup);
-      } else {
-        var _e21 = i.snapGrid[l - 1];
-        o - _e21 <= (i.snapGrid[l] - _e21) * a && (r -= i.params.slidesPerGroup);
-      }
-      return r = Math.max(r, 0), r = Math.min(r, i.slidesGrid.length - 1), i.slideTo(r, e, t, s);
-    },
-    slideToClickedSlide: function slideToClickedSlide() {
-      var e = this;
-      if (e.destroyed) return;
-      var t = e.params,
-        s = e.slidesEl,
-        a = "auto" === t.slidesPerView ? e.slidesPerViewDynamic() : t.slidesPerView;
-      var i,
-        r = e.clickedIndex;
-      var n = e.isElement ? "swiper-slide" : ".".concat(t.slideClass);
-      if (t.loop) {
-        if (e.animating) return;
-        i = parseInt(e.clickedSlide.getAttribute("data-swiper-slide-index"), 10), t.centeredSlides ? r < e.loopedSlides - a / 2 || r > e.slides.length - e.loopedSlides + a / 2 ? (e.loopFix(), r = e.getSlideIndex(f(s, "".concat(n, "[data-swiper-slide-index=\"").concat(i, "\"]"))[0]), l(function () {
-          e.slideTo(r);
-        })) : e.slideTo(r) : r > e.slides.length - a ? (e.loopFix(), r = e.getSlideIndex(f(s, "".concat(n, "[data-swiper-slide-index=\"").concat(i, "\"]"))[0]), l(function () {
-          e.slideTo(r);
-        })) : e.slideTo(r);
-      } else e.slideTo(r);
     }
-  };
-  var X = {
-    loopCreate: function loopCreate(e) {
-      var t = this,
-        s = t.params,
-        a = t.slidesEl;
-      if (!s.loop || t.virtual && t.params.virtual.enabled) return;
-      var i = function i() {
-          f(a, ".".concat(s.slideClass, ", swiper-slide")).forEach(function (e, t) {
-            e.setAttribute("data-swiper-slide-index", t);
-          });
-        },
-        r = t.grid && s.grid && s.grid.rows > 1,
-        n = s.slidesPerGroup * (r ? s.grid.rows : 1),
-        l = t.slides.length % n != 0,
-        o = r && t.slides.length % s.grid.rows != 0,
-        d = function d(e) {
-          for (var _a20 = 0; _a20 < e; _a20 += 1) {
-            var _e22 = t.isElement ? v("swiper-slide", [s.slideBlankClass]) : v("div", [s.slideClass, s.slideBlankClass]);
-            t.slidesEl.append(_e22);
-          }
-        };
-      if (l) {
-        if (s.loopAddBlankSlides) {
-          d(n - t.slides.length % n), t.recalcSlides(), t.updateSlides();
-        } else g("Swiper Loop Warning: The number of slides is not even to slidesPerGroup, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)");
-        i();
-      } else if (o) {
-        if (s.loopAddBlankSlides) {
-          d(s.grid.rows - t.slides.length % s.grid.rows), t.recalcSlides(), t.updateSlides();
-        } else g("Swiper Loop Warning: The number of slides is not even to grid.rows, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)");
-        i();
-      } else i();
-      t.loopFix({
-        slideRealIndex: e,
-        direction: s.centeredSlides ? void 0 : "next"
-      });
-    },
-    loopFix: function loopFix(e) {
-      var _ref2 = void 0 === e ? {} : e,
-        t = _ref2.slideRealIndex,
-        _ref2$slideTo = _ref2.slideTo,
-        s = _ref2$slideTo === void 0 ? !0 : _ref2$slideTo,
-        a = _ref2.direction,
-        i = _ref2.setTranslate,
-        r = _ref2.activeSlideIndex,
-        n = _ref2.byController,
-        l = _ref2.byMousewheel;
-      var o = this;
-      if (!o.params.loop) return;
-      o.emit("beforeLoopFix");
-      var d = o.slides,
-        c = o.allowSlidePrev,
-        p = o.allowSlideNext,
-        u = o.slidesEl,
-        m = o.params,
-        h = m.centeredSlides;
-      if (o.allowSlidePrev = !0, o.allowSlideNext = !0, o.virtual && m.virtual.enabled) return s && (m.centeredSlides || 0 !== o.snapIndex ? m.centeredSlides && o.snapIndex < m.slidesPerView ? o.slideTo(o.virtual.slides.length + o.snapIndex, 0, !1, !0) : o.snapIndex === o.snapGrid.length - 1 && o.slideTo(o.virtual.slidesBefore, 0, !1, !0) : o.slideTo(o.virtual.slides.length, 0, !1, !0)), o.allowSlidePrev = c, o.allowSlideNext = p, void o.emit("loopFix");
-      var f = m.slidesPerView;
-      "auto" === f ? f = o.slidesPerViewDynamic() : (f = Math.ceil(parseFloat(m.slidesPerView, 10)), h && f % 2 == 0 && (f += 1));
-      var v = m.slidesPerGroupAuto ? f : m.slidesPerGroup;
-      var w = v;
-      w % v != 0 && (w += v - w % v), w += m.loopAdditionalSlides, o.loopedSlides = w;
-      var b = o.grid && m.grid && m.grid.rows > 1;
-      d.length < f + w ? g("Swiper Loop Warning: The number of slides is not enough for loop mode, it will be disabled and not function properly. You need to add more slides (or make duplicates) or lower the values of slidesPerView and slidesPerGroup parameters") : b && "row" === m.grid.fill && g("Swiper Loop Warning: Loop mode is not compatible with grid.fill = `row`");
-      var y = [],
-        E = [];
-      var x = o.activeIndex;
-      void 0 === r ? r = o.getSlideIndex(d.filter(function (e) {
-        return e.classList.contains(m.slideActiveClass);
-      })[0]) : x = r;
-      var S = "next" === a || !a,
-        T = "prev" === a || !a;
-      var M = 0,
-        C = 0;
-      var P = b ? Math.ceil(d.length / m.grid.rows) : d.length,
-        L = (b ? d[r].column : r) + (h && void 0 === i ? -f / 2 + .5 : 0);
-      if (L < w) {
-        M = Math.max(w - L, v);
-        for (var _e23 = 0; _e23 < w - L; _e23 += 1) {
-          var _t18 = _e23 - Math.floor(_e23 / P) * P;
-          if (b) {
-            var _e24 = P - _t18 - 1;
-            for (var _t19 = d.length - 1; _t19 >= 0; _t19 -= 1) d[_t19].column === _e24 && y.push(_t19);
-          } else y.push(P - _t18 - 1);
+    function elementOuterSize(el, size, includeMargins) {
+        {
+            const style = window.getComputedStyle(el, null);
+            return (el[size === 'width' ? 'offsetWidth' : 'offsetHeight'] +
+                parseFloat(style.getPropertyValue(size === 'width' ? 'margin-right' : 'margin-top')) +
+                parseFloat(style.getPropertyValue(size === 'width' ? 'margin-left' : 'margin-bottom')));
         }
-      } else if (L + f > P - w) {
-        C = Math.max(L - (P - 2 * w), v);
-        var _loop = function _loop() {
-          var t = _e25 - Math.floor(_e25 / P) * P;
-          b ? d.forEach(function (e, s) {
-            e.column === t && E.push(s);
-          }) : E.push(t);
+    }
+    function makeElementsArray(el) {
+        return (Array.isArray(el) ? el : [el]).filter((e) => !!e);
+    }
+    function getRotateFix(swiper) {
+        return (v) => {
+            if (Math.abs(v) > 0 && swiper.browser && swiper.browser.need3dFix && Math.abs(v) % 90 === 0) {
+                return v + 0.001;
+            }
+            return v;
         };
-        for (var _e25 = 0; _e25 < C; _e25 += 1) {
-          _loop();
+    }
+    function setInnerHTML(el, html = '') {
+        const tt = globalThis.trustedTypes;
+        if (typeof tt !== 'undefined') {
+            el.innerHTML = tt.createPolicy('html', { createHTML: (s) => s }).createHTML(html);
         }
-      }
-      if (o.__preventObserver__ = !0, requestAnimationFrame(function () {
-        o.__preventObserver__ = !1;
-      }), T && y.forEach(function (e) {
-        d[e].swiperLoopMoveDOM = !0, u.prepend(d[e]), d[e].swiperLoopMoveDOM = !1;
-      }), S && E.forEach(function (e) {
-        d[e].swiperLoopMoveDOM = !0, u.append(d[e]), d[e].swiperLoopMoveDOM = !1;
-      }), o.recalcSlides(), "auto" === m.slidesPerView ? o.updateSlides() : b && (y.length > 0 && T || E.length > 0 && S) && o.slides.forEach(function (e, t) {
-        o.grid.updateSlide(t, e, o.slides);
-      }), m.watchSlidesProgress && o.updateSlidesOffset(), s) if (y.length > 0 && T) {
-        if (void 0 === t) {
-          var _e26 = o.slidesGrid[x],
-            _t20 = o.slidesGrid[x + M] - _e26;
-          l ? o.setTranslate(o.translate - _t20) : (o.slideTo(x + Math.ceil(M), 0, !1, !0), i && (o.touchEventsData.startTranslate = o.touchEventsData.startTranslate - _t20, o.touchEventsData.currentTranslate = o.touchEventsData.currentTranslate - _t20));
-        } else if (i) {
-          var _e27 = b ? y.length / m.grid.rows : y.length;
-          o.slideTo(o.activeIndex + _e27, 0, !1, !0), o.touchEventsData.currentTranslate = o.translate;
+        else {
+            el.innerHTML = html;
         }
-      } else if (E.length > 0 && S) if (void 0 === t) {
-        var _e28 = o.slidesGrid[x],
-          _t21 = o.slidesGrid[x - C] - _e28;
-        l ? o.setTranslate(o.translate - _t21) : (o.slideTo(x - C, 0, !1, !0), i && (o.touchEventsData.startTranslate = o.touchEventsData.startTranslate - _t21, o.touchEventsData.currentTranslate = o.touchEventsData.currentTranslate - _t21));
-      } else {
-        var _e29 = b ? E.length / m.grid.rows : E.length;
-        o.slideTo(o.activeIndex - _e29, 0, !1, !0);
-      }
-      if (o.allowSlidePrev = c, o.allowSlideNext = p, o.controller && o.controller.control && !n) {
-        var _e30 = {
-          slideRealIndex: t,
-          direction: a,
-          setTranslate: i,
-          activeSlideIndex: r,
-          byController: !0
+    }
+
+    let supportCached;
+    function calcSupport() {
+        if (typeof window === 'undefined')
+            return { touch: false };
+        return {
+            touch: 'ontouchstart' in window || navigator.maxTouchPoints > 0,
         };
-        Array.isArray(o.controller.control) ? o.controller.control.forEach(function (t) {
-          !t.destroyed && t.params.loop && t.loopFix(_objectSpread(_objectSpread({}, _e30), {}, {
-            slideTo: t.params.slidesPerView === m.slidesPerView && s
-          }));
-        }) : o.controller.control instanceof o.constructor && o.controller.control.params.loop && o.controller.control.loopFix(_objectSpread(_objectSpread({}, _e30), {}, {
-          slideTo: o.controller.control.params.slidesPerView === m.slidesPerView && s
-        }));
-      }
-      o.emit("loopFix");
-    },
-    loopDestroy: function loopDestroy() {
-      var e = this,
-        t = e.params,
-        s = e.slidesEl;
-      if (!t.loop || e.virtual && e.params.virtual.enabled) return;
-      e.recalcSlides();
-      var a = [];
-      e.slides.forEach(function (e) {
-        var t = void 0 === e.swiperSlideIndex ? 1 * e.getAttribute("data-swiper-slide-index") : e.swiperSlideIndex;
-        a[t] = e;
-      }), e.slides.forEach(function (e) {
-        e.removeAttribute("data-swiper-slide-index");
-      }), a.forEach(function (e) {
-        s.append(e);
-      }), e.recalcSlides(), e.slideTo(e.realIndex, 0);
     }
-  };
-  function Y(e, t, s) {
-    var a = r(),
-      i = e.params,
-      n = i.edgeSwipeDetection,
-      l = i.edgeSwipeThreshold;
-    return !n || !(s <= l || s >= a.innerWidth - l) || "prevent" === n && (t.preventDefault(), !0);
-  }
-  function B(e) {
-    var t = this,
-      s = a();
-    var i = e;
-    i.originalEvent && (i = i.originalEvent);
-    var n = t.touchEventsData;
-    if ("pointerdown" === i.type) {
-      if (null !== n.pointerId && n.pointerId !== i.pointerId) return;
-      n.pointerId = i.pointerId;
-    } else "touchstart" === i.type && 1 === i.targetTouches.length && (n.touchId = i.targetTouches[0].identifier);
-    if ("touchstart" === i.type) return void Y(t, i, i.targetTouches[0].pageX);
-    var l = t.params,
-      d = t.touches,
-      c = t.enabled;
-    if (!c) return;
-    if (!l.simulateTouch && "mouse" === i.pointerType) return;
-    if (t.animating && l.preventInteractionOnTransition) return;
-    !t.animating && l.cssMode && l.loop && t.loopFix();
-    var p = i.target;
-    if ("wrapper" === l.touchEventsTarget && !t.wrapperEl.contains(p)) return;
-    if ("which" in i && 3 === i.which) return;
-    if ("button" in i && i.button > 0) return;
-    if (n.isTouched && n.isMoved) return;
-    var u = !!l.noSwipingClass && "" !== l.noSwipingClass,
-      m = i.composedPath ? i.composedPath() : i.path;
-    u && i.target && i.target.shadowRoot && m && (p = m[0]);
-    var h = l.noSwipingSelector ? l.noSwipingSelector : ".".concat(l.noSwipingClass),
-      f = !(!i.target || !i.target.shadowRoot);
-    if (l.noSwiping && (f ? function (e, t) {
-      return void 0 === t && (t = this), function t(s) {
-        if (!s || s === a() || s === r()) return null;
-        s.assignedSlot && (s = s.assignedSlot);
-        var i = s.closest(e);
-        return i || s.getRootNode ? i || t(s.getRootNode().host) : null;
-      }(t);
-    }(h, p) : p.closest(h))) return void (t.allowClick = !0);
-    if (l.swipeHandler && !p.closest(l.swipeHandler)) return;
-    d.currentX = i.pageX, d.currentY = i.pageY;
-    var g = d.currentX,
-      v = d.currentY;
-    if (!Y(t, i, g)) return;
-    Object.assign(n, {
-      isTouched: !0,
-      isMoved: !1,
-      allowTouchCallbacks: !0,
-      isScrolling: void 0,
-      startMoving: void 0
-    }), d.startX = g, d.startY = v, n.touchStartTime = o(), t.allowClick = !0, t.updateSize(), t.swipeDirection = void 0, l.threshold > 0 && (n.allowThresholdMove = !1);
-    var w = !0;
-    p.matches(n.focusableElements) && (w = !1, "SELECT" === p.nodeName && (n.isTouched = !1)), s.activeElement && s.activeElement.matches(n.focusableElements) && s.activeElement !== p && s.activeElement.blur();
-    var b = w && t.allowTouchMove && l.touchStartPreventDefault;
-    !l.touchStartForcePreventDefault && !b || p.isContentEditable || i.preventDefault(), l.freeMode && l.freeMode.enabled && t.freeMode && t.animating && !l.cssMode && t.freeMode.onTouchStart(), t.emit("touchStart", i);
-  }
-  function R(e) {
-    var t = a(),
-      s = this,
-      i = s.touchEventsData,
-      r = s.params,
-      n = s.touches,
-      l = s.rtlTranslate,
-      d = s.enabled;
-    if (!d) return;
-    if (!r.simulateTouch && "mouse" === e.pointerType) return;
-    var c,
-      p = e;
-    if (p.originalEvent && (p = p.originalEvent), "pointermove" === p.type) {
-      if (null !== i.touchId) return;
-      if (p.pointerId !== i.pointerId) return;
+    function getSupport() {
+        if (!supportCached)
+            supportCached = calcSupport();
+        return supportCached;
     }
-    if ("touchmove" === p.type) {
-      if (c = _toConsumableArray(p.changedTouches).filter(function (e) {
-        return e.identifier === i.touchId;
-      })[0], !c || c.identifier !== i.touchId) return;
-    } else c = p;
-    if (!i.isTouched) return void (i.startMoving && i.isScrolling && s.emit("touchMoveOpposite", p));
-    var u = c.pageX,
-      m = c.pageY;
-    if (p.preventedByNestedSwiper) return n.startX = u, void (n.startY = m);
-    if (!s.allowTouchMove) return p.target.matches(i.focusableElements) || (s.allowClick = !1), void (i.isTouched && (Object.assign(n, {
-      startX: u,
-      startY: m,
-      currentX: u,
-      currentY: m
-    }), i.touchStartTime = o()));
-    if (r.touchReleaseOnEdges && !r.loop) if (s.isVertical()) {
-      if (m < n.startY && s.translate <= s.maxTranslate() || m > n.startY && s.translate >= s.minTranslate()) return i.isTouched = !1, void (i.isMoved = !1);
-    } else if (u < n.startX && s.translate <= s.maxTranslate() || u > n.startX && s.translate >= s.minTranslate()) return;
-    if (t.activeElement && p.target === t.activeElement && p.target.matches(i.focusableElements)) return i.isMoved = !0, void (s.allowClick = !1);
-    i.allowTouchCallbacks && s.emit("touchMove", p), n.previousX = n.currentX, n.previousY = n.currentY, n.currentX = u, n.currentY = m;
-    var h = n.currentX - n.startX,
-      f = n.currentY - n.startY;
-    if (s.params.threshold && Math.sqrt(Math.pow(h, 2) + Math.pow(f, 2)) < s.params.threshold) return;
-    if (void 0 === i.isScrolling) {
-      var _e31;
-      s.isHorizontal() && n.currentY === n.startY || s.isVertical() && n.currentX === n.startX ? i.isScrolling = !1 : h * h + f * f >= 25 && (_e31 = 180 * Math.atan2(Math.abs(f), Math.abs(h)) / Math.PI, i.isScrolling = s.isHorizontal() ? _e31 > r.touchAngle : 90 - _e31 > r.touchAngle);
+
+    let deviceCached;
+    function calcDevice({ userAgent } = {}) {
+        if (typeof window === 'undefined')
+            return { ios: false, android: false };
+        const support = getSupport();
+        const platform = navigator.platform;
+        const ua = userAgent || navigator.userAgent;
+        const device = { ios: false, android: false };
+        const isAndroid = /(Android);?[\s/]+([\d.]+)?/.test(ua);
+        const isIPhoneOrIPod = /(iPhone\sOS|iOS|iPod)/.test(ua);
+        const isIPadDirect = /iPad/.test(ua);
+        // iPad on iPadOS 13+ reports as MacIntel; distinguish from a real Mac by touch capability.
+        const isIPadMasquerade = platform === 'MacIntel' && support.touch && navigator.maxTouchPoints > 1;
+        const isIPad = isIPadDirect || isIPadMasquerade;
+        const isWindows = platform === 'Win32';
+        if (isAndroid && !isWindows) {
+            device.os = 'android';
+            device.android = true;
+        }
+        if (isIPad || isIPhoneOrIPod) {
+            device.os = 'ios';
+            device.ios = true;
+        }
+        return device;
     }
-    if (i.isScrolling && s.emit("touchMoveOpposite", p), void 0 === i.startMoving && (n.currentX === n.startX && n.currentY === n.startY || (i.startMoving = !0)), i.isScrolling) return void (i.isTouched = !1);
-    if (!i.startMoving) return;
-    s.allowClick = !1, !r.cssMode && p.cancelable && p.preventDefault(), r.touchMoveStopPropagation && !r.nested && p.stopPropagation();
-    var g = s.isHorizontal() ? h : f,
-      v = s.isHorizontal() ? n.currentX - n.previousX : n.currentY - n.previousY;
-    r.oneWayMovement && (g = Math.abs(g) * (l ? 1 : -1), v = Math.abs(v) * (l ? 1 : -1)), n.diff = g, g *= r.touchRatio, l && (g = -g, v = -v);
-    var w = s.touchesDirection;
-    s.swipeDirection = g > 0 ? "prev" : "next", s.touchesDirection = v > 0 ? "prev" : "next";
-    var b = s.params.loop && !r.cssMode,
-      y = "next" === s.touchesDirection && s.allowSlideNext || "prev" === s.touchesDirection && s.allowSlidePrev;
-    if (!i.isMoved) {
-      if (b && y && s.loopFix({
-        direction: s.swipeDirection
-      }), i.startTranslate = s.getTranslate(), s.setTransition(0), s.animating) {
-        var _e32 = new window.CustomEvent("transitionend", {
-          bubbles: !0,
-          cancelable: !0
-        });
-        s.wrapperEl.dispatchEvent(_e32);
-      }
-      i.allowMomentumBounce = !1, !r.grabCursor || !0 !== s.allowSlideNext && !0 !== s.allowSlidePrev || s.setGrabCursor(!0), s.emit("sliderFirstMove", p);
+    function getDevice(overrides = {}) {
+        if (!deviceCached)
+            deviceCached = calcDevice(overrides);
+        return deviceCached;
     }
-    if (new Date().getTime(), i.isMoved && i.allowThresholdMove && w !== s.touchesDirection && b && y && Math.abs(g) >= 1) return Object.assign(n, {
-      startX: u,
-      startY: m,
-      currentX: u,
-      currentY: m,
-      startTranslate: i.currentTranslate
-    }), i.loopSwapReset = !0, void (i.startTranslate = i.currentTranslate);
-    s.emit("sliderMove", p), i.isMoved = !0, i.currentTranslate = g + i.startTranslate;
-    var E = !0,
-      x = r.resistanceRatio;
-    if (r.touchReleaseOnEdges && (x = 0), g > 0 ? (b && y && i.allowThresholdMove && i.currentTranslate > (r.centeredSlides ? s.minTranslate() - s.slidesSizesGrid[s.activeIndex + 1] : s.minTranslate()) && s.loopFix({
-      direction: "prev",
-      setTranslate: !0,
-      activeSlideIndex: 0
-    }), i.currentTranslate > s.minTranslate() && (E = !1, r.resistance && (i.currentTranslate = s.minTranslate() - 1 + Math.pow(-s.minTranslate() + i.startTranslate + g, x)))) : g < 0 && (b && y && i.allowThresholdMove && i.currentTranslate < (r.centeredSlides ? s.maxTranslate() + s.slidesSizesGrid[s.slidesSizesGrid.length - 1] : s.maxTranslate()) && s.loopFix({
-      direction: "next",
-      setTranslate: !0,
-      activeSlideIndex: s.slides.length - ("auto" === r.slidesPerView ? s.slidesPerViewDynamic() : Math.ceil(parseFloat(r.slidesPerView, 10)))
-    }), i.currentTranslate < s.maxTranslate() && (E = !1, r.resistance && (i.currentTranslate = s.maxTranslate() + 1 - Math.pow(s.maxTranslate() - i.startTranslate - g, x)))), E && (p.preventedByNestedSwiper = !0), !s.allowSlideNext && "next" === s.swipeDirection && i.currentTranslate < i.startTranslate && (i.currentTranslate = i.startTranslate), !s.allowSlidePrev && "prev" === s.swipeDirection && i.currentTranslate > i.startTranslate && (i.currentTranslate = i.startTranslate), s.allowSlidePrev || s.allowSlideNext || (i.currentTranslate = i.startTranslate), r.threshold > 0) {
-      if (!(Math.abs(g) > r.threshold || i.allowThresholdMove)) return void (i.currentTranslate = i.startTranslate);
-      if (!i.allowThresholdMove) return i.allowThresholdMove = !0, n.startX = n.currentX, n.startY = n.currentY, i.currentTranslate = i.startTranslate, void (n.diff = s.isHorizontal() ? n.currentX - n.startX : n.currentY - n.startY);
+
+    let browserCached;
+    function calcBrowser() {
+        if (typeof window === 'undefined') {
+            return { isSafari: false, isWebView: false, need3dFix: false };
+        }
+        const device = getDevice();
+        const ua = navigator.userAgent;
+        const uaLower = ua.toLowerCase();
+        const isSafari = uaLower.includes('safari') && !uaLower.includes('chrome') && !uaLower.includes('android');
+        const isWebView = /(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(ua);
+        // 3D transform glitches still affect iOS WebView and Safari at the baseline (16.4+).
+        const need3dFix = isSafari || (isWebView && device.ios);
+        return { isSafari, isWebView, need3dFix };
     }
-    r.followFinger && !r.cssMode && ((r.freeMode && r.freeMode.enabled && s.freeMode || r.watchSlidesProgress) && (s.updateActiveIndex(), s.updateSlidesClasses()), r.freeMode && r.freeMode.enabled && s.freeMode && s.freeMode.onTouchMove(), s.updateProgress(i.currentTranslate), s.setTranslate(i.currentTranslate));
-  }
-  function q(e) {
-    var t = this,
-      s = t.touchEventsData;
-    var a,
-      i = e;
-    i.originalEvent && (i = i.originalEvent);
-    if ("touchend" === i.type || "touchcancel" === i.type) {
-      if (a = _toConsumableArray(i.changedTouches).filter(function (e) {
-        return e.identifier === s.touchId;
-      })[0], !a || a.identifier !== s.touchId) return;
-    } else {
-      if (null !== s.touchId) return;
-      if (i.pointerId !== s.pointerId) return;
-      a = i;
+    function getBrowser() {
+        if (!browserCached)
+            browserCached = calcBrowser();
+        return browserCached;
     }
-    if (["pointercancel", "pointerout", "pointerleave", "contextmenu"].includes(i.type)) {
-      if (!(["pointercancel", "contextmenu"].includes(i.type) && (t.browser.isSafari || t.browser.isWebView))) return;
-    }
-    s.pointerId = null, s.touchId = null;
-    var r = t.params,
-      n = t.touches,
-      d = t.rtlTranslate,
-      c = t.slidesGrid,
-      p = t.enabled;
-    if (!p) return;
-    if (!r.simulateTouch && "mouse" === i.pointerType) return;
-    if (s.allowTouchCallbacks && t.emit("touchEnd", i), s.allowTouchCallbacks = !1, !s.isTouched) return s.isMoved && r.grabCursor && t.setGrabCursor(!1), s.isMoved = !1, void (s.startMoving = !1);
-    r.grabCursor && s.isMoved && s.isTouched && (!0 === t.allowSlideNext || !0 === t.allowSlidePrev) && t.setGrabCursor(!1);
-    var u = o(),
-      m = u - s.touchStartTime;
-    if (t.allowClick) {
-      var _e33 = i.path || i.composedPath && i.composedPath();
-      t.updateClickedSlide(_e33 && _e33[0] || i.target, _e33), t.emit("tap click", i), m < 300 && u - s.lastClickTime < 300 && t.emit("doubleTap doubleClick", i);
-    }
-    if (s.lastClickTime = o(), l(function () {
-      t.destroyed || (t.allowClick = !0);
-    }), !s.isTouched || !s.isMoved || !t.swipeDirection || 0 === n.diff && !s.loopSwapReset || s.currentTranslate === s.startTranslate && !s.loopSwapReset) return s.isTouched = !1, s.isMoved = !1, void (s.startMoving = !1);
-    var h;
-    if (s.isTouched = !1, s.isMoved = !1, s.startMoving = !1, h = r.followFinger ? d ? t.translate : -t.translate : -s.currentTranslate, r.cssMode) return;
-    if (r.freeMode && r.freeMode.enabled) return void t.freeMode.onTouchEnd({
-      currentPos: h
-    });
-    var f = h >= -t.maxTranslate() && !t.params.loop;
-    var g = 0,
-      v = t.slidesSizesGrid[0];
-    for (var _e34 = 0; _e34 < c.length; _e34 += _e34 < r.slidesPerGroupSkip ? 1 : r.slidesPerGroup) {
-      var _t22 = _e34 < r.slidesPerGroupSkip - 1 ? 1 : r.slidesPerGroup;
-      void 0 !== c[_e34 + _t22] ? (f || h >= c[_e34] && h < c[_e34 + _t22]) && (g = _e34, v = c[_e34 + _t22] - c[_e34]) : (f || h >= c[_e34]) && (g = _e34, v = c[c.length - 1] - c[c.length - 2]);
-    }
-    var w = null,
-      b = null;
-    r.rewind && (t.isBeginning ? b = r.virtual && r.virtual.enabled && t.virtual ? t.virtual.slides.length - 1 : t.slides.length - 1 : t.isEnd && (w = 0));
-    var y = (h - c[g]) / v,
-      E = g < r.slidesPerGroupSkip - 1 ? 1 : r.slidesPerGroup;
-    if (m > r.longSwipesMs) {
-      if (!r.longSwipes) return void t.slideTo(t.activeIndex);
-      "next" === t.swipeDirection && (y >= r.longSwipesRatio ? t.slideTo(r.rewind && t.isEnd ? w : g + E) : t.slideTo(g)), "prev" === t.swipeDirection && (y > 1 - r.longSwipesRatio ? t.slideTo(g + E) : null !== b && y < 0 && Math.abs(y) > r.longSwipesRatio ? t.slideTo(b) : t.slideTo(g));
-    } else {
-      if (!r.shortSwipes) return void t.slideTo(t.activeIndex);
-      t.navigation && (i.target === t.navigation.nextEl || i.target === t.navigation.prevEl) ? i.target === t.navigation.nextEl ? t.slideTo(g + E) : t.slideTo(g) : ("next" === t.swipeDirection && t.slideTo(null !== w ? w : g + E), "prev" === t.swipeDirection && t.slideTo(null !== b ? b : g));
-    }
-  }
-  function F() {
-    var e = this,
-      t = e.params,
-      s = e.el;
-    if (s && 0 === s.offsetWidth) return;
-    t.breakpoints && e.setBreakpoint();
-    var a = e.allowSlideNext,
-      i = e.allowSlidePrev,
-      r = e.snapGrid,
-      n = e.virtual && e.params.virtual.enabled;
-    e.allowSlideNext = !0, e.allowSlidePrev = !0, e.updateSize(), e.updateSlides(), e.updateSlidesClasses();
-    var l = n && t.loop;
-    !("auto" === t.slidesPerView || t.slidesPerView > 1) || !e.isEnd || e.isBeginning || e.params.centeredSlides || l ? e.params.loop && !n ? e.slideToLoop(e.realIndex, 0, !1, !0) : e.slideTo(e.activeIndex, 0, !1, !0) : e.slideTo(e.slides.length - 1, 0, !1, !0), e.autoplay && e.autoplay.running && e.autoplay.paused && (clearTimeout(e.autoplay.resizeTimeout), e.autoplay.resizeTimeout = setTimeout(function () {
-      e.autoplay && e.autoplay.running && e.autoplay.paused && e.autoplay.resume();
-    }, 500)), e.allowSlidePrev = i, e.allowSlideNext = a, e.params.watchOverflow && r !== e.snapGrid && e.checkOverflow();
-  }
-  function V(e) {
-    var t = this;
-    t.enabled && (t.allowClick || (t.params.preventClicks && e.preventDefault(), t.params.preventClicksPropagation && t.animating && (e.stopPropagation(), e.stopImmediatePropagation())));
-  }
-  function _() {
-    var e = this,
-      t = e.wrapperEl,
-      s = e.rtlTranslate,
-      a = e.enabled;
-    if (!a) return;
-    var i;
-    e.previousTranslate = e.translate, e.isHorizontal() ? e.translate = -t.scrollLeft : e.translate = -t.scrollTop, 0 === e.translate && (e.translate = 0), e.updateActiveIndex(), e.updateSlidesClasses();
-    var r = e.maxTranslate() - e.minTranslate();
-    i = 0 === r ? 0 : (e.translate - e.minTranslate()) / r, i !== e.progress && e.updateProgress(s ? -e.translate : e.translate), e.emit("setTranslate", e.translate, !1);
-  }
-  function W(e) {
-    var t = this;
-    $(t, e.target), t.params.cssMode || "auto" !== t.params.slidesPerView && !t.params.autoHeight || t.update();
-  }
-  function j() {
-    var e = this;
-    e.documentTouchHandlerProceeded || (e.documentTouchHandlerProceeded = !0, e.params.touchReleaseOnEdges && (e.el.style.touchAction = "auto"));
-  }
-  var U = function U(e, t) {
-    var s = a(),
-      i = e.params,
-      r = e.el,
-      n = e.wrapperEl,
-      l = e.device,
-      o = !!i.nested,
-      d = "on" === t ? "addEventListener" : "removeEventListener",
-      c = t;
-    s[d]("touchstart", e.onDocumentTouchStart, {
-      passive: !1,
-      capture: o
-    }), r[d]("touchstart", e.onTouchStart, {
-      passive: !1
-    }), r[d]("pointerdown", e.onTouchStart, {
-      passive: !1
-    }), s[d]("touchmove", e.onTouchMove, {
-      passive: !1,
-      capture: o
-    }), s[d]("pointermove", e.onTouchMove, {
-      passive: !1,
-      capture: o
-    }), s[d]("touchend", e.onTouchEnd, {
-      passive: !0
-    }), s[d]("pointerup", e.onTouchEnd, {
-      passive: !0
-    }), s[d]("pointercancel", e.onTouchEnd, {
-      passive: !0
-    }), s[d]("touchcancel", e.onTouchEnd, {
-      passive: !0
-    }), s[d]("pointerout", e.onTouchEnd, {
-      passive: !0
-    }), s[d]("pointerleave", e.onTouchEnd, {
-      passive: !0
-    }), s[d]("contextmenu", e.onTouchEnd, {
-      passive: !0
-    }), (i.preventClicks || i.preventClicksPropagation) && r[d]("click", e.onClick, !0), i.cssMode && n[d]("scroll", e.onScroll), i.updateOnWindowResize ? e[c](l.ios || l.android ? "resize orientationchange observerUpdate" : "resize observerUpdate", F, !0) : e[c]("observerUpdate", F, !0), r[d]("load", e.onLoad, {
-      capture: !0
-    });
-  };
-  var K = function K(e, t) {
-    return e.grid && t.grid && t.grid.rows > 1;
-  };
-  var Z = {
-    init: !0,
-    direction: "horizontal",
-    oneWayMovement: !1,
-    swiperElementNodeName: "SWIPER-CONTAINER",
-    touchEventsTarget: "wrapper",
-    initialSlide: 0,
-    speed: 300,
-    cssMode: !1,
-    updateOnWindowResize: !0,
-    resizeObserver: !0,
-    nested: !1,
-    createElements: !1,
-    eventsPrefix: "swiper",
-    enabled: !0,
-    focusableElements: "input, select, option, textarea, button, video, label",
-    width: null,
-    height: null,
-    preventInteractionOnTransition: !1,
-    userAgent: null,
-    url: null,
-    edgeSwipeDetection: !1,
-    edgeSwipeThreshold: 20,
-    autoHeight: !1,
-    setWrapperSize: !1,
-    virtualTranslate: !1,
-    effect: "slide",
-    breakpoints: void 0,
-    breakpointsBase: "window",
-    spaceBetween: 0,
-    slidesPerView: 1,
-    slidesPerGroup: 1,
-    slidesPerGroupSkip: 0,
-    slidesPerGroupAuto: !1,
-    centeredSlides: !1,
-    centeredSlidesBounds: !1,
-    slidesOffsetBefore: 0,
-    slidesOffsetAfter: 0,
-    normalizeSlideIndex: !0,
-    centerInsufficientSlides: !1,
-    watchOverflow: !0,
-    roundLengths: !1,
-    touchRatio: 1,
-    touchAngle: 45,
-    simulateTouch: !0,
-    shortSwipes: !0,
-    longSwipes: !0,
-    longSwipesRatio: .5,
-    longSwipesMs: 300,
-    followFinger: !0,
-    allowTouchMove: !0,
-    threshold: 5,
-    touchMoveStopPropagation: !1,
-    touchStartPreventDefault: !0,
-    touchStartForcePreventDefault: !1,
-    touchReleaseOnEdges: !1,
-    uniqueNavElements: !0,
-    resistance: !0,
-    resistanceRatio: .85,
-    watchSlidesProgress: !1,
-    grabCursor: !1,
-    preventClicks: !0,
-    preventClicksPropagation: !0,
-    slideToClickedSlide: !1,
-    loop: !1,
-    loopAddBlankSlides: !0,
-    loopAdditionalSlides: 0,
-    loopPreventsSliding: !0,
-    rewind: !1,
-    allowSlidePrev: !0,
-    allowSlideNext: !0,
-    swipeHandler: null,
-    noSwiping: !0,
-    noSwipingClass: "swiper-no-swiping",
-    noSwipingSelector: null,
-    passiveListeners: !0,
-    maxBackfaceHiddenSlides: 10,
-    containerModifierClass: "swiper-",
-    slideClass: "swiper-slide",
-    slideBlankClass: "swiper-slide-blank",
-    slideActiveClass: "swiper-slide-active",
-    slideVisibleClass: "swiper-slide-visible",
-    slideFullyVisibleClass: "swiper-slide-fully-visible",
-    slideNextClass: "swiper-slide-next",
-    slidePrevClass: "swiper-slide-prev",
-    wrapperClass: "swiper-wrapper",
-    lazyPreloaderClass: "swiper-lazy-preloader",
-    lazyPreloadPrevNext: 0,
-    runCallbacksOnInit: !0,
-    _emitClasses: !1
-  };
-  function Q(e, t) {
-    return function (s) {
-      void 0 === s && (s = {});
-      var a = Object.keys(s)[0],
-        i = s[a];
-      "object" == _typeof(i) && null !== i ? (!0 === e[a] && (e[a] = {
-        enabled: !0
-      }), "navigation" === a && e[a] && e[a].enabled && !e[a].prevEl && !e[a].nextEl && (e[a].auto = !0), ["pagination", "scrollbar"].indexOf(a) >= 0 && e[a] && e[a].enabled && !e[a].el && (e[a].auto = !0), a in e && "enabled" in i ? ("object" != _typeof(e[a]) || "enabled" in e[a] || (e[a].enabled = !0), e[a] || (e[a] = {
-        enabled: !1
-      }), p(t, s)) : p(t, s)) : p(t, s);
+
+    const processLazyPreloader = (swiper, imageEl) => {
+        if (!swiper || swiper.destroyed || !swiper.params || !swiper.params.lazyPreload)
+            return;
+        const slideSelector = () => (swiper.isElement ? 'swiper-slide' : `.${swiper.params.slideClass}`);
+        const slideEl = imageEl.closest(slideSelector());
+        if (slideEl) {
+            let lazyEl = slideEl.querySelector(`.${swiper.params.lazyPreloaderClass}`);
+            if (!lazyEl && swiper.isElement) {
+                if (slideEl.shadowRoot) {
+                    lazyEl = slideEl.shadowRoot.querySelector(`.${swiper.params.lazyPreloaderClass}`);
+                }
+                else {
+                    requestAnimationFrame(() => {
+                        if (slideEl.shadowRoot) {
+                            const innerLazy = slideEl.shadowRoot.querySelector(`.${swiper.params.lazyPreloaderClass}`);
+                            if (innerLazy && !innerLazy.lazyPreloaderManaged)
+                                innerLazy.remove();
+                        }
+                    });
+                }
+            }
+            if (lazyEl && !lazyEl.lazyPreloaderManaged)
+                lazyEl.remove();
+        }
     };
-  }
-  var J = {
-      eventsEmitter: A,
-      update: D,
-      translate: G,
-      transition: {
-        setTransition: function setTransition(e, t) {
-          var s = this;
-          s.params.cssMode || (s.wrapperEl.style.transitionDuration = "".concat(e, "ms"), s.wrapperEl.style.transitionDelay = 0 === e ? "0ms" : ""), s.emit("setTransition", e, t);
-        },
-        transitionStart: function transitionStart(e, t) {
-          void 0 === e && (e = !0);
-          var s = this,
-            a = s.params;
-          a.cssMode || (a.autoHeight && s.updateAutoHeight(), N({
-            swiper: s,
-            runCallbacks: e,
-            direction: t,
-            step: "Start"
-          }));
-        },
-        transitionEnd: function transitionEnd(e, t) {
-          void 0 === e && (e = !0);
-          var s = this,
-            a = s.params;
-          s.animating = !1, a.cssMode || (s.setTransition(0), N({
-            swiper: s,
-            runCallbacks: e,
-            direction: t,
-            step: "End"
-          }));
-        }
-      },
-      slide: H,
-      loop: X,
-      grabCursor: {
-        setGrabCursor: function setGrabCursor(e) {
-          var t = this;
-          if (!t.params.simulateTouch || t.params.watchOverflow && t.isLocked || t.params.cssMode) return;
-          var s = "container" === t.params.touchEventsTarget ? t.el : t.wrapperEl;
-          t.isElement && (t.__preventObserver__ = !0), s.style.cursor = "move", s.style.cursor = e ? "grabbing" : "grab", t.isElement && requestAnimationFrame(function () {
-            t.__preventObserver__ = !1;
-          });
-        },
-        unsetGrabCursor: function unsetGrabCursor() {
-          var e = this;
-          e.params.watchOverflow && e.isLocked || e.params.cssMode || (e.isElement && (e.__preventObserver__ = !0), e["container" === e.params.touchEventsTarget ? "el" : "wrapperEl"].style.cursor = "", e.isElement && requestAnimationFrame(function () {
-            e.__preventObserver__ = !1;
-          }));
-        }
-      },
-      events: {
-        attachEvents: function attachEvents() {
-          var e = this,
-            t = e.params;
-          e.onTouchStart = B.bind(e), e.onTouchMove = R.bind(e), e.onTouchEnd = q.bind(e), e.onDocumentTouchStart = j.bind(e), t.cssMode && (e.onScroll = _.bind(e)), e.onClick = V.bind(e), e.onLoad = W.bind(e), U(e, "on");
-        },
-        detachEvents: function detachEvents() {
-          U(this, "off");
-        }
-      },
-      breakpoints: {
-        setBreakpoint: function setBreakpoint() {
-          var e = this,
-            t = e.realIndex,
-            s = e.initialized,
-            a = e.params,
-            i = e.el,
-            r = a.breakpoints;
-          if (!r || r && 0 === Object.keys(r).length) return;
-          var n = e.getBreakpoint(r, e.params.breakpointsBase, e.el);
-          if (!n || e.currentBreakpoint === n) return;
-          var l = (n in r ? r[n] : void 0) || e.originalParams,
-            o = K(e, a),
-            d = K(e, l),
-            c = a.enabled;
-          o && !d ? (i.classList.remove("".concat(a.containerModifierClass, "grid"), "".concat(a.containerModifierClass, "grid-column")), e.emitContainerClasses()) : !o && d && (i.classList.add("".concat(a.containerModifierClass, "grid")), (l.grid.fill && "column" === l.grid.fill || !l.grid.fill && "column" === a.grid.fill) && i.classList.add("".concat(a.containerModifierClass, "grid-column")), e.emitContainerClasses()), ["navigation", "pagination", "scrollbar"].forEach(function (t) {
-            if (void 0 === l[t]) return;
-            var s = a[t] && a[t].enabled,
-              i = l[t] && l[t].enabled;
-            s && !i && e[t].disable(), !s && i && e[t].enable();
-          });
-          var u = l.direction && l.direction !== a.direction,
-            m = a.loop && (l.slidesPerView !== a.slidesPerView || u),
-            h = a.loop;
-          u && s && e.changeDirection(), p(e.params, l);
-          var f = e.params.enabled,
-            g = e.params.loop;
-          Object.assign(e, {
-            allowTouchMove: e.params.allowTouchMove,
-            allowSlideNext: e.params.allowSlideNext,
-            allowSlidePrev: e.params.allowSlidePrev
-          }), c && !f ? e.disable() : !c && f && e.enable(), e.currentBreakpoint = n, e.emit("_beforeBreakpoint", l), s && (m ? (e.loopDestroy(), e.loopCreate(t), e.updateSlides()) : !h && g ? (e.loopCreate(t), e.updateSlides()) : h && !g && e.loopDestroy()), e.emit("breakpoint", l);
-        },
-        getBreakpoint: function getBreakpoint(e, t, s) {
-          if (void 0 === t && (t = "window"), !e || "container" === t && !s) return;
-          var a = !1;
-          var i = r(),
-            n = "window" === t ? i.innerHeight : s.clientHeight,
-            l = Object.keys(e).map(function (e) {
-              if ("string" == typeof e && 0 === e.indexOf("@")) {
-                var _t23 = parseFloat(e.substr(1));
-                return {
-                  value: n * _t23,
-                  point: e
-                };
-              }
-              return {
-                value: e,
-                point: e
-              };
+    const unlazy = (swiper, index) => {
+        if (!swiper.slides[index])
+            return;
+        const imageEl = swiper.slides[index].querySelector('[loading="lazy"]');
+        if (imageEl)
+            imageEl.removeAttribute('loading');
+    };
+    const preload = (swiper) => {
+        if (!swiper || swiper.destroyed || !swiper.params || !swiper.params.lazyPreload)
+            return;
+        let amount = swiper.params.lazyPreloadPrevNext;
+        const len = swiper.slides.length;
+        if (!len || !amount || amount < 0)
+            return;
+        amount = Math.min(amount, len);
+        const slidesPerView = swiper.params.slidesPerView === 'auto'
+            ? swiper.slidesPerViewDynamic()
+            : Math.ceil(swiper.params.slidesPerView);
+        const activeIndex = swiper.activeIndex;
+        if (swiper.params.grid && (swiper.params.grid.rows ?? 1) > 1) {
+            const activeColumn = activeIndex;
+            const preloadColumns = [activeColumn - amount];
+            preloadColumns.push(...Array.from({ length: amount }).map((_, i) => activeColumn + slidesPerView + i));
+            swiper.slides.forEach((slideEl, i) => {
+                if (slideEl.column !== undefined && preloadColumns.includes(slideEl.column))
+                    unlazy(swiper, i);
             });
-          l.sort(function (e, t) {
-            return parseInt(e.value, 10) - parseInt(t.value, 10);
-          });
-          for (var _e35 = 0; _e35 < l.length; _e35 += 1) {
-            var _l$_e = l[_e35],
-              _r6 = _l$_e.point,
-              _n4 = _l$_e.value;
-            "window" === t ? i.matchMedia("(min-width: ".concat(_n4, "px)")).matches && (a = _r6) : _n4 <= s.clientWidth && (a = _r6);
-          }
-          return a || "max";
+            return;
         }
-      },
-      checkOverflow: {
-        checkOverflow: function checkOverflow() {
-          var e = this,
-            t = e.isLocked,
-            s = e.params,
-            a = s.slidesOffsetBefore;
-          if (a) {
-            var _t24 = e.slides.length - 1,
-              _s12 = e.slidesGrid[_t24] + e.slidesSizesGrid[_t24] + 2 * a;
-            e.isLocked = e.size > _s12;
-          } else e.isLocked = 1 === e.snapGrid.length;
-          !0 === s.allowSlideNext && (e.allowSlideNext = !e.isLocked), !0 === s.allowSlidePrev && (e.allowSlidePrev = !e.isLocked), t && t !== e.isLocked && (e.isEnd = !1), t !== e.isLocked && e.emit(e.isLocked ? "lock" : "unlock");
-        }
-      },
-      classes: {
-        addClasses: function addClasses() {
-          var _i$classList;
-          var e = this,
-            t = e.classNames,
-            s = e.params,
-            a = e.rtl,
-            i = e.el,
-            r = e.device,
-            n = function (e, t) {
-              var s = [];
-              return e.forEach(function (e) {
-                "object" == _typeof(e) ? Object.keys(e).forEach(function (a) {
-                  e[a] && s.push(t + a);
-                }) : "string" == typeof e && s.push(t + e);
-              }), s;
-            }(["initialized", s.direction, {
-              "free-mode": e.params.freeMode && s.freeMode.enabled
-            }, {
-              autoheight: s.autoHeight
-            }, {
-              rtl: a
-            }, {
-              grid: s.grid && s.grid.rows > 1
-            }, {
-              "grid-column": s.grid && s.grid.rows > 1 && "column" === s.grid.fill
-            }, {
-              android: r.android
-            }, {
-              ios: r.ios
-            }, {
-              "css-mode": s.cssMode
-            }, {
-              centered: s.cssMode && s.centeredSlides
-            }, {
-              "watch-progress": s.watchSlidesProgress
-            }], s.containerModifierClass);
-          t.push.apply(t, _toConsumableArray(n)), (_i$classList = i.classList).add.apply(_i$classList, _toConsumableArray(t)), e.emitContainerClasses();
-        },
-        removeClasses: function removeClasses() {
-          var _e$classList;
-          var e = this.el,
-            t = this.classNames;
-          (_e$classList = e.classList).remove.apply(_e$classList, _toConsumableArray(t)), this.emitContainerClasses();
-        }
-      }
-    },
-    ee = {};
-  var te = /*#__PURE__*/function () {
-    function te() {
-      var _i8, _i9, _l$modules;
-      _classCallCheck(this, te);
-      var e, t;
-      for (var s = arguments.length, i = new Array(s), r = 0; r < s; r++) i[r] = arguments[r];
-      1 === i.length && i[0].constructor && "Object" === Object.prototype.toString.call(i[0]).slice(8, -1) ? t = i[0] : (_i8 = i, _i9 = _slicedToArray(_i8, 2), e = _i9[0], t = _i9[1], _i8), t || (t = {}), t = p({}, t), e && !t.el && (t.el = e);
-      var n = a();
-      if (t.el && "string" == typeof t.el && n.querySelectorAll(t.el).length > 1) {
-        var _e36 = [];
-        return n.querySelectorAll(t.el).forEach(function (s) {
-          var a = p({}, t, {
-            el: s
-          });
-          _e36.push(new te(a));
-        }), _e36;
-      }
-      var l = this;
-      l.__swiper__ = !0, l.support = L(), l.device = I({
-        userAgent: t.userAgent
-      }), l.browser = z(), l.eventsListeners = {}, l.eventsAnyListeners = [], l.modules = _toConsumableArray(l.__modules__), t.modules && Array.isArray(t.modules) && (_l$modules = l.modules).push.apply(_l$modules, _toConsumableArray(t.modules));
-      var o = {};
-      l.modules.forEach(function (e) {
-        e({
-          params: t,
-          swiper: l,
-          extendParams: Q(t, o),
-          on: l.on.bind(l),
-          once: l.once.bind(l),
-          off: l.off.bind(l),
-          emit: l.emit.bind(l)
-        });
-      });
-      var d = p({}, Z, o);
-      return l.params = p({}, d, ee, t), l.originalParams = p({}, l.params), l.passedParams = p({}, t), l.params && l.params.on && Object.keys(l.params.on).forEach(function (e) {
-        l.on(e, l.params.on[e]);
-      }), l.params && l.params.onAny && l.onAny(l.params.onAny), Object.assign(l, {
-        enabled: l.params.enabled,
-        el: e,
-        classNames: [],
-        slides: [],
-        slidesGrid: [],
-        snapGrid: [],
-        slidesSizesGrid: [],
-        isHorizontal: function isHorizontal() {
-          return "horizontal" === l.params.direction;
-        },
-        isVertical: function isVertical() {
-          return "vertical" === l.params.direction;
-        },
-        activeIndex: 0,
-        realIndex: 0,
-        isBeginning: !0,
-        isEnd: !1,
-        translate: 0,
-        previousTranslate: 0,
-        progress: 0,
-        velocity: 0,
-        animating: !1,
-        cssOverflowAdjustment: function cssOverflowAdjustment() {
-          return Math.trunc(this.translate / Math.pow(2, 23)) * Math.pow(2, 23);
-        },
-        allowSlideNext: l.params.allowSlideNext,
-        allowSlidePrev: l.params.allowSlidePrev,
-        touchEventsData: {
-          isTouched: void 0,
-          isMoved: void 0,
-          allowTouchCallbacks: void 0,
-          touchStartTime: void 0,
-          isScrolling: void 0,
-          currentTranslate: void 0,
-          startTranslate: void 0,
-          allowThresholdMove: void 0,
-          focusableElements: l.params.focusableElements,
-          lastClickTime: 0,
-          clickTimeout: void 0,
-          velocities: [],
-          allowMomentumBounce: void 0,
-          startMoving: void 0,
-          pointerId: null,
-          touchId: null
-        },
-        allowClick: !0,
-        allowTouchMove: l.params.allowTouchMove,
-        touches: {
-          startX: 0,
-          startY: 0,
-          currentX: 0,
-          currentY: 0,
-          diff: 0
-        },
-        imagesToLoad: [],
-        imagesLoaded: 0
-      }), l.emit("_swiper"), l.params.init && l.init(), l;
-    }
-    _createClass(te, [{
-      key: "getDirectionLabel",
-      value: function getDirectionLabel(e) {
-        return this.isHorizontal() ? e : {
-          width: "height",
-          "margin-top": "margin-left",
-          "margin-bottom ": "margin-right",
-          "margin-left": "margin-top",
-          "margin-right": "margin-bottom",
-          "padding-left": "padding-top",
-          "padding-right": "padding-bottom",
-          marginRight: "marginBottom"
-        }[e];
-      }
-    }, {
-      key: "getSlideIndex",
-      value: function getSlideIndex(e) {
-        var t = this.slidesEl,
-          s = this.params,
-          a = y(f(t, ".".concat(s.slideClass, ", swiper-slide"))[0]);
-        return y(e) - a;
-      }
-    }, {
-      key: "getSlideIndexByData",
-      value: function getSlideIndexByData(e) {
-        return this.getSlideIndex(this.slides.filter(function (t) {
-          return 1 * t.getAttribute("data-swiper-slide-index") === e;
-        })[0]);
-      }
-    }, {
-      key: "recalcSlides",
-      value: function recalcSlides() {
-        var e = this.slidesEl,
-          t = this.params;
-        this.slides = f(e, ".".concat(t.slideClass, ", swiper-slide"));
-      }
-    }, {
-      key: "enable",
-      value: function enable() {
-        var e = this;
-        e.enabled || (e.enabled = !0, e.params.grabCursor && e.setGrabCursor(), e.emit("enable"));
-      }
-    }, {
-      key: "disable",
-      value: function disable() {
-        var e = this;
-        e.enabled && (e.enabled = !1, e.params.grabCursor && e.unsetGrabCursor(), e.emit("disable"));
-      }
-    }, {
-      key: "setProgress",
-      value: function setProgress(e, t) {
-        var s = this;
-        e = Math.min(Math.max(e, 0), 1);
-        var a = s.minTranslate(),
-          i = (s.maxTranslate() - a) * e + a;
-        s.translateTo(i, void 0 === t ? 0 : t), s.updateActiveIndex(), s.updateSlidesClasses();
-      }
-    }, {
-      key: "emitContainerClasses",
-      value: function emitContainerClasses() {
-        var e = this;
-        if (!e.params._emitClasses || !e.el) return;
-        var t = e.el.className.split(" ").filter(function (t) {
-          return 0 === t.indexOf("swiper") || 0 === t.indexOf(e.params.containerModifierClass);
-        });
-        e.emit("_containerClasses", t.join(" "));
-      }
-    }, {
-      key: "getSlideClasses",
-      value: function getSlideClasses(e) {
-        var t = this;
-        return t.destroyed ? "" : e.className.split(" ").filter(function (e) {
-          return 0 === e.indexOf("swiper-slide") || 0 === e.indexOf(t.params.slideClass);
-        }).join(" ");
-      }
-    }, {
-      key: "emitSlidesClasses",
-      value: function emitSlidesClasses() {
-        var e = this;
-        if (!e.params._emitClasses || !e.el) return;
-        var t = [];
-        e.slides.forEach(function (s) {
-          var a = e.getSlideClasses(s);
-          t.push({
-            slideEl: s,
-            classNames: a
-          }), e.emit("_slideClass", s, a);
-        }), e.emit("_slideClasses", t);
-      }
-    }, {
-      key: "slidesPerViewDynamic",
-      value: function slidesPerViewDynamic(e, t) {
-        void 0 === e && (e = "current"), void 0 === t && (t = !1);
-        var s = this.params,
-          a = this.slides,
-          i = this.slidesGrid,
-          r = this.slidesSizesGrid,
-          n = this.size,
-          l = this.activeIndex;
-        var o = 1;
-        if ("number" == typeof s.slidesPerView) return s.slidesPerView;
-        if (s.centeredSlides) {
-          var _e37,
-            _t25 = a[l] ? Math.ceil(a[l].swiperSlideSize) : 0;
-          for (var _s13 = l + 1; _s13 < a.length; _s13 += 1) a[_s13] && !_e37 && (_t25 += Math.ceil(a[_s13].swiperSlideSize), o += 1, _t25 > n && (_e37 = !0));
-          for (var _s14 = l - 1; _s14 >= 0; _s14 -= 1) a[_s14] && !_e37 && (_t25 += a[_s14].swiperSlideSize, o += 1, _t25 > n && (_e37 = !0));
-        } else if ("current" === e) for (var _e38 = l + 1; _e38 < a.length; _e38 += 1) {
-          (t ? i[_e38] + r[_e38] - i[l] < n : i[_e38] - i[l] < n) && (o += 1);
-        } else for (var _e39 = l - 1; _e39 >= 0; _e39 -= 1) {
-          i[l] - i[_e39] < n && (o += 1);
-        }
-        return o;
-      }
-    }, {
-      key: "update",
-      value: function update() {
-        var e = this;
-        if (!e || e.destroyed) return;
-        var t = e.snapGrid,
-          s = e.params;
-        function a() {
-          var t = e.rtlTranslate ? -1 * e.translate : e.translate,
-            s = Math.min(Math.max(t, e.maxTranslate()), e.minTranslate());
-          e.setTranslate(s), e.updateActiveIndex(), e.updateSlidesClasses();
-        }
-        var i;
-        if (s.breakpoints && e.setBreakpoint(), _toConsumableArray(e.el.querySelectorAll('[loading="lazy"]')).forEach(function (t) {
-          t.complete && $(e, t);
-        }), e.updateSize(), e.updateSlides(), e.updateProgress(), e.updateSlidesClasses(), s.freeMode && s.freeMode.enabled && !s.cssMode) a(), s.autoHeight && e.updateAutoHeight();else {
-          if (("auto" === s.slidesPerView || s.slidesPerView > 1) && e.isEnd && !s.centeredSlides) {
-            var _t26 = e.virtual && s.virtual.enabled ? e.virtual.slides : e.slides;
-            i = e.slideTo(_t26.length - 1, 0, !1, !0);
-          } else i = e.slideTo(e.activeIndex, 0, !1, !0);
-          i || a();
-        }
-        s.watchOverflow && t !== e.snapGrid && e.checkOverflow(), e.emit("update");
-      }
-    }, {
-      key: "changeDirection",
-      value: function changeDirection(e, t) {
-        void 0 === t && (t = !0);
-        var s = this,
-          a = s.params.direction;
-        return e || (e = "horizontal" === a ? "vertical" : "horizontal"), e === a || "horizontal" !== e && "vertical" !== e || (s.el.classList.remove("".concat(s.params.containerModifierClass).concat(a)), s.el.classList.add("".concat(s.params.containerModifierClass).concat(e)), s.emitContainerClasses(), s.params.direction = e, s.slides.forEach(function (t) {
-          "vertical" === e ? t.style.width = "" : t.style.height = "";
-        }), s.emit("changeDirection"), t && s.update()), s;
-      }
-    }, {
-      key: "changeLanguageDirection",
-      value: function changeLanguageDirection(e) {
-        var t = this;
-        t.rtl && "rtl" === e || !t.rtl && "ltr" === e || (t.rtl = "rtl" === e, t.rtlTranslate = "horizontal" === t.params.direction && t.rtl, t.rtl ? (t.el.classList.add("".concat(t.params.containerModifierClass, "rtl")), t.el.dir = "rtl") : (t.el.classList.remove("".concat(t.params.containerModifierClass, "rtl")), t.el.dir = "ltr"), t.update());
-      }
-    }, {
-      key: "mount",
-      value: function mount(e) {
-        var t = this;
-        if (t.mounted) return !0;
-        var s = e || t.params.el;
-        if ("string" == typeof s && (s = document.querySelector(s)), !s) return !1;
-        s.swiper = t, s.parentNode && s.parentNode.host && s.parentNode.host.nodeName === t.params.swiperElementNodeName.toUpperCase() && (t.isElement = !0);
-        var a = function a() {
-          return ".".concat((t.params.wrapperClass || "").trim().split(" ").join("."));
-        };
-        var i = function () {
-          if (s && s.shadowRoot && s.shadowRoot.querySelector) {
-            return s.shadowRoot.querySelector(a());
-          }
-          return f(s, a())[0];
-        }();
-        return !i && t.params.createElements && (i = v("div", t.params.wrapperClass), s.append(i), f(s, ".".concat(t.params.slideClass)).forEach(function (e) {
-          i.append(e);
-        })), Object.assign(t, {
-          el: s,
-          wrapperEl: i,
-          slidesEl: t.isElement && !s.parentNode.host.slideSlots ? s.parentNode.host : i,
-          hostEl: t.isElement ? s.parentNode.host : s,
-          mounted: !0,
-          rtl: "rtl" === s.dir.toLowerCase() || "rtl" === b(s, "direction"),
-          rtlTranslate: "horizontal" === t.params.direction && ("rtl" === s.dir.toLowerCase() || "rtl" === b(s, "direction")),
-          wrongRTL: "-webkit-box" === b(i, "display")
-        }), !0;
-      }
-    }, {
-      key: "init",
-      value: function init(e) {
-        var t = this;
-        if (t.initialized) return t;
-        if (!1 === t.mount(e)) return t;
-        t.emit("beforeInit"), t.params.breakpoints && t.setBreakpoint(), t.addClasses(), t.updateSize(), t.updateSlides(), t.params.watchOverflow && t.checkOverflow(), t.params.grabCursor && t.enabled && t.setGrabCursor(), t.params.loop && t.virtual && t.params.virtual.enabled ? t.slideTo(t.params.initialSlide + t.virtual.slidesBefore, 0, t.params.runCallbacksOnInit, !1, !0) : t.slideTo(t.params.initialSlide, 0, t.params.runCallbacksOnInit, !1, !0), t.params.loop && t.loopCreate(), t.attachEvents();
-        var s = _toConsumableArray(t.el.querySelectorAll('[loading="lazy"]'));
-        return t.isElement && s.push.apply(s, _toConsumableArray(t.hostEl.querySelectorAll('[loading="lazy"]'))), s.forEach(function (e) {
-          e.complete ? $(t, e) : e.addEventListener("load", function (e) {
-            $(t, e.target);
-          });
-        }), O(t), t.initialized = !0, O(t), t.emit("init"), t.emit("afterInit"), t;
-      }
-    }, {
-      key: "destroy",
-      value: function destroy(e, t) {
-        void 0 === e && (e = !0), void 0 === t && (t = !0);
-        var s = this,
-          a = s.params,
-          i = s.el,
-          r = s.wrapperEl,
-          n = s.slides;
-        return void 0 === s.params || s.destroyed || (s.emit("beforeDestroy"), s.initialized = !1, s.detachEvents(), a.loop && s.loopDestroy(), t && (s.removeClasses(), i.removeAttribute("style"), r.removeAttribute("style"), n && n.length && n.forEach(function (e) {
-          e.classList.remove(a.slideVisibleClass, a.slideFullyVisibleClass, a.slideActiveClass, a.slideNextClass, a.slidePrevClass), e.removeAttribute("style"), e.removeAttribute("data-swiper-slide-index");
-        })), s.emit("destroy"), Object.keys(s.eventsListeners).forEach(function (e) {
-          s.off(e);
-        }), !1 !== e && (s.el.swiper = null, function (e) {
-          var t = e;
-          Object.keys(t).forEach(function (e) {
-            try {
-              t[e] = null;
-            } catch (e) {}
-            try {
-              delete t[e];
-            } catch (e) {}
-          });
-        }(s)), s.destroyed = !0), null;
-      }
-    }], [{
-      key: "extendDefaults",
-      value: function extendDefaults(e) {
-        p(ee, e);
-      }
-    }, {
-      key: "extendedDefaults",
-      get: function get() {
-        return ee;
-      }
-    }, {
-      key: "defaults",
-      get: function get() {
-        return Z;
-      }
-    }, {
-      key: "installModule",
-      value: function installModule(e) {
-        te.prototype.__modules__ || (te.prototype.__modules__ = []);
-        var t = te.prototype.__modules__;
-        "function" == typeof e && t.indexOf(e) < 0 && t.push(e);
-      }
-    }, {
-      key: "use",
-      value: function use(e) {
-        return Array.isArray(e) ? (e.forEach(function (e) {
-          return te.installModule(e);
-        }), te) : (te.installModule(e), te);
-      }
-    }]);
-    return te;
-  }();
-  function se(e, t, s, a) {
-    return e.params.createElements && Object.keys(a).forEach(function (i) {
-      if (!s[i] && !0 === s.auto) {
-        var _r7 = f(e.el, ".".concat(a[i]))[0];
-        _r7 || (_r7 = v("div", a[i]), _r7.className = a[i], e.el.append(_r7)), s[i] = _r7, t[i] = _r7;
-      }
-    }), s;
-  }
-  function ae(e) {
-    return void 0 === e && (e = ""), ".".concat(e.trim().replace(/([\.:!+\/])/g, "\\$1").replace(/ /g, "."));
-  }
-  function ie(e) {
-    var t = this,
-      s = t.params,
-      a = t.slidesEl;
-    s.loop && t.loopDestroy();
-    var i = function i(e) {
-      if ("string" == typeof e) {
-        var _t27 = document.createElement("div");
-        _t27.innerHTML = e, a.append(_t27.children[0]), _t27.innerHTML = "";
-      } else a.append(e);
-    };
-    if ("object" == _typeof(e) && "length" in e) for (var _t28 = 0; _t28 < e.length; _t28 += 1) e[_t28] && i(e[_t28]);else i(e);
-    t.recalcSlides(), s.loop && t.loopCreate(), s.observer && !t.isElement || t.update();
-  }
-  function re(e) {
-    var t = this,
-      s = t.params,
-      a = t.activeIndex,
-      i = t.slidesEl;
-    s.loop && t.loopDestroy();
-    var r = a + 1;
-    var n = function n(e) {
-      if ("string" == typeof e) {
-        var _t29 = document.createElement("div");
-        _t29.innerHTML = e, i.prepend(_t29.children[0]), _t29.innerHTML = "";
-      } else i.prepend(e);
-    };
-    if ("object" == _typeof(e) && "length" in e) {
-      for (var _t30 = 0; _t30 < e.length; _t30 += 1) e[_t30] && n(e[_t30]);
-      r = a + e.length;
-    } else n(e);
-    t.recalcSlides(), s.loop && t.loopCreate(), s.observer && !t.isElement || t.update(), t.slideTo(r, 0, !1);
-  }
-  function ne(e, t) {
-    var s = this,
-      a = s.params,
-      i = s.activeIndex,
-      r = s.slidesEl;
-    var n = i;
-    a.loop && (n -= s.loopedSlides, s.loopDestroy(), s.recalcSlides());
-    var l = s.slides.length;
-    if (e <= 0) return void s.prependSlide(t);
-    if (e >= l) return void s.appendSlide(t);
-    var o = n > e ? n + 1 : n;
-    var d = [];
-    for (var _t31 = l - 1; _t31 >= e; _t31 -= 1) {
-      var _e40 = s.slides[_t31];
-      _e40.remove(), d.unshift(_e40);
-    }
-    if ("object" == _typeof(t) && "length" in t) {
-      for (var _e41 = 0; _e41 < t.length; _e41 += 1) t[_e41] && r.append(t[_e41]);
-      o = n > e ? n + t.length : n;
-    } else r.append(t);
-    for (var _e42 = 0; _e42 < d.length; _e42 += 1) r.append(d[_e42]);
-    s.recalcSlides(), a.loop && s.loopCreate(), a.observer && !s.isElement || s.update(), a.loop ? s.slideTo(o + s.loopedSlides, 0, !1) : s.slideTo(o, 0, !1);
-  }
-  function le(e) {
-    var t = this,
-      s = t.params,
-      a = t.activeIndex;
-    var i = a;
-    s.loop && (i -= t.loopedSlides, t.loopDestroy());
-    var r,
-      n = i;
-    if ("object" == _typeof(e) && "length" in e) {
-      for (var _s15 = 0; _s15 < e.length; _s15 += 1) r = e[_s15], t.slides[r] && t.slides[r].remove(), r < n && (n -= 1);
-      n = Math.max(n, 0);
-    } else r = e, t.slides[r] && t.slides[r].remove(), r < n && (n -= 1), n = Math.max(n, 0);
-    t.recalcSlides(), s.loop && t.loopCreate(), s.observer && !t.isElement || t.update(), s.loop ? t.slideTo(n + t.loopedSlides, 0, !1) : t.slideTo(n, 0, !1);
-  }
-  function oe() {
-    var e = this,
-      t = [];
-    for (var _s16 = 0; _s16 < e.slides.length; _s16 += 1) t.push(_s16);
-    e.removeSlide(t);
-  }
-  function de(e) {
-    var t = e.effect,
-      s = e.swiper,
-      a = e.on,
-      i = e.setTranslate,
-      r = e.setTransition,
-      n = e.overwriteParams,
-      l = e.perspective,
-      o = e.recreateShadows,
-      d = e.getEffectParams;
-    var c;
-    a("beforeInit", function () {
-      if (s.params.effect !== t) return;
-      s.classNames.push("".concat(s.params.containerModifierClass).concat(t)), l && l() && s.classNames.push("".concat(s.params.containerModifierClass, "3d"));
-      var e = n ? n() : {};
-      Object.assign(s.params, e), Object.assign(s.originalParams, e);
-    }), a("setTranslate", function () {
-      s.params.effect === t && i();
-    }), a("setTransition", function (e, a) {
-      s.params.effect === t && r(a);
-    }), a("transitionEnd", function () {
-      if (s.params.effect === t && o) {
-        if (!d || !d().slideShadows) return;
-        s.slides.forEach(function (e) {
-          e.querySelectorAll(".swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left").forEach(function (e) {
-            return e.remove();
-          });
-        }), o();
-      }
-    }), a("virtualUpdate", function () {
-      s.params.effect === t && (s.slides.length || (c = !0), requestAnimationFrame(function () {
-        c && s.slides && s.slides.length && (i(), c = !1);
-      }));
-    });
-  }
-  function ce(e, t) {
-    var s = h(t);
-    return s !== t && (s.style.backfaceVisibility = "hidden", s.style["-webkit-backface-visibility"] = "hidden"), s;
-  }
-  function pe(e) {
-    var t = e.swiper,
-      s = e.duration,
-      a = e.transformElements,
-      i = e.allSlides;
-    var r = t.activeIndex;
-    if (t.params.virtualTranslate && 0 !== s) {
-      var _e43,
-        _s17 = !1;
-      _e43 = i ? a : a.filter(function (e) {
-        var s = e.classList.contains("swiper-slide-transform") ? function (e) {
-          if (!e.parentElement) return t.slides.filter(function (t) {
-            return t.shadowRoot && t.shadowRoot === e.parentNode;
-          })[0];
-          return e.parentElement;
-        }(e) : e;
-        return t.getSlideIndex(s) === r;
-      }), _e43.forEach(function (e) {
-        x(e, function () {
-          if (_s17) return;
-          if (!t || t.destroyed) return;
-          _s17 = !0, t.animating = !1;
-          var e = new window.CustomEvent("transitionend", {
-            bubbles: !0,
-            cancelable: !0
-          });
-          t.wrapperEl.dispatchEvent(e);
-        });
-      });
-    }
-  }
-  function ue(e, t, s) {
-    var a = "swiper-slide-shadow".concat(s ? "-".concat(s) : "").concat(e ? " swiper-slide-shadow-".concat(e) : ""),
-      i = h(t);
-    var r = i.querySelector(".".concat(a.split(" ").join(".")));
-    return r || (r = v("div", a.split(" ")), i.append(r)), r;
-  }
-  Object.keys(J).forEach(function (e) {
-    Object.keys(J[e]).forEach(function (t) {
-      te.prototype[t] = J[e][t];
-    });
-  }), te.use([function (e) {
-    var t = e.swiper,
-      s = e.on,
-      a = e.emit;
-    var i = r();
-    var n = null,
-      l = null;
-    var o = function o() {
-        t && !t.destroyed && t.initialized && (a("beforeResize"), a("resize"));
-      },
-      d = function d() {
-        t && !t.destroyed && t.initialized && a("orientationchange");
-      };
-    s("init", function () {
-      t.params.resizeObserver && void 0 !== i.ResizeObserver ? t && !t.destroyed && t.initialized && (n = new ResizeObserver(function (e) {
-        l = i.requestAnimationFrame(function () {
-          var s = t.width,
-            a = t.height;
-          var i = s,
-            r = a;
-          e.forEach(function (e) {
-            var s = e.contentBoxSize,
-              a = e.contentRect,
-              n = e.target;
-            n && n !== t.el || (i = a ? a.width : (s[0] || s).inlineSize, r = a ? a.height : (s[0] || s).blockSize);
-          }), i === s && r === a || o();
-        });
-      }), n.observe(t.el)) : (i.addEventListener("resize", o), i.addEventListener("orientationchange", d));
-    }), s("destroy", function () {
-      l && i.cancelAnimationFrame(l), n && n.unobserve && t.el && (n.unobserve(t.el), n = null), i.removeEventListener("resize", o), i.removeEventListener("orientationchange", d);
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on,
-      i = e.emit;
-    var n = [],
-      l = r(),
-      o = function o(e, s) {
-        void 0 === s && (s = {});
-        var a = new (l.MutationObserver || l.WebkitMutationObserver)(function (e) {
-          if (t.__preventObserver__) return;
-          if (1 === e.length) return void i("observerUpdate", e[0]);
-          var s = function s() {
-            i("observerUpdate", e[0]);
-          };
-          l.requestAnimationFrame ? l.requestAnimationFrame(s) : l.setTimeout(s, 0);
-        });
-        a.observe(e, {
-          attributes: void 0 === s.attributes || s.attributes,
-          childList: void 0 === s.childList || s.childList,
-          characterData: void 0 === s.characterData || s.characterData
-        }), n.push(a);
-      };
-    s({
-      observer: !1,
-      observeParents: !1,
-      observeSlideChildren: !1
-    }), a("init", function () {
-      if (t.params.observer) {
-        if (t.params.observeParents) {
-          var _e44 = E(t.hostEl);
-          for (var _t32 = 0; _t32 < _e44.length; _t32 += 1) o(_e44[_t32]);
-        }
-        o(t.hostEl, {
-          childList: t.params.observeSlideChildren
-        }), o(t.wrapperEl, {
-          attributes: !1
-        });
-      }
-    }), a("destroy", function () {
-      n.forEach(function (e) {
-        e.disconnect();
-      }), n.splice(0, n.length);
-    });
-  }]);
-  var me = [function (e) {
-    var t,
-      s = e.swiper,
-      i = e.extendParams,
-      r = e.on,
-      n = e.emit;
-    i({
-      virtual: {
-        enabled: !1,
-        slides: [],
-        cache: !0,
-        renderSlide: null,
-        renderExternal: null,
-        renderExternalUpdate: !0,
-        addSlidesBefore: 0,
-        addSlidesAfter: 0
-      }
-    });
-    var l = a();
-    s.virtual = {
-      cache: {},
-      from: void 0,
-      to: void 0,
-      slides: [],
-      offset: 0,
-      slidesGrid: []
-    };
-    var o = l.createElement("div");
-    function d(e, t) {
-      var a = s.params.virtual;
-      if (a.cache && s.virtual.cache[t]) return s.virtual.cache[t];
-      var i;
-      return a.renderSlide ? (i = a.renderSlide.call(s, e, t), "string" == typeof i && (o.innerHTML = i, i = o.children[0])) : i = s.isElement ? v("swiper-slide") : v("div", s.params.slideClass), i.setAttribute("data-swiper-slide-index", t), a.renderSlide || (i.innerHTML = e), a.cache && (s.virtual.cache[t] = i), i;
-    }
-    function c(e) {
-      var _s$params = s.params,
-        t = _s$params.slidesPerView,
-        a = _s$params.slidesPerGroup,
-        i = _s$params.centeredSlides,
-        r = _s$params.loop,
-        _s$params$virtual = s.params.virtual,
-        l = _s$params$virtual.addSlidesBefore,
-        o = _s$params$virtual.addSlidesAfter,
-        _s$virtual = s.virtual,
-        c = _s$virtual.from,
-        p = _s$virtual.to,
-        u = _s$virtual.slides,
-        m = _s$virtual.slidesGrid,
-        h = _s$virtual.offset;
-      s.params.cssMode || s.updateActiveIndex();
-      var g = s.activeIndex || 0;
-      var v, w, b;
-      v = s.rtlTranslate ? "right" : s.isHorizontal() ? "left" : "top", i ? (w = Math.floor(t / 2) + a + o, b = Math.floor(t / 2) + a + l) : (w = t + (a - 1) + o, b = (r ? t : a) + l);
-      var y = g - b,
-        E = g + w;
-      r || (y = Math.max(y, 0), E = Math.min(E, u.length - 1));
-      var x = (s.slidesGrid[y] || 0) - (s.slidesGrid[0] || 0);
-      function S() {
-        s.updateSlides(), s.updateProgress(), s.updateSlidesClasses(), n("virtualUpdate");
-      }
-      if (r && g >= b ? (y -= b, i || (x += s.slidesGrid[0])) : r && g < b && (y = -b, i && (x += s.slidesGrid[0])), Object.assign(s.virtual, {
-        from: y,
-        to: E,
-        offset: x,
-        slidesGrid: s.slidesGrid,
-        slidesBefore: b,
-        slidesAfter: w
-      }), c === y && p === E && !e) return s.slidesGrid !== m && x !== h && s.slides.forEach(function (e) {
-        e.style[v] = x - Math.abs(s.cssOverflowAdjustment()) + "px";
-      }), s.updateProgress(), void n("virtualUpdate");
-      if (s.params.virtual.renderExternal) return s.params.virtual.renderExternal.call(s, {
-        offset: x,
-        from: y,
-        to: E,
-        slides: function () {
-          var e = [];
-          for (var _t33 = y; _t33 <= E; _t33 += 1) e.push(u[_t33]);
-          return e;
-        }()
-      }), void (s.params.virtual.renderExternalUpdate ? S() : n("virtualUpdate"));
-      var T = [],
-        M = [],
-        C = function C(e) {
-          var t = e;
-          return e < 0 ? t = u.length + e : t >= u.length && (t -= u.length), t;
-        };
-      if (e) s.slides.filter(function (e) {
-        return e.matches(".".concat(s.params.slideClass, ", swiper-slide"));
-      }).forEach(function (e) {
-        e.remove();
-      });else for (var _e45 = c; _e45 <= p; _e45 += 1) if (_e45 < y || _e45 > E) {
-        var _t34 = C(_e45);
-        s.slides.filter(function (e) {
-          return e.matches(".".concat(s.params.slideClass, "[data-swiper-slide-index=\"").concat(_t34, "\"], swiper-slide[data-swiper-slide-index=\"").concat(_t34, "\"]"));
-        }).forEach(function (e) {
-          e.remove();
-        });
-      }
-      var P = r ? -u.length : 0,
-        L = r ? 2 * u.length : u.length;
-      for (var _t35 = P; _t35 < L; _t35 += 1) if (_t35 >= y && _t35 <= E) {
-        var _s18 = C(_t35);
-        void 0 === p || e ? M.push(_s18) : (_t35 > p && M.push(_s18), _t35 < c && T.push(_s18));
-      }
-      if (M.forEach(function (e) {
-        s.slidesEl.append(d(u[e], e));
-      }), r) for (var _e46 = T.length - 1; _e46 >= 0; _e46 -= 1) {
-        var _t36 = T[_e46];
-        s.slidesEl.prepend(d(u[_t36], _t36));
-      } else T.sort(function (e, t) {
-        return t - e;
-      }), T.forEach(function (e) {
-        s.slidesEl.prepend(d(u[e], e));
-      });
-      f(s.slidesEl, ".swiper-slide, swiper-slide").forEach(function (e) {
-        e.style[v] = x - Math.abs(s.cssOverflowAdjustment()) + "px";
-      }), S();
-    }
-    r("beforeInit", function () {
-      if (!s.params.virtual.enabled) return;
-      var e;
-      if (void 0 === s.passedParams.virtual.slides) {
-        var _t37 = _toConsumableArray(s.slidesEl.children).filter(function (e) {
-          return e.matches(".".concat(s.params.slideClass, ", swiper-slide"));
-        });
-        _t37 && _t37.length && (s.virtual.slides = _toConsumableArray(_t37), e = !0, _t37.forEach(function (e, t) {
-          e.setAttribute("data-swiper-slide-index", t), s.virtual.cache[t] = e, e.remove();
-        }));
-      }
-      e || (s.virtual.slides = s.params.virtual.slides), s.classNames.push("".concat(s.params.containerModifierClass, "virtual")), s.params.watchSlidesProgress = !0, s.originalParams.watchSlidesProgress = !0, c();
-    }), r("setTranslate", function () {
-      s.params.virtual.enabled && (s.params.cssMode && !s._immediateVirtual ? (clearTimeout(t), t = setTimeout(function () {
-        c();
-      }, 100)) : c());
-    }), r("init update resize", function () {
-      s.params.virtual.enabled && s.params.cssMode && u(s.wrapperEl, "--swiper-virtual-size", "".concat(s.virtualSize, "px"));
-    }), Object.assign(s.virtual, {
-      appendSlide: function appendSlide(e) {
-        if ("object" == _typeof(e) && "length" in e) for (var _t38 = 0; _t38 < e.length; _t38 += 1) e[_t38] && s.virtual.slides.push(e[_t38]);else s.virtual.slides.push(e);
-        c(!0);
-      },
-      prependSlide: function prependSlide(e) {
-        var t = s.activeIndex;
-        var a = t + 1,
-          i = 1;
-        if (Array.isArray(e)) {
-          for (var _t39 = 0; _t39 < e.length; _t39 += 1) e[_t39] && s.virtual.slides.unshift(e[_t39]);
-          a = t + e.length, i = e.length;
-        } else s.virtual.slides.unshift(e);
-        if (s.params.virtual.cache) {
-          var _e47 = s.virtual.cache,
-            _t40 = {};
-          Object.keys(_e47).forEach(function (s) {
-            var a = _e47[s],
-              r = a.getAttribute("data-swiper-slide-index");
-            r && a.setAttribute("data-swiper-slide-index", parseInt(r, 10) + i), _t40[parseInt(s, 10) + i] = a;
-          }), s.virtual.cache = _t40;
-        }
-        c(!0), s.slideTo(a, 0);
-      },
-      removeSlide: function removeSlide(e) {
-        if (null == e) return;
-        var t = s.activeIndex;
-        if (Array.isArray(e)) for (var _a21 = e.length - 1; _a21 >= 0; _a21 -= 1) s.params.virtual.cache && (delete s.virtual.cache[e[_a21]], Object.keys(s.virtual.cache).forEach(function (t) {
-          t > e && (s.virtual.cache[t - 1] = s.virtual.cache[t], s.virtual.cache[t - 1].setAttribute("data-swiper-slide-index", t - 1), delete s.virtual.cache[t]);
-        })), s.virtual.slides.splice(e[_a21], 1), e[_a21] < t && (t -= 1), t = Math.max(t, 0);else s.params.virtual.cache && (delete s.virtual.cache[e], Object.keys(s.virtual.cache).forEach(function (t) {
-          t > e && (s.virtual.cache[t - 1] = s.virtual.cache[t], s.virtual.cache[t - 1].setAttribute("data-swiper-slide-index", t - 1), delete s.virtual.cache[t]);
-        })), s.virtual.slides.splice(e, 1), e < t && (t -= 1), t = Math.max(t, 0);
-        c(!0), s.slideTo(t, 0);
-      },
-      removeAllSlides: function removeAllSlides() {
-        s.virtual.slides = [], s.params.virtual.cache && (s.virtual.cache = {}), c(!0), s.slideTo(0, 0);
-      },
-      update: c
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      i = e.on,
-      n = e.emit;
-    var l = a(),
-      o = r();
-    function d(e) {
-      if (!t.enabled) return;
-      var s = t.rtlTranslate;
-      var a = e;
-      a.originalEvent && (a = a.originalEvent);
-      var i = a.keyCode || a.charCode,
-        r = t.params.keyboard.pageUpDown,
-        d = r && 33 === i,
-        c = r && 34 === i,
-        p = 37 === i,
-        u = 39 === i,
-        m = 38 === i,
-        h = 40 === i;
-      if (!t.allowSlideNext && (t.isHorizontal() && u || t.isVertical() && h || c)) return !1;
-      if (!t.allowSlidePrev && (t.isHorizontal() && p || t.isVertical() && m || d)) return !1;
-      if (!(a.shiftKey || a.altKey || a.ctrlKey || a.metaKey || l.activeElement && l.activeElement.nodeName && ("input" === l.activeElement.nodeName.toLowerCase() || "textarea" === l.activeElement.nodeName.toLowerCase()))) {
-        if (t.params.keyboard.onlyInViewport && (d || c || p || u || m || h)) {
-          var _e48 = !1;
-          if (E(t.el, ".".concat(t.params.slideClass, ", swiper-slide")).length > 0 && 0 === E(t.el, ".".concat(t.params.slideActiveClass)).length) return;
-          var _a22 = t.el,
-            _i10 = _a22.clientWidth,
-            _r8 = _a22.clientHeight,
-            _n5 = o.innerWidth,
-            _l5 = o.innerHeight,
-            _d2 = w(_a22);
-          s && (_d2.left -= _a22.scrollLeft);
-          var _c2 = [[_d2.left, _d2.top], [_d2.left + _i10, _d2.top], [_d2.left, _d2.top + _r8], [_d2.left + _i10, _d2.top + _r8]];
-          for (var _t41 = 0; _t41 < _c2.length; _t41 += 1) {
-            var _s19 = _c2[_t41];
-            if (_s19[0] >= 0 && _s19[0] <= _n5 && _s19[1] >= 0 && _s19[1] <= _l5) {
-              if (0 === _s19[0] && 0 === _s19[1]) continue;
-              _e48 = !0;
+        const slideIndexLastInView = activeIndex + slidesPerView - 1;
+        if (swiper.params.rewind || swiper.params.loop) {
+            for (let i = activeIndex - amount; i <= slideIndexLastInView + amount; i += 1) {
+                const realIndex = ((i % len) + len) % len;
+                if (realIndex < activeIndex || realIndex > slideIndexLastInView)
+                    unlazy(swiper, realIndex);
             }
-          }
-          if (!_e48) return;
         }
-        t.isHorizontal() ? ((d || c || p || u) && (a.preventDefault ? a.preventDefault() : a.returnValue = !1), ((c || u) && !s || (d || p) && s) && t.slideNext(), ((d || p) && !s || (c || u) && s) && t.slidePrev()) : ((d || c || m || h) && (a.preventDefault ? a.preventDefault() : a.returnValue = !1), (c || h) && t.slideNext(), (d || m) && t.slidePrev()), n("keyPress", i);
-      }
-    }
-    function c() {
-      t.keyboard.enabled || (l.addEventListener("keydown", d), t.keyboard.enabled = !0);
-    }
-    function p() {
-      t.keyboard.enabled && (l.removeEventListener("keydown", d), t.keyboard.enabled = !1);
-    }
-    t.keyboard = {
-      enabled: !1
-    }, s({
-      keyboard: {
-        enabled: !1,
-        onlyInViewport: !0,
-        pageUpDown: !0
-      }
-    }), i("init", function () {
-      t.params.keyboard.enabled && c();
-    }), i("destroy", function () {
-      t.keyboard.enabled && p();
-    }), Object.assign(t.keyboard, {
-      enable: c,
-      disable: p
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on,
-      i = e.emit;
-    var n = r();
-    var d;
-    s({
-      mousewheel: {
-        enabled: !1,
-        releaseOnEdges: !1,
-        invert: !1,
-        forceToAxis: !1,
-        sensitivity: 1,
-        eventsTarget: "container",
-        thresholdDelta: null,
-        thresholdTime: null,
-        noMousewheelClass: "swiper-no-mousewheel"
-      }
-    }), t.mousewheel = {
-      enabled: !1
-    };
-    var c,
-      p = o();
-    var u = [];
-    function m() {
-      t.enabled && (t.mouseEntered = !0);
-    }
-    function h() {
-      t.enabled && (t.mouseEntered = !1);
-    }
-    function f(e) {
-      return !(t.params.mousewheel.thresholdDelta && e.delta < t.params.mousewheel.thresholdDelta) && !(t.params.mousewheel.thresholdTime && o() - p < t.params.mousewheel.thresholdTime) && (e.delta >= 6 && o() - p < 60 || (e.direction < 0 ? t.isEnd && !t.params.loop || t.animating || (t.slideNext(), i("scroll", e.raw)) : t.isBeginning && !t.params.loop || t.animating || (t.slidePrev(), i("scroll", e.raw)), p = new n.Date().getTime(), !1));
-    }
-    function g(e) {
-      var s = e,
-        a = !0;
-      if (!t.enabled) return;
-      if (e.target.closest(".".concat(t.params.mousewheel.noMousewheelClass))) return;
-      var r = t.params.mousewheel;
-      t.params.cssMode && s.preventDefault();
-      var n = t.el;
-      "container" !== t.params.mousewheel.eventsTarget && (n = document.querySelector(t.params.mousewheel.eventsTarget));
-      var p = n && n.contains(s.target);
-      if (!t.mouseEntered && !p && !r.releaseOnEdges) return !0;
-      s.originalEvent && (s = s.originalEvent);
-      var m = 0;
-      var h = t.rtlTranslate ? -1 : 1,
-        g = function (e) {
-          var t = 0,
-            s = 0,
-            a = 0,
-            i = 0;
-          return "detail" in e && (s = e.detail), "wheelDelta" in e && (s = -e.wheelDelta / 120), "wheelDeltaY" in e && (s = -e.wheelDeltaY / 120), "wheelDeltaX" in e && (t = -e.wheelDeltaX / 120), "axis" in e && e.axis === e.HORIZONTAL_AXIS && (t = s, s = 0), a = 10 * t, i = 10 * s, "deltaY" in e && (i = e.deltaY), "deltaX" in e && (a = e.deltaX), e.shiftKey && !a && (a = i, i = 0), (a || i) && e.deltaMode && (1 === e.deltaMode ? (a *= 40, i *= 40) : (a *= 800, i *= 800)), a && !t && (t = a < 1 ? -1 : 1), i && !s && (s = i < 1 ? -1 : 1), {
-            spinX: t,
-            spinY: s,
-            pixelX: a,
-            pixelY: i
-          };
-        }(s);
-      if (r.forceToAxis) {
-        if (t.isHorizontal()) {
-          if (!(Math.abs(g.pixelX) > Math.abs(g.pixelY))) return !0;
-          m = -g.pixelX * h;
-        } else {
-          if (!(Math.abs(g.pixelY) > Math.abs(g.pixelX))) return !0;
-          m = -g.pixelY;
-        }
-      } else m = Math.abs(g.pixelX) > Math.abs(g.pixelY) ? -g.pixelX * h : -g.pixelY;
-      if (0 === m) return !0;
-      r.invert && (m = -m);
-      var v = t.getTranslate() + m * r.sensitivity;
-      if (v >= t.minTranslate() && (v = t.minTranslate()), v <= t.maxTranslate() && (v = t.maxTranslate()), a = !!t.params.loop || !(v === t.minTranslate() || v === t.maxTranslate()), a && t.params.nested && s.stopPropagation(), t.params.freeMode && t.params.freeMode.enabled) {
-        var _e49 = {
-            time: o(),
-            delta: Math.abs(m),
-            direction: Math.sign(m)
-          },
-          _a23 = c && _e49.time < c.time + 500 && _e49.delta <= c.delta && _e49.direction === c.direction;
-        if (!_a23) {
-          c = void 0;
-          var _n6 = t.getTranslate() + m * r.sensitivity;
-          var _o4 = t.isBeginning,
-            _p2 = t.isEnd;
-          if (_n6 >= t.minTranslate() && (_n6 = t.minTranslate()), _n6 <= t.maxTranslate() && (_n6 = t.maxTranslate()), t.setTransition(0), t.setTranslate(_n6), t.updateProgress(), t.updateActiveIndex(), t.updateSlidesClasses(), (!_o4 && t.isBeginning || !_p2 && t.isEnd) && t.updateSlidesClasses(), t.params.loop && t.loopFix({
-            direction: _e49.direction < 0 ? "next" : "prev",
-            byMousewheel: !0
-          }), t.params.freeMode.sticky) {
-            clearTimeout(d), d = void 0, u.length >= 15 && u.shift();
-            var _s20 = u.length ? u[u.length - 1] : void 0,
-              _a24 = u[0];
-            if (u.push(_e49), _s20 && (_e49.delta > _s20.delta || _e49.direction !== _s20.direction)) u.splice(0);else if (u.length >= 15 && _e49.time - _a24.time < 500 && _a24.delta - _e49.delta >= 1 && _e49.delta <= 6) {
-              var _s21 = m > 0 ? .8 : .2;
-              c = _e49, u.splice(0), d = l(function () {
-                t.slideToClosest(t.params.speed, !0, void 0, _s21);
-              }, 0);
-            }
-            d || (d = l(function () {
-              c = _e49, u.splice(0), t.slideToClosest(t.params.speed, !0, void 0, .5);
-            }, 500));
-          }
-          if (_a23 || i("scroll", s), t.params.autoplay && t.params.autoplayDisableOnInteraction && t.autoplay.stop(), r.releaseOnEdges && (_n6 === t.minTranslate() || _n6 === t.maxTranslate())) return !0;
-        }
-      } else {
-        var _s22 = {
-          time: o(),
-          delta: Math.abs(m),
-          direction: Math.sign(m),
-          raw: e
-        };
-        u.length >= 2 && u.shift();
-        var _a25 = u.length ? u[u.length - 1] : void 0;
-        if (u.push(_s22), _a25 ? (_s22.direction !== _a25.direction || _s22.delta > _a25.delta || _s22.time > _a25.time + 150) && f(_s22) : f(_s22), function (e) {
-          var s = t.params.mousewheel;
-          if (e.direction < 0) {
-            if (t.isEnd && !t.params.loop && s.releaseOnEdges) return !0;
-          } else if (t.isBeginning && !t.params.loop && s.releaseOnEdges) return !0;
-          return !1;
-        }(_s22)) return !0;
-      }
-      return s.preventDefault ? s.preventDefault() : s.returnValue = !1, !1;
-    }
-    function v(e) {
-      var s = t.el;
-      "container" !== t.params.mousewheel.eventsTarget && (s = document.querySelector(t.params.mousewheel.eventsTarget)), s[e]("mouseenter", m), s[e]("mouseleave", h), s[e]("wheel", g);
-    }
-    function w() {
-      return t.params.cssMode ? (t.wrapperEl.removeEventListener("wheel", g), !0) : !t.mousewheel.enabled && (v("addEventListener"), t.mousewheel.enabled = !0, !0);
-    }
-    function b() {
-      return t.params.cssMode ? (t.wrapperEl.addEventListener(event, g), !0) : !!t.mousewheel.enabled && (v("removeEventListener"), t.mousewheel.enabled = !1, !0);
-    }
-    a("init", function () {
-      !t.params.mousewheel.enabled && t.params.cssMode && b(), t.params.mousewheel.enabled && w();
-    }), a("destroy", function () {
-      t.params.cssMode && w(), t.mousewheel.enabled && b();
-    }), Object.assign(t.mousewheel, {
-      enable: w,
-      disable: b
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on,
-      i = e.emit;
-    function r(e) {
-      var s;
-      return e && "string" == typeof e && t.isElement && (s = t.el.querySelector(e), s) ? s : (e && ("string" == typeof e && (s = _toConsumableArray(document.querySelectorAll(e))), t.params.uniqueNavElements && "string" == typeof e && s.length > 1 && 1 === t.el.querySelectorAll(e).length && (s = t.el.querySelector(e))), e && !s ? e : s);
-    }
-    function n(e, s) {
-      var a = t.params.navigation;
-      (e = T(e)).forEach(function (e) {
-        var _e$classList2;
-        e && ((_e$classList2 = e.classList)[s ? "add" : "remove"].apply(_e$classList2, _toConsumableArray(a.disabledClass.split(" "))), "BUTTON" === e.tagName && (e.disabled = s), t.params.watchOverflow && t.enabled && e.classList[t.isLocked ? "add" : "remove"](a.lockClass));
-      });
-    }
-    function l() {
-      var _t$navigation = t.navigation,
-        e = _t$navigation.nextEl,
-        s = _t$navigation.prevEl;
-      if (t.params.loop) return n(s, !1), void n(e, !1);
-      n(s, t.isBeginning && !t.params.rewind), n(e, t.isEnd && !t.params.rewind);
-    }
-    function o(e) {
-      e.preventDefault(), (!t.isBeginning || t.params.loop || t.params.rewind) && (t.slidePrev(), i("navigationPrev"));
-    }
-    function d(e) {
-      e.preventDefault(), (!t.isEnd || t.params.loop || t.params.rewind) && (t.slideNext(), i("navigationNext"));
-    }
-    function c() {
-      var e = t.params.navigation;
-      if (t.params.navigation = se(t, t.originalParams.navigation, t.params.navigation, {
-        nextEl: "swiper-button-next",
-        prevEl: "swiper-button-prev"
-      }), !e.nextEl && !e.prevEl) return;
-      var s = r(e.nextEl),
-        a = r(e.prevEl);
-      Object.assign(t.navigation, {
-        nextEl: s,
-        prevEl: a
-      }), s = T(s), a = T(a);
-      var i = function i(s, a) {
-        var _s$classList2;
-        s && s.addEventListener("click", "next" === a ? d : o), !t.enabled && s && (_s$classList2 = s.classList).add.apply(_s$classList2, _toConsumableArray(e.lockClass.split(" ")));
-      };
-      s.forEach(function (e) {
-        return i(e, "next");
-      }), a.forEach(function (e) {
-        return i(e, "prev");
-      });
-    }
-    function p() {
-      var _t$navigation2 = t.navigation,
-        e = _t$navigation2.nextEl,
-        s = _t$navigation2.prevEl;
-      e = T(e), s = T(s);
-      var a = function a(e, s) {
-        var _e$classList3;
-        e.removeEventListener("click", "next" === s ? d : o), (_e$classList3 = e.classList).remove.apply(_e$classList3, _toConsumableArray(t.params.navigation.disabledClass.split(" ")));
-      };
-      e.forEach(function (e) {
-        return a(e, "next");
-      }), s.forEach(function (e) {
-        return a(e, "prev");
-      });
-    }
-    s({
-      navigation: {
-        nextEl: null,
-        prevEl: null,
-        hideOnClick: !1,
-        disabledClass: "swiper-button-disabled",
-        hiddenClass: "swiper-button-hidden",
-        lockClass: "swiper-button-lock",
-        navigationDisabledClass: "swiper-navigation-disabled"
-      }
-    }), t.navigation = {
-      nextEl: null,
-      prevEl: null
-    }, a("init", function () {
-      !1 === t.params.navigation.enabled ? u() : (c(), l());
-    }), a("toEdge fromEdge lock unlock", function () {
-      l();
-    }), a("destroy", function () {
-      p();
-    }), a("enable disable", function () {
-      var _t$navigation3 = t.navigation,
-        e = _t$navigation3.nextEl,
-        s = _t$navigation3.prevEl;
-      e = T(e), s = T(s), t.enabled ? l() : [].concat(_toConsumableArray(e), _toConsumableArray(s)).filter(function (e) {
-        return !!e;
-      }).forEach(function (e) {
-        return e.classList.add(t.params.navigation.lockClass);
-      });
-    }), a("click", function (e, s) {
-      var _t$navigation4 = t.navigation,
-        a = _t$navigation4.nextEl,
-        r = _t$navigation4.prevEl;
-      a = T(a), r = T(r);
-      var n = s.target;
-      if (t.params.navigation.hideOnClick && !r.includes(n) && !a.includes(n)) {
-        if (t.pagination && t.params.pagination && t.params.pagination.clickable && (t.pagination.el === n || t.pagination.el.contains(n))) return;
-        var _e50;
-        a.length ? _e50 = a[0].classList.contains(t.params.navigation.hiddenClass) : r.length && (_e50 = r[0].classList.contains(t.params.navigation.hiddenClass)), i(!0 === _e50 ? "navigationShow" : "navigationHide"), [].concat(_toConsumableArray(a), _toConsumableArray(r)).filter(function (e) {
-          return !!e;
-        }).forEach(function (e) {
-          return e.classList.toggle(t.params.navigation.hiddenClass);
-        });
-      }
-    });
-    var u = function u() {
-      var _t$el$classList;
-      (_t$el$classList = t.el.classList).add.apply(_t$el$classList, _toConsumableArray(t.params.navigation.navigationDisabledClass.split(" "))), p();
-    };
-    Object.assign(t.navigation, {
-      enable: function enable() {
-        var _t$el$classList2;
-        (_t$el$classList2 = t.el.classList).remove.apply(_t$el$classList2, _toConsumableArray(t.params.navigation.navigationDisabledClass.split(" "))), c(), l();
-      },
-      disable: u,
-      update: l,
-      init: c,
-      destroy: p
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on,
-      i = e.emit;
-    var r = "swiper-pagination";
-    var n;
-    s({
-      pagination: {
-        el: null,
-        bulletElement: "span",
-        clickable: !1,
-        hideOnClick: !1,
-        renderBullet: null,
-        renderProgressbar: null,
-        renderFraction: null,
-        renderCustom: null,
-        progressbarOpposite: !1,
-        type: "bullets",
-        dynamicBullets: !1,
-        dynamicMainBullets: 1,
-        formatFractionCurrent: function formatFractionCurrent(e) {
-          return e;
-        },
-        formatFractionTotal: function formatFractionTotal(e) {
-          return e;
-        },
-        bulletClass: "".concat(r, "-bullet"),
-        bulletActiveClass: "".concat(r, "-bullet-active"),
-        modifierClass: "".concat(r, "-"),
-        currentClass: "".concat(r, "-current"),
-        totalClass: "".concat(r, "-total"),
-        hiddenClass: "".concat(r, "-hidden"),
-        progressbarFillClass: "".concat(r, "-progressbar-fill"),
-        progressbarOppositeClass: "".concat(r, "-progressbar-opposite"),
-        clickableClass: "".concat(r, "-clickable"),
-        lockClass: "".concat(r, "-lock"),
-        horizontalClass: "".concat(r, "-horizontal"),
-        verticalClass: "".concat(r, "-vertical"),
-        paginationDisabledClass: "".concat(r, "-disabled")
-      }
-    }), t.pagination = {
-      el: null,
-      bullets: []
-    };
-    var l = 0;
-    function o() {
-      return !t.params.pagination.el || !t.pagination.el || Array.isArray(t.pagination.el) && 0 === t.pagination.el.length;
-    }
-    function d(e, s) {
-      var a = t.params.pagination.bulletActiveClass;
-      e && (e = e[("prev" === s ? "previous" : "next") + "ElementSibling"]) && (e.classList.add("".concat(a, "-").concat(s)), (e = e[("prev" === s ? "previous" : "next") + "ElementSibling"]) && e.classList.add("".concat(a, "-").concat(s, "-").concat(s)));
-    }
-    function c(e) {
-      var s = e.target.closest(ae(t.params.pagination.bulletClass));
-      if (!s) return;
-      e.preventDefault();
-      var a = y(s) * t.params.slidesPerGroup;
-      if (t.params.loop) {
-        if (t.realIndex === a) return;
-        t.slideToLoop(a);
-      } else t.slideTo(a);
-    }
-    function p() {
-      var e = t.rtl,
-        s = t.params.pagination;
-      if (o()) return;
-      var a,
-        r,
-        c = t.pagination.el;
-      c = T(c);
-      var p = t.virtual && t.params.virtual.enabled ? t.virtual.slides.length : t.slides.length,
-        u = t.params.loop ? Math.ceil(p / t.params.slidesPerGroup) : t.snapGrid.length;
-      if (t.params.loop ? (r = t.previousRealIndex || 0, a = t.params.slidesPerGroup > 1 ? Math.floor(t.realIndex / t.params.slidesPerGroup) : t.realIndex) : void 0 !== t.snapIndex ? (a = t.snapIndex, r = t.previousSnapIndex) : (r = t.previousIndex || 0, a = t.activeIndex || 0), "bullets" === s.type && t.pagination.bullets && t.pagination.bullets.length > 0) {
-        var _i11 = t.pagination.bullets;
-        var _o5, _p3, _u2;
-        if (s.dynamicBullets && (n = S(_i11[0], t.isHorizontal() ? "width" : "height", !0), c.forEach(function (e) {
-          e.style[t.isHorizontal() ? "width" : "height"] = n * (s.dynamicMainBullets + 4) + "px";
-        }), s.dynamicMainBullets > 1 && void 0 !== r && (l += a - (r || 0), l > s.dynamicMainBullets - 1 ? l = s.dynamicMainBullets - 1 : l < 0 && (l = 0)), _o5 = Math.max(a - l, 0), _p3 = _o5 + (Math.min(_i11.length, s.dynamicMainBullets) - 1), _u2 = (_p3 + _o5) / 2), _i11.forEach(function (e) {
-          var _e$classList4;
-          var t = _toConsumableArray(["", "-next", "-next-next", "-prev", "-prev-prev", "-main"].map(function (e) {
-            return "".concat(s.bulletActiveClass).concat(e);
-          })).map(function (e) {
-            return "string" == typeof e && e.includes(" ") ? e.split(" ") : e;
-          }).flat();
-          (_e$classList4 = e.classList).remove.apply(_e$classList4, _toConsumableArray(t));
-        }), c.length > 1) _i11.forEach(function (e) {
-          var _e$classList5, _e$classList6;
-          var i = y(e);
-          i === a ? (_e$classList5 = e.classList).add.apply(_e$classList5, _toConsumableArray(s.bulletActiveClass.split(" "))) : t.isElement && e.setAttribute("part", "bullet"), s.dynamicBullets && (i >= _o5 && i <= _p3 && (_e$classList6 = e.classList).add.apply(_e$classList6, _toConsumableArray("".concat(s.bulletActiveClass, "-main").split(" "))), i === _o5 && d(e, "prev"), i === _p3 && d(e, "next"));
-        });else {
-          var _e51$classList;
-          var _e51 = _i11[a];
-          if (_e51 && (_e51$classList = _e51.classList).add.apply(_e51$classList, _toConsumableArray(s.bulletActiveClass.split(" "))), t.isElement && _i11.forEach(function (e, t) {
-            e.setAttribute("part", t === a ? "bullet-active" : "bullet");
-          }), s.dynamicBullets) {
-            var _e52 = _i11[_o5],
-              _t42 = _i11[_p3];
-            for (var _e53 = _o5; _e53 <= _p3; _e53 += 1) {
-              var _i11$_e53$classList;
-              _i11[_e53] && (_i11$_e53$classList = _i11[_e53].classList).add.apply(_i11$_e53$classList, _toConsumableArray("".concat(s.bulletActiveClass, "-main").split(" ")));
-            }
-            d(_e52, "prev"), d(_t42, "next");
-          }
-        }
-        if (s.dynamicBullets) {
-          var _a26 = Math.min(_i11.length, s.dynamicMainBullets + 4),
-            _r9 = (n * _a26 - n) / 2 - _u2 * n,
-            _l6 = e ? "right" : "left";
-          _i11.forEach(function (e) {
-            e.style[t.isHorizontal() ? _l6 : "top"] = "".concat(_r9, "px");
-          });
-        }
-      }
-      c.forEach(function (e, r) {
-        if ("fraction" === s.type && (e.querySelectorAll(ae(s.currentClass)).forEach(function (e) {
-          e.textContent = s.formatFractionCurrent(a + 1);
-        }), e.querySelectorAll(ae(s.totalClass)).forEach(function (e) {
-          e.textContent = s.formatFractionTotal(u);
-        })), "progressbar" === s.type) {
-          var _i12;
-          _i12 = s.progressbarOpposite ? t.isHorizontal() ? "vertical" : "horizontal" : t.isHorizontal() ? "horizontal" : "vertical";
-          var _r10 = (a + 1) / u;
-          var _n7 = 1,
-            _l7 = 1;
-          "horizontal" === _i12 ? _n7 = _r10 : _l7 = _r10, e.querySelectorAll(ae(s.progressbarFillClass)).forEach(function (e) {
-            e.style.transform = "translate3d(0,0,0) scaleX(".concat(_n7, ") scaleY(").concat(_l7, ")"), e.style.transitionDuration = "".concat(t.params.speed, "ms");
-          });
-        }
-        "custom" === s.type && s.renderCustom ? (e.innerHTML = s.renderCustom(t, a + 1, u), 0 === r && i("paginationRender", e)) : (0 === r && i("paginationRender", e), i("paginationUpdate", e)), t.params.watchOverflow && t.enabled && e.classList[t.isLocked ? "add" : "remove"](s.lockClass);
-      });
-    }
-    function u() {
-      var e = t.params.pagination;
-      if (o()) return;
-      var s = t.virtual && t.params.virtual.enabled ? t.virtual.slides.length : t.grid && t.params.grid.rows > 1 ? t.slides.length / Math.ceil(t.params.grid.rows) : t.slides.length;
-      var a = t.pagination.el;
-      a = T(a);
-      var r = "";
-      if ("bullets" === e.type) {
-        var _a27 = t.params.loop ? Math.ceil(s / t.params.slidesPerGroup) : t.snapGrid.length;
-        t.params.freeMode && t.params.freeMode.enabled && _a27 > s && (_a27 = s);
-        for (var _s23 = 0; _s23 < _a27; _s23 += 1) e.renderBullet ? r += e.renderBullet.call(t, _s23, e.bulletClass) : r += "<".concat(e.bulletElement, " ").concat(t.isElement ? 'part="bullet"' : "", " class=\"").concat(e.bulletClass, "\"></").concat(e.bulletElement, ">");
-      }
-      "fraction" === e.type && (r = e.renderFraction ? e.renderFraction.call(t, e.currentClass, e.totalClass) : "<span class=\"".concat(e.currentClass, "\"></span> / <span class=\"").concat(e.totalClass, "\"></span>")), "progressbar" === e.type && (r = e.renderProgressbar ? e.renderProgressbar.call(t, e.progressbarFillClass) : "<span class=\"".concat(e.progressbarFillClass, "\"></span>")), t.pagination.bullets = [], a.forEach(function (s) {
-        var _t$pagination$bullets;
-        "custom" !== e.type && (s.innerHTML = r || ""), "bullets" === e.type && (_t$pagination$bullets = t.pagination.bullets).push.apply(_t$pagination$bullets, _toConsumableArray(s.querySelectorAll(ae(e.bulletClass))));
-      }), "custom" !== e.type && i("paginationRender", a[0]);
-    }
-    function m() {
-      t.params.pagination = se(t, t.originalParams.pagination, t.params.pagination, {
-        el: "swiper-pagination"
-      });
-      var e = t.params.pagination;
-      if (!e.el) return;
-      var s;
-      "string" == typeof e.el && t.isElement && (s = t.el.querySelector(e.el)), s || "string" != typeof e.el || (s = _toConsumableArray(document.querySelectorAll(e.el))), s || (s = e.el), s && 0 !== s.length && (t.params.uniqueNavElements && "string" == typeof e.el && Array.isArray(s) && s.length > 1 && (s = _toConsumableArray(t.el.querySelectorAll(e.el)), s.length > 1 && (s = s.filter(function (e) {
-        return E(e, ".swiper")[0] === t.el;
-      })[0])), Array.isArray(s) && 1 === s.length && (s = s[0]), Object.assign(t.pagination, {
-        el: s
-      }), s = T(s), s.forEach(function (s) {
-        var _s$classList3;
-        "bullets" === e.type && e.clickable && (_s$classList3 = s.classList).add.apply(_s$classList3, _toConsumableArray((e.clickableClass || "").split(" "))), s.classList.add(e.modifierClass + e.type), s.classList.add(t.isHorizontal() ? e.horizontalClass : e.verticalClass), "bullets" === e.type && e.dynamicBullets && (s.classList.add("".concat(e.modifierClass).concat(e.type, "-dynamic")), l = 0, e.dynamicMainBullets < 1 && (e.dynamicMainBullets = 1)), "progressbar" === e.type && e.progressbarOpposite && s.classList.add(e.progressbarOppositeClass), e.clickable && s.addEventListener("click", c), t.enabled || s.classList.add(e.lockClass);
-      }));
-    }
-    function h() {
-      var e = t.params.pagination;
-      if (o()) return;
-      var s = t.pagination.el;
-      s && (s = T(s), s.forEach(function (s) {
-        var _s$classList4;
-        s.classList.remove(e.hiddenClass), s.classList.remove(e.modifierClass + e.type), s.classList.remove(t.isHorizontal() ? e.horizontalClass : e.verticalClass), e.clickable && ((_s$classList4 = s.classList).remove.apply(_s$classList4, _toConsumableArray((e.clickableClass || "").split(" "))), s.removeEventListener("click", c));
-      })), t.pagination.bullets && t.pagination.bullets.forEach(function (t) {
-        var _t$classList;
-        return (_t$classList = t.classList).remove.apply(_t$classList, _toConsumableArray(e.bulletActiveClass.split(" ")));
-      });
-    }
-    a("changeDirection", function () {
-      if (!t.pagination || !t.pagination.el) return;
-      var e = t.params.pagination;
-      var s = t.pagination.el;
-      s = T(s), s.forEach(function (s) {
-        s.classList.remove(e.horizontalClass, e.verticalClass), s.classList.add(t.isHorizontal() ? e.horizontalClass : e.verticalClass);
-      });
-    }), a("init", function () {
-      !1 === t.params.pagination.enabled ? f() : (m(), u(), p());
-    }), a("activeIndexChange", function () {
-      void 0 === t.snapIndex && p();
-    }), a("snapIndexChange", function () {
-      p();
-    }), a("snapGridLengthChange", function () {
-      u(), p();
-    }), a("destroy", function () {
-      h();
-    }), a("enable disable", function () {
-      var e = t.pagination.el;
-      e && (e = T(e), e.forEach(function (e) {
-        return e.classList[t.enabled ? "remove" : "add"](t.params.pagination.lockClass);
-      }));
-    }), a("lock unlock", function () {
-      p();
-    }), a("click", function (e, s) {
-      var a = s.target,
-        r = T(t.pagination.el);
-      if (t.params.pagination.el && t.params.pagination.hideOnClick && r && r.length > 0 && !a.classList.contains(t.params.pagination.bulletClass)) {
-        if (t.navigation && (t.navigation.nextEl && a === t.navigation.nextEl || t.navigation.prevEl && a === t.navigation.prevEl)) return;
-        var _e54 = r[0].classList.contains(t.params.pagination.hiddenClass);
-        i(!0 === _e54 ? "paginationShow" : "paginationHide"), r.forEach(function (e) {
-          return e.classList.toggle(t.params.pagination.hiddenClass);
-        });
-      }
-    });
-    var f = function f() {
-      t.el.classList.add(t.params.pagination.paginationDisabledClass);
-      var e = t.pagination.el;
-      e && (e = T(e), e.forEach(function (e) {
-        return e.classList.add(t.params.pagination.paginationDisabledClass);
-      })), h();
-    };
-    Object.assign(t.pagination, {
-      enable: function enable() {
-        t.el.classList.remove(t.params.pagination.paginationDisabledClass);
-        var e = t.pagination.el;
-        e && (e = T(e), e.forEach(function (e) {
-          return e.classList.remove(t.params.pagination.paginationDisabledClass);
-        })), m(), u(), p();
-      },
-      disable: f,
-      render: u,
-      update: p,
-      init: m,
-      destroy: h
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      i = e.on,
-      r = e.emit;
-    var o = a();
-    var d,
-      c,
-      p,
-      u,
-      m = !1,
-      h = null,
-      f = null;
-    function g() {
-      if (!t.params.scrollbar.el || !t.scrollbar.el) return;
-      var e = t.scrollbar,
-        s = t.rtlTranslate,
-        a = e.dragEl,
-        i = e.el,
-        r = t.params.scrollbar,
-        n = t.params.loop ? t.progressLoop : t.progress;
-      var l = c,
-        o = (p - c) * n;
-      s ? (o = -o, o > 0 ? (l = c - o, o = 0) : -o + c > p && (l = p + o)) : o < 0 ? (l = c + o, o = 0) : o + c > p && (l = p - o), t.isHorizontal() ? (a.style.transform = "translate3d(".concat(o, "px, 0, 0)"), a.style.width = "".concat(l, "px")) : (a.style.transform = "translate3d(0px, ".concat(o, "px, 0)"), a.style.height = "".concat(l, "px")), r.hide && (clearTimeout(h), i.style.opacity = 1, h = setTimeout(function () {
-        i.style.opacity = 0, i.style.transitionDuration = "400ms";
-      }, 1e3));
-    }
-    function b() {
-      if (!t.params.scrollbar.el || !t.scrollbar.el) return;
-      var e = t.scrollbar,
-        s = e.dragEl,
-        a = e.el;
-      s.style.width = "", s.style.height = "", p = t.isHorizontal() ? a.offsetWidth : a.offsetHeight, u = t.size / (t.virtualSize + t.params.slidesOffsetBefore - (t.params.centeredSlides ? t.snapGrid[0] : 0)), c = "auto" === t.params.scrollbar.dragSize ? p * u : parseInt(t.params.scrollbar.dragSize, 10), t.isHorizontal() ? s.style.width = "".concat(c, "px") : s.style.height = "".concat(c, "px"), a.style.display = u >= 1 ? "none" : "", t.params.scrollbar.hide && (a.style.opacity = 0), t.params.watchOverflow && t.enabled && e.el.classList[t.isLocked ? "add" : "remove"](t.params.scrollbar.lockClass);
-    }
-    function y(e) {
-      return t.isHorizontal() ? e.clientX : e.clientY;
-    }
-    function E(e) {
-      var s = t.scrollbar,
-        a = t.rtlTranslate,
-        i = s.el;
-      var r;
-      r = (y(e) - w(i)[t.isHorizontal() ? "left" : "top"] - (null !== d ? d : c / 2)) / (p - c), r = Math.max(Math.min(r, 1), 0), a && (r = 1 - r);
-      var n = t.minTranslate() + (t.maxTranslate() - t.minTranslate()) * r;
-      t.updateProgress(n), t.setTranslate(n), t.updateActiveIndex(), t.updateSlidesClasses();
-    }
-    function x(e) {
-      var s = t.params.scrollbar,
-        a = t.scrollbar,
-        i = t.wrapperEl,
-        n = a.el,
-        l = a.dragEl;
-      m = !0, d = e.target === l ? y(e) - e.target.getBoundingClientRect()[t.isHorizontal() ? "left" : "top"] : null, e.preventDefault(), e.stopPropagation(), i.style.transitionDuration = "100ms", l.style.transitionDuration = "100ms", E(e), clearTimeout(f), n.style.transitionDuration = "0ms", s.hide && (n.style.opacity = 1), t.params.cssMode && (t.wrapperEl.style["scroll-snap-type"] = "none"), r("scrollbarDragStart", e);
-    }
-    function S(e) {
-      var s = t.scrollbar,
-        a = t.wrapperEl,
-        i = s.el,
-        n = s.dragEl;
-      m && (e.preventDefault ? e.preventDefault() : e.returnValue = !1, E(e), a.style.transitionDuration = "0ms", i.style.transitionDuration = "0ms", n.style.transitionDuration = "0ms", r("scrollbarDragMove", e));
-    }
-    function M(e) {
-      var s = t.params.scrollbar,
-        a = t.scrollbar,
-        i = t.wrapperEl,
-        n = a.el;
-      m && (m = !1, t.params.cssMode && (t.wrapperEl.style["scroll-snap-type"] = "", i.style.transitionDuration = ""), s.hide && (clearTimeout(f), f = l(function () {
-        n.style.opacity = 0, n.style.transitionDuration = "400ms";
-      }, 1e3)), r("scrollbarDragEnd", e), s.snapOnRelease && t.slideToClosest());
-    }
-    function C(e) {
-      var s = t.scrollbar,
-        a = t.params,
-        i = s.el;
-      if (!i) return;
-      var r = i,
-        n = !!a.passiveListeners && {
-          passive: !1,
-          capture: !1
-        },
-        l = !!a.passiveListeners && {
-          passive: !0,
-          capture: !1
-        };
-      if (!r) return;
-      var d = "on" === e ? "addEventListener" : "removeEventListener";
-      r[d]("pointerdown", x, n), o[d]("pointermove", S, n), o[d]("pointerup", M, l);
-    }
-    function P() {
-      var _i$classList2;
-      var e = t.scrollbar,
-        s = t.el;
-      t.params.scrollbar = se(t, t.originalParams.scrollbar, t.params.scrollbar, {
-        el: "swiper-scrollbar"
-      });
-      var a = t.params.scrollbar;
-      if (!a.el) return;
-      var i, r;
-      if ("string" == typeof a.el && t.isElement && (i = t.el.querySelector(a.el)), i || "string" != typeof a.el) i || (i = a.el);else if (i = o.querySelectorAll(a.el), !i.length) return;
-      t.params.uniqueNavElements && "string" == typeof a.el && i.length > 1 && 1 === s.querySelectorAll(a.el).length && (i = s.querySelector(a.el)), i.length > 0 && (i = i[0]), i.classList.add(t.isHorizontal() ? a.horizontalClass : a.verticalClass), i && (r = i.querySelector(ae(t.params.scrollbar.dragClass)), r || (r = v("div", t.params.scrollbar.dragClass), i.append(r))), Object.assign(e, {
-        el: i,
-        dragEl: r
-      }), a.draggable && t.params.scrollbar.el && t.scrollbar.el && C("on"), i && (_i$classList2 = i.classList)[t.enabled ? "remove" : "add"].apply(_i$classList2, _toConsumableArray(n(t.params.scrollbar.lockClass)));
-    }
-    function L() {
-      var _s$classList5;
-      var e = t.params.scrollbar,
-        s = t.scrollbar.el;
-      s && (_s$classList5 = s.classList).remove.apply(_s$classList5, _toConsumableArray(n(t.isHorizontal() ? e.horizontalClass : e.verticalClass))), t.params.scrollbar.el && t.scrollbar.el && C("off");
-    }
-    s({
-      scrollbar: {
-        el: null,
-        dragSize: "auto",
-        hide: !1,
-        draggable: !1,
-        snapOnRelease: !0,
-        lockClass: "swiper-scrollbar-lock",
-        dragClass: "swiper-scrollbar-drag",
-        scrollbarDisabledClass: "swiper-scrollbar-disabled",
-        horizontalClass: "swiper-scrollbar-horizontal",
-        verticalClass: "swiper-scrollbar-vertical"
-      }
-    }), t.scrollbar = {
-      el: null,
-      dragEl: null
-    }, i("changeDirection", function () {
-      if (!t.scrollbar || !t.scrollbar.el) return;
-      var e = t.params.scrollbar;
-      var s = t.scrollbar.el;
-      s = T(s), s.forEach(function (s) {
-        s.classList.remove(e.horizontalClass, e.verticalClass), s.classList.add(t.isHorizontal() ? e.horizontalClass : e.verticalClass);
-      });
-    }), i("init", function () {
-      !1 === t.params.scrollbar.enabled ? I() : (P(), b(), g());
-    }), i("update resize observerUpdate lock unlock changeDirection", function () {
-      b();
-    }), i("setTranslate", function () {
-      g();
-    }), i("setTransition", function (e, s) {
-      !function (e) {
-        t.params.scrollbar.el && t.scrollbar.el && (t.scrollbar.dragEl.style.transitionDuration = "".concat(e, "ms"));
-      }(s);
-    }), i("enable disable", function () {
-      var _e$classList7;
-      var e = t.scrollbar.el;
-      e && (_e$classList7 = e.classList)[t.enabled ? "remove" : "add"].apply(_e$classList7, _toConsumableArray(n(t.params.scrollbar.lockClass)));
-    }), i("destroy", function () {
-      L();
-    });
-    var I = function I() {
-      var _t$el$classList3, _t$scrollbar$el$class;
-      (_t$el$classList3 = t.el.classList).add.apply(_t$el$classList3, _toConsumableArray(n(t.params.scrollbar.scrollbarDisabledClass))), t.scrollbar.el && (_t$scrollbar$el$class = t.scrollbar.el.classList).add.apply(_t$scrollbar$el$class, _toConsumableArray(n(t.params.scrollbar.scrollbarDisabledClass))), L();
-    };
-    Object.assign(t.scrollbar, {
-      enable: function enable() {
-        var _t$el$classList4, _t$scrollbar$el$class2;
-        (_t$el$classList4 = t.el.classList).remove.apply(_t$el$classList4, _toConsumableArray(n(t.params.scrollbar.scrollbarDisabledClass))), t.scrollbar.el && (_t$scrollbar$el$class2 = t.scrollbar.el.classList).remove.apply(_t$scrollbar$el$class2, _toConsumableArray(n(t.params.scrollbar.scrollbarDisabledClass))), P(), b(), g();
-      },
-      disable: I,
-      updateSize: b,
-      setTranslate: g,
-      init: P,
-      destroy: L
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      parallax: {
-        enabled: !1
-      }
-    });
-    var i = "[data-swiper-parallax], [data-swiper-parallax-x], [data-swiper-parallax-y], [data-swiper-parallax-opacity], [data-swiper-parallax-scale]",
-      r = function r(e, s) {
-        var a = t.rtl,
-          i = a ? -1 : 1,
-          r = e.getAttribute("data-swiper-parallax") || "0";
-        var n = e.getAttribute("data-swiper-parallax-x"),
-          l = e.getAttribute("data-swiper-parallax-y");
-        var o = e.getAttribute("data-swiper-parallax-scale"),
-          d = e.getAttribute("data-swiper-parallax-opacity"),
-          c = e.getAttribute("data-swiper-parallax-rotate");
-        if (n || l ? (n = n || "0", l = l || "0") : t.isHorizontal() ? (n = r, l = "0") : (l = r, n = "0"), n = n.indexOf("%") >= 0 ? parseInt(n, 10) * s * i + "%" : n * s * i + "px", l = l.indexOf("%") >= 0 ? parseInt(l, 10) * s + "%" : l * s + "px", null != d) {
-          var _t43 = d - (d - 1) * (1 - Math.abs(s));
-          e.style.opacity = _t43;
-        }
-        var p = "translate3d(".concat(n, ", ").concat(l, ", 0px)");
-        if (null != o) {
-          p += " scale(".concat(o - (o - 1) * (1 - Math.abs(s)), ")");
-        }
-        if (c && null != c) {
-          p += " rotate(".concat(c * s * -1, "deg)");
-        }
-        e.style.transform = p;
-      },
-      n = function n() {
-        var e = t.el,
-          s = t.slides,
-          a = t.progress,
-          n = t.snapGrid,
-          l = t.isElement,
-          o = f(e, i);
-        t.isElement && o.push.apply(o, _toConsumableArray(f(t.hostEl, i))), o.forEach(function (e) {
-          r(e, a);
-        }), s.forEach(function (e, s) {
-          var l = e.progress;
-          t.params.slidesPerGroup > 1 && "auto" !== t.params.slidesPerView && (l += Math.ceil(s / 2) - a * (n.length - 1)), l = Math.min(Math.max(l, -1), 1), e.querySelectorAll("".concat(i, ", [data-swiper-parallax-rotate]")).forEach(function (e) {
-            r(e, l);
-          });
-        });
-      };
-    a("beforeInit", function () {
-      t.params.parallax.enabled && (t.params.watchSlidesProgress = !0, t.originalParams.watchSlidesProgress = !0);
-    }), a("init", function () {
-      t.params.parallax.enabled && n();
-    }), a("setTranslate", function () {
-      t.params.parallax.enabled && n();
-    }), a("setTransition", function (e, s) {
-      t.params.parallax.enabled && function (e) {
-        void 0 === e && (e = t.params.speed);
-        var s = t.el,
-          a = t.hostEl,
-          r = _toConsumableArray(s.querySelectorAll(i));
-        t.isElement && r.push.apply(r, _toConsumableArray(a.querySelectorAll(i))), r.forEach(function (t) {
-          var s = parseInt(t.getAttribute("data-swiper-parallax-duration"), 10) || e;
-          0 === e && (s = 0), t.style.transitionDuration = "".concat(s, "ms");
-        });
-      }(s);
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on,
-      i = e.emit;
-    var n = r();
-    s({
-      zoom: {
-        enabled: !1,
-        limitToOriginalSize: !1,
-        maxRatio: 3,
-        minRatio: 1,
-        toggle: !0,
-        containerClass: "swiper-zoom-container",
-        zoomedSlideClass: "swiper-slide-zoomed"
-      }
-    }), t.zoom = {
-      enabled: !1
-    };
-    var l,
-      o,
-      c = 1,
-      p = !1;
-    var u = [],
-      m = {
-        originX: 0,
-        originY: 0,
-        slideEl: void 0,
-        slideWidth: void 0,
-        slideHeight: void 0,
-        imageEl: void 0,
-        imageWrapEl: void 0,
-        maxRatio: 3
-      },
-      h = {
-        isTouched: void 0,
-        isMoved: void 0,
-        currentX: void 0,
-        currentY: void 0,
-        minX: void 0,
-        minY: void 0,
-        maxX: void 0,
-        maxY: void 0,
-        width: void 0,
-        height: void 0,
-        startX: void 0,
-        startY: void 0,
-        touchesStart: {},
-        touchesCurrent: {}
-      },
-      g = {
-        x: void 0,
-        y: void 0,
-        prevPositionX: void 0,
-        prevPositionY: void 0,
-        prevTime: void 0
-      };
-    var v = 1;
-    function b() {
-      if (u.length < 2) return 1;
-      var e = u[0].pageX,
-        t = u[0].pageY,
-        s = u[1].pageX,
-        a = u[1].pageY;
-      return Math.sqrt(Math.pow(s - e, 2) + Math.pow(a - t, 2));
-    }
-    function y() {
-      var e = t.params.zoom,
-        s = m.imageWrapEl.getAttribute("data-swiper-zoom") || e.maxRatio;
-      if (e.limitToOriginalSize && m.imageEl && m.imageEl.naturalWidth) {
-        var _e55 = m.imageEl.naturalWidth / m.imageEl.offsetWidth;
-        return Math.min(_e55, s);
-      }
-      return s;
-    }
-    function x(e) {
-      var s = t.isElement ? "swiper-slide" : ".".concat(t.params.slideClass);
-      return !!e.target.matches(s) || t.slides.filter(function (t) {
-        return t.contains(e.target);
-      }).length > 0;
-    }
-    function S(e) {
-      if ("mouse" === e.pointerType && u.splice(0, u.length), !x(e)) return;
-      var s = t.params.zoom;
-      if (l = !1, o = !1, u.push(e), !(u.length < 2)) {
-        if (l = !0, m.scaleStart = b(), !m.slideEl) {
-          m.slideEl = e.target.closest(".".concat(t.params.slideClass, ", swiper-slide")), m.slideEl || (m.slideEl = t.slides[t.activeIndex]);
-          var _a28 = m.slideEl.querySelector(".".concat(s.containerClass));
-          if (_a28 && (_a28 = _a28.querySelectorAll("picture, img, svg, canvas, .swiper-zoom-target")[0]), m.imageEl = _a28, m.imageWrapEl = _a28 ? E(m.imageEl, ".".concat(s.containerClass))[0] : void 0, !m.imageWrapEl) return void (m.imageEl = void 0);
-          m.maxRatio = y();
-        }
-        if (m.imageEl) {
-          var _ref3 = function () {
-              if (u.length < 2) return {
-                x: null,
-                y: null
-              };
-              var e = m.imageEl.getBoundingClientRect();
-              return [(u[0].pageX + (u[1].pageX - u[0].pageX) / 2 - e.x - n.scrollX) / c, (u[0].pageY + (u[1].pageY - u[0].pageY) / 2 - e.y - n.scrollY) / c];
-            }(),
-            _ref4 = _slicedToArray(_ref3, 2),
-            _e56 = _ref4[0],
-            _t44 = _ref4[1];
-          m.originX = _e56, m.originY = _t44, m.imageEl.style.transitionDuration = "0ms";
-        }
-        p = !0;
-      }
-    }
-    function T(e) {
-      if (!x(e)) return;
-      var s = t.params.zoom,
-        a = t.zoom,
-        i = u.findIndex(function (t) {
-          return t.pointerId === e.pointerId;
-        });
-      i >= 0 && (u[i] = e), u.length < 2 || (o = !0, m.scaleMove = b(), m.imageEl && (a.scale = m.scaleMove / m.scaleStart * c, a.scale > m.maxRatio && (a.scale = m.maxRatio - 1 + Math.pow(a.scale - m.maxRatio + 1, .5)), a.scale < s.minRatio && (a.scale = s.minRatio + 1 - Math.pow(s.minRatio - a.scale + 1, .5)), m.imageEl.style.transform = "translate3d(0,0,0) scale(".concat(a.scale, ")")));
-    }
-    function M(e) {
-      if (!x(e)) return;
-      if ("mouse" === e.pointerType && "pointerout" === e.type) return;
-      var s = t.params.zoom,
-        a = t.zoom,
-        i = u.findIndex(function (t) {
-          return t.pointerId === e.pointerId;
-        });
-      i >= 0 && u.splice(i, 1), l && o && (l = !1, o = !1, m.imageEl && (a.scale = Math.max(Math.min(a.scale, m.maxRatio), s.minRatio), m.imageEl.style.transitionDuration = "".concat(t.params.speed, "ms"), m.imageEl.style.transform = "translate3d(0,0,0) scale(".concat(a.scale, ")"), c = a.scale, p = !1, a.scale > 1 && m.slideEl ? m.slideEl.classList.add("".concat(s.zoomedSlideClass)) : a.scale <= 1 && m.slideEl && m.slideEl.classList.remove("".concat(s.zoomedSlideClass)), 1 === a.scale && (m.originX = 0, m.originY = 0, m.slideEl = void 0)));
-    }
-    function C(e) {
-      if (!x(e) || !function (e) {
-        var s = ".".concat(t.params.zoom.containerClass);
-        return !!e.target.matches(s) || _toConsumableArray(t.hostEl.querySelectorAll(s)).filter(function (t) {
-          return t.contains(e.target);
-        }).length > 0;
-      }(e)) return;
-      var s = t.zoom;
-      if (!m.imageEl) return;
-      if (!h.isTouched || !m.slideEl) return;
-      h.isMoved || (h.width = m.imageEl.offsetWidth, h.height = m.imageEl.offsetHeight, h.startX = d(m.imageWrapEl, "x") || 0, h.startY = d(m.imageWrapEl, "y") || 0, m.slideWidth = m.slideEl.offsetWidth, m.slideHeight = m.slideEl.offsetHeight, m.imageWrapEl.style.transitionDuration = "0ms");
-      var a = h.width * s.scale,
-        i = h.height * s.scale;
-      if (a < m.slideWidth && i < m.slideHeight) return;
-      h.minX = Math.min(m.slideWidth / 2 - a / 2, 0), h.maxX = -h.minX, h.minY = Math.min(m.slideHeight / 2 - i / 2, 0), h.maxY = -h.minY, h.touchesCurrent.x = u.length > 0 ? u[0].pageX : e.pageX, h.touchesCurrent.y = u.length > 0 ? u[0].pageY : e.pageY;
-      if (Math.max(Math.abs(h.touchesCurrent.x - h.touchesStart.x), Math.abs(h.touchesCurrent.y - h.touchesStart.y)) > 5 && (t.allowClick = !1), !h.isMoved && !p) {
-        if (t.isHorizontal() && (Math.floor(h.minX) === Math.floor(h.startX) && h.touchesCurrent.x < h.touchesStart.x || Math.floor(h.maxX) === Math.floor(h.startX) && h.touchesCurrent.x > h.touchesStart.x)) return void (h.isTouched = !1);
-        if (!t.isHorizontal() && (Math.floor(h.minY) === Math.floor(h.startY) && h.touchesCurrent.y < h.touchesStart.y || Math.floor(h.maxY) === Math.floor(h.startY) && h.touchesCurrent.y > h.touchesStart.y)) return void (h.isTouched = !1);
-      }
-      e.cancelable && e.preventDefault(), e.stopPropagation(), h.isMoved = !0;
-      var r = (s.scale - c) / (m.maxRatio - t.params.zoom.minRatio),
-        n = m.originX,
-        l = m.originY;
-      h.currentX = h.touchesCurrent.x - h.touchesStart.x + h.startX + r * (h.width - 2 * n), h.currentY = h.touchesCurrent.y - h.touchesStart.y + h.startY + r * (h.height - 2 * l), h.currentX < h.minX && (h.currentX = h.minX + 1 - Math.pow(h.minX - h.currentX + 1, .8)), h.currentX > h.maxX && (h.currentX = h.maxX - 1 + Math.pow(h.currentX - h.maxX + 1, .8)), h.currentY < h.minY && (h.currentY = h.minY + 1 - Math.pow(h.minY - h.currentY + 1, .8)), h.currentY > h.maxY && (h.currentY = h.maxY - 1 + Math.pow(h.currentY - h.maxY + 1, .8)), g.prevPositionX || (g.prevPositionX = h.touchesCurrent.x), g.prevPositionY || (g.prevPositionY = h.touchesCurrent.y), g.prevTime || (g.prevTime = Date.now()), g.x = (h.touchesCurrent.x - g.prevPositionX) / (Date.now() - g.prevTime) / 2, g.y = (h.touchesCurrent.y - g.prevPositionY) / (Date.now() - g.prevTime) / 2, Math.abs(h.touchesCurrent.x - g.prevPositionX) < 2 && (g.x = 0), Math.abs(h.touchesCurrent.y - g.prevPositionY) < 2 && (g.y = 0), g.prevPositionX = h.touchesCurrent.x, g.prevPositionY = h.touchesCurrent.y, g.prevTime = Date.now(), m.imageWrapEl.style.transform = "translate3d(".concat(h.currentX, "px, ").concat(h.currentY, "px,0)");
-    }
-    function P() {
-      var e = t.zoom;
-      m.slideEl && t.activeIndex !== t.slides.indexOf(m.slideEl) && (m.imageEl && (m.imageEl.style.transform = "translate3d(0,0,0) scale(1)"), m.imageWrapEl && (m.imageWrapEl.style.transform = "translate3d(0,0,0)"), m.slideEl.classList.remove("".concat(t.params.zoom.zoomedSlideClass)), e.scale = 1, c = 1, m.slideEl = void 0, m.imageEl = void 0, m.imageWrapEl = void 0, m.originX = 0, m.originY = 0);
-    }
-    function L(e) {
-      var s = t.zoom,
-        a = t.params.zoom;
-      if (!m.slideEl) {
-        e && e.target && (m.slideEl = e.target.closest(".".concat(t.params.slideClass, ", swiper-slide"))), m.slideEl || (t.params.virtual && t.params.virtual.enabled && t.virtual ? m.slideEl = f(t.slidesEl, ".".concat(t.params.slideActiveClass))[0] : m.slideEl = t.slides[t.activeIndex]);
-        var _s24 = m.slideEl.querySelector(".".concat(a.containerClass));
-        _s24 && (_s24 = _s24.querySelectorAll("picture, img, svg, canvas, .swiper-zoom-target")[0]), m.imageEl = _s24, m.imageWrapEl = _s24 ? E(m.imageEl, ".".concat(a.containerClass))[0] : void 0;
-      }
-      if (!m.imageEl || !m.imageWrapEl) return;
-      var i, r, l, o, d, p, u, g, v, b, x, S, T, M, C, P, L, I;
-      t.params.cssMode && (t.wrapperEl.style.overflow = "hidden", t.wrapperEl.style.touchAction = "none"), m.slideEl.classList.add("".concat(a.zoomedSlideClass)), void 0 === h.touchesStart.x && e ? (i = e.pageX, r = e.pageY) : (i = h.touchesStart.x, r = h.touchesStart.y);
-      var z = "number" == typeof e ? e : null;
-      1 === c && z && (i = void 0, r = void 0);
-      var A = y();
-      s.scale = z || A, c = z || A, !e || 1 === c && z ? (u = 0, g = 0) : (L = m.slideEl.offsetWidth, I = m.slideEl.offsetHeight, l = w(m.slideEl).left + n.scrollX, o = w(m.slideEl).top + n.scrollY, d = l + L / 2 - i, p = o + I / 2 - r, v = m.imageEl.offsetWidth, b = m.imageEl.offsetHeight, x = v * s.scale, S = b * s.scale, T = Math.min(L / 2 - x / 2, 0), M = Math.min(I / 2 - S / 2, 0), C = -T, P = -M, u = d * s.scale, g = p * s.scale, u < T && (u = T), u > C && (u = C), g < M && (g = M), g > P && (g = P)), z && 1 === s.scale && (m.originX = 0, m.originY = 0), m.imageWrapEl.style.transitionDuration = "300ms", m.imageWrapEl.style.transform = "translate3d(".concat(u, "px, ").concat(g, "px,0)"), m.imageEl.style.transitionDuration = "300ms", m.imageEl.style.transform = "translate3d(0,0,0) scale(".concat(s.scale, ")");
-    }
-    function I() {
-      var e = t.zoom,
-        s = t.params.zoom;
-      if (!m.slideEl) {
-        t.params.virtual && t.params.virtual.enabled && t.virtual ? m.slideEl = f(t.slidesEl, ".".concat(t.params.slideActiveClass))[0] : m.slideEl = t.slides[t.activeIndex];
-        var _e57 = m.slideEl.querySelector(".".concat(s.containerClass));
-        _e57 && (_e57 = _e57.querySelectorAll("picture, img, svg, canvas, .swiper-zoom-target")[0]), m.imageEl = _e57, m.imageWrapEl = _e57 ? E(m.imageEl, ".".concat(s.containerClass))[0] : void 0;
-      }
-      m.imageEl && m.imageWrapEl && (t.params.cssMode && (t.wrapperEl.style.overflow = "", t.wrapperEl.style.touchAction = ""), e.scale = 1, c = 1, m.imageWrapEl.style.transitionDuration = "300ms", m.imageWrapEl.style.transform = "translate3d(0,0,0)", m.imageEl.style.transitionDuration = "300ms", m.imageEl.style.transform = "translate3d(0,0,0) scale(1)", m.slideEl.classList.remove("".concat(s.zoomedSlideClass)), m.slideEl = void 0, m.originX = 0, m.originY = 0);
-    }
-    function z(e) {
-      var s = t.zoom;
-      s.scale && 1 !== s.scale ? I() : L(e);
-    }
-    function A() {
-      return {
-        passiveListener: !!t.params.passiveListeners && {
-          passive: !0,
-          capture: !1
-        },
-        activeListenerWithCapture: !t.params.passiveListeners || {
-          passive: !1,
-          capture: !0
-        }
-      };
-    }
-    function $() {
-      var e = t.zoom;
-      if (e.enabled) return;
-      e.enabled = !0;
-      var _A = A(),
-        s = _A.passiveListener,
-        a = _A.activeListenerWithCapture;
-      t.wrapperEl.addEventListener("pointerdown", S, s), t.wrapperEl.addEventListener("pointermove", T, a), ["pointerup", "pointercancel", "pointerout"].forEach(function (e) {
-        t.wrapperEl.addEventListener(e, M, s);
-      }), t.wrapperEl.addEventListener("pointermove", C, a);
-    }
-    function k() {
-      var e = t.zoom;
-      if (!e.enabled) return;
-      e.enabled = !1;
-      var _A2 = A(),
-        s = _A2.passiveListener,
-        a = _A2.activeListenerWithCapture;
-      t.wrapperEl.removeEventListener("pointerdown", S, s), t.wrapperEl.removeEventListener("pointermove", T, a), ["pointerup", "pointercancel", "pointerout"].forEach(function (e) {
-        t.wrapperEl.removeEventListener(e, M, s);
-      }), t.wrapperEl.removeEventListener("pointermove", C, a);
-    }
-    Object.defineProperty(t.zoom, "scale", {
-      get: function get() {
-        return v;
-      },
-      set: function set(e) {
-        if (v !== e) {
-          var _t45 = m.imageEl,
-            _s25 = m.slideEl;
-          i("zoomChange", e, _t45, _s25);
-        }
-        v = e;
-      }
-    }), a("init", function () {
-      t.params.zoom.enabled && $();
-    }), a("destroy", function () {
-      k();
-    }), a("touchStart", function (e, s) {
-      t.zoom.enabled && function (e) {
-        var s = t.device;
-        if (!m.imageEl) return;
-        if (h.isTouched) return;
-        s.android && e.cancelable && e.preventDefault(), h.isTouched = !0;
-        var a = u.length > 0 ? u[0] : e;
-        h.touchesStart.x = a.pageX, h.touchesStart.y = a.pageY;
-      }(s);
-    }), a("touchEnd", function (e, s) {
-      t.zoom.enabled && function () {
-        var e = t.zoom;
-        if (!m.imageEl) return;
-        if (!h.isTouched || !h.isMoved) return h.isTouched = !1, void (h.isMoved = !1);
-        h.isTouched = !1, h.isMoved = !1;
-        var s = 300,
-          a = 300;
-        var i = g.x * s,
-          r = h.currentX + i,
-          n = g.y * a,
-          l = h.currentY + n;
-        0 !== g.x && (s = Math.abs((r - h.currentX) / g.x)), 0 !== g.y && (a = Math.abs((l - h.currentY) / g.y));
-        var o = Math.max(s, a);
-        h.currentX = r, h.currentY = l;
-        var d = h.width * e.scale,
-          c = h.height * e.scale;
-        h.minX = Math.min(m.slideWidth / 2 - d / 2, 0), h.maxX = -h.minX, h.minY = Math.min(m.slideHeight / 2 - c / 2, 0), h.maxY = -h.minY, h.currentX = Math.max(Math.min(h.currentX, h.maxX), h.minX), h.currentY = Math.max(Math.min(h.currentY, h.maxY), h.minY), m.imageWrapEl.style.transitionDuration = "".concat(o, "ms"), m.imageWrapEl.style.transform = "translate3d(".concat(h.currentX, "px, ").concat(h.currentY, "px,0)");
-      }();
-    }), a("doubleTap", function (e, s) {
-      !t.animating && t.params.zoom.enabled && t.zoom.enabled && t.params.zoom.toggle && z(s);
-    }), a("transitionEnd", function () {
-      t.zoom.enabled && t.params.zoom.enabled && P();
-    }), a("slideChange", function () {
-      t.zoom.enabled && t.params.zoom.enabled && t.params.cssMode && P();
-    }), Object.assign(t.zoom, {
-      enable: $,
-      disable: k,
-      "in": L,
-      out: I,
-      toggle: z
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    function i(e, t) {
-      var s = function () {
-        var e, t, s;
-        return function (a, i) {
-          for (t = -1, e = a.length; e - t > 1;) s = e + t >> 1, a[s] <= i ? t = s : e = s;
-          return e;
-        };
-      }();
-      var a, i;
-      return this.x = e, this.y = t, this.lastIndex = e.length - 1, this.interpolate = function (e) {
-        return e ? (i = s(this.x, e), a = i - 1, (e - this.x[a]) * (this.y[i] - this.y[a]) / (this.x[i] - this.x[a]) + this.y[a]) : 0;
-      }, this;
-    }
-    function r() {
-      t.controller.control && t.controller.spline && (t.controller.spline = void 0, delete t.controller.spline);
-    }
-    s({
-      controller: {
-        control: void 0,
-        inverse: !1,
-        by: "slide"
-      }
-    }), t.controller = {
-      control: void 0
-    }, a("beforeInit", function () {
-      if ("undefined" != typeof window && ("string" == typeof t.params.controller.control || t.params.controller.control instanceof HTMLElement)) {
-        var _e58 = document.querySelector(t.params.controller.control);
-        if (_e58 && _e58.swiper) t.controller.control = _e58.swiper;else if (_e58) {
-          var _s26 = function _s26(a) {
-            t.controller.control = a.detail[0], t.update(), _e58.removeEventListener("init", _s26);
-          };
-          _e58.addEventListener("init", _s26);
-        }
-      } else t.controller.control = t.params.controller.control;
-    }), a("update", function () {
-      r();
-    }), a("resize", function () {
-      r();
-    }), a("observerUpdate", function () {
-      r();
-    }), a("setTranslate", function (e, s, a) {
-      t.controller.control && !t.controller.control.destroyed && t.controller.setTranslate(s, a);
-    }), a("setTransition", function (e, s, a) {
-      t.controller.control && !t.controller.control.destroyed && t.controller.setTransition(s, a);
-    }), Object.assign(t.controller, {
-      setTranslate: function setTranslate(e, s) {
-        var a = t.controller.control;
-        var r, n;
-        var l = t.constructor;
-        function o(e) {
-          if (e.destroyed) return;
-          var s = t.rtlTranslate ? -t.translate : t.translate;
-          "slide" === t.params.controller.by && (!function (e) {
-            t.controller.spline = t.params.loop ? new i(t.slidesGrid, e.slidesGrid) : new i(t.snapGrid, e.snapGrid);
-          }(e), n = -t.controller.spline.interpolate(-s)), n && "container" !== t.params.controller.by || (r = (e.maxTranslate() - e.minTranslate()) / (t.maxTranslate() - t.minTranslate()), !Number.isNaN(r) && Number.isFinite(r) || (r = 1), n = (s - t.minTranslate()) * r + e.minTranslate()), t.params.controller.inverse && (n = e.maxTranslate() - n), e.updateProgress(n), e.setTranslate(n, t), e.updateActiveIndex(), e.updateSlidesClasses();
-        }
-        if (Array.isArray(a)) for (var _e59 = 0; _e59 < a.length; _e59 += 1) a[_e59] !== s && a[_e59] instanceof l && o(a[_e59]);else a instanceof l && s !== a && o(a);
-      },
-      setTransition: function setTransition(e, s) {
-        var a = t.constructor,
-          i = t.controller.control;
-        var r;
-        function n(s) {
-          s.destroyed || (s.setTransition(e, t), 0 !== e && (s.transitionStart(), s.params.autoHeight && l(function () {
-            s.updateAutoHeight();
-          }), x(s.wrapperEl, function () {
-            i && s.transitionEnd();
-          })));
-        }
-        if (Array.isArray(i)) for (r = 0; r < i.length; r += 1) i[r] !== s && i[r] instanceof a && n(i[r]);else i instanceof a && s !== i && n(i);
-      }
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      a11y: {
-        enabled: !0,
-        notificationClass: "swiper-notification",
-        prevSlideMessage: "Previous slide",
-        nextSlideMessage: "Next slide",
-        firstSlideMessage: "This is the first slide",
-        lastSlideMessage: "This is the last slide",
-        paginationBulletMessage: "Go to slide {{index}}",
-        slideLabelMessage: "{{index}} / {{slidesLength}}",
-        containerMessage: null,
-        containerRoleDescriptionMessage: null,
-        itemRoleDescriptionMessage: null,
-        slideRole: "group",
-        id: null
-      }
-    }), t.a11y = {
-      clicked: !1
-    };
-    var i = null;
-    function r(e) {
-      var t = i;
-      0 !== t.length && (t.innerHTML = "", t.innerHTML = e);
-    }
-    function n(e) {
-      (e = T(e)).forEach(function (e) {
-        e.setAttribute("tabIndex", "0");
-      });
-    }
-    function l(e) {
-      (e = T(e)).forEach(function (e) {
-        e.setAttribute("tabIndex", "-1");
-      });
-    }
-    function o(e, t) {
-      (e = T(e)).forEach(function (e) {
-        e.setAttribute("role", t);
-      });
-    }
-    function d(e, t) {
-      (e = T(e)).forEach(function (e) {
-        e.setAttribute("aria-roledescription", t);
-      });
-    }
-    function c(e, t) {
-      (e = T(e)).forEach(function (e) {
-        e.setAttribute("aria-label", t);
-      });
-    }
-    function p(e) {
-      (e = T(e)).forEach(function (e) {
-        e.setAttribute("aria-disabled", !0);
-      });
-    }
-    function u(e) {
-      (e = T(e)).forEach(function (e) {
-        e.setAttribute("aria-disabled", !1);
-      });
-    }
-    function m(e) {
-      if (13 !== e.keyCode && 32 !== e.keyCode) return;
-      var s = t.params.a11y,
-        a = e.target;
-      t.pagination && t.pagination.el && (a === t.pagination.el || t.pagination.el.contains(e.target)) && !e.target.matches(ae(t.params.pagination.bulletClass)) || (t.navigation && t.navigation.nextEl && a === t.navigation.nextEl && (t.isEnd && !t.params.loop || t.slideNext(), t.isEnd ? r(s.lastSlideMessage) : r(s.nextSlideMessage)), t.navigation && t.navigation.prevEl && a === t.navigation.prevEl && (t.isBeginning && !t.params.loop || t.slidePrev(), t.isBeginning ? r(s.firstSlideMessage) : r(s.prevSlideMessage)), t.pagination && a.matches(ae(t.params.pagination.bulletClass)) && a.click());
-    }
-    function h() {
-      return t.pagination && t.pagination.bullets && t.pagination.bullets.length;
-    }
-    function f() {
-      return h() && t.params.pagination.clickable;
-    }
-    var g = function g(e, t, s) {
-        n(e), "BUTTON" !== e.tagName && (o(e, "button"), e.addEventListener("keydown", m)), c(e, s), function (e, t) {
-          (e = T(e)).forEach(function (e) {
-            e.setAttribute("aria-controls", t);
-          });
-        }(e, t);
-      },
-      w = function w() {
-        t.a11y.clicked = !0;
-      },
-      b = function b() {
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            t.destroyed || (t.a11y.clicked = !1);
-          });
-        });
-      },
-      E = function E(e) {
-        if (t.a11y.clicked) return;
-        var s = e.target.closest(".".concat(t.params.slideClass, ", swiper-slide"));
-        if (!s || !t.slides.includes(s)) return;
-        var a = t.slides.indexOf(s) === t.activeIndex,
-          i = t.params.watchSlidesProgress && t.visibleSlides && t.visibleSlides.includes(s);
-        a || i || e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents || (t.isHorizontal() ? t.el.scrollLeft = 0 : t.el.scrollTop = 0, t.slideTo(t.slides.indexOf(s), 0));
-      },
-      x = function x() {
-        var e = t.params.a11y;
-        e.itemRoleDescriptionMessage && d(t.slides, e.itemRoleDescriptionMessage), e.slideRole && o(t.slides, e.slideRole);
-        var s = t.slides.length;
-        e.slideLabelMessage && t.slides.forEach(function (a, i) {
-          var r = t.params.loop ? parseInt(a.getAttribute("data-swiper-slide-index"), 10) : i;
-          c(a, e.slideLabelMessage.replace(/\{\{index\}\}/, r + 1).replace(/\{\{slidesLength\}\}/, s));
-        });
-      },
-      S = function S() {
-        var e = t.params.a11y;
-        t.el.append(i);
-        var s = t.el;
-        e.containerRoleDescriptionMessage && d(s, e.containerRoleDescriptionMessage), e.containerMessage && c(s, e.containerMessage);
-        var a = t.wrapperEl,
-          r = e.id || a.getAttribute("id") || "swiper-wrapper-".concat((n = 16, void 0 === n && (n = 16), "x".repeat(n).replace(/x/g, function () {
-            return Math.round(16 * Math.random()).toString(16);
-          })));
-        var n;
-        var l = t.params.autoplay && t.params.autoplay.enabled ? "off" : "polite";
-        var o;
-        o = r, T(a).forEach(function (e) {
-          e.setAttribute("id", o);
-        }), function (e, t) {
-          (e = T(e)).forEach(function (e) {
-            e.setAttribute("aria-live", t);
-          });
-        }(a, l), x();
-        var _ref5 = t.navigation ? t.navigation : {},
-          p = _ref5.nextEl,
-          u = _ref5.prevEl;
-        if (p = T(p), u = T(u), p && p.forEach(function (t) {
-          return g(t, r, e.nextSlideMessage);
-        }), u && u.forEach(function (t) {
-          return g(t, r, e.prevSlideMessage);
-        }), f()) {
-          T(t.pagination.el).forEach(function (e) {
-            e.addEventListener("keydown", m);
-          });
-        }
-        t.el.addEventListener("focus", E, !0), t.el.addEventListener("pointerdown", w, !0), t.el.addEventListener("pointerup", b, !0);
-      };
-    a("beforeInit", function () {
-      i = v("span", t.params.a11y.notificationClass), i.setAttribute("aria-live", "assertive"), i.setAttribute("aria-atomic", "true");
-    }), a("afterInit", function () {
-      t.params.a11y.enabled && S();
-    }), a("slidesLengthChange snapGridLengthChange slidesGridLengthChange", function () {
-      t.params.a11y.enabled && x();
-    }), a("fromEdge toEdge afterInit lock unlock", function () {
-      t.params.a11y.enabled && function () {
-        if (t.params.loop || t.params.rewind || !t.navigation) return;
-        var _t$navigation5 = t.navigation,
-          e = _t$navigation5.nextEl,
-          s = _t$navigation5.prevEl;
-        s && (t.isBeginning ? (p(s), l(s)) : (u(s), n(s))), e && (t.isEnd ? (p(e), l(e)) : (u(e), n(e)));
-      }();
-    }), a("paginationUpdate", function () {
-      t.params.a11y.enabled && function () {
-        var e = t.params.a11y;
-        h() && t.pagination.bullets.forEach(function (s) {
-          t.params.pagination.clickable && (n(s), t.params.pagination.renderBullet || (o(s, "button"), c(s, e.paginationBulletMessage.replace(/\{\{index\}\}/, y(s) + 1)))), s.matches(ae(t.params.pagination.bulletActiveClass)) ? s.setAttribute("aria-current", "true") : s.removeAttribute("aria-current");
-        });
-      }();
-    }), a("destroy", function () {
-      t.params.a11y.enabled && function () {
-        i && i.remove();
-        var _ref6 = t.navigation ? t.navigation : {},
-          e = _ref6.nextEl,
-          s = _ref6.prevEl;
-        e = T(e), s = T(s), e && e.forEach(function (e) {
-          return e.removeEventListener("keydown", m);
-        }), s && s.forEach(function (e) {
-          return e.removeEventListener("keydown", m);
-        }), f() && T(t.pagination.el).forEach(function (e) {
-          e.removeEventListener("keydown", m);
-        });
-        t.el.removeEventListener("focus", E, !0), t.el.removeEventListener("pointerdown", w, !0), t.el.removeEventListener("pointerup", b, !0);
-      }();
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      history: {
-        enabled: !1,
-        root: "",
-        replaceState: !1,
-        key: "slides",
-        keepQuery: !1
-      }
-    });
-    var i = !1,
-      n = {};
-    var l = function l(e) {
-        return e.toString().replace(/\s+/g, "-").replace(/[^\w-]+/g, "").replace(/--+/g, "-").replace(/^-+/, "").replace(/-+$/, "");
-      },
-      o = function o(e) {
-        var t = r();
-        var s;
-        s = e ? new URL(e) : t.location;
-        var a = s.pathname.slice(1).split("/").filter(function (e) {
-            return "" !== e;
-          }),
-          i = a.length;
-        return {
-          key: a[i - 2],
-          value: a[i - 1]
-        };
-      },
-      d = function d(e, s) {
-        var a = r();
-        if (!i || !t.params.history.enabled) return;
-        var n;
-        n = t.params.url ? new URL(t.params.url) : a.location;
-        var o = t.virtual && t.params.virtual.enabled ? t.slidesEl.querySelector("[data-swiper-slide-index=\"".concat(s, "\"]")) : t.slides[s];
-        var d = l(o.getAttribute("data-history"));
-        if (t.params.history.root.length > 0) {
-          var _s27 = t.params.history.root;
-          "/" === _s27[_s27.length - 1] && (_s27 = _s27.slice(0, _s27.length - 1)), d = "".concat(_s27, "/").concat(e ? "".concat(e, "/") : "").concat(d);
-        } else n.pathname.includes(e) || (d = "".concat(e ? "".concat(e, "/") : "").concat(d));
-        t.params.history.keepQuery && (d += n.search);
-        var c = a.history.state;
-        c && c.value === d || (t.params.history.replaceState ? a.history.replaceState({
-          value: d
-        }, null, d) : a.history.pushState({
-          value: d
-        }, null, d));
-      },
-      c = function c(e, s, a) {
-        if (s) for (var _i13 = 0, _r11 = t.slides.length; _i13 < _r11; _i13 += 1) {
-          var _r12 = t.slides[_i13];
-          if (l(_r12.getAttribute("data-history")) === s) {
-            var _s28 = t.getSlideIndex(_r12);
-            t.slideTo(_s28, e, a);
-          }
-        } else t.slideTo(0, e, a);
-      },
-      p = function p() {
-        n = o(t.params.url), c(t.params.speed, n.value, !1);
-      };
-    a("init", function () {
-      t.params.history.enabled && function () {
-        var e = r();
-        if (t.params.history) {
-          if (!e.history || !e.history.pushState) return t.params.history.enabled = !1, void (t.params.hashNavigation.enabled = !0);
-          i = !0, n = o(t.params.url), n.key || n.value ? (c(0, n.value, t.params.runCallbacksOnInit), t.params.history.replaceState || e.addEventListener("popstate", p)) : t.params.history.replaceState || e.addEventListener("popstate", p);
-        }
-      }();
-    }), a("destroy", function () {
-      t.params.history.enabled && function () {
-        var e = r();
-        t.params.history.replaceState || e.removeEventListener("popstate", p);
-      }();
-    }), a("transitionEnd _freeModeNoMomentumRelease", function () {
-      i && d(t.params.history.key, t.activeIndex);
-    }), a("slideChange", function () {
-      i && t.params.cssMode && d(t.params.history.key, t.activeIndex);
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      i = e.emit,
-      n = e.on,
-      l = !1;
-    var o = a(),
-      d = r();
-    s({
-      hashNavigation: {
-        enabled: !1,
-        replaceState: !1,
-        watchState: !1,
-        getSlideIndex: function getSlideIndex(e, s) {
-          if (t.virtual && t.params.virtual.enabled) {
-            var _e60 = t.slides.filter(function (e) {
-              return e.getAttribute("data-hash") === s;
-            })[0];
-            if (!_e60) return 0;
-            return parseInt(_e60.getAttribute("data-swiper-slide-index"), 10);
-          }
-          return t.getSlideIndex(f(t.slidesEl, ".".concat(t.params.slideClass, "[data-hash=\"").concat(s, "\"], swiper-slide[data-hash=\"").concat(s, "\"]"))[0]);
-        }
-      }
-    });
-    var c = function c() {
-        i("hashChange");
-        var e = o.location.hash.replace("#", ""),
-          s = t.virtual && t.params.virtual.enabled ? t.slidesEl.querySelector("[data-swiper-slide-index=\"".concat(t.activeIndex, "\"]")) : t.slides[t.activeIndex];
-        if (e !== (s ? s.getAttribute("data-hash") : "")) {
-          var _s29 = t.params.hashNavigation.getSlideIndex(t, e);
-          if (void 0 === _s29 || Number.isNaN(_s29)) return;
-          t.slideTo(_s29);
-        }
-      },
-      p = function p() {
-        if (!l || !t.params.hashNavigation.enabled) return;
-        var e = t.virtual && t.params.virtual.enabled ? t.slidesEl.querySelector("[data-swiper-slide-index=\"".concat(t.activeIndex, "\"]")) : t.slides[t.activeIndex],
-          s = e ? e.getAttribute("data-hash") || e.getAttribute("data-history") : "";
-        t.params.hashNavigation.replaceState && d.history && d.history.replaceState ? (d.history.replaceState(null, null, "#".concat(s) || 0), i("hashSet")) : (o.location.hash = s || "", i("hashSet"));
-      };
-    n("init", function () {
-      t.params.hashNavigation.enabled && function () {
-        if (!t.params.hashNavigation.enabled || t.params.history && t.params.history.enabled) return;
-        l = !0;
-        var e = o.location.hash.replace("#", "");
-        if (e) {
-          var _s30 = 0,
-            _a29 = t.params.hashNavigation.getSlideIndex(t, e);
-          t.slideTo(_a29 || 0, _s30, t.params.runCallbacksOnInit, !0);
-        }
-        t.params.hashNavigation.watchState && d.addEventListener("hashchange", c);
-      }();
-    }), n("destroy", function () {
-      t.params.hashNavigation.enabled && t.params.hashNavigation.watchState && d.removeEventListener("hashchange", c);
-    }), n("transitionEnd _freeModeNoMomentumRelease", function () {
-      l && p();
-    }), n("slideChange", function () {
-      l && t.params.cssMode && p();
-    });
-  }, function (e) {
-    var t,
-      s,
-      i = e.swiper,
-      r = e.extendParams,
-      n = e.on,
-      l = e.emit,
-      o = e.params;
-    i.autoplay = {
-      running: !1,
-      paused: !1,
-      timeLeft: 0
-    }, r({
-      autoplay: {
-        enabled: !1,
-        delay: 3e3,
-        waitForTransition: !0,
-        disableOnInteraction: !1,
-        stopOnLastSlide: !1,
-        reverseDirection: !1,
-        pauseOnMouseEnter: !1
-      }
-    });
-    var d,
-      c,
-      p,
-      u,
-      m,
-      h,
-      f,
-      g,
-      v = o && o.autoplay ? o.autoplay.delay : 3e3,
-      w = o && o.autoplay ? o.autoplay.delay : 3e3,
-      b = new Date().getTime();
-    function y(e) {
-      i && !i.destroyed && i.wrapperEl && e.target === i.wrapperEl && (i.wrapperEl.removeEventListener("transitionend", y), g || C());
-    }
-    var E = function E() {
-        if (i.destroyed || !i.autoplay.running) return;
-        i.autoplay.paused ? c = !0 : c && (w = d, c = !1);
-        var e = i.autoplay.paused ? d : b + w - new Date().getTime();
-        i.autoplay.timeLeft = e, l("autoplayTimeLeft", e, e / v), s = requestAnimationFrame(function () {
-          E();
-        });
-      },
-      x = function x(e) {
-        if (i.destroyed || !i.autoplay.running) return;
-        cancelAnimationFrame(s), E();
-        var a = void 0 === e ? i.params.autoplay.delay : e;
-        v = i.params.autoplay.delay, w = i.params.autoplay.delay;
-        var r = function () {
-          var e;
-          if (e = i.virtual && i.params.virtual.enabled ? i.slides.filter(function (e) {
-            return e.classList.contains("swiper-slide-active");
-          })[0] : i.slides[i.activeIndex], !e) return;
-          return parseInt(e.getAttribute("data-swiper-autoplay"), 10);
-        }();
-        !Number.isNaN(r) && r > 0 && void 0 === e && (a = r, v = r, w = r), d = a;
-        var n = i.params.speed,
-          o = function o() {
-            i && !i.destroyed && (i.params.autoplay.reverseDirection ? !i.isBeginning || i.params.loop || i.params.rewind ? (i.slidePrev(n, !0, !0), l("autoplay")) : i.params.autoplay.stopOnLastSlide || (i.slideTo(i.slides.length - 1, n, !0, !0), l("autoplay")) : !i.isEnd || i.params.loop || i.params.rewind ? (i.slideNext(n, !0, !0), l("autoplay")) : i.params.autoplay.stopOnLastSlide || (i.slideTo(0, n, !0, !0), l("autoplay")), i.params.cssMode && (b = new Date().getTime(), requestAnimationFrame(function () {
-              x();
-            })));
-          };
-        return a > 0 ? (clearTimeout(t), t = setTimeout(function () {
-          o();
-        }, a)) : requestAnimationFrame(function () {
-          o();
-        }), a;
-      },
-      S = function S() {
-        b = new Date().getTime(), i.autoplay.running = !0, x(), l("autoplayStart");
-      },
-      T = function T() {
-        i.autoplay.running = !1, clearTimeout(t), cancelAnimationFrame(s), l("autoplayStop");
-      },
-      M = function M(e, s) {
-        if (i.destroyed || !i.autoplay.running) return;
-        clearTimeout(t), e || (f = !0);
-        var a = function a() {
-          l("autoplayPause"), i.params.autoplay.waitForTransition ? i.wrapperEl.addEventListener("transitionend", y) : C();
-        };
-        if (i.autoplay.paused = !0, s) return h && (d = i.params.autoplay.delay), h = !1, void a();
-        var r = d || i.params.autoplay.delay;
-        d = r - (new Date().getTime() - b), i.isEnd && d < 0 && !i.params.loop || (d < 0 && (d = 0), a());
-      },
-      C = function C() {
-        i.isEnd && d < 0 && !i.params.loop || i.destroyed || !i.autoplay.running || (b = new Date().getTime(), f ? (f = !1, x(d)) : x(), i.autoplay.paused = !1, l("autoplayResume"));
-      },
-      P = function P() {
-        if (i.destroyed || !i.autoplay.running) return;
-        var e = a();
-        "hidden" === e.visibilityState && (f = !0, M(!0)), "visible" === e.visibilityState && C();
-      },
-      L = function L(e) {
-        "mouse" === e.pointerType && (f = !0, g = !0, i.animating || i.autoplay.paused || M(!0));
-      },
-      I = function I(e) {
-        "mouse" === e.pointerType && (g = !1, i.autoplay.paused && C());
-      };
-    n("init", function () {
-      i.params.autoplay.enabled && (i.params.autoplay.pauseOnMouseEnter && (i.el.addEventListener("pointerenter", L), i.el.addEventListener("pointerleave", I)), a().addEventListener("visibilitychange", P), S());
-    }), n("destroy", function () {
-      i.el.removeEventListener("pointerenter", L), i.el.removeEventListener("pointerleave", I), a().removeEventListener("visibilitychange", P), i.autoplay.running && T();
-    }), n("_freeModeStaticRelease", function () {
-      (u || f) && C();
-    }), n("_freeModeNoMomentumRelease", function () {
-      i.params.autoplay.disableOnInteraction ? T() : M(!0, !0);
-    }), n("beforeTransitionStart", function (e, t, s) {
-      !i.destroyed && i.autoplay.running && (s || !i.params.autoplay.disableOnInteraction ? M(!0, !0) : T());
-    }), n("sliderFirstMove", function () {
-      !i.destroyed && i.autoplay.running && (i.params.autoplay.disableOnInteraction ? T() : (p = !0, u = !1, f = !1, m = setTimeout(function () {
-        f = !0, u = !0, M(!0);
-      }, 200)));
-    }), n("touchEnd", function () {
-      if (!i.destroyed && i.autoplay.running && p) {
-        if (clearTimeout(m), clearTimeout(t), i.params.autoplay.disableOnInteraction) return u = !1, void (p = !1);
-        u && i.params.cssMode && C(), u = !1, p = !1;
-      }
-    }), n("slideChange", function () {
-      !i.destroyed && i.autoplay.running && (h = !0);
-    }), Object.assign(i.autoplay, {
-      start: S,
-      stop: T,
-      pause: M,
-      resume: C
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      i = e.on;
-    s({
-      thumbs: {
-        swiper: null,
-        multipleActiveThumbs: !0,
-        autoScrollOffset: 0,
-        slideThumbActiveClass: "swiper-slide-thumb-active",
-        thumbsContainerClass: "swiper-thumbs"
-      }
-    });
-    var r = !1,
-      n = !1;
-    function l() {
-      var e = t.thumbs.swiper;
-      if (!e || e.destroyed) return;
-      var s = e.clickedIndex,
-        a = e.clickedSlide;
-      if (a && a.classList.contains(t.params.thumbs.slideThumbActiveClass)) return;
-      if (null == s) return;
-      var i;
-      i = e.params.loop ? parseInt(e.clickedSlide.getAttribute("data-swiper-slide-index"), 10) : s, t.params.loop ? t.slideToLoop(i) : t.slideTo(i);
-    }
-    function o() {
-      var e = t.params.thumbs;
-      if (r) return !1;
-      r = !0;
-      var s = t.constructor;
-      if (e.swiper instanceof s) t.thumbs.swiper = e.swiper, Object.assign(t.thumbs.swiper.originalParams, {
-        watchSlidesProgress: !0,
-        slideToClickedSlide: !1
-      }), Object.assign(t.thumbs.swiper.params, {
-        watchSlidesProgress: !0,
-        slideToClickedSlide: !1
-      }), t.thumbs.swiper.update();else if (c(e.swiper)) {
-        var _a30 = Object.assign({}, e.swiper);
-        Object.assign(_a30, {
-          watchSlidesProgress: !0,
-          slideToClickedSlide: !1
-        }), t.thumbs.swiper = new s(_a30), n = !0;
-      }
-      return t.thumbs.swiper.el.classList.add(t.params.thumbs.thumbsContainerClass), t.thumbs.swiper.on("tap", l), !0;
-    }
-    function d(e) {
-      var s = t.thumbs.swiper;
-      if (!s || s.destroyed) return;
-      var a = "auto" === s.params.slidesPerView ? s.slidesPerViewDynamic() : s.params.slidesPerView;
-      var i = 1;
-      var r = t.params.thumbs.slideThumbActiveClass;
-      if (t.params.slidesPerView > 1 && !t.params.centeredSlides && (i = t.params.slidesPerView), t.params.thumbs.multipleActiveThumbs || (i = 1), i = Math.floor(i), s.slides.forEach(function (e) {
-        return e.classList.remove(r);
-      }), s.params.loop || s.params.virtual && s.params.virtual.enabled) for (var _e61 = 0; _e61 < i; _e61 += 1) f(s.slidesEl, "[data-swiper-slide-index=\"".concat(t.realIndex + _e61, "\"]")).forEach(function (e) {
-        e.classList.add(r);
-      });else for (var _e62 = 0; _e62 < i; _e62 += 1) s.slides[t.realIndex + _e62] && s.slides[t.realIndex + _e62].classList.add(r);
-      var n = t.params.thumbs.autoScrollOffset,
-        l = n && !s.params.loop;
-      if (t.realIndex !== s.realIndex || l) {
-        var _i14 = s.activeIndex;
-        var _r13, _o6;
-        if (s.params.loop) {
-          var _e63 = s.slides.filter(function (e) {
-            return e.getAttribute("data-swiper-slide-index") === "".concat(t.realIndex);
-          })[0];
-          _r13 = s.slides.indexOf(_e63), _o6 = t.activeIndex > t.previousIndex ? "next" : "prev";
-        } else _r13 = t.realIndex, _o6 = _r13 > t.previousIndex ? "next" : "prev";
-        l && (_r13 += "next" === _o6 ? n : -1 * n), s.visibleSlidesIndexes && s.visibleSlidesIndexes.indexOf(_r13) < 0 && (s.params.centeredSlides ? _r13 = _r13 > _i14 ? _r13 - Math.floor(a / 2) + 1 : _r13 + Math.floor(a / 2) - 1 : _r13 > _i14 && s.params.slidesPerGroup, s.slideTo(_r13, e ? 0 : void 0));
-      }
-    }
-    t.thumbs = {
-      swiper: null
-    }, i("beforeInit", function () {
-      var e = t.params.thumbs;
-      if (e && e.swiper) if ("string" == typeof e.swiper || e.swiper instanceof HTMLElement) {
-        var _s31 = a(),
-          _i15 = function _i15() {
-            var a = "string" == typeof e.swiper ? _s31.querySelector(e.swiper) : e.swiper;
-            if (a && a.swiper) e.swiper = a.swiper, o(), d(!0);else if (a) {
-              var _s32 = function _s32(i) {
-                e.swiper = i.detail[0], a.removeEventListener("init", _s32), o(), d(!0), e.swiper.update(), t.update();
-              };
-              a.addEventListener("init", _s32);
-            }
-            return a;
-          },
-          _r14 = function _r14() {
-            if (t.destroyed) return;
-            _i15() || requestAnimationFrame(_r14);
-          };
-        requestAnimationFrame(_r14);
-      } else o(), d(!0);
-    }), i("slideChange update resize observerUpdate", function () {
-      d();
-    }), i("setTransition", function (e, s) {
-      var a = t.thumbs.swiper;
-      a && !a.destroyed && a.setTransition(s);
-    }), i("beforeDestroy", function () {
-      var e = t.thumbs.swiper;
-      e && !e.destroyed && n && e.destroy();
-    }), Object.assign(t.thumbs, {
-      init: o,
-      update: d
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.emit,
-      i = e.once;
-    s({
-      freeMode: {
-        enabled: !1,
-        momentum: !0,
-        momentumRatio: 1,
-        momentumBounce: !0,
-        momentumBounceRatio: 1,
-        momentumVelocityRatio: 1,
-        sticky: !1,
-        minimumVelocity: .02
-      }
-    }), Object.assign(t, {
-      freeMode: {
-        onTouchStart: function onTouchStart() {
-          if (t.params.cssMode) return;
-          var e = t.getTranslate();
-          t.setTranslate(e), t.setTransition(0), t.touchEventsData.velocities.length = 0, t.freeMode.onTouchEnd({
-            currentPos: t.rtl ? t.translate : -t.translate
-          });
-        },
-        onTouchMove: function onTouchMove() {
-          if (t.params.cssMode) return;
-          var e = t.touchEventsData,
-            s = t.touches;
-          0 === e.velocities.length && e.velocities.push({
-            position: s[t.isHorizontal() ? "startX" : "startY"],
-            time: e.touchStartTime
-          }), e.velocities.push({
-            position: s[t.isHorizontal() ? "currentX" : "currentY"],
-            time: o()
-          });
-        },
-        onTouchEnd: function onTouchEnd(e) {
-          var s = e.currentPos;
-          if (t.params.cssMode) return;
-          var r = t.params,
-            n = t.wrapperEl,
-            l = t.rtlTranslate,
-            d = t.snapGrid,
-            c = t.touchEventsData,
-            p = o() - c.touchStartTime;
-          if (s < -t.minTranslate()) t.slideTo(t.activeIndex);else if (s > -t.maxTranslate()) t.slides.length < d.length ? t.slideTo(d.length - 1) : t.slideTo(t.slides.length - 1);else {
-            if (r.freeMode.momentum) {
-              if (c.velocities.length > 1) {
-                var _e64 = c.velocities.pop(),
-                  _s33 = c.velocities.pop(),
-                  _a31 = _e64.position - _s33.position,
-                  _i16 = _e64.time - _s33.time;
-                t.velocity = _a31 / _i16, t.velocity /= 2, Math.abs(t.velocity) < r.freeMode.minimumVelocity && (t.velocity = 0), (_i16 > 150 || o() - _e64.time > 300) && (t.velocity = 0);
-              } else t.velocity = 0;
-              t.velocity *= r.freeMode.momentumVelocityRatio, c.velocities.length = 0;
-              var _e65 = 1e3 * r.freeMode.momentumRatio;
-              var _s34 = t.velocity * _e65;
-              var _p4 = t.translate + _s34;
-              l && (_p4 = -_p4);
-              var _u3,
-                _m2 = !1;
-              var _h2 = 20 * Math.abs(t.velocity) * r.freeMode.momentumBounceRatio;
-              var _f;
-              if (_p4 < t.maxTranslate()) r.freeMode.momentumBounce ? (_p4 + t.maxTranslate() < -_h2 && (_p4 = t.maxTranslate() - _h2), _u3 = t.maxTranslate(), _m2 = !0, c.allowMomentumBounce = !0) : _p4 = t.maxTranslate(), r.loop && r.centeredSlides && (_f = !0);else if (_p4 > t.minTranslate()) r.freeMode.momentumBounce ? (_p4 - t.minTranslate() > _h2 && (_p4 = t.minTranslate() + _h2), _u3 = t.minTranslate(), _m2 = !0, c.allowMomentumBounce = !0) : _p4 = t.minTranslate(), r.loop && r.centeredSlides && (_f = !0);else if (r.freeMode.sticky) {
-                var _e66;
-                for (var _t46 = 0; _t46 < d.length; _t46 += 1) if (d[_t46] > -_p4) {
-                  _e66 = _t46;
-                  break;
+        else {
+            for (let i = Math.max(activeIndex - amount, 0); i <= Math.min(slideIndexLastInView + amount, len - 1); i += 1) {
+                if (i !== activeIndex && (i > slideIndexLastInView || i < activeIndex)) {
+                    unlazy(swiper, i);
                 }
-                _p4 = Math.abs(d[_e66] - _p4) < Math.abs(d[_e66 - 1] - _p4) || "next" === t.swipeDirection ? d[_e66] : d[_e66 - 1], _p4 = -_p4;
-              }
-              if (_f && i("transitionEnd", function () {
-                t.loopFix();
-              }), 0 !== t.velocity) {
-                if (_e65 = l ? Math.abs((-_p4 - t.translate) / t.velocity) : Math.abs((_p4 - t.translate) / t.velocity), r.freeMode.sticky) {
-                  var _s35 = Math.abs((l ? -_p4 : _p4) - t.translate),
-                    _a32 = t.slidesSizesGrid[t.activeIndex];
-                  _e65 = _s35 < _a32 ? r.speed : _s35 < 2 * _a32 ? 1.5 * r.speed : 2.5 * r.speed;
+            }
+        }
+    };
+
+    function getBreakpoint(breakpoints, base = 'window', containerEl) {
+        if (!breakpoints || (base === 'container' && !containerEl))
+            return undefined;
+        let breakpoint = false;
+        const currentHeight = base === 'window' ? window.innerHeight : containerEl.clientHeight;
+        const points = Object.keys(breakpoints).map((point) => {
+            if (typeof point === 'string' && point.indexOf('@') === 0) {
+                const minRatio = parseFloat(point.substr(1));
+                const value = currentHeight * minRatio;
+                return { value, point };
+            }
+            return { value: point, point };
+        });
+        points.sort((a, b) => parseInt(String(a.value), 10) - parseInt(String(b.value), 10));
+        for (let i = 0; i < points.length; i += 1) {
+            const { point, value } = points[i];
+            if (base === 'window') {
+                if (window.matchMedia(`(min-width: ${value}px)`).matches) {
+                    breakpoint = point;
                 }
-              } else if (r.freeMode.sticky) return void t.slideToClosest();
-              r.freeMode.momentumBounce && _m2 ? (t.updateProgress(_u3), t.setTransition(_e65), t.setTranslate(_p4), t.transitionStart(!0, t.swipeDirection), t.animating = !0, x(n, function () {
-                t && !t.destroyed && c.allowMomentumBounce && (a("momentumBounce"), t.setTransition(r.speed), setTimeout(function () {
-                  t.setTranslate(_u3), x(n, function () {
-                    t && !t.destroyed && t.transitionEnd();
-                  });
-                }, 0));
-              })) : t.velocity ? (a("_freeModeNoMomentumRelease"), t.updateProgress(_p4), t.setTransition(_e65), t.setTranslate(_p4), t.transitionStart(!0, t.swipeDirection), t.animating || (t.animating = !0, x(n, function () {
-                t && !t.destroyed && t.transitionEnd();
-              }))) : t.updateProgress(_p4), t.updateActiveIndex(), t.updateSlidesClasses();
-            } else {
-              if (r.freeMode.sticky) return void t.slideToClosest();
-              r.freeMode && a("_freeModeNoMomentumRelease");
             }
-            (!r.freeMode.momentum || p >= r.longSwipesMs) && (a("_freeModeStaticRelease"), t.updateProgress(), t.updateActiveIndex(), t.updateSlidesClasses());
-          }
+            else if (value <= containerEl.clientWidth) {
+                breakpoint = point;
+            }
         }
-      }
-    });
-  }, function (e) {
-    var t,
-      s,
-      a,
-      i,
-      r = e.swiper,
-      n = e.extendParams,
-      l = e.on;
-    n({
-      grid: {
-        rows: 1,
-        fill: "column"
-      }
-    });
-    var o = function o() {
-      var e = r.params.spaceBetween;
-      return "string" == typeof e && e.indexOf("%") >= 0 ? e = parseFloat(e.replace("%", "")) / 100 * r.size : "string" == typeof e && (e = parseFloat(e)), e;
+        return breakpoint || 'max';
+    }
+
+    const isGridEnabled = (swiper, params) => {
+        return !!(swiper.grid && params.grid && params.grid.rows > 1);
     };
-    l("init", function () {
-      i = r.params.grid && r.params.grid.rows > 1;
-    }), l("update", function () {
-      var e = r.params,
-        t = r.el,
-        s = e.grid && e.grid.rows > 1;
-      i && !s ? (t.classList.remove("".concat(e.containerModifierClass, "grid"), "".concat(e.containerModifierClass, "grid-column")), a = 1, r.emitContainerClasses()) : !i && s && (t.classList.add("".concat(e.containerModifierClass, "grid")), "column" === e.grid.fill && t.classList.add("".concat(e.containerModifierClass, "grid-column")), r.emitContainerClasses()), i = s;
-    }), r.grid = {
-      initSlides: function initSlides(e) {
-        var i = r.params.slidesPerView,
-          _r$params$grid = r.params.grid,
-          n = _r$params$grid.rows,
-          l = _r$params$grid.fill,
-          o = r.virtual && r.params.virtual.enabled ? r.virtual.slides.length : e.length;
-        a = Math.floor(o / n), t = Math.floor(o / n) === o / n ? o : Math.ceil(o / n) * n, "auto" !== i && "row" === l && (t = Math.max(t, i * n)), s = t / n;
-      },
-      unsetSlides: function unsetSlides() {
-        r.slides && r.slides.forEach(function (e) {
-          e.swiperSlideGridSet && (e.style.height = "", e.style[r.getDirectionLabel("margin-top")] = "");
-        });
-      },
-      updateSlide: function updateSlide(e, i, n) {
-        var l = r.params.slidesPerGroup,
-          d = o(),
-          _r$params$grid2 = r.params.grid,
-          c = _r$params$grid2.rows,
-          p = _r$params$grid2.fill,
-          u = r.virtual && r.params.virtual.enabled ? r.virtual.slides.length : n.length;
-        var m, h, f;
-        if ("row" === p && l > 1) {
-          var _s36 = Math.floor(e / (l * c)),
-            _a33 = e - c * l * _s36,
-            _r15 = 0 === _s36 ? l : Math.min(Math.ceil((u - _s36 * c * l) / c), l);
-          f = Math.floor(_a33 / _r15), h = _a33 - f * _r15 + _s36 * l, m = h + f * t / c, i.style.order = m;
-        } else "column" === p ? (h = Math.floor(e / c), f = e - h * c, (h > a || h === a && f === c - 1) && (f += 1, f >= c && (f = 0, h += 1))) : (f = Math.floor(e / s), h = e - f * s);
-        i.row = f, i.column = h, i.style.height = "calc((100% - ".concat((c - 1) * d, "px) / ").concat(c, ")"), i.style[r.getDirectionLabel("margin-top")] = 0 !== f ? d && "".concat(d, "px") : "", i.swiperSlideGridSet = !0;
-      },
-      updateWrapperSize: function updateWrapperSize(e, s) {
-        var _r$params = r.params,
-          a = _r$params.centeredSlides,
-          i = _r$params.roundLengths,
-          n = o(),
-          l = r.params.grid.rows;
-        if (r.virtualSize = (e + n) * t, r.virtualSize = Math.ceil(r.virtualSize / l) - n, r.params.cssMode || (r.wrapperEl.style[r.getDirectionLabel("width")] = "".concat(r.virtualSize + n, "px")), a) {
-          var _e67 = [];
-          for (var _t47 = 0; _t47 < s.length; _t47 += 1) {
-            var _a34 = s[_t47];
-            i && (_a34 = Math.floor(_a34)), s[_t47] < r.virtualSize + s[0] && _e67.push(_a34);
-          }
-          s.splice(0, s.length), s.push.apply(s, _e67);
+    function setBreakpoint() {
+        const swiper = this;
+        const { realIndex, initialized, params, el } = swiper;
+        const breakpoints = params.breakpoints;
+        if (!breakpoints || (breakpoints && Object.keys(breakpoints).length === 0))
+            return;
+        // Get breakpoint for window/container width and update parameters
+        const breakpointsBase = params.breakpointsBase === 'window' || !params.breakpointsBase
+            ? params.breakpointsBase
+            : 'container';
+        const breakpointContainer = ['window', 'container'].includes(params.breakpointsBase) || !params.breakpointsBase
+            ? swiper.el
+            : document.querySelector(params.breakpointsBase);
+        const breakpoint = swiper.getBreakpoint(breakpoints, breakpointsBase, breakpointContainer);
+        if (!breakpoint || swiper.currentBreakpoint === breakpoint)
+            return;
+        const breakpointsRecord = breakpoints;
+        const breakpointOnlyParams = breakpoint in breakpointsRecord ? breakpointsRecord[breakpoint] : undefined;
+        const breakpointParams = breakpointOnlyParams || swiper.originalParams;
+        const wasMultiRow = isGridEnabled(swiper, params);
+        const isMultiRow = isGridEnabled(swiper, breakpointParams);
+        const wasGrabCursor = swiper.params.grabCursor;
+        const isGrabCursor = breakpointParams.grabCursor;
+        const wasEnabled = params.enabled;
+        if (wasMultiRow && !isMultiRow) {
+            el.classList.remove(`${params.containerModifierClass}grid`, `${params.containerModifierClass}grid-column`);
+            swiper.emitContainerClasses();
         }
-      }
+        else if (!wasMultiRow && isMultiRow) {
+            el.classList.add(`${params.containerModifierClass}grid`);
+            if ((breakpointParams.grid.fill && breakpointParams.grid.fill === 'column') ||
+                (!breakpointParams.grid.fill && params.grid.fill === 'column')) {
+                el.classList.add(`${params.containerModifierClass}grid-column`);
+            }
+            swiper.emitContainerClasses();
+        }
+        if (wasGrabCursor && !isGrabCursor) {
+            swiper.unsetGrabCursor();
+        }
+        else if (!wasGrabCursor && isGrabCursor) {
+            swiper.setGrabCursor();
+        }
+        const moduleOpt = (opts, prop) => opts[prop];
+        ['navigation', 'pagination', 'scrollbar'].forEach((prop) => {
+            const bpOpts = moduleOpt(breakpointParams, prop);
+            if (typeof bpOpts === 'undefined')
+                return;
+            const paramsOpts = moduleOpt(params, prop);
+            const wasModuleEnabled = typeof paramsOpts === 'object' && paramsOpts !== null && paramsOpts.enabled;
+            const isModuleEnabled = typeof bpOpts === 'object' && bpOpts !== null && bpOpts.enabled;
+            const moduleApi = swiper[prop];
+            if (wasModuleEnabled && !isModuleEnabled)
+                moduleApi?.disable?.();
+            if (!wasModuleEnabled && isModuleEnabled)
+                moduleApi?.enable?.();
+        });
+        const directionChanged = breakpointParams.direction && breakpointParams.direction !== params.direction;
+        const needsReLoop = params.loop && (breakpointParams.slidesPerView !== params.slidesPerView || directionChanged);
+        const wasLoop = params.loop;
+        if (directionChanged && initialized) {
+            swiper.changeDirection();
+        }
+        extend(swiper.params, breakpointParams);
+        const isEnabled = swiper.params.enabled;
+        const hasLoop = swiper.params.loop;
+        Object.assign(swiper, {
+            allowTouchMove: swiper.params.allowTouchMove,
+            allowSlideNext: swiper.params.allowSlideNext,
+            allowSlidePrev: swiper.params.allowSlidePrev,
+        });
+        if (wasEnabled && !isEnabled) {
+            swiper.disable();
+        }
+        else if (!wasEnabled && isEnabled) {
+            swiper.enable();
+        }
+        swiper.currentBreakpoint = breakpoint;
+        swiper.emit('_beforeBreakpoint', breakpointParams);
+        if (initialized) {
+            // Lay out with the new params before loopCreate(), so loopFix() sees current sizes and
+            // isLocked state (a slider locked by watchOverflow skips loop entirely, #8228)
+            if (needsReLoop) {
+                swiper.loopDestroy();
+                swiper.updateSlides();
+                swiper.loopCreate(realIndex);
+            }
+            else if (!wasLoop && hasLoop) {
+                swiper.updateSlides();
+                swiper.loopCreate(realIndex);
+            }
+            else if (wasLoop && !hasLoop) {
+                swiper.loopDestroy();
+            }
+        }
+        swiper.emit('breakpoint', breakpointParams);
+    }
+
+    var breakpoints = { setBreakpoint, getBreakpoint };
+
+    function checkOverflow() {
+        const swiper = this;
+        const { isLocked: wasLocked, params } = swiper;
+        const { slidesOffsetBefore } = params;
+        if (slidesOffsetBefore) {
+            const lastSlideIndex = swiper.slides.length - 1;
+            const lastSlideRightEdge = swiper.slidesGrid[lastSlideIndex] +
+                swiper.slidesSizesGrid[lastSlideIndex] +
+                slidesOffsetBefore * 2;
+            swiper.isLocked = swiper.size > lastSlideRightEdge;
+        }
+        else {
+            swiper.isLocked = swiper.snapGrid.length === 1;
+        }
+        if (params.allowSlideNext === true) {
+            swiper.allowSlideNext = !swiper.isLocked;
+        }
+        if (params.allowSlidePrev === true) {
+            swiper.allowSlidePrev = !swiper.isLocked;
+        }
+        if (wasLocked && wasLocked !== swiper.isLocked) {
+            swiper.isEnd = false;
+        }
+        if (wasLocked !== swiper.isLocked) {
+            swiper.emit(swiper.isLocked ? 'lock' : 'unlock');
+        }
+    }
+    var checkOverflow$1 = { checkOverflow };
+
+    function prepareClasses(entries, prefix) {
+        const resultClasses = [];
+        entries.forEach((item) => {
+            if (typeof item === 'object') {
+                Object.keys(item).forEach((classNames) => {
+                    if (item[classNames]) {
+                        resultClasses.push(prefix + classNames);
+                    }
+                });
+            }
+            else if (typeof item === 'string') {
+                resultClasses.push(prefix + item);
+            }
+        });
+        return resultClasses;
+    }
+    function addClasses() {
+        const swiper = this;
+        const { classNames, params, rtl, el, device } = swiper;
+        // oxfmt-ignore
+        const suffixes = prepareClasses([
+            'initialized',
+            params.direction,
+            { 'free-mode': swiper.params.freeMode && params.freeMode.enabled },
+            { 'autoheight': params.autoHeight },
+            { 'rtl': rtl },
+            { 'grid': params.grid && params.grid.rows > 1 },
+            { 'grid-column': params.grid && params.grid.rows > 1 && params.grid.fill === 'column' },
+            { 'android': device.android },
+            { 'ios': device.ios },
+            { 'css-mode': params.cssMode },
+            { 'centered': params.cssMode && params.centeredSlides },
+            { 'watch-progress': params.watchSlidesProgress },
+        ], params.containerModifierClass);
+        classNames.push(...suffixes);
+        el.classList.add(...classNames);
+        swiper.emitContainerClasses();
+    }
+
+    function removeClasses() {
+        const swiper = this;
+        const { el, classNames } = swiper;
+        if (!el || typeof el === 'string')
+            return;
+        el.classList.remove(...classNames);
+        swiper.emitContainerClasses();
+    }
+
+    var classes = { addClasses, removeClasses };
+
+    const defaults = {
+        init: true,
+        direction: 'horizontal',
+        oneWayMovement: false,
+        swiperElementNodeName: 'SWIPER-CONTAINER',
+        touchEventsTarget: 'wrapper',
+        initialSlide: 0,
+        speed: 300,
+        cssMode: false,
+        updateOnWindowResize: true,
+        resizeObserver: true,
+        nested: false,
+        createElements: false,
+        eventsPrefix: 'swiper',
+        enabled: true,
+        focusableElements: 'input, select, option, textarea, button, video, label',
+        // Overrides
+        width: null,
+        height: null,
+        //
+        preventInteractionOnTransition: false,
+        // ssr
+        userAgent: null,
+        url: null,
+        // To support iOS's swipe-to-go-back gesture (when being used in-app).
+        edgeSwipeDetection: false,
+        edgeSwipeThreshold: 20,
+        // Autoheight
+        autoHeight: false,
+        // Set wrapper width
+        setWrapperSize: false,
+        // Virtual Translate
+        virtualTranslate: false,
+        // Effects
+        effect: 'slide',
+        // Breakpoints
+        breakpoints: undefined,
+        breakpointsBase: 'window',
+        // Slides grid
+        spaceBetween: 0,
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        slidesPerGroupSkip: 0,
+        slidesPerGroupAuto: false,
+        centeredSlides: false,
+        centeredSlidesBounds: false,
+        slidesOffsetBefore: 0,
+        slidesOffsetAfter: 0,
+        normalizeSlideIndex: true,
+        centerInsufficientSlides: false,
+        snapToSlideEdge: false,
+        // Disable swiper and hide navigation when container not overflow
+        watchOverflow: true,
+        // Round length
+        roundLengths: false,
+        // Touches
+        touchRatio: 1,
+        touchAngle: 45,
+        simulateTouch: true,
+        shortSwipes: true,
+        longSwipes: true,
+        longSwipesRatio: 0.5,
+        longSwipesMs: 300,
+        followFinger: true,
+        allowTouchMove: true,
+        threshold: 5,
+        touchMoveStopPropagation: false,
+        touchStartPreventDefault: true,
+        touchStartForcePreventDefault: false,
+        touchReleaseOnEdges: false,
+        // Unique Navigation Elements
+        uniqueNavElements: true,
+        // Resistance
+        resistance: true,
+        resistanceRatio: 0.85,
+        // Progress
+        watchSlidesProgress: false,
+        // Cursor
+        grabCursor: false,
+        // Clicks
+        preventClicks: true,
+        preventClicksPropagation: true,
+        slideToClickedSlide: false,
+        // loop
+        loop: false,
+        loopAddBlankSlides: true,
+        loopAdditionalSlides: 0,
+        loopPreventsSliding: true,
+        // rewind
+        rewind: false,
+        // Swiping/no swiping
+        allowSlidePrev: true,
+        allowSlideNext: true,
+        swipeHandler: null,
+        noSwiping: true,
+        noSwipingClass: 'swiper-no-swiping',
+        noSwipingSelector: null,
+        // Passive Listeners
+        passiveListeners: true,
+        maxBackfaceHiddenSlides: 10,
+        // NS
+        containerModifierClass: 'swiper-',
+        slideClass: 'swiper-slide',
+        slideBlankClass: 'swiper-slide-blank',
+        slideActiveClass: 'swiper-slide-active',
+        slideVisibleClass: 'swiper-slide-visible',
+        slideFullyVisibleClass: 'swiper-slide-fully-visible',
+        slideNextClass: 'swiper-slide-next',
+        slidePrevClass: 'swiper-slide-prev',
+        wrapperClass: 'swiper-wrapper',
+        lazyPreload: true,
+        lazyPreloaderClass: 'swiper-lazy-preloader',
+        lazyPreloadPrevNext: 0,
+        // Callbacks
+        runCallbacksOnInit: true,
+        // Internals
+        _emitClasses: false,
     };
-  }, function (e) {
-    var t = e.swiper;
-    Object.assign(t, {
-      appendSlide: ie.bind(t),
-      prependSlide: re.bind(t),
-      addSlide: ne.bind(t),
-      removeSlide: le.bind(t),
-      removeAllSlides: oe.bind(t)
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      fadeEffect: {
-        crossFade: !1
-      }
-    }), de({
-      effect: "fade",
-      swiper: t,
-      on: a,
-      setTranslate: function setTranslate() {
-        var e = t.slides;
-        t.params.fadeEffect;
-        for (var _s37 = 0; _s37 < e.length; _s37 += 1) {
-          var _e68 = t.slides[_s37];
-          var _a35 = -_e68.swiperSlideOffset;
-          t.params.virtualTranslate || (_a35 -= t.translate);
-          var _i17 = 0;
-          t.isHorizontal() || (_i17 = _a35, _a35 = 0);
-          var _r16 = t.params.fadeEffect.crossFade ? Math.max(1 - Math.abs(_e68.progress), 0) : 1 + Math.min(Math.max(_e68.progress, -1), 0),
-            _n8 = ce(0, _e68);
-          _n8.style.opacity = _r16, _n8.style.transform = "translate3d(".concat(_a35, "px, ").concat(_i17, "px, 0px)");
-        }
-      },
-      setTransition: function setTransition(e) {
-        var s = t.slides.map(function (e) {
-          return h(e);
-        });
-        s.forEach(function (t) {
-          t.style.transitionDuration = "".concat(e, "ms");
-        }), pe({
-          swiper: t,
-          duration: e,
-          transformElements: s,
-          allSlides: !0
-        });
-      },
-      overwriteParams: function overwriteParams() {
-        return {
-          slidesPerView: 1,
-          slidesPerGroup: 1,
-          watchSlidesProgress: !0,
-          spaceBetween: 0,
-          virtualTranslate: !t.params.cssMode
-        };
-      }
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      cubeEffect: {
-        slideShadows: !0,
-        shadow: !0,
-        shadowOffset: 20,
-        shadowScale: .94
-      }
-    });
-    var i = function i(e, t, s) {
-      var a = s ? e.querySelector(".swiper-slide-shadow-left") : e.querySelector(".swiper-slide-shadow-top"),
-        i = s ? e.querySelector(".swiper-slide-shadow-right") : e.querySelector(".swiper-slide-shadow-bottom");
-      a || (a = v("div", ("swiper-slide-shadow-cube swiper-slide-shadow-" + (s ? "left" : "top")).split(" ")), e.append(a)), i || (i = v("div", ("swiper-slide-shadow-cube swiper-slide-shadow-" + (s ? "right" : "bottom")).split(" ")), e.append(i)), a && (a.style.opacity = Math.max(-t, 0)), i && (i.style.opacity = Math.max(t, 0));
-    };
-    de({
-      effect: "cube",
-      swiper: t,
-      on: a,
-      setTranslate: function setTranslate() {
-        var e = t.el,
-          s = t.wrapperEl,
-          a = t.slides,
-          r = t.width,
-          n = t.height,
-          l = t.rtlTranslate,
-          o = t.size,
-          d = t.browser,
-          c = t.params.cubeEffect,
-          p = t.isHorizontal(),
-          u = t.virtual && t.params.virtual.enabled;
-        var m,
-          h = 0;
-        c.shadow && (p ? (m = t.wrapperEl.querySelector(".swiper-cube-shadow"), m || (m = v("div", "swiper-cube-shadow"), t.wrapperEl.append(m)), m.style.height = "".concat(r, "px")) : (m = e.querySelector(".swiper-cube-shadow"), m || (m = v("div", "swiper-cube-shadow"), e.append(m))));
-        for (var _e69 = 0; _e69 < a.length; _e69 += 1) {
-          var _s38 = a[_e69];
-          var _r17 = _e69;
-          u && (_r17 = parseInt(_s38.getAttribute("data-swiper-slide-index"), 10));
-          var _n9 = 90 * _r17,
-            _d3 = Math.floor(_n9 / 360);
-          l && (_n9 = -_n9, _d3 = Math.floor(-_n9 / 360));
-          var _m3 = Math.max(Math.min(_s38.progress, 1), -1);
-          var _f2 = 0,
-            _g = 0,
-            _v = 0;
-          _r17 % 4 == 0 ? (_f2 = 4 * -_d3 * o, _v = 0) : (_r17 - 1) % 4 == 0 ? (_f2 = 0, _v = 4 * -_d3 * o) : (_r17 - 2) % 4 == 0 ? (_f2 = o + 4 * _d3 * o, _v = o) : (_r17 - 3) % 4 == 0 && (_f2 = -o, _v = 3 * o + 4 * o * _d3), l && (_f2 = -_f2), p || (_g = _f2, _f2 = 0);
-          var _w = "rotateX(".concat(p ? 0 : -_n9, "deg) rotateY(").concat(p ? _n9 : 0, "deg) translate3d(").concat(_f2, "px, ").concat(_g, "px, ").concat(_v, "px)");
-          _m3 <= 1 && _m3 > -1 && (h = 90 * _r17 + 90 * _m3, l && (h = 90 * -_r17 - 90 * _m3), t.browser && t.browser.need3dFix && Math.abs(h) / 90 % 2 == 1 && (h += .001)), _s38.style.transform = _w, c.slideShadows && i(_s38, _m3, p);
-        }
-        if (s.style.transformOrigin = "50% 50% -".concat(o / 2, "px"), s.style["-webkit-transform-origin"] = "50% 50% -".concat(o / 2, "px"), c.shadow) if (p) m.style.transform = "translate3d(0px, ".concat(r / 2 + c.shadowOffset, "px, ").concat(-r / 2, "px) rotateX(89.99deg) rotateZ(0deg) scale(").concat(c.shadowScale, ")");else {
-          var _e70 = Math.abs(h) - 90 * Math.floor(Math.abs(h) / 90),
-            _t48 = 1.5 - (Math.sin(2 * _e70 * Math.PI / 360) / 2 + Math.cos(2 * _e70 * Math.PI / 360) / 2),
-            _s39 = c.shadowScale,
-            _a36 = c.shadowScale / _t48,
-            _i18 = c.shadowOffset;
-          m.style.transform = "scale3d(".concat(_s39, ", 1, ").concat(_a36, ") translate3d(0px, ").concat(n / 2 + _i18, "px, ").concat(-n / 2 / _a36, "px) rotateX(-89.99deg)");
-        }
-        var f = (d.isSafari || d.isWebView) && d.needPerspectiveFix ? -o / 2 : 0;
-        s.style.transform = "translate3d(0px,0,".concat(f, "px) rotateX(").concat(t.isHorizontal() ? 0 : h, "deg) rotateY(").concat(t.isHorizontal() ? -h : 0, "deg)"), s.style.setProperty("--swiper-cube-translate-z", "".concat(f, "px"));
-      },
-      setTransition: function setTransition(e) {
-        var s = t.el,
-          a = t.slides;
-        if (a.forEach(function (t) {
-          t.style.transitionDuration = "".concat(e, "ms"), t.querySelectorAll(".swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left").forEach(function (t) {
-            t.style.transitionDuration = "".concat(e, "ms");
-          });
-        }), t.params.cubeEffect.shadow && !t.isHorizontal()) {
-          var _t49 = s.querySelector(".swiper-cube-shadow");
-          _t49 && (_t49.style.transitionDuration = "".concat(e, "ms"));
-        }
-      },
-      recreateShadows: function recreateShadows() {
-        var e = t.isHorizontal();
-        t.slides.forEach(function (t) {
-          var s = Math.max(Math.min(t.progress, 1), -1);
-          i(t, s, e);
-        });
-      },
-      getEffectParams: function getEffectParams() {
-        return t.params.cubeEffect;
-      },
-      perspective: function perspective() {
-        return !0;
-      },
-      overwriteParams: function overwriteParams() {
-        return {
-          slidesPerView: 1,
-          slidesPerGroup: 1,
-          watchSlidesProgress: !0,
-          resistanceRatio: 0,
-          spaceBetween: 0,
-          centeredSlides: !1,
-          virtualTranslate: !0
-        };
-      }
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      flipEffect: {
-        slideShadows: !0,
-        limitRotation: !0
-      }
-    });
-    var i = function i(e, s) {
-      var a = t.isHorizontal() ? e.querySelector(".swiper-slide-shadow-left") : e.querySelector(".swiper-slide-shadow-top"),
-        i = t.isHorizontal() ? e.querySelector(".swiper-slide-shadow-right") : e.querySelector(".swiper-slide-shadow-bottom");
-      a || (a = ue("flip", e, t.isHorizontal() ? "left" : "top")), i || (i = ue("flip", e, t.isHorizontal() ? "right" : "bottom")), a && (a.style.opacity = Math.max(-s, 0)), i && (i.style.opacity = Math.max(s, 0));
-    };
-    de({
-      effect: "flip",
-      swiper: t,
-      on: a,
-      setTranslate: function setTranslate() {
-        var e = t.slides,
-          s = t.rtlTranslate,
-          a = t.params.flipEffect;
-        for (var _r18 = 0; _r18 < e.length; _r18 += 1) {
-          var _n10 = e[_r18];
-          var _l8 = _n10.progress;
-          t.params.flipEffect.limitRotation && (_l8 = Math.max(Math.min(_n10.progress, 1), -1));
-          var _o7 = _n10.swiperSlideOffset;
-          var _d4 = -180 * _l8,
-            _c3 = 0,
-            _p5 = t.params.cssMode ? -_o7 - t.translate : -_o7,
-            _u4 = 0;
-          t.isHorizontal() ? s && (_d4 = -_d4) : (_u4 = _p5, _p5 = 0, _c3 = -_d4, _d4 = 0), t.browser && t.browser.need3dFix && (Math.abs(_d4) / 90 % 2 == 1 && (_d4 += .001), Math.abs(_c3) / 90 % 2 == 1 && (_c3 += .001)), _n10.style.zIndex = -Math.abs(Math.round(_l8)) + e.length, a.slideShadows && i(_n10, _l8);
-          var _m4 = "translate3d(".concat(_p5, "px, ").concat(_u4, "px, 0px) rotateX(").concat(_c3, "deg) rotateY(").concat(_d4, "deg)");
-          ce(0, _n10).style.transform = _m4;
-        }
-      },
-      setTransition: function setTransition(e) {
-        var s = t.slides.map(function (e) {
-          return h(e);
-        });
-        s.forEach(function (t) {
-          t.style.transitionDuration = "".concat(e, "ms"), t.querySelectorAll(".swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left").forEach(function (t) {
-            t.style.transitionDuration = "".concat(e, "ms");
-          });
-        }), pe({
-          swiper: t,
-          duration: e,
-          transformElements: s
-        });
-      },
-      recreateShadows: function recreateShadows() {
-        t.params.flipEffect, t.slides.forEach(function (e) {
-          var s = e.progress;
-          t.params.flipEffect.limitRotation && (s = Math.max(Math.min(e.progress, 1), -1)), i(e, s);
-        });
-      },
-      getEffectParams: function getEffectParams() {
-        return t.params.flipEffect;
-      },
-      perspective: function perspective() {
-        return !0;
-      },
-      overwriteParams: function overwriteParams() {
-        return {
-          slidesPerView: 1,
-          slidesPerGroup: 1,
-          watchSlidesProgress: !0,
-          spaceBetween: 0,
-          virtualTranslate: !t.params.cssMode
-        };
-      }
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      coverflowEffect: {
-        rotate: 50,
-        stretch: 0,
-        depth: 100,
-        scale: 1,
-        modifier: 1,
-        slideShadows: !0
-      }
-    }), de({
-      effect: "coverflow",
-      swiper: t,
-      on: a,
-      setTranslate: function setTranslate() {
-        var e = t.width,
-          s = t.height,
-          a = t.slides,
-          i = t.slidesSizesGrid,
-          r = t.params.coverflowEffect,
-          n = t.isHorizontal(),
-          l = t.translate,
-          o = n ? e / 2 - l : s / 2 - l,
-          d = n ? r.rotate : -r.rotate,
-          c = r.depth;
-        for (var _e71 = 0, _s40 = a.length; _e71 < _s40; _e71 += 1) {
-          var _s41 = a[_e71],
-            _l9 = i[_e71],
-            _p6 = (o - _s41.swiperSlideOffset - _l9 / 2) / _l9,
-            _u5 = "function" == typeof r.modifier ? r.modifier(_p6) : _p6 * r.modifier;
-          var _m5 = n ? d * _u5 : 0,
-            _h3 = n ? 0 : d * _u5,
-            _f3 = -c * Math.abs(_u5),
-            _g2 = r.stretch;
-          "string" == typeof _g2 && -1 !== _g2.indexOf("%") && (_g2 = parseFloat(r.stretch) / 100 * _l9);
-          var _v2 = n ? 0 : _g2 * _u5,
-            _w2 = n ? _g2 * _u5 : 0,
-            _b = 1 - (1 - r.scale) * Math.abs(_u5);
-          Math.abs(_w2) < .001 && (_w2 = 0), Math.abs(_v2) < .001 && (_v2 = 0), Math.abs(_f3) < .001 && (_f3 = 0), Math.abs(_m5) < .001 && (_m5 = 0), Math.abs(_h3) < .001 && (_h3 = 0), Math.abs(_b) < .001 && (_b = 0), t.browser && t.browser.need3dFix && (Math.abs(_m5) / 90 % 2 == 1 && (_m5 += .001), Math.abs(_h3) / 90 % 2 == 1 && (_h3 += .001));
-          var _y = "translate3d(".concat(_w2, "px,").concat(_v2, "px,").concat(_f3, "px)  rotateX(").concat(_h3, "deg) rotateY(").concat(_m5, "deg) scale(").concat(_b, ")");
-          if (ce(0, _s41).style.transform = _y, _s41.style.zIndex = 1 - Math.abs(Math.round(_u5)), r.slideShadows) {
-            var _e72 = n ? _s41.querySelector(".swiper-slide-shadow-left") : _s41.querySelector(".swiper-slide-shadow-top"),
-              _t50 = n ? _s41.querySelector(".swiper-slide-shadow-right") : _s41.querySelector(".swiper-slide-shadow-bottom");
-            _e72 || (_e72 = ue("coverflow", _s41, n ? "left" : "top")), _t50 || (_t50 = ue("coverflow", _s41, n ? "right" : "bottom")), _e72 && (_e72.style.opacity = _u5 > 0 ? _u5 : 0), _t50 && (_t50.style.opacity = -_u5 > 0 ? -_u5 : 0);
-          }
-        }
-      },
-      setTransition: function setTransition(e) {
-        t.slides.map(function (e) {
-          return h(e);
-        }).forEach(function (t) {
-          t.style.transitionDuration = "".concat(e, "ms"), t.querySelectorAll(".swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left").forEach(function (t) {
-            t.style.transitionDuration = "".concat(e, "ms");
-          });
-        });
-      },
-      perspective: function perspective() {
-        return !0;
-      },
-      overwriteParams: function overwriteParams() {
-        return {
-          watchSlidesProgress: !0
-        };
-      }
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      creativeEffect: {
-        limitProgress: 1,
-        shadowPerProgress: !1,
-        progressMultiplier: 1,
-        perspective: !0,
-        prev: {
-          translate: [0, 0, 0],
-          rotate: [0, 0, 0],
-          opacity: 1,
-          scale: 1
+
+    var eventsEmitter = {
+        on(events, handler, priority) {
+            const self = this;
+            if (!self.eventsListeners || self.destroyed)
+                return self;
+            if (typeof handler !== 'function')
+                return self;
+            const method = priority ? 'unshift' : 'push';
+            events.split(' ').forEach((event) => {
+                if (!self.eventsListeners[event])
+                    self.eventsListeners[event] = [];
+                self.eventsListeners[event][method](handler);
+            });
+            return self;
         },
-        next: {
-          translate: [0, 0, 0],
-          rotate: [0, 0, 0],
-          opacity: 1,
-          scale: 1
-        }
-      }
-    });
-    var i = function i(e) {
-      return "string" == typeof e ? e : "".concat(e, "px");
-    };
-    de({
-      effect: "creative",
-      swiper: t,
-      on: a,
-      setTranslate: function setTranslate() {
-        var e = t.slides,
-          s = t.wrapperEl,
-          a = t.slidesSizesGrid,
-          r = t.params.creativeEffect,
-          n = r.progressMultiplier,
-          l = t.params.centeredSlides;
-        if (l) {
-          var _e73 = a[0] / 2 - t.params.slidesOffsetBefore || 0;
-          s.style.transform = "translateX(calc(50% - ".concat(_e73, "px))");
-        }
-        var _loop2 = function _loop2() {
-          var a = e[_s42],
-            o = a.progress,
-            d = Math.min(Math.max(a.progress, -r.limitProgress), r.limitProgress);
-          var c = d;
-          l || (c = Math.min(Math.max(a.originalProgress, -r.limitProgress), r.limitProgress));
-          var p = a.swiperSlideOffset,
-            u = [t.params.cssMode ? -p - t.translate : -p, 0, 0],
-            m = [0, 0, 0];
-          var h = !1;
-          t.isHorizontal() || (u[1] = u[0], u[0] = 0);
-          var f = {
-            translate: [0, 0, 0],
-            rotate: [0, 0, 0],
-            scale: 1,
-            opacity: 1
-          };
-          d < 0 ? (f = r.next, h = !0) : d > 0 && (f = r.prev, h = !0), u.forEach(function (e, t) {
-            u[t] = "calc(".concat(e, "px + (").concat(i(f.translate[t]), " * ").concat(Math.abs(d * n), "))");
-          }), m.forEach(function (e, s) {
-            var a = f.rotate[s] * Math.abs(d * n);
-            t.browser && t.browser.need3dFix && Math.abs(a) / 90 % 2 == 1 && (a += .001), m[s] = a;
-          }), a.style.zIndex = -Math.abs(Math.round(o)) + e.length;
-          var g = u.join(", "),
-            v = "rotateX(".concat(m[0], "deg) rotateY(").concat(m[1], "deg) rotateZ(").concat(m[2], "deg)"),
-            w = c < 0 ? "scale(".concat(1 + (1 - f.scale) * c * n, ")") : "scale(".concat(1 - (1 - f.scale) * c * n, ")"),
-            b = c < 0 ? 1 + (1 - f.opacity) * c * n : 1 - (1 - f.opacity) * c * n,
-            y = "translate3d(".concat(g, ") ").concat(v, " ").concat(w);
-          if (h && f.shadow || !h) {
-            var _e74 = a.querySelector(".swiper-slide-shadow");
-            if (!_e74 && f.shadow && (_e74 = ue("creative", a)), _e74) {
-              var _t51 = r.shadowPerProgress ? d * (1 / r.limitProgress) : d;
-              _e74.style.opacity = Math.min(Math.max(Math.abs(_t51), 0), 1);
+        once(events, handler, priority) {
+            const self = this;
+            if (!self.eventsListeners || self.destroyed)
+                return self;
+            if (typeof handler !== 'function')
+                return self;
+            const onceHandler = function onceHandlerFn(...args) {
+                self.off(events, onceHandler);
+                if (onceHandler.__emitterProxy) {
+                    delete onceHandler.__emitterProxy;
+                }
+                handler.apply(self, args);
+            };
+            onceHandler.__emitterProxy = handler;
+            return self.on(events, onceHandler, priority);
+        },
+        onAny(handler, priority) {
+            const self = this;
+            if (!self.eventsListeners || self.destroyed)
+                return self;
+            if (typeof handler !== 'function')
+                return self;
+            const method = priority ? 'unshift' : 'push';
+            if (self.eventsAnyListeners.indexOf(handler) < 0) {
+                self.eventsAnyListeners[method](handler);
             }
-          }
-          var E = ce(0, a);
-          E.style.transform = y, E.style.opacity = b, f.origin && (E.style.transformOrigin = f.origin);
-        };
-        for (var _s42 = 0; _s42 < e.length; _s42 += 1) {
-          _loop2();
+            return self;
+        },
+        offAny(handler) {
+            const self = this;
+            if (!self.eventsListeners || self.destroyed)
+                return self;
+            if (!self.eventsAnyListeners)
+                return self;
+            const index = self.eventsAnyListeners.indexOf(handler);
+            if (index >= 0) {
+                self.eventsAnyListeners.splice(index, 1);
+            }
+            return self;
+        },
+        off(events, handler) {
+            const self = this;
+            if (!self.eventsListeners || self.destroyed)
+                return self;
+            if (!self.eventsListeners)
+                return self;
+            events.split(' ').forEach((event) => {
+                if (typeof handler === 'undefined') {
+                    self.eventsListeners[event] = [];
+                }
+                else if (self.eventsListeners[event]) {
+                    self.eventsListeners[event].forEach((eventHandler, index) => {
+                        if (eventHandler === handler ||
+                            (eventHandler.__emitterProxy && eventHandler.__emitterProxy === handler)) {
+                            self.eventsListeners[event].splice(index, 1);
+                        }
+                    });
+                }
+            });
+            return self;
+        },
+        emit(...args) {
+            const self = this;
+            if (!self.eventsListeners || self.destroyed)
+                return self;
+            if (!self.eventsListeners)
+                return self;
+            let events;
+            let data;
+            let context;
+            if (typeof args[0] === 'string' || Array.isArray(args[0])) {
+                events = args[0];
+                data = args.slice(1, args.length);
+                context = self;
+            }
+            else {
+                const opts = args[0];
+                events = opts.events;
+                data = opts.data ?? [];
+                context = opts.context || self;
+            }
+            data.unshift(context);
+            const eventsArray = Array.isArray(events) ? events : events.split(' ');
+            eventsArray.forEach((event) => {
+                if (self.eventsAnyListeners && self.eventsAnyListeners.length) {
+                    self.eventsAnyListeners.forEach((eventHandler) => {
+                        eventHandler.apply(context, [event, ...data]);
+                    });
+                }
+                if (self.eventsListeners && self.eventsListeners[event]) {
+                    self.eventsListeners[event].forEach((eventHandler) => {
+                        eventHandler.apply(context, data);
+                    });
+                }
+            });
+            return self;
+        },
+    };
+
+    function onClick(e) {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        if (!swiper.enabled)
+            return;
+        if (!swiper.allowClick) {
+            if (swiper.params.preventClicks)
+                e.preventDefault();
+            if (swiper.params.preventClicksPropagation && swiper.animating) {
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+            }
         }
-      },
-      setTransition: function setTransition(e) {
-        var s = t.slides.map(function (e) {
-          return h(e);
-        });
-        s.forEach(function (t) {
-          t.style.transitionDuration = "".concat(e, "ms"), t.querySelectorAll(".swiper-slide-shadow").forEach(function (t) {
-            t.style.transitionDuration = "".concat(e, "ms");
-          });
-        }), pe({
-          swiper: t,
-          duration: e,
-          transformElements: s,
-          allSlides: !0
-        });
-      },
-      perspective: function perspective() {
-        return t.params.creativeEffect.perspective;
-      },
-      overwriteParams: function overwriteParams() {
-        return {
-          watchSlidesProgress: !0,
-          virtualTranslate: !t.params.cssMode
-        };
-      }
-    });
-  }, function (e) {
-    var t = e.swiper,
-      s = e.extendParams,
-      a = e.on;
-    s({
-      cardsEffect: {
-        slideShadows: !0,
-        rotate: !0,
-        perSlideRotate: 2,
-        perSlideOffset: 8
-      }
-    }), de({
-      effect: "cards",
-      swiper: t,
-      on: a,
-      setTranslate: function setTranslate() {
-        var e = t.slides,
-          s = t.activeIndex,
-          a = t.rtlTranslate,
-          i = t.params.cardsEffect,
-          _t$touchEventsData = t.touchEventsData,
-          r = _t$touchEventsData.startTranslate,
-          n = _t$touchEventsData.isTouched,
-          l = a ? -t.translate : t.translate;
-        for (var _o8 = 0; _o8 < e.length; _o8 += 1) {
-          var _d5 = e[_o8],
-            _c4 = _d5.progress,
-            _p7 = Math.min(Math.max(_c4, -4), 4);
-          var _u6 = _d5.swiperSlideOffset;
-          t.params.centeredSlides && !t.params.cssMode && (t.wrapperEl.style.transform = "translateX(".concat(t.minTranslate(), "px)")), t.params.centeredSlides && t.params.cssMode && (_u6 -= e[0].swiperSlideOffset);
-          var _m6 = t.params.cssMode ? -_u6 - t.translate : -_u6,
-            _h4 = 0;
-          var _f4 = -100 * Math.abs(_p7);
-          var _g3 = 1,
-            _v3 = -i.perSlideRotate * _p7,
-            _w3 = i.perSlideOffset - .75 * Math.abs(_p7);
-          var _b2 = t.virtual && t.params.virtual.enabled ? t.virtual.from + _o8 : _o8,
-            _y2 = (_b2 === s || _b2 === s - 1) && _p7 > 0 && _p7 < 1 && (n || t.params.cssMode) && l < r,
-            _E = (_b2 === s || _b2 === s + 1) && _p7 < 0 && _p7 > -1 && (n || t.params.cssMode) && l > r;
-          if (_y2 || _E) {
-            var _e75 = Math.pow(1 - Math.abs((Math.abs(_p7) - .5) / .5), .5);
-            _v3 += -28 * _p7 * _e75, _g3 += -.5 * _e75, _w3 += 96 * _e75, _h4 = -25 * _e75 * Math.abs(_p7) + "%";
-          }
-          if (_m6 = _p7 < 0 ? "calc(".concat(_m6, "px ").concat(a ? "-" : "+", " (").concat(_w3 * Math.abs(_p7), "%))") : _p7 > 0 ? "calc(".concat(_m6, "px ").concat(a ? "-" : "+", " (-").concat(_w3 * Math.abs(_p7), "%))") : "".concat(_m6, "px"), !t.isHorizontal()) {
-            var _e76 = _h4;
-            _h4 = _m6, _m6 = _e76;
-          }
-          var _x = _p7 < 0 ? "" + (1 + (1 - _g3) * _p7) : "" + (1 - (1 - _g3) * _p7),
-            _S = "\n        translate3d(".concat(_m6, ", ").concat(_h4, ", ").concat(_f4, "px)\n        rotateZ(").concat(i.rotate ? a ? -_v3 : _v3 : 0, "deg)\n        scale(").concat(_x, ")\n      ");
-          if (i.slideShadows) {
-            var _e77 = _d5.querySelector(".swiper-slide-shadow");
-            _e77 || (_e77 = ue("cards", _d5)), _e77 && (_e77.style.opacity = Math.min(Math.max((Math.abs(_p7) - .5) / .5, 0), 1));
-          }
-          _d5.style.zIndex = -Math.abs(Math.round(_c4)) + e.length;
-          ce(0, _d5).style.transform = _S;
+    }
+
+    function onDocumentTouchStart() {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        if (swiper.documentTouchHandlerProceeded)
+            return;
+        swiper.documentTouchHandlerProceeded = true;
+        if (swiper.params.touchReleaseOnEdges) {
+            swiper.el.style.touchAction = 'auto';
         }
-      },
-      setTransition: function setTransition(e) {
-        var s = t.slides.map(function (e) {
-          return h(e);
+    }
+
+    function onLoad(e) {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        processLazyPreloader(swiper, e.target);
+        if (e.type === 'error' ||
+            swiper.params.cssMode ||
+            (swiper.params.slidesPerView !== 'auto' && !swiper.params.autoHeight)) {
+            return;
+        }
+        swiper.update();
+    }
+
+    function onResize() {
+        const swiper = this;
+        const { params, el } = swiper;
+        if (el && el.offsetWidth === 0)
+            return;
+        // updateSlides() measures slides with their margins reset, and WebKit re-snaps the wrapper after
+        // that layout - applying it after the re-seat below, short of the slide by the margins before it.
+        // Keep snapping off until the next frame, as slideTo() does for virtual slides.
+        const { wrapperEl } = swiper;
+        const snapType = params.cssMode && wrapperEl ? wrapperEl.style.scrollSnapType : 'none';
+        if (snapType !== 'none') {
+            wrapperEl.style.scrollSnapType = 'none';
+            requestAnimationFrame(() => {
+                if (!swiper.destroyed)
+                    wrapperEl.style.scrollSnapType = snapType;
+            });
+        }
+        // Breakpoints
+        if (params.breakpoints) {
+            swiper.setBreakpoint();
+        }
+        // Save locks
+        const { allowSlideNext, allowSlidePrev, snapGrid } = swiper;
+        const isVirtual = swiper.virtual && swiper.params.virtual?.enabled;
+        // Disable locks on resize
+        swiper.allowSlideNext = true;
+        swiper.allowSlidePrev = true;
+        swiper.updateSize();
+        swiper.updateSlides();
+        swiper.updateSlidesClasses();
+        const isVirtualLoop = isVirtual && params.loop;
+        if ((params.slidesPerView === 'auto' || params.slidesPerView > 1) &&
+            swiper.isEnd &&
+            !swiper.isBeginning &&
+            !swiper.params.centeredSlides &&
+            !isVirtualLoop) {
+            const slidesLength = isVirtual ? swiper.virtual.slides.length : swiper.slides.length;
+            swiper.slideTo(slidesLength - 1, 0, false, true);
+        }
+        else {
+            if (swiper.params.loop && !isVirtual) {
+                swiper.slideToLoop(swiper.realIndex, 0, false, true);
+            }
+            else {
+                swiper.slideTo(swiper.activeIndex, 0, false, true);
+            }
+        }
+        // In cssMode the re-seat only writes the scroll position, and where the browser had already put
+        // the wrapper there no scroll event follows to bring translate and progress up to date.
+        if (params.cssMode && swiper.onScroll)
+            swiper.onScroll();
+        if (swiper.autoplay && swiper.autoplay.running && swiper.autoplay.paused) {
+            const autoplay = swiper.autoplay;
+            clearTimeout(autoplay.resizeTimeout);
+            autoplay.resizeTimeout = setTimeout(() => {
+                if (swiper.autoplay && swiper.autoplay.running && swiper.autoplay.paused) {
+                    swiper.autoplay.resume();
+                }
+            }, 500);
+        }
+        // Return locks after resize
+        swiper.allowSlidePrev = allowSlidePrev;
+        swiper.allowSlideNext = allowSlideNext;
+        if (swiper.params.watchOverflow && snapGrid !== swiper.snapGrid) {
+            swiper.checkOverflow();
+        }
+    }
+
+    function measureSize(swiper) {
+        let width;
+        let height;
+        const el = swiper.el;
+        if (typeof swiper.params.width !== 'undefined' && swiper.params.width !== null) {
+            width = swiper.params.width;
+        }
+        else {
+            width = el.clientWidth;
+        }
+        if (typeof swiper.params.height !== 'undefined' && swiper.params.height !== null) {
+            height = swiper.params.height;
+        }
+        else {
+            height = el.clientHeight;
+        }
+        if ((width === 0 && swiper.isHorizontal()) || (height === 0 && swiper.isVertical())) {
+            return null;
+        }
+        // Subtract paddings
+        width =
+            width -
+                parseInt(elementStyle(el, 'padding-left') || '0', 10) -
+                parseInt(elementStyle(el, 'padding-right') || '0', 10);
+        height =
+            height -
+                parseInt(elementStyle(el, 'padding-top') || '0', 10) -
+                parseInt(elementStyle(el, 'padding-bottom') || '0', 10);
+        if (Number.isNaN(width))
+            width = 0;
+        if (Number.isNaN(height))
+            height = 0;
+        return { width, height };
+    }
+    // Whether the container changed size along the slider since updateSize(), with the ResizeObserver
+    // still to hand the change to onResize() on the next animation frame.
+    function isResizePending(swiper) {
+        const { params, el } = swiper;
+        if (!params.updateOnWindowResize ||
+            !params.resizeObserver ||
+            typeof window.ResizeObserver === 'undefined') {
+            return false;
+        }
+        const isH = swiper.isHorizontal();
+        const clientSize = isH ? el.clientWidth : el.clientHeight;
+        if (clientSize === swiper._clientSize)
+            return false;
+        // clientWidth includes the padding, the ResizeObserver only sees the content box: a padding
+        // change alone leaves the slide grid as it was, and no onResize() follows to measure it.
+        const measured = measureSize(swiper);
+        if (!measured || (isH ? measured.width : measured.height) !== swiper.size)
+            return true;
+        swiper._clientSize = clientSize;
+        return false;
+    }
+    function updateSize() {
+        const swiper = this;
+        const el = swiper.el;
+        const measured = measureSize(swiper);
+        if (!measured)
+            return;
+        const { width, height } = measured;
+        Object.assign(swiper, {
+            width,
+            height,
+            size: swiper.isHorizontal() ? width : height,
+            _clientSize: swiper.isHorizontal() ? el.clientWidth : el.clientHeight,
         });
-        s.forEach(function (t) {
-          t.style.transitionDuration = "".concat(e, "ms"), t.querySelectorAll(".swiper-slide-shadow").forEach(function (t) {
-            t.style.transitionDuration = "".concat(e, "ms");
-          });
-        }), pe({
-          swiper: t,
-          duration: e,
-          transformElements: s
+    }
+
+    function onScroll() {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        const { wrapperEl, rtlTranslate, enabled } = swiper;
+        if (!enabled)
+            return;
+        // A resize moves the scroll position (re-snap, clamp) before onResize() measures the new layout;
+        // read against the old slide grid it names another slide. Leave it to onResize(), which keeps
+        // the slider on its slide. Browsers fire it before or after the ResizeObserver, so check the size.
+        if (isResizePending(swiper))
+            return;
+        swiper.previousTranslate = swiper.translate;
+        if (swiper.isHorizontal()) {
+            swiper.translate = -wrapperEl.scrollLeft;
+        }
+        else {
+            swiper.translate = -wrapperEl.scrollTop;
+        }
+        if (swiper.translate === 0)
+            swiper.translate = 0;
+        swiper.updateActiveIndex();
+        swiper.updateSlidesClasses();
+        let newProgress;
+        const translatesDiff = swiper.maxTranslate() - swiper.minTranslate();
+        if (translatesDiff === 0) {
+            newProgress = 0;
+        }
+        else {
+            newProgress = (swiper.translate - swiper.minTranslate()) / translatesDiff;
+        }
+        if (newProgress !== swiper.progress) {
+            swiper.updateProgress(rtlTranslate ? -swiper.translate : swiper.translate);
+        }
+        swiper.emit('setTranslate', swiper.translate, false);
+    }
+
+    function onTouchEnd(event) {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        const data = swiper.touchEventsData;
+        let e = event.originalEvent ?? event;
+        const isTouchEvent = e.type === 'touchend' || e.type === 'touchcancel';
+        if (!isTouchEvent) {
+            if (data.touchId !== null)
+                return; // return from pointer if we use touch
+            const pe = e;
+            if (pe.pointerId !== data.pointerId)
+                return;
+        }
+        else {
+            const te = e;
+            const found = [...te.changedTouches].find((t) => t.identifier === data.touchId);
+            if (!found || found.identifier !== data.touchId)
+                return;
+        }
+        if (['pointercancel', 'pointerout', 'pointerleave', 'contextmenu'].includes(e.type)) {
+            const proceed = ['pointercancel', 'contextmenu'].includes(e.type) &&
+                (swiper.browser.isSafari || swiper.browser.isWebView);
+            if (!proceed) {
+                return;
+            }
+        }
+        data.pointerId = null;
+        data.touchId = null;
+        data.startEventPath = undefined;
+        data.lastMoveEvent = undefined;
+        const { params, touches, rtlTranslate: rtl, slidesGrid, enabled } = swiper;
+        if (!enabled)
+            return;
+        if (!params.simulateTouch && e.pointerType === 'mouse')
+            return;
+        if (data.allowTouchCallbacks) {
+            swiper.emit('touchEnd', e);
+        }
+        data.allowTouchCallbacks = false;
+        if (!data.isTouched) {
+            if (data.isMoved && params.grabCursor) {
+                swiper.setGrabCursor(false);
+            }
+            data.isMoved = false;
+            data.startMoving = false;
+            return;
+        }
+        // Return Grab Cursor
+        if (params.grabCursor &&
+            data.isMoved &&
+            data.isTouched &&
+            (swiper.allowSlideNext === true || swiper.allowSlidePrev === true)) {
+            swiper.setGrabCursor(false);
+        }
+        // Time diff
+        const touchEndTime = now();
+        const timeDiff = touchEndTime - data.touchStartTime;
+        // Tap, doubleTap, Click
+        if (swiper.allowClick) {
+            // Legacy `e.path` was a non-standard Chrome extension; `composedPath()` is the modern API.
+            const pathTree = e.path ?? (e.composedPath && e.composedPath());
+            swiper.updateClickedSlide((pathTree && pathTree[0]), pathTree);
+            swiper.emit('tap click', e);
+            if (timeDiff < 300 && touchEndTime - data.lastClickTime < 300) {
+                swiper.emit('doubleTap doubleClick', e);
+            }
+        }
+        data.lastClickTime = now();
+        nextTick(() => {
+            if (!swiper.destroyed)
+                swiper.allowClick = true;
         });
-      },
-      perspective: function perspective() {
-        return !0;
-      },
-      overwriteParams: function overwriteParams() {
-        return {
-          watchSlidesProgress: !0,
-          virtualTranslate: !t.params.cssMode
+        if (!data.isTouched ||
+            !data.isMoved ||
+            !swiper.swipeDirection ||
+            (touches.diff === 0 && !data.loopSwapReset) ||
+            (data.currentTranslate === data.startTranslate && !data.loopSwapReset)) {
+            data.isTouched = false;
+            data.isMoved = false;
+            data.startMoving = false;
+            return;
+        }
+        data.isTouched = false;
+        data.isMoved = false;
+        data.startMoving = false;
+        let currentPos;
+        if (params.followFinger) {
+            currentPos = rtl ? swiper.translate : -swiper.translate;
+        }
+        else {
+            currentPos = -(data.currentTranslate ?? 0);
+        }
+        if (params.cssMode) {
+            return;
+        }
+        if (params.freeMode && params.freeMode.enabled) {
+            swiper.freeMode.onTouchEnd({ currentPos });
+            return;
+        }
+        // Find current slide
+        const swipeToLast = currentPos >= -swiper.maxTranslate() && !swiper.params.loop;
+        let stopIndex = 0;
+        let groupSize = swiper.slidesSizesGrid[0];
+        for (let i = 0; i < slidesGrid.length; i += i < params.slidesPerGroupSkip ? 1 : params.slidesPerGroup) {
+            const increment = i < params.slidesPerGroupSkip - 1 ? 1 : params.slidesPerGroup;
+            if (typeof slidesGrid[i + increment] !== 'undefined') {
+                if (swipeToLast ||
+                    (currentPos >= slidesGrid[i] && currentPos < slidesGrid[i + increment])) {
+                    stopIndex = i;
+                    groupSize = slidesGrid[i + increment] - slidesGrid[i];
+                }
+            }
+            else if (swipeToLast || currentPos >= slidesGrid[i]) {
+                stopIndex = i;
+                groupSize = slidesGrid[slidesGrid.length - 1] - slidesGrid[slidesGrid.length - 2];
+            }
+        }
+        let rewindFirstIndex = null;
+        let rewindLastIndex = null;
+        if (params.rewind) {
+            if (swiper.isBeginning) {
+                rewindLastIndex =
+                    params.virtual?.enabled && swiper.virtual
+                        ? swiper.virtual.slides.length - 1
+                        : swiper.slides.length - 1;
+            }
+            else if (swiper.isEnd) {
+                rewindFirstIndex = 0;
+            }
+        }
+        // Find current slide size
+        const ratio = (currentPos - slidesGrid[stopIndex]) / groupSize;
+        const increment = stopIndex < params.slidesPerGroupSkip - 1 ? 1 : params.slidesPerGroup;
+        if (timeDiff > params.longSwipesMs) {
+            // Long touches
+            if (!params.longSwipes) {
+                swiper.slideTo(swiper.activeIndex);
+                return;
+            }
+            if (swiper.swipeDirection === 'next') {
+                if (ratio >= params.longSwipesRatio)
+                    swiper.slideTo(params.rewind && swiper.isEnd ? rewindFirstIndex : stopIndex + increment);
+                else
+                    swiper.slideTo(stopIndex);
+            }
+            if (swiper.swipeDirection === 'prev') {
+                if (ratio > 1 - params.longSwipesRatio) {
+                    swiper.slideTo(stopIndex + increment);
+                }
+                else if (rewindLastIndex !== null &&
+                    ratio < 0 &&
+                    Math.abs(ratio) > params.longSwipesRatio) {
+                    swiper.slideTo(rewindLastIndex);
+                }
+                else {
+                    swiper.slideTo(stopIndex);
+                }
+            }
+        }
+        else {
+            // Short swipes
+            if (!params.shortSwipes) {
+                swiper.slideTo(swiper.activeIndex);
+                return;
+            }
+            const isNavButtonTarget = swiper.navigation &&
+                (e.target === swiper.navigation.nextEl || e.target === swiper.navigation.prevEl);
+            if (!isNavButtonTarget) {
+                if (swiper.swipeDirection === 'next') {
+                    swiper.slideTo(rewindFirstIndex !== null ? rewindFirstIndex : stopIndex + increment);
+                }
+                if (swiper.swipeDirection === 'prev') {
+                    swiper.slideTo(rewindLastIndex !== null ? rewindLastIndex : stopIndex);
+                }
+            }
+            else if (e.target === swiper.navigation.nextEl) {
+                swiper.slideTo(stopIndex + increment);
+            }
+            else {
+                swiper.slideTo(stopIndex);
+            }
+        }
+    }
+
+    function onTouchMove(event) {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        const data = swiper.touchEventsData;
+        const { params, touches, rtlTranslate: rtl, enabled } = swiper;
+        if (!enabled)
+            return;
+        if (!params.simulateTouch && event.pointerType === 'mouse')
+            return;
+        // Legacy event wrappers nest the native event under .originalEvent.
+        const wrapped = event;
+        const e = wrapped.originalEvent ?? wrapped;
+        if (e.type === 'pointermove') {
+            if (data.touchId !== null)
+                return; // return from pointer if we use touch
+            const pe = e;
+            if (pe.pointerId !== data.pointerId)
+                return;
+        }
+        let targetTouch;
+        if (e.type === 'touchmove') {
+            const te = e;
+            const found = [...te.changedTouches].find((t) => t.identifier === data.touchId);
+            if (!found || found.identifier !== data.touchId)
+                return;
+            targetTouch = found;
+        }
+        else {
+            targetTouch = e;
+        }
+        if (!data.isTouched) {
+            if (data.startMoving && data.isScrolling) {
+                swiper.emit('touchMoveOpposite', e);
+            }
+            return;
+        }
+        // Nested swipers listen on document in capture phase, so they run in registration order and
+        // an ancestor initialized first would move before its descendant can set
+        // preventedByNestedSwiper. Run touched nested descendants first, innermost to outermost.
+        if (data.lastMoveEvent === e)
+            return;
+        data.lastMoveEvent = e;
+        for (const node of data.startEventPath ?? []) {
+            if (node === swiper.el)
+                break;
+            const child = node.swiper;
+            if (child &&
+                child !== swiper &&
+                !child.destroyed &&
+                child.params.nested &&
+                child.touchEventsData.isTouched) {
+                child.onTouchMove(event);
+            }
+        }
+        const pageX = targetTouch.pageX;
+        const pageY = targetTouch.pageY;
+        if (e.preventedByNestedSwiper) {
+            touches.startX = pageX;
+            touches.startY = pageY;
+            return;
+        }
+        if (!swiper.allowTouchMove) {
+            if (!e.target.matches(data.focusableElements)) {
+                swiper.allowClick = false;
+            }
+            if (data.isTouched) {
+                Object.assign(touches, {
+                    startX: pageX,
+                    startY: pageY,
+                    currentX: pageX,
+                    currentY: pageY,
+                });
+                data.touchStartTime = now();
+            }
+            return;
+        }
+        if (params.touchReleaseOnEdges && !params.loop) {
+            if (swiper.isVertical()) {
+                // Vertical
+                if ((pageY < touches.startY && swiper.translate <= swiper.maxTranslate()) ||
+                    (pageY > touches.startY && swiper.translate >= swiper.minTranslate())) {
+                    data.isTouched = false;
+                    data.isMoved = false;
+                    return;
+                }
+            }
+            else if (rtl &&
+                ((pageX > touches.startX && -swiper.translate <= swiper.maxTranslate()) ||
+                    (pageX < touches.startX && -swiper.translate >= swiper.minTranslate()))) {
+                return;
+            }
+            else if (!rtl &&
+                ((pageX < touches.startX && swiper.translate <= swiper.maxTranslate()) ||
+                    (pageX > touches.startX && swiper.translate >= swiper.minTranslate()))) {
+                return;
+            }
+        }
+        if (document.activeElement &&
+            document.activeElement.matches(data.focusableElements) &&
+            document.activeElement !== e.target &&
+            e.pointerType !== 'mouse') {
+            document.activeElement.blur();
+        }
+        if (document.activeElement) {
+            if (e.target === document.activeElement &&
+                e.target.matches(data.focusableElements)) {
+                data.isMoved = true;
+                swiper.allowClick = false;
+                return;
+            }
+        }
+        if (data.allowTouchCallbacks) {
+            swiper.emit('touchMove', e);
+        }
+        touches.previousX = touches.currentX;
+        touches.previousY = touches.currentY;
+        touches.currentX = pageX;
+        touches.currentY = pageY;
+        const diffX = touches.currentX - touches.startX;
+        const diffY = touches.currentY - touches.startY;
+        if (swiper.params.threshold && Math.sqrt(diffX ** 2 + diffY ** 2) < swiper.params.threshold)
+            return;
+        if (typeof data.isScrolling === 'undefined') {
+            let touchAngle;
+            if ((swiper.isHorizontal() && touches.currentY === touches.startY) ||
+                (swiper.isVertical() && touches.currentX === touches.startX)) {
+                data.isScrolling = false;
+            }
+            else {
+                if (diffX * diffX + diffY * diffY >= 25) {
+                    touchAngle = (Math.atan2(Math.abs(diffY), Math.abs(diffX)) * 180) / Math.PI;
+                    data.isScrolling = swiper.isHorizontal()
+                        ? touchAngle > params.touchAngle
+                        : 90 - touchAngle > params.touchAngle;
+                }
+            }
+        }
+        if (data.isScrolling) {
+            swiper.emit('touchMoveOpposite', e);
+        }
+        if (typeof data.startMoving === 'undefined') {
+            if (touches.currentX !== touches.startX || touches.currentY !== touches.startY) {
+                data.startMoving = true;
+            }
+        }
+        if (data.isScrolling || (e.type === 'touchmove' && data.preventTouchMoveFromPointerMove)) {
+            data.isTouched = false;
+            return;
+        }
+        if (!data.startMoving) {
+            return;
+        }
+        swiper.allowClick = false;
+        if (!params.cssMode && e.cancelable) {
+            e.preventDefault();
+        }
+        if (params.touchMoveStopPropagation && !params.nested) {
+            e.stopPropagation();
+        }
+        let diff = swiper.isHorizontal() ? diffX : diffY;
+        let touchesDiff = swiper.isHorizontal()
+            ? touches.currentX - touches.previousX
+            : touches.currentY - touches.previousY;
+        if (params.oneWayMovement) {
+            diff = Math.abs(diff) * (rtl ? 1 : -1);
+            touchesDiff = Math.abs(touchesDiff) * (rtl ? 1 : -1);
+        }
+        touches.diff = diff;
+        diff *= params.touchRatio;
+        if (rtl) {
+            diff = -diff;
+            touchesDiff = -touchesDiff;
+        }
+        const prevTouchesDirection = swiper.touchesDirection;
+        swiper.swipeDirection = diff > 0 ? 'prev' : 'next';
+        swiper.touchesDirection = touchesDiff > 0 ? 'prev' : 'next';
+        const isLoop = swiper.params.loop && !params.cssMode;
+        const allowLoopFix = (swiper.touchesDirection === 'next' && swiper.allowSlideNext) ||
+            (swiper.touchesDirection === 'prev' && swiper.allowSlidePrev);
+        if (!data.isMoved) {
+            if (isLoop && allowLoopFix) {
+                swiper.loopFix({ direction: swiper.swipeDirection });
+            }
+            data.startTranslate = swiper.getTranslate();
+            swiper.setTransition(0);
+            if (swiper.animating) {
+                const evt = new window.CustomEvent('transitionend', {
+                    bubbles: true,
+                    cancelable: true,
+                    detail: {
+                        bySwiperTouchMove: true,
+                    },
+                });
+                swiper.wrapperEl.dispatchEvent(evt);
+            }
+            data.allowMomentumBounce = false;
+            // Grab Cursor
+            if (params.grabCursor && (swiper.allowSlideNext === true || swiper.allowSlidePrev === true)) {
+                swiper.setGrabCursor(true);
+            }
+            swiper.emit('sliderFirstMove', e);
+        }
+        new Date().getTime();
+        if (params._loopSwapReset !== false &&
+            data.isMoved &&
+            data.allowThresholdMove &&
+            prevTouchesDirection !== swiper.touchesDirection &&
+            isLoop &&
+            allowLoopFix &&
+            Math.abs(diff) >= 1) {
+            Object.assign(touches, {
+                startX: pageX,
+                startY: pageY,
+                currentX: pageX,
+                currentY: pageY,
+                startTranslate: data.currentTranslate,
+            });
+            data.loopSwapReset = true;
+            data.startTranslate = data.currentTranslate;
+            return;
+        }
+        swiper.emit('sliderMove', e);
+        data.isMoved = true;
+        // startTranslate is guaranteed to be set by this point (set in onTouchStart-side init).
+        const startTranslate = data.startTranslate ?? 0;
+        data.currentTranslate = diff + startTranslate;
+        let disableParentSwiper = true;
+        let resistanceRatio = params.resistanceRatio;
+        if (params.touchReleaseOnEdges) {
+            resistanceRatio = 0;
+        }
+        if (diff > 0) {
+            if (isLoop &&
+                allowLoopFix &&
+                true &&
+                data.allowThresholdMove &&
+                data.currentTranslate >
+                    (params.centeredSlides
+                        ? swiper.minTranslate() -
+                            swiper.slidesSizesGrid[swiper.activeIndex + 1] -
+                            (params.slidesPerView !== 'auto' &&
+                                swiper.slides.length - params.slidesPerView >= 2
+                                ? swiper.slidesSizesGrid[swiper.activeIndex + 1] +
+                                    swiper.params.spaceBetween
+                                : 0) -
+                            swiper.params.spaceBetween
+                        : swiper.minTranslate())) {
+                swiper.loopFix({ direction: 'prev', setTranslate: true, activeSlideIndex: 0 });
+            }
+            if (data.currentTranslate > swiper.minTranslate()) {
+                disableParentSwiper = false;
+                if (params.resistance) {
+                    data.currentTranslate =
+                        swiper.minTranslate() -
+                            1 +
+                            (-swiper.minTranslate() + startTranslate + diff) ** resistanceRatio;
+                }
+            }
+        }
+        else if (diff < 0) {
+            if (isLoop &&
+                allowLoopFix &&
+                true &&
+                data.allowThresholdMove &&
+                data.currentTranslate <
+                    (params.centeredSlides
+                        ? swiper.maxTranslate() +
+                            swiper.slidesSizesGrid[swiper.slidesSizesGrid.length - 1] +
+                            swiper.params.spaceBetween +
+                            (params.slidesPerView !== 'auto' &&
+                                swiper.slides.length - params.slidesPerView >= 2
+                                ? swiper.slidesSizesGrid[swiper.slidesSizesGrid.length - 1] +
+                                    swiper.params.spaceBetween
+                                : 0)
+                        : swiper.maxTranslate())) {
+                swiper.loopFix({
+                    direction: 'next',
+                    setTranslate: true,
+                    activeSlideIndex: swiper.slides.length -
+                        (params.slidesPerView === 'auto'
+                            ? swiper.slidesPerViewDynamic()
+                            : Math.ceil(parseFloat(String(params.slidesPerView)))),
+                });
+            }
+            if (data.currentTranslate < swiper.maxTranslate()) {
+                disableParentSwiper = false;
+                if (params.resistance) {
+                    data.currentTranslate =
+                        swiper.maxTranslate() +
+                            1 -
+                            (swiper.maxTranslate() - startTranslate - diff) ** resistanceRatio;
+                }
+            }
+        }
+        if (disableParentSwiper) {
+            e.preventedByNestedSwiper = true;
+        }
+        // Directions locks
+        if (!swiper.allowSlideNext &&
+            swiper.swipeDirection === 'next' &&
+            (data.currentTranslate ?? 0) < startTranslate) {
+            data.currentTranslate = startTranslate;
+        }
+        if (!swiper.allowSlidePrev &&
+            swiper.swipeDirection === 'prev' &&
+            (data.currentTranslate ?? 0) > startTranslate) {
+            data.currentTranslate = startTranslate;
+        }
+        if (!swiper.allowSlidePrev && !swiper.allowSlideNext) {
+            data.currentTranslate = startTranslate;
+        }
+        // Threshold
+        if (params.threshold > 0) {
+            if (Math.abs(diff) > params.threshold || data.allowThresholdMove) {
+                if (!data.allowThresholdMove) {
+                    data.allowThresholdMove = true;
+                    touches.startX = touches.currentX;
+                    touches.startY = touches.currentY;
+                    data.currentTranslate = data.startTranslate;
+                    touches.diff = swiper.isHorizontal()
+                        ? touches.currentX - touches.startX
+                        : touches.currentY - touches.startY;
+                    return;
+                }
+            }
+            else {
+                data.currentTranslate = data.startTranslate;
+                return;
+            }
+        }
+        if (!params.followFinger || params.cssMode)
+            return;
+        // Update active index in free mode
+        if ((params.freeMode && params.freeMode.enabled && swiper.freeMode) ||
+            params.watchSlidesProgress) {
+            swiper.updateActiveIndex();
+            swiper.updateSlidesClasses();
+        }
+        if (params.freeMode && params.freeMode.enabled && swiper.freeMode) {
+            swiper.freeMode.onTouchMove();
+        }
+        // Update progress
+        swiper.updateProgress(data.currentTranslate);
+        // Update translate
+        swiper.setTranslate(data.currentTranslate ?? 0);
+    }
+
+    // Modified from https://stackoverflow.com/questions/54520554/custom-element-getrootnode-closest-function-crossing-multiple-parent-shadowd
+    function closestElement(selector, base) {
+        function __closestFrom(el) {
+            if (!el || el === document || el === window)
+                return null;
+            let cur = el;
+            if (cur.assignedSlot)
+                cur = cur.assignedSlot;
+            const found = cur.closest(selector);
+            if (!found && !cur.getRootNode) {
+                return null;
+            }
+            const root = cur.getRootNode();
+            return found || __closestFrom(root.host);
+        }
+        return __closestFrom(base);
+    }
+    function preventEdgeSwipe(swiper, event, startX) {
+        const { params } = swiper;
+        const edgeSwipeDetection = params.edgeSwipeDetection;
+        const edgeSwipeThreshold = params.edgeSwipeThreshold;
+        if (edgeSwipeDetection &&
+            (startX <= edgeSwipeThreshold || startX >= window.innerWidth - edgeSwipeThreshold)) {
+            if (edgeSwipeDetection === 'prevent') {
+                event.preventDefault();
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+    function onTouchStart(event) {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        const e = event.originalEvent ?? event;
+        const data = swiper.touchEventsData;
+        if (e.type === 'pointerdown') {
+            const pe = e;
+            if (data.pointerId !== null && data.pointerId !== pe.pointerId) {
+                return;
+            }
+            data.pointerId = pe.pointerId;
+        }
+        else if (e.type === 'touchstart' && e.targetTouches.length === 1) {
+            data.touchId = e.targetTouches[0].identifier;
+        }
+        if (e.type === 'touchstart') {
+            // don't proceed touch event
+            preventEdgeSwipe(swiper, e, e.targetTouches[0].pageX);
+            return;
+        }
+        const { params, touches, enabled } = swiper;
+        if (!enabled)
+            return;
+        if (!params.simulateTouch && e.pointerType === 'mouse')
+            return;
+        if (swiper.animating && params.preventInteractionOnTransition) {
+            return;
+        }
+        if (!swiper.animating && params.cssMode && params.loop) {
+            swiper.loopFix();
+        }
+        let targetEl = e.target;
+        if (params.touchEventsTarget === 'wrapper') {
+            if (!elementIsChildOf(targetEl, swiper.wrapperEl))
+                return;
+        }
+        // Secondary mouse buttons (right-click / middle-click) shouldn't start a swipe.
+        const mouseLike = e;
+        if (typeof mouseLike.which === 'number' && mouseLike.which === 3)
+            return;
+        if (typeof mouseLike.button === 'number' && mouseLike.button > 0)
+            return;
+        if (data.isTouched && data.isMoved)
+            return;
+        // change target el for shadow root component
+        const swipingClassHasValue = !!params.noSwipingClass && params.noSwipingClass !== '';
+        // `path` is a non-standard Chrome extension; `composedPath()` is the modern API.
+        const eventPath = e.composedPath
+            ? e.composedPath()
+            : e.path;
+        if (swipingClassHasValue &&
+            e.target &&
+            e.target.shadowRoot &&
+            eventPath) {
+            targetEl = eventPath[0];
+        }
+        const noSwipingSelector = params.noSwipingSelector
+            ? params.noSwipingSelector
+            : `.${params.noSwipingClass}`;
+        const isTargetShadow = !!(e.target && e.target.shadowRoot);
+        // use closestElement for shadow root element to get the actual closest for nested shadow root element
+        if (params.noSwiping &&
+            (isTargetShadow
+                ? closestElement(noSwipingSelector, targetEl)
+                : targetEl.closest(noSwipingSelector))) {
+            swiper.allowClick = true;
+            return;
+        }
+        if (params.swipeHandler) {
+            if (typeof params.swipeHandler === 'string' && !targetEl.closest(params.swipeHandler))
+                return;
+        }
+        // At this point `e` is a PointerEvent or MouseEvent (touchstart returned earlier).
+        const pe = e;
+        touches.currentX = pe.pageX;
+        touches.currentY = pe.pageY;
+        const startX = touches.currentX;
+        const startY = touches.currentY;
+        // Do NOT start if iOS edge swipe is detected. Otherwise iOS app cannot swipe-to-go-back anymore
+        if (!preventEdgeSwipe(swiper, e, startX)) {
+            return;
+        }
+        Object.assign(data, {
+            isTouched: true,
+            isMoved: false,
+            allowTouchCallbacks: true,
+            isScrolling: undefined,
+            startMoving: undefined,
+        });
+        touches.startX = startX;
+        touches.startY = startY;
+        data.touchStartTime = now();
+        data.startEventPath = eventPath;
+        swiper.allowClick = true;
+        swiper.updateSize();
+        swiper.swipeDirection = undefined;
+        if (params.threshold > 0)
+            data.allowThresholdMove = false;
+        let preventDefault = true;
+        if (targetEl.matches(data.focusableElements)) {
+            preventDefault = false;
+            if (targetEl.nodeName === 'SELECT') {
+                data.isTouched = false;
+            }
+        }
+        if (document.activeElement &&
+            document.activeElement.matches(data.focusableElements) &&
+            document.activeElement !== targetEl &&
+            (pe.pointerType === 'mouse' ||
+                (pe.pointerType !== 'mouse' && !targetEl.matches(data.focusableElements)))) {
+            document.activeElement.blur();
+        }
+        const shouldPreventDefault = preventDefault && swiper.allowTouchMove && params.touchStartPreventDefault;
+        if ((params.touchStartForcePreventDefault || shouldPreventDefault) &&
+            !targetEl.isContentEditable) {
+            e.preventDefault();
+        }
+        if (params.freeMode &&
+            params.freeMode.enabled &&
+            swiper.freeMode &&
+            swiper.animating &&
+            !params.cssMode) {
+            swiper.freeMode.onTouchStart();
+        }
+        swiper.emit('touchStart', e);
+    }
+
+    const events = (swiper, method) => {
+        const { params, el, wrapperEl, device } = swiper;
+        const capture = !!params.nested;
+        const domMethod = method === 'on' ? 'addEventListener' : 'removeEventListener';
+        const swiperMethod = method;
+        if (!el || typeof el === 'string')
+            return;
+        // Touch Events
+        document[domMethod]('touchstart', swiper.onDocumentTouchStart, {
+            passive: false,
+            capture,
+        });
+        el[domMethod]('touchstart', swiper.onTouchStart, { passive: false });
+        el[domMethod]('pointerdown', swiper.onTouchStart, { passive: false });
+        document[domMethod]('touchmove', swiper.onTouchMove, {
+            passive: false,
+            capture,
+        });
+        document[domMethod]('pointermove', swiper.onTouchMove, {
+            passive: false,
+            capture,
+        });
+        document[domMethod]('touchend', swiper.onTouchEnd, { passive: true });
+        document[domMethod]('pointerup', swiper.onTouchEnd, { passive: true });
+        document[domMethod]('pointercancel', swiper.onTouchEnd, { passive: true });
+        document[domMethod]('touchcancel', swiper.onTouchEnd, { passive: true });
+        document[domMethod]('pointerout', swiper.onTouchEnd, { passive: true });
+        document[domMethod]('pointerleave', swiper.onTouchEnd, { passive: true });
+        document[domMethod]('contextmenu', swiper.onTouchEnd, { passive: true });
+        // Prevent Links Clicks
+        if (params.preventClicks || params.preventClicksPropagation) {
+            el[domMethod]('click', swiper.onClick, true);
+        }
+        if (params.cssMode) {
+            wrapperEl[domMethod]('scroll', swiper.onScroll);
+        }
+        // Resize handler
+        const subscribe = (events) => {
+            swiper[swiperMethod](events, onResize, true);
         };
-      }
+        if (params.updateOnWindowResize) {
+            subscribe(device.ios || device.android
+                ? 'resize orientationchange observerUpdate'
+                : 'resize observerUpdate');
+        }
+        else {
+            subscribe('observerUpdate');
+        }
+        // Images loader
+        if (params.lazyPreload) {
+            el[domMethod]('load', swiper.onLoad, { capture: true });
+            el[domMethod]('error', swiper.onLoad, { capture: true });
+        }
+    };
+    function attachEvents() {
+        const swiper = this;
+        const { params } = swiper;
+        swiper.onTouchStart = onTouchStart.bind(swiper);
+        swiper.onTouchMove = onTouchMove.bind(swiper);
+        swiper.onTouchEnd = onTouchEnd.bind(swiper);
+        swiper.onDocumentTouchStart = onDocumentTouchStart.bind(swiper);
+        if (params.cssMode) {
+            swiper.onScroll = onScroll.bind(swiper);
+        }
+        swiper.onClick = onClick.bind(swiper);
+        swiper.onLoad = onLoad.bind(swiper);
+        events(swiper, 'on');
+    }
+    function detachEvents() {
+        const swiper = this;
+        events(swiper, 'off');
+    }
+    var events$1 = {
+        attachEvents,
+        detachEvents,
+    };
+
+    function setGrabCursor(moving) {
+        const swiper = this;
+        if (!swiper.params.simulateTouch ||
+            (swiper.params.watchOverflow && swiper.isLocked) ||
+            swiper.params.cssMode)
+            return;
+        const el = swiper.params.touchEventsTarget === 'container' ? swiper.el : swiper.wrapperEl;
+        if (swiper.isElement) {
+            swiper.__preventObserver__ = true;
+        }
+        el.style.cursor = 'move';
+        el.style.cursor = moving ? 'grabbing' : 'grab';
+        if (swiper.isElement) {
+            requestAnimationFrame(() => {
+                swiper.__preventObserver__ = false;
+            });
+        }
+    }
+
+    function unsetGrabCursor() {
+        const swiper = this;
+        if ((swiper.params.watchOverflow && swiper.isLocked) || swiper.params.cssMode) {
+            return;
+        }
+        if (swiper.isElement) {
+            swiper.__preventObserver__ = true;
+        }
+        swiper[swiper.params.touchEventsTarget === 'container' ? 'el' : 'wrapperEl'].style.cursor = '';
+        if (swiper.isElement) {
+            requestAnimationFrame(() => {
+                swiper.__preventObserver__ = false;
+            });
+        }
+    }
+
+    var grabCursor = {
+        setGrabCursor,
+        unsetGrabCursor,
+    };
+
+    function loopCreate(slideRealIndex, initial) {
+        const swiper = this;
+        const { params, slidesEl } = swiper;
+        if (!params.loop || (swiper.virtual && swiper.params.virtual?.enabled))
+            return;
+        const initSlides = () => {
+            const slides = elementChildren(slidesEl, `.${params.slideClass}, swiper-slide`);
+            slides.forEach((el, index) => {
+                el.setAttribute('data-swiper-slide-index', String(index));
+            });
+        };
+        const clearBlankSlides = () => {
+            const slides = elementChildren(slidesEl, `.${params.slideBlankClass}`);
+            slides.forEach((el) => {
+                el.remove();
+            });
+            if (slides.length > 0) {
+                swiper.recalcSlides();
+                swiper.updateSlides();
+            }
+        };
+        const gridEnabled = swiper.grid && params.grid && params.grid.rows > 1;
+        if (params.loopAddBlankSlides && (params.slidesPerGroup > 1 || gridEnabled)) {
+            clearBlankSlides();
+        }
+        const slidesPerGroup = params.slidesPerGroup * (gridEnabled ? params.grid.rows : 1);
+        const shouldFillGroup = swiper.slides.length % slidesPerGroup !== 0;
+        const shouldFillGrid = gridEnabled && swiper.slides.length % params.grid.rows !== 0;
+        const addBlankSlides = (amountOfSlides) => {
+            for (let i = 0; i < amountOfSlides; i += 1) {
+                const slideEl = swiper.isElement
+                    ? createElement('swiper-slide', [params.slideBlankClass])
+                    : createElement('div', [params.slideClass, params.slideBlankClass]);
+                swiper.slidesEl.append(slideEl);
+            }
+        };
+        if (shouldFillGroup) {
+            if (params.loopAddBlankSlides) {
+                const slidesToAdd = slidesPerGroup - (swiper.slides.length % slidesPerGroup);
+                addBlankSlides(slidesToAdd);
+                swiper.recalcSlides();
+                swiper.updateSlides();
+            }
+            else {
+                showWarning('Swiper Loop Warning: The number of slides is not even to slidesPerGroup, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)');
+            }
+            initSlides();
+        }
+        else if (shouldFillGrid) {
+            if (params.loopAddBlankSlides) {
+                const slidesToAdd = params.grid.rows - (swiper.slides.length % params.grid.rows);
+                addBlankSlides(slidesToAdd);
+                swiper.recalcSlides();
+                swiper.updateSlides();
+            }
+            else {
+                showWarning('Swiper Loop Warning: The number of slides is not even to grid.rows, loop mode may not function properly. You need to add more slides (or make duplicates, or empty slides)');
+            }
+            initSlides();
+        }
+        else {
+            initSlides();
+        }
+        const bothDirections = params.centeredSlides || !!params.slidesOffsetBefore || !!params.slidesOffsetAfter;
+        swiper.loopFix({
+            slideRealIndex,
+            direction: bothDirections ? undefined : 'next',
+            initial,
+        });
+    }
+
+    function loopDestroy() {
+        const swiper = this;
+        const { params, slidesEl } = swiper;
+        if (!params.loop || !slidesEl || (swiper.virtual && swiper.params.virtual?.enabled))
+            return;
+        swiper.recalcSlides();
+        const newSlidesOrder = [];
+        swiper.slides.forEach((slideEl) => {
+            const loopSlideEl = slideEl;
+            const index = typeof loopSlideEl.swiperSlideIndex === 'undefined'
+                ? Number(slideEl.getAttribute('data-swiper-slide-index'))
+                : loopSlideEl.swiperSlideIndex;
+            newSlidesOrder[index] = slideEl;
+        });
+        swiper.slides.forEach((slideEl) => {
+            slideEl.removeAttribute('data-swiper-slide-index');
+        });
+        newSlidesOrder.forEach((slideEl) => {
+            slidesEl.append(slideEl);
+        });
+        swiper.recalcSlides();
+        swiper.slideTo(swiper.realIndex, 0);
+    }
+
+    function loopFix(options = {}) {
+        const { slideRealIndex, slideTo = true, direction, setTranslate, activeSlideIndex: activeSlideIndexParam, initial, byController, byMousewheel, } = options;
+        let activeSlideIndex = activeSlideIndexParam;
+        const swiper = this;
+        if (!swiper.params.loop)
+            return;
+        // A locked slider (watchOverflow, all slides fit) can't move, so there is nothing to loop:
+        // keep the original slide order and don't warn about too few slides (#8228)
+        if (swiper.params.watchOverflow && swiper.isLocked)
+            return;
+        swiper.emit('beforeLoopFix');
+        // The compensating slideTo() teleports below change indexes/translate without any
+        // observable slide change, so updateActiveIndex() must not emit index-change events
+        // while this flag is set (otherwise pagination flickers mid-drag, see #8015)
+        swiper.__loopFixInProgress__ = true;
+        const { slides, allowSlidePrev, allowSlideNext, slidesEl, params } = swiper;
+        const { centeredSlides, slidesOffsetBefore, slidesOffsetAfter, initialSlide } = params;
+        const bothDirections = centeredSlides || !!slidesOffsetBefore || !!slidesOffsetAfter;
+        swiper.allowSlidePrev = true;
+        swiper.allowSlideNext = true;
+        if (swiper.virtual && params.virtual?.enabled) {
+            if (slideTo) {
+                const virtualSlidesLength = swiper.virtual.slides.length;
+                const virtualSlidesBefore = swiper.virtual.slidesBefore ?? 0;
+                if (!bothDirections && swiper.snapIndex === 0) {
+                    swiper.slideTo(virtualSlidesLength, 0, false, true);
+                }
+                else if (bothDirections && swiper.snapIndex < params.slidesPerView) {
+                    swiper.slideTo(virtualSlidesLength + swiper.snapIndex, 0, false, true);
+                }
+                else if (swiper.snapIndex === swiper.snapGrid.length - 1) {
+                    swiper.slideTo(virtualSlidesBefore, 0, false, true);
+                }
+            }
+            swiper.allowSlidePrev = allowSlidePrev;
+            swiper.allowSlideNext = allowSlideNext;
+            swiper.__loopFixInProgress__ = false;
+            swiper.emit('loopFix');
+            return;
+        }
+        let slidesPerView = params.slidesPerView;
+        if (slidesPerView === 'auto') {
+            slidesPerView = swiper.slidesPerViewDynamic();
+        }
+        else {
+            slidesPerView = Math.ceil(parseFloat(String(params.slidesPerView)));
+            if (bothDirections && slidesPerView % 2 === 0) {
+                slidesPerView = slidesPerView + 1;
+            }
+        }
+        const slidesPerGroup = params.slidesPerGroupAuto
+            ? slidesPerView
+            : params.slidesPerGroup;
+        // How many slides the before/after offsets are worth. Unlike centeredSlides
+        // (which hides ~slidesPerView / 2 slides on each side), an offset hides only
+        // offset / slideSize slides, so sizing the loop buffer from slidesPerView / 2
+        // would teleport further than the snapGrid allows with few slides (#8203).
+        // Offsets accept a legacy function form at runtime (see updateSlides), so
+        // narrow before doing math on them.
+        const resolveOffset = (value) => (typeof value === 'function' ? value.call(swiper) : value) || 0;
+        const slidesGridStep = swiper.slidesGrid.length > 1
+            ? (swiper.slidesGrid[swiper.slidesGrid.length - 1] - swiper.slidesGrid[0]) /
+                (swiper.slidesGrid.length - 1)
+            : swiper.size;
+        const offsetSlidesBefore = slidesGridStep > 0 ? resolveOffset(slidesOffsetBefore) / slidesGridStep : 0;
+        const offsetSlidesAfter = slidesGridStep > 0 ? resolveOffset(slidesOffsetAfter) / slidesGridStep : 0;
+        let loopedSlides = bothDirections
+            ? Math.max(slidesPerGroup, (centeredSlides ? Math.ceil(slidesPerView / 2) : 0) +
+                Math.ceil(Math.max(offsetSlidesBefore, offsetSlidesAfter)))
+            : slidesPerGroup;
+        if (loopedSlides % slidesPerGroup !== 0) {
+            loopedSlides += slidesPerGroup - (loopedSlides % slidesPerGroup);
+        }
+        loopedSlides += params.loopAdditionalSlides;
+        swiper.loopedSlides = loopedSlides;
+        const gridEnabled = swiper.grid && params.grid && params.grid.rows > 1;
+        if (slides.length < slidesPerView + loopedSlides ||
+            (swiper.params.effect === 'cards' && slides.length < slidesPerView + loopedSlides * 2)) {
+            showWarning('Swiper Loop Warning: The number of slides is not enough for loop mode, it will be disabled or not function properly. You need to add more slides (or make duplicates) or lower the values of slidesPerView and slidesPerGroup parameters');
+        }
+        else if (gridEnabled && params.grid.fill === 'row') {
+            showWarning('Swiper Loop Warning: Loop mode is not compatible with grid.fill = `row`');
+        }
+        const prependSlidesIndexes = [];
+        const appendSlidesIndexes = [];
+        const cols = gridEnabled ? Math.ceil(slides.length / params.grid.rows) : slides.length;
+        // The active slide must be able to sit between loopedSlides on each side; when there are
+        // too few slides for that (e.g. loopAdditionalSlides, which the cards effect sets to 2-3),
+        // every index falls into the prepend branch and nothing is ever appended, so forward
+        // navigation gets stuck (#8008). Shrink the buffer to what the slides can hold, keeping
+        // it a whole number of groups and leaving one slide to spare: with none, the forward
+        // loopFix in onTouchMove fires right at drag start and appends the active slide itself.
+        if (loopedSlides > (cols - slidesPerView) / 2) {
+            loopedSlides = Math.max(slidesPerGroup, Math.floor((cols - slidesPerView - 1) / 2 / slidesPerGroup) * slidesPerGroup);
+            swiper.loopedSlides = loopedSlides;
+        }
+        const isInitialOverflow = initial && cols - initialSlide < slidesPerView && !bothDirections;
+        let activeIndex = isInitialOverflow ? initialSlide : swiper.activeIndex;
+        if (typeof activeSlideIndex === 'undefined') {
+            activeSlideIndex = swiper.getSlideIndex(slides.find((el) => el.classList.contains(params.slideActiveClass)));
+        }
+        else {
+            activeIndex = activeSlideIndex;
+        }
+        const isNext = direction === 'next' || !direction;
+        const isPrev = direction === 'prev' || !direction;
+        let slidesPrepended = 0;
+        let slidesAppended = 0;
+        const activeColIndex = gridEnabled
+            ? (slides[activeSlideIndex].column ?? 0)
+            : activeSlideIndex;
+        const activeColIndexWithShift = activeColIndex +
+            (bothDirections && typeof setTranslate === 'undefined'
+                ? (centeredSlides ? -slidesPerView / 2 + 0.5 : 0) - offsetSlidesBefore
+                : 0);
+        // prepend last slides before start
+        if (activeColIndexWithShift < loopedSlides) {
+            slidesPrepended = Math.max(loopedSlides - activeColIndexWithShift, slidesPerGroup);
+            // prepend exactly what the compensating slideTo() below shifts by (like the append branch)
+            for (let i = 0; i < slidesPrepended; i += 1) {
+                const index = i - Math.floor(i / cols) * cols;
+                if (gridEnabled) {
+                    const colIndexToPrepend = cols - index - 1;
+                    for (let j = slides.length - 1; j >= 0; j -= 1) {
+                        if (slides[j].column === colIndexToPrepend)
+                            prependSlidesIndexes.push(j);
+                    }
+                }
+                else {
+                    prependSlidesIndexes.push(cols - index - 1);
+                }
+            }
+        }
+        else if (activeColIndexWithShift + slidesPerView > cols - loopedSlides) {
+            slidesAppended = Math.max(activeColIndexWithShift - (cols - loopedSlides * 2), slidesPerGroup);
+            if (isInitialOverflow) {
+                slidesAppended = Math.max(slidesAppended, slidesPerView - cols + initialSlide + 1);
+            }
+            // The view must still fit inside the slides afterwards. With a forced activeSlideIndex far
+            // to the right (slideToLoop) and a buffer shrunk by the cap above, the formula above can
+            // come up short and leave the end of the view empty (#8253)
+            slidesAppended = Math.max(slidesAppended, Math.ceil(activeColIndexWithShift + slidesPerView - cols));
+            for (let i = 0; i < slidesAppended; i += 1) {
+                const index = i - Math.floor(i / cols) * cols;
+                if (gridEnabled) {
+                    slides.forEach((slide, slideIndex) => {
+                        if (slide.column === index)
+                            appendSlidesIndexes.push(slideIndex);
+                    });
+                }
+                else {
+                    appendSlidesIndexes.push(index);
+                }
+            }
+        }
+        swiper.__preventObserver__ = true;
+        requestAnimationFrame(() => {
+            swiper.__preventObserver__ = false;
+        });
+        if (swiper.params.effect === 'cards' && slides.length < slidesPerView + loopedSlides * 2) {
+            if (appendSlidesIndexes.includes(activeSlideIndex)) {
+                appendSlidesIndexes.splice(appendSlidesIndexes.indexOf(activeSlideIndex), 1);
+            }
+            if (prependSlidesIndexes.includes(activeSlideIndex)) {
+                prependSlidesIndexes.splice(prependSlidesIndexes.indexOf(activeSlideIndex), 1);
+            }
+        }
+        if (isPrev) {
+            prependSlidesIndexes.forEach((index) => {
+                const slideEl = slides[index];
+                slideEl.swiperLoopMoveDOM = true;
+                slidesEl.prepend(slideEl);
+                slideEl.swiperLoopMoveDOM = false;
+            });
+        }
+        if (isNext) {
+            appendSlidesIndexes.forEach((index) => {
+                const slideEl = slides[index];
+                slideEl.swiperLoopMoveDOM = true;
+                slidesEl.append(slideEl);
+                slideEl.swiperLoopMoveDOM = false;
+            });
+        }
+        swiper.recalcSlides();
+        if (params.slidesPerView === 'auto') {
+            swiper.updateSlides();
+        }
+        else if (gridEnabled &&
+            ((prependSlidesIndexes.length > 0 && isPrev) || (appendSlidesIndexes.length > 0 && isNext))) {
+            swiper.slides.forEach((slide, slideIndex) => {
+                swiper.grid.updateSlide(slideIndex, slide, swiper.slides);
+            });
+        }
+        if (params.watchSlidesProgress) {
+            swiper.updateSlidesOffset();
+        }
+        if (slideTo) {
+            if (prependSlidesIndexes.length > 0 && isPrev) {
+                if (typeof slideRealIndex === 'undefined') {
+                    const currentSlideTranslate = swiper.slidesGrid[activeIndex];
+                    const newSlideTranslate = swiper.slidesGrid[activeIndex + slidesPrepended];
+                    const diff = newSlideTranslate - currentSlideTranslate;
+                    if (byMousewheel) {
+                        swiper.setTranslate(swiper.translate - diff);
+                    }
+                    else {
+                        swiper.slideTo(activeIndex + Math.ceil(slidesPrepended), 0, false, true);
+                        if (setTranslate) {
+                            swiper.touchEventsData.startTranslate =
+                                swiper.touchEventsData.startTranslate - diff;
+                            swiper.touchEventsData.currentTranslate =
+                                swiper.touchEventsData.currentTranslate - diff;
+                        }
+                    }
+                }
+                else {
+                    if (setTranslate) {
+                        const shift = gridEnabled
+                            ? prependSlidesIndexes.length / params.grid.rows
+                            : prependSlidesIndexes.length;
+                        swiper.slideTo(swiper.activeIndex + shift, 0, false, true);
+                        swiper.touchEventsData.currentTranslate = swiper.translate;
+                    }
+                }
+            }
+            else if (appendSlidesIndexes.length > 0 && isNext) {
+                if (typeof slideRealIndex === 'undefined') {
+                    const currentSlideTranslate = swiper.slidesGrid[activeIndex];
+                    const newSlideTranslate = swiper.slidesGrid[activeIndex - slidesAppended];
+                    const diff = newSlideTranslate - currentSlideTranslate;
+                    if (byMousewheel) {
+                        swiper.setTranslate(swiper.translate - diff);
+                    }
+                    else {
+                        swiper.slideTo(activeIndex - slidesAppended, 0, false, true);
+                        if (setTranslate) {
+                            swiper.touchEventsData.startTranslate =
+                                swiper.touchEventsData.startTranslate - diff;
+                            swiper.touchEventsData.currentTranslate =
+                                swiper.touchEventsData.currentTranslate - diff;
+                        }
+                    }
+                }
+                else {
+                    const shift = gridEnabled
+                        ? appendSlidesIndexes.length / params.grid.rows
+                        : appendSlidesIndexes.length;
+                    swiper.slideTo(swiper.activeIndex - shift, 0, false, true);
+                }
+            }
+        }
+        swiper.allowSlidePrev = allowSlidePrev;
+        swiper.allowSlideNext = allowSlideNext;
+        const controlled = swiper.controller?.control;
+        if (controlled && !byController) {
+            const loopParams = {
+                slideRealIndex,
+                direction,
+                setTranslate,
+                activeSlideIndex,
+                byController: true,
+            };
+            if (Array.isArray(controlled)) {
+                controlled.forEach((c) => {
+                    if (!c.destroyed && c.params.loop)
+                        c.loopFix({
+                            ...loopParams,
+                            slideTo: c.params.slidesPerView === params.slidesPerView ? slideTo : false,
+                        });
+                });
+            }
+            else if (controlled instanceof swiper.constructor &&
+                controlled.params.loop) {
+                controlled.loopFix({
+                    ...loopParams,
+                    slideTo: controlled.params.slidesPerView === params.slidesPerView ? slideTo : false,
+                });
+            }
+        }
+        swiper.__loopFixInProgress__ = false;
+        swiper.emit('loopFix');
+    }
+
+    var loop = {
+        loopCreate,
+        loopFix,
+        loopDestroy,
+    };
+
+    function moduleExtendParams(params, allModulesParams) {
+        return function extendParams(obj = {}) {
+            const moduleParamName = Object.keys(obj)[0];
+            const moduleParams = obj[moduleParamName];
+            if (typeof moduleParams !== 'object' || moduleParams === null) {
+                extend(allModulesParams, obj);
+                return;
+            }
+            if (params[moduleParamName] === true) {
+                params[moduleParamName] = { enabled: true };
+            }
+            if (moduleParamName === 'navigation' &&
+                params[moduleParamName] &&
+                params[moduleParamName].enabled &&
+                !params[moduleParamName].prevEl &&
+                !params[moduleParamName].nextEl) {
+                params[moduleParamName].auto = true;
+            }
+            if (['pagination', 'scrollbar'].indexOf(moduleParamName) >= 0 &&
+                params[moduleParamName] &&
+                params[moduleParamName].enabled &&
+                !params[moduleParamName].el) {
+                params[moduleParamName].auto = true;
+            }
+            if (!(moduleParamName in params && 'enabled' in moduleParams)) {
+                extend(allModulesParams, obj);
+                return;
+            }
+            if (typeof params[moduleParamName] === 'object' && !('enabled' in params[moduleParamName])) {
+                params[moduleParamName].enabled = true;
+            }
+            if (!params[moduleParamName])
+                params[moduleParamName] = { enabled: false };
+            extend(allModulesParams, obj);
+        };
+    }
+
+    const Observer = ({ swiper, extendParams, on }) => {
+        const observers = [];
+        const attach = (target, options = {}) => {
+            const ObserverFunc = window.MutationObserver ||
+                window
+                    .WebkitMutationObserver;
+            if (!ObserverFunc)
+                return;
+            const observer = new ObserverFunc((mutations) => {
+                // The observerUpdate event should only be triggered
+                // once despite the number of mutations.  Additional
+                // triggers are redundant and are very costly
+                if (swiper.__preventObserver__)
+                    return;
+                if (mutations.length === 1) {
+                    swiper.emit('observerUpdate', mutations[0]);
+                    return;
+                }
+                const observerUpdate = function observerUpdate() {
+                    swiper.emit('observerUpdate', mutations[0]);
+                };
+                if (window.requestAnimationFrame) {
+                    window.requestAnimationFrame(observerUpdate);
+                }
+                else {
+                    window.setTimeout(observerUpdate, 0);
+                }
+            });
+            observer.observe(target, {
+                attributes: typeof options.attributes === 'undefined' ? true : options.attributes,
+                childList: swiper.isElement || (typeof options.childList === 'undefined' ? true : options.childList),
+                characterData: typeof options.characterData === 'undefined' ? true : options.characterData,
+            });
+            observers.push(observer);
+        };
+        const init = () => {
+            if (!swiper.params.observer)
+                return;
+            if (swiper.params.observeParents) {
+                const containerParents = elementParents(swiper.hostEl);
+                for (let i = 0; i < containerParents.length; i += 1) {
+                    attach(containerParents[i]);
+                }
+            }
+            // Observe container
+            attach(swiper.hostEl, {
+                childList: swiper.params.observeSlideChildren,
+            });
+            // Observe wrapper
+            attach(swiper.wrapperEl, { attributes: false });
+        };
+        const destroy = () => {
+            observers.forEach((observer) => {
+                observer.disconnect();
+            });
+            observers.splice(0, observers.length);
+        };
+        extendParams({
+            observer: false,
+            observeParents: false,
+            observeSlideChildren: false,
+        });
+        on('init', init);
+        on('destroy', destroy);
+    };
+
+    const Resize = ({ swiper, on, emit }) => {
+        let observer = null;
+        let animationFrame = null;
+        const resizeHandler = () => {
+            if (!swiper || swiper.destroyed || !swiper.initialized)
+                return;
+            emit('beforeResize');
+            emit('resize');
+        };
+        const createObserver = () => {
+            if (!swiper || swiper.destroyed || !swiper.initialized)
+                return;
+            // Entry sizes come from the layout before the rAF, while onResize() stores the live size in
+            // swiper.width/height. Comparing entries against swiper.width therefore skipped every other
+            // frame of a continuous resize, painting those frames with a stale translate (#8230), so
+            // compare against the last handled entry size instead.
+            let observedWidth = swiper.width;
+            let observedHeight = swiper.height;
+            observer = new ResizeObserver((entries) => {
+                animationFrame = window.requestAnimationFrame(() => {
+                    let newWidth = observedWidth;
+                    let newHeight = observedHeight;
+                    entries.forEach(({ contentBoxSize, contentRect, target }) => {
+                        if (target && target !== swiper.el)
+                            return;
+                        // Older Safari (≤15) exposed `contentBoxSize` as a single object instead of an array.
+                        const box = Array.isArray(contentBoxSize)
+                            ? contentBoxSize[0]
+                            : contentBoxSize;
+                        newWidth = contentRect ? contentRect.width : box.inlineSize;
+                        newHeight = contentRect ? contentRect.height : box.blockSize;
+                    });
+                    if (newWidth !== observedWidth || newHeight !== observedHeight) {
+                        observedWidth = newWidth;
+                        observedHeight = newHeight;
+                        resizeHandler();
+                    }
+                });
+            });
+            observer.observe(swiper.el);
+        };
+        const removeObserver = () => {
+            if (animationFrame) {
+                window.cancelAnimationFrame(animationFrame);
+            }
+            if (observer && observer.unobserve && swiper.el) {
+                observer.unobserve(swiper.el);
+                observer = null;
+            }
+        };
+        const orientationChangeHandler = () => {
+            if (!swiper || swiper.destroyed || !swiper.initialized)
+                return;
+            emit('orientationchange');
+        };
+        on('init', () => {
+            if (swiper.params.resizeObserver && typeof window.ResizeObserver !== 'undefined') {
+                createObserver();
+                return;
+            }
+            window.addEventListener('resize', resizeHandler);
+            window.addEventListener('orientationchange', orientationChangeHandler);
+        });
+        on('destroy', () => {
+            removeObserver();
+            window.removeEventListener('resize', resizeHandler);
+            window.removeEventListener('orientationchange', orientationChangeHandler);
+        });
+    };
+
+    function slideNext(speed, runCallbacks = true, internal) {
+        const swiper = this;
+        const { enabled, params, animating } = swiper;
+        if (!enabled || swiper.destroyed)
+            return swiper;
+        if (typeof speed === 'undefined') {
+            speed = swiper.params.speed;
+        }
+        let perGroup = params.slidesPerGroup;
+        if (params.slidesPerView === 'auto' && params.slidesPerGroup === 1 && params.slidesPerGroupAuto) {
+            perGroup = Math.max(swiper.slidesPerViewDynamic('current', true), 1);
+        }
+        const increment = swiper.activeIndex < params.slidesPerGroupSkip ? 1 : perGroup;
+        const isVirtual = swiper.virtual && params.virtual?.enabled;
+        if (params.loop) {
+            if (animating && !isVirtual && params.loopPreventsSliding)
+                return false;
+            swiper.loopFix({ direction: 'next' });
+            swiper._clientLeft = swiper.wrapperEl.clientLeft;
+            if (swiper.activeIndex === swiper.slides.length - 1 && params.cssMode) {
+                requestAnimationFrame(() => {
+                    swiper.slideTo(swiper.activeIndex + increment, speed, runCallbacks, internal);
+                });
+                return true;
+            }
+        }
+        if (params.rewind && swiper.isEnd) {
+            return swiper.slideTo(0, speed, runCallbacks, internal);
+        }
+        return swiper.slideTo(swiper.activeIndex + increment, speed, runCallbacks, internal);
+    }
+
+    function slidePrev(speed, runCallbacks = true, internal) {
+        const swiper = this;
+        const { params, snapGrid, slidesGrid, rtlTranslate, enabled, animating } = swiper;
+        if (!enabled || swiper.destroyed)
+            return swiper;
+        if (typeof speed === 'undefined') {
+            speed = swiper.params.speed;
+        }
+        const isVirtual = swiper.virtual && params.virtual?.enabled;
+        if (params.loop) {
+            if (animating && !isVirtual && params.loopPreventsSliding)
+                return false;
+            swiper.loopFix({ direction: 'prev' });
+            swiper._clientLeft = swiper.wrapperEl.clientLeft;
+        }
+        const translate = rtlTranslate ? swiper.translate : -swiper.translate;
+        function normalize(val) {
+            if (val < 0)
+                return -Math.floor(Math.abs(val));
+            return Math.floor(val);
+        }
+        const normalizedTranslate = normalize(translate);
+        const normalizedSnapGrid = snapGrid.map((val) => normalize(val));
+        const isFreeMode = params.freeMode && params.freeMode.enabled;
+        let prevSnap = snapGrid[normalizedSnapGrid.indexOf(normalizedTranslate) - 1];
+        if (typeof prevSnap === 'undefined' && (params.cssMode || isFreeMode)) {
+            let prevSnapIndex;
+            snapGrid.forEach((snap, snapIndex) => {
+                if (normalizedTranslate >= snap) {
+                    prevSnapIndex = snapIndex;
+                }
+            });
+            if (typeof prevSnapIndex !== 'undefined') {
+                prevSnap = isFreeMode
+                    ? snapGrid[prevSnapIndex]
+                    : snapGrid[prevSnapIndex > 0 ? prevSnapIndex - 1 : prevSnapIndex];
+            }
+        }
+        let prevIndex = 0;
+        if (typeof prevSnap !== 'undefined') {
+            prevIndex = slidesGrid.indexOf(prevSnap);
+            if (prevIndex < 0)
+                prevIndex = swiper.activeIndex - 1;
+            if (params.slidesPerView === 'auto' &&
+                params.slidesPerGroup === 1 &&
+                params.slidesPerGroupAuto) {
+                // slidesPerViewDynamic('previous') counts from activeIndex, so step from there (stepping
+                // from prevSnap's index overshoots by one); always move back at least one slide (#8235)
+                const prevSlidesInView = swiper.slidesPerViewDynamic('previous', true) - 1;
+                prevIndex = Math.max(swiper.activeIndex - Math.max(prevSlidesInView, 1), 0);
+            }
+        }
+        if (params.rewind && swiper.isBeginning) {
+            const lastIndex = swiper.params.virtual?.enabled && swiper.virtual
+                ? swiper.virtual.slides.length - 1
+                : swiper.slides.length - 1;
+            return swiper.slideTo(lastIndex, speed, runCallbacks, internal);
+        }
+        else if (params.loop && swiper.activeIndex === 0 && params.cssMode) {
+            requestAnimationFrame(() => {
+                swiper.slideTo(prevIndex, speed, runCallbacks, internal);
+            });
+            return true;
+        }
+        return swiper.slideTo(prevIndex, speed, runCallbacks, internal);
+    }
+
+    function slideReset(speed, runCallbacks = true, internal) {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        if (typeof speed === 'undefined') {
+            speed = swiper.params.speed;
+        }
+        return swiper.slideTo(swiper.activeIndex, speed, runCallbacks, internal);
+    }
+
+    function slideTo(index = 0, speed, runCallbacks = true, internal, initial) {
+        if (typeof index === 'string') {
+            index = parseInt(index, 10);
+        }
+        const swiper = this;
+        let slideIndex = index;
+        if (slideIndex < 0)
+            slideIndex = 0;
+        const { params, snapGrid, slidesGrid, previousIndex, activeIndex, rtlTranslate: rtl, wrapperEl, enabled, } = swiper;
+        if ((!enabled && !internal && !initial) ||
+            swiper.destroyed ||
+            (swiper.animating && params.preventInteractionOnTransition)) {
+            return false;
+        }
+        if (typeof speed === 'undefined') {
+            speed = swiper.params.speed;
+        }
+        const skip = Math.min(swiper.params.slidesPerGroupSkip, slideIndex);
+        let snapIndex = skip + Math.floor((slideIndex - skip) / swiper.params.slidesPerGroup);
+        if (snapIndex >= snapGrid.length)
+            snapIndex = snapGrid.length - 1;
+        const translate = -snapGrid[snapIndex];
+        // Normalize slideIndex
+        if (params.normalizeSlideIndex) {
+            for (let i = 0; i < slidesGrid.length; i += 1) {
+                const normalizedTranslate = -Math.floor(translate * 100);
+                const normalizedGrid = Math.floor(slidesGrid[i] * 100);
+                const normalizedGridNext = Math.floor(slidesGrid[i + 1] * 100);
+                if (typeof slidesGrid[i + 1] !== 'undefined') {
+                    if (normalizedTranslate >= normalizedGrid &&
+                        normalizedTranslate < normalizedGridNext - (normalizedGridNext - normalizedGrid) / 2) {
+                        slideIndex = i;
+                    }
+                    else if (normalizedTranslate >= normalizedGrid &&
+                        normalizedTranslate < normalizedGridNext) {
+                        slideIndex = i + 1;
+                    }
+                }
+                else if (normalizedTranslate >= normalizedGrid) {
+                    slideIndex = i;
+                }
+            }
+        }
+        // Directions locks
+        if (swiper.initialized && slideIndex !== activeIndex) {
+            if (!swiper.allowSlideNext &&
+                (rtl
+                    ? translate > swiper.translate && translate > swiper.minTranslate()
+                    : translate < swiper.translate && translate < swiper.minTranslate())) {
+                return false;
+            }
+            if (!swiper.allowSlidePrev &&
+                translate > swiper.translate &&
+                translate > swiper.maxTranslate()) {
+                if ((activeIndex || 0) !== slideIndex) {
+                    return false;
+                }
+            }
+        }
+        if (slideIndex !== (previousIndex || 0) && runCallbacks) {
+            swiper.emit('beforeSlideChangeStart');
+        }
+        // Update progress
+        swiper.updateProgress(translate);
+        let direction;
+        if (slideIndex > activeIndex)
+            direction = 'next';
+        else if (slideIndex < activeIndex)
+            direction = 'prev';
+        else
+            direction = 'reset';
+        // initial virtual
+        const isVirtual = swiper.virtual && swiper.params.virtual?.enabled;
+        const isInitialVirtual = isVirtual && initial;
+        // Update Index
+        if (!isInitialVirtual &&
+            ((rtl && -translate === swiper.translate) || (!rtl && translate === swiper.translate))) {
+            swiper.updateActiveIndex(slideIndex);
+            // Update Height
+            if (params.autoHeight) {
+                swiper.updateAutoHeight();
+            }
+            swiper.updateSlidesClasses();
+            if (params.effect !== 'slide') {
+                swiper.setTranslate(translate);
+            }
+            if (direction !== 'reset') {
+                swiper.transitionStart(runCallbacks, direction);
+                swiper.transitionEnd(runCallbacks, direction);
+            }
+            return false;
+        }
+        if (params.cssMode) {
+            // onScroll() leaves the scroll this causes to onResize() while a resize is pending, and
+            // onResize() re-seats the slider onto activeIndex - so it has to name this slide already.
+            if (isResizePending(swiper))
+                swiper.updateActiveIndex(slideIndex);
+            const isH = swiper.isHorizontal();
+            const t = rtl ? translate : -translate;
+            if (speed === 0) {
+                if (isVirtual) {
+                    swiper.wrapperEl.style.scrollSnapType = 'none';
+                    swiper._immediateVirtual = true;
+                }
+                if (isVirtual && !swiper._cssModeVirtualInitialSet && (swiper.params.initialSlide ?? 0) > 0) {
+                    swiper._cssModeVirtualInitialSet = true;
+                    requestAnimationFrame(() => {
+                        wrapperEl[isH ? 'scrollLeft' : 'scrollTop'] = t;
+                    });
+                }
+                else {
+                    wrapperEl[isH ? 'scrollLeft' : 'scrollTop'] = t;
+                }
+                if (isVirtual) {
+                    requestAnimationFrame(() => {
+                        swiper.wrapperEl.style.scrollSnapType = '';
+                        swiper._immediateVirtual = false;
+                    });
+                }
+            }
+            else {
+                wrapperEl.scrollTo({
+                    [isH ? 'left' : 'top']: t,
+                    behavior: 'smooth',
+                });
+            }
+            return true;
+        }
+        const browser = getBrowser();
+        const isSafari = browser.isSafari;
+        if (isVirtual && !initial && isSafari && swiper.isElement) {
+            swiper.virtual.update(false, false, slideIndex);
+        }
+        swiper.setTransition(speed);
+        swiper.setTranslate(translate);
+        swiper.updateActiveIndex(slideIndex);
+        swiper.updateSlidesClasses();
+        swiper.emit('beforeTransitionStart', speed, internal);
+        swiper.transitionStart(runCallbacks, direction);
+        if (speed === 0) {
+            swiper.transitionEnd(runCallbacks, direction);
+        }
+        else if (!swiper.animating) {
+            swiper.animating = true;
+            if (!swiper.onSlideToWrapperTransitionEnd) {
+                swiper.onSlideToWrapperTransitionEnd = function transitionEnd(e) {
+                    if (!swiper || swiper.destroyed)
+                        return;
+                    if (e.target !== this)
+                        return;
+                    swiper.wrapperEl.removeEventListener('transitionend', swiper.onSlideToWrapperTransitionEnd);
+                    swiper.onSlideToWrapperTransitionEnd = null;
+                    delete swiper.onSlideToWrapperTransitionEnd;
+                    swiper.transitionEnd(runCallbacks, direction);
+                };
+            }
+            swiper.wrapperEl.addEventListener('transitionend', swiper.onSlideToWrapperTransitionEnd);
+        }
+        return true;
+    }
+
+    function slideToClickedSlide() {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        const { params, slidesEl, clickedSlide, clickedIndex } = swiper;
+        if (clickedSlide === undefined || clickedIndex === undefined)
+            return;
+        const slidesPerView = params.slidesPerView === 'auto'
+            ? swiper.slidesPerViewDynamic()
+            : params.slidesPerView;
+        let slideToIndex = swiper.getSlideIndexWhenGrid(clickedIndex);
+        let realIndex;
+        const slideSelector = swiper.isElement ? `swiper-slide` : `.${params.slideClass}`;
+        const isGrid = swiper.grid && swiper.params.grid && swiper.params.grid.rows > 1;
+        if (params.loop) {
+            if (swiper.animating)
+                return;
+            realIndex = parseInt(clickedSlide.getAttribute('data-swiper-slide-index'), 10);
+            if (params.centeredSlides) {
+                swiper.slideToLoop(realIndex);
+            }
+            else if (slideToIndex >
+                (isGrid
+                    ? (swiper.slides.length - slidesPerView) / 2 - (swiper.params.grid.rows - 1)
+                    : swiper.slides.length - slidesPerView)) {
+                swiper.loopFix();
+                slideToIndex = swiper.getSlideIndex(elementChildren(slidesEl, `${slideSelector}[data-swiper-slide-index="${realIndex}"]`)[0]);
+                nextTick(() => {
+                    swiper.slideTo(slideToIndex);
+                });
+            }
+            else {
+                swiper.slideTo(slideToIndex);
+            }
+        }
+        else {
+            swiper.slideTo(slideToIndex);
+        }
+    }
+
+    function slideToClosest(speed, runCallbacks = true, internal, threshold = 0.5) {
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        if (typeof speed === 'undefined') {
+            speed = swiper.params.speed;
+        }
+        let index = swiper.activeIndex;
+        const skip = Math.min(swiper.params.slidesPerGroupSkip, index);
+        const snapIndex = skip + Math.floor((index - skip) / swiper.params.slidesPerGroup);
+        const translate = swiper.rtlTranslate ? swiper.translate : -swiper.translate;
+        if (translate >= swiper.snapGrid[snapIndex]) {
+            // The current translate is on or after the current snap index, so the choice
+            // is between the current index and the one after it.
+            const currentSnap = swiper.snapGrid[snapIndex];
+            const nextSnap = swiper.snapGrid[snapIndex + 1];
+            if (translate - currentSnap > (nextSnap - currentSnap) * threshold) {
+                index += swiper.params.slidesPerGroup;
+            }
+        }
+        else {
+            // The current translate is before the current snap index, so the choice
+            // is between the current index and the one before it.
+            const prevSnap = swiper.snapGrid[snapIndex - 1];
+            const currentSnap = swiper.snapGrid[snapIndex];
+            if (translate - prevSnap <= (currentSnap - prevSnap) * threshold) {
+                index -= swiper.params.slidesPerGroup;
+            }
+        }
+        index = Math.max(index, 0);
+        index = Math.min(index, swiper.slidesGrid.length - 1);
+        return swiper.slideTo(index, speed, runCallbacks, internal);
+    }
+
+    function slideToLoop(index = 0, speed, runCallbacks = true, internal) {
+        if (typeof index === 'string') {
+            const indexAsNumber = parseInt(index, 10);
+            index = indexAsNumber;
+        }
+        const swiper = this;
+        if (swiper.destroyed)
+            return;
+        if (typeof speed === 'undefined') {
+            speed = swiper.params.speed;
+        }
+        const gridEnabled = swiper.grid && swiper.params.grid && swiper.params.grid.rows > 1;
+        let newIndex = index;
+        if (swiper.params.loop) {
+            if (swiper.virtual && swiper.params.virtual?.enabled) {
+                newIndex = newIndex + (swiper.virtual.slidesBefore ?? 0);
+            }
+            else {
+                let targetSlideIndex;
+                if (gridEnabled) {
+                    const slideIndex = newIndex * swiper.params.grid.rows;
+                    const targetSlideEl = swiper.slides.find((slideEl) => Number(slideEl.getAttribute('data-swiper-slide-index')) === slideIndex);
+                    targetSlideIndex = targetSlideEl?.column ?? 0;
+                }
+                else {
+                    targetSlideIndex = swiper.getSlideIndexByData(newIndex);
+                }
+                const cols = gridEnabled
+                    ? Math.ceil(swiper.slides.length / swiper.params.grid.rows)
+                    : swiper.slides.length;
+                const { centeredSlides, slidesOffsetBefore, slidesOffsetAfter } = swiper.params;
+                const bothDirections = centeredSlides || !!slidesOffsetBefore || !!slidesOffsetAfter;
+                let slidesPerView;
+                if (swiper.params.slidesPerView === 'auto') {
+                    slidesPerView = swiper.slidesPerViewDynamic();
+                }
+                else {
+                    slidesPerView = Math.ceil(parseFloat(String(swiper.params.slidesPerView)));
+                    if (bothDirections && slidesPerView % 2 === 0) {
+                        slidesPerView = slidesPerView + 1;
+                    }
+                }
+                let needLoopFix = cols - targetSlideIndex < slidesPerView;
+                if (centeredSlides) {
+                    // A centered target only needs half a view of slides on each side. Asking for a whole
+                    // view after it makes loopFix rearrange slides that already fit, which with only one
+                    // slide to spare moves a slide away from the target's side and leaves a gap (#8253)
+                    const halfView = Math.floor(slidesPerView / 2);
+                    needLoopFix = targetSlideIndex < halfView || cols - 1 - targetSlideIndex < halfView;
+                }
+                else if (bothDirections) {
+                    needLoopFix = needLoopFix || targetSlideIndex < Math.ceil(slidesPerView / 2);
+                }
+                if (internal && bothDirections && swiper.params.slidesPerView !== 'auto' && !gridEnabled) {
+                    needLoopFix = false;
+                }
+                if (needLoopFix) {
+                    const direction = bothDirections
+                        ? targetSlideIndex < swiper.activeIndex
+                            ? 'prev'
+                            : 'next'
+                        : targetSlideIndex - swiper.activeIndex - 1 < swiper.params.slidesPerView
+                            ? 'next'
+                            : 'prev';
+                    swiper.loopFix({
+                        direction,
+                        slideTo: true,
+                        activeSlideIndex: direction === 'next' ? targetSlideIndex + 1 : targetSlideIndex - cols + 1,
+                        slideRealIndex: direction === 'next' ? swiper.realIndex : undefined,
+                    });
+                }
+                if (gridEnabled) {
+                    const slideIndex = newIndex * swiper.params.grid.rows;
+                    const targetSlideEl = swiper.slides.find((slideEl) => Number(slideEl.getAttribute('data-swiper-slide-index')) === slideIndex);
+                    newIndex = targetSlideEl?.column ?? 0;
+                }
+                else {
+                    newIndex = swiper.getSlideIndexByData(newIndex);
+                }
+            }
+        }
+        requestAnimationFrame(() => {
+            swiper.slideTo(newIndex, speed, runCallbacks, internal);
+        });
+        return swiper;
+    }
+
+    var slide = {
+        slideTo,
+        slideToLoop,
+        slideNext,
+        slidePrev,
+        slideReset,
+        slideToClosest,
+        slideToClickedSlide,
+    };
+
+    function setTransition(duration, byController) {
+        const swiper = this;
+        if (!swiper.params.cssMode) {
+            swiper.wrapperEl.style.transitionDuration = `${duration}ms`;
+            swiper.wrapperEl.style.transitionDelay = duration === 0 ? `0ms` : '';
+        }
+        swiper.emit('setTransition', duration, byController);
+    }
+
+    function transitionEmit({ swiper, runCallbacks, direction, step, }) {
+        const { activeIndex, previousIndex } = swiper;
+        let dir = direction;
+        if (!dir) {
+            if (activeIndex > previousIndex)
+                dir = 'next';
+            else if (activeIndex < previousIndex)
+                dir = 'prev';
+            else
+                dir = 'reset';
+        }
+        swiper.emit(`transition${step}`);
+        if (runCallbacks && dir === 'reset') {
+            swiper.emit(`slideResetTransition${step}`);
+        }
+        else if (runCallbacks && activeIndex !== previousIndex) {
+            swiper.emit(`slideChangeTransition${step}`);
+            if (dir === 'next') {
+                swiper.emit(`slideNextTransition${step}`);
+            }
+            else {
+                swiper.emit(`slidePrevTransition${step}`);
+            }
+        }
+    }
+
+    function transitionEnd(runCallbacks = true, direction) {
+        const swiper = this;
+        const { params } = swiper;
+        swiper.animating = false;
+        if (params.cssMode)
+            return;
+        swiper.setTransition(0);
+        transitionEmit({ swiper, runCallbacks, direction, step: 'End' });
+    }
+
+    function transitionStart(runCallbacks = true, direction) {
+        const swiper = this;
+        const { params } = swiper;
+        if (params.cssMode)
+            return;
+        if (params.autoHeight) {
+            swiper.updateAutoHeight();
+        }
+        transitionEmit({ swiper, runCallbacks, direction, step: 'Start' });
+    }
+
+    var transition = {
+        setTransition,
+        transitionStart,
+        transitionEnd,
+    };
+
+    function getSwiperTranslate(axis = this.isHorizontal() ? 'x' : 'y') {
+        const swiper = this;
+        const { params, rtlTranslate: rtl, translate, wrapperEl } = swiper;
+        if (params.virtualTranslate) {
+            return rtl ? -translate : translate;
+        }
+        if (params.cssMode) {
+            return translate;
+        }
+        let currentTranslate = getTranslate(wrapperEl, axis);
+        currentTranslate += swiper.cssOverflowAdjustment();
+        if (rtl)
+            currentTranslate = -currentTranslate;
+        return currentTranslate || 0;
+    }
+
+    function maxTranslate() {
+        return -this.snapGrid[this.snapGrid.length - 1];
+    }
+
+    function minTranslate() {
+        return -this.snapGrid[0];
+    }
+
+    function setTranslate(translate, byController) {
+        const swiper = this;
+        const { rtlTranslate: rtl, params, wrapperEl, progress } = swiper;
+        let x = 0;
+        let y = 0;
+        const z = 0;
+        if (swiper.isHorizontal()) {
+            x = rtl ? -translate : translate;
+        }
+        else {
+            y = translate;
+        }
+        if (params.roundLengths) {
+            x = Math.floor(x);
+            y = Math.floor(y);
+        }
+        swiper.previousTranslate = swiper.translate;
+        swiper.translate = swiper.isHorizontal() ? x : y;
+        if (params.cssMode) {
+            wrapperEl[swiper.isHorizontal() ? 'scrollLeft' : 'scrollTop'] = swiper.isHorizontal() ? -x : -y;
+        }
+        else if (!params.virtualTranslate) {
+            if (swiper.isHorizontal()) {
+                x -= swiper.cssOverflowAdjustment();
+            }
+            else {
+                y -= swiper.cssOverflowAdjustment();
+            }
+            wrapperEl.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+        }
+        // Check if we need to update progress
+        let newProgress;
+        const translatesDiff = swiper.maxTranslate() - swiper.minTranslate();
+        if (translatesDiff === 0) {
+            newProgress = 0;
+        }
+        else {
+            newProgress = (translate - swiper.minTranslate()) / translatesDiff;
+        }
+        if (newProgress !== progress) {
+            swiper.updateProgress(translate);
+        }
+        swiper.emit('setTranslate', swiper.translate, byController);
+    }
+
+    function translateTo(translate = 0, speed = this.params.speed, runCallbacks = true, translateBounds = true, internal) {
+        const swiper = this;
+        const { params, wrapperEl } = swiper;
+        if (swiper.animating && params.preventInteractionOnTransition) {
+            return false;
+        }
+        const minTranslate = swiper.minTranslate();
+        const maxTranslate = swiper.maxTranslate();
+        let newTranslate;
+        if (translateBounds && translate > minTranslate)
+            newTranslate = minTranslate;
+        else if (translateBounds && translate < maxTranslate)
+            newTranslate = maxTranslate;
+        else
+            newTranslate = translate;
+        // Update progress
+        swiper.updateProgress(newTranslate);
+        if (params.cssMode) {
+            const isH = swiper.isHorizontal();
+            if (speed === 0) {
+                wrapperEl[isH ? 'scrollLeft' : 'scrollTop'] = -newTranslate;
+            }
+            else {
+                wrapperEl.scrollTo({
+                    [isH ? 'left' : 'top']: -newTranslate,
+                    behavior: 'smooth',
+                });
+            }
+            return true;
+        }
+        if (speed === 0) {
+            swiper.setTransition(0);
+            swiper.setTranslate(newTranslate);
+            if (runCallbacks) {
+                swiper.emit('beforeTransitionStart', speed, internal);
+                swiper.emit('transitionEnd');
+            }
+        }
+        else {
+            swiper.setTransition(speed);
+            swiper.setTranslate(newTranslate);
+            if (runCallbacks) {
+                swiper.emit('beforeTransitionStart', speed, internal);
+                swiper.emit('transitionStart');
+            }
+            if (!swiper.animating) {
+                swiper.animating = true;
+                if (!swiper.onTranslateToWrapperTransitionEnd) {
+                    swiper.onTranslateToWrapperTransitionEnd = function transitionEnd(e) {
+                        if (!swiper || swiper.destroyed)
+                            return;
+                        if (e.target !== this)
+                            return;
+                        swiper.wrapperEl.removeEventListener('transitionend', swiper.onTranslateToWrapperTransitionEnd);
+                        swiper.onTranslateToWrapperTransitionEnd = null;
+                        delete swiper.onTranslateToWrapperTransitionEnd;
+                        swiper.animating = false;
+                        if (runCallbacks) {
+                            swiper.emit('transitionEnd');
+                        }
+                    };
+                }
+                swiper.wrapperEl.addEventListener('transitionend', swiper.onTranslateToWrapperTransitionEnd);
+            }
+        }
+        return true;
+    }
+
+    var translate = {
+        getTranslate: getSwiperTranslate,
+        setTranslate,
+        minTranslate,
+        maxTranslate,
+        translateTo,
+    };
+
+    function getActiveIndexByTranslate(swiper) {
+        const { slidesGrid, params } = swiper;
+        const translate = swiper.rtlTranslate ? swiper.translate : -swiper.translate;
+        let activeIndex;
+        for (let i = 0; i < slidesGrid.length; i += 1) {
+            if (typeof slidesGrid[i + 1] !== 'undefined') {
+                if (translate >= slidesGrid[i] &&
+                    translate < slidesGrid[i + 1] - (slidesGrid[i + 1] - slidesGrid[i]) / 2) {
+                    activeIndex = i;
+                }
+                else if (translate >= slidesGrid[i] && translate < slidesGrid[i + 1]) {
+                    activeIndex = i + 1;
+                }
+            }
+            else if (translate >= slidesGrid[i]) {
+                activeIndex = i;
+            }
+        }
+        // Normalize slideIndex
+        if (params.normalizeSlideIndex) {
+            if (activeIndex < 0 || typeof activeIndex === 'undefined')
+                activeIndex = 0;
+        }
+        return activeIndex;
+    }
+    function updateActiveIndex(newActiveIndex) {
+        const swiper = this;
+        const translate = swiper.rtlTranslate ? swiper.translate : -swiper.translate;
+        const { snapGrid, params, activeIndex: previousIndex, realIndex: previousRealIndex, snapIndex: previousSnapIndex, } = swiper;
+        let activeIndex = newActiveIndex;
+        let snapIndex;
+        const getVirtualRealIndex = (aIndex) => {
+            const virtualSlides = swiper.virtual.slides;
+            let realIndex = aIndex - (swiper.virtual.slidesBefore ?? 0);
+            if (realIndex < 0) {
+                realIndex = virtualSlides.length + realIndex;
+            }
+            if (realIndex >= virtualSlides.length) {
+                realIndex -= virtualSlides.length;
+            }
+            return realIndex;
+        };
+        if (typeof activeIndex === 'undefined') {
+            activeIndex = getActiveIndexByTranslate(swiper);
+        }
+        if (snapGrid.indexOf(translate) >= 0) {
+            snapIndex = snapGrid.indexOf(translate);
+        }
+        else {
+            const skip = Math.min(params.slidesPerGroupSkip, activeIndex);
+            snapIndex = skip + Math.floor((activeIndex - skip) / params.slidesPerGroup);
+        }
+        if (snapIndex >= snapGrid.length)
+            snapIndex = snapGrid.length - 1;
+        if (activeIndex === previousIndex && !swiper.params.loop) {
+            if (snapIndex !== previousSnapIndex) {
+                swiper.snapIndex = snapIndex;
+                swiper.emit('snapIndexChange');
+            }
+            return;
+        }
+        if (activeIndex === previousIndex &&
+            swiper.params.loop &&
+            swiper.virtual &&
+            swiper.params.virtual?.enabled) {
+            swiper.realIndex = getVirtualRealIndex(activeIndex);
+            return;
+        }
+        const gridEnabled = swiper.grid && params.grid && params.grid.rows > 1;
+        // Get real index
+        let realIndex;
+        if (swiper.virtual && params.virtual?.enabled) {
+            if (params.loop) {
+                realIndex = getVirtualRealIndex(activeIndex);
+            }
+            else {
+                realIndex = activeIndex;
+            }
+        }
+        else if (gridEnabled) {
+            const firstSlideInColumn = swiper.slides.find((slideEl) => slideEl.column === activeIndex);
+            let activeSlideIndex = parseInt(firstSlideInColumn.getAttribute('data-swiper-slide-index'), 10);
+            if (Number.isNaN(activeSlideIndex)) {
+                activeSlideIndex = Math.max(swiper.slides.indexOf(firstSlideInColumn), 0);
+            }
+            realIndex = Math.floor(activeSlideIndex / params.grid.rows);
+        }
+        else if (swiper.slides[activeIndex]) {
+            const slideIndex = swiper.slides[activeIndex].getAttribute('data-swiper-slide-index');
+            if (slideIndex) {
+                realIndex = parseInt(slideIndex, 10);
+            }
+            else {
+                realIndex = activeIndex;
+            }
+        }
+        else {
+            realIndex = activeIndex;
+        }
+        Object.assign(swiper, {
+            previousSnapIndex,
+            snapIndex,
+            previousRealIndex,
+            realIndex,
+            previousIndex,
+            activeIndex,
+        });
+        if (swiper.initialized) {
+            preload(swiper);
+        }
+        // Loop-fix teleports change indexes without any observable slide change —
+        // emitting here would make pagination and other listeners react to transient
+        // wrong indexes (#8015). The enclosing slide action emits the final events.
+        if (swiper.__loopFixInProgress__)
+            return;
+        swiper.emit('activeIndexChange');
+        swiper.emit('snapIndexChange');
+        if (swiper.initialized || swiper.params.runCallbacksOnInit) {
+            // Compare to the realIndex listeners last heard, not to the previous call's
+            // value — a suppressed loop-fix call in between would otherwise advance the
+            // baseline and swallow (or duplicate) a realIndexChange
+            if ((swiper.__lastEmittedRealIndex__ ?? previousRealIndex) !== realIndex) {
+                swiper.emit('realIndexChange');
+            }
+            swiper.emit('slideChange');
+        }
+        swiper.__lastEmittedRealIndex__ = realIndex;
+    }
+
+    function updateAutoHeight(speed) {
+        const swiper = this;
+        const activeSlides = [];
+        const isVirtual = swiper.virtual && swiper.params.virtual?.enabled;
+        let newHeight = 0;
+        let i;
+        if (typeof speed === 'number') {
+            swiper.setTransition(speed);
+        }
+        else if (speed === true) {
+            swiper.setTransition(swiper.params.speed);
+        }
+        const getSlideByIndex = (index) => {
+            if (isVirtual) {
+                return swiper.slides[swiper.getSlideIndexByData(index)];
+            }
+            return swiper.slides[index];
+        };
+        // Find slides currently in view
+        if (swiper.params.slidesPerView !== 'auto' && swiper.params.slidesPerView > 1) {
+            if (swiper.params.centeredSlides) {
+                (swiper.visibleSlides || []).forEach((slide) => {
+                    activeSlides.push(slide);
+                });
+            }
+            else {
+                for (i = 0; i < Math.ceil(swiper.params.slidesPerView); i += 1) {
+                    const index = swiper.activeIndex + i;
+                    if (index > swiper.slides.length && !isVirtual)
+                        break;
+                    const slide = getSlideByIndex(index);
+                    if (slide)
+                        activeSlides.push(slide);
+                }
+            }
+        }
+        else {
+            const slide = getSlideByIndex(swiper.activeIndex);
+            if (slide)
+                activeSlides.push(slide);
+        }
+        // Find new height from highest slide in view
+        for (i = 0; i < activeSlides.length; i += 1) {
+            if (typeof activeSlides[i] !== 'undefined') {
+                const height = activeSlides[i].offsetHeight;
+                newHeight = height > newHeight ? height : newHeight;
+            }
+        }
+        // Update Height
+        if (newHeight || newHeight === 0)
+            swiper.wrapperEl.style.height = `${newHeight}px`;
+    }
+
+    function updateClickedSlide(el, path) {
+        const swiper = this;
+        const params = swiper.params;
+        let slide = el.closest(`.${params.slideClass}, swiper-slide`);
+        if (!slide && swiper.isElement && path && path.length > 1 && path.includes(el)) {
+            [...path.slice(path.indexOf(el) + 1, path.length)].forEach((pathEl) => {
+                if (!slide &&
+                    pathEl.matches &&
+                    pathEl.matches(`.${params.slideClass}, swiper-slide`)) {
+                    slide = pathEl;
+                }
+            });
+        }
+        let slideFound = false;
+        let slideIndex;
+        if (slide) {
+            for (let i = 0; i < swiper.slides.length; i += 1) {
+                if (swiper.slides[i] === slide) {
+                    slideFound = true;
+                    slideIndex = i;
+                    break;
+                }
+            }
+        }
+        if (slide && slideFound) {
+            swiper.clickedSlide = slide;
+            if (swiper.virtual && swiper.params.virtual?.enabled) {
+                swiper.clickedIndex = parseInt(slide.getAttribute('data-swiper-slide-index'), 10);
+            }
+            else {
+                swiper.clickedIndex = slideIndex;
+            }
+        }
+        else {
+            swiper.clickedSlide = undefined;
+            swiper.clickedIndex = undefined;
+            return;
+        }
+        if (params.slideToClickedSlide &&
+            swiper.clickedIndex !== undefined &&
+            swiper.clickedIndex !== swiper.activeIndex) {
+            swiper.slideToClickedSlide();
+        }
+    }
+
+    function updateProgress(translate) {
+        const swiper = this;
+        if (typeof translate === 'undefined') {
+            const multiplier = swiper.rtlTranslate ? -1 : 1;
+            translate = (swiper && swiper.translate && swiper.translate * multiplier) || 0;
+        }
+        const params = swiper.params;
+        const translatesDiff = swiper.maxTranslate() - swiper.minTranslate();
+        let { progress, isBeginning, isEnd } = swiper;
+        let progressLoop = swiper.progressLoop;
+        const wasBeginning = isBeginning;
+        const wasEnd = isEnd;
+        if (translatesDiff === 0) {
+            progress = 0;
+            isBeginning = true;
+            isEnd = true;
+        }
+        else {
+            progress = (translate - swiper.minTranslate()) / translatesDiff;
+            const isBeginningRounded = Math.abs(translate - swiper.minTranslate()) < 1;
+            const isEndRounded = Math.abs(translate - swiper.maxTranslate()) < 1;
+            isBeginning = isBeginningRounded || progress <= 0;
+            isEnd = isEndRounded || progress >= 1;
+            if (isBeginningRounded)
+                progress = 0;
+            if (isEndRounded)
+                progress = 1;
+        }
+        if (params.loop) {
+            const firstSlideIndex = swiper.getSlideIndexByData(0);
+            const lastSlideIndex = swiper.getSlideIndexByData(swiper.slides.length - 1);
+            const firstSlideTranslate = swiper.slidesGrid[firstSlideIndex];
+            const lastSlideTranslate = swiper.slidesGrid[lastSlideIndex];
+            const translateMax = swiper.slidesGrid[swiper.slidesGrid.length - 1];
+            const translateAbs = Math.abs(translate);
+            if (translateAbs >= firstSlideTranslate) {
+                progressLoop = (translateAbs - firstSlideTranslate) / translateMax;
+            }
+            else {
+                progressLoop = (translateAbs + translateMax - lastSlideTranslate) / translateMax;
+            }
+            if (progressLoop > 1)
+                progressLoop -= 1;
+        }
+        Object.assign(swiper, {
+            progress,
+            progressLoop,
+            isBeginning,
+            isEnd,
+        });
+        if (params.watchSlidesProgress || (params.centeredSlides && params.autoHeight))
+            swiper.updateSlidesProgress(translate);
+        if (isBeginning && !wasBeginning) {
+            swiper.emit('reachBeginning toEdge');
+        }
+        if (isEnd && !wasEnd) {
+            swiper.emit('reachEnd toEdge');
+        }
+        if ((wasBeginning && !isBeginning) || (wasEnd && !isEnd)) {
+            swiper.emit('fromEdge');
+        }
+        swiper.emit('progress', progress);
+    }
+
+    function updateSlides() {
+        const swiper = this;
+        function getDirectionPropertyValue(node, label) {
+            return parseFloat(node.getPropertyValue(swiper.getDirectionLabel(label)) || '0');
+        }
+        const params = swiper.params;
+        const { wrapperEl, slidesEl, rtlTranslate: rtl, wrongRTL } = swiper;
+        const isVirtual = !!(swiper.virtual && params.virtual?.enabled);
+        const previousSlidesLength = isVirtual ? swiper.virtual.slides.length : swiper.slides.length;
+        const slides = elementChildren(slidesEl, `.${swiper.params.slideClass}, swiper-slide`);
+        const slidesLength = isVirtual ? swiper.virtual.slides.length : slides.length;
+        let snapGrid = [];
+        const slidesGrid = [];
+        const slidesSizesGrid = [];
+        const resolveOffset = (value) => typeof value === 'function' ? value.call(swiper) : value;
+        const offsetBefore = resolveOffset(params.slidesOffsetBefore);
+        const offsetAfter = resolveOffset(params.slidesOffsetAfter);
+        const previousSnapGridLength = swiper.snapGrid.length;
+        const previousSlidesGridLength = swiper.slidesGrid.length;
+        const swiperSize = swiper.size - offsetBefore - offsetAfter;
+        let spaceBetween = params.spaceBetween;
+        let slidePosition = -offsetBefore;
+        let prevSlideSize = 0;
+        let index = 0;
+        if (typeof swiperSize === 'undefined') {
+            return;
+        }
+        if (typeof spaceBetween === 'string' && spaceBetween.indexOf('%') >= 0) {
+            spaceBetween = (parseFloat(spaceBetween.replace('%', '')) / 100) * swiperSize;
+        }
+        else if (typeof spaceBetween === 'string') {
+            spaceBetween = parseFloat(spaceBetween);
+        }
+        swiper.virtualSize =
+            -spaceBetween - offsetBefore - offsetAfter;
+        // reset margins
+        slides.forEach((slideEl) => {
+            if (rtl) {
+                slideEl.style.marginLeft = '';
+            }
+            else {
+                slideEl.style.marginRight = '';
+            }
+            slideEl.style.marginBottom = '';
+            slideEl.style.marginTop = '';
+        });
+        // reset cssMode offsets
+        if (params.centeredSlides && params.cssMode) {
+            setCSSProperty(wrapperEl, '--swiper-centered-offset-before', '');
+            setCSSProperty(wrapperEl, '--swiper-centered-offset-after', '');
+        }
+        // set cssMode offsets
+        if (params.cssMode) {
+            setCSSProperty(wrapperEl, '--swiper-slides-offset-before', `${offsetBefore}px`);
+            setCSSProperty(wrapperEl, '--swiper-slides-offset-after', `${offsetAfter}px`);
+        }
+        const gridEnabled = params.grid && params.grid.rows > 1 && swiper.grid;
+        if (gridEnabled) {
+            swiper.grid.initSlides(slides);
+        }
+        else if (swiper.grid) {
+            swiper.grid.unsetSlides();
+        }
+        // Calc slides
+        let slideSize = 0;
+        const shouldResetSlideSize = params.slidesPerView === 'auto' &&
+            params.breakpoints &&
+            Object.keys(params.breakpoints).filter((key) => {
+                const bp = params.breakpoints[key];
+                return typeof bp?.slidesPerView !== 'undefined';
+            }).length > 0;
+        for (let i = 0; i < slidesLength; i += 1) {
+            slideSize = 0;
+            const slide = slides[i];
+            if (slide) {
+                if (gridEnabled) {
+                    swiper.grid.updateSlide(i, slide, slides);
+                }
+                if (elementStyle(slide, 'display') === 'none')
+                    continue;
+            }
+            if (isVirtual && params.slidesPerView === 'auto') {
+                if (params.virtual?.slidesPerViewAutoSlideSize) {
+                    slideSize = params.virtual.slidesPerViewAutoSlideSize;
+                }
+                if (slideSize && slide) {
+                    if (params.roundLengths)
+                        slideSize = Math.floor(slideSize);
+                    slide.style[swiper.getDirectionLabel('width')] =
+                        `${slideSize}px`;
+                }
+            }
+            else if (params.slidesPerView === 'auto') {
+                if (shouldResetSlideSize) {
+                    slide.style[swiper.getDirectionLabel('width')] = ``;
+                }
+                const slideStyles = getComputedStyle(slide);
+                const currentTransform = slide.style.transform;
+                const currentWebKitTransform = slide.style.webkitTransform;
+                if (currentTransform) {
+                    slide.style.transform = 'none';
+                }
+                if (currentWebKitTransform) {
+                    slide.style.webkitTransform =
+                        'none';
+                }
+                if (params.roundLengths) {
+                    slideSize = swiper.isHorizontal()
+                        ? elementOuterSize(slide, 'width')
+                        : elementOuterSize(slide, 'height');
+                }
+                else {
+                    const width = getDirectionPropertyValue(slideStyles, 'width');
+                    const paddingLeft = getDirectionPropertyValue(slideStyles, 'padding-left');
+                    const paddingRight = getDirectionPropertyValue(slideStyles, 'padding-right');
+                    const marginLeft = getDirectionPropertyValue(slideStyles, 'margin-left');
+                    const marginRight = getDirectionPropertyValue(slideStyles, 'margin-right');
+                    const boxSizing = slideStyles.getPropertyValue('box-sizing');
+                    if (boxSizing && boxSizing === 'border-box') {
+                        slideSize = width + marginLeft + marginRight;
+                    }
+                    else {
+                        const { clientWidth, offsetWidth } = slide;
+                        slideSize =
+                            width +
+                                paddingLeft +
+                                paddingRight +
+                                marginLeft +
+                                marginRight +
+                                (offsetWidth - clientWidth);
+                    }
+                }
+                if (currentTransform) {
+                    slide.style.transform = currentTransform;
+                }
+                if (currentWebKitTransform) {
+                    slide.style.webkitTransform =
+                        currentWebKitTransform;
+                }
+                if (params.roundLengths)
+                    slideSize = Math.floor(slideSize);
+            }
+            else {
+                slideSize =
+                    (swiperSize - (params.slidesPerView - 1) * spaceBetween) /
+                        params.slidesPerView;
+                if (params.roundLengths)
+                    slideSize = Math.floor(slideSize);
+                if (slide) {
+                    slide.style[swiper.getDirectionLabel('width')] =
+                        `${slideSize}px`;
+                }
+            }
+            if (slide) {
+                slide.swiperSlideSize = slideSize;
+            }
+            slidesSizesGrid.push(slideSize);
+            if (params.centeredSlides) {
+                slidePosition = slidePosition + slideSize / 2 + prevSlideSize / 2 + spaceBetween;
+                if (prevSlideSize === 0 && i !== 0)
+                    slidePosition = slidePosition - swiperSize / 2 - spaceBetween;
+                if (i === 0)
+                    slidePosition = slidePosition - swiperSize / 2 - spaceBetween;
+                if (Math.abs(slidePosition) < 1 / 1000)
+                    slidePosition = 0;
+                if (params.roundLengths)
+                    slidePosition = Math.floor(slidePosition);
+                if (index % params.slidesPerGroup === 0)
+                    snapGrid.push(slidePosition);
+                slidesGrid.push(slidePosition);
+            }
+            else {
+                if (params.roundLengths)
+                    slidePosition = Math.floor(slidePosition);
+                if ((index - Math.min(swiper.params.slidesPerGroupSkip, index)) %
+                    swiper.params.slidesPerGroup ===
+                    0)
+                    snapGrid.push(slidePosition);
+                slidesGrid.push(slidePosition);
+                slidePosition = slidePosition + slideSize + spaceBetween;
+            }
+            swiper.virtualSize += slideSize + spaceBetween;
+            prevSlideSize = slideSize;
+            index += 1;
+        }
+        swiper.virtualSize = Math.max(swiper.virtualSize, swiperSize) + offsetAfter;
+        if (rtl && wrongRTL && (params.effect === 'slide' || params.effect === 'coverflow')) {
+            wrapperEl.style.width = `${swiper.virtualSize + spaceBetween}px`;
+        }
+        if (params.setWrapperSize) {
+            wrapperEl.style[swiper.getDirectionLabel('width')] = `${swiper.virtualSize + spaceBetween}px`;
+        }
+        if (gridEnabled) {
+            swiper.grid.updateWrapperSize(slideSize, snapGrid);
+        }
+        // Remove last grid elements depending on width
+        if (!params.centeredSlides) {
+            // Check if snapToSlideEdge should be applied
+            const isFractionalSlidesPerView = params.slidesPerView !== 'auto' && params.slidesPerView % 1 !== 0;
+            const shouldSnapToSlideEdge = params.snapToSlideEdge &&
+                !params.loop &&
+                (params.slidesPerView === 'auto' || isFractionalSlidesPerView);
+            // Calculate the last allowed snap index when snapToSlideEdge is enabled
+            // This ensures minimum slides are visible at the end
+            let lastAllowedSnapIndex = snapGrid.length;
+            if (shouldSnapToSlideEdge) {
+                let minVisibleSlides;
+                if (params.slidesPerView === 'auto') {
+                    // For 'auto' mode, calculate how many slides fit based on actual sizes
+                    minVisibleSlides = 1;
+                    let accumulatedSize = 0;
+                    for (let i = slidesSizesGrid.length - 1; i >= 0; i -= 1) {
+                        accumulatedSize +=
+                            slidesSizesGrid[i] + (i < slidesSizesGrid.length - 1 ? spaceBetween : 0);
+                        if (accumulatedSize <= swiperSize) {
+                            minVisibleSlides = slidesSizesGrid.length - i;
+                        }
+                        else {
+                            break;
+                        }
+                    }
+                }
+                else {
+                    minVisibleSlides = Math.floor(params.slidesPerView);
+                }
+                lastAllowedSnapIndex = Math.max(slidesLength - minVisibleSlides, 0);
+            }
+            const newSlidesGrid = [];
+            for (let i = 0; i < snapGrid.length; i += 1) {
+                let slidesGridItem = snapGrid[i];
+                if (params.roundLengths)
+                    slidesGridItem = Math.floor(slidesGridItem);
+                if (shouldSnapToSlideEdge) {
+                    // When snapToSlideEdge is enabled, only keep snaps up to lastAllowedSnapIndex
+                    if (i <= lastAllowedSnapIndex) {
+                        newSlidesGrid.push(slidesGridItem);
+                    }
+                }
+                else if (snapGrid[i] <= swiper.virtualSize - swiperSize) {
+                    // When snapToSlideEdge is disabled, keep snaps that fit within scrollable area
+                    newSlidesGrid.push(slidesGridItem);
+                }
+            }
+            snapGrid = newSlidesGrid;
+            if (Math.floor(swiper.virtualSize - swiperSize) - Math.floor(snapGrid[snapGrid.length - 1]) >
+                1) {
+                // Only add edge-aligned snap if snapToSlideEdge is not enabled
+                if (!shouldSnapToSlideEdge) {
+                    snapGrid.push(swiper.virtualSize - swiperSize);
+                }
+            }
+        }
+        if (isVirtual && params.loop) {
+            const size = slidesSizesGrid[0] + spaceBetween;
+            const slidesBefore = swiper.virtual.slidesBefore ?? 0;
+            const slidesAfter = swiper.virtual.slidesAfter ?? 0;
+            const virtualLoopCount = slidesBefore + slidesAfter;
+            if (params.slidesPerGroup > 1) {
+                const groups = Math.ceil(virtualLoopCount / params.slidesPerGroup);
+                const groupSize = size * params.slidesPerGroup;
+                for (let i = 0; i < groups; i += 1) {
+                    snapGrid.push(snapGrid[snapGrid.length - 1] + groupSize);
+                }
+            }
+            for (let i = 0; i < virtualLoopCount; i += 1) {
+                if (params.slidesPerGroup === 1) {
+                    snapGrid.push(snapGrid[snapGrid.length - 1] + size);
+                }
+                slidesGrid.push(slidesGrid[slidesGrid.length - 1] + size);
+                swiper.virtualSize += size;
+            }
+        }
+        if (snapGrid.length === 0)
+            snapGrid = [0];
+        if (spaceBetween !== 0) {
+            const key = swiper.isHorizontal() && rtl ? 'marginLeft' : swiper.getDirectionLabel('marginRight');
+            slides
+                .filter((_, slideIndex) => {
+                if (!params.cssMode || params.loop)
+                    return true;
+                if (slideIndex === slides.length - 1) {
+                    return false;
+                }
+                return true;
+            })
+                .forEach((slideEl) => {
+                slideEl.style[key] = `${spaceBetween}px`;
+            });
+        }
+        if (params.centeredSlides && params.centeredSlidesBounds) {
+            let allSlidesSize = 0;
+            slidesSizesGrid.forEach((slideSizeValue) => {
+                allSlidesSize += slideSizeValue + (spaceBetween || 0);
+            });
+            allSlidesSize -= spaceBetween;
+            const maxSnap = allSlidesSize > swiperSize ? allSlidesSize - swiperSize : 0;
+            snapGrid = snapGrid.map((snap) => {
+                if (snap <= 0)
+                    return -offsetBefore;
+                if (snap > maxSnap)
+                    return maxSnap + offsetAfter;
+                return snap;
+            });
+        }
+        if (params.centerInsufficientSlides) {
+            let allSlidesSize = 0;
+            slidesSizesGrid.forEach((slideSizeValue) => {
+                allSlidesSize += slideSizeValue + (spaceBetween || 0);
+            });
+            allSlidesSize -= spaceBetween;
+            if (allSlidesSize < swiperSize) {
+                const allSlidesOffset = (swiperSize - allSlidesSize) / 2;
+                snapGrid.forEach((snap, snapIndex) => {
+                    snapGrid[snapIndex] = snap - allSlidesOffset;
+                });
+                slidesGrid.forEach((snap, snapIndex) => {
+                    slidesGrid[snapIndex] = snap + allSlidesOffset;
+                });
+            }
+        }
+        Object.assign(swiper, {
+            slides,
+            snapGrid,
+            slidesGrid,
+            slidesSizesGrid,
+        });
+        if (params.centeredSlides && params.cssMode && !params.centeredSlidesBounds) {
+            setCSSProperty(wrapperEl, '--swiper-centered-offset-before', `${-snapGrid[0]}px`);
+            setCSSProperty(wrapperEl, '--swiper-centered-offset-after', `${swiper.size / 2 - slidesSizesGrid[slidesSizesGrid.length - 1] / 2}px`);
+            const addToSnapGrid = -swiper.snapGrid[0];
+            const addToSlidesGrid = -swiper.slidesGrid[0];
+            swiper.snapGrid = swiper.snapGrid.map((v) => v + addToSnapGrid);
+            swiper.slidesGrid = swiper.slidesGrid.map((v) => v + addToSlidesGrid);
+        }
+        if (slidesLength !== previousSlidesLength) {
+            swiper.emit('slidesLengthChange');
+        }
+        if (snapGrid.length !== previousSnapGridLength) {
+            if (swiper.params.watchOverflow)
+                swiper.checkOverflow();
+            swiper.emit('snapGridLengthChange');
+        }
+        if (slidesGrid.length !== previousSlidesGridLength) {
+            swiper.emit('slidesGridLengthChange');
+        }
+        if (params.watchSlidesProgress) {
+            swiper.updateSlidesOffset();
+        }
+        swiper.emit('slidesUpdated');
+        if (!isVirtual && !params.cssMode && (params.effect === 'slide' || params.effect === 'fade')) {
+            const backFaceHiddenClass = `${params.containerModifierClass}backface-hidden`;
+            const hasClassBackfaceClassAdded = swiper.el.classList.contains(backFaceHiddenClass);
+            if (slidesLength <= params.maxBackfaceHiddenSlides) {
+                if (!hasClassBackfaceClassAdded)
+                    swiper.el.classList.add(backFaceHiddenClass);
+            }
+            else if (hasClassBackfaceClassAdded) {
+                swiper.el.classList.remove(backFaceHiddenClass);
+            }
+        }
+    }
+
+    const toggleSlideClasses$1 = (slideEl, condition, className) => {
+        if (condition && !slideEl.classList.contains(className)) {
+            slideEl.classList.add(className);
+        }
+        else if (!condition && slideEl.classList.contains(className)) {
+            slideEl.classList.remove(className);
+        }
+    };
+    function updateSlidesClasses() {
+        const swiper = this;
+        const { slides, params, slidesEl, activeIndex } = swiper;
+        const isVirtual = !!(swiper.virtual && params.virtual?.enabled);
+        const gridEnabled = swiper.grid && params.grid && params.grid.rows > 1;
+        const getFilteredSlide = (selector) => {
+            return elementChildren(slidesEl, `.${params.slideClass}${selector}, swiper-slide${selector}`)[0];
+        };
+        let activeSlide;
+        let prevSlide;
+        let nextSlide;
+        if (isVirtual) {
+            if (params.loop) {
+                const virtualSlides = swiper.virtual.slides;
+                let slideIndex = activeIndex - (swiper.virtual.slidesBefore ?? 0);
+                if (slideIndex < 0)
+                    slideIndex = virtualSlides.length + slideIndex;
+                if (slideIndex >= virtualSlides.length)
+                    slideIndex -= virtualSlides.length;
+                activeSlide = getFilteredSlide(`[data-swiper-slide-index="${slideIndex}"]`);
+            }
+            else {
+                activeSlide = getFilteredSlide(`[data-swiper-slide-index="${activeIndex}"]`);
+            }
+        }
+        else if (gridEnabled) {
+            activeSlide = slides.find((slideEl) => slideEl.column === activeIndex);
+            nextSlide = slides.find((slideEl) => slideEl.column === activeIndex + 1);
+            prevSlide = slides.find((slideEl) => slideEl.column === activeIndex - 1);
+        }
+        else {
+            activeSlide = slides[activeIndex];
+        }
+        if (activeSlide) {
+            if (!gridEnabled) {
+                // Next Slide
+                nextSlide = elementNextAll(activeSlide, `.${params.slideClass}, swiper-slide`)[0];
+                if (params.loop && !nextSlide) {
+                    nextSlide = slides[0];
+                }
+                // Prev Slide
+                prevSlide = elementPrevAll(activeSlide, `.${params.slideClass}, swiper-slide`)[0];
+                // NOTE: legacy guard from v9; `(!prevSlide) === 0` is always false, but we preserve
+                // the original behaviour (no-op) to avoid runtime changes in v14. Audit candidate.
+                if (params.loop && !prevSlide === 0) {
+                    prevSlide = slides[slides.length - 1];
+                }
+            }
+        }
+        slides.forEach((slideEl) => {
+            toggleSlideClasses$1(slideEl, slideEl === activeSlide, params.slideActiveClass);
+            toggleSlideClasses$1(slideEl, slideEl === nextSlide, params.slideNextClass);
+            toggleSlideClasses$1(slideEl, slideEl === prevSlide, params.slidePrevClass);
+        });
+        swiper.emitSlidesClasses();
+    }
+
+    function updateSlidesOffset() {
+        const swiper = this;
+        const slides = swiper.slides;
+        const minusOffset = swiper.isElement
+            ? swiper.isHorizontal()
+                ? swiper.wrapperEl.offsetLeft
+                : swiper.wrapperEl.offsetTop
+            : 0;
+        for (let i = 0; i < slides.length; i += 1) {
+            slides[i].swiperSlideOffset =
+                (swiper.isHorizontal() ? slides[i].offsetLeft : slides[i].offsetTop) -
+                    minusOffset -
+                    swiper.cssOverflowAdjustment();
+        }
+    }
+
+    const toggleSlideClasses = (slideEl, condition, className) => {
+        if (condition && !slideEl.classList.contains(className)) {
+            slideEl.classList.add(className);
+        }
+        else if (!condition && slideEl.classList.contains(className)) {
+            slideEl.classList.remove(className);
+        }
+    };
+    function updateSlidesProgress(translate = (this && this.translate) || 0) {
+        const swiper = this;
+        const params = swiper.params;
+        const { slides, rtlTranslate: rtl, snapGrid } = swiper;
+        if (slides.length === 0)
+            return;
+        if (typeof slides[0].swiperSlideOffset === 'undefined')
+            swiper.updateSlidesOffset();
+        let offsetCenter = -translate;
+        if (rtl)
+            offsetCenter = translate;
+        swiper.visibleSlidesIndexes = [];
+        swiper.visibleSlides = [];
+        let spaceBetween = params.spaceBetween;
+        if (typeof spaceBetween === 'string' && spaceBetween.indexOf('%') >= 0) {
+            spaceBetween = (parseFloat(spaceBetween.replace('%', '')) / 100) * swiper.size;
+        }
+        else if (typeof spaceBetween === 'string') {
+            spaceBetween = parseFloat(spaceBetween);
+        }
+        for (let i = 0; i < slides.length; i += 1) {
+            const slide = slides[i];
+            let slideOffset = slide.swiperSlideOffset ?? 0;
+            if (params.cssMode && params.centeredSlides) {
+                slideOffset -= slides[0].swiperSlideOffset ?? 0;
+            }
+            const slideSize = slide.swiperSlideSize ?? 0;
+            const slideProgress = (offsetCenter + (params.centeredSlides ? swiper.minTranslate() : 0) - slideOffset) /
+                (slideSize + spaceBetween);
+            const originalSlideProgress = (offsetCenter -
+                snapGrid[0] +
+                (params.centeredSlides ? swiper.minTranslate() : 0) -
+                slideOffset) /
+                (slideSize + spaceBetween);
+            const slideBefore = -(offsetCenter - slideOffset);
+            const slideAfter = slideBefore + swiper.slidesSizesGrid[i];
+            const isFullyVisible = slideBefore >= 0 && slideBefore <= swiper.size - swiper.slidesSizesGrid[i];
+            const isVisible = (slideBefore >= 0 && slideBefore < swiper.size - 1) ||
+                (slideAfter > 1 && slideAfter <= swiper.size) ||
+                (slideBefore <= 0 && slideAfter >= swiper.size);
+            if (isVisible) {
+                swiper.visibleSlides.push(slide);
+                swiper.visibleSlidesIndexes.push(i);
+            }
+            toggleSlideClasses(slide, isVisible, params.slideVisibleClass);
+            toggleSlideClasses(slide, isFullyVisible, params.slideFullyVisibleClass);
+            slide.progress = rtl ? -slideProgress : slideProgress;
+            slide.originalProgress = rtl ? -originalSlideProgress : originalSlideProgress;
+        }
+    }
+
+    var update = {
+        updateSize,
+        updateSlides,
+        updateAutoHeight,
+        updateSlidesOffset,
+        updateSlidesProgress,
+        updateProgress,
+        updateSlidesClasses,
+        updateActiveIndex,
+        updateClickedSlide,
+    };
+
+    const prototypes = {
+        eventsEmitter,
+        update,
+        translate,
+        transition,
+        slide,
+        loop,
+        grabCursor,
+        events: events$1,
+        breakpoints,
+        checkOverflow: checkOverflow$1,
+        classes,
+    };
+    const extendedDefaults = {};
+    class Swiper {
+        static extendedDefaults;
+        static defaults;
+        constructor(...args) {
+            let el;
+            let params;
+            if (args.length === 1 &&
+                args[0] !== null &&
+                typeof args[0] === 'object' &&
+                Object.prototype.toString.call(args[0]).slice(8, -1) === 'Object') {
+                params = args[0];
+            }
+            else {
+                [el, params] = args;
+            }
+            if (!params)
+                params = {};
+            params = extend({}, params);
+            if (el && !params.el)
+                params.el = el;
+            if (params.el &&
+                typeof params.el === 'string' &&
+                typeof document !== 'undefined' &&
+                document.querySelectorAll(params.el).length > 1) {
+                const swipers = [];
+                document.querySelectorAll(params.el).forEach((containerEl) => {
+                    const newParams = extend({}, params, { el: containerEl });
+                    swipers.push(new Swiper(newParams));
+                });
+                return swipers;
+            }
+            // Swiper Instance
+            const swiper = this;
+            swiper.__swiper__ = true;
+            swiper.support = getSupport();
+            swiper.device = getDevice({ userAgent: params.userAgent ?? undefined });
+            swiper.browser = getBrowser();
+            swiper.eventsListeners = {};
+            swiper.eventsAnyListeners = [];
+            swiper.modules = [...(swiper.__modules__ || [])];
+            if (params.modules && Array.isArray(params.modules)) {
+                params.modules.forEach((mod) => {
+                    const fn = mod;
+                    if (typeof fn === 'function' && swiper.modules.indexOf(fn) < 0) {
+                        swiper.modules.push(fn);
+                    }
+                });
+            }
+            const allModulesParams = {};
+            swiper.modules.forEach((mod) => {
+                mod({
+                    params: params,
+                    swiper,
+                    extendParams: moduleExtendParams(params, allModulesParams),
+                    on: swiper.on.bind(swiper),
+                    once: swiper.once.bind(swiper),
+                    off: swiper.off.bind(swiper),
+                    emit: swiper.emit.bind(swiper),
+                });
+            });
+            // Extend defaults with modules params
+            const swiperParams = extend({}, defaults, allModulesParams);
+            // Extend defaults with passed params
+            swiper.params = extend({}, swiperParams, extendedDefaults, params);
+            swiper.originalParams = extend({}, swiper.params);
+            swiper.passedParams = extend({}, params);
+            // add event listeners
+            if (swiper.params && swiper.params.on) {
+                const onHandlers = swiper.params.on;
+                Object.keys(onHandlers).forEach((eventName) => {
+                    const handler = onHandlers[eventName];
+                    if (handler)
+                        swiper.on(eventName, handler);
+                });
+            }
+            if (swiper.params && swiper.params.onAny) {
+                swiper.onAny(swiper.params.onAny);
+            }
+            // Extend Swiper
+            Object.assign(swiper, {
+                enabled: swiper.params.enabled,
+                el,
+                // Classes
+                classNames: [],
+                // Slides
+                slides: [],
+                slidesGrid: [],
+                snapGrid: [],
+                slidesSizesGrid: [],
+                // isDirection
+                isHorizontal() {
+                    return swiper.params.direction === 'horizontal';
+                },
+                isVertical() {
+                    return swiper.params.direction === 'vertical';
+                },
+                // Indexes
+                activeIndex: 0,
+                realIndex: 0,
+                //
+                isBeginning: true,
+                isEnd: false,
+                // Props
+                translate: 0,
+                previousTranslate: 0,
+                progress: 0,
+                velocity: 0,
+                animating: false,
+                cssOverflowAdjustment() {
+                    // Returns 0 unless `translate` is > 2**23
+                    // Should be subtracted from css values to prevent overflow
+                    return Math.trunc(this.translate / 2 ** 23) * 2 ** 23;
+                },
+                // Locks
+                allowSlideNext: swiper.params.allowSlideNext,
+                allowSlidePrev: swiper.params.allowSlidePrev,
+                // Touch Events
+                touchEventsData: {
+                    isTouched: undefined,
+                    isMoved: undefined,
+                    allowTouchCallbacks: undefined,
+                    touchStartTime: undefined,
+                    isScrolling: undefined,
+                    currentTranslate: undefined,
+                    startTranslate: undefined,
+                    allowThresholdMove: undefined,
+                    // Form elements to match
+                    focusableElements: swiper.params.focusableElements,
+                    // Last click time
+                    lastClickTime: 0,
+                    clickTimeout: undefined,
+                    // Velocities
+                    velocities: [],
+                    allowMomentumBounce: undefined,
+                    startMoving: undefined,
+                    pointerId: null,
+                    touchId: null,
+                },
+                // Clicks
+                allowClick: true,
+                // Touches
+                allowTouchMove: swiper.params.allowTouchMove,
+                touches: {
+                    startX: 0,
+                    startY: 0,
+                    currentX: 0,
+                    currentY: 0,
+                    diff: 0,
+                },
+                // Images
+                imagesToLoad: [],
+                imagesLoaded: 0,
+            });
+            swiper.emit('_swiper');
+            // Init
+            if (swiper.params.init) {
+                swiper.init();
+            }
+            // Return app instance
+            return swiper;
+        }
+        getDirectionLabel(property) {
+            if (this.isHorizontal()) {
+                return property;
+            }
+            // oxfmt-ignore
+            return {
+                'width': 'height',
+                'margin-top': 'margin-left',
+                'margin-bottom ': 'margin-right',
+                'margin-left': 'margin-top',
+                'margin-right': 'margin-bottom',
+                'padding-left': 'padding-top',
+                'padding-right': 'padding-bottom',
+                'marginRight': 'marginBottom',
+            }[property];
+        }
+        /**
+         * !INTERNAL
+         */
+        isHorizontal() {
+            return this.params.direction === 'horizontal';
+        }
+        isVertical() {
+            return this.params.direction === 'vertical';
+        }
+        cssOverflowAdjustment() {
+            return Math.trunc(this.translate / 2 ** 23) * 2 ** 23;
+        }
+        getSlideIndex(slideEl) {
+            const { slidesEl, params } = this;
+            const slides = elementChildren(slidesEl, `.${params.slideClass}, swiper-slide`);
+            const firstSlideIndex = elementIndex(slides[0]);
+            return elementIndex(slideEl) - (firstSlideIndex ?? 0);
+        }
+        getSlideIndexByData(index) {
+            return this.getSlideIndex(this.slides.find((slideEl) => Number(slideEl.getAttribute('data-swiper-slide-index')) === index));
+        }
+        getSlideIndexWhenGrid(index) {
+            if (this.grid && this.params.grid && this.params.grid.rows > 1) {
+                if (this.params.grid.fill === 'column') {
+                    index = Math.floor(index / this.params.grid.rows);
+                }
+                else if (this.params.grid.fill === 'row') {
+                    index = index % Math.ceil(this.slides.length / this.params.grid.rows);
+                }
+            }
+            return index;
+        }
+        recalcSlides() {
+            const { slidesEl, params } = this;
+            this.slides = elementChildren(slidesEl, `.${params.slideClass}, swiper-slide`);
+        }
+        /**
+         * Enable Swiper (if it was disabled)
+         */
+        enable() {
+            if (this.enabled)
+                return;
+            this.enabled = true;
+            if (this.params.grabCursor) {
+                this.setGrabCursor();
+            }
+            this.emit('enable');
+        }
+        /**
+         * Disable Swiper (if it was enabled). When Swiper is disabled, it will hide all navigation elements and won't respond to any events and interactions
+         */
+        disable() {
+            if (!this.enabled)
+                return;
+            this.enabled = false;
+            if (this.params.grabCursor) {
+                this.unsetGrabCursor();
+            }
+            this.emit('disable');
+        }
+        /**
+         * Set Swiper translate progress (from 0 to 1). Where 0 - its initial position (offset) on first slide, and 1 - its maximum position (offset) on last slide
+         *
+         * @param progress Swiper translate progress (from 0 to 1).
+         * @param speed Transition duration (in ms).
+         */
+        setProgress(progress, speed) {
+            progress = Math.min(Math.max(progress, 0), 1);
+            const min = this.minTranslate();
+            const max = this.maxTranslate();
+            const current = (max - min) * progress + min;
+            this.translateTo(current, typeof speed === 'undefined' ? 0 : speed);
+            this.updateActiveIndex();
+            this.updateSlidesClasses();
+        }
+        emitContainerClasses() {
+            if (!this.params._emitClasses || !this.el)
+                return;
+            const cls = this.el.className.split(' ').filter((className) => {
+                return (className.indexOf('swiper') === 0 ||
+                    className.indexOf(this.params.containerModifierClass) === 0);
+            });
+            this.emit('_containerClasses', cls.join(' '));
+        }
+        getSlideClasses(slideEl) {
+            if (this.destroyed)
+                return '';
+            return slideEl.className
+                .split(' ')
+                .filter((className) => {
+                return (className.indexOf('swiper-slide') === 0 ||
+                    className.indexOf(this.params.slideClass) === 0);
+            })
+                .join(' ');
+        }
+        emitSlidesClasses() {
+            if (!this.params._emitClasses || !this.el)
+                return;
+            const updates = [];
+            this.slides.forEach((slideEl) => {
+                const classNames = this.getSlideClasses(slideEl);
+                updates.push({ slideEl, classNames });
+                this.emit('_slideClass', slideEl, classNames);
+            });
+            this.emit('_slideClasses', updates);
+        }
+        /**
+         * Get dynamically calculated amount of slides per view, useful only when slidesPerView set to `auto`
+         */
+        slidesPerViewDynamic(view = 'current', exact = false) {
+            const { params, slides, slidesGrid, slidesSizesGrid, size: swiperSize, activeIndex } = this;
+            let spv = 1;
+            if (typeof params.slidesPerView === 'number')
+                return params.slidesPerView;
+            // container not measured yet — centered branch below would never break and return ~slides.length (#7586)
+            if (!swiperSize)
+                return spv;
+            if (params.centeredSlides) {
+                let slideSize = slides[activeIndex] ? Math.ceil(slides[activeIndex].swiperSlideSize ?? 0) : 0;
+                let breakLoop = false;
+                for (let i = activeIndex + 1; i < slides.length; i += 1) {
+                    if (slides[i] && !breakLoop) {
+                        slideSize += Math.ceil(slides[i].swiperSlideSize ?? 0);
+                        spv += 1;
+                        if (slideSize > swiperSize)
+                            breakLoop = true;
+                    }
+                }
+                for (let i = activeIndex - 1; i >= 0; i -= 1) {
+                    if (slides[i] && !breakLoop) {
+                        slideSize += slides[i].swiperSlideSize ?? 0;
+                        spv += 1;
+                        if (slideSize > swiperSize)
+                            breakLoop = true;
+                    }
+                }
+            }
+            else if (view === 'current') {
+                for (let i = activeIndex + 1; i < slides.length; i += 1) {
+                    const slideInView = exact
+                        ? slidesGrid[i] + slidesSizesGrid[i] - slidesGrid[activeIndex] < swiperSize
+                        : slidesGrid[i] - slidesGrid[activeIndex] < swiperSize;
+                    if (slideInView) {
+                        spv += 1;
+                    }
+                }
+            }
+            else {
+                // previous
+                for (let i = activeIndex - 1; i >= 0; i -= 1) {
+                    const slideInView = slidesGrid[activeIndex] - slidesGrid[i] < swiperSize;
+                    if (slideInView) {
+                        spv += 1;
+                    }
+                }
+            }
+            return spv;
+        }
+        /**
+         * You should call it after you add/remove slides
+         * manually, or after you hide/show it, or do any
+         * custom DOM modifications with Swiper
+         * This method also includes subcall of the following
+         * methods which you can use separately:
+         */
+        update() {
+            const swiper = this;
+            if (!swiper || swiper.destroyed)
+                return;
+            const { snapGrid, params } = swiper;
+            // Breakpoints
+            if (params.breakpoints) {
+                swiper.setBreakpoint();
+            }
+            if (params.lazyPreload) {
+                [...swiper.el.querySelectorAll('[loading="lazy"]')].forEach((imageEl) => {
+                    if (imageEl.complete) {
+                        processLazyPreloader(swiper, imageEl);
+                    }
+                });
+            }
+            swiper.updateSize();
+            // A hidden container may not have a size yet. Defer layout and index updates
+            // until it can be measured (or an explicit width/height is supplied).
+            if (typeof swiper.size === 'undefined') {
+                swiper.emit('update');
+                return;
+            }
+            swiper.updateSlides();
+            swiper.updateProgress();
+            swiper.updateSlidesClasses();
+            function setTranslate() {
+                const translateValue = swiper.rtlTranslate ? swiper.translate * -1 : swiper.translate;
+                const newTranslate = Math.min(Math.max(translateValue, swiper.maxTranslate()), swiper.minTranslate());
+                swiper.setTranslate(newTranslate);
+                swiper.updateActiveIndex();
+                swiper.updateSlidesClasses();
+            }
+            let translated;
+            if (params.freeMode?.enabled && !params.cssMode) {
+                setTranslate();
+                if (params.autoHeight) {
+                    swiper.updateAutoHeight();
+                }
+            }
+            else {
+                if ((params.slidesPerView === 'auto' || params.slidesPerView > 1) &&
+                    swiper.isEnd &&
+                    !params.centeredSlides) {
+                    const slidesLength = swiper.virtual && params.virtual?.enabled
+                        ? swiper.virtual.slides.length
+                        : swiper.slides.length;
+                    translated = swiper.slideTo(slidesLength - 1, 0, false, true);
+                }
+                else {
+                    translated = swiper.slideTo(swiper.activeIndex, 0, false, true);
+                }
+                if (!translated) {
+                    setTranslate();
+                }
+            }
+            if (params.watchOverflow && snapGrid !== swiper.snapGrid) {
+                swiper.checkOverflow();
+            }
+            swiper.emit('update');
+        }
+        /**
+         * Changes slider direction from horizontal to vertical and back.
+         *
+         * @param direction New direction. If not specified, then will automatically changed to opposite direction
+         * @param needUpdate Will call swiper.update(). Default true
+         */
+        changeDirection(newDirection, needUpdate = true) {
+            const swiper = this;
+            const currentDirection = swiper.params.direction;
+            if (!newDirection) {
+                newDirection = currentDirection === 'horizontal' ? 'vertical' : 'horizontal';
+            }
+            if (newDirection === currentDirection ||
+                (newDirection !== 'horizontal' && newDirection !== 'vertical')) {
+                return swiper;
+            }
+            swiper.el.classList.remove(`${swiper.params.containerModifierClass}${currentDirection}`);
+            swiper.el.classList.add(`${swiper.params.containerModifierClass}${newDirection}`);
+            swiper.emitContainerClasses();
+            swiper.params.direction = newDirection;
+            // RTL only inverts the translate axis while horizontal, so recompute the flag here —
+            // a stale `true` flips the sign of every translate read on a vertical slider.
+            swiper.rtlTranslate = newDirection === 'horizontal' && swiper.rtl;
+            swiper.slides.forEach((slideEl) => {
+                if (newDirection === 'vertical') {
+                    slideEl.style.width = '';
+                }
+                else {
+                    slideEl.style.height = '';
+                }
+            });
+            swiper.emit('changeDirection');
+            if (needUpdate)
+                swiper.update();
+            return swiper;
+        }
+        /**
+         * Changes slider language
+         *
+         * @param direction New direction. Should be `rtl` or `ltr`
+         */
+        changeLanguageDirection(direction) {
+            const swiper = this;
+            if ((swiper.rtl && direction === 'rtl') || (!swiper.rtl && direction === 'ltr'))
+                return;
+            swiper.rtl = direction === 'rtl';
+            swiper.rtlTranslate = swiper.params.direction === 'horizontal' && swiper.rtl;
+            if (swiper.rtl) {
+                swiper.el.classList.add(`${swiper.params.containerModifierClass}rtl`);
+                swiper.el.dir = 'rtl';
+            }
+            else {
+                swiper.el.classList.remove(`${swiper.params.containerModifierClass}rtl`);
+                swiper.el.dir = 'ltr';
+            }
+            swiper.update();
+        }
+        mount(element) {
+            const swiper = this;
+            if (swiper.mounted)
+                return true;
+            // No DOM (SSR / Node) — nothing to mount to.
+            if (typeof document === 'undefined')
+                return false;
+            // Find el (params.el can be a CSSSelector, HTMLElement, or undefined)
+            const initialEl = element ?? swiper.params.el;
+            let el = null;
+            if (typeof initialEl === 'string') {
+                el = document.querySelector(initialEl);
+            }
+            else if (isHTMLElement(initialEl)) {
+                el = initialEl;
+            }
+            if (!el) {
+                return false;
+            }
+            el.swiper = swiper;
+            const parent = el.parentNode;
+            if (parent &&
+                parent.host &&
+                parent.host.nodeName === swiper.params.swiperElementNodeName.toUpperCase()) {
+                swiper.isElement = true;
+            }
+            const getWrapperSelector = () => {
+                return `.${(swiper.params.wrapperClass || '').trim().split(' ').join('.')}`;
+            };
+            const getWrapper = () => {
+                if (el && el.shadowRoot) {
+                    const res = el.shadowRoot.querySelector(getWrapperSelector());
+                    // Children needs to return slot items
+                    return res;
+                }
+                return elementChildren(el, getWrapperSelector())[0];
+            };
+            // Find Wrapper
+            let wrapperEl = getWrapper();
+            if (!wrapperEl && swiper.params.createElements) {
+                wrapperEl = createElement('div', swiper.params.wrapperClass);
+                el.append(wrapperEl);
+                elementChildren(el, `.${swiper.params.slideClass}`).forEach((slideEl) => {
+                    wrapperEl.append(slideEl);
+                });
+            }
+            const host = swiper.isElement ? el.parentNode.host : null;
+            Object.assign(swiper, {
+                el,
+                wrapperEl,
+                slidesEl: swiper.isElement && !host.slideSlots ? host : wrapperEl,
+                hostEl: swiper.isElement ? host : el,
+                mounted: true,
+                // RTL
+                rtl: el.dir.toLowerCase() === 'rtl' || elementStyle(el, 'direction') === 'rtl',
+                rtlTranslate: swiper.params.direction === 'horizontal' &&
+                    (el.dir.toLowerCase() === 'rtl' || elementStyle(el, 'direction') === 'rtl'),
+                wrongRTL: elementStyle(wrapperEl, 'display') === '-webkit-box',
+            });
+            return true;
+        }
+        /**
+         * Initialize slider
+         */
+        init(el) {
+            const swiper = this;
+            if (swiper.initialized)
+                return swiper;
+            const mounted = swiper.mount(el);
+            if (mounted === false)
+                return swiper;
+            swiper.emit('beforeInit');
+            // Set breakpoint
+            if (swiper.params.breakpoints) {
+                swiper.setBreakpoint();
+            }
+            // Add Classes
+            swiper.addClasses();
+            // Update size
+            swiper.updateSize();
+            // Update slides
+            swiper.updateSlides();
+            if (swiper.params.watchOverflow) {
+                swiper.checkOverflow();
+            }
+            // Set Grab Cursor
+            if (swiper.params.grabCursor && swiper.enabled) {
+                swiper.setGrabCursor();
+            }
+            // Slide To Initial Slide
+            if (swiper.params.loop && swiper.virtual && swiper.params.virtual?.enabled) {
+                swiper.slideTo((swiper.params.initialSlide ?? 0) + (swiper.virtual.slidesBefore ?? 0), 0, swiper.params.runCallbacksOnInit, false, true);
+            }
+            else {
+                swiper.slideTo(swiper.params.initialSlide, 0, swiper.params.runCallbacksOnInit, false, true);
+            }
+            // Create loop
+            if (swiper.params.loop) {
+                swiper.loopCreate(undefined, true);
+            }
+            // Attach events
+            swiper.attachEvents();
+            if (swiper.params.lazyPreload) {
+                const lazyElements = [
+                    ...swiper.el.querySelectorAll('[loading="lazy"]'),
+                ];
+                if (swiper.isElement) {
+                    lazyElements.push(...swiper.hostEl.querySelectorAll('[loading="lazy"]'));
+                }
+                lazyElements.forEach((imageEl) => {
+                    // Not-yet-complete images are handled by the delegated `load`/`error` listener in attachEvents()
+                    if (imageEl.complete)
+                        processLazyPreloader(swiper, imageEl);
+                });
+            }
+            // Init Flag
+            swiper.initialized = true;
+            preload(swiper);
+            // Emit
+            swiper.emit('init');
+            swiper.emit('afterInit');
+            return swiper;
+        }
+        /**
+         * Destroy slider instance and detach all events listeners
+         *
+         * @param deleteInstance Set it to false (by default it is true) to not to delete Swiper instance
+         * @param cleanStyles Set it to true (by default it is true) and all custom styles will be removed from slides, wrapper and container.
+         * Useful if you need to destroy Swiper and to init again with new options or in different direction
+         */
+        destroy(deleteInstance = true, cleanStyles = true) {
+            const swiper = this;
+            const { params, el, wrapperEl, slides } = swiper;
+            if (typeof swiper.params === 'undefined' || swiper.destroyed) {
+                return null;
+            }
+            swiper.emit('beforeDestroy');
+            // Init Flag
+            swiper.initialized = false;
+            // Detach events
+            swiper.detachEvents();
+            // Destroy loop
+            if (params.loop) {
+                swiper.loopDestroy();
+            }
+            // Cleanup styles
+            if (cleanStyles) {
+                swiper.removeClasses();
+                if (el && typeof el !== 'string') {
+                    el.removeAttribute('style');
+                }
+                if (wrapperEl) {
+                    wrapperEl.removeAttribute('style');
+                }
+                if (slides && slides.length) {
+                    slides.forEach((slideEl) => {
+                        slideEl.classList.remove(params.slideVisibleClass, params.slideFullyVisibleClass, params.slideActiveClass, params.slideNextClass, params.slidePrevClass);
+                        slideEl.removeAttribute('style');
+                        slideEl.removeAttribute('data-swiper-slide-index');
+                    });
+                }
+            }
+            swiper.emit('destroy');
+            // Detach emitter events
+            Object.keys(swiper.eventsListeners).forEach((eventName) => {
+                swiper.off(eventName);
+            });
+            if (deleteInstance !== false) {
+                if (swiper.el && typeof swiper.el !== 'string') {
+                    swiper.el.swiper = null;
+                }
+                deleteProps(swiper);
+            }
+            swiper.destroyed = true;
+            return null;
+        }
+        static extendDefaults(newDefaults) {
+            extend(extendedDefaults, newDefaults);
+        }
+        static installModule(mod) {
+            if (!Swiper.prototype.__modules__)
+                Swiper.prototype.__modules__ = [];
+            const modules = Swiper.prototype.__modules__;
+            if (typeof mod === 'function' && modules.indexOf(mod) < 0) {
+                modules.push(mod);
+            }
+        }
+        static use(module) {
+            if (Array.isArray(module)) {
+                module.forEach((m) => Swiper.installModule(m));
+                return Swiper;
+            }
+            Swiper.installModule(module);
+            return Swiper;
+        }
+    }
+    Object.defineProperty(Swiper, 'extendedDefaults', {
+        get() {
+            return extendedDefaults;
+        },
     });
-  }];
-  return te.use(me), te;
-}();
+    Object.defineProperty(Swiper, 'defaults', {
+        get() {
+            return defaults;
+        },
+    });
+    // Attach prototype-mixin method groups onto Swiper.prototype. Each group is a
+    // plain record of method-name → function; we copy them across as-is.
+    const prototypeRecord = prototypes;
+    const swiperProto = Swiper.prototype;
+    Object.keys(prototypeRecord).forEach((prototypeGroup) => {
+        const group = prototypeRecord[prototypeGroup];
+        Object.keys(group).forEach((protoMethod) => {
+            swiperProto[protoMethod] = group[protoMethod];
+        });
+    });
+    Swiper.use([Resize, Observer]);
+
+    const Virtual = ({ swiper, extendParams, on, emit }) => {
+        extendParams({
+            virtual: {
+                enabled: false,
+                slides: [],
+                cache: true,
+                slidesPerViewAutoSlideSize: 320,
+                renderSlide: null,
+                renderExternal: null,
+                renderExternalUpdate: true,
+                addSlidesBefore: 0,
+                addSlidesAfter: 0,
+            },
+        });
+        let cssModeTimeout;
+        // Methods (appendSlide/prependSlide/removeSlide/removeAllSlides/update) are
+        // attached via Object.assign below once they're defined. Cast through
+        // Partial<> so the initial state-only literal can be assigned without
+        // pretending the methods exist yet.
+        swiper.virtual = {
+            cache: {},
+            from: 0,
+            // -1 marks "nothing rendered yet": no real update can produce to < from,
+            // so the first update() never mistakes slide 0 for an already-rendered
+            // slide and always appends the full [from, to] window (#8202).
+            to: -1,
+            slides: [],
+            offset: 0,
+            slidesGrid: [],
+        };
+        function getParams() {
+            return swiper.params.virtual;
+        }
+        // Created lazily so module init does not touch the DOM (SSR / Node safe).
+        let tempDOM;
+        const getTempDOM = () => (tempDOM ??= document.createElement('div'));
+        function renderSlide(slide, index) {
+            const params = getParams();
+            if (params.cache && swiper.virtual.cache[index]) {
+                return swiper.virtual.cache[index];
+            }
+            let slideEl;
+            if (params.renderSlide) {
+                const rendered = params.renderSlide.call(swiper, slide, index);
+                if (typeof rendered === 'string') {
+                    const el = getTempDOM();
+                    setInnerHTML(el, rendered);
+                    slideEl = el.children[0];
+                }
+                else {
+                    slideEl = rendered;
+                }
+            }
+            else if (swiper.isElement) {
+                slideEl = createElement('swiper-slide');
+            }
+            else {
+                slideEl = createElement('div', swiper.params.slideClass);
+            }
+            slideEl.setAttribute('data-swiper-slide-index', String(index));
+            if (!params.renderSlide) {
+                setInnerHTML(slideEl, slide);
+            }
+            if (params.cache) {
+                swiper.virtual.cache[index] = slideEl;
+            }
+            return slideEl;
+        }
+        function update(force, beforeInit, forceActiveIndex) {
+            const { slidesPerGroup, centeredSlides, slidesPerView, loop: isLoop, initialSlide, } = swiper.params;
+            if (beforeInit && !isLoop && (initialSlide ?? 0) > 0) {
+                return;
+            }
+            const { addSlidesBefore, addSlidesAfter, slidesPerViewAutoSlideSize } = getParams();
+            const { from: previousFrom, to: previousTo, slides, slidesGrid: previousSlidesGrid, offset: previousOffset, } = swiper.virtual;
+            if (!swiper.params.cssMode) {
+                swiper.updateActiveIndex();
+            }
+            const activeIndex = typeof forceActiveIndex === 'undefined' ? swiper.activeIndex || 0 : forceActiveIndex;
+            let offsetProp;
+            if (swiper.rtlTranslate)
+                offsetProp = 'right';
+            else
+                offsetProp = swiper.isHorizontal() ? 'left' : 'top';
+            let slidesPerViewNumeric;
+            if (slidesPerView === 'auto') {
+                if (slidesPerViewAutoSlideSize) {
+                    let swiperSize = swiper.size;
+                    if (!swiperSize) {
+                        swiperSize = swiper.isHorizontal()
+                            ? swiper.el.getBoundingClientRect().width
+                            : swiper.el.getBoundingClientRect().height;
+                    }
+                    slidesPerViewNumeric = Math.max(1, Math.ceil(swiperSize / slidesPerViewAutoSlideSize));
+                }
+                else {
+                    slidesPerViewNumeric = 1;
+                }
+            }
+            else {
+                slidesPerViewNumeric = slidesPerView ?? 1;
+            }
+            const groupSize = slidesPerGroup ?? 1;
+            let slidesAfter;
+            let slidesBefore;
+            if (centeredSlides) {
+                slidesAfter = Math.floor(slidesPerViewNumeric / 2) + groupSize + addSlidesAfter;
+                slidesBefore = Math.floor(slidesPerViewNumeric / 2) + groupSize + addSlidesBefore;
+            }
+            else {
+                slidesAfter = slidesPerViewNumeric + (groupSize - 1) + addSlidesAfter;
+                slidesBefore = (isLoop ? slidesPerViewNumeric : groupSize) + addSlidesBefore;
+            }
+            let from = activeIndex - slidesBefore;
+            let to = activeIndex + slidesAfter;
+            if (!isLoop) {
+                from = Math.max(from, 0);
+                to = Math.min(to, slides.length - 1);
+            }
+            let offset = (swiper.slidesGrid[from] || 0) - (swiper.slidesGrid[0] || 0);
+            if (isLoop && activeIndex >= slidesBefore) {
+                from -= slidesBefore;
+                if (!centeredSlides)
+                    offset += swiper.slidesGrid[0];
+            }
+            else if (isLoop && activeIndex < slidesBefore) {
+                from = -slidesBefore;
+                if (centeredSlides)
+                    offset += swiper.slidesGrid[0];
+            }
+            Object.assign(swiper.virtual, {
+                from,
+                to,
+                offset,
+                slidesGrid: swiper.slidesGrid,
+                slidesBefore,
+                slidesAfter,
+            });
+            function onRendered() {
+                swiper.updateSlides();
+                swiper.updateProgress();
+                swiper.updateSlidesClasses();
+                emit('virtualUpdate');
+            }
+            if (previousFrom === from && previousTo === to && !force) {
+                if (swiper.slidesGrid !== previousSlidesGrid && offset !== previousOffset) {
+                    swiper.slides.forEach((slideEl) => {
+                        slideEl.style.setProperty(offsetProp, `${offset - Math.abs(swiper.cssOverflowAdjustment())}px`);
+                    });
+                }
+                swiper.updateProgress();
+                emit('virtualUpdate');
+                return;
+            }
+            const virtualParams = getParams();
+            if (virtualParams.renderExternal) {
+                const slidesToRender = [];
+                for (let i = from; i <= to; i += 1) {
+                    slidesToRender.push(slides[i]);
+                }
+                virtualParams.renderExternal.call(swiper, {
+                    offset,
+                    from,
+                    to,
+                    slides: slidesToRender,
+                });
+                if (virtualParams.renderExternalUpdate) {
+                    onRendered();
+                }
+                else {
+                    emit('virtualUpdate');
+                }
+                return;
+            }
+            const prependIndexes = [];
+            const appendIndexes = [];
+            const getSlideIndex = (index) => {
+                let slideIndex = index;
+                if (index < 0) {
+                    slideIndex = slides.length + index;
+                }
+                else if (slideIndex >= slides.length) {
+                    slideIndex = slideIndex - slides.length;
+                }
+                return slideIndex;
+            };
+            if (force) {
+                swiper.slides
+                    .filter((el) => el.matches(`.${swiper.params.slideClass}, swiper-slide`))
+                    .forEach((slideEl) => {
+                    slideEl.remove();
+                });
+            }
+            else {
+                for (let i = previousFrom; i <= previousTo; i += 1) {
+                    if (i < from || i > to) {
+                        const slideIndex = getSlideIndex(i);
+                        swiper.slides
+                            .filter((el) => el.matches(`.${swiper.params.slideClass}[data-swiper-slide-index="${slideIndex}"], swiper-slide[data-swiper-slide-index="${slideIndex}"]`))
+                            .forEach((slideEl) => {
+                            slideEl.remove();
+                        });
+                    }
+                }
+            }
+            const loopFrom = isLoop ? -slides.length : 0;
+            const loopTo = isLoop ? slides.length * 2 : slides.length;
+            for (let i = loopFrom; i < loopTo; i += 1) {
+                if (i >= from && i <= to) {
+                    const slideIndex = getSlideIndex(i);
+                    if (typeof previousTo === 'undefined' || force) {
+                        appendIndexes.push(slideIndex);
+                    }
+                    else {
+                        if (i > previousTo)
+                            appendIndexes.push(slideIndex);
+                        if (i < previousFrom)
+                            prependIndexes.push(slideIndex);
+                    }
+                }
+            }
+            appendIndexes.forEach((index) => {
+                swiper.slidesEl.append(renderSlide(slides[index], index));
+            });
+            if (isLoop) {
+                for (let i = prependIndexes.length - 1; i >= 0; i -= 1) {
+                    const index = prependIndexes[i];
+                    swiper.slidesEl.prepend(renderSlide(slides[index], index));
+                }
+            }
+            else {
+                prependIndexes.sort((a, b) => b - a);
+                prependIndexes.forEach((index) => {
+                    swiper.slidesEl.prepend(renderSlide(slides[index], index));
+                });
+            }
+            elementChildren(swiper.slidesEl, '.swiper-slide, swiper-slide').forEach((slideEl) => {
+                slideEl.style.setProperty(offsetProp, `${offset - Math.abs(swiper.cssOverflowAdjustment())}px`);
+            });
+            onRendered();
+        }
+        function appendSlide(slides) {
+            if (slides !== null &&
+                typeof slides === 'object' &&
+                'length' in slides) {
+                const arr = slides;
+                for (let i = 0; i < arr.length; i += 1) {
+                    if (arr[i])
+                        swiper.virtual.slides.push(arr[i]);
+                }
+            }
+            else {
+                swiper.virtual.slides.push(slides);
+            }
+            update(true);
+        }
+        function prependSlide(slides) {
+            const activeIndex = swiper.activeIndex;
+            let newActiveIndex = activeIndex + 1;
+            let numberOfNewSlides = 1;
+            if (Array.isArray(slides)) {
+                for (let i = 0; i < slides.length; i += 1) {
+                    if (slides[i])
+                        swiper.virtual.slides.unshift(slides[i]);
+                }
+                newActiveIndex = activeIndex + slides.length;
+                numberOfNewSlides = slides.length;
+            }
+            else {
+                swiper.virtual.slides.unshift(slides);
+            }
+            if (getParams().cache) {
+                const cache = swiper.virtual.cache;
+                const newCache = {};
+                Object.keys(cache).forEach((cachedIndex) => {
+                    const cachedEl = cache[Number(cachedIndex)];
+                    const cachedElIndex = cachedEl.getAttribute('data-swiper-slide-index');
+                    if (cachedElIndex) {
+                        cachedEl.setAttribute('data-swiper-slide-index', String(parseInt(cachedElIndex, 10) + numberOfNewSlides));
+                    }
+                    newCache[parseInt(cachedIndex, 10) + numberOfNewSlides] = cachedEl;
+                });
+                swiper.virtual.cache = newCache;
+            }
+            update(true);
+            swiper.slideTo(newActiveIndex, 0);
+        }
+        function removeSlide(slidesIndexes) {
+            if (typeof slidesIndexes === 'undefined' || slidesIndexes === null)
+                return;
+            let activeIndex = swiper.activeIndex;
+            const shiftCacheDownFrom = (removedIndex) => {
+                Object.keys(swiper.virtual.cache).forEach((key) => {
+                    const numericKey = Number(key);
+                    if (numericKey > removedIndex) {
+                        const shifted = swiper.virtual.cache[numericKey];
+                        swiper.virtual.cache[numericKey - 1] = shifted;
+                        shifted.setAttribute('data-swiper-slide-index', String(numericKey - 1));
+                        delete swiper.virtual.cache[numericKey];
+                    }
+                });
+            };
+            if (Array.isArray(slidesIndexes)) {
+                for (let i = slidesIndexes.length - 1; i >= 0; i -= 1) {
+                    if (getParams().cache) {
+                        delete swiper.virtual.cache[slidesIndexes[i]];
+                        shiftCacheDownFrom(slidesIndexes[i]);
+                    }
+                    swiper.virtual.slides.splice(slidesIndexes[i], 1);
+                    if (slidesIndexes[i] < activeIndex)
+                        activeIndex -= 1;
+                    activeIndex = Math.max(activeIndex, 0);
+                }
+            }
+            else {
+                if (getParams().cache) {
+                    delete swiper.virtual.cache[slidesIndexes];
+                    shiftCacheDownFrom(slidesIndexes);
+                }
+                swiper.virtual.slides.splice(slidesIndexes, 1);
+                if (slidesIndexes < activeIndex)
+                    activeIndex -= 1;
+                activeIndex = Math.max(activeIndex, 0);
+            }
+            update(true);
+            swiper.slideTo(activeIndex, 0);
+        }
+        function removeAllSlides() {
+            swiper.virtual.slides = [];
+            if (getParams().cache) {
+                swiper.virtual.cache = {};
+            }
+            update(true);
+            swiper.slideTo(0, 0);
+        }
+        on('beforeInit', () => {
+            if (!getParams().enabled)
+                return;
+            let domSlidesAssigned = false;
+            const passedVirtual = swiper.passedParams.virtual;
+            const passedSlidesUndefined = !passedVirtual || typeof passedVirtual !== 'object' || passedVirtual.slides === undefined;
+            if (passedSlidesUndefined) {
+                const slides = [...swiper.slidesEl.children].filter((el) => el.matches(`.${swiper.params.slideClass}, swiper-slide`));
+                if (slides && slides.length) {
+                    swiper.virtual.slides = [...slides];
+                    domSlidesAssigned = true;
+                    slides.forEach((slideEl, slideIndex) => {
+                        slideEl.setAttribute('data-swiper-slide-index', String(slideIndex));
+                        swiper.virtual.cache[slideIndex] = slideEl;
+                        slideEl.remove();
+                    });
+                }
+            }
+            if (!domSlidesAssigned) {
+                swiper.virtual.slides = getParams().slides;
+            }
+            swiper.classNames.push(`${swiper.params.containerModifierClass}virtual`);
+            swiper.params.watchSlidesProgress = true;
+            swiper.originalParams.watchSlidesProgress = true;
+            update(false, true);
+        });
+        on('setTranslate', () => {
+            if (!getParams().enabled)
+                return;
+            if (swiper.params.cssMode && !swiper._immediateVirtual) {
+                clearTimeout(cssModeTimeout);
+                cssModeTimeout = setTimeout(() => {
+                    update();
+                }, 100);
+            }
+            else {
+                update();
+            }
+        });
+        on('init update resize', () => {
+            if (!getParams().enabled)
+                return;
+            if (swiper.params.cssMode) {
+                setCSSProperty(swiper.wrapperEl, '--swiper-virtual-size', `${swiper.virtualSize}px`);
+            }
+        });
+        Object.assign(swiper.virtual, {
+            appendSlide,
+            prependSlide,
+            removeSlide,
+            removeAllSlides,
+            update,
+        });
+    };
+
+    const Keyboard = ({ swiper, extendParams, on, emit }) => {
+        extendParams({
+            keyboard: {
+                enabled: false,
+                onlyInViewport: true,
+                pageUpDown: true,
+                speed: undefined,
+            },
+        });
+        function getParams() {
+            return swiper.params.keyboard;
+        }
+        function handle(event) {
+            if (!swiper.enabled)
+                return;
+            const { rtlTranslate: rtl } = swiper;
+            const e = 'originalEvent' in event && event.originalEvent ? event.originalEvent : event;
+            const kc = e.keyCode || e.charCode;
+            const params = getParams();
+            const pageUpDown = !!params.pageUpDown;
+            const isPageUp = pageUpDown && kc === 33;
+            const isPageDown = pageUpDown && kc === 34;
+            const isArrowLeft = kc === 37;
+            const isArrowRight = kc === 39;
+            const isArrowUp = kc === 38;
+            const isArrowDown = kc === 40;
+            // Directions locks
+            if (!swiper.allowSlideNext &&
+                ((swiper.isHorizontal() && isArrowRight) ||
+                    (swiper.isVertical() && isArrowDown) ||
+                    isPageDown)) {
+                return false;
+            }
+            if (!swiper.allowSlidePrev &&
+                ((swiper.isHorizontal() && isArrowLeft) || (swiper.isVertical() && isArrowUp) || isPageUp)) {
+                return false;
+            }
+            if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) {
+                return undefined;
+            }
+            const activeElement = document.activeElement;
+            if (activeElement &&
+                (activeElement.isContentEditable ||
+                    (activeElement.nodeName &&
+                        (activeElement.nodeName.toLowerCase() === 'input' ||
+                            activeElement.nodeName.toLowerCase() === 'textarea')))) {
+                return undefined;
+            }
+            if (params.onlyInViewport &&
+                (isPageUp || isPageDown || isArrowLeft || isArrowRight || isArrowUp || isArrowDown)) {
+                let inView = false;
+                // Check that swiper should be inside of visible area of window
+                if (elementParents(swiper.el, `.${swiper.params.slideClass}, swiper-slide`).length > 0 &&
+                    elementParents(swiper.el, `.${swiper.params.slideActiveClass}`).length === 0) {
+                    return undefined;
+                }
+                const el = swiper.el;
+                const swiperWidth = el.clientWidth;
+                const swiperHeight = el.clientHeight;
+                const windowWidth = window.innerWidth;
+                const windowHeight = window.innerHeight;
+                const swiperOffset = elementOffset(el);
+                if (rtl)
+                    swiperOffset.left -= el.scrollLeft;
+                const swiperCoord = [
+                    [swiperOffset.left, swiperOffset.top],
+                    [swiperOffset.left + swiperWidth, swiperOffset.top],
+                    [swiperOffset.left, swiperOffset.top + swiperHeight],
+                    [swiperOffset.left + swiperWidth, swiperOffset.top + swiperHeight],
+                ];
+                for (let i = 0; i < swiperCoord.length; i += 1) {
+                    const point = swiperCoord[i];
+                    if (point[0] >= 0 && point[0] <= windowWidth && point[1] >= 0 && point[1] <= windowHeight) {
+                        if (point[0] === 0 && point[1] === 0)
+                            continue;
+                        inView = true;
+                    }
+                }
+                if (!inView)
+                    return undefined;
+            }
+            const speed = params.speed;
+            if (swiper.isHorizontal()) {
+                if (isPageUp || isPageDown || isArrowLeft || isArrowRight) {
+                    if (e.cancelable)
+                        e.preventDefault();
+                }
+                if (((isPageDown || isArrowRight) && !rtl) || ((isPageUp || isArrowLeft) && rtl))
+                    swiper.slideNext(speed);
+                if (((isPageUp || isArrowLeft) && !rtl) || ((isPageDown || isArrowRight) && rtl))
+                    swiper.slidePrev(speed);
+            }
+            else {
+                if (isPageUp || isPageDown || isArrowUp || isArrowDown) {
+                    if (e.cancelable)
+                        e.preventDefault();
+                }
+                if (isPageDown || isArrowDown)
+                    swiper.slideNext(speed);
+                if (isPageUp || isArrowUp)
+                    swiper.slidePrev(speed);
+            }
+            emit('keyPress', kc);
+            return undefined;
+        }
+        function enable() {
+            if (swiper.keyboard.enabled)
+                return;
+            document.addEventListener('keydown', handle);
+            swiper.keyboard.enabled = true;
+        }
+        function disable() {
+            if (!swiper.keyboard.enabled)
+                return;
+            document.removeEventListener('keydown', handle);
+            swiper.keyboard.enabled = false;
+        }
+        swiper.keyboard = {
+            enabled: false,
+            enable,
+            disable,
+        };
+        on('init', () => {
+            if (getParams().enabled) {
+                enable();
+            }
+        });
+        on('destroy', () => {
+            if (swiper.keyboard.enabled) {
+                disable();
+            }
+        });
+    };
+
+    const Mousewheel = ({ swiper, extendParams, on, emit }) => {
+        extendParams({
+            mousewheel: {
+                enabled: false,
+                releaseOnEdges: false,
+                invert: false,
+                forceToAxis: false,
+                sensitivity: 1,
+                eventsTarget: 'container',
+                thresholdDelta: null,
+                thresholdTime: null,
+                noMousewheelClass: 'swiper-no-mousewheel',
+            },
+        });
+        let timeout;
+        let lastScrollTime = now();
+        let lastEventBeforeSnap;
+        let mouseEntered = false;
+        const recentWheelEvents = [];
+        function getParams() {
+            return swiper.params.mousewheel;
+        }
+        function normalize(e) {
+            // Reasonable defaults
+            const PIXEL_STEP = 10;
+            const LINE_HEIGHT = 40;
+            const PAGE_HEIGHT = 800;
+            const ev = e;
+            let sX = 0;
+            let sY = 0; // spinX, spinY
+            let pX = 0;
+            let pY = 0; // pixelX, pixelY
+            // Legacy
+            if (ev.detail !== undefined) {
+                sY = ev.detail;
+            }
+            if (ev.wheelDelta !== undefined) {
+                sY = -ev.wheelDelta / 120;
+            }
+            if (ev.wheelDeltaY !== undefined) {
+                sY = -ev.wheelDeltaY / 120;
+            }
+            if (ev.wheelDeltaX !== undefined) {
+                sX = -ev.wheelDeltaX / 120;
+            }
+            // side scrolling on FF with DOMMouseScroll
+            if (ev.axis !== undefined &&
+                ev.HORIZONTAL_AXIS !== undefined &&
+                ev.axis === ev.HORIZONTAL_AXIS) {
+                sX = sY;
+                sY = 0;
+            }
+            pX = sX * PIXEL_STEP;
+            pY = sY * PIXEL_STEP;
+            if (ev.deltaY !== undefined) {
+                pY = ev.deltaY;
+            }
+            if (ev.deltaX !== undefined) {
+                pX = ev.deltaX;
+            }
+            if (ev.shiftKey && !pX) {
+                // if user scrolls with shift he wants horizontal scroll
+                pX = pY;
+                pY = 0;
+            }
+            if ((pX || pY) && ev.deltaMode) {
+                if (ev.deltaMode === 1) {
+                    // delta in LINE units
+                    pX *= LINE_HEIGHT;
+                    pY *= LINE_HEIGHT;
+                }
+                else {
+                    // delta in PAGE units
+                    pX *= PAGE_HEIGHT;
+                    pY *= PAGE_HEIGHT;
+                }
+            }
+            // Fall-back if spin cannot be determined
+            if (pX && !sX) {
+                sX = pX < 1 ? -1 : 1;
+            }
+            if (pY && !sY) {
+                sY = pY < 1 ? -1 : 1;
+            }
+            return {
+                spinX: sX,
+                spinY: sY,
+                pixelX: pX,
+                pixelY: pY,
+            };
+        }
+        function handleMouseEnter() {
+            if (!swiper.enabled)
+                return;
+            mouseEntered = true;
+        }
+        function handleMouseLeave() {
+            if (!swiper.enabled)
+                return;
+            mouseEntered = false;
+        }
+        function animateSlider(newEvent) {
+            const params = getParams();
+            if (params.thresholdDelta && newEvent.delta < params.thresholdDelta) {
+                // Prevent if delta of wheel scroll delta is below configured threshold
+                return false;
+            }
+            if (params.thresholdTime && now() - lastScrollTime < params.thresholdTime) {
+                // Prevent if time between scrolls is below configured threshold
+                return false;
+            }
+            // If the movement is NOT big enough and
+            // if the last time the user scrolled was too close to the current one (avoid continuously triggering the slider):
+            //   Don't go any further (avoid insignificant scroll movement).
+            if (newEvent.delta >= 6 && now() - lastScrollTime < 60) {
+                // Return false as a default
+                return true;
+            }
+            if (newEvent.direction < 0) {
+                if ((!swiper.isEnd || swiper.params.loop) && !swiper.animating) {
+                    swiper.slideNext();
+                    emit('scroll', newEvent.raw);
+                }
+            }
+            else if ((!swiper.isBeginning || swiper.params.loop) && !swiper.animating) {
+                swiper.slidePrev();
+                emit('scroll', newEvent.raw);
+            }
+            // If you got here is because an animation has been triggered so store the current time
+            lastScrollTime = new window.Date().getTime();
+            // Return false as a default
+            return false;
+        }
+        function releaseScroll(newEvent) {
+            const params = getParams();
+            if (newEvent.direction < 0) {
+                if (swiper.isEnd && !swiper.params.loop && params.releaseOnEdges) {
+                    // Return true to animate scroll on edges
+                    return true;
+                }
+            }
+            else if (swiper.isBeginning && !swiper.params.loop && params.releaseOnEdges) {
+                // Return true to animate scroll on edges
+                return true;
+            }
+            return false;
+        }
+        function handle(event) {
+            let e = 'originalEvent' in event && event.originalEvent ? event.originalEvent : event;
+            let disableParentSwiper = true;
+            if (!swiper.enabled)
+                return false;
+            // Ignore event if the target or its parents have the swiper-no-mousewheel class
+            const params = getParams();
+            if (event.target.closest(`.${params.noMousewheelClass}`))
+                return false;
+            if (swiper.params.cssMode) {
+                e.preventDefault();
+            }
+            let targetEl = swiper.el;
+            if (params.eventsTarget !== 'container') {
+                targetEl = document.querySelector(params.eventsTarget);
+            }
+            const targetElContainsTarget = targetEl && targetEl.contains(e.target);
+            if (!mouseEntered && !targetElContainsTarget && !params.releaseOnEdges)
+                return true;
+            let delta = 0;
+            const rtlFactor = swiper.rtlTranslate ? -1 : 1;
+            const data = normalize(e);
+            if (params.forceToAxis) {
+                if (swiper.isHorizontal()) {
+                    if (Math.abs(data.pixelX) > Math.abs(data.pixelY))
+                        delta = -data.pixelX * rtlFactor;
+                    else
+                        return true;
+                }
+                else if (Math.abs(data.pixelY) > Math.abs(data.pixelX))
+                    delta = -data.pixelY;
+                else
+                    return true;
+            }
+            else {
+                delta =
+                    Math.abs(data.pixelX) > Math.abs(data.pixelY) ? -data.pixelX * rtlFactor : -data.pixelY;
+            }
+            if (delta === 0)
+                return true;
+            if (params.invert)
+                delta = -delta;
+            // Get the scroll positions
+            let positions = swiper.getTranslate() + delta * (params.sensitivity ?? 1);
+            if (positions >= swiper.minTranslate())
+                positions = swiper.minTranslate();
+            if (positions <= swiper.maxTranslate())
+                positions = swiper.maxTranslate();
+            // When loop is true:
+            //     the disableParentSwiper will be true.
+            // When loop is false:
+            //     if the scroll positions is not on edge,
+            //     then the disableParentSwiper will be true.
+            //     if the scroll on edge positions,
+            //     then the disableParentSwiper will be false.
+            disableParentSwiper = swiper.params.loop
+                ? true
+                : !(positions === swiper.minTranslate() || positions === swiper.maxTranslate());
+            if (disableParentSwiper && swiper.params.nested)
+                e.stopPropagation();
+            const freeModeParams = swiper.params.freeMode;
+            if (!swiper.params.freeMode || !freeModeParams?.enabled) {
+                // Register the new event in a variable which stores the relevant data
+                const newEvent = {
+                    time: now(),
+                    delta: Math.abs(delta),
+                    direction: Math.sign(delta),
+                    raw: event,
+                };
+                // Keep the most recent events
+                if (recentWheelEvents.length >= 2) {
+                    recentWheelEvents.shift(); // only store the last N events
+                }
+                const prevEvent = recentWheelEvents.length
+                    ? recentWheelEvents[recentWheelEvents.length - 1]
+                    : undefined;
+                recentWheelEvents.push(newEvent);
+                if (prevEvent) {
+                    if (newEvent.direction !== prevEvent.direction ||
+                        newEvent.delta > prevEvent.delta ||
+                        newEvent.time > prevEvent.time + 150) {
+                        animateSlider(newEvent);
+                    }
+                }
+                else {
+                    animateSlider(newEvent);
+                }
+                // If it's time to release the scroll:
+                //   Return now so you don't hit the preventDefault.
+                if (releaseScroll(newEvent)) {
+                    return true;
+                }
+            }
+            else {
+                // Freemode or scrollContainer:
+                const newEvent = {
+                    time: now(),
+                    delta: Math.abs(delta),
+                    direction: Math.sign(delta),
+                };
+                const ignoreWheelEvents = lastEventBeforeSnap &&
+                    newEvent.time < lastEventBeforeSnap.time + 500 &&
+                    newEvent.delta <= lastEventBeforeSnap.delta &&
+                    newEvent.direction === lastEventBeforeSnap.direction;
+                if (!ignoreWheelEvents) {
+                    lastEventBeforeSnap = undefined;
+                    let position = swiper.getTranslate() + delta * (params.sensitivity ?? 1);
+                    const wasBeginning = swiper.isBeginning;
+                    const wasEnd = swiper.isEnd;
+                    if (position >= swiper.minTranslate())
+                        position = swiper.minTranslate();
+                    if (position <= swiper.maxTranslate())
+                        position = swiper.maxTranslate();
+                    swiper.setTransition(0);
+                    swiper.setTranslate(position);
+                    swiper.updateProgress();
+                    swiper.updateActiveIndex();
+                    swiper.updateSlidesClasses();
+                    if ((!wasBeginning && swiper.isBeginning) || (!wasEnd && swiper.isEnd)) {
+                        swiper.updateSlidesClasses();
+                    }
+                    if (swiper.params.loop) {
+                        swiper.loopFix({
+                            direction: newEvent.direction < 0 ? 'next' : 'prev',
+                            byMousewheel: true,
+                        });
+                    }
+                    if (freeModeParams?.sticky) {
+                        clearTimeout(timeout);
+                        timeout = undefined;
+                        if (recentWheelEvents.length >= 15) {
+                            recentWheelEvents.shift(); // only store the last N events
+                        }
+                        const prevEvent = recentWheelEvents.length
+                            ? recentWheelEvents[recentWheelEvents.length - 1]
+                            : undefined;
+                        const firstEvent = recentWheelEvents[0];
+                        recentWheelEvents.push(newEvent);
+                        if (prevEvent &&
+                            (newEvent.delta > prevEvent.delta || newEvent.direction !== prevEvent.direction)) {
+                            // Increasing or reverse-sign delta means the user started scrolling again. Clear the wheel event log.
+                            recentWheelEvents.splice(0);
+                        }
+                        else if (recentWheelEvents.length >= 15 &&
+                            firstEvent &&
+                            newEvent.time - firstEvent.time < 500 &&
+                            firstEvent.delta - newEvent.delta >= 1 &&
+                            newEvent.delta <= 6) {
+                            const snapToThreshold = delta > 0 ? 0.8 : 0.2;
+                            lastEventBeforeSnap = newEvent;
+                            recentWheelEvents.splice(0);
+                            timeout = nextTick(() => {
+                                if (swiper.destroyed || !swiper.params)
+                                    return;
+                                swiper.slideToClosest(swiper.params.speed, true, undefined, snapToThreshold);
+                            }, 0); // no delay; move on next tick
+                        }
+                        if (!timeout) {
+                            timeout = nextTick(() => {
+                                if (swiper.destroyed || !swiper.params)
+                                    return;
+                                const snapToThreshold = 0.5;
+                                lastEventBeforeSnap = newEvent;
+                                recentWheelEvents.splice(0);
+                                swiper.slideToClosest(swiper.params.speed, true, undefined, snapToThreshold);
+                            }, 500);
+                        }
+                    }
+                    // Emit event
+                    if (!ignoreWheelEvents)
+                        emit('scroll', e);
+                    // Stop autoplay
+                    const autoplayParams = swiper.params.autoplay;
+                    if (swiper.params.autoplay && autoplayParams?.disableOnInteraction) {
+                        swiper.autoplay.stop();
+                    }
+                    // Return page scroll on edge positions
+                    if (params.releaseOnEdges &&
+                        (position === swiper.minTranslate() || position === swiper.maxTranslate())) {
+                        return true;
+                    }
+                }
+            }
+            if (e.cancelable)
+                e.preventDefault();
+            return false;
+        }
+        function events(method) {
+            const params = getParams();
+            let targetEl = swiper.el;
+            if (params.eventsTarget !== 'container') {
+                targetEl = document.querySelector(params.eventsTarget);
+            }
+            targetEl[method]('mouseenter', handleMouseEnter);
+            targetEl[method]('mouseleave', handleMouseLeave);
+            targetEl[method]('wheel', handle);
+        }
+        function enable() {
+            if (swiper.params.cssMode) {
+                swiper.wrapperEl.removeEventListener('wheel', handle);
+                return true;
+            }
+            if (swiper.mousewheel.enabled)
+                return false;
+            events('addEventListener');
+            swiper.mousewheel.enabled = true;
+            return true;
+        }
+        function disable() {
+            if (swiper.params.cssMode) {
+                swiper.wrapperEl.addEventListener('wheel', handle);
+                return true;
+            }
+            if (!swiper.mousewheel.enabled)
+                return false;
+            events('removeEventListener');
+            swiper.mousewheel.enabled = false;
+            return true;
+        }
+        on('init', () => {
+            const params = getParams();
+            if (!params.enabled && swiper.params.cssMode) {
+                disable();
+            }
+            if (params.enabled)
+                enable();
+        });
+        swiper.mousewheel = {
+            enabled: false,
+            enable,
+            disable,
+        };
+        on('destroy', () => {
+            if (swiper.params.cssMode) {
+                enable();
+            }
+            if (swiper.mousewheel.enabled)
+                disable();
+        });
+    };
+
+    function createElementIfNotDefined(swiper, originalParams, params, checkProps) {
+        const target = (params ?? {});
+        const original = (originalParams ?? {});
+        if (swiper.params.createElements) {
+            Object.keys(checkProps).forEach((key) => {
+                if (!target[key] && target.auto === true) {
+                    let element = elementChildren(swiper.el, `.${checkProps[key]}`)[0];
+                    if (!element) {
+                        element = createElement('div', checkProps[key]);
+                        element.className = checkProps[key];
+                        swiper.el.append(element);
+                    }
+                    target[key] = element;
+                    original[key] = element;
+                }
+            });
+        }
+        return target;
+    }
+
+    const arrowSvg = `<svg class="swiper-navigation-icon" width="11" height="20" viewBox="0 0.28 11 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.38296 20.0762C0.111788 19.805 0.111788 19.3654 0.38296 19.0942L9.19758 10.2796L0.38296 1.46497C0.111788 1.19379 0.111788 0.754138 0.38296 0.482966C0.654131 0.211794 1.09379 0.211794 1.36496 0.482966L10.4341 9.55214C10.8359 9.9539 10.8359 10.6053 10.4341 11.007L1.36496 20.0762C1.09379 20.3474 0.654131 20.3474 0.38296 20.0762Z" fill="currentColor"/></svg>`;
+    const Navigation = ({ swiper, extendParams, on, emit }) => {
+        extendParams({
+            navigation: {
+                nextEl: null,
+                prevEl: null,
+                addIcons: true,
+                hideOnClick: false,
+                disabledClass: 'swiper-button-disabled',
+                hiddenClass: 'swiper-button-hidden',
+                lockClass: 'swiper-button-lock',
+                navigationDisabledClass: 'swiper-navigation-disabled',
+            },
+        });
+        // Initialized as a partial; remaining methods (update, init, destroy,
+        // enable, disable) attach after their definitions below.
+        swiper.navigation = {
+            nextEl: null,
+            prevEl: null,
+            arrowSvg,
+        };
+        function getParams() {
+            return swiper.params.navigation;
+        }
+        function getEl(el) {
+            let res;
+            if (el && typeof el === 'string' && swiper.isElement) {
+                res = (swiper.el.querySelector(el) || swiper.hostEl.querySelector(el));
+                if (res)
+                    return res;
+            }
+            if (el) {
+                if (typeof el === 'string')
+                    res = [...document.querySelectorAll(el)];
+                if (swiper.params.uniqueNavElements &&
+                    typeof el === 'string' &&
+                    res &&
+                    res.length > 1 &&
+                    swiper.el.querySelectorAll(el).length === 1) {
+                    res = swiper.el.querySelector(el);
+                }
+                else if (res && res.length === 1) {
+                    res = res[0];
+                }
+            }
+            if (el && !res)
+                return el;
+            return res;
+        }
+        function toggleEl(el, disabled) {
+            const params = getParams();
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                if (subEl) {
+                    subEl.classList[disabled ? 'add' : 'remove'](...params.disabledClass.split(' '));
+                    if (subEl.tagName === 'BUTTON')
+                        subEl.disabled = disabled;
+                    if (swiper.params.watchOverflow && swiper.enabled) {
+                        subEl.classList[swiper.isLocked ? 'add' : 'remove'](params.lockClass);
+                    }
+                }
+            });
+        }
+        function update() {
+            // Update Navigation Buttons
+            const { nextEl, prevEl } = swiper.navigation;
+            if (swiper.params.loop) {
+                toggleEl(prevEl, false);
+                toggleEl(nextEl, false);
+                return;
+            }
+            toggleEl(prevEl, swiper.isBeginning && !swiper.params.rewind);
+            toggleEl(nextEl, swiper.isEnd && !swiper.params.rewind);
+        }
+        function onPrevClick(e) {
+            e.preventDefault();
+            if (swiper.isBeginning && !swiper.params.loop && !swiper.params.rewind)
+                return;
+            swiper.slidePrev();
+            emit('navigationPrev');
+        }
+        function onNextClick(e) {
+            e.preventDefault();
+            if (swiper.isEnd && !swiper.params.loop && !swiper.params.rewind)
+                return;
+            swiper.slideNext();
+            emit('navigationNext');
+        }
+        function init() {
+            swiper.params.navigation = createElementIfNotDefined(swiper, swiper.originalParams.navigation, swiper.params.navigation, {
+                nextEl: 'swiper-button-next',
+                prevEl: 'swiper-button-prev',
+            });
+            const params = getParams();
+            if (!(params.nextEl || params.prevEl))
+                return;
+            const nextEl = getEl(params.nextEl);
+            const prevEl = getEl(params.prevEl);
+            Object.assign(swiper.navigation, {
+                nextEl,
+                prevEl,
+            });
+            const nextEls = makeElementsArray(nextEl);
+            const prevEls = makeElementsArray(prevEl);
+            const initButton = (el, dir) => {
+                if (el) {
+                    if (params.addIcons &&
+                        el.matches('.swiper-button-next,.swiper-button-prev') &&
+                        !el.querySelector('svg')) {
+                        const tempEl = document.createElement('div');
+                        setInnerHTML(tempEl, arrowSvg);
+                        const svgEl = tempEl.querySelector('svg');
+                        if (svgEl)
+                            el.appendChild(svgEl);
+                        tempEl.remove();
+                    }
+                    el.addEventListener('click', dir === 'next' ? onNextClick : onPrevClick);
+                }
+                if (!swiper.enabled && el) {
+                    el.classList.add(...params.lockClass.split(' '));
+                }
+            };
+            nextEls.forEach((el) => initButton(el, 'next'));
+            prevEls.forEach((el) => initButton(el, 'prev'));
+        }
+        function destroy() {
+            const params = getParams();
+            const { nextEl, prevEl } = swiper.navigation;
+            const nextEls = makeElementsArray(nextEl);
+            const prevEls = makeElementsArray(prevEl);
+            const destroyButton = (el, dir) => {
+                el.removeEventListener('click', dir === 'next' ? onNextClick : onPrevClick);
+                el.classList.remove(...params.disabledClass.split(' '));
+            };
+            nextEls.forEach((el) => destroyButton(el, 'next'));
+            prevEls.forEach((el) => destroyButton(el, 'prev'));
+        }
+        on('init', () => {
+            if (getParams().enabled === false) {
+                disable();
+            }
+            else {
+                init();
+                update();
+            }
+        });
+        on('toEdge fromEdge lock unlock', () => {
+            update();
+        });
+        on('destroy', () => {
+            destroy();
+        });
+        on('enable disable', () => {
+            const params = getParams();
+            const { nextEl, prevEl } = swiper.navigation;
+            const nextEls = makeElementsArray(nextEl);
+            const prevEls = makeElementsArray(prevEl);
+            if (swiper.enabled) {
+                update();
+                return;
+            }
+            [...nextEls, ...prevEls]
+                .filter((el) => !!el)
+                .forEach((el) => el.classList.add(params.lockClass));
+        });
+        on('click', (_s, e) => {
+            const params = getParams();
+            const { nextEl, prevEl } = swiper.navigation;
+            const nextEls = makeElementsArray(nextEl);
+            const prevEls = makeElementsArray(prevEl);
+            const targetEl = e.target;
+            let targetIsButton = prevEls.includes(targetEl) || nextEls.includes(targetEl);
+            if (swiper.isElement && !targetIsButton) {
+                const path = e.composedPath ? e.composedPath() : [];
+                if (path.length) {
+                    targetIsButton = path.find((pathEl) => nextEls.includes(pathEl) || prevEls.includes(pathEl));
+                }
+            }
+            if (params.hideOnClick && !targetIsButton) {
+                if (swiper.pagination &&
+                    swiper.params.pagination &&
+                    swiper.params.pagination.clickable &&
+                    (swiper.pagination.el === targetEl || swiper.pagination.el.contains(targetEl)))
+                    return;
+                let isHidden;
+                if (nextEls.length) {
+                    isHidden = nextEls[0].classList.contains(params.hiddenClass);
+                }
+                else if (prevEls.length) {
+                    isHidden = prevEls[0].classList.contains(params.hiddenClass);
+                }
+                if (isHidden === true) {
+                    emit('navigationShow');
+                }
+                else {
+                    emit('navigationHide');
+                }
+                [...nextEls, ...prevEls]
+                    .filter((el) => !!el)
+                    .forEach((el) => el.classList.toggle(params.hiddenClass));
+            }
+        });
+        const enable = () => {
+            const params = getParams();
+            swiper.el.classList.remove(...params.navigationDisabledClass.split(' '));
+            init();
+            update();
+        };
+        const disable = () => {
+            const params = getParams();
+            swiper.el.classList.add(...params.navigationDisabledClass.split(' '));
+            destroy();
+        };
+        Object.assign(swiper.navigation, {
+            enable,
+            disable,
+            update,
+            init,
+            destroy,
+        });
+    };
+
+    function classesToSelector(classes = '') {
+        return `.${classes
+        .trim()
+        .replace(/([.:!+/()[\]#>~*^$|=,'"@{}\\])/g, '\\$1')
+        .replace(/ /g, '.')}`;
+    }
+
+    const isVirtualEnabled$2 = (swiper) => !!swiper.virtual && !!swiper.params.virtual?.enabled;
+    const isFreeModeEnabled = (swiper) => !!swiper.params.freeMode?.enabled;
+    // Slides count for bullets/fraction/progressbar totals: with grid rows the
+    // slides that share a column collapse into one snap position.
+    const getSlidesLength = (swiper) => {
+        if (isVirtualEnabled$2(swiper))
+            return swiper.virtual.slides.length;
+        const gridRows = swiper.params.grid?.rows;
+        if (swiper.grid && gridRows && gridRows > 1) {
+            return swiper.slides.length / Math.ceil(gridRows);
+        }
+        return swiper.slides.length;
+    };
+    const Pagination = ({ swiper, extendParams, on, emit }) => {
+        const pfx = 'swiper-pagination';
+        extendParams({
+            pagination: {
+                el: null,
+                bulletElement: 'span',
+                clickable: false,
+                hideOnClick: false,
+                renderBullet: null,
+                renderProgressbar: null,
+                renderFraction: null,
+                renderCustom: null,
+                progressbarOpposite: false,
+                type: 'bullets', // 'bullets' or 'progressbar' or 'fraction' or 'custom'
+                dynamicBullets: false,
+                dynamicMainBullets: 1,
+                formatFractionCurrent: (number) => number,
+                formatFractionTotal: (number) => number,
+                bulletClass: `${pfx}-bullet`,
+                bulletActiveClass: `${pfx}-bullet-active`,
+                modifierClass: `${pfx}-`,
+                currentClass: `${pfx}-current`,
+                totalClass: `${pfx}-total`,
+                hiddenClass: `${pfx}-hidden`,
+                progressbarFillClass: `${pfx}-progressbar-fill`,
+                progressbarOppositeClass: `${pfx}-progressbar-opposite`,
+                clickableClass: `${pfx}-clickable`,
+                lockClass: `${pfx}-lock`,
+                horizontalClass: `${pfx}-horizontal`,
+                verticalClass: `${pfx}-vertical`,
+                paginationDisabledClass: `${pfx}-disabled`,
+            },
+        });
+        // Initialized as a partial; remaining methods (render, update, init,
+        // destroy, enable, disable) attach after their definitions below.
+        swiper.pagination = {
+            el: null,
+            bullets: [],
+        };
+        let bulletSize;
+        let dynamicBulletIndex = 0;
+        function getParams() {
+            return swiper.params.pagination;
+        }
+        function isPaginationDisabled() {
+            const elParam = getParams().el;
+            return (!elParam ||
+                !swiper.pagination.el ||
+                (Array.isArray(swiper.pagination.el) &&
+                    swiper.pagination.el.length === 0));
+        }
+        function setSideBullets(bulletEl, position) {
+            const { bulletActiveClass } = getParams();
+            if (!bulletEl)
+                return;
+            let current = bulletEl[`${position === 'prev' ? 'previous' : 'next'}ElementSibling`];
+            if (current) {
+                current.classList.add(`${bulletActiveClass}-${position}`);
+                current = current[`${position === 'prev' ? 'previous' : 'next'}ElementSibling`];
+                if (current) {
+                    current.classList.add(`${bulletActiveClass}-${position}-${position}`);
+                }
+            }
+        }
+        function getMoveDirection(prevIndex, nextIndex, length) {
+            prevIndex = prevIndex % length;
+            nextIndex = nextIndex % length;
+            if (nextIndex === prevIndex + 1) {
+                return 'next';
+            }
+            else if (nextIndex === prevIndex - 1) {
+                return 'previous';
+            }
+            return undefined;
+        }
+        function onBulletClick(e) {
+            const targetEl = e.target;
+            const bulletEl = targetEl.closest(classesToSelector(getParams().bulletClass));
+            if (!bulletEl) {
+                return;
+            }
+            e.preventDefault();
+            const index = (elementIndex(bulletEl) ?? 0) * (swiper.params.slidesPerGroup ?? 1);
+            if (swiper.params.loop) {
+                if (swiper.realIndex === index)
+                    return;
+                const moveDirection = getMoveDirection(swiper.realIndex, index, swiper.slides.length);
+                if (moveDirection === 'next') {
+                    swiper.slideNext();
+                }
+                else if (moveDirection === 'previous') {
+                    swiper.slidePrev();
+                }
+                else {
+                    swiper.slideToLoop(index);
+                }
+            }
+            else {
+                swiper.slideTo(index);
+            }
+        }
+        function update() {
+            // Render || Update Pagination bullets/items
+            const rtl = swiper.rtl;
+            const params = getParams();
+            if (isPaginationDisabled())
+                return;
+            const els = makeElementsArray(swiper.pagination.el);
+            // Current/Total
+            let current;
+            let previousIndex;
+            const slidesLength = getSlidesLength(swiper);
+            const total = swiper.params.loop
+                ? Math.ceil(slidesLength / (swiper.params.slidesPerGroup ?? 1))
+                : swiper.snapGrid.length;
+            if (swiper.params.loop) {
+                previousIndex = swiper.previousRealIndex || 0;
+                current =
+                    (swiper.params.slidesPerGroup ?? 1) > 1
+                        ? Math.floor(swiper.realIndex / (swiper.params.slidesPerGroup ?? 1))
+                        : swiper.realIndex;
+            }
+            else if (typeof swiper.snapIndex !== 'undefined') {
+                current = swiper.snapIndex;
+                previousIndex = swiper.previousSnapIndex;
+            }
+            else {
+                previousIndex = swiper.previousIndex || 0;
+                current = swiper.activeIndex || 0;
+            }
+            // Types
+            if (params.type === 'bullets' &&
+                swiper.pagination.bullets &&
+                swiper.pagination.bullets.length > 0) {
+                const bullets = swiper.pagination.bullets;
+                let firstIndex = 0;
+                let lastIndex = 0;
+                let midIndex = 0;
+                if (params.dynamicBullets) {
+                    bulletSize = elementOuterSize(bullets[0], swiper.isHorizontal() ? 'width' : 'height');
+                    const dim = swiper.isHorizontal() ? 'width' : 'height';
+                    els.forEach((subEl) => {
+                        subEl.style[dim] = `${(bulletSize ?? 0) * (params.dynamicMainBullets + 4)}px`;
+                    });
+                    if (params.dynamicMainBullets > 1 && previousIndex !== undefined) {
+                        dynamicBulletIndex += current - (previousIndex || 0);
+                        if (dynamicBulletIndex > params.dynamicMainBullets - 1) {
+                            dynamicBulletIndex = params.dynamicMainBullets - 1;
+                        }
+                        else if (dynamicBulletIndex < 0) {
+                            dynamicBulletIndex = 0;
+                        }
+                    }
+                    firstIndex = Math.max(current - dynamicBulletIndex, 0);
+                    lastIndex = firstIndex + (Math.min(bullets.length, params.dynamicMainBullets) - 1);
+                    midIndex = (lastIndex + firstIndex) / 2;
+                }
+                bullets.forEach((bulletEl) => {
+                    const classesToRemove = [
+                        '',
+                        '-next',
+                        '-next-next',
+                        '-prev',
+                        '-prev-prev',
+                        '-main',
+                    ]
+                        .map((suffix) => `${params.bulletActiveClass}${suffix}`)
+                        .flatMap((s) => (typeof s === 'string' && s.includes(' ') ? s.split(' ') : [s]));
+                    bulletEl.classList.remove(...classesToRemove);
+                });
+                if (els.length > 1) {
+                    bullets.forEach((bullet) => {
+                        const bulletIndex = elementIndex(bullet);
+                        if (bulletIndex === current) {
+                            bullet.classList.add(...params.bulletActiveClass.split(' '));
+                        }
+                        else if (swiper.isElement) {
+                            bullet.setAttribute('part', 'bullet');
+                        }
+                        if (params.dynamicBullets && bulletIndex !== undefined) {
+                            if (bulletIndex >= firstIndex && bulletIndex <= lastIndex) {
+                                bullet.classList.add(...`${params.bulletActiveClass}-main`.split(' '));
+                            }
+                            if (bulletIndex === firstIndex) {
+                                setSideBullets(bullet, 'prev');
+                            }
+                            if (bulletIndex === lastIndex) {
+                                setSideBullets(bullet, 'next');
+                            }
+                        }
+                    });
+                }
+                else {
+                    const bullet = bullets[current];
+                    if (bullet) {
+                        bullet.classList.add(...params.bulletActiveClass.split(' '));
+                    }
+                    if (swiper.isElement) {
+                        bullets.forEach((bulletEl, bulletIndex) => {
+                            bulletEl.setAttribute('part', bulletIndex === current ? 'bullet-active' : 'bullet');
+                        });
+                    }
+                    if (params.dynamicBullets) {
+                        const firstDisplayedBullet = bullets[firstIndex];
+                        const lastDisplayedBullet = bullets[lastIndex];
+                        for (let i = firstIndex; i <= lastIndex; i += 1) {
+                            if (bullets[i]) {
+                                bullets[i].classList.add(...`${params.bulletActiveClass}-main`.split(' '));
+                            }
+                        }
+                        setSideBullets(firstDisplayedBullet, 'prev');
+                        setSideBullets(lastDisplayedBullet, 'next');
+                    }
+                }
+                if (params.dynamicBullets) {
+                    const dynamicBulletsLength = Math.min(bullets.length, params.dynamicMainBullets + 4);
+                    const bulletsOffset = ((bulletSize ?? 0) * dynamicBulletsLength - (bulletSize ?? 0)) / 2 -
+                        midIndex * (bulletSize ?? 0);
+                    const offsetProp = rtl ? 'right' : 'left';
+                    const positionDim = swiper.isHorizontal() ? offsetProp : 'top';
+                    bullets.forEach((bullet) => {
+                        bullet.style[positionDim] = `${bulletsOffset}px`;
+                    });
+                }
+            }
+            els.forEach((subEl, subElIndex) => {
+                if (params.type === 'fraction') {
+                    subEl.querySelectorAll(classesToSelector(params.currentClass)).forEach((fractionEl) => {
+                        fractionEl.textContent = String(params.formatFractionCurrent(current + 1));
+                    });
+                    subEl.querySelectorAll(classesToSelector(params.totalClass)).forEach((totalEl) => {
+                        totalEl.textContent = String(params.formatFractionTotal(total));
+                    });
+                }
+                if (params.type === 'progressbar') {
+                    let progressbarDirection;
+                    if (params.progressbarOpposite) {
+                        progressbarDirection = swiper.isHorizontal() ? 'vertical' : 'horizontal';
+                    }
+                    else {
+                        progressbarDirection = swiper.isHorizontal() ? 'horizontal' : 'vertical';
+                    }
+                    const scale = (current + 1) / total;
+                    let scaleX = 1;
+                    let scaleY = 1;
+                    if (progressbarDirection === 'horizontal') {
+                        scaleX = scale;
+                    }
+                    else {
+                        scaleY = scale;
+                    }
+                    subEl
+                        .querySelectorAll(classesToSelector(params.progressbarFillClass))
+                        .forEach((progressEl) => {
+                        progressEl.style.transform = `translate3d(0,0,0) scaleX(${scaleX}) scaleY(${scaleY})`;
+                        progressEl.style.transitionDuration = `${swiper.params.speed}ms`;
+                    });
+                }
+                if (params.type === 'custom' && params.renderCustom) {
+                    setInnerHTML(subEl, params.renderCustom(swiper, current + 1, total));
+                    if (subElIndex === 0)
+                        emit('paginationRender', subEl);
+                }
+                else {
+                    if (subElIndex === 0)
+                        emit('paginationRender', subEl);
+                    emit('paginationUpdate', subEl);
+                }
+                if (swiper.params.watchOverflow && swiper.enabled) {
+                    subEl.classList[swiper.isLocked ? 'add' : 'remove'](params.lockClass);
+                }
+            });
+        }
+        function render() {
+            // Render Container
+            const params = getParams();
+            if (isPaginationDisabled())
+                return;
+            const slidesLength = getSlidesLength(swiper);
+            const els = makeElementsArray(swiper.pagination.el);
+            let paginationHTML = '';
+            if (params.type === 'bullets') {
+                let numberOfBullets = swiper.params.loop
+                    ? Math.ceil(slidesLength / (swiper.params.slidesPerGroup ?? 1))
+                    : swiper.snapGrid.length;
+                if (swiper.params.freeMode && isFreeModeEnabled(swiper) && numberOfBullets > slidesLength) {
+                    numberOfBullets = slidesLength;
+                }
+                for (let i = 0; i < numberOfBullets; i += 1) {
+                    if (params.renderBullet) {
+                        paginationHTML += params.renderBullet.call(swiper, i, params.bulletClass);
+                    }
+                    else {
+                        // oxfmt-ignore
+                        paginationHTML += `<${params.bulletElement} ${swiper.isElement ? 'part="bullet"' : ''} class="${params.bulletClass}"></${params.bulletElement}>`;
+                    }
+                }
+            }
+            if (params.type === 'fraction') {
+                if (params.renderFraction) {
+                    paginationHTML = params.renderFraction.call(swiper, params.currentClass, params.totalClass);
+                }
+                else {
+                    paginationHTML =
+                        `<span class="${params.currentClass}"></span>` +
+                            ' / ' +
+                            `<span class="${params.totalClass}"></span>`;
+                }
+            }
+            if (params.type === 'progressbar') {
+                if (params.renderProgressbar) {
+                    paginationHTML = params.renderProgressbar.call(swiper, params.progressbarFillClass);
+                }
+                else {
+                    paginationHTML = `<span class="${params.progressbarFillClass}"></span>`;
+                }
+            }
+            swiper.pagination.bullets = [];
+            els.forEach((subEl) => {
+                if (params.type !== 'custom') {
+                    setInnerHTML(subEl, paginationHTML || '');
+                }
+                if (params.type === 'bullets') {
+                    swiper.pagination.bullets.push(...Array.from(subEl.querySelectorAll(classesToSelector(params.bulletClass))));
+                }
+            });
+            if (params.type !== 'custom') {
+                emit('paginationRender', els[0]);
+            }
+        }
+        function init() {
+            swiper.params.pagination = createElementIfNotDefined(swiper, swiper.originalParams.pagination, swiper.params.pagination, { el: 'swiper-pagination' });
+            const params = getParams();
+            if (!params.el)
+                return;
+            let el;
+            if (typeof params.el === 'string' && swiper.isElement) {
+                el = swiper.el.querySelector(params.el);
+            }
+            if (!el && typeof params.el === 'string') {
+                el = [...document.querySelectorAll(params.el)];
+            }
+            if (!el) {
+                el = params.el;
+            }
+            if (!el || (Array.isArray(el) && el.length === 0))
+                return;
+            if (swiper.params.uniqueNavElements &&
+                typeof params.el === 'string' &&
+                Array.isArray(el) &&
+                el.length > 1) {
+                el = [...swiper.el.querySelectorAll(params.el)];
+                // check if it belongs to another nested Swiper
+                if (el.length > 1) {
+                    const found = el.find((subEl) => {
+                        if (elementParents(subEl, '.swiper')[0] !== swiper.el)
+                            return false;
+                        return true;
+                    });
+                    if (found)
+                        el = found;
+                }
+            }
+            if (Array.isArray(el) && el.length === 1)
+                el = el[0];
+            Object.assign(swiper.pagination, {
+                el,
+            });
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                if (params.type === 'bullets' && params.clickable) {
+                    subEl.classList.add(...(params.clickableClass || '').split(' '));
+                }
+                subEl.classList.add(params.modifierClass + params.type);
+                subEl.classList.add(swiper.isHorizontal() ? params.horizontalClass : params.verticalClass);
+                if (params.type === 'bullets' && params.dynamicBullets) {
+                    subEl.classList.add(`${params.modifierClass}${params.type}-dynamic`);
+                    dynamicBulletIndex = 0;
+                    if (params.dynamicMainBullets < 1) {
+                        params.dynamicMainBullets = 1;
+                    }
+                }
+                if (params.type === 'progressbar' && params.progressbarOpposite) {
+                    subEl.classList.add(params.progressbarOppositeClass);
+                }
+                if (params.clickable) {
+                    subEl.addEventListener('click', onBulletClick);
+                }
+                if (!swiper.enabled) {
+                    subEl.classList.add(params.lockClass);
+                }
+            });
+        }
+        function destroy() {
+            const params = getParams();
+            if (isPaginationDisabled())
+                return;
+            const el = swiper.pagination.el;
+            if (el) {
+                const els = makeElementsArray(el);
+                els.forEach((subEl) => {
+                    subEl.classList.remove(params.hiddenClass);
+                    subEl.classList.remove(params.modifierClass + params.type);
+                    subEl.classList.remove(swiper.isHorizontal() ? params.horizontalClass : params.verticalClass);
+                    if (params.clickable) {
+                        subEl.classList.remove(...(params.clickableClass || '').split(' '));
+                        subEl.removeEventListener('click', onBulletClick);
+                    }
+                });
+            }
+            if (swiper.pagination.bullets)
+                swiper.pagination.bullets.forEach((subEl) => subEl.classList.remove(...params.bulletActiveClass.split(' ')));
+        }
+        on('changeDirection', () => {
+            if (!swiper.pagination || !swiper.pagination.el)
+                return;
+            const params = getParams();
+            const els = makeElementsArray(swiper.pagination.el);
+            els.forEach((subEl) => {
+                subEl.classList.remove(params.horizontalClass, params.verticalClass);
+                subEl.classList.add(swiper.isHorizontal() ? params.horizontalClass : params.verticalClass);
+            });
+        });
+        on('init', () => {
+            if (getParams().enabled === false) {
+                disable();
+            }
+            else {
+                init();
+                render();
+                update();
+            }
+        });
+        on('activeIndexChange', () => {
+            if (typeof swiper.snapIndex === 'undefined') {
+                update();
+            }
+        });
+        on('snapIndexChange', () => {
+            update();
+        });
+        on('snapGridLengthChange', () => {
+            render();
+            update();
+        });
+        on('destroy', () => {
+            destroy();
+        });
+        on('enable disable', () => {
+            const { el } = swiper.pagination;
+            if (el) {
+                const params = getParams();
+                const els = makeElementsArray(el);
+                els.forEach((subEl) => subEl.classList[swiper.enabled ? 'remove' : 'add'](params.lockClass));
+            }
+        });
+        on('lock unlock', () => {
+            update();
+        });
+        on('click', (_s, e) => {
+            const targetEl = e.target;
+            const els = makeElementsArray(swiper.pagination.el);
+            const params = getParams();
+            if (params.el &&
+                params.hideOnClick &&
+                els &&
+                els.length > 0 &&
+                !targetEl.classList.contains(params.bulletClass)) {
+                if (swiper.navigation &&
+                    ((swiper.navigation.nextEl && targetEl === swiper.navigation.nextEl) ||
+                        (swiper.navigation.prevEl && targetEl === swiper.navigation.prevEl)))
+                    return;
+                const isHidden = els[0].classList.contains(params.hiddenClass);
+                if (isHidden === true) {
+                    emit('paginationShow');
+                }
+                else {
+                    emit('paginationHide');
+                }
+                els.forEach((subEl) => subEl.classList.toggle(params.hiddenClass));
+            }
+        });
+        const enable = () => {
+            const params = getParams();
+            swiper.el.classList.remove(params.paginationDisabledClass);
+            const { el } = swiper.pagination;
+            if (el) {
+                const els = makeElementsArray(el);
+                els.forEach((subEl) => subEl.classList.remove(params.paginationDisabledClass));
+            }
+            init();
+            render();
+            update();
+        };
+        const disable = () => {
+            const params = getParams();
+            swiper.el.classList.add(params.paginationDisabledClass);
+            const { el } = swiper.pagination;
+            if (el) {
+                const els = makeElementsArray(el);
+                els.forEach((subEl) => subEl.classList.add(params.paginationDisabledClass));
+            }
+            destroy();
+        };
+        Object.assign(swiper.pagination, {
+            enable,
+            disable,
+            render,
+            update,
+            init,
+            destroy,
+        });
+    };
+
+    const Scrollbar = ({ swiper, extendParams, on, emit }) => {
+        let isTouched = false;
+        let timeout = null;
+        let dragTimeout = null;
+        let dragStartPos = 0;
+        let dragSize = 0;
+        let trackSize = 0;
+        let divider = 0;
+        extendParams({
+            scrollbar: {
+                el: null,
+                dragSize: 'auto',
+                hide: false,
+                draggable: false,
+                snapOnRelease: true,
+                lockClass: 'swiper-scrollbar-lock',
+                dragClass: 'swiper-scrollbar-drag',
+                scrollbarDisabledClass: 'swiper-scrollbar-disabled',
+                horizontalClass: `swiper-scrollbar-horizontal`,
+                verticalClass: `swiper-scrollbar-vertical`,
+            },
+        });
+        // Initialized as a partial; remaining methods (updateSize, setTranslate,
+        // init, destroy, enable, disable) attach after their definitions below.
+        swiper.scrollbar = {
+            el: null,
+            dragEl: null,
+        };
+        function getParams() {
+            return swiper.params.scrollbar;
+        }
+        // Positions the drag element from the current progress and track/drag sizes.
+        function updateDragPosition() {
+            const { rtlTranslate: rtl } = swiper;
+            const { dragEl } = swiper.scrollbar;
+            const progress = swiper.params.loop ? (swiper.progressLoop ?? 0) : swiper.progress;
+            let newSize = dragSize;
+            let newPos = (trackSize - dragSize) * progress;
+            if (rtl) {
+                newPos = -newPos;
+                if (newPos > 0) {
+                    newSize = dragSize - newPos;
+                    newPos = 0;
+                }
+                else if (-newPos + dragSize > trackSize) {
+                    newSize = trackSize + newPos;
+                }
+            }
+            else if (newPos < 0) {
+                newSize = dragSize + newPos;
+                newPos = 0;
+            }
+            else if (newPos + dragSize > trackSize) {
+                newSize = trackSize - newPos;
+            }
+            if (swiper.isHorizontal()) {
+                dragEl.style.transform = `translate3d(${newPos}px, 0, 0)`;
+                dragEl.style.width = `${newSize}px`;
+            }
+            else {
+                dragEl.style.transform = `translate3d(0px, ${newPos}px, 0)`;
+                dragEl.style.height = `${newSize}px`;
+            }
+        }
+        function setTranslate() {
+            const params = getParams();
+            if (!params.el || !swiper.scrollbar.el)
+                return;
+            const { el } = swiper.scrollbar;
+            updateDragPosition();
+            if (params.hide) {
+                if (timeout)
+                    clearTimeout(timeout);
+                el.style.opacity = '1';
+                timeout = setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transitionDuration = '400ms';
+                }, 1000);
+            }
+        }
+        function setTransition(duration) {
+            if (!getParams().el || !swiper.scrollbar.el)
+                return;
+            swiper.scrollbar.dragEl.style.transitionDuration = `${duration}ms`;
+        }
+        function updateSize() {
+            const params = getParams();
+            if (!params.el || !swiper.scrollbar.el)
+                return;
+            const { scrollbar } = swiper;
+            const { dragEl, el } = scrollbar;
+            dragEl.style.width = '';
+            dragEl.style.height = '';
+            trackSize = swiper.isHorizontal() ? el.offsetWidth : el.offsetHeight;
+            divider =
+                swiper.size /
+                    (swiper.virtualSize +
+                        (swiper.params.slidesOffsetBefore ?? 0) -
+                        (swiper.params.centeredSlides ? swiper.snapGrid[0] : 0));
+            if (params.dragSize === 'auto') {
+                dragSize = trackSize * divider;
+            }
+            else {
+                dragSize = parseInt(String(params.dragSize), 10);
+            }
+            // Size and position the drag for the new sizes without the show/hide side effects of setTranslate().
+            updateDragPosition();
+            if (divider >= 1) {
+                el.style.display = 'none';
+            }
+            else {
+                el.style.display = '';
+            }
+            if (params.hide) {
+                el.style.opacity = '0';
+            }
+            if (swiper.params.watchOverflow && swiper.enabled) {
+                scrollbar.el.classList[swiper.isLocked ? 'add' : 'remove'](params.lockClass);
+            }
+        }
+        function getPointerPosition(e) {
+            if (swiper.isHorizontal()) {
+                return e.clientX ?? e.touches?.[0]?.clientX ?? 0;
+            }
+            return e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+        }
+        function setDragPosition(e) {
+            const { scrollbar, rtlTranslate: rtl } = swiper;
+            const { el } = scrollbar;
+            let positionRatio;
+            positionRatio =
+                (getPointerPosition(e) -
+                    elementOffset(el)[swiper.isHorizontal() ? 'left' : 'top'] -
+                    (dragStartPos !== null ? dragStartPos : dragSize / 2)) /
+                    (trackSize - dragSize);
+            positionRatio = Math.max(Math.min(positionRatio, 1), 0);
+            if (rtl) {
+                positionRatio = 1 - positionRatio;
+            }
+            const position = swiper.minTranslate() + (swiper.maxTranslate() - swiper.minTranslate()) * positionRatio;
+            swiper.updateProgress(position);
+            swiper.setTranslate(position);
+            swiper.updateActiveIndex();
+            swiper.updateSlidesClasses();
+        }
+        function onDragStart(e) {
+            const params = getParams();
+            const { scrollbar, wrapperEl } = swiper;
+            const { el, dragEl } = scrollbar;
+            isTouched = true;
+            dragStartPos =
+                e.target === dragEl
+                    ? getPointerPosition(e) -
+                        e.target.getBoundingClientRect()[swiper.isHorizontal() ? 'left' : 'top']
+                    : null;
+            e.preventDefault();
+            e.stopPropagation();
+            wrapperEl.style.transitionDuration = '100ms';
+            dragEl.style.transitionDuration = '100ms';
+            setDragPosition(e);
+            if (dragTimeout)
+                clearTimeout(dragTimeout);
+            el.style.transitionDuration = '0ms';
+            if (params.hide) {
+                el.style.opacity = '1';
+            }
+            if (swiper.params.cssMode) {
+                swiper.wrapperEl.style.scrollSnapType = 'none';
+            }
+            emit('scrollbarDragStart', e);
+        }
+        function onDragMove(e) {
+            const { scrollbar, wrapperEl } = swiper;
+            const { el, dragEl } = scrollbar;
+            if (!isTouched)
+                return;
+            if (e.cancelable)
+                e.preventDefault();
+            setDragPosition(e);
+            wrapperEl.style.transitionDuration = '0ms';
+            el.style.transitionDuration = '0ms';
+            dragEl.style.transitionDuration = '0ms';
+            emit('scrollbarDragMove', e);
+        }
+        function onDragEnd(e) {
+            const params = getParams();
+            const { scrollbar, wrapperEl } = swiper;
+            const { el } = scrollbar;
+            if (!isTouched)
+                return;
+            isTouched = false;
+            if (swiper.params.cssMode) {
+                swiper.wrapperEl.style.scrollSnapType = '';
+                wrapperEl.style.transitionDuration = '';
+            }
+            if (params.hide) {
+                if (dragTimeout)
+                    clearTimeout(dragTimeout);
+                dragTimeout = nextTick(() => {
+                    el.style.opacity = '0';
+                    el.style.transitionDuration = '400ms';
+                }, 1000);
+            }
+            emit('scrollbarDragEnd', e);
+            if (params.snapOnRelease) {
+                swiper.slideToClosest();
+            }
+        }
+        function events(method) {
+            const { scrollbar, params } = swiper;
+            const el = scrollbar.el;
+            if (!el)
+                return;
+            const activeListener = params.passiveListeners ? { passive: false, capture: false } : false;
+            const passiveListener = params.passiveListeners ? { passive: true, capture: false } : false;
+            const eventMethod = method === 'on' ? 'addEventListener' : 'removeEventListener';
+            el[eventMethod]('pointerdown', onDragStart, activeListener);
+            document[eventMethod]('pointermove', onDragMove, activeListener);
+            document[eventMethod]('pointerup', onDragEnd, passiveListener);
+        }
+        function enableDraggable() {
+            if (!getParams().el || !swiper.scrollbar.el)
+                return;
+            events('on');
+        }
+        function disableDraggable() {
+            if (!getParams().el || !swiper.scrollbar.el)
+                return;
+            events('off');
+        }
+        function init() {
+            const { scrollbar, el: swiperEl } = swiper;
+            swiper.params.scrollbar = createElementIfNotDefined(swiper, swiper.originalParams.scrollbar, swiper.params.scrollbar, { el: 'swiper-scrollbar' });
+            const params = getParams();
+            if (!params.el)
+                return;
+            let el;
+            if (typeof params.el === 'string' && swiper.isElement) {
+                el = swiper.el.querySelector(params.el);
+            }
+            if (!el && typeof params.el === 'string') {
+                el = document.querySelectorAll(params.el);
+                if (!el.length)
+                    return;
+            }
+            else if (!el) {
+                el = params.el;
+            }
+            if (swiper.params.uniqueNavElements &&
+                typeof params.el === 'string' &&
+                el.length > 1 &&
+                swiperEl.querySelectorAll(params.el).length === 1) {
+                el = swiperEl.querySelector(params.el);
+            }
+            if (el.length > 0) {
+                el = el[0];
+            }
+            const elTyped = el;
+            elTyped.classList.add(swiper.isHorizontal() ? params.horizontalClass : params.verticalClass);
+            let dragEl = null;
+            if (elTyped) {
+                dragEl = elTyped.querySelector(classesToSelector(params.dragClass));
+                if (!dragEl) {
+                    dragEl = createElement('div', params.dragClass);
+                    elTyped.append(dragEl);
+                }
+            }
+            Object.assign(scrollbar, {
+                el: elTyped,
+                dragEl,
+            });
+            if (params.draggable) {
+                enableDraggable();
+            }
+            if (elTyped) {
+                elTyped.classList[swiper.enabled ? 'remove' : 'add'](...classesToTokens(params.lockClass));
+            }
+        }
+        function destroy() {
+            const params = getParams();
+            const el = swiper.scrollbar.el;
+            if (el) {
+                el.classList.remove(...classesToTokens(swiper.isHorizontal() ? params.horizontalClass : params.verticalClass));
+            }
+            disableDraggable();
+        }
+        on('changeDirection', () => {
+            if (!swiper.scrollbar || !swiper.scrollbar.el)
+                return;
+            const params = getParams();
+            const els = makeElementsArray(swiper.scrollbar.el);
+            els.forEach((subEl) => {
+                subEl.classList.remove(params.horizontalClass, params.verticalClass);
+                subEl.classList.add(swiper.isHorizontal() ? params.horizontalClass : params.verticalClass);
+            });
+        });
+        on('init', () => {
+            if (getParams().enabled === false) {
+                disable();
+            }
+            else {
+                init();
+                updateSize();
+                setTranslate();
+            }
+        });
+        on('update resize observerUpdate lock unlock changeDirection', () => {
+            updateSize();
+        });
+        on('setTranslate', () => {
+            setTranslate();
+        });
+        on('setTransition', (_s, duration) => {
+            setTransition(duration);
+        });
+        on('enable disable', () => {
+            const { el } = swiper.scrollbar;
+            if (el) {
+                el.classList[swiper.enabled ? 'remove' : 'add'](...classesToTokens(getParams().lockClass));
+            }
+        });
+        on('destroy', () => {
+            destroy();
+        });
+        const enable = () => {
+            const params = getParams();
+            swiper.el.classList.remove(...classesToTokens(params.scrollbarDisabledClass));
+            if (swiper.scrollbar.el) {
+                swiper.scrollbar.el.classList.remove(...classesToTokens(params.scrollbarDisabledClass));
+            }
+            init();
+            updateSize();
+            setTranslate();
+        };
+        const disable = () => {
+            const params = getParams();
+            swiper.el.classList.add(...classesToTokens(params.scrollbarDisabledClass));
+            if (swiper.scrollbar.el) {
+                swiper.scrollbar.el.classList.add(...classesToTokens(params.scrollbarDisabledClass));
+            }
+            destroy();
+        };
+        Object.assign(swiper.scrollbar, {
+            enable,
+            disable,
+            updateSize,
+            setTranslate,
+            init,
+            destroy,
+        });
+    };
+
+    const Parallax = ({ swiper, extendParams, on }) => {
+        extendParams({
+            parallax: {
+                enabled: false,
+            },
+        });
+        function getParams() {
+            return swiper.params.parallax;
+        }
+        const elementsSelector = '[data-swiper-parallax], [data-swiper-parallax-x], [data-swiper-parallax-y], [data-swiper-parallax-opacity], [data-swiper-parallax-scale]';
+        const setTransform = (el, progress) => {
+            const { rtl } = swiper;
+            const rtlFactor = rtl ? -1 : 1;
+            const p = el.getAttribute('data-swiper-parallax') || '0';
+            let x = el.getAttribute('data-swiper-parallax-x');
+            let y = el.getAttribute('data-swiper-parallax-y');
+            const scale = el.getAttribute('data-swiper-parallax-scale');
+            const opacity = el.getAttribute('data-swiper-parallax-opacity');
+            const rotate = el.getAttribute('data-swiper-parallax-rotate');
+            if (x || y) {
+                x = x || '0';
+                y = y || '0';
+            }
+            else if (swiper.isHorizontal()) {
+                x = p;
+                y = '0';
+            }
+            else {
+                y = p;
+                x = '0';
+            }
+            if (x.indexOf('%') >= 0) {
+                x = `${parseInt(x, 10) * progress * rtlFactor}%`;
+            }
+            else {
+                x = `${Number(x) * progress * rtlFactor}px`;
+            }
+            if (y.indexOf('%') >= 0) {
+                y = `${parseInt(y, 10) * progress}%`;
+            }
+            else {
+                y = `${Number(y) * progress}px`;
+            }
+            if (typeof opacity !== 'undefined' && opacity !== null) {
+                const opacityNum = Number(opacity);
+                const currentOpacity = opacityNum - (opacityNum - 1) * (1 - Math.abs(progress));
+                el.style.opacity = String(currentOpacity);
+            }
+            let transform = `translate3d(${x}, ${y}, 0px)`;
+            if (typeof scale !== 'undefined' && scale !== null) {
+                const scaleNum = Number(scale);
+                const currentScale = scaleNum - (scaleNum - 1) * (1 - Math.abs(progress));
+                transform += ` scale(${currentScale})`;
+            }
+            if (rotate && typeof rotate !== 'undefined' && rotate !== null) {
+                const currentRotate = Number(rotate) * progress * -1;
+                transform += ` rotate(${currentRotate}deg)`;
+            }
+            el.style.transform = transform;
+        };
+        const setTranslate = () => {
+            const { el, slides, progress, snapGrid } = swiper;
+            const elements = elementChildren(el, elementsSelector);
+            if (swiper.isElement) {
+                elements.push(...elementChildren(swiper.hostEl, elementsSelector));
+            }
+            elements.forEach((subEl) => {
+                setTransform(subEl, progress);
+            });
+            slides.forEach((slideEl, slideIndex) => {
+                let slideProgress = slideEl.progress ?? 0;
+                const slidesPerGroup = swiper.params.slidesPerGroup ?? 1;
+                if (slidesPerGroup > 1 && swiper.params.slidesPerView !== 'auto') {
+                    slideProgress += Math.ceil(slideIndex / 2) - progress * (snapGrid.length - 1);
+                }
+                slideProgress = Math.min(Math.max(slideProgress, -1), 1);
+                slideEl
+                    .querySelectorAll(`${elementsSelector}, [data-swiper-parallax-rotate]`)
+                    .forEach((subEl) => {
+                    setTransform(subEl, slideProgress);
+                });
+            });
+        };
+        const setTransition = (duration = swiper.params.speed ?? 300) => {
+            const { el, hostEl } = swiper;
+            const elements = [...el.querySelectorAll(elementsSelector)];
+            if (swiper.isElement) {
+                elements.push(...hostEl.querySelectorAll(elementsSelector));
+            }
+            elements.forEach((parallaxEl) => {
+                const attr = parallaxEl.getAttribute('data-swiper-parallax-duration');
+                let parallaxDuration = (attr ? parseInt(attr, 10) : 0) || duration;
+                if (duration === 0)
+                    parallaxDuration = 0;
+                parallaxEl.style.transitionDuration = `${parallaxDuration}ms`;
+            });
+        };
+        on('beforeInit', () => {
+            if (!getParams().enabled)
+                return;
+            swiper.params.watchSlidesProgress = true;
+            swiper.originalParams.watchSlidesProgress = true;
+        });
+        on('init', () => {
+            if (!getParams().enabled)
+                return;
+            setTranslate();
+        });
+        on('setTranslate', () => {
+            if (!getParams().enabled)
+                return;
+            setTranslate();
+        });
+        on('setTransition', (_swiper, duration) => {
+            if (!getParams().enabled)
+                return;
+            setTransition(duration);
+        });
+    };
+
+    const Zoom = ({ swiper, extendParams, on, emit }) => {
+        extendParams({
+            zoom: {
+                enabled: false,
+                limitToOriginalSize: false,
+                maxRatio: 3,
+                minRatio: 1,
+                panOnMouseMove: false,
+                toggle: true,
+                containerClass: 'swiper-zoom-container',
+                zoomedSlideClass: 'swiper-slide-zoomed',
+            },
+        });
+        swiper.zoom = {
+            enabled: false,
+        };
+        function getParams() {
+            return swiper.params.zoom;
+        }
+        let currentScale = 1;
+        let isScaling = false;
+        let isPanningWithMouse = false;
+        let mousePanStart = { x: 0, y: 0 };
+        const mousePanSensitivity = -3; // Negative to invert pan direction
+        let fakeGestureTouched = false;
+        let fakeGestureMoved = false;
+        const evCache = [];
+        const gesture = {
+            originX: 0,
+            originY: 0,
+            slideEl: undefined,
+            slideWidth: undefined,
+            slideHeight: undefined,
+            imageEl: undefined,
+            imageWrapEl: undefined,
+            maxRatio: 3,
+        };
+        const image = {
+            isTouched: undefined,
+            isMoved: undefined,
+            currentX: undefined,
+            currentY: undefined,
+            minX: undefined,
+            minY: undefined,
+            maxX: undefined,
+            maxY: undefined,
+            width: undefined,
+            height: undefined,
+            startX: undefined,
+            startY: undefined,
+            touchesStart: {},
+            touchesCurrent: {},
+        };
+        const velocity = {
+            x: undefined,
+            y: undefined,
+            prevPositionX: undefined,
+            prevPositionY: undefined,
+            prevTime: undefined,
+        };
+        let scale = 1;
+        Object.defineProperty(swiper.zoom, 'scale', {
+            get() {
+                return scale;
+            },
+            set(value) {
+                if (scale !== value) {
+                    const imageEl = gesture.imageEl;
+                    const slideEl = gesture.slideEl;
+                    emit('zoomChange', value, imageEl, slideEl);
+                }
+                scale = value;
+            },
+        });
+        function getDistanceBetweenTouches() {
+            if (evCache.length < 2)
+                return 1;
+            const x1 = evCache[0].pageX;
+            const y1 = evCache[0].pageY;
+            const x2 = evCache[1].pageX;
+            const y2 = evCache[1].pageY;
+            const distance = Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+            return distance;
+        }
+        function getMaxRatio() {
+            const params = getParams();
+            const attr = gesture.imageWrapEl?.getAttribute('data-swiper-zoom');
+            const maxRatio = attr != null ? Number(attr) : params.maxRatio;
+            const imageEl = gesture.imageEl;
+            if (params.limitToOriginalSize && imageEl && imageEl.naturalWidth) {
+                const imageMaxRatio = imageEl.naturalWidth / imageEl.offsetWidth;
+                return Math.min(imageMaxRatio, maxRatio);
+            }
+            return maxRatio;
+        }
+        function getScaleOrigin() {
+            if (evCache.length < 2 || !gesture.imageEl)
+                return [null, null];
+            const box = gesture.imageEl.getBoundingClientRect();
+            return [
+                (evCache[0].pageX + (evCache[1].pageX - evCache[0].pageX) / 2 - box.x - window.scrollX) /
+                    currentScale,
+                (evCache[0].pageY + (evCache[1].pageY - evCache[0].pageY) / 2 - box.y - window.scrollY) /
+                    currentScale,
+            ];
+        }
+        function getSlideSelector() {
+            return swiper.isElement ? `swiper-slide` : `.${swiper.params.slideClass}`;
+        }
+        function eventWithinSlide(e) {
+            const slideSelector = getSlideSelector();
+            const target = e.target;
+            if (!target)
+                return false;
+            if (target.matches(slideSelector))
+                return true;
+            if (swiper.slides.filter((slideEl) => slideEl.contains(target)).length > 0)
+                return true;
+            return false;
+        }
+        function eventWithinZoomContainer(e) {
+            const selector = `.${getParams().containerClass}`;
+            const target = e.target;
+            if (!target)
+                return false;
+            if (target.matches(selector))
+                return true;
+            if ([...swiper.hostEl.querySelectorAll(selector)].filter((containerEl) => containerEl.contains(target)).length > 0)
+                return true;
+            return false;
+        }
+        // Events
+        function onGestureStart(e) {
+            if (e.pointerType === 'mouse') {
+                evCache.splice(0, evCache.length);
+            }
+            if (!eventWithinSlide(e))
+                return;
+            const params = getParams();
+            fakeGestureTouched = false;
+            fakeGestureMoved = false;
+            evCache.push(e);
+            if (evCache.length < 2) {
+                return;
+            }
+            fakeGestureTouched = true;
+            gesture.scaleStart = getDistanceBetweenTouches();
+            if (!gesture.slideEl) {
+                const target = e.target;
+                gesture.slideEl =
+                    target?.closest(`.${swiper.params.slideClass}, swiper-slide`) ??
+                        undefined;
+                if (!gesture.slideEl)
+                    gesture.slideEl = swiper.slides[swiper.activeIndex];
+                let imageEl = gesture.slideEl?.querySelector(`.${params.containerClass}`) ?? null;
+                if (imageEl) {
+                    imageEl =
+                        imageEl.querySelectorAll('picture, img, svg, canvas, .swiper-zoom-target')[0] ?? null;
+                }
+                gesture.imageEl = imageEl ?? undefined;
+                if (imageEl) {
+                    gesture.imageWrapEl =
+                        elementParents(imageEl, `.${params.containerClass}`)[0] ??
+                            undefined;
+                }
+                else {
+                    gesture.imageWrapEl = undefined;
+                }
+                if (!gesture.imageWrapEl) {
+                    gesture.imageEl = undefined;
+                    return;
+                }
+                gesture.maxRatio = getMaxRatio();
+            }
+            if (gesture.imageEl) {
+                const [originX, originY] = getScaleOrigin();
+                gesture.originX = originX ?? 0;
+                gesture.originY = originY ?? 0;
+                gesture.imageEl.style.transitionDuration = '0ms';
+            }
+            isScaling = true;
+        }
+        function onGestureChange(e) {
+            if (!eventWithinSlide(e))
+                return;
+            const params = getParams();
+            const zoom = swiper.zoom;
+            const pointerIndex = evCache.findIndex((cachedEv) => cachedEv.pointerId === e.pointerId);
+            if (pointerIndex >= 0)
+                evCache[pointerIndex] = e;
+            if (evCache.length < 2) {
+                return;
+            }
+            fakeGestureMoved = true;
+            gesture.scaleMove = getDistanceBetweenTouches();
+            if (!gesture.imageEl) {
+                return;
+            }
+            zoom.scale = (gesture.scaleMove / (gesture.scaleStart ?? 1)) * currentScale;
+            if (zoom.scale > gesture.maxRatio) {
+                zoom.scale = gesture.maxRatio - 1 + (zoom.scale - gesture.maxRatio + 1) ** 0.5;
+            }
+            if (zoom.scale < params.minRatio) {
+                zoom.scale = params.minRatio + 1 - (params.minRatio - zoom.scale + 1) ** 0.5;
+            }
+            gesture.imageEl.style.transform = `translate3d(0,0,0) scale(${zoom.scale})`;
+        }
+        function onGestureEnd(e) {
+            if (!eventWithinSlide(e))
+                return;
+            if (e.pointerType === 'mouse' && e.type === 'pointerout')
+                return;
+            const params = getParams();
+            const zoom = swiper.zoom;
+            const pointerIndex = evCache.findIndex((cachedEv) => cachedEv.pointerId === e.pointerId);
+            if (pointerIndex >= 0)
+                evCache.splice(pointerIndex, 1);
+            if (!fakeGestureTouched || !fakeGestureMoved) {
+                return;
+            }
+            fakeGestureTouched = false;
+            fakeGestureMoved = false;
+            if (!gesture.imageEl)
+                return;
+            zoom.scale = Math.max(Math.min(zoom.scale, gesture.maxRatio), params.minRatio);
+            gesture.imageEl.style.transitionDuration = `${swiper.params.speed}ms`;
+            gesture.imageEl.style.transform = `translate3d(0,0,0) scale(${zoom.scale})`;
+            currentScale = zoom.scale;
+            isScaling = false;
+            if (zoom.scale > 1 && gesture.slideEl) {
+                gesture.slideEl.classList.add(`${params.zoomedSlideClass}`);
+            }
+            else if (zoom.scale <= 1 && gesture.slideEl) {
+                gesture.slideEl.classList.remove(`${params.zoomedSlideClass}`);
+            }
+            if (zoom.scale === 1) {
+                gesture.originX = 0;
+                gesture.originY = 0;
+                gesture.slideEl = undefined;
+            }
+        }
+        let allowTouchMoveTimeout;
+        function allowTouchMove() {
+            swiper.touchEventsData.preventTouchMoveFromPointerMove = false;
+        }
+        function preventTouchMove() {
+            if (allowTouchMoveTimeout !== undefined)
+                clearTimeout(allowTouchMoveTimeout);
+            swiper.touchEventsData.preventTouchMoveFromPointerMove = true;
+            allowTouchMoveTimeout = setTimeout(() => {
+                if (swiper.destroyed)
+                    return;
+                allowTouchMove();
+            });
+        }
+        function onTouchStart(e) {
+            const device = swiper.device;
+            if (image.isTouched)
+                return;
+            // Record the position before the imageEl guard, it is unset until the first pinch or zoom
+            const event = evCache.length > 0 ? evCache[0] : e;
+            image.touchesStart.x = event.pageX;
+            image.touchesStart.y = event.pageY;
+            if (!gesture.imageEl)
+                return;
+            if (device.android && e.cancelable)
+                e.preventDefault();
+            image.isTouched = true;
+        }
+        function onTouchMove(e) {
+            const isMouseEvent = e.pointerType === 'mouse';
+            const isMousePan = isMouseEvent && getParams().panOnMouseMove;
+            if (!eventWithinSlide(e) || !eventWithinZoomContainer(e)) {
+                return;
+            }
+            const zoom = swiper.zoom;
+            if (!gesture.imageEl) {
+                return;
+            }
+            if (!image.isTouched || !gesture.slideEl) {
+                if (isMousePan)
+                    onMouseMove(e);
+                return;
+            }
+            if (isMousePan) {
+                onMouseMove(e);
+                return;
+            }
+            if (!image.isMoved) {
+                image.width = gesture.imageEl.offsetWidth || gesture.imageEl.clientWidth;
+                image.height = gesture.imageEl.offsetHeight || gesture.imageEl.clientHeight;
+                image.startX = getTranslate(gesture.imageWrapEl, 'x') || 0;
+                image.startY = getTranslate(gesture.imageWrapEl, 'y') || 0;
+                gesture.slideWidth = gesture.slideEl.offsetWidth;
+                gesture.slideHeight = gesture.slideEl.offsetHeight;
+                gesture.imageWrapEl.style.transitionDuration = '0ms';
+            }
+            // Define if we need image drag
+            const scaledWidth = image.width * zoom.scale;
+            const scaledHeight = image.height * zoom.scale;
+            image.minX = Math.min(gesture.slideWidth / 2 - scaledWidth / 2, 0);
+            image.maxX = -image.minX;
+            image.minY = Math.min(gesture.slideHeight / 2 - scaledHeight / 2, 0);
+            image.maxY = -image.minY;
+            image.touchesCurrent.x = evCache.length > 0 ? evCache[0].pageX : e.pageX;
+            image.touchesCurrent.y = evCache.length > 0 ? evCache[0].pageY : e.pageY;
+            const touchesDiff = Math.max(Math.abs(image.touchesCurrent.x - (image.touchesStart.x ?? 0)), Math.abs(image.touchesCurrent.y - (image.touchesStart.y ?? 0)));
+            if (touchesDiff > 5) {
+                swiper.allowClick = false;
+            }
+            const startX = image.startX ?? 0;
+            const startY = image.startY ?? 0;
+            if (!image.isMoved && !isScaling) {
+                if (swiper.isHorizontal() &&
+                    ((Math.floor(image.minX) === Math.floor(startX) &&
+                        image.touchesCurrent.x < (image.touchesStart.x ?? 0)) ||
+                        (Math.floor(image.maxX) === Math.floor(startX) &&
+                            image.touchesCurrent.x > (image.touchesStart.x ?? 0)))) {
+                    image.isTouched = false;
+                    allowTouchMove();
+                    return;
+                }
+                if (!swiper.isHorizontal() &&
+                    ((Math.floor(image.minY) === Math.floor(startY) &&
+                        image.touchesCurrent.y < (image.touchesStart.y ?? 0)) ||
+                        (Math.floor(image.maxY) === Math.floor(startY) &&
+                            image.touchesCurrent.y > (image.touchesStart.y ?? 0)))) {
+                    image.isTouched = false;
+                    allowTouchMove();
+                    return;
+                }
+            }
+            if (e.cancelable) {
+                e.preventDefault();
+            }
+            e.stopPropagation();
+            preventTouchMove();
+            image.isMoved = true;
+            const scaleRatio = (zoom.scale - currentScale) / (gesture.maxRatio - getParams().minRatio);
+            const { originX, originY } = gesture;
+            image.currentX =
+                image.touchesCurrent.x -
+                    (image.touchesStart.x ?? 0) +
+                    startX +
+                    scaleRatio * (image.width - originX * 2);
+            image.currentY =
+                image.touchesCurrent.y -
+                    (image.touchesStart.y ?? 0) +
+                    startY +
+                    scaleRatio * (image.height - originY * 2);
+            if (image.currentX < image.minX) {
+                image.currentX = image.minX + 1 - (image.minX - image.currentX + 1) ** 0.8;
+            }
+            if (image.currentX > image.maxX) {
+                image.currentX = image.maxX - 1 + (image.currentX - image.maxX + 1) ** 0.8;
+            }
+            if (image.currentY < image.minY) {
+                image.currentY = image.minY + 1 - (image.minY - image.currentY + 1) ** 0.8;
+            }
+            if (image.currentY > image.maxY) {
+                image.currentY = image.maxY - 1 + (image.currentY - image.maxY + 1) ** 0.8;
+            }
+            // Velocity
+            if (!velocity.prevPositionX)
+                velocity.prevPositionX = image.touchesCurrent.x;
+            if (!velocity.prevPositionY)
+                velocity.prevPositionY = image.touchesCurrent.y;
+            if (!velocity.prevTime)
+                velocity.prevTime = Date.now();
+            velocity.x =
+                (image.touchesCurrent.x - velocity.prevPositionX) / (Date.now() - velocity.prevTime) / 2;
+            velocity.y =
+                (image.touchesCurrent.y - velocity.prevPositionY) / (Date.now() - velocity.prevTime) / 2;
+            if (Math.abs(image.touchesCurrent.x - velocity.prevPositionX) < 2)
+                velocity.x = 0;
+            if (Math.abs(image.touchesCurrent.y - velocity.prevPositionY) < 2)
+                velocity.y = 0;
+            velocity.prevPositionX = image.touchesCurrent.x;
+            velocity.prevPositionY = image.touchesCurrent.y;
+            velocity.prevTime = Date.now();
+            gesture.imageWrapEl.style.transform = `translate3d(${image.currentX}px, ${image.currentY}px,0)`;
+        }
+        function onTouchEnd() {
+            const zoom = swiper.zoom;
+            evCache.length = 0;
+            if (!gesture.imageEl)
+                return;
+            if (!image.isTouched || !image.isMoved) {
+                image.isTouched = false;
+                image.isMoved = false;
+                return;
+            }
+            image.isTouched = false;
+            image.isMoved = false;
+            let momentumDurationX = 300;
+            let momentumDurationY = 300;
+            const velocityX = velocity.x ?? 0;
+            const velocityY = velocity.y ?? 0;
+            const momentumDistanceX = velocityX * momentumDurationX;
+            const newPositionX = image.currentX + momentumDistanceX;
+            const momentumDistanceY = velocityY * momentumDurationY;
+            const newPositionY = image.currentY + momentumDistanceY;
+            // Fix duration
+            if (velocityX !== 0)
+                momentumDurationX = Math.abs((newPositionX - image.currentX) / velocityX);
+            if (velocityY !== 0)
+                momentumDurationY = Math.abs((newPositionY - image.currentY) / velocityY);
+            const momentumDuration = Math.max(momentumDurationX, momentumDurationY);
+            image.currentX = newPositionX;
+            image.currentY = newPositionY;
+            // Define if we need image drag
+            const scaledWidth = image.width * zoom.scale;
+            const scaledHeight = image.height * zoom.scale;
+            image.minX = Math.min(gesture.slideWidth / 2 - scaledWidth / 2, 0);
+            image.maxX = -image.minX;
+            image.minY = Math.min(gesture.slideHeight / 2 - scaledHeight / 2, 0);
+            image.maxY = -image.minY;
+            image.currentX = Math.max(Math.min(image.currentX, image.maxX), image.minX);
+            image.currentY = Math.max(Math.min(image.currentY, image.maxY), image.minY);
+            gesture.imageWrapEl.style.transitionDuration = `${momentumDuration}ms`;
+            gesture.imageWrapEl.style.transform = `translate3d(${image.currentX}px, ${image.currentY}px,0)`;
+        }
+        function onTransitionEnd() {
+            const zoom = swiper.zoom;
+            if (gesture.slideEl && swiper.activeIndex !== swiper.slides.indexOf(gesture.slideEl)) {
+                if (gesture.imageEl) {
+                    gesture.imageEl.style.transform = 'translate3d(0,0,0) scale(1)';
+                }
+                if (gesture.imageWrapEl) {
+                    gesture.imageWrapEl.style.transform = 'translate3d(0,0,0)';
+                }
+                gesture.slideEl.classList.remove(`${getParams().zoomedSlideClass}`);
+                zoom.scale = 1;
+                currentScale = 1;
+                gesture.slideEl = undefined;
+                gesture.imageEl = undefined;
+                gesture.imageWrapEl = undefined;
+                gesture.originX = 0;
+                gesture.originY = 0;
+            }
+        }
+        function onMouseMove(e) {
+            // Only pan if zoomed in and mouse panning is enabled
+            if (currentScale <= 1 || !gesture.imageWrapEl)
+                return;
+            if (!eventWithinSlide(e) || !eventWithinZoomContainer(e))
+                return;
+            const currentTransform = window.getComputedStyle(gesture.imageWrapEl).transform;
+            const matrix = new window.DOMMatrix(currentTransform);
+            if (!isPanningWithMouse) {
+                isPanningWithMouse = true;
+                mousePanStart.x = e.clientX;
+                mousePanStart.y = e.clientY;
+                image.startX = matrix.e;
+                image.startY = matrix.f;
+                image.width = gesture.imageEl.offsetWidth || gesture.imageEl.clientWidth;
+                image.height = gesture.imageEl.offsetHeight || gesture.imageEl.clientHeight;
+                gesture.slideWidth = gesture.slideEl.offsetWidth;
+                gesture.slideHeight = gesture.slideEl.offsetHeight;
+                return;
+            }
+            const deltaX = (e.clientX - mousePanStart.x) * mousePanSensitivity;
+            const deltaY = (e.clientY - mousePanStart.y) * mousePanSensitivity;
+            const scaledWidth = image.width * currentScale;
+            const scaledHeight = image.height * currentScale;
+            const slideWidth = gesture.slideWidth;
+            const slideHeight = gesture.slideHeight;
+            const minX = Math.min(slideWidth / 2 - scaledWidth / 2, 0);
+            const maxX = -minX;
+            const minY = Math.min(slideHeight / 2 - scaledHeight / 2, 0);
+            const maxY = -minY;
+            const newX = Math.max(Math.min(image.startX + deltaX, maxX), minX);
+            const newY = Math.max(Math.min(image.startY + deltaY, maxY), minY);
+            gesture.imageWrapEl.style.transitionDuration = '0ms';
+            gesture.imageWrapEl.style.transform = `translate3d(${newX}px, ${newY}px, 0)`;
+            mousePanStart.x = e.clientX;
+            mousePanStart.y = e.clientY;
+            image.startX = newX;
+            image.startY = newY;
+            image.currentX = newX;
+            image.currentY = newY;
+        }
+        function zoomIn(e) {
+            const zoom = swiper.zoom;
+            const params = getParams();
+            if (!gesture.slideEl) {
+                if (e && typeof e !== 'number' && 'target' in e && e.target) {
+                    gesture.slideEl =
+                        e.target.closest(`.${swiper.params.slideClass}, swiper-slide`) ?? undefined;
+                }
+                if (!gesture.slideEl) {
+                    const virtual = swiper.params.virtual;
+                    if (virtual && virtual.enabled && swiper.virtual) {
+                        gesture.slideEl =
+                            elementChildren(swiper.slidesEl, `.${swiper.params.slideActiveClass}`)[0] ?? undefined;
+                    }
+                    else {
+                        gesture.slideEl = swiper.slides[swiper.activeIndex];
+                    }
+                }
+                let imageEl = gesture.slideEl?.querySelector(`.${params.containerClass}`) ?? null;
+                if (imageEl) {
+                    imageEl =
+                        imageEl.querySelectorAll('picture, img, svg, canvas, .swiper-zoom-target')[0] ?? null;
+                }
+                gesture.imageEl = imageEl ?? undefined;
+                if (imageEl) {
+                    gesture.imageWrapEl =
+                        elementParents(imageEl, `.${params.containerClass}`)[0] ??
+                            undefined;
+                }
+                else {
+                    gesture.imageWrapEl = undefined;
+                }
+            }
+            if (!gesture.imageEl || !gesture.imageWrapEl || !gesture.slideEl)
+                return;
+            gesture.maxRatio = getMaxRatio();
+            if (swiper.params.cssMode) {
+                swiper.wrapperEl.style.overflow = 'hidden';
+                swiper.wrapperEl.style.touchAction = 'none';
+            }
+            gesture.slideEl.classList.add(`${params.zoomedSlideClass}`);
+            let touchX;
+            let touchY;
+            let offsetX;
+            let offsetY;
+            let diffX;
+            let diffY;
+            let translateX;
+            let translateY;
+            let imageWidth;
+            let imageHeight;
+            let scaledWidth;
+            let scaledHeight;
+            let translateMinX;
+            let translateMinY;
+            let translateMaxX;
+            let translateMaxY;
+            let slideWidth;
+            let slideHeight;
+            const eventIsPointer = e && typeof e !== 'number';
+            if (typeof image.touchesStart.x === 'undefined' && eventIsPointer) {
+                touchX = e.pageX;
+                touchY = e.pageY;
+            }
+            else {
+                touchX = image.touchesStart.x;
+                touchY = image.touchesStart.y;
+            }
+            const prevScale = currentScale;
+            const forceZoomRatio = typeof e === 'number' ? e : null;
+            if (currentScale === 1 && forceZoomRatio) {
+                touchX = undefined;
+                touchY = undefined;
+                image.touchesStart.x = undefined;
+                image.touchesStart.y = undefined;
+            }
+            const maxRatio = getMaxRatio();
+            zoom.scale = forceZoomRatio || maxRatio;
+            currentScale = forceZoomRatio || maxRatio;
+            if (e && !(currentScale === 1 && forceZoomRatio)) {
+                slideWidth = gesture.slideEl.offsetWidth;
+                slideHeight = gesture.slideEl.offsetHeight;
+                offsetX = elementOffset(gesture.slideEl).left + window.scrollX;
+                offsetY = elementOffset(gesture.slideEl).top + window.scrollY;
+                diffX = offsetX + slideWidth / 2 - (touchX ?? 0);
+                diffY = offsetY + slideHeight / 2 - (touchY ?? 0);
+                imageWidth = gesture.imageEl.offsetWidth || gesture.imageEl.clientWidth;
+                imageHeight = gesture.imageEl.offsetHeight || gesture.imageEl.clientHeight;
+                scaledWidth = imageWidth * zoom.scale;
+                scaledHeight = imageHeight * zoom.scale;
+                translateMinX = Math.min(slideWidth / 2 - scaledWidth / 2, 0);
+                translateMinY = Math.min(slideHeight / 2 - scaledHeight / 2, 0);
+                translateMaxX = -translateMinX;
+                translateMaxY = -translateMinY;
+                if (prevScale > 0 &&
+                    forceZoomRatio &&
+                    typeof image.currentX === 'number' &&
+                    typeof image.currentY === 'number') {
+                    translateX = (image.currentX * zoom.scale) / prevScale;
+                    translateY = (image.currentY * zoom.scale) / prevScale;
+                }
+                else {
+                    translateX = diffX * zoom.scale;
+                    translateY = diffY * zoom.scale;
+                }
+                if (translateX < translateMinX) {
+                    translateX = translateMinX;
+                }
+                if (translateX > translateMaxX) {
+                    translateX = translateMaxX;
+                }
+                if (translateY < translateMinY) {
+                    translateY = translateMinY;
+                }
+                if (translateY > translateMaxY) {
+                    translateY = translateMaxY;
+                }
+            }
+            else {
+                translateX = 0;
+                translateY = 0;
+            }
+            if (forceZoomRatio && zoom.scale === 1) {
+                gesture.originX = 0;
+                gesture.originY = 0;
+            }
+            image.currentX = translateX;
+            image.currentY = translateY;
+            gesture.imageWrapEl.style.transitionDuration = '300ms';
+            gesture.imageWrapEl.style.transform = `translate3d(${translateX}px, ${translateY}px,0)`;
+            gesture.imageEl.style.transitionDuration = '300ms';
+            gesture.imageEl.style.transform = `translate3d(0,0,0) scale(${zoom.scale})`;
+        }
+        function zoomOut() {
+            const zoom = swiper.zoom;
+            const params = getParams();
+            if (!gesture.slideEl) {
+                const virtual = swiper.params.virtual;
+                if (virtual && virtual.enabled && swiper.virtual) {
+                    gesture.slideEl =
+                        elementChildren(swiper.slidesEl, `.${swiper.params.slideActiveClass}`)[0] ?? undefined;
+                }
+                else {
+                    gesture.slideEl = swiper.slides[swiper.activeIndex];
+                }
+                let imageEl = gesture.slideEl?.querySelector(`.${params.containerClass}`) ?? null;
+                if (imageEl) {
+                    imageEl =
+                        imageEl.querySelectorAll('picture, img, svg, canvas, .swiper-zoom-target')[0] ?? null;
+                }
+                gesture.imageEl = imageEl ?? undefined;
+                if (imageEl) {
+                    gesture.imageWrapEl =
+                        elementParents(imageEl, `.${params.containerClass}`)[0] ??
+                            undefined;
+                }
+                else {
+                    gesture.imageWrapEl = undefined;
+                }
+            }
+            if (!gesture.imageEl || !gesture.imageWrapEl || !gesture.slideEl)
+                return;
+            gesture.maxRatio = getMaxRatio();
+            if (swiper.params.cssMode) {
+                swiper.wrapperEl.style.overflow = '';
+                swiper.wrapperEl.style.touchAction = '';
+            }
+            zoom.scale = 1;
+            currentScale = 1;
+            image.currentX = undefined;
+            image.currentY = undefined;
+            image.touchesStart.x = undefined;
+            image.touchesStart.y = undefined;
+            gesture.imageWrapEl.style.transitionDuration = '300ms';
+            gesture.imageWrapEl.style.transform = 'translate3d(0,0,0)';
+            gesture.imageEl.style.transitionDuration = '300ms';
+            gesture.imageEl.style.transform = 'translate3d(0,0,0) scale(1)';
+            gesture.slideEl.classList.remove(`${params.zoomedSlideClass}`);
+            gesture.slideEl = undefined;
+            gesture.originX = 0;
+            gesture.originY = 0;
+            if (params.panOnMouseMove) {
+                mousePanStart = { x: 0, y: 0 };
+                if (isPanningWithMouse) {
+                    isPanningWithMouse = false;
+                    image.startX = 0;
+                    image.startY = 0;
+                }
+            }
+        }
+        // Toggle Zoom
+        function zoomToggle(e) {
+            const zoom = swiper.zoom;
+            if (zoom.scale && zoom.scale !== 1) {
+                // Zoom Out
+                zoomOut();
+            }
+            else {
+                // Zoom In
+                zoomIn(e);
+            }
+        }
+        function getListeners() {
+            const passiveListener = swiper.params.passiveListeners
+                ? { passive: true, capture: false }
+                : false;
+            const activeListenerWithCapture = swiper.params.passiveListeners
+                ? { passive: false, capture: true }
+                : true;
+            return { passiveListener, activeListenerWithCapture };
+        }
+        // Attach/Detach Events
+        function enable() {
+            const zoom = swiper.zoom;
+            if (zoom.enabled)
+                return;
+            zoom.enabled = true;
+            const { passiveListener, activeListenerWithCapture } = getListeners();
+            // Scale image
+            swiper.wrapperEl.addEventListener('pointerdown', onGestureStart, passiveListener);
+            swiper.wrapperEl.addEventListener('pointermove', onGestureChange, activeListenerWithCapture);
+            ['pointerup', 'pointercancel', 'pointerout'].forEach((eventName) => {
+                swiper.wrapperEl.addEventListener(eventName, onGestureEnd, passiveListener);
+            });
+            // Move image
+            swiper.wrapperEl.addEventListener('pointermove', onTouchMove, activeListenerWithCapture);
+        }
+        function disable() {
+            const zoom = swiper.zoom;
+            if (!zoom.enabled)
+                return;
+            zoom.enabled = false;
+            const { passiveListener, activeListenerWithCapture } = getListeners();
+            // Scale image
+            swiper.wrapperEl.removeEventListener('pointerdown', onGestureStart, passiveListener);
+            swiper.wrapperEl.removeEventListener('pointermove', onGestureChange, activeListenerWithCapture);
+            ['pointerup', 'pointercancel', 'pointerout'].forEach((eventName) => {
+                swiper.wrapperEl.removeEventListener(eventName, onGestureEnd, passiveListener);
+            });
+            // Move image
+            swiper.wrapperEl.removeEventListener('pointermove', onTouchMove, activeListenerWithCapture);
+        }
+        on('init', () => {
+            if (getParams().enabled) {
+                enable();
+            }
+        });
+        on('destroy', () => {
+            disable();
+        });
+        on('touchStart', (_s, e) => {
+            if (!swiper.zoom.enabled)
+                return;
+            onTouchStart(e);
+        });
+        on('touchEnd', () => {
+            if (!swiper.zoom.enabled)
+                return;
+            onTouchEnd();
+        });
+        on('doubleTap', (_s, e) => {
+            if (!swiper.animating && getParams().enabled && swiper.zoom.enabled && getParams().toggle) {
+                zoomToggle(e);
+            }
+        });
+        on('transitionEnd', () => {
+            if (swiper.zoom.enabled && getParams().enabled) {
+                onTransitionEnd();
+            }
+        });
+        on('slideChange', () => {
+            if (swiper.zoom.enabled && getParams().enabled && swiper.params.cssMode) {
+                onTransitionEnd();
+            }
+        });
+        Object.assign(swiper.zoom, {
+            enable,
+            disable,
+            in: zoomIn,
+            out: zoomOut,
+            toggle: zoomToggle,
+        });
+    };
+
+    class LinearSpline {
+        x;
+        y;
+        lastIndex;
+        binarySearch;
+        constructor(x, y) {
+            let maxIndex;
+            let minIndex;
+            let guess;
+            this.binarySearch = (array, val) => {
+                minIndex = -1;
+                maxIndex = array.length;
+                while (maxIndex - minIndex > 1) {
+                    guess = (maxIndex + minIndex) >> 1;
+                    if (array[guess] <= val) {
+                        minIndex = guess;
+                    }
+                    else {
+                        maxIndex = guess;
+                    }
+                }
+                return maxIndex;
+            };
+            this.x = x;
+            this.y = y;
+            this.lastIndex = x.length - 1;
+        }
+        interpolate(x2) {
+            if (!x2)
+                return 0;
+            const i3 = this.binarySearch(this.x, x2);
+            const i1 = i3 - 1;
+            // Given an x value (x2), return the expected y2 value:
+            // (x1,y1) is the known point before given value,
+            // (x3,y3) is the known point after given value.
+            // y2 := ((x2−x1) × (y3−y1)) ÷ (x3−x1) + y1
+            return (((x2 - this.x[i1]) * (this.y[i3] - this.y[i1])) / (this.x[i3] - this.x[i1]) + this.y[i1]);
+        }
+    }
+    const Controller = ({ swiper, extendParams, on }) => {
+        extendParams({
+            controller: {
+                control: undefined,
+                inverse: false,
+                by: 'slide', // or 'container'
+            },
+        });
+        swiper.controller = {
+            control: undefined,
+        };
+        function getParams() {
+            return swiper.params.controller;
+        }
+        function getInterpolateFunction(c) {
+            swiper.controller.spline = swiper.params.loop
+                ? new LinearSpline(swiper.slidesGrid, c.slidesGrid)
+                : new LinearSpline(swiper.snapGrid, c.snapGrid);
+        }
+        function setTranslate(_t, byController) {
+            const controlled = swiper.controller.control;
+            let multiplier;
+            let controlledTranslate;
+            const SwiperCtor = swiper.constructor;
+            function setControlledTranslate(c) {
+                if (c.destroyed)
+                    return;
+                // this will create an Interpolate function based on the snapGrids
+                // x is the Grid of the scrolled scroller and y will be the controlled scroller
+                // it makes sense to create this only once and recall it for the interpolation
+                // the function does a lot of value caching for performance
+                const translate = swiper.rtlTranslate ? -swiper.translate : swiper.translate;
+                const controllerParams = getParams();
+                if (controllerParams.by === 'slide') {
+                    getInterpolateFunction(c);
+                    // i am not sure why the values have to be multiplicated this way, tried to invert the snapGrid
+                    // but it did not work out
+                    controlledTranslate = -swiper.controller.spline.interpolate(-translate);
+                }
+                else {
+                    controlledTranslate = 0;
+                }
+                if (!controlledTranslate || controllerParams.by === 'container') {
+                    multiplier =
+                        (c.maxTranslate() - c.minTranslate()) / (swiper.maxTranslate() - swiper.minTranslate());
+                    if (Number.isNaN(multiplier) || !Number.isFinite(multiplier)) {
+                        multiplier = 1;
+                    }
+                    controlledTranslate = (translate - swiper.minTranslate()) * multiplier + c.minTranslate();
+                }
+                if (controllerParams.inverse) {
+                    controlledTranslate = c.maxTranslate() - controlledTranslate;
+                }
+                c.updateProgress(controlledTranslate);
+                c.setTranslate(controlledTranslate, swiper);
+                c.updateActiveIndex();
+                c.updateSlidesClasses();
+            }
+            if (Array.isArray(controlled)) {
+                for (let i = 0; i < controlled.length; i += 1) {
+                    const target = controlled[i];
+                    if (target && target !== byController && target instanceof SwiperCtor) {
+                        setControlledTranslate(target);
+                    }
+                }
+            }
+            else if (controlled instanceof SwiperCtor && byController !== controlled) {
+                setControlledTranslate(controlled);
+            }
+        }
+        function setTransition(duration, byController) {
+            const SwiperCtor = swiper.constructor;
+            const controlled = swiper.controller.control;
+            function setControlledTransition(c) {
+                if (c.destroyed)
+                    return;
+                c.setTransition(duration, swiper);
+                if (duration !== 0) {
+                    c.transitionStart();
+                    if (c.params.autoHeight) {
+                        nextTick(() => {
+                            c.updateAutoHeight();
+                        });
+                    }
+                    elementTransitionEnd(c.wrapperEl, () => {
+                        if (!controlled)
+                            return;
+                        c.transitionEnd();
+                    });
+                }
+            }
+            if (Array.isArray(controlled)) {
+                for (let i = 0; i < controlled.length; i += 1) {
+                    const target = controlled[i];
+                    if (target && target !== byController && target instanceof SwiperCtor) {
+                        setControlledTransition(target);
+                    }
+                }
+            }
+            else if (controlled instanceof SwiperCtor && byController !== controlled) {
+                setControlledTransition(controlled);
+            }
+        }
+        function removeSpline() {
+            if (!swiper.controller.control)
+                return;
+            if (swiper.controller.spline) {
+                swiper.controller.spline = undefined;
+                delete swiper.controller.spline;
+            }
+        }
+        on('beforeInit', () => {
+            const controllerParam = getParams().control;
+            if (typeof window !== 'undefined' &&
+                (typeof controllerParam === 'string' || isHTMLElement(controllerParam))) {
+                const controlElements = typeof controllerParam === 'string'
+                    ? [...document.querySelectorAll(controllerParam)]
+                    : [controllerParam];
+                controlElements.forEach((controlElement) => {
+                    if (!swiper.controller.control)
+                        swiper.controller.control = [];
+                    const list = swiper.controller.control;
+                    if (controlElement && controlElement.swiper) {
+                        list.push(controlElement.swiper);
+                    }
+                    else if (controlElement) {
+                        const eventName = `${swiper.params.eventsPrefix}init`;
+                        const onControllerSwiper = (e) => {
+                            const detail = e.detail;
+                            if (detail && detail[0])
+                                list.push(detail[0]);
+                            swiper.update();
+                            controlElement.removeEventListener(eventName, onControllerSwiper);
+                        };
+                        controlElement.addEventListener(eventName, onControllerSwiper);
+                    }
+                });
+                return;
+            }
+            // After this point control is either Swiper or Swiper[] (or null/undefined),
+            // never the string/HTMLElement forms that the public option accepts.
+            swiper.controller.control = controllerParam;
+        });
+        on('update', () => {
+            removeSpline();
+        });
+        on('resize', () => {
+            removeSpline();
+        });
+        on('observerUpdate', () => {
+            removeSpline();
+        });
+        // Event payloads come typed against the legacy public Swiper class
+        // (src/types/swiper-class.d.ts) until Phase 5 deletes src/types/; cast the
+        // forwarded byController back to the core Swiper so it lines up with the
+        // controller-internal signatures.
+        on('setTranslate', (_s, translate, byController) => {
+            if (!swiper.controller.control)
+                return;
+            if (!Array.isArray(swiper.controller.control) && swiper.controller.control.destroyed)
+                return;
+            swiper.controller.setTranslate(translate, byController);
+        });
+        on('setTransition', (_s, duration, byController) => {
+            if (!swiper.controller.control)
+                return;
+            if (!Array.isArray(swiper.controller.control) && swiper.controller.control.destroyed)
+                return;
+            swiper.controller.setTransition(duration, byController);
+        });
+        Object.assign(swiper.controller, {
+            setTranslate,
+            setTransition,
+        });
+    };
+
+    const isVirtualEnabled$1 = (swiper) => !!swiper.virtual && !!swiper.params.virtual?.enabled;
+    const A11y = ({ swiper, extendParams, on }) => {
+        extendParams({
+            a11y: {
+                enabled: true,
+                notificationClass: 'swiper-notification',
+                prevSlideMessage: 'Previous slide',
+                nextSlideMessage: 'Next slide',
+                firstSlideMessage: 'This is the first slide',
+                lastSlideMessage: 'This is the last slide',
+                paginationBulletMessage: 'Go to slide {{index}}',
+                slideLabelMessage: '{{index}} / {{slidesLength}}',
+                containerMessage: null,
+                containerRoleDescriptionMessage: null,
+                containerRole: null,
+                itemRoleDescriptionMessage: null,
+                slideRole: 'group',
+                id: null,
+                scrollOnFocus: true,
+                wrapperLiveRegion: true,
+            },
+        });
+        swiper.a11y = {
+            clicked: false,
+        };
+        let liveRegion = null;
+        let preventFocusHandler = false;
+        let focusTargetSlideEl;
+        let visibilityChangedTimestamp = new Date().getTime();
+        function getParams() {
+            return swiper.params.a11y;
+        }
+        function notify(message) {
+            const notification = liveRegion;
+            if (!notification || !message)
+                return;
+            setInnerHTML(notification, message);
+        }
+        function getRandomNumber(size = 16) {
+            const randomChar = () => Math.round(16 * Math.random()).toString(16);
+            return 'x'.repeat(size).replace(/x/g, randomChar);
+        }
+        function makeElFocusable(el) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('tabIndex', '0');
+            });
+        }
+        function makeElNotFocusable(el) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('tabIndex', '-1');
+            });
+        }
+        function addElRole(el, role) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('role', role);
+            });
+        }
+        function addElRoleDescription(el, description) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('aria-roledescription', description);
+            });
+        }
+        function addElLabel(el, label) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('aria-label', label);
+            });
+        }
+        function addElId(el, id) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('id', id);
+            });
+        }
+        function addElLive(el, live) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('aria-live', live);
+            });
+        }
+        function disableEl(el) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.setAttribute('aria-disabled', 'true');
+            });
+        }
+        function enableEl(el) {
+            const els = makeElementsArray(el);
+            els.forEach((subEl) => {
+                subEl.removeAttribute('aria-disabled');
+            });
+        }
+        function onEnterOrSpaceKey(e) {
+            if (e.keyCode !== 13 && e.keyCode !== 32)
+                return;
+            const params = getParams();
+            const paginationParams = swiper.params.pagination;
+            const targetEl = e.target;
+            if (swiper.pagination &&
+                swiper.pagination.el &&
+                (targetEl === swiper.pagination.el || swiper.pagination.el.contains(targetEl))) {
+                if (!targetEl.matches(classesToSelector(paginationParams?.bulletClass)))
+                    return;
+            }
+            if (swiper.navigation && swiper.navigation.prevEl && swiper.navigation.nextEl) {
+                const prevEls = makeElementsArray(swiper.navigation.prevEl);
+                const nextEls = makeElementsArray(swiper.navigation.nextEl);
+                if (nextEls.includes(targetEl)) {
+                    if (!(swiper.isEnd && !swiper.params.loop)) {
+                        swiper.slideNext();
+                    }
+                    if (swiper.isEnd) {
+                        notify(params.lastSlideMessage);
+                    }
+                    else {
+                        notify(params.nextSlideMessage);
+                    }
+                }
+                if (prevEls.includes(targetEl)) {
+                    if (!(swiper.isBeginning && !swiper.params.loop)) {
+                        swiper.slidePrev();
+                    }
+                    if (swiper.isBeginning) {
+                        notify(params.firstSlideMessage);
+                    }
+                    else {
+                        notify(params.prevSlideMessage);
+                    }
+                }
+            }
+            if (swiper.pagination && targetEl.matches(classesToSelector(paginationParams?.bulletClass))) {
+                targetEl.click();
+            }
+        }
+        function updateNavigation() {
+            if (swiper.params.loop || swiper.params.rewind || !swiper.navigation)
+                return;
+            const { nextEl, prevEl } = swiper.navigation;
+            if (prevEl) {
+                if (swiper.isBeginning) {
+                    disableEl(prevEl);
+                    makeElNotFocusable(prevEl);
+                }
+                else {
+                    enableEl(prevEl);
+                    makeElFocusable(prevEl);
+                }
+            }
+            if (nextEl) {
+                if (swiper.isEnd) {
+                    disableEl(nextEl);
+                    makeElNotFocusable(nextEl);
+                }
+                else {
+                    enableEl(nextEl);
+                    makeElFocusable(nextEl);
+                }
+            }
+        }
+        function hasPagination() {
+            return !!(swiper.pagination && swiper.pagination.bullets && swiper.pagination.bullets.length);
+        }
+        function hasClickablePagination() {
+            const paginationParams = swiper.params.pagination;
+            return hasPagination() && !!paginationParams?.clickable;
+        }
+        function updatePagination() {
+            const params = getParams();
+            if (!hasPagination())
+                return;
+            const paginationParams = swiper.params.pagination;
+            swiper.pagination.bullets.forEach((bulletEl) => {
+                if (paginationParams.clickable) {
+                    makeElFocusable(bulletEl);
+                    if (!paginationParams.renderBullet) {
+                        addElRole(bulletEl, 'button');
+                        addElLabel(bulletEl, params.paginationBulletMessage.replace(/\{\{index\}\}/, String((elementIndex(bulletEl) ?? 0) + 1)));
+                    }
+                }
+                if (bulletEl.matches(classesToSelector(paginationParams.bulletActiveClass))) {
+                    bulletEl.setAttribute('aria-current', 'true');
+                }
+                else {
+                    bulletEl.removeAttribute('aria-current');
+                }
+            });
+        }
+        const initNavEl = (el, _wrapperId, message) => {
+            makeElFocusable(el);
+            if (el.tagName !== 'BUTTON') {
+                addElRole(el, 'button');
+                el.addEventListener('keydown', onEnterOrSpaceKey);
+            }
+            addElLabel(el, message);
+        };
+        const handlePointerDown = (e) => {
+            if (focusTargetSlideEl &&
+                focusTargetSlideEl !== e.target &&
+                !focusTargetSlideEl.contains(e.target)) {
+                preventFocusHandler = true;
+            }
+            swiper.a11y.clicked = true;
+        };
+        const handlePointerUp = () => {
+            preventFocusHandler = false;
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    if (!swiper.destroyed) {
+                        swiper.a11y.clicked = false;
+                    }
+                });
+            });
+        };
+        const onVisibilityChange = (_e) => {
+            visibilityChangedTimestamp = new Date().getTime();
+        };
+        // Loop keyboard trap (#8181): on Tab out of the last/first real slide, make other slides `inert` for the keypress so focus leaves the wrapper
+        let inertSlides = [];
+        const releaseInertSlides = () => {
+            inertSlides.forEach((slideEl) => slideEl.removeAttribute('inert'));
+            inertSlides = [];
+        };
+        const handleTabKey = (e) => {
+            if (e.key !== 'Tab' || !swiper.params.loop || swiper.destroyed)
+                return;
+            const target = e.target;
+            const slideEl = target?.closest?.(`.${swiper.params.slideClass}, swiper-slide`);
+            if (!slideEl || !swiper.slides.includes(slideEl))
+                return;
+            const realIndex = parseInt(slideEl.getAttribute('data-swiper-slide-index') || '', 10);
+            if (Number.isNaN(realIndex))
+                return;
+            const slidesLength = isVirtualEnabled$1(swiper)
+                ? swiper.virtual.slides.length
+                : swiper.slides.length;
+            const isEdge = e.shiftKey ? realIndex === 0 : realIndex === slidesLength - 1;
+            if (!isEdge)
+                return;
+            releaseInertSlides();
+            swiper.slides.forEach((el) => {
+                if (el === slideEl || el.hasAttribute('inert'))
+                    return;
+                el.setAttribute('inert', '');
+                inertSlides.push(el);
+            });
+            setTimeout(releaseInertSlides, 0);
+        };
+        const handleFocus = (e) => {
+            const params = getParams();
+            if (swiper.a11y.clicked || !params.scrollOnFocus)
+                return;
+            if (new Date().getTime() - visibilityChangedTimestamp < 100)
+                return;
+            const target = e.target;
+            const slideEl = target.closest(`.${swiper.params.slideClass}, swiper-slide`);
+            if (!slideEl || !swiper.slides.includes(slideEl))
+                return;
+            focusTargetSlideEl = slideEl;
+            const isVirtual = isVirtualEnabled$1(swiper);
+            const isActive = (isVirtual
+                ? parseInt(slideEl.getAttribute('data-swiper-slide-index') || '0', 10)
+                : swiper.slides.indexOf(slideEl)) === swiper.activeIndex;
+            const isVisible = swiper.params.watchSlidesProgress &&
+                swiper.visibleSlides &&
+                swiper.visibleSlides.includes(slideEl);
+            if (isActive || isVisible)
+                return;
+            const sourceCapabilities = e.sourceCapabilities;
+            if (sourceCapabilities && sourceCapabilities.firesTouchEvents)
+                return;
+            if (swiper.isHorizontal()) {
+                swiper.el.scrollLeft = 0;
+            }
+            else {
+                swiper.el.scrollTop = 0;
+            }
+            requestAnimationFrame(() => {
+                if (preventFocusHandler)
+                    return;
+                if (swiper.params.loop) {
+                    swiper.slideToLoop(swiper.getSlideIndexWhenGrid(parseInt(slideEl.getAttribute('data-swiper-slide-index') || '0', 10)), 0);
+                }
+                else if (isVirtual) {
+                    swiper.slideTo(swiper.getSlideIndexWhenGrid(parseInt(slideEl.getAttribute('data-swiper-slide-index') || '0', 10)), 0);
+                }
+                else {
+                    swiper.slideTo(swiper.getSlideIndexWhenGrid(swiper.slides.indexOf(slideEl)), 0);
+                }
+                preventFocusHandler = false;
+            });
+        };
+        const initSlides = () => {
+            const params = getParams();
+            if (params.itemRoleDescriptionMessage) {
+                addElRoleDescription(swiper.slides, params.itemRoleDescriptionMessage);
+            }
+            if (params.slideRole) {
+                addElRole(swiper.slides, params.slideRole);
+            }
+            const slidesLength = swiper.slides.length;
+            const slideLabelMessage = params.slideLabelMessage;
+            if (slideLabelMessage) {
+                swiper.slides.forEach((slideEl, index) => {
+                    const slideIndex = swiper.params.loop
+                        ? parseInt(slideEl.getAttribute('data-swiper-slide-index') || '0', 10)
+                        : index;
+                    const ariaLabelMessage = slideLabelMessage
+                        .replace(/\{\{index\}\}/, String(slideIndex + 1))
+                        .replace(/\{\{slidesLength\}\}/, String(slidesLength));
+                    addElLabel(slideEl, ariaLabelMessage);
+                });
+            }
+        };
+        const init = () => {
+            const params = getParams();
+            if (liveRegion)
+                swiper.el.append(liveRegion);
+            // Container
+            const containerEl = swiper.el;
+            if (params.containerRoleDescriptionMessage) {
+                addElRoleDescription(containerEl, params.containerRoleDescriptionMessage);
+            }
+            if (params.containerMessage) {
+                addElLabel(containerEl, params.containerMessage);
+            }
+            if (params.containerRole) {
+                addElRole(containerEl, params.containerRole);
+            }
+            // Wrapper
+            const wrapperEl = swiper.wrapperEl;
+            const wrapperId = String(params.id || wrapperEl.getAttribute('id') || `swiper-wrapper-${getRandomNumber(16)}`);
+            addElId(wrapperEl, wrapperId);
+            if (params.wrapperLiveRegion) {
+                const autoplayParams = swiper.params.autoplay;
+                const live = swiper.params.autoplay && autoplayParams?.enabled ? 'off' : 'polite';
+                addElLive(wrapperEl, live);
+            }
+            // Slide
+            initSlides();
+            // Navigation
+            const nav = swiper.navigation
+                ? swiper.navigation
+                : { nextEl: undefined, prevEl: undefined };
+            const nextEls = makeElementsArray(nav.nextEl);
+            const prevEls = makeElementsArray(nav.prevEl);
+            if (nextEls) {
+                nextEls.forEach((el) => initNavEl(el, wrapperId, params.nextSlideMessage));
+            }
+            if (prevEls) {
+                prevEls.forEach((el) => initNavEl(el, wrapperId, params.prevSlideMessage));
+            }
+            // Pagination
+            if (hasClickablePagination()) {
+                const paginationEl = makeElementsArray(swiper.pagination.el);
+                paginationEl.forEach((el) => {
+                    el.addEventListener('keydown', onEnterOrSpaceKey);
+                });
+            }
+            // Tab focus
+            document.addEventListener('visibilitychange', onVisibilityChange);
+            swiper.el.addEventListener('focus', handleFocus, true);
+            swiper.el.addEventListener('keydown', handleTabKey, true);
+            swiper.el.addEventListener('pointerdown', handlePointerDown, true);
+            swiper.el.addEventListener('pointerup', handlePointerUp, true);
+        };
+        function destroy() {
+            if (liveRegion)
+                liveRegion.remove();
+            const nav = swiper.navigation
+                ? swiper.navigation
+                : { nextEl: undefined, prevEl: undefined };
+            const nextEls = makeElementsArray(nav.nextEl);
+            const prevEls = makeElementsArray(nav.prevEl);
+            if (nextEls) {
+                nextEls.forEach((el) => el.removeEventListener('keydown', onEnterOrSpaceKey));
+            }
+            if (prevEls) {
+                prevEls.forEach((el) => el.removeEventListener('keydown', onEnterOrSpaceKey));
+            }
+            // Pagination
+            if (hasClickablePagination()) {
+                const paginationEl = makeElementsArray(swiper.pagination.el);
+                paginationEl.forEach((el) => {
+                    el.removeEventListener('keydown', onEnterOrSpaceKey);
+                });
+            }
+            document.removeEventListener('visibilitychange', onVisibilityChange);
+            // Tab focus
+            if (swiper.el && typeof swiper.el !== 'string') {
+                swiper.el.removeEventListener('focus', handleFocus, true);
+                swiper.el.removeEventListener('keydown', handleTabKey, true);
+                swiper.el.removeEventListener('pointerdown', handlePointerDown, true);
+                swiper.el.removeEventListener('pointerup', handlePointerUp, true);
+            }
+            releaseInertSlides();
+        }
+        on('beforeInit', () => {
+            liveRegion = createElement('span', getParams().notificationClass);
+            liveRegion.setAttribute('aria-live', 'assertive');
+            liveRegion.setAttribute('aria-atomic', 'true');
+        });
+        on('afterInit', () => {
+            if (!getParams().enabled)
+                return;
+            init();
+        });
+        on('slidesLengthChange snapGridLengthChange slidesGridLengthChange', () => {
+            if (!getParams().enabled)
+                return;
+            initSlides();
+        });
+        on('fromEdge toEdge afterInit lock unlock', () => {
+            if (!getParams().enabled)
+                return;
+            updateNavigation();
+        });
+        on('paginationUpdate', () => {
+            if (!getParams().enabled)
+                return;
+            updatePagination();
+        });
+        on('destroy', () => {
+            if (!getParams().enabled)
+                return;
+            destroy();
+        });
+    };
+
+    const History = ({ swiper, extendParams, on }) => {
+        extendParams({
+            history: {
+                enabled: false,
+                root: '',
+                replaceState: false,
+                key: 'slides',
+                keepQuery: false,
+            },
+        });
+        let initialized = false;
+        let paths = { key: undefined, value: undefined };
+        function getParams() {
+            return swiper.params.history;
+        }
+        const slugify = (text) => {
+            return text
+                .toString()
+                .replace(/\s+/g, '-')
+                .replace(/[^\w-]+/g, '')
+                .replace(/--+/g, '-')
+                .replace(/^-+/, '')
+                .replace(/-+$/, '');
+        };
+        const getPathValues = (urlOverride) => {
+            let location;
+            if (urlOverride) {
+                location = new URL(urlOverride);
+            }
+            else {
+                location = window.location;
+            }
+            const pathArray = location.pathname
+                .slice(1)
+                .split('/')
+                .filter((part) => part !== '');
+            const total = pathArray.length;
+            const key = pathArray[total - 2];
+            const value = pathArray[total - 1];
+            return { key, value };
+        };
+        const setHistory = (key, index) => {
+            const params = getParams();
+            if (!initialized || !params.enabled)
+                return;
+            let location;
+            if (swiper.params.url) {
+                location = new URL(swiper.params.url);
+            }
+            else {
+                location = window.location;
+            }
+            const isVirtualEnabled = !!swiper.params.virtual
+                ?.enabled;
+            const slide = swiper.virtual && isVirtualEnabled
+                ? swiper.slidesEl.querySelector(`[data-swiper-slide-index="${index}"]`)
+                : swiper.slides[index];
+            if (!slide)
+                return;
+            let value = slugify(slide.getAttribute('data-history') || '');
+            const root = params.root;
+            if (root.length > 0) {
+                const trimmedRoot = root[root.length - 1] === '/' ? root.slice(0, root.length - 1) : root;
+                value = `${trimmedRoot}/${key ? `${key}/` : ''}${value}`;
+            }
+            else if (!location.pathname.includes(key || '')) {
+                value = `${key ? `${key}/` : ''}${value}`;
+            }
+            if (params.keepQuery) {
+                value += location.search;
+            }
+            const currentState = window.history.state;
+            if (currentState && currentState.value === value) {
+                return;
+            }
+            if (params.replaceState) {
+                window.history.replaceState({ value }, '', value);
+            }
+            else {
+                window.history.pushState({ value }, '', value);
+            }
+        };
+        const scrollToSlide = (speed, value, runCallbacks) => {
+            if (value) {
+                for (let i = 0, length = swiper.slides.length; i < length; i += 1) {
+                    const slide = swiper.slides[i];
+                    const slideHistory = slugify(slide.getAttribute('data-history') || '');
+                    if (slideHistory === value) {
+                        const index = swiper.getSlideIndex(slide);
+                        swiper.slideTo(index, speed, runCallbacks);
+                    }
+                }
+            }
+            else {
+                swiper.slideTo(0, speed, runCallbacks);
+            }
+        };
+        const setHistoryPopState = () => {
+            paths = getPathValues(swiper.params.url);
+            scrollToSlide(swiper.params.speed, paths.value, false);
+        };
+        const init = () => {
+            const params = swiper.params.history;
+            if (!params)
+                return;
+            if (!window.history || !window.history.pushState) {
+                params.enabled = false;
+                const hashParams = swiper.params.hashNavigation;
+                if (hashParams)
+                    hashParams.enabled = true;
+                return;
+            }
+            initialized = true;
+            paths = getPathValues(swiper.params.url);
+            if (!paths.key && !paths.value) {
+                if (!params.replaceState) {
+                    window.addEventListener('popstate', setHistoryPopState);
+                }
+                return;
+            }
+            scrollToSlide(0, paths.value, swiper.params.runCallbacksOnInit);
+            if (!params.replaceState) {
+                window.addEventListener('popstate', setHistoryPopState);
+            }
+        };
+        const destroy = () => {
+            if (!getParams().replaceState) {
+                window.removeEventListener('popstate', setHistoryPopState);
+            }
+        };
+        on('init', () => {
+            if (getParams().enabled) {
+                init();
+            }
+        });
+        on('destroy', () => {
+            if (getParams().enabled) {
+                destroy();
+            }
+        });
+        on('transitionEnd _freeModeNoMomentumRelease', () => {
+            if (initialized) {
+                setHistory(getParams().key, swiper.activeIndex);
+            }
+        });
+        on('slideChange', () => {
+            if (initialized && swiper.params.cssMode) {
+                setHistory(getParams().key, swiper.activeIndex);
+            }
+        });
+    };
+
+    const isVirtualEnabled = (swiper) => !!swiper.virtual && !!swiper.params.virtual?.enabled;
+    const HashNavigation = ({ swiper, extendParams, emit, on }) => {
+        let initialized = false;
+        extendParams({
+            hashNavigation: {
+                enabled: false,
+                replaceState: false,
+                watchState: false,
+                getSlideIndex(_s, hash) {
+                    if (isVirtualEnabled(swiper)) {
+                        const slideWithHash = swiper.slides.find((slideEl) => slideEl.getAttribute('data-hash') === hash);
+                        if (!slideWithHash)
+                            return 0;
+                        const index = parseInt(slideWithHash.getAttribute('data-swiper-slide-index') || '0', 10);
+                        return index;
+                    }
+                    const matched = elementChildren(swiper.slidesEl, `.${swiper.params.slideClass}[data-hash="${hash}"], swiper-slide[data-hash="${hash}"]`)[0];
+                    return matched ? swiper.getSlideIndex(matched) : 0;
+                },
+            },
+        });
+        function getParams() {
+            return swiper.params.hashNavigation;
+        }
+        const onHashChange = () => {
+            emit('hashChange');
+            const newHash = document.location.hash.replace('#', '');
+            const activeSlideEl = isVirtualEnabled(swiper)
+                ? swiper.slidesEl.querySelector(`[data-swiper-slide-index="${swiper.activeIndex}"]`)
+                : swiper.slides[swiper.activeIndex];
+            const activeSlideHash = activeSlideEl ? activeSlideEl.getAttribute('data-hash') : '';
+            if (newHash !== activeSlideHash) {
+                const newIndex = getParams().getSlideIndex(swiper, newHash);
+                if (typeof newIndex === 'undefined' || Number.isNaN(newIndex))
+                    return;
+                swiper.slideTo(newIndex);
+            }
+        };
+        const setHash = () => {
+            const params = getParams();
+            if (!initialized || !params.enabled)
+                return;
+            const activeSlideEl = isVirtualEnabled(swiper)
+                ? swiper.slidesEl.querySelector(`[data-swiper-slide-index="${swiper.activeIndex}"]`)
+                : swiper.slides[swiper.activeIndex];
+            const activeSlideHash = activeSlideEl
+                ? activeSlideEl.getAttribute('data-hash') || activeSlideEl.getAttribute('data-history')
+                : '';
+            if (params.replaceState && window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', `#${activeSlideHash}` || '');
+                emit('hashSet');
+            }
+            else {
+                document.location.hash = activeSlideHash || '';
+                emit('hashSet');
+            }
+        };
+        const init = () => {
+            const params = getParams();
+            const historyParams = swiper.params.history;
+            if (!params.enabled || (historyParams && historyParams.enabled))
+                return;
+            initialized = true;
+            const hash = document.location.hash.replace('#', '');
+            if (hash) {
+                const speed = 0;
+                const index = params.getSlideIndex(swiper, hash);
+                swiper.slideTo(index || 0, speed, swiper.params.runCallbacksOnInit, true);
+            }
+            if (params.watchState) {
+                window.addEventListener('hashchange', onHashChange);
+            }
+        };
+        const destroy = () => {
+            if (getParams().watchState) {
+                window.removeEventListener('hashchange', onHashChange);
+            }
+        };
+        on('init', () => {
+            if (getParams().enabled) {
+                init();
+            }
+        });
+        on('destroy', () => {
+            if (getParams().enabled) {
+                destroy();
+            }
+        });
+        on('transitionEnd _freeModeNoMomentumRelease', () => {
+            if (initialized) {
+                setHash();
+            }
+        });
+        on('slideChange', () => {
+            if (initialized && swiper.params.cssMode) {
+                setHash();
+            }
+        });
+    };
+
+    const Autoplay = ({ swiper, extendParams, on, emit, params }) => {
+        swiper.autoplay = {
+            running: false,
+            paused: false,
+            timeLeft: 0,
+        };
+        extendParams({
+            autoplay: {
+                enabled: false,
+                delay: 3000,
+                waitForTransition: true,
+                disableOnInteraction: false,
+                stopOnLastSlide: false,
+                reverseDirection: false,
+                pauseOnMouseEnter: false,
+            },
+        });
+        function getParams() {
+            return swiper.params.autoplay;
+        }
+        // params here is the user-supplied passedParams; extendParams hasn't yet
+        // merged the defaults into swiper.params.autoplay at this point.
+        const initialAutoplayDelay = typeof params.autoplay === 'object' &&
+            params.autoplay &&
+            typeof params.autoplay.delay === 'number'
+            ? params.autoplay.delay
+            : 3000;
+        let timeout;
+        let raf;
+        let autoplayDelayTotal = initialAutoplayDelay;
+        let autoplayDelayCurrent = initialAutoplayDelay;
+        let autoplayTimeLeft = 0;
+        let autoplayStartTime = new Date().getTime();
+        let wasPaused = false;
+        let isTouched = false;
+        let pausedByTouch = false;
+        let touchStartTimeout;
+        let pausedByInteraction = false;
+        let pausedByPointerEnter = false;
+        function onTransitionEnd(e) {
+            if (!swiper || swiper.destroyed || !swiper.wrapperEl)
+                return;
+            if (e.target !== swiper.wrapperEl)
+                return;
+            swiper.wrapperEl.removeEventListener('transitionend', onTransitionEnd);
+            const detail = e.detail;
+            if (pausedByPointerEnter || (detail && detail.bySwiperTouchMove)) {
+                return;
+            }
+            resume();
+        }
+        const calcTimeLeft = () => {
+            if (swiper.destroyed || !swiper.autoplay.running)
+                return;
+            if (swiper.autoplay.paused) {
+                wasPaused = true;
+            }
+            else if (wasPaused) {
+                autoplayDelayCurrent = autoplayTimeLeft;
+                wasPaused = false;
+            }
+            const timeLeft = swiper.autoplay.paused
+                ? autoplayTimeLeft
+                : autoplayStartTime + autoplayDelayCurrent - new Date().getTime();
+            swiper.autoplay.timeLeft = timeLeft;
+            emit('autoplayTimeLeft', timeLeft, timeLeft / autoplayDelayTotal);
+            raf = requestAnimationFrame(() => {
+                calcTimeLeft();
+            });
+        };
+        const getSlideDelay = () => {
+            let activeSlideEl;
+            const virtualEnabled = !!swiper.params.virtual?.enabled;
+            if (swiper.virtual && virtualEnabled) {
+                activeSlideEl = swiper.slides.find((slideEl) => slideEl.classList.contains('swiper-slide-active'));
+            }
+            else {
+                activeSlideEl = swiper.slides[swiper.activeIndex];
+            }
+            if (!activeSlideEl)
+                return undefined;
+            const attr = activeSlideEl.getAttribute('data-swiper-autoplay');
+            if (attr == null)
+                return undefined;
+            return parseInt(attr, 10);
+        };
+        const getTotalDelay = () => {
+            let totalDelay = getParams().delay;
+            const currentSlideDelay = getSlideDelay();
+            if (typeof currentSlideDelay === 'number' &&
+                !Number.isNaN(currentSlideDelay) &&
+                currentSlideDelay > 0) {
+                totalDelay = currentSlideDelay;
+            }
+            return totalDelay;
+        };
+        const run = (delayForce) => {
+            if (swiper.destroyed || !swiper.autoplay.running)
+                return 0;
+            if (raf !== undefined)
+                cancelAnimationFrame(raf);
+            calcTimeLeft();
+            let delay = delayForce;
+            if (typeof delay === 'undefined') {
+                delay = getTotalDelay();
+                autoplayDelayTotal = delay;
+                autoplayDelayCurrent = delay;
+            }
+            autoplayTimeLeft = delay;
+            const speed = swiper.params.speed;
+            const proceed = () => {
+                if (!swiper || swiper.destroyed)
+                    return;
+                const autoplayParams = getParams();
+                if (autoplayParams.reverseDirection) {
+                    if (!swiper.isBeginning || swiper.params.loop || swiper.params.rewind) {
+                        swiper.slidePrev(speed, true, true);
+                        emit('autoplay');
+                    }
+                    else if (!autoplayParams.stopOnLastSlide) {
+                        swiper.slideTo(swiper.slides.length - 1, speed, true, true);
+                        emit('autoplay');
+                    }
+                }
+                else {
+                    if (!swiper.isEnd || swiper.params.loop || swiper.params.rewind) {
+                        swiper.slideNext(speed, true, true);
+                        emit('autoplay');
+                    }
+                    else if (!autoplayParams.stopOnLastSlide) {
+                        swiper.slideTo(0, speed, true, true);
+                        emit('autoplay');
+                    }
+                }
+                if (swiper.params.cssMode) {
+                    autoplayStartTime = new Date().getTime();
+                    requestAnimationFrame(() => {
+                        run();
+                    });
+                }
+            };
+            if (delay > 0) {
+                if (timeout !== undefined)
+                    clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    proceed();
+                }, delay);
+            }
+            else {
+                requestAnimationFrame(() => {
+                    proceed();
+                });
+            }
+            return delay;
+        };
+        const start = () => {
+            if (swiper.destroyed)
+                return false;
+            autoplayStartTime = new Date().getTime();
+            swiper.autoplay.running = true;
+            run();
+            emit('autoplayStart');
+            return true;
+        };
+        const stop = () => {
+            if (swiper.destroyed)
+                return false;
+            swiper.autoplay.running = false;
+            if (timeout !== undefined)
+                clearTimeout(timeout);
+            if (raf !== undefined)
+                cancelAnimationFrame(raf);
+            emit('autoplayStop');
+            return true;
+        };
+        const pause = (internal, reset) => {
+            if (swiper.destroyed || !swiper.autoplay.running)
+                return;
+            if (timeout !== undefined)
+                clearTimeout(timeout);
+            if (!internal) {
+                pausedByInteraction = true;
+            }
+            const proceed = () => {
+                emit('autoplayPause');
+                if (getParams().waitForTransition) {
+                    swiper.wrapperEl.addEventListener('transitionend', onTransitionEnd);
+                }
+                else {
+                    resume();
+                }
+            };
+            swiper.autoplay.paused = true;
+            if (reset) {
+                proceed();
+                return;
+            }
+            const delay = autoplayTimeLeft || getParams().delay;
+            autoplayTimeLeft = delay - (new Date().getTime() - autoplayStartTime);
+            if (swiper.isEnd && autoplayTimeLeft < 0 && !swiper.params.loop)
+                return;
+            if (autoplayTimeLeft < 0)
+                autoplayTimeLeft = 0;
+            proceed();
+        };
+        const resume = () => {
+            if ((swiper.isEnd && autoplayTimeLeft < 0 && !swiper.params.loop) ||
+                swiper.destroyed ||
+                !swiper.autoplay.running)
+                return;
+            autoplayStartTime = new Date().getTime();
+            if (pausedByInteraction) {
+                pausedByInteraction = false;
+                run(autoplayTimeLeft);
+            }
+            else {
+                run();
+            }
+            swiper.autoplay.paused = false;
+            emit('autoplayResume');
+        };
+        const onVisibilityChange = () => {
+            if (swiper.destroyed || !swiper.autoplay.running)
+                return;
+            if (document.visibilityState === 'hidden') {
+                pausedByInteraction = true;
+                pause(true);
+            }
+            if (document.visibilityState === 'visible') {
+                resume();
+            }
+        };
+        const onPointerEnter = (e) => {
+            if (e.pointerType !== 'mouse')
+                return;
+            pausedByInteraction = true;
+            pausedByPointerEnter = true;
+            if (swiper.animating || swiper.autoplay.paused)
+                return;
+            pause(true);
+        };
+        const onPointerLeave = (e) => {
+            if (e.pointerType !== 'mouse')
+                return;
+            pausedByPointerEnter = false;
+            if (swiper.autoplay.paused) {
+                resume();
+            }
+        };
+        const attachMouseEvents = () => {
+            if (getParams().pauseOnMouseEnter) {
+                swiper.el.addEventListener('pointerenter', onPointerEnter);
+                swiper.el.addEventListener('pointerleave', onPointerLeave);
+            }
+        };
+        const detachMouseEvents = () => {
+            if (swiper.el && typeof swiper.el !== 'string') {
+                swiper.el.removeEventListener('pointerenter', onPointerEnter);
+                swiper.el.removeEventListener('pointerleave', onPointerLeave);
+            }
+        };
+        const attachDocumentEvents = () => {
+            document.addEventListener('visibilitychange', onVisibilityChange);
+        };
+        const detachDocumentEvents = () => {
+            document.removeEventListener('visibilitychange', onVisibilityChange);
+        };
+        on('init', () => {
+            if (getParams().enabled) {
+                attachMouseEvents();
+                attachDocumentEvents();
+                start();
+            }
+        });
+        on('destroy', () => {
+            detachMouseEvents();
+            detachDocumentEvents();
+            if (swiper.autoplay.running) {
+                stop();
+            }
+        });
+        on('_freeModeStaticRelease', () => {
+            if (pausedByTouch || pausedByInteraction) {
+                resume();
+            }
+        });
+        on('_freeModeNoMomentumRelease', () => {
+            if (!getParams().disableOnInteraction) {
+                pause(true, true);
+            }
+            else {
+                stop();
+            }
+        });
+        on('beforeTransitionStart', (_s, _speed, internal) => {
+            if (swiper.destroyed || !swiper.autoplay.running)
+                return;
+            if (internal || !getParams().disableOnInteraction) {
+                pause(true, true);
+            }
+            else {
+                stop();
+            }
+        });
+        on('sliderFirstMove', () => {
+            if (swiper.destroyed || !swiper.autoplay.running)
+                return;
+            if (getParams().disableOnInteraction) {
+                stop();
+                return;
+            }
+            isTouched = true;
+            pausedByTouch = false;
+            pausedByInteraction = false;
+            touchStartTimeout = setTimeout(() => {
+                pausedByInteraction = true;
+                pausedByTouch = true;
+                pause(true);
+            }, 200);
+        });
+        on('touchEnd', () => {
+            if (swiper.destroyed || !swiper.autoplay.running || !isTouched)
+                return;
+            if (touchStartTimeout !== undefined)
+                clearTimeout(touchStartTimeout);
+            if (timeout !== undefined)
+                clearTimeout(timeout);
+            if (getParams().disableOnInteraction) {
+                pausedByTouch = false;
+                isTouched = false;
+                return;
+            }
+            if (pausedByTouch && swiper.params.cssMode)
+                resume();
+            pausedByTouch = false;
+            isTouched = false;
+        });
+        on('slideChange', () => {
+            if (swiper.destroyed || !swiper.autoplay.running)
+                return;
+            if (swiper.autoplay.paused) {
+                autoplayTimeLeft = getTotalDelay();
+                autoplayDelayTotal = getTotalDelay();
+            }
+        });
+        Object.assign(swiper.autoplay, {
+            start,
+            stop,
+            pause,
+            resume,
+        });
+    };
+
+    const Thumb = ({ swiper, extendParams, on }) => {
+        extendParams({
+            thumbs: {
+                swiper: null,
+                multipleActiveThumbs: true,
+                autoScrollOffset: 0,
+                slideThumbActiveClass: 'swiper-slide-thumb-active',
+                thumbsContainerClass: 'swiper-thumbs',
+            },
+        });
+        let initialized = false;
+        let swiperCreated = false;
+        swiper.thumbs = {
+            swiper: null,
+        };
+        function getParams() {
+            return swiper.params.thumbs;
+        }
+        function isVirtualEnabled() {
+            const thumbsSwiper = swiper.thumbs.swiper;
+            if (!thumbsSwiper || thumbsSwiper.destroyed)
+                return false;
+            const virtual = thumbsSwiper.params.virtual;
+            return !!virtual && !!virtual.enabled;
+        }
+        function onThumbClick() {
+            const thumbsSwiper = swiper.thumbs.swiper;
+            if (!thumbsSwiper || thumbsSwiper.destroyed)
+                return;
+            const clickedIndex = thumbsSwiper.clickedIndex;
+            const clickedSlide = thumbsSwiper.clickedSlide;
+            const thumbsParams = getParams();
+            if (clickedSlide && clickedSlide.classList.contains(thumbsParams.slideThumbActiveClass))
+                return;
+            if (typeof clickedIndex === 'undefined' || clickedIndex === null)
+                return;
+            let slideToIndex;
+            if (thumbsSwiper.params.loop) {
+                const attr = thumbsSwiper.clickedSlide?.getAttribute('data-swiper-slide-index');
+                slideToIndex = attr == null ? clickedIndex : parseInt(attr, 10);
+            }
+            else {
+                slideToIndex = clickedIndex;
+            }
+            if (swiper.params.loop) {
+                swiper.slideToLoop(slideToIndex);
+            }
+            else {
+                swiper.slideTo(slideToIndex);
+            }
+        }
+        function init() {
+            const thumbsParams = getParams();
+            if (initialized)
+                return false;
+            initialized = true;
+            const SwiperClass = swiper.constructor;
+            if (thumbsParams.swiper instanceof SwiperClass) {
+                if (thumbsParams.swiper.destroyed) {
+                    initialized = false;
+                    return false;
+                }
+                const thumbsSwiper = thumbsParams.swiper;
+                swiper.thumbs.swiper = thumbsSwiper;
+                Object.assign(thumbsSwiper.originalParams, {
+                    watchSlidesProgress: true,
+                    slideToClickedSlide: false,
+                });
+                Object.assign(thumbsSwiper.params, {
+                    watchSlidesProgress: true,
+                    slideToClickedSlide: false,
+                });
+                thumbsSwiper.update();
+            }
+            else if (isObject(thumbsParams.swiper)) {
+                const thumbsSwiperParams = Object.assign({}, thumbsParams.swiper);
+                Object.assign(thumbsSwiperParams, {
+                    watchSlidesProgress: true,
+                    slideToClickedSlide: false,
+                });
+                swiper.thumbs.swiper = new SwiperClass(thumbsSwiperParams);
+                swiperCreated = true;
+            }
+            const thumbsSwiper = swiper.thumbs.swiper;
+            if (!thumbsSwiper)
+                return false;
+            thumbsSwiper.el.classList.add(thumbsParams.thumbsContainerClass);
+            thumbsSwiper.on('tap', onThumbClick);
+            if (isVirtualEnabled()) {
+                thumbsSwiper.on('virtualUpdate', () => {
+                    update(false, { autoScroll: false });
+                });
+            }
+            return true;
+        }
+        function update(initial, p) {
+            const thumbsSwiper = swiper.thumbs.swiper;
+            if (!thumbsSwiper || thumbsSwiper.destroyed)
+                return;
+            // Activate thumbs
+            let thumbsToActivate = 1;
+            const thumbsParams = getParams();
+            const thumbActiveClass = thumbsParams.slideThumbActiveClass;
+            const slidesPerView = swiper.params.slidesPerView;
+            if (typeof slidesPerView === 'number' && slidesPerView > 1 && !swiper.params.centeredSlides) {
+                thumbsToActivate = slidesPerView;
+            }
+            if (!thumbsParams.multipleActiveThumbs) {
+                thumbsToActivate = 1;
+            }
+            thumbsToActivate = Math.floor(thumbsToActivate);
+            thumbsSwiper.slides.forEach((slideEl) => slideEl.classList.remove(thumbActiveClass));
+            if (thumbsSwiper.params.loop || isVirtualEnabled()) {
+                for (let i = 0; i < thumbsToActivate; i += 1) {
+                    elementChildren(thumbsSwiper.slidesEl, `[data-swiper-slide-index="${swiper.realIndex + i}"]`).forEach((slideEl) => {
+                        slideEl.classList.add(thumbActiveClass);
+                    });
+                }
+            }
+            else {
+                for (let i = 0; i < thumbsToActivate; i += 1) {
+                    const slide = thumbsSwiper.slides[swiper.realIndex + i];
+                    if (slide) {
+                        slide.classList.add(thumbActiveClass);
+                    }
+                }
+            }
+            if (p?.autoScroll ?? true) {
+                autoScroll(initial ? 0 : undefined);
+            }
+        }
+        function autoScroll(slideSpeed) {
+            const thumbsSwiper = swiper.thumbs.swiper;
+            if (!thumbsSwiper || thumbsSwiper.destroyed)
+                return;
+            const thumbsSlidesPerView = thumbsSwiper.params.slidesPerView;
+            const slidesPerView = thumbsSlidesPerView === 'auto'
+                ? thumbsSwiper.slidesPerViewDynamic()
+                : (thumbsSlidesPerView ?? 1);
+            const autoScrollOffset = getParams().autoScrollOffset;
+            const useOffset = autoScrollOffset && !thumbsSwiper.params.loop;
+            if (swiper.realIndex !== thumbsSwiper.realIndex || useOffset) {
+                const currentThumbsIndex = thumbsSwiper.activeIndex;
+                let newThumbsIndex;
+                let direction;
+                if (thumbsSwiper.params.loop) {
+                    const newThumbsSlide = thumbsSwiper.slides.find((slideEl) => slideEl.getAttribute('data-swiper-slide-index') === `${swiper.realIndex}`);
+                    newThumbsIndex = newThumbsSlide ? thumbsSwiper.slides.indexOf(newThumbsSlide) : -1;
+                    direction = swiper.activeIndex > swiper.previousIndex ? 'next' : 'prev';
+                }
+                else {
+                    newThumbsIndex = swiper.realIndex;
+                    // previousIndex is a DOM index that loopFix shifts when main swiper is looped
+                    direction = newThumbsIndex > (swiper.previousRealIndex ?? 0) ? 'next' : 'prev';
+                }
+                if (useOffset) {
+                    newThumbsIndex += direction === 'next' ? autoScrollOffset : -1 * autoScrollOffset;
+                }
+                if (thumbsSwiper.visibleSlidesIndexes &&
+                    thumbsSwiper.visibleSlidesIndexes.indexOf(newThumbsIndex) < 0) {
+                    if (thumbsSwiper.params.centeredSlides) {
+                        if (newThumbsIndex > currentThumbsIndex) {
+                            newThumbsIndex = newThumbsIndex - Math.floor(slidesPerView / 2) + 1;
+                        }
+                        else {
+                            newThumbsIndex = newThumbsIndex + Math.floor(slidesPerView / 2) - 1;
+                        }
+                    }
+                    else if (newThumbsIndex > currentThumbsIndex &&
+                        thumbsSwiper.params.slidesPerGroup === 1) ;
+                    thumbsSwiper.slideTo(newThumbsIndex, slideSpeed);
+                }
+            }
+        }
+        on('beforeInit', () => {
+            const thumbs = swiper.params.thumbs;
+            if (!thumbs || !thumbs.swiper)
+                return;
+            if (typeof thumbs.swiper === 'string' || isHTMLElement(thumbs.swiper)) {
+                const getThumbsElementAndInit = () => {
+                    const thumbsElement = typeof thumbs.swiper === 'string'
+                        ? document.querySelector(thumbs.swiper)
+                        : thumbs.swiper;
+                    if (thumbsElement && thumbsElement.swiper) {
+                        thumbs.swiper = thumbsElement.swiper;
+                        init();
+                        update(true);
+                    }
+                    else if (thumbsElement) {
+                        const eventName = `${swiper.params.eventsPrefix}init`;
+                        const onThumbsSwiper = (e) => {
+                            const detail = e.detail;
+                            thumbs.swiper = detail[0];
+                            thumbsElement.removeEventListener(eventName, onThumbsSwiper);
+                            init();
+                            update(true);
+                            thumbs.swiper.update();
+                            swiper.update();
+                        };
+                        thumbsElement.addEventListener(eventName, onThumbsSwiper);
+                    }
+                    return thumbsElement;
+                };
+                const watchForThumbsToAppear = () => {
+                    if (swiper.destroyed)
+                        return;
+                    const thumbsElement = getThumbsElementAndInit();
+                    if (!thumbsElement) {
+                        requestAnimationFrame(watchForThumbsToAppear);
+                    }
+                };
+                requestAnimationFrame(watchForThumbsToAppear);
+            }
+            else {
+                init();
+                update(true);
+            }
+        });
+        on('slideChange update resize observerUpdate', () => {
+            update();
+        });
+        on('setTransition', (_s, duration) => {
+            const thumbsSwiper = swiper.thumbs.swiper;
+            if (!thumbsSwiper || thumbsSwiper.destroyed)
+                return;
+            thumbsSwiper.setTransition(duration);
+        });
+        on('beforeDestroy', () => {
+            const thumbsSwiper = swiper.thumbs.swiper;
+            if (!thumbsSwiper || thumbsSwiper.destroyed)
+                return;
+            if (swiperCreated) {
+                thumbsSwiper.destroy();
+            }
+        });
+        Object.assign(swiper.thumbs, {
+            init,
+            update,
+        });
+    };
+
+    const FreeMode = ({ swiper, extendParams, emit, once }) => {
+        extendParams({
+            freeMode: {
+                enabled: false,
+                momentum: true,
+                momentumRatio: 1,
+                momentumBounce: true,
+                momentumBounceRatio: 1,
+                momentumVelocityRatio: 1,
+                sticky: false,
+                minimumVelocity: 0.02,
+            },
+        });
+        function getParams() {
+            return swiper.params.freeMode;
+        }
+        function onTouchStart() {
+            if (swiper.params.cssMode)
+                return;
+            const translate = swiper.getTranslate();
+            swiper.setTranslate(translate);
+            swiper.setTransition(0);
+            swiper.touchEventsData.velocities.length = 0;
+            swiper.freeMode.onTouchEnd({ currentPos: swiper.rtl ? swiper.translate : -swiper.translate });
+        }
+        function onTouchMove() {
+            if (swiper.params.cssMode)
+                return;
+            const { touchEventsData: data, touches } = swiper;
+            // Velocity
+            if (data.velocities.length === 0) {
+                data.velocities.push({
+                    position: touches[swiper.isHorizontal() ? 'startX' : 'startY'],
+                    time: data.touchStartTime ?? now(),
+                });
+            }
+            data.velocities.push({
+                position: touches[swiper.isHorizontal() ? 'currentX' : 'currentY'],
+                time: now(),
+            });
+        }
+        function onTouchEnd({ currentPos }) {
+            if (swiper.params.cssMode)
+                return;
+            const { wrapperEl, rtlTranslate: rtl, snapGrid, touchEventsData: data } = swiper;
+            const params = swiper.params;
+            const freeModeParams = getParams();
+            // Time diff
+            const touchEndTime = now();
+            const timeDiff = touchEndTime - (data.touchStartTime ?? touchEndTime);
+            if (currentPos < -swiper.minTranslate()) {
+                swiper.slideTo(swiper.activeIndex);
+                return;
+            }
+            if (currentPos > -swiper.maxTranslate()) {
+                if (swiper.slides.length < snapGrid.length) {
+                    swiper.slideTo(snapGrid.length - 1);
+                }
+                else {
+                    swiper.slideTo(swiper.slides.length - 1);
+                }
+                return;
+            }
+            if (freeModeParams.momentum) {
+                if (data.velocities.length > 1) {
+                    const lastMoveEvent = data.velocities.pop();
+                    const velocityEvent = data.velocities.pop();
+                    const distance = lastMoveEvent.position - velocityEvent.position;
+                    const time = lastMoveEvent.time - velocityEvent.time;
+                    swiper.velocity = distance / time;
+                    swiper.velocity /= 2;
+                    if (Math.abs(swiper.velocity) < freeModeParams.minimumVelocity) {
+                        swiper.velocity = 0;
+                    }
+                    // this implies that the user stopped moving a finger then released.
+                    // There would be no events with distance zero, so the last event is stale.
+                    if (time > 150 || now() - lastMoveEvent.time > 300) {
+                        swiper.velocity = 0;
+                    }
+                }
+                else {
+                    swiper.velocity = 0;
+                }
+                swiper.velocity *= freeModeParams.momentumVelocityRatio;
+                data.velocities.length = 0;
+                let momentumDuration = 1000 * freeModeParams.momentumRatio;
+                const momentumDistance = swiper.velocity * momentumDuration;
+                let newPosition = swiper.translate + momentumDistance;
+                if (rtl)
+                    newPosition = -newPosition;
+                let doBounce = false;
+                let afterBouncePosition;
+                const bounceAmount = Math.abs(swiper.velocity) * 20 * freeModeParams.momentumBounceRatio;
+                let needsLoopFix = false;
+                if (newPosition < swiper.maxTranslate()) {
+                    if (freeModeParams.momentumBounce) {
+                        if (newPosition + swiper.maxTranslate() < -bounceAmount) {
+                            newPosition = swiper.maxTranslate() - bounceAmount;
+                        }
+                        afterBouncePosition = swiper.maxTranslate();
+                        doBounce = true;
+                        data.allowMomentumBounce = true;
+                    }
+                    else {
+                        newPosition = swiper.maxTranslate();
+                    }
+                    if (params.loop && params.centeredSlides)
+                        needsLoopFix = true;
+                }
+                else if (newPosition > swiper.minTranslate()) {
+                    if (freeModeParams.momentumBounce) {
+                        if (newPosition - swiper.minTranslate() > bounceAmount) {
+                            newPosition = swiper.minTranslate() + bounceAmount;
+                        }
+                        afterBouncePosition = swiper.minTranslate();
+                        doBounce = true;
+                        data.allowMomentumBounce = true;
+                    }
+                    else {
+                        newPosition = swiper.minTranslate();
+                    }
+                    if (params.loop && params.centeredSlides)
+                        needsLoopFix = true;
+                }
+                else if (freeModeParams.sticky) {
+                    let nextSlide = 0;
+                    for (let j = 0; j < snapGrid.length; j += 1) {
+                        if (snapGrid[j] > -newPosition) {
+                            nextSlide = j;
+                            break;
+                        }
+                    }
+                    if (Math.abs(snapGrid[nextSlide] - newPosition) <
+                        Math.abs((snapGrid[nextSlide - 1] ?? snapGrid[nextSlide]) - newPosition) ||
+                        swiper.swipeDirection === 'next') {
+                        newPosition = snapGrid[nextSlide];
+                    }
+                    else {
+                        newPosition = snapGrid[nextSlide - 1];
+                    }
+                    newPosition = -newPosition;
+                }
+                if (needsLoopFix) {
+                    once('transitionEnd', () => {
+                        swiper.loopFix();
+                    });
+                }
+                // Fix duration
+                if (swiper.velocity !== 0) {
+                    if (rtl) {
+                        momentumDuration = Math.abs((-newPosition - swiper.translate) / swiper.velocity);
+                    }
+                    else {
+                        momentumDuration = Math.abs((newPosition - swiper.translate) / swiper.velocity);
+                    }
+                    if (freeModeParams.sticky) {
+                        // If freeMode.sticky is active and the user ends a swipe with a slow-velocity
+                        // event, then durations can be 20+ seconds to slide one (or zero!) slides.
+                        // It's easy to see this when simulating touch with mouse events. To fix this,
+                        // limit single-slide swipes to the default slide duration. This also has the
+                        // nice side effect of matching slide speed if the user stopped moving before
+                        // lifting finger or mouse vs. moving slowly before lifting the finger/mouse.
+                        // For faster swipes, also apply limits (albeit higher ones).
+                        const moveDistance = Math.abs((rtl ? -newPosition : newPosition) - swiper.translate);
+                        const currentSlideSize = swiper.slidesSizesGrid[swiper.activeIndex];
+                        const speed = params.speed;
+                        if (moveDistance < currentSlideSize) {
+                            momentumDuration = speed;
+                        }
+                        else if (moveDistance < 2 * currentSlideSize) {
+                            momentumDuration = speed * 1.5;
+                        }
+                        else {
+                            momentumDuration = speed * 2.5;
+                        }
+                    }
+                }
+                else if (freeModeParams.sticky) {
+                    swiper.slideToClosest();
+                    return;
+                }
+                if (freeModeParams.momentumBounce && doBounce && afterBouncePosition !== undefined) {
+                    swiper.updateProgress(afterBouncePosition);
+                    swiper.setTransition(momentumDuration);
+                    swiper.setTranslate(newPosition);
+                    swiper.transitionStart(true, swiper.swipeDirection);
+                    swiper.animating = true;
+                    elementTransitionEnd(wrapperEl, () => {
+                        if (!swiper || swiper.destroyed || !data.allowMomentumBounce)
+                            return;
+                        emit('momentumBounce');
+                        swiper.setTransition(params.speed);
+                        setTimeout(() => {
+                            swiper.setTranslate(afterBouncePosition);
+                            elementTransitionEnd(wrapperEl, () => {
+                                if (!swiper || swiper.destroyed)
+                                    return;
+                                swiper.transitionEnd();
+                            });
+                        }, 0);
+                    });
+                }
+                else if (swiper.velocity) {
+                    emit('_freeModeNoMomentumRelease');
+                    swiper.updateProgress(newPosition);
+                    swiper.setTransition(momentumDuration);
+                    swiper.setTranslate(newPosition);
+                    swiper.transitionStart(true, swiper.swipeDirection);
+                    if (!swiper.animating) {
+                        swiper.animating = true;
+                        elementTransitionEnd(wrapperEl, () => {
+                            if (!swiper || swiper.destroyed)
+                                return;
+                            swiper.transitionEnd();
+                        });
+                    }
+                }
+                else {
+                    swiper.updateProgress(newPosition);
+                }
+                swiper.updateActiveIndex();
+                swiper.updateSlidesClasses();
+            }
+            else if (freeModeParams.sticky) {
+                swiper.slideToClosest();
+                return;
+            }
+            else {
+                emit('_freeModeNoMomentumRelease');
+            }
+            if (!freeModeParams.momentum || timeDiff >= params.longSwipesMs) {
+                emit('_freeModeStaticRelease');
+                swiper.updateProgress();
+                swiper.updateActiveIndex();
+                swiper.updateSlidesClasses();
+            }
+        }
+        swiper.freeMode = {
+            onTouchStart,
+            onTouchMove,
+            onTouchEnd,
+        };
+    };
+
+    const Grid = ({ swiper, extendParams, on }) => {
+        extendParams({
+            grid: {
+                rows: 1,
+                fill: 'column',
+            },
+        });
+        function getParams() {
+            return swiper.params.grid;
+        }
+        let slidesNumberEvenToRows;
+        let slidesPerRow;
+        let numFullColumns;
+        let wasMultiRow;
+        const getSpaceBetween = () => {
+            let spaceBetween = swiper.params.spaceBetween ?? 0;
+            if (typeof spaceBetween === 'string' && spaceBetween.indexOf('%') >= 0) {
+                spaceBetween = (parseFloat(spaceBetween.replace('%', '')) / 100) * swiper.size;
+            }
+            else if (typeof spaceBetween === 'string') {
+                spaceBetween = parseFloat(spaceBetween);
+            }
+            return spaceBetween;
+        };
+        const isVirtualEnabled = () => {
+            const virtualParams = swiper.params.virtual;
+            return (!!swiper.virtual &&
+                typeof virtualParams === 'object' &&
+                virtualParams !== null &&
+                !!virtualParams.enabled);
+        };
+        const initSlides = (slides) => {
+            const { slidesPerView } = swiper.params;
+            const { rows, fill } = getParams();
+            const slidesLength = isVirtualEnabled() ? swiper.virtual.slides.length : slides.length;
+            numFullColumns = Math.floor(slidesLength / rows);
+            if (Math.floor(slidesLength / rows) === slidesLength / rows) {
+                slidesNumberEvenToRows = slidesLength;
+            }
+            else {
+                slidesNumberEvenToRows = Math.ceil(slidesLength / rows) * rows;
+            }
+            if (slidesPerView !== 'auto' && fill === 'row') {
+                slidesNumberEvenToRows = Math.max(slidesNumberEvenToRows, Math.floor(slidesPerView ?? 1) * rows);
+            }
+            slidesPerRow = slidesNumberEvenToRows / rows;
+        };
+        const unsetSlides = () => {
+            if (swiper.slides) {
+                swiper.slides.forEach((slide) => {
+                    const gridSlide = slide;
+                    if (gridSlide.swiperSlideGridSet) {
+                        slide.style.height = '';
+                        slide.style.setProperty(swiper.getDirectionLabel('margin-top'), '');
+                    }
+                });
+            }
+        };
+        const updateSlide = (i, slide, slides) => {
+            const { slidesPerGroup } = swiper.params;
+            const spaceBetween = getSpaceBetween();
+            const { rows, fill } = getParams();
+            const slidesLength = isVirtualEnabled() ? swiper.virtual.slides.length : slides.length;
+            // Set slides order
+            let newSlideOrderIndex;
+            let column;
+            let row;
+            if (fill === 'row' && (slidesPerGroup ?? 1) > 1) {
+                const groupsPer = slidesPerGroup ?? 1;
+                const groupIndex = Math.floor(i / (groupsPer * rows));
+                const slideIndexInGroup = i - rows * groupsPer * groupIndex;
+                const columnsInGroup = groupIndex === 0
+                    ? groupsPer
+                    : Math.min(Math.ceil((slidesLength - groupIndex * rows * groupsPer) / rows), groupsPer);
+                row = Math.floor(slideIndexInGroup / columnsInGroup);
+                column = slideIndexInGroup - row * columnsInGroup + groupIndex * groupsPer;
+                newSlideOrderIndex = column + (row * slidesNumberEvenToRows) / rows;
+                slide.style.order = String(newSlideOrderIndex);
+            }
+            else if (fill === 'column') {
+                column = Math.floor(i / rows);
+                row = i - column * rows;
+                if (column > numFullColumns || (column === numFullColumns && row === rows - 1)) {
+                    row += 1;
+                    if (row >= rows) {
+                        row = 0;
+                        column += 1;
+                    }
+                }
+            }
+            else {
+                row = Math.floor(i / slidesPerRow);
+                column = i - row * slidesPerRow;
+            }
+            const gridSlide = slide;
+            gridSlide.row = row;
+            gridSlide.column = column;
+            slide.style.height = `calc((100% - ${(rows - 1) * spaceBetween}px) / ${rows})`;
+            slide.style.setProperty(swiper.getDirectionLabel('margin-top'), row !== 0 && spaceBetween ? `${spaceBetween}px` : '');
+            gridSlide.swiperSlideGridSet = true;
+        };
+        const updateWrapperSize = (slideSize, snapGrid) => {
+            const { centeredSlides, roundLengths } = swiper.params;
+            const spaceBetween = getSpaceBetween();
+            const { rows } = getParams();
+            swiper.virtualSize = (slideSize + spaceBetween) * slidesNumberEvenToRows;
+            swiper.virtualSize = Math.ceil(swiper.virtualSize / rows) - spaceBetween;
+            if (!swiper.params.cssMode) {
+                swiper.wrapperEl.style.setProperty(swiper.getDirectionLabel('width'), `${swiper.virtualSize + spaceBetween}px`);
+            }
+            if (centeredSlides) {
+                const newSlidesGrid = [];
+                for (let i = 0; i < snapGrid.length; i += 1) {
+                    let slidesGridItem = snapGrid[i];
+                    if (roundLengths)
+                        slidesGridItem = Math.floor(slidesGridItem);
+                    if (snapGrid[i] < swiper.virtualSize + snapGrid[0])
+                        newSlidesGrid.push(slidesGridItem);
+                }
+                snapGrid.splice(0, snapGrid.length);
+                snapGrid.push(...newSlidesGrid);
+            }
+        };
+        const onInit = () => {
+            const gridParams = swiper.params.grid;
+            wasMultiRow = !!(gridParams && (gridParams.rows ?? 1) > 1);
+        };
+        const onUpdate = () => {
+            const { params, el } = swiper;
+            const gridParams = params.grid;
+            const isMultiRow = !!(gridParams && (gridParams.rows ?? 1) > 1);
+            if (wasMultiRow && !isMultiRow) {
+                el.classList.remove(`${params.containerModifierClass}grid`, `${params.containerModifierClass}grid-column`);
+                numFullColumns = 1;
+                swiper.emitContainerClasses();
+            }
+            else if (!wasMultiRow && isMultiRow) {
+                el.classList.add(`${params.containerModifierClass}grid`);
+                if (gridParams.fill === 'column') {
+                    el.classList.add(`${params.containerModifierClass}grid-column`);
+                }
+                swiper.emitContainerClasses();
+            }
+            wasMultiRow = isMultiRow;
+        };
+        on('init', onInit);
+        on('update', onUpdate);
+        swiper.grid = {
+            initSlides,
+            unsetSlides,
+            updateSlide,
+            updateWrapperSize,
+        };
+    };
+
+    function addSlide(index, slides) {
+        const swiper = this;
+        const { params, activeIndex, slidesEl } = swiper;
+        let activeIndexBuffer = activeIndex;
+        if (params.loop) {
+            activeIndexBuffer -= swiper.loopedSlides ?? 0;
+            swiper.loopDestroy();
+            swiper.recalcSlides();
+        }
+        const baseLength = swiper.slides.length;
+        if (index <= 0) {
+            swiper.prependSlide(slides);
+            return;
+        }
+        if (index >= baseLength) {
+            swiper.appendSlide(slides);
+            return;
+        }
+        let newActiveIndex = activeIndexBuffer > index ? activeIndexBuffer + 1 : activeIndexBuffer;
+        const slidesBuffer = [];
+        for (let i = baseLength - 1; i >= index; i -= 1) {
+            const currentSlide = swiper.slides[i];
+            if (!currentSlide)
+                continue;
+            currentSlide.remove();
+            slidesBuffer.unshift(currentSlide);
+        }
+        if (Array.isArray(slides)) {
+            for (let i = 0; i < slides.length; i += 1) {
+                const slide = slides[i];
+                if (slide)
+                    slidesEl.append(slide);
+            }
+            newActiveIndex =
+                activeIndexBuffer > index ? activeIndexBuffer + slides.length : activeIndexBuffer;
+        }
+        else {
+            slidesEl.append(slides);
+        }
+        for (let i = 0; i < slidesBuffer.length; i += 1) {
+            slidesEl.append(slidesBuffer[i]);
+        }
+        swiper.recalcSlides();
+        if (params.loop) {
+            swiper.loopCreate();
+        }
+        if (!params.observer || swiper.isElement) {
+            swiper.update();
+        }
+        if (params.loop) {
+            swiper.slideTo(newActiveIndex + (swiper.loopedSlides ?? 0), 0, false);
+        }
+        else {
+            swiper.slideTo(newActiveIndex, 0, false);
+        }
+    }
+
+    function appendSlide(slides) {
+        const swiper = this;
+        const { params, slidesEl } = swiper;
+        if (params.loop) {
+            swiper.loopDestroy();
+        }
+        const appendElement = (slideEl) => {
+            if (typeof slideEl === 'string') {
+                const tempDOM = document.createElement('div');
+                setInnerHTML(tempDOM, slideEl);
+                const child = tempDOM.children[0];
+                if (child)
+                    slidesEl.append(child);
+                setInnerHTML(tempDOM, '');
+            }
+            else {
+                slidesEl.append(slideEl);
+            }
+        };
+        if (Array.isArray(slides)) {
+            for (let i = 0; i < slides.length; i += 1) {
+                const slide = slides[i];
+                if (slide)
+                    appendElement(slide);
+            }
+        }
+        else {
+            appendElement(slides);
+        }
+        swiper.recalcSlides();
+        if (params.loop) {
+            swiper.loopCreate();
+        }
+        if (!params.observer || swiper.isElement) {
+            swiper.update();
+        }
+    }
+
+    function prependSlide(slides) {
+        const swiper = this;
+        const { params, activeIndex, slidesEl } = swiper;
+        if (params.loop) {
+            swiper.loopDestroy();
+        }
+        let newActiveIndex = activeIndex + 1;
+        const prependElement = (slideEl) => {
+            if (typeof slideEl === 'string') {
+                const tempDOM = document.createElement('div');
+                setInnerHTML(tempDOM, slideEl);
+                const child = tempDOM.children[0];
+                if (child)
+                    slidesEl.prepend(child);
+                setInnerHTML(tempDOM, '');
+            }
+            else {
+                slidesEl.prepend(slideEl);
+            }
+        };
+        if (Array.isArray(slides)) {
+            for (let i = 0; i < slides.length; i += 1) {
+                const slide = slides[i];
+                if (slide)
+                    prependElement(slide);
+            }
+            newActiveIndex = activeIndex + slides.length;
+        }
+        else {
+            prependElement(slides);
+        }
+        swiper.recalcSlides();
+        if (params.loop) {
+            swiper.loopCreate();
+        }
+        if (!params.observer || swiper.isElement) {
+            swiper.update();
+        }
+        swiper.slideTo(newActiveIndex, 0, false);
+    }
+
+    function removeAllSlides() {
+        const swiper = this;
+        const slidesIndexes = [];
+        for (let i = 0; i < swiper.slides.length; i += 1) {
+            slidesIndexes.push(i);
+        }
+        swiper.removeSlide(slidesIndexes);
+    }
+
+    function removeSlide(slidesIndexes) {
+        const swiper = this;
+        const { params, activeIndex } = swiper;
+        let activeIndexBuffer = activeIndex;
+        if (params.loop) {
+            activeIndexBuffer -= swiper.loopedSlides ?? 0;
+            swiper.loopDestroy();
+        }
+        let newActiveIndex = activeIndexBuffer;
+        if (Array.isArray(slidesIndexes)) {
+            for (let i = 0; i < slidesIndexes.length; i += 1) {
+                const indexToRemove = slidesIndexes[i];
+                if (swiper.slides[indexToRemove])
+                    swiper.slides[indexToRemove].remove();
+                if (indexToRemove < newActiveIndex)
+                    newActiveIndex -= 1;
+            }
+            newActiveIndex = Math.max(newActiveIndex, 0);
+        }
+        else {
+            const indexToRemove = slidesIndexes;
+            if (swiper.slides[indexToRemove])
+                swiper.slides[indexToRemove].remove();
+            if (indexToRemove < newActiveIndex)
+                newActiveIndex -= 1;
+            newActiveIndex = Math.max(newActiveIndex, 0);
+        }
+        swiper.recalcSlides();
+        if (params.loop) {
+            swiper.loopCreate();
+        }
+        if (!params.observer || swiper.isElement) {
+            swiper.update();
+        }
+        if (params.loop) {
+            swiper.slideTo(newActiveIndex + (swiper.loopedSlides ?? 0), 0, false);
+        }
+        else {
+            swiper.slideTo(newActiveIndex, 0, false);
+        }
+    }
+
+    const Manipulation = ({ swiper }) => {
+        Object.assign(swiper, {
+            appendSlide: appendSlide.bind(swiper),
+            prependSlide: prependSlide.bind(swiper),
+            addSlide: addSlide.bind(swiper),
+            removeSlide: removeSlide.bind(swiper),
+            removeAllSlides: removeAllSlides.bind(swiper),
+        });
+    };
+
+    function effectInit(params) {
+        const { effect, swiper, on, setTranslate, setTransition, overwriteParams, perspective, recreateShadows, getEffectParams, } = params;
+        on('beforeInit', () => {
+            if (swiper.params.effect !== effect)
+                return;
+            swiper.classNames.push(`${swiper.params.containerModifierClass}${effect}`);
+            if (perspective && perspective()) {
+                swiper.classNames.push(`${swiper.params.containerModifierClass}3d`);
+            }
+            const overwriteParamsResult = overwriteParams ? overwriteParams() : {};
+            Object.assign(swiper.params, overwriteParamsResult);
+            Object.assign(swiper.originalParams, overwriteParamsResult);
+        });
+        on('setTranslate _virtualUpdated', () => {
+            if (swiper.params.effect !== effect)
+                return;
+            setTranslate();
+        });
+        on('setTransition', (_s, duration) => {
+            if (swiper.params.effect !== effect)
+                return;
+            setTransition(duration);
+        });
+        on('transitionEnd', () => {
+            if (swiper.params.effect !== effect)
+                return;
+            if (recreateShadows) {
+                const effectParams = getEffectParams ? getEffectParams() : undefined;
+                if (!effectParams || !effectParams.slideShadows)
+                    return;
+                swiper.slides.forEach((slideEl) => {
+                    slideEl
+                        .querySelectorAll('.swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left')
+                        .forEach((shadowEl) => shadowEl.remove());
+                });
+                recreateShadows();
+            }
+        });
+        let requireUpdateOnVirtual = false;
+        on('virtualUpdate', () => {
+            if (swiper.params.effect !== effect)
+                return;
+            if (!swiper.slides.length) {
+                requireUpdateOnVirtual = true;
+            }
+            requestAnimationFrame(() => {
+                if (requireUpdateOnVirtual && swiper.slides && swiper.slides.length) {
+                    setTranslate();
+                    requireUpdateOnVirtual = false;
+                }
+            });
+        });
+    }
+
+    function effectTarget(_effectParams, slideEl) {
+        const transformEl = getSlideTransformEl(slideEl);
+        if (transformEl !== slideEl) {
+            transformEl.style.backfaceVisibility = 'hidden';
+            transformEl.style.setProperty('-webkit-backface-visibility', 'hidden');
+        }
+        return transformEl;
+    }
+
+    function effectVirtualTransitionEnd({ swiper, duration, transformElements, allSlides, }) {
+        const { activeIndex } = swiper;
+        const getSlide = (el) => {
+            if (!el.parentElement) {
+                // assume shadow root
+                return swiper.slides.find((slideEl) => slideEl.shadowRoot && slideEl.shadowRoot === el.parentNode);
+            }
+            if (isHTMLElement(el.parentElement))
+                return el.parentElement;
+            return undefined;
+        };
+        if (swiper.params.virtualTranslate && duration !== 0) {
+            let eventTriggered = false;
+            let transitionEndTarget;
+            if (allSlides) {
+                transitionEndTarget = transformElements;
+            }
+            else {
+                transitionEndTarget = transformElements.filter((transformEl) => {
+                    const el = transformEl.classList.contains('swiper-slide-transform')
+                        ? getSlide(transformEl)
+                        : transformEl;
+                    return !!el && swiper.getSlideIndex(el) === activeIndex;
+                });
+            }
+            transitionEndTarget.forEach((el) => {
+                elementTransitionEnd(el, () => {
+                    if (eventTriggered)
+                        return;
+                    if (!swiper || swiper.destroyed)
+                        return;
+                    eventTriggered = true;
+                    swiper.animating = false;
+                    const evt = new CustomEvent('transitionend', { bubbles: true, cancelable: true });
+                    swiper.wrapperEl.dispatchEvent(evt);
+                });
+            });
+        }
+    }
+
+    const EffectFade = ({ swiper, extendParams, on }) => {
+        extendParams({
+            fadeEffect: {
+                crossFade: false,
+                mode: 'default',
+            },
+        });
+        // duration of the pending `out-in` transition, passed from setTransition to
+        // setTranslate where the incoming slide is known
+        let outInDuration = 0;
+        function getParams() {
+            return swiper.params.fadeEffect;
+        }
+        function getMode() {
+            const params = getParams();
+            if (params.mode === 'default' && params.crossFade)
+                return 'cross-fade';
+            return params.mode;
+        }
+        const setTranslate = () => {
+            const { slides } = swiper;
+            const params = getParams();
+            const mode = getMode();
+            const outInTransition = mode === 'out-in' && outInDuration > 0;
+            const duration = outInDuration;
+            outInDuration = 0;
+            const targetEls = [];
+            const incomingEls = [];
+            let hasFadingOut = false;
+            for (let i = 0; i < slides.length; i += 1) {
+                const slideEl = slides[i];
+                const offset = slideEl.swiperSlideOffset ?? 0;
+                let tx = -offset;
+                if (!swiper.params.virtualTranslate)
+                    tx -= swiper.translate;
+                let ty = 0;
+                if (!swiper.isHorizontal()) {
+                    ty = tx;
+                    tx = 0;
+                }
+                const slideProgress = slideEl.progress ?? 0;
+                let slideOpacity;
+                if (mode === 'cross-fade') {
+                    slideOpacity = Math.max(1 - Math.abs(slideProgress), 0);
+                }
+                else if (mode === 'out-in') {
+                    slideOpacity = Math.max(1 - 2 * Math.abs(slideProgress), 0);
+                }
+                else {
+                    slideOpacity = 1 + Math.min(Math.max(slideProgress, -1), 0);
+                }
+                const targetEl = effectTarget(params, slideEl);
+                if (outInTransition) {
+                    const prevOpacity = parseFloat(targetEl.style.opacity);
+                    if (slideOpacity === 0 && prevOpacity > 0)
+                        hasFadingOut = true;
+                    if (slideOpacity > 0)
+                        incomingEls.push(targetEl);
+                    targetEls.push(targetEl);
+                }
+                targetEl.style.opacity = String(slideOpacity);
+                targetEl.style.transform = `translate3d(${tx}px, ${ty}px, 0px)`;
+            }
+            if (outInTransition) {
+                targetEls.forEach((el) => {
+                    const delayed = hasFadingOut && incomingEls.includes(el);
+                    el.style.transitionDuration = `${duration / 2}ms`;
+                    el.style.transitionDelay = delayed ? `${duration / 2}ms` : '0ms';
+                });
+                effectVirtualTransitionEnd({
+                    swiper,
+                    duration,
+                    transformElements: incomingEls,
+                    allSlides: true,
+                });
+            }
+        };
+        const setTransition = (duration) => {
+            const mode = getMode();
+            const transformElements = swiper.slides.map((slideEl) => getSlideTransformEl(slideEl));
+            transformElements.forEach((el) => {
+                el.style.transitionDuration = `${duration}ms`;
+                if (mode === 'out-in' && duration === 0)
+                    el.style.transitionDelay = '';
+            });
+            if (mode === 'out-in' && duration > 0 && !swiper.params.cssMode) {
+                // sequencing (half durations, delay on the incoming slide) and the
+                // transitionend listener are set in setTranslate, which runs right after
+                // with up-to-date slides progress. Attaching transitionend here to all
+                // slides would end the transition when outgoing slides finish at half time
+                outInDuration = duration;
+                return;
+            }
+            effectVirtualTransitionEnd({ swiper, duration, transformElements, allSlides: true });
+        };
+        effectInit({
+            effect: 'fade',
+            swiper,
+            on,
+            setTranslate,
+            setTransition,
+            overwriteParams: () => ({
+                slidesPerView: 1,
+                slidesPerGroup: 1,
+                watchSlidesProgress: true,
+                spaceBetween: 0,
+                virtualTranslate: !swiper.params.cssMode,
+            }),
+        });
+    };
+
+    const EffectCube = ({ swiper, extendParams, on }) => {
+        extendParams({
+            cubeEffect: {
+                slideShadows: true,
+                shadow: true,
+                shadowOffset: 20,
+                shadowScale: 0.94,
+            },
+        });
+        function getParams() {
+            return swiper.params.cubeEffect;
+        }
+        const createSlideShadows = (slideEl, progress, isHorizontal) => {
+            let shadowBefore = isHorizontal
+                ? slideEl.querySelector('.swiper-slide-shadow-left')
+                : slideEl.querySelector('.swiper-slide-shadow-top');
+            let shadowAfter = isHorizontal
+                ? slideEl.querySelector('.swiper-slide-shadow-right')
+                : slideEl.querySelector('.swiper-slide-shadow-bottom');
+            if (!shadowBefore) {
+                shadowBefore = createElement('div', `swiper-slide-shadow-cube swiper-slide-shadow-${isHorizontal ? 'left' : 'top'}`.split(' '));
+                slideEl.append(shadowBefore);
+            }
+            if (!shadowAfter) {
+                shadowAfter = createElement('div', `swiper-slide-shadow-cube swiper-slide-shadow-${isHorizontal ? 'right' : 'bottom'}`.split(' '));
+                slideEl.append(shadowAfter);
+            }
+            if (shadowBefore)
+                shadowBefore.style.opacity = String(Math.max(-progress, 0));
+            if (shadowAfter)
+                shadowAfter.style.opacity = String(Math.max(progress, 0));
+        };
+        const recreateShadows = () => {
+            // create new ones
+            const isHorizontal = swiper.isHorizontal();
+            swiper.slides.forEach((slideEl) => {
+                const progress = Math.max(Math.min(slideEl.progress ?? 0, 1), -1);
+                createSlideShadows(slideEl, progress, isHorizontal);
+            });
+        };
+        const setTranslate = () => {
+            const { el, wrapperEl, slides, width: swiperWidth, height: swiperHeight, rtlTranslate: rtl, size: swiperSize, } = swiper;
+            const r = getRotateFix(swiper);
+            const params = getParams();
+            const isHorizontal = swiper.isHorizontal();
+            const isVirtual = !!(swiper.virtual && swiper.params.virtual?.enabled);
+            let wrapperRotate = 0;
+            let cubeShadowEl = null;
+            if (params.shadow) {
+                if (isHorizontal) {
+                    cubeShadowEl = swiper.wrapperEl.querySelector('.swiper-cube-shadow');
+                    if (!cubeShadowEl) {
+                        cubeShadowEl = createElement('div', 'swiper-cube-shadow');
+                        swiper.wrapperEl.append(cubeShadowEl);
+                    }
+                    cubeShadowEl.style.height = `${swiperWidth}px`;
+                }
+                else {
+                    cubeShadowEl = el.querySelector('.swiper-cube-shadow');
+                    if (!cubeShadowEl) {
+                        cubeShadowEl = createElement('div', 'swiper-cube-shadow');
+                        el.append(cubeShadowEl);
+                    }
+                }
+            }
+            for (let i = 0; i < slides.length; i += 1) {
+                const slideEl = slides[i];
+                let slideIndex = i;
+                if (isVirtual) {
+                    slideIndex = parseInt(slideEl.getAttribute('data-swiper-slide-index') ?? '0', 10);
+                }
+                let slideAngle = slideIndex * 90;
+                let round = Math.floor(slideAngle / 360);
+                if (rtl) {
+                    slideAngle = -slideAngle;
+                    round = Math.floor(-slideAngle / 360);
+                }
+                const progress = Math.max(Math.min(slideEl.progress ?? 0, 1), -1);
+                let tx = 0;
+                let ty = 0;
+                let tz = 0;
+                if (slideIndex % 4 === 0) {
+                    tx = -round * 4 * swiperSize;
+                    tz = 0;
+                }
+                else if ((slideIndex - 1) % 4 === 0) {
+                    tx = 0;
+                    tz = -round * 4 * swiperSize;
+                }
+                else if ((slideIndex - 2) % 4 === 0) {
+                    tx = swiperSize + round * 4 * swiperSize;
+                    tz = swiperSize;
+                }
+                else if ((slideIndex - 3) % 4 === 0) {
+                    tx = -swiperSize;
+                    tz = 3 * swiperSize + swiperSize * 4 * round;
+                }
+                if (rtl) {
+                    tx = -tx;
+                }
+                if (!isHorizontal) {
+                    ty = tx;
+                    tx = 0;
+                }
+                const transform = `rotateX(${r(isHorizontal ? 0 : -slideAngle)}deg) rotateY(${r(isHorizontal ? slideAngle : 0)}deg) translate3d(${tx}px, ${ty}px, ${tz}px)`;
+                if (progress <= 1 && progress > -1) {
+                    wrapperRotate = slideIndex * 90 + progress * 90;
+                    if (rtl)
+                        wrapperRotate = -slideIndex * 90 - progress * 90;
+                }
+                slideEl.style.transform = transform;
+                if (params.slideShadows) {
+                    createSlideShadows(slideEl, progress, isHorizontal);
+                }
+            }
+            wrapperEl.style.transformOrigin = `50% 50% -${swiperSize / 2}px`;
+            wrapperEl.style.setProperty('-webkit-transform-origin', `50% 50% -${swiperSize / 2}px`);
+            if (params.shadow && cubeShadowEl) {
+                if (isHorizontal) {
+                    cubeShadowEl.style.transform = `translate3d(0px, ${swiperWidth / 2 + params.shadowOffset}px, ${-swiperWidth / 2}px) rotateX(89.99deg) rotateZ(0deg) scale(${params.shadowScale})`;
+                }
+                else {
+                    const shadowAngle = Math.abs(wrapperRotate) - Math.floor(Math.abs(wrapperRotate) / 90) * 90;
+                    const multiplier = 1.5 -
+                        (Math.sin((shadowAngle * 2 * Math.PI) / 360) / 2 +
+                            Math.cos((shadowAngle * 2 * Math.PI) / 360) / 2);
+                    const scale1 = params.shadowScale;
+                    const scale2 = params.shadowScale / multiplier;
+                    const offset = params.shadowOffset;
+                    cubeShadowEl.style.transform = `scale3d(${scale1}, 1, ${scale2}) translate3d(0px, ${swiperHeight / 2 + offset}px, ${-swiperHeight / 2 / scale2}px) rotateX(-89.99deg)`;
+                }
+            }
+            wrapperEl.style.transform = `translate3d(0px,0,0px) rotateX(${r(swiper.isHorizontal() ? 0 : wrapperRotate)}deg) rotateY(${r(swiper.isHorizontal() ? -wrapperRotate : 0)}deg)`;
+            wrapperEl.style.setProperty('--swiper-cube-translate-z', '0px');
+        };
+        const setTransition = (duration) => {
+            const { el, slides } = swiper;
+            slides.forEach((slideEl) => {
+                slideEl.style.transitionDuration = `${duration}ms`;
+                slideEl
+                    .querySelectorAll('.swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left')
+                    .forEach((subEl) => {
+                    subEl.style.transitionDuration = `${duration}ms`;
+                });
+            });
+            if (swiper.params.cubeEffect?.shadow && !swiper.isHorizontal()) {
+                const shadowEl = el.querySelector('.swiper-cube-shadow');
+                if (shadowEl)
+                    shadowEl.style.transitionDuration = `${duration}ms`;
+            }
+        };
+        effectInit({
+            effect: 'cube',
+            swiper,
+            on,
+            setTranslate,
+            setTransition,
+            recreateShadows,
+            getEffectParams: () => swiper.params.cubeEffect,
+            perspective: () => true,
+            overwriteParams: () => ({
+                slidesPerView: 1,
+                slidesPerGroup: 1,
+                watchSlidesProgress: true,
+                resistanceRatio: 0,
+                spaceBetween: 0,
+                centeredSlides: false,
+                virtualTranslate: true,
+            }),
+        });
+    };
+
+    function createShadow(suffix, slideEl, side) {
+        const shadowClass = `swiper-slide-shadow${side ? `-${side}` : ''}${suffix ? ` swiper-slide-shadow-${suffix}` : ''}`;
+        const shadowContainer = getSlideTransformEl(slideEl);
+        const selector = `.${shadowClass.split(' ').join('.')}`;
+        const existing = shadowContainer.querySelector(selector);
+        if (existing)
+            return existing;
+        const created = createElement('div', shadowClass.split(' '));
+        shadowContainer.append(created);
+        return created;
+    }
+
+    const EffectFlip = ({ swiper, extendParams, on }) => {
+        extendParams({
+            flipEffect: {
+                slideShadows: true,
+                limitRotation: true,
+            },
+        });
+        function getParams() {
+            return swiper.params.flipEffect;
+        }
+        const createSlideShadows = (slideEl, progress) => {
+            let shadowBefore = swiper.isHorizontal()
+                ? slideEl.querySelector('.swiper-slide-shadow-left')
+                : slideEl.querySelector('.swiper-slide-shadow-top');
+            let shadowAfter = swiper.isHorizontal()
+                ? slideEl.querySelector('.swiper-slide-shadow-right')
+                : slideEl.querySelector('.swiper-slide-shadow-bottom');
+            if (!shadowBefore) {
+                shadowBefore = createShadow('flip', slideEl, swiper.isHorizontal() ? 'left' : 'top');
+            }
+            if (!shadowAfter) {
+                shadowAfter = createShadow('flip', slideEl, swiper.isHorizontal() ? 'right' : 'bottom');
+            }
+            if (shadowBefore)
+                shadowBefore.style.opacity = String(Math.max(-progress, 0));
+            if (shadowAfter)
+                shadowAfter.style.opacity = String(Math.max(progress, 0));
+        };
+        const recreateShadows = () => {
+            // Set shadows
+            const params = getParams();
+            swiper.slides.forEach((slideEl) => {
+                let progress = slideEl.progress ?? 0;
+                if (params.limitRotation) {
+                    progress = Math.max(Math.min(progress, 1), -1);
+                }
+                createSlideShadows(slideEl, progress);
+            });
+        };
+        const setTranslate = () => {
+            const { slides, rtlTranslate: rtl } = swiper;
+            const params = getParams();
+            const rotateFix = getRotateFix(swiper);
+            for (let i = 0; i < slides.length; i += 1) {
+                const slideEl = slides[i];
+                let progress = slideEl.progress ?? 0;
+                if (params.limitRotation) {
+                    progress = Math.max(Math.min(progress, 1), -1);
+                }
+                const offset = slideEl.swiperSlideOffset ?? 0;
+                const rotate = -180 * progress;
+                let rotateY = rotate;
+                let rotateX = 0;
+                let tx = swiper.params.cssMode ? -offset - swiper.translate : -offset;
+                let ty = 0;
+                if (!swiper.isHorizontal()) {
+                    ty = tx;
+                    tx = 0;
+                    rotateX = -rotateY;
+                    rotateY = 0;
+                }
+                else if (rtl) {
+                    rotateY = -rotateY;
+                }
+                slideEl.style.zIndex = String(-Math.abs(Math.round(progress)) + slides.length);
+                if (params.slideShadows) {
+                    createSlideShadows(slideEl, progress);
+                }
+                const transform = `translate3d(${tx}px, ${ty}px, 0px) rotateX(${rotateFix(rotateX)}deg) rotateY(${rotateFix(rotateY)}deg)`;
+                const targetEl = effectTarget(params, slideEl);
+                targetEl.style.transform = transform;
+            }
+        };
+        const setTransition = (duration) => {
+            const transformElements = swiper.slides.map((slideEl) => getSlideTransformEl(slideEl));
+            transformElements.forEach((el) => {
+                el.style.transitionDuration = `${duration}ms`;
+                el.querySelectorAll('.swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left').forEach((shadowEl) => {
+                    shadowEl.style.transitionDuration = `${duration}ms`;
+                });
+            });
+            effectVirtualTransitionEnd({ swiper, duration, transformElements });
+        };
+        effectInit({
+            effect: 'flip',
+            swiper,
+            on,
+            setTranslate,
+            setTransition,
+            recreateShadows,
+            getEffectParams: () => swiper.params.flipEffect,
+            perspective: () => true,
+            overwriteParams: () => ({
+                slidesPerView: 1,
+                slidesPerGroup: 1,
+                watchSlidesProgress: true,
+                spaceBetween: 0,
+                virtualTranslate: !swiper.params.cssMode,
+            }),
+        });
+    };
+
+    const EffectCoverflow = ({ swiper, extendParams, on }) => {
+        extendParams({
+            coverflowEffect: {
+                rotate: 50,
+                stretch: 0,
+                depth: 100,
+                scale: 1,
+                modifier: 1,
+                slideShadows: true,
+            },
+        });
+        function getParams() {
+            return swiper.params.coverflowEffect;
+        }
+        const setTranslate = () => {
+            const { width: swiperWidth, height: swiperHeight, slides, slidesSizesGrid } = swiper;
+            const params = getParams();
+            const isHorizontal = swiper.isHorizontal();
+            const transform = swiper.translate;
+            const center = isHorizontal ? -transform + swiperWidth / 2 : -transform + swiperHeight / 2;
+            const rotate = isHorizontal ? params.rotate : -params.rotate;
+            const translate = params.depth;
+            const r = getRotateFix(swiper);
+            // Each slide offset from center
+            for (let i = 0, length = slides.length; i < length; i += 1) {
+                const slideEl = slides[i];
+                const slideSize = slidesSizesGrid[i];
+                const slideOffset = slideEl.swiperSlideOffset ?? 0;
+                const centerOffset = (center - slideOffset - slideSize / 2) / slideSize;
+                const offsetMultiplier = typeof params.modifier === 'function'
+                    ? params.modifier(centerOffset)
+                    : centerOffset * params.modifier;
+                let rotateY = isHorizontal ? rotate * offsetMultiplier : 0;
+                let rotateX = isHorizontal ? 0 : rotate * offsetMultiplier;
+                // var rotateZ = 0
+                let translateZ = -translate * Math.abs(offsetMultiplier);
+                let stretch = typeof params.stretch === 'string' && params.stretch.indexOf('%') !== -1
+                    ? (parseFloat(params.stretch) / 100) * slideSize
+                    : params.stretch;
+                let translateY = isHorizontal ? 0 : stretch * offsetMultiplier;
+                let translateX = isHorizontal ? stretch * offsetMultiplier : 0;
+                let scale = 1 - (1 - params.scale) * Math.abs(offsetMultiplier);
+                // Fix for ultra small values
+                if (Math.abs(translateX) < 0.001)
+                    translateX = 0;
+                if (Math.abs(translateY) < 0.001)
+                    translateY = 0;
+                if (Math.abs(translateZ) < 0.001)
+                    translateZ = 0;
+                if (Math.abs(rotateY) < 0.001)
+                    rotateY = 0;
+                if (Math.abs(rotateX) < 0.001)
+                    rotateX = 0;
+                if (Math.abs(scale) < 0.001)
+                    scale = 0;
+                const slideTransform = `translate3d(${translateX}px,${translateY}px,${translateZ}px)  rotateX(${r(rotateX)}deg) rotateY(${r(rotateY)}deg) scale(${scale})`;
+                const targetEl = effectTarget(params, slideEl);
+                targetEl.style.transform = slideTransform;
+                slideEl.style.zIndex = String(-Math.abs(Math.round(offsetMultiplier)) + 1);
+                if (params.slideShadows) {
+                    // Set shadows
+                    let shadowBeforeEl = isHorizontal
+                        ? slideEl.querySelector('.swiper-slide-shadow-left')
+                        : slideEl.querySelector('.swiper-slide-shadow-top');
+                    let shadowAfterEl = isHorizontal
+                        ? slideEl.querySelector('.swiper-slide-shadow-right')
+                        : slideEl.querySelector('.swiper-slide-shadow-bottom');
+                    if (!shadowBeforeEl) {
+                        shadowBeforeEl = createShadow('coverflow', slideEl, isHorizontal ? 'left' : 'top');
+                    }
+                    if (!shadowAfterEl) {
+                        shadowAfterEl = createShadow('coverflow', slideEl, isHorizontal ? 'right' : 'bottom');
+                    }
+                    if (shadowBeforeEl)
+                        shadowBeforeEl.style.opacity = String(offsetMultiplier > 0 ? offsetMultiplier : 0);
+                    if (shadowAfterEl)
+                        shadowAfterEl.style.opacity = String(-offsetMultiplier > 0 ? -offsetMultiplier : 0);
+                }
+            }
+        };
+        const setTransition = (duration) => {
+            const transformElements = swiper.slides.map((slideEl) => getSlideTransformEl(slideEl));
+            transformElements.forEach((el) => {
+                el.style.transitionDuration = `${duration}ms`;
+                el.querySelectorAll('.swiper-slide-shadow-top, .swiper-slide-shadow-right, .swiper-slide-shadow-bottom, .swiper-slide-shadow-left').forEach((shadowEl) => {
+                    shadowEl.style.transitionDuration = `${duration}ms`;
+                });
+            });
+        };
+        effectInit({
+            effect: 'coverflow',
+            swiper,
+            on,
+            setTranslate,
+            setTransition,
+            perspective: () => true,
+            overwriteParams: () => ({
+                watchSlidesProgress: true,
+            }),
+        });
+    };
+
+    const EffectCreative = ({ swiper, extendParams, on }) => {
+        extendParams({
+            creativeEffect: {
+                limitProgress: 1,
+                shadowPerProgress: false,
+                progressMultiplier: 1,
+                perspective: true,
+                prev: {
+                    translate: [0, 0, 0],
+                    rotate: [0, 0, 0],
+                    opacity: 1,
+                    scale: 1,
+                },
+                next: {
+                    translate: [0, 0, 0],
+                    rotate: [0, 0, 0],
+                    opacity: 1,
+                    scale: 1,
+                },
+            },
+        });
+        function getParams() {
+            return swiper.params.creativeEffect;
+        }
+        const getTranslateValue = (value) => {
+            if (typeof value === 'string')
+                return value;
+            return `${value}px`;
+        };
+        const setTranslate = () => {
+            const { slides, wrapperEl, slidesSizesGrid } = swiper;
+            const params = getParams();
+            const { progressMultiplier: multiplier } = params;
+            const isCenteredSlides = swiper.params.centeredSlides;
+            const rotateFix = getRotateFix(swiper);
+            if (isCenteredSlides) {
+                const margin = slidesSizesGrid[0] / 2 - (swiper.params.slidesOffsetBefore ?? 0);
+                wrapperEl.style.transform = `translateX(calc(50% - ${margin}px))`;
+            }
+            for (let i = 0; i < slides.length; i += 1) {
+                const slideEl = slides[i];
+                const slideProgress = slideEl.progress ?? 0;
+                const progress = Math.min(Math.max(slideProgress, -params.limitProgress), params.limitProgress);
+                let originalProgress = progress;
+                if (!isCenteredSlides) {
+                    originalProgress = Math.min(Math.max(slideEl.originalProgress ?? 0, -params.limitProgress), params.limitProgress);
+                }
+                const offset = slideEl.swiperSlideOffset ?? 0;
+                const t = [
+                    swiper.params.cssMode ? -offset - swiper.translate : -offset,
+                    0,
+                    0,
+                ];
+                const r = [0, 0, 0];
+                let custom = false;
+                if (!swiper.isHorizontal()) {
+                    t[1] = t[0];
+                    t[0] = 0;
+                }
+                let data = {
+                    translate: [0, 0, 0],
+                    rotate: [0, 0, 0],
+                    scale: 1,
+                    opacity: 1,
+                };
+                if (progress < 0) {
+                    data = params.next;
+                    custom = true;
+                }
+                else if (progress > 0) {
+                    data = params.prev;
+                    custom = true;
+                }
+                // set translate
+                t.forEach((value, index) => {
+                    t[index] = `calc(${value}px + (${getTranslateValue(data.translate[index])} * ${Math.abs(progress * multiplier)}))`;
+                });
+                // set rotates
+                r.forEach((_value, index) => {
+                    r[index] = data.rotate[index] * Math.abs(progress * multiplier);
+                });
+                slideEl.style.zIndex = String(-Math.abs(Math.round(slideProgress)) + slides.length);
+                const translateString = t.join(', ');
+                const rotateString = `rotateX(${rotateFix(r[0])}deg) rotateY(${rotateFix(r[1])}deg) rotateZ(${rotateFix(r[2])}deg)`;
+                const scaleString = originalProgress < 0
+                    ? `scale(${1 + (1 - data.scale) * originalProgress * multiplier})`
+                    : `scale(${1 - (1 - data.scale) * originalProgress * multiplier})`;
+                const opacityString = originalProgress < 0
+                    ? 1 + (1 - data.opacity) * originalProgress * multiplier
+                    : 1 - (1 - data.opacity) * originalProgress * multiplier;
+                const transform = `translate3d(${translateString}) ${rotateString} ${scaleString}`;
+                // Set shadows
+                if ((custom && data.shadow) || !custom) {
+                    let shadowEl = slideEl.querySelector('.swiper-slide-shadow');
+                    if (!shadowEl && data.shadow) {
+                        shadowEl = createShadow('creative', slideEl);
+                    }
+                    if (shadowEl) {
+                        const shadowOpacity = params.shadowPerProgress
+                            ? progress * (1 / params.limitProgress)
+                            : progress;
+                        shadowEl.style.opacity = String(Math.min(Math.max(Math.abs(shadowOpacity), 0), 1));
+                    }
+                }
+                const targetEl = effectTarget(params, slideEl);
+                targetEl.style.transform = transform;
+                targetEl.style.opacity = String(opacityString);
+                if (data.origin) {
+                    targetEl.style.transformOrigin = data.origin;
+                }
+            }
+        };
+        const setTransition = (duration) => {
+            const transformElements = swiper.slides.map((slideEl) => getSlideTransformEl(slideEl));
+            transformElements.forEach((el) => {
+                el.style.transitionDuration = `${duration}ms`;
+                el.querySelectorAll('.swiper-slide-shadow').forEach((shadowEl) => {
+                    shadowEl.style.transitionDuration = `${duration}ms`;
+                });
+            });
+            effectVirtualTransitionEnd({ swiper, duration, transformElements, allSlides: true });
+        };
+        effectInit({
+            effect: 'creative',
+            swiper,
+            on,
+            setTranslate,
+            setTransition,
+            perspective: () => getParams().perspective,
+            overwriteParams: () => ({
+                watchSlidesProgress: true,
+                virtualTranslate: !swiper.params.cssMode,
+            }),
+        });
+    };
+
+    const EffectCards = ({ swiper, extendParams, on }) => {
+        extendParams({
+            cardsEffect: {
+                slideShadows: true,
+                rotate: true,
+                perSlideRotate: 2,
+                perSlideOffset: 8,
+            },
+        });
+        function getParams() {
+            return swiper.params.cardsEffect;
+        }
+        const setTranslate = () => {
+            const { slides, activeIndex, rtlTranslate: rtl } = swiper;
+            const params = getParams();
+            const { startTranslate, isTouched } = swiper.touchEventsData;
+            const currentTranslate = rtl ? -swiper.translate : swiper.translate;
+            for (let i = 0; i < slides.length; i += 1) {
+                const slideEl = slides[i];
+                const slideProgress = slideEl.progress ?? 0;
+                const progress = Math.min(Math.max(slideProgress, -4), 4);
+                let offset = slideEl.swiperSlideOffset ?? 0;
+                if (swiper.params.centeredSlides && !swiper.params.cssMode) {
+                    swiper.wrapperEl.style.transform = `translateX(${swiper.minTranslate()}px)`;
+                }
+                if (swiper.params.centeredSlides && swiper.params.cssMode) {
+                    offset -= slides[0].swiperSlideOffset ?? 0;
+                }
+                let tX = swiper.params.cssMode ? -offset - swiper.translate : -offset;
+                let tY = 0;
+                const tZ = -100 * Math.abs(progress);
+                let scale = 1;
+                let rotate = -params.perSlideRotate * progress;
+                let tXAdd = params.perSlideOffset - Math.abs(progress) * 0.75;
+                const slideIndex = swiper.virtual && swiper.params.virtual?.enabled ? swiper.virtual.from + i : i;
+                const isSwipeToNext = (slideIndex === activeIndex || slideIndex === activeIndex - 1) &&
+                    progress > 0 &&
+                    progress < 1 &&
+                    (isTouched || swiper.params.cssMode) &&
+                    (currentTranslate ?? 0) < (startTranslate ?? 0);
+                const isSwipeToPrev = (slideIndex === activeIndex || slideIndex === activeIndex + 1) &&
+                    progress < 0 &&
+                    progress > -1 &&
+                    (isTouched || swiper.params.cssMode) &&
+                    (currentTranslate ?? 0) > (startTranslate ?? 0);
+                if (isSwipeToNext || isSwipeToPrev) {
+                    const subProgress = (1 - Math.abs((Math.abs(progress) - 0.5) / 0.5)) ** 0.5;
+                    rotate += -28 * progress * subProgress;
+                    scale += -0.5 * subProgress;
+                    tXAdd += 96 * subProgress;
+                    tY = `${(params.rotate || swiper.isHorizontal() ? -25 : 0) * subProgress * Math.abs(progress)}%`;
+                }
+                if (progress < 0) {
+                    // next
+                    tX = `calc(${tX}px ${rtl ? '-' : '+'} (${tXAdd * Math.abs(progress)}%))`;
+                }
+                else if (progress > 0) {
+                    // prev
+                    // wrap the value in parentheses instead of prepending `-` to the string,
+                    // as a negative tXAdd would otherwise produce an invalid `--` in calc()
+                    tX = `calc(${tX}px ${rtl ? '-' : '+'} (${-tXAdd * Math.abs(progress)}%))`;
+                }
+                else {
+                    tX = `${tX}px`;
+                }
+                if (!swiper.isHorizontal()) {
+                    const prevY = tY;
+                    tY = tX;
+                    tX = prevY;
+                }
+                const scaleString = progress < 0 ? `${1 + (1 - scale) * progress}` : `${1 - (1 - scale) * progress}`;
+                const transform = `
+        translate3d(${tX}, ${tY}, ${tZ}px)
+        rotateZ(${params.rotate ? (rtl ? -rotate : rotate) : 0}deg)
+        scale(${scaleString})
+      `;
+                if (params.slideShadows) {
+                    // Set shadows
+                    let shadowEl = slideEl.querySelector('.swiper-slide-shadow');
+                    if (!shadowEl) {
+                        shadowEl = createShadow('cards', slideEl);
+                    }
+                    if (shadowEl)
+                        shadowEl.style.opacity = String(Math.min(Math.max((Math.abs(progress) - 0.5) / 0.5, 0), 1));
+                }
+                slideEl.style.zIndex = String(-Math.abs(Math.round(slideProgress)) + slides.length);
+                const targetEl = effectTarget(params, slideEl);
+                targetEl.style.transform = transform;
+            }
+        };
+        const setTransition = (duration) => {
+            const transformElements = swiper.slides.map((slideEl) => getSlideTransformEl(slideEl));
+            transformElements.forEach((el) => {
+                el.style.transitionDuration = `${duration}ms`;
+                el.querySelectorAll('.swiper-slide-shadow').forEach((shadowEl) => {
+                    shadowEl.style.transitionDuration = `${duration}ms`;
+                });
+            });
+            effectVirtualTransitionEnd({ swiper, duration, transformElements });
+        };
+        effectInit({
+            effect: 'cards',
+            swiper,
+            on,
+            setTranslate,
+            setTransition,
+            perspective: () => true,
+            overwriteParams: () => ({
+                _loopSwapReset: false,
+                watchSlidesProgress: true,
+                loopAdditionalSlides: getParams().rotate ? 3 : 2,
+                centeredSlides: true,
+                virtualTranslate: !swiper.params.cssMode,
+            }),
+        });
+    };
+
+    /**
+     * Swiper 14.4.0
+     * Most modern mobile touch slider and framework with hardware accelerated transitions
+     * https://swiperjs.com
+     *
+     * Copyright 2014-2026 Vladimir Kharlampidi
+     *
+     * Released under the MIT License
+     *
+     * Released on: October 30, 2026
+     */
+
+
+    // Swiper Class
+    const modules = [
+    Virtual,
+      Keyboard,
+      Mousewheel,
+      Navigation,
+      Pagination,
+      Scrollbar,
+      Parallax,
+      Zoom,
+      Controller,
+      A11y,
+      History,
+      HashNavigation,
+      Autoplay,
+      Thumb,
+      FreeMode,
+      Grid,
+      Manipulation,
+      EffectFade,
+      EffectCube,
+      EffectFlip,
+      EffectCoverflow,
+      EffectCreative,
+      EffectCards
+    ];
+    Swiper.use(modules);
+
+    return Swiper;
+
+})();
+/* END PINNED SWIPER */
+// Keep existing theme CSS arrows; v12+ otherwise inserts new SVG icons.
+Swiper.extendDefaults({navigation:{addIcons:false}});
+// v11 sized slides before subtracting edge offsets. Preserve that theme geometry.
+const themeUpdateSlides=Swiper.prototype.updateSlides;
+Swiper.prototype.updateSlides=function(){
+  const size=this.size;
+  const offset=value=>typeof value==="function"?value.call(this):value||0;
+  this.size=size+offset(this.params.slidesOffsetBefore)+offset(this.params.slidesOffsetAfter);
+  try{return themeUpdateSlides.call(this);}finally{this.size=size;}
+};
+// v14 loop mode requires enough physical slides for centered fractional views.
+// Repeat existing artwork only on the two navigation-only Work Wise hero galleries.
+Swiper.use(function themeLoopCapacity({swiper,on}){
+  const syncCopies=()=>requestAnimationFrame(()=>{if(swiper.destroyed)return;swiper.slides?.forEach(slide=>{if(slide.dataset.themeLogicalIndex!==undefined)slide.setAttribute("aria-label",`${Number(slide.dataset.themeLogicalIndex)+1} / ${swiper.themeLogicalCount}`);if(slide.hasAttribute("data-theme-loop-copy")){const active=slide.classList.contains(swiper.params.slideActiveClass);slide.style.visibility=active?"":"hidden";slide.setAttribute("aria-hidden",String(!active));}});});
+  on("init slideChange loopFix transitionEnd",syncCopies);
+  on("beforeInit",()=>{
+    if(!swiper.el.closest(".workwise-space-detail-banner-slider,.workwise-location-detail-banner-slider")||!swiper.params.loop)return;
+    const originals=[...swiper.slidesEl.children].filter(e=>e.classList.contains("swiper-slide"));
+    const views=[swiper.params.slidesPerView,...Object.values(swiper.params.breakpoints||{}).map(p=>p.slidesPerView)].filter(v=>typeof v==="number");
+    const required=Math.ceil(Math.max(...views))*2;
+    if(originals.length<2||originals.length>=required)return;
+    swiper.themeLogicalCount=originals.length;originals.forEach((slide,index)=>slide.dataset.themeLogicalIndex=String(index));let count=originals.length;
+    while(count<required){for(const original of originals){const clone=original.cloneNode(true);clone.removeAttribute("id");clone.dataset.themeLoopCopy="";clone.style.visibility="hidden";clone.setAttribute("aria-hidden","true");clone.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));clone.querySelectorAll("a,button,input,select,textarea,[tabindex]").forEach(e=>e.tabIndex=-1);swiper.slidesEl.append(clone);count++;}}
+  });
+});
+window.Swiper = Swiper;
 
 /***/ }),
 

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "Compiled-VA-and-Developer-Practices-Report-2026-11-22-v1-patch.html",
+    "bytes": 30748,
+    "sha256": "5aa91ce5f769a86729ead8ba89a44335b8e52259c99422897adc5939f724561c"
+  },
+  {
+    "file": "Compiled-VA-and-Developer-Practices-Report-2026-11-22-v1-patch.md",
+    "bytes": 26738,
+    "sha256": "73078776ab5866cbe584d4959ec01d45736542f8921fe26f7609f4b3dd38c8a4"
+  },
+  {
+    "file": "Compiled-VA-and-Developer-Practices-Report-2026-11-22-v1-patch.pdf",
+    "bytes": 126312,
+    "sha256": "9dbd8aa82f26b92acf003602747229435692b99137d12a65ba2697828db3225e"
+  },
+  {
+    "file": "README.md",
+    "bytes": 1542,
+    "sha256": "6c4c66958d1dc9bb75e653bf7cd81ac7fefa1f34397c04fccfc380e3a7e0fef6"
+  },
+  {
+    "file": "scan-results.json",
+    "bytes": 47255,
+    "sha256": "14772044a53ef7eef05d893b490d7c4f78fe748dd864c0519bb3d19b60b84b4f"
+  }
+]

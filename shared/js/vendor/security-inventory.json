@@ -1,0 +1,14 @@
+[
+  {
+    "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/js/app.js",
+    "component": "Swiper",
+    "version": "14.4.0",
+    "sha256": "47f0a06de423a5feb3566fb0118f2e9b847c00d26c8ecc6065927a4f609d7fe1"
+  },
+  {
+    "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/js/app.js",
+    "component": "Swiper",
+    "version": "14.4.0",
+    "sha256": "2fe0cd0accf2146de46a780554f2e98ee2fc11f1ca34efa2e54003bc0b8de3bd"
+  }
+]

@@ -4,6 +4,9 @@ services:
     name: ceosuite-website
     runtime: static
     branch: main
+    envVars:
+      - key: NODE_VERSION
+        value: "22.23.5"
     buildCommand: npm run build
     staticPublishPath: ./dist
     routes:
@@ -13,3 +16,22 @@ services:
       - type: redirect
         source: /workwise/
         destination: /workwise/en-hk/
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=()"
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000"
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://www.google.com https://maps.google.com https://my.matterport.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"

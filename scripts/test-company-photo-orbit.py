@@ -1,3 +1,5 @@
+from tempfile import gettempdir
+from pathlib import Path
 """Company carousel, static copy, responsive bounds and glass button regressions."""
 import os
 from playwright.sync_api import sync_playwright
@@ -48,6 +50,6 @@ with sync_playwright() as p:
         assert not errors,errors
         print('PASS',width,'rotation, static content, buttons, mobile bounds and reduced motion',flush=True)
         if width==390:
-            orbit.screenshot(path='C:/Users/ezinn/AppData/Local/Temp/company-orbit-mobile.png')
+            orbit.screenshot(path=str(Path(gettempdir()) / 'company-orbit-mobile.png'))
         page.close()
     browser.close()

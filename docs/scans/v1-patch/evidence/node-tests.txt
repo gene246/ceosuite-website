@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: checker detects missing shared imports, CSS fonts and root scripts
+ok 1 - checker detects missing shared imports, CSS fonts and root scripts
+  ---
+  duration_ms: 22.9955
+  type: 'test'
+  ...
+# Subtest: ceosuite: every external template renders introductions and labeled details with shorter WhatsApp copy
+ok 2 - ceosuite: every external template renders introductions and labeled details with shorter WhatsApp copy
+  ---
+  duration_ms: 22.1385
+  type: 'test'
+  ...
+# Subtest: ceosuite: optional detail rows preserve paragraphs and explicit office fields
+ok 3 - ceosuite: optional detail rows preserve paragraphs and explicit office fields
+  ---
+  duration_ms: 4.2555
+  type: 'test'
+  ...
+# Subtest: ceosuite: edited text is fetched without a JavaScript wording change
+ok 4 - ceosuite: edited text is fetched without a JavaScript wording change
+  ---
+  duration_ms: 3.8889
+  type: 'test'
+  ...
+# Subtest: ceosuite: slow WhatsApp loading reserves a tab during the click
+ok 5 - ceosuite: slow WhatsApp loading reserves a tab during the click
+  ---
+  duration_ms: 4.1537
+  type: 'test'
+  ...
+# Subtest: ceosuite: unavailable templates fail safely and can be retried
+ok 6 - ceosuite: unavailable templates fail safely and can be retried
+  ---
+  duration_ms: 5.785
+  type: 'test'
+  ...
+# Subtest: ceosuite: HTML fallback pages and malformed email files are not handed off
+ok 7 - ceosuite: HTML fallback pages and malformed email files are not handed off
+  ---
+  duration_ms: 3.1817
+  type: 'test'
+  ...
+# Subtest: workwise: every external template renders introductions and labeled details with shorter WhatsApp copy
+ok 8 - workwise: every external template renders introductions and labeled details with shorter WhatsApp copy
+  ---
+  duration_ms: 8.5588
+  type: 'test'
+  ...
+# Subtest: workwise: optional detail rows preserve paragraphs and explicit office fields
+ok 9 - workwise: optional detail rows preserve paragraphs and explicit office fields
+  ---
+  duration_ms: 2.4414
+  type: 'test'
+  ...
+# Subtest: workwise: edited text is fetched without a JavaScript wording change
+ok 10 - workwise: edited text is fetched without a JavaScript wording change
+  ---
+  duration_ms: 3.6646
+  type: 'test'
+  ...
+# Subtest: workwise: slow WhatsApp loading reserves a tab during the click
+ok 11 - workwise: slow WhatsApp loading reserves a tab during the click
+  ---
+  duration_ms: 2.2083
+  type: 'test'
+  ...
+# Subtest: workwise: unavailable templates fail safely and can be retried
+ok 12 - workwise: unavailable templates fail safely and can be retried
+  ---
+  duration_ms: 2.541
+  type: 'test'
+  ...
+# Subtest: workwise: HTML fallback pages and malformed email files are not handed off
+ok 13 - workwise: HTML fallback pages and malformed email files are not handed off
+  ---
+  duration_ms: 2.2795
+  type: 'test'
+  ...
+# Subtest: Render export contains both brands, nested pages and shared modules only
+ok 14 - Render export contains both brands, nested pages and shared modules only
+  ---
+  duration_ms: 5.5591
+  type: 'test'
+  ...
+# Subtest: every public locale URL has identical rendered and Render entry pages
+ok 15 - every public locale URL has identical rendered and Render entry pages
+  ---
+  duration_ms: 4515.8429
+  type: 'test'
+  ...
+# Subtest: hosting contact variables override defaults without exposing unrelated secrets
+ok 16 - hosting contact variables override defaults without exposing unrelated secrets
+  ---
+  duration_ms: 2.0168
+  type: 'test'
+  ...
+# Subtest: half-hour office slots include both boundaries
+ok 17 - half-hour office slots include both boundaries
+  ---
+  duration_ms: 1.8429
+  type: 'test'
+  ...
+# Subtest: two-hour cutoff is exact and office-local
+ok 18 - two-hour cutoff is exact and office-local
+  ---
+  duration_ms: 21.8185
+  type: 'test'
+  ...
+# Subtest: ranges, multiple dates, past dates and weekdays validate
+ok 19 - ranges, multiple dates, past dates and weekdays validate
+  ---
+  duration_ms: 3.6843
+  type: 'test'
+  ...
+# Subtest: Singapore and Manila share the same wall time
+ok 20 - Singapore and Manila share the same wall time
+  ---
+  duration_ms: 17.8466
+  type: 'test'
+  ...
+# Subtest: Seoul converts to Singapore without changing the office date
+ok 21 - Seoul converts to Singapore without changing the office date
+  ---
+  duration_ms: 1.0638
+  type: 'test'
+  ...
+# Subtest: Visitor date rollover and seasonal DST use the selected appointment date
+ok 22 - Visitor date rollover and seasonal DST use the selected appointment date
+  ---
+  duration_ms: 3.3713
+  type: 'test'
+  ...
+# Subtest: Fractional offsets and repeated local hours remain distinguishable
+ok 23 - Fractional offsets and repeated local hours remain distinguishable
+  ---
+  duration_ms: 1.9017
+  type: 'test'
+  ...
+# Subtest: every advertised locale resolves its homepage and keeps enquiry deep links
+ok 24 - every advertised locale resolves its homepage and keeps enquiry deep links
+  ---
+  duration_ms: 6.5419
+  type: 'test'
+  ...
+# Subtest: state URLs use the official query route and retain every state
+ok 25 - state URLs use the official query route and retain every state
+  ---
+  duration_ms: 0.9422
+  type: 'test'
+  ...
+# Subtest: localized HTML keeps scripts, image paths and editable template manifests on their original asset roots
+ok 26 - localized HTML keeps scripts, image paths and editable template manifests on their original asset roots
+  ---
+  duration_ms: 17.2302
+  type: 'test'
+  ...
+# Subtest: regional contacts have valid destinations and local QR/flag assets
+ok 27 - regional contacts have valid destinations and local QR/flag assets
+  ---
+  duration_ms: 2.547
+  type: 'test'
+  ...
+# Subtest: native language catalogs are present, source attributed and plain text
+ok 28 - native language catalogs are present, source attributed and plain text
+  ---
+  duration_ms: 236.2582
+  type: 'test'
+  ...
+# Subtest: scope excludes stateful endpoints and malformed JavaScript fragments
+ok 29 - scope excludes stateful endpoints and malformed JavaScript fragments
+  ---
+  duration_ms: 1.8511
+  type: 'test'
+  ...
+# Subtest: queries remain distinct while fragments and tracking are removed
+ok 30 - queries remain distinct while fragments and tracking are removed
+  ---
+  duration_ms: 1.2162
+  type: 'test'
+  ...
+# Subtest: extracts markup and CSS dependencies without mining JavaScript page strings
+ok 31 - extracts markup and CSS dependencies without mining JavaScript page strings
+  ---
+  duration_ms: 2.101
+  type: 'test'
+  ...
+# Subtest: frontend filter query is retained and reference pages block live submissions
+ok 32 - frontend filter query is retained and reference pages block live submissions
+  ---
+  duration_ms: 1.6345
+  type: 'test'
+  ...
+# Subtest: cross-brand links and srcset assets become relative local references
+ok 33 - cross-brand links and srcset assets become relative local references
+  ---
+  duration_ms: 1.1188
+  type: 'test'
+  ...
+# Subtest: root link rewriting does not corrupt tags, scripts or unrelated URL prefixes
+ok 34 - root link rewriting does not corrupt tags, scripts or unrelated URL prefixes
+  ---
+  duration_ms: 0.3183
+  type: 'test'
+  ...
+# Subtest: JavaScript asset literals resolve from the archive root, not the document directory
+ok 35 - JavaScript asset literals resolve from the archive root, not the document directory
+  ---
+  duration_ms: 1.1271
+  type: 'test'
+  ...
+# Subtest: operating regions retain the specified order and currency
+ok 36 - operating regions retain the specified order and currency
+  ---
+  duration_ms: 18.4861
+  type: 'test'
+  ...
+# Subtest: price formatting retains the quoted currency and amount
+ok 37 - price formatting retains the quoted currency and amount
+  ---
+  duration_ms: 0.6787
+  type: 'test'
+  ...
+# Subtest: advertised regional language choices and Work Wise footprint
+ok 38 - advertised regional language choices and Work Wise footprint
+  ---
+  duration_ms: 0.2435
+  type: 'test'
+  ...
+# Subtest: phone submission remains optional in both source enquiries and the booking partial
+ok 39 - phone submission remains optional in both source enquiries and the booking partial
+  ---
+  duration_ms: 1.8989
+  type: 'test'
+  ...
+# Subtest: preview rejects private roots, Windows separators/casing and symlink destinations
+ok 40 - preview rejects private roots, Windows separators/casing and symlink destinations
+  ---
+  duration_ms: 1.1717
+  type: 'test'
+  ...
+# Subtest: source pages have no executable staging destinations, inline handlers or inline scripts
+ok 41 - source pages have no executable staging destinations, inline handlers or inline scripts
+  ---
+  duration_ms: 112.6371
+  type: 'test'
+  ...
+# Subtest: both theme bundles embed the pinned upstream Swiper distribution and block prototype pollution
+ok 42 - both theme bundles embed the pinned upstream Swiper distribution and block prototype pollution
+  ---
+  duration_ms: 8.2968
+  type: 'test'
+  ...
+# Subtest: hosting CSP matches preview and forbids inline script and eval
+ok 43 - hosting CSP matches preview and forbids inline script and eval
+  ---
+  duration_ms: 0.2574
+  type: 'test'
+  ...
+# Subtest: extracted script settings contain no ordinary or JSON-escaped staging origins
+ok 44 - extracted script settings contain no ordinary or JSON-escaped staging origins
+  ---
+  duration_ms: 5.023
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4643.2959

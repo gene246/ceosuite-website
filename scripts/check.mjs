@@ -11,18 +11,23 @@
  * ---------------------------------------------------------------------------
  */
 import fs from 'node:fs';
+import {assetProblems,checkShared} from './check-public.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITES = ['ceosuite', 'workwise'];
-const problems = [];
+const problems = checkShared();
 
 const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const f = path.join(dir, e.name);
-    if (e.isDirectory()) { if (e.name !== 'img') walk(f, out); } // skip the (huge) image folder itself
-    else if (/\.(html|js|css)$/.test(e.name)) out.push(f);
+    if (e.isDirectory()) {
+      const index = path.join(f,'index.html');
+      const generated = fs.existsSync(index) && fs.readFileSync(index,'utf8').startsWith('<!-- Generated locale route;');
+      if (e.name !== 'img' && !generated) walk(f,out);
+    } // Generated preview trees repeat canonical assets; images have no dependencies.
+    else if (/\.(html|m?js|css)$/.test(e.name)) out.push(f);
   }
   return out;
 };
@@ -30,6 +35,7 @@ const walk = (dir, out = []) => {
 for (const site of SITES) {
   const siteDir = path.join(ROOT, site);
   for (const file of walk(siteDir)) {
+    problems.push(...assetProblems(file,ROOT));
     const text = fs.readFileSync(file, 'utf8');
     // CSS files resolve relative to themselves; HTML/JS resolve relative to the site root or the page.
     let base = file.endsWith('.css') ? path.dirname(file) : (file.endsWith('.html') ? path.dirname(file) : siteDir);
@@ -55,5 +61,5 @@ if (problems.length) {
   problems.forEach(p => console.log('  ' + p));
   process.exitCode = 1;
 } else {
-  console.log('✓ no broken local links or images found');
+  console.log('✓ brand/root/shared links, scripts, CSS, imports, images and fonts resolve locally');
 }

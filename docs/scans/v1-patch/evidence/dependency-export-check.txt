@@ -1,0 +1,1 @@
+Dependency verification passed: Swiper 14.4.0, upstream integrity, CSS declarations and affected-version signatures (dist).

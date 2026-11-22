@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildEnvScript } from './env.mjs';
-import {ROOT,regionalSettings,routeCatalog,prefix} from './locale-routes.mjs';
+import {ROOT,regionalSettings,routeCatalog,prefix,renderLocalePage} from './locale-routes.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
@@ -20,24 +20,25 @@ test('Render export contains both brands, nested pages and shared modules only',
   ]) assert.ok(fs.statSync(`${dist}/${file}`).size > 0, file);
 });
 
-test('every public locale URL has identical source-preview and Render entry pages', async () => {
+test('every public locale URL has identical rendered and Render entry pages', async () => {
   let count=0;
   const pages=[];
   for(const brand of ['ceosuite','workwise'])for(const locale of Object.keys(regionalSettings[brand].locales)){
     for(const [internal,row] of Object.entries(routeCatalog[brand])){
       if(row.query)continue;
       const route=prefix(brand,locale)+row.slug+(row.slug?'/':'')+'index.html';
-      pages.push({route,internal});
+      pages.push({route,internal,brand,locale,slug:row.slug});
     }
   }
   // Bound concurrent reads so regional expansion does not serialize thousands of disk waits.
   for(let offset=0;offset<pages.length;offset+=16){
-    await Promise.all(pages.slice(offset,offset+16).map(async ({route,internal})=>{
-      const [local,deployed]=await Promise.all([fs.promises.readFile(ROOT+route,'utf8'),fs.promises.readFile(dist+route,'utf8')]);
+    await Promise.all(pages.slice(offset,offset+16).map(async ({route,internal,brand,locale,slug})=>{
+      const local='<!-- Generated locale route; edit the original brand page, then run npm run routes:local. -->\n'+renderLocalePage({brand,locale,internal,slug});
+      const deployed=await fs.promises.readFile(dist+route,'utf8');
       assert.equal(local,deployed,route);
       assert.ok(local.startsWith('<!-- Generated locale route;'),route);
       // Legacy partials are HTML fragments fetched by widgets, without an html element.
-      if (/<html\b/i.test(local)) assert.ok(local.includes(`data-route-page="${internal}"`),route);
+      if (/<html\b/i.test(local)) assert.ok(local.includes(`data-route-page="${routeCatalog[brand][internal].contentAlias||internal}"`),route);
       count++;
     }));
   }

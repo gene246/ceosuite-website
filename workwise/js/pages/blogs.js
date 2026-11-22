@@ -21,5 +21,5 @@
   document.title = post.title + ' | Work Wise';
   el.innerHTML = '<div class="article"><a href="blogs.html" style="font-weight:700">← Back</a><h1>' + E(post.title) + '</h1>' +
     '<time class="muted" datetime="' + E(post.date) + '">' + E(WW.fmtDate(post.date)) + '</time>' +
-    (post.image ? '<img class="article__hero" src="' + E(post.image) + '" alt="">' : '') + '<div class="article__body">' + post.body + '</div></div>';
+    (post.image ? '<img class="article__hero" src="' + E(post.image) + '" alt="">' : '') + '<div class="article__body">' + SafeContent.html(post.body) + '</div></div>';
 })();

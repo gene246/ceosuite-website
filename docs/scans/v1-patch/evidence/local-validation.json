@@ -1,0 +1,46 @@
+{
+  "formAlias": [
+    {
+      "input": "coworking",
+      "error": null,
+      "selected": "Coworking Space"
+    },
+    {
+      "input": "constructor",
+      "error": "TypeError: label.toLowerCase is not a function"
+    },
+    {
+      "input": "__proto__",
+      "error": "TypeError: label.toLowerCase is not a function"
+    }
+  ],
+  "brandCheckerMissingAssets": {
+    "exitCode": 0,
+    "stdout": "✓ brand links/images and shared/root scripts, CSS, imports and fonts resolve locally",
+    "missing": [
+      "js/missing.js",
+      "css/missing.css",
+      "js/missing-module.mjs"
+    ]
+  },
+  "dependencyUnlistedFile": {
+    "exitCode": 0,
+    "stdout": "Dependency verification passed: Swiper 14.4.0, upstream integrity, CSS declarations and affected-version signatures (source).",
+    "addedFile": "shared/js/vendor/unlisted-fixture.js",
+    "listed": false
+  },
+  "legacyServiceFilter": [
+    {
+      "input": "virtual-offices",
+      "error": null
+    },
+    {
+      "input": "not-a-service",
+      "error": "TypeError: Cannot read properties of undefined (reading 'test')"
+    },
+    {
+      "input": "constructor",
+      "error": "TypeError: re.test is not a function"
+    }
+  ]
+}

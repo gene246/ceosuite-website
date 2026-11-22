@@ -22,11 +22,7 @@
   /* ---------- Helpers shared with page scripts ------------------------------ */
 
   /** Escape text before putting it into innerHTML (prevents broken markup / XSS). */
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  function esc(s) { return SafeContent.escape(s); }
 
   /** Read ?name=value from the current URL. */
   function qs(name) { return new URLSearchParams(window.location.search).get(name); }

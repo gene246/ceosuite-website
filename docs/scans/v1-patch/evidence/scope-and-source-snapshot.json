@@ -1,0 +1,3195 @@
+{
+  "target": "E:\\Projects\\ceosuite-website",
+  "scanDate": "2026-11-22",
+  "mode": "offline white-box source audit with independent review and local validation",
+  "scope": [
+    "ceosuite",
+    "workwise",
+    "shared",
+    "scripts",
+    ".github",
+    "root configuration and applicable docs"
+  ],
+  "excluded": [
+    ".git internals/history",
+    "mirror",
+    "dist-reference",
+    "generated source-preview locales",
+    "live production/CDN/third-party services"
+  ],
+  "supportingExport": "dist inspected as existing export only; no build run during scan",
+  "managedScanner": "Launch did not return a scan context; orchestrator wait terminated; managed result unavailable. No second managed scan launched.",
+  "sourceFiles": [
+    {
+      "path": ".env.example",
+      "sha256": "48948db098d917966ea1030b0a70f620b78033b6c61b82a594050021b5d9977a",
+      "bytes": 1290
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "sha256": "c30240dc51c34105d2889cef260f61212799fc53439d530a2fb06b8ed40a9ce0",
+      "bytes": 695
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "ed79c8a895db429e125b3bb648c93b6a689ab2b31749930b841864a0ade53e1b",
+      "bytes": 745
+    },
+    {
+      "path": ".node-version",
+      "sha256": "14487ac43226dc0dd624ff22f48e58f8a0ff3a75cdfdce538f1cf2985b98a775",
+      "bytes": 9
+    },
+    {
+      "path": ".nvmrc",
+      "sha256": "14487ac43226dc0dd624ff22f48e58f8a0ff3a75cdfdce538f1cf2985b98a775",
+      "bytes": 9
+    },
+    {
+      "path": "ceosuite/404.html",
+      "sha256": "9c27351359721206bcb4d624bd2304872c7186b7cfc34dbd0a8e695314839741",
+      "bytes": 1582
+    },
+    {
+      "path": "ceosuite/about-us.html",
+      "sha256": "b045456e8b0cf01efb5f0839f218cfedd41289528c41a67ba105892a3fb9d8b9",
+      "bytes": 168687
+    },
+    {
+      "path": "ceosuite/blog/5-things-only-startup-business-owners-understand-2.html",
+      "sha256": "ecfcd12757f0c0e63d148ac106024337a860c0d841bc3d1e59d8678108706bd7",
+      "bytes": 123757
+    },
+    {
+      "path": "ceosuite/blog/accounting-tax-managing-regional-finances-through-one-partner-2.html",
+      "sha256": "1c64f51af9df041583b1c6a43e54f743c7e24c745981418f563181779a5be91c",
+      "bytes": 134559
+    },
+    {
+      "path": "ceosuite/blog/business-setup-your-gateway-to-the-worlds-fastest-growing-markets-2.html",
+      "sha256": "a4d8172316357bcdf4ca00b32eb54fd602714af7226c5f6cd1d731443dca9e90",
+      "bytes": 136633
+    },
+    {
+      "path": "ceosuite/blog/ceo-suite-launches-its-blog-2.html",
+      "sha256": "40f7dbf4f77818f5677741905ce17adf3da46f556e80241e1b0fb26f5b7f4684",
+      "bytes": 122048
+    },
+    {
+      "path": "ceosuite/blog/ceo-suite-launches-its-blog-3.html",
+      "sha256": "eb74a465e29b9dc37b04a080c8233a44d096ff3532e3d5fd6e48d103692eeb2a",
+      "bytes": 122867
+    },
+    {
+      "path": "ceosuite/blog/communicate-globally-start-a-conference-call-2.html",
+      "sha256": "92a73d16f1c9ca5a9907fa3cb0a67617b5075d4ce4ffa5fa6ac3470c45c7f981",
+      "bytes": 122531
+    },
+    {
+      "path": "ceosuite/blog/global-connectivity-using-our-network-as-your-regional-passport-2.html",
+      "sha256": "01eb5da8a3afa04a1888be70b3a190f4a59a77dfca53a88a52692a1bbc62e468",
+      "bytes": 135513
+    },
+    {
+      "path": "ceosuite/blog/how-flexible-working-can-work-for-you-2.html",
+      "sha256": "a393f099ab39ffe4710d08487e6ce4411813cc6f208d915f020ddf6c012b1fa7",
+      "bytes": 123077
+    },
+    {
+      "path": "ceosuite/blog/iwd-preview-how-we-empower-women-leaders-globally-2.html",
+      "sha256": "b917f34e3eac0487851441be6e5b7b5cba914676195b6378640473b47eef0678",
+      "bytes": 134346
+    },
+    {
+      "path": "ceosuite/blog/meeting-rooms-hosting-high-stakes-negotiations-with-confidence-2.html",
+      "sha256": "1fc08f3f4ad6064c8ba14072e91ed09a4b1ba63455f20eae54fc85cf585a7e7b",
+      "bytes": 134136
+    },
+    {
+      "path": "ceosuite/blog/scalability-moving-from-a-desk-to-a-floor-as-your-team-grows-2.html",
+      "sha256": "c9a759f9329c6d12bfaca75d9cf1e24051812d6a748ccf33a3d02ea305fb861e",
+      "bytes": 136913
+    },
+    {
+      "path": "ceosuite/blog/service-excellence-anticipating-needs-before-they-become-requests-2.html",
+      "sha256": "6ec0fcd94618435d6d915b684e7b8cc21c9e2f4c5d9c7c1f519a51eb83642b57",
+      "bytes": 137522
+    },
+    {
+      "path": "ceosuite/blog/serviced-office-customizing-your-suite-to-reflect-your-brand-2.html",
+      "sha256": "73af3ad3279798c2fa459f22b213f4f0b4f285e2c68938a1a311babb7fb0faab",
+      "bytes": 135666
+    },
+    {
+      "path": "ceosuite/blog/sharing-office-space-2.html",
+      "sha256": "9199db6885d835c7e42c9d327b2ed1a43cc955deee4193039e2bd808509ea857",
+      "bytes": 122673
+    },
+    {
+      "path": "ceosuite/blog/tasks-delegation-tips-for-leaders-bosses-and-business-owners-2.html",
+      "sha256": "7f115cef20f1e342dbb5835f84174aedc5749f31c0cd23ba8f1a71423490fdac",
+      "bytes": 123519
+    },
+    {
+      "path": "ceosuite/blog/the-ceo-mindset-why-the-best-leaders-prioritize-their-environment-2.html",
+      "sha256": "db7d388d2c20001934333f44a178eeddfd1ecfa9bfa069326117e4fbf3bbaa31",
+      "bytes": 135685
+    },
+    {
+      "path": "ceosuite/blog/top-benefits-of-having-a-virtual-office-space-2.html",
+      "sha256": "b94244e0a0d55297e56543f836c414e2549ecbdce133740fc484f35f9ea51867",
+      "bytes": 123452
+    },
+    {
+      "path": "ceosuite/blog/top-benefits-of-renting-a-conference-room-for-your-next-meeting-2.html",
+      "sha256": "04cd8551665243d045e22525da1aa41b94de1b33d21f1c481dce4bdf08eb7d23",
+      "bytes": 124075
+    },
+    {
+      "path": "ceosuite/blog/top-benefits-of-renting-an-office-space-2.html",
+      "sha256": "da350bbd61278c8841953a55cb5187d498f62fe21b95cc59530d00bdc8049db5",
+      "bytes": 123338
+    },
+    {
+      "path": "ceosuite/blog/transmit-better-messages-use-video-conferencing-2.html",
+      "sha256": "9bf0d4c468fa5674da7d78a7525df665ad6812e2977ea88616e8c1fae33ecd99",
+      "bytes": 122368
+    },
+    {
+      "path": "ceosuite/blog/what-you-need-to-know-about-a-co-working-office-2.html",
+      "sha256": "532eee86c9a90b00056347cebef386cc644c72f11b8f5f59d83a789580bdd855",
+      "bytes": 123332
+    },
+    {
+      "path": "ceosuite/blog/why-time-management-has-nothing-to-do-with-productivity-2.html",
+      "sha256": "6790bae2fcf18e28f4e9f6ef2332493274cc3ed62dae731f83eb00f6047527b9",
+      "bytes": 122401
+    },
+    {
+      "path": "ceosuite/blog/why-your-business-needs-managed-office-solutions-2.html",
+      "sha256": "38dd6c2a7fe78a5882dd1a580ae688d7478d4ef0699ca048f5af41da7a0a52a8",
+      "bytes": 123293
+    },
+    {
+      "path": "ceosuite/blog/why-your-business-needs-to-offer-phone-support-2.html",
+      "sha256": "26a101202537c53a7b3d61870f312a11ffe7495b807bf3bab864db18dcb4906a",
+      "bytes": 123349
+    },
+    {
+      "path": "ceosuite/blog.html",
+      "sha256": "ec6348953daf32fd356cd5c645a65962b583147b388626aceffd9cdfc10be307",
+      "bytes": 161206
+    },
+    {
+      "path": "ceosuite/book-a-meeting-room.html",
+      "sha256": "db5c3edd4ecd21b61f492c4ba1ccad44131d67574fb3309fc8d8011d9fe5e681",
+      "bytes": 281416
+    },
+    {
+      "path": "ceosuite/booking-detail.html",
+      "sha256": "2721c542d85436407305f4036d09255db741068ee9d86cacd88dfb5447f55290",
+      "bytes": 129908
+    },
+    {
+      "path": "ceosuite/career/marketing-manager-ceo-suite.html",
+      "sha256": "279eb7df5c1473ae0da7bd4a884a39f3a0aaffc68ca6d5a25c72e6caa8f116a6",
+      "bytes": 121260
+    },
+    {
+      "path": "ceosuite/career/sales-amp-business-development-manager.html",
+      "sha256": "d1aa658440c00df0fddc29d7f8356fec151d5dcaa2ed0a7612827136cd475f0e",
+      "bytes": 118875
+    },
+    {
+      "path": "ceosuite/career/sales-business-development-manager-1.html",
+      "sha256": "bff19caef197b0a8ca0a0a06dc255809c4af5e6b1478a0c0795b33c1ffcb0e10",
+      "bytes": 118550
+    },
+    {
+      "path": "ceosuite/career.html",
+      "sha256": "5694886cb9e893f90cca8a0169f521da6fdc1da144bbb3ee6d7533e67c1c529f",
+      "bytes": 1503
+    },
+    {
+      "path": "ceosuite/careers.html",
+      "sha256": "1ab617607ae797452cac3825915474db5d116e3ec94d20f3621d22cdea77df65",
+      "bytes": 162874
+    },
+    {
+      "path": "ceosuite/co-working.html",
+      "sha256": "7e020c4c9c6381d60e5710b4168786c6edeb44ac6764a45e5844c3241e641f5c",
+      "bytes": 139650
+    },
+    {
+      "path": "ceosuite/compare-plans.html",
+      "sha256": "4722e8cdcfc82ff038fd926757056b50f2945427f7346fe09a7c48253849431d",
+      "bytes": 115881
+    },
+    {
+      "path": "ceosuite/conference-facilities.html",
+      "sha256": "fd357515c1eb5aa694567dde90b15fbd0d3d95ab7ff559e9d438589634633536",
+      "bytes": 155083
+    },
+    {
+      "path": "ceosuite/contact-us.html",
+      "sha256": "8438d26d89b77a5812314eb518b4ebb4f6a8086817d554bef3ae9eb4a7b4f279",
+      "bytes": 165846
+    },
+    {
+      "path": "ceosuite/css/theme.css",
+      "sha256": "6656494e7f26f1a07276e70fcea4fba8a540719ef53228670a4322861b618f22",
+      "bytes": 27496
+    },
+    {
+      "path": "ceosuite/data/blog.js",
+      "sha256": "20781281273d70efc6b6ffc5a300bfb19931b178876dd5f6de17cd864d55a91e",
+      "bytes": 95676
+    },
+    {
+      "path": "ceosuite/data/careers.js",
+      "sha256": "a825c98963a83345f47c8e742dae8f026e9344436d0dab3f4779f99bda1e4340",
+      "bytes": 10176
+    },
+    {
+      "path": "ceosuite/data/contact-templates.js",
+      "sha256": "5c4378824106094b186050de991485d814e70b12cb55422031bcea884043774c",
+      "bytes": 570
+    },
+    {
+      "path": "ceosuite/data/faq-all.js",
+      "sha256": "7d031c005607904b568b29e2e92afc43c2ba488998207c09cfb367ce835077e2",
+      "bytes": 8894
+    },
+    {
+      "path": "ceosuite/data/home.js",
+      "sha256": "87c32122b86d498dd141704e54d162682cd386844cf1d3beb10dbc23cfcdfe04",
+      "bytes": 4490
+    },
+    {
+      "path": "ceosuite/data/legal.js",
+      "sha256": "9186ba8ac1ac302d3bb61b94095c8234b01b45ef6209dc60a0c490f125fe74c4",
+      "bytes": 8455
+    },
+    {
+      "path": "ceosuite/data/locations.js",
+      "sha256": "e0eb3572a0ce94872df5357467ffdfa3d10be769d864a7e502dc1c35fd6f76ad",
+      "bytes": 101115
+    },
+    {
+      "path": "ceosuite/data/news.js",
+      "sha256": "04433f59492db2d6801965797f891d97925f4e9b602697dd8cd56e3fc90b73fc",
+      "bytes": 42592
+    },
+    {
+      "path": "ceosuite/data/page-index.js",
+      "sha256": "133a199e05eb12468363943bb39a049ff82a46fafb0c59000c0b73d4c19c4414",
+      "bytes": 19105
+    },
+    {
+      "path": "ceosuite/data/services.js",
+      "sha256": "5fda0338139f9788b3347c64418981e714386726ac90cab01c13eb4f26664997",
+      "bytes": 11747
+    },
+    {
+      "path": "ceosuite/data/site.js",
+      "sha256": "90e6ade318e5004bb7ce1a84808d07b00eb5db5c2989a7f11fbef058cdbf3f3c",
+      "bytes": 1777
+    },
+    {
+      "path": "ceosuite/document-template/README.md",
+      "sha256": "6c3f1f9114f9302224a58600cf80b30307b4c151386f979c19687d455228ae68",
+      "bytes": 4931
+    },
+    {
+      "path": "ceosuite/frequently-asked-questions.html",
+      "sha256": "f14cfa32b9f37b05db58c11ab6893183ebc83de20103a91dae3fa33015619dde",
+      "bytes": 157550
+    },
+    {
+      "path": "ceosuite/home.html",
+      "sha256": "c8a0b2682deffd60feae8f51da051abb51c3b7422ff0cdd664fa1ff26cf5e4aa",
+      "bytes": 138536
+    },
+    {
+      "path": "ceosuite/index.html",
+      "sha256": "0d7f1f2cc8328ed54d1b89ae18629325401d939604bb4cfede6d5a8c0aa2ff3d",
+      "bytes": 138379
+    },
+    {
+      "path": "ceosuite/js/components.js",
+      "sha256": "ed8eb2c2850669b5c54f735c810a730dbfa035ad2758a6e285d5aee789834bb4",
+      "bytes": 11746
+    },
+    {
+      "path": "ceosuite/js/pages/career.js",
+      "sha256": "ebcaddf9b10dd3d5a95da34d52dbed0254e9c7ba6d526e926e2ff8dee3732330",
+      "bytes": 1217
+    },
+    {
+      "path": "ceosuite/js/pages/careers.js",
+      "sha256": "85988b8aeefe907ccab264e88bff9237dc4c83e032c060f87ccf3765f844855e",
+      "bytes": 1429
+    },
+    {
+      "path": "ceosuite/js/pages/faq.js",
+      "sha256": "17558b4834272ead669568eabdee69ba31bf8fbfa987c7abffba95632d47c0ae",
+      "bytes": 1988
+    },
+    {
+      "path": "ceosuite/js/pages/forms.js",
+      "sha256": "2e7cd02eeb02b5fa8f2b96b6296cc3c1680df51cbeeb821abe7c147d03202b76",
+      "bytes": 3581
+    },
+    {
+      "path": "ceosuite/js/pages/home.js",
+      "sha256": "4bc75b273f8e980281c0bd9a1d0155aebcbdd87e83ed4546285674acc514f280",
+      "bytes": 4824
+    },
+    {
+      "path": "ceosuite/js/pages/legal.js",
+      "sha256": "ff9d689b609606e95a5b184c0fbf6eaed377eab532c266323030958945ecde3b",
+      "bytes": 419
+    },
+    {
+      "path": "ceosuite/js/pages/location.js",
+      "sha256": "7f28d66f3add5187e2a644573ba219804de12ebabe164e8ef1510172e496b356",
+      "bytes": 8472
+    },
+    {
+      "path": "ceosuite/js/pages/locations.js",
+      "sha256": "75d124a9cec5b1d433ea651b20bf73466e6bf312a4b8ac9c96b6d1f6cf5b6e14",
+      "bytes": 2708
+    },
+    {
+      "path": "ceosuite/js/pages/post.js",
+      "sha256": "36036ef44e55790aa79953e493b4d026efc5ed74ec0efbe9598f31191b688a75",
+      "bytes": 1776
+    },
+    {
+      "path": "ceosuite/js/pages/posts.js",
+      "sha256": "a7c5ef2f11fdba4dcc0898053c27bf7579836dea466696a8bc78f1932a5ba8f7",
+      "bytes": 2476
+    },
+    {
+      "path": "ceosuite/js/pages/service.js",
+      "sha256": "63be91126b912fcd935e89cbb70f4536ed0de8f47fb7ad650d7f9983df7b436d",
+      "bytes": 5795
+    },
+    {
+      "path": "ceosuite/location/athenee-tower.html",
+      "sha256": "61e1240de3fea3b960982107128fc7ef357204f09f9975f0d56344ac97dd9e97",
+      "bytes": 147046
+    },
+    {
+      "path": "ceosuite/location/axa-tower.html",
+      "sha256": "7b7abafe4dadeb8be439ff94c15cc484dcf87bc565c48395a1e61163d0727fc0",
+      "bytes": 146047
+    },
+    {
+      "path": "ceosuite/location/axiata-tower.html",
+      "sha256": "dfa23fd80fc7a08b915c039380192c127de00a9c66953a8d935137fed3ed1e73",
+      "bytes": 147992
+    },
+    {
+      "path": "ceosuite/location/centennial-tower.html",
+      "sha256": "5e189b348205933c9f136726636a2f53d53c87a17b744efca6ec8160d3416d12",
+      "bytes": 145749
+    },
+    {
+      "path": "ceosuite/location/chinachem-tower.html",
+      "sha256": "55fbf2f2cd5ee0010605baadcaf6cf78ab194bd88c3d8399c3093f8fc96fde8c",
+      "bytes": 142631
+    },
+    {
+      "path": "ceosuite/location/hyundai-i-park-tower.html",
+      "sha256": "d6cf0c7f94a4d0b4a45670444b0f645442b0ef2eca9783e7749ccb72d2d87bb4",
+      "bytes": 146500
+    },
+    {
+      "path": "ceosuite/location/indonesia-stock-exchange.html",
+      "sha256": "217c0aab454249ed843c0b9dedc1d61a712ba50ffdeda40d41686cdcc400e76e",
+      "bytes": 146589
+    },
+    {
+      "path": "ceosuite/location/k11-atelier-victoria-dockside.html",
+      "sha256": "93a3a92c4b7fa07c4f4588c9ef79ce88b4f4ece76b4186f6d4183cc668bbcc8a",
+      "bytes": 150242
+    },
+    {
+      "path": "ceosuite/location/kyobo-building-2.html",
+      "sha256": "7e1003647c5a556a220ebabb011b8370a91c9dc102af081256c70c7448f93ec7",
+      "bytes": 145969
+    },
+    {
+      "path": "ceosuite/location/lkg-tower.html",
+      "sha256": "6bf3d8ea0d2ce686f2ce75ec96c962b5319432caed4aacd8b5f088098bd698a0",
+      "bytes": 146207
+    },
+    {
+      "path": "ceosuite/location/lotte-center-copy.html",
+      "sha256": "af0f3fbe0ab848effe7e236815ca1c1e0c50fa85b94ca68a64001cabe195ebff",
+      "bytes": 145551
+    },
+    {
+      "path": "ceosuite/location/lotte-center.html",
+      "sha256": "19f2bed759444fce9e825e7b0579b52f812f920f3bef9f9d498f58e61a0abb12",
+      "bytes": 147548
+    },
+    {
+      "path": "ceosuite/location/lujiazui-finance-plaza.html",
+      "sha256": "1236bbae2fabb980d9883e25bab4ccf0695e45a683e0fa03e0b31c576c700b46",
+      "bytes": 151180
+    },
+    {
+      "path": "ceosuite/location/menara-maxis-26th.html",
+      "sha256": "9a6d5b3dd362223925f96dbebdb3bd6895b7d9d458b44cd6123b09a26945dd30",
+      "bytes": 148436
+    },
+    {
+      "path": "ceosuite/location/menara-maxis-36th.html",
+      "sha256": "b29264fac48b91af1221f155ed612b8976059d867b26a86c3f9acab36258227d",
+      "bytes": 147962
+    },
+    {
+      "path": "ceosuite/location/nan-fung-tower.html",
+      "sha256": "ad3d0f6ff9bfd7e9e04be258f3b92a7107eccf9da7f7459f70da666820a472de",
+      "bytes": 143464
+    },
+    {
+      "path": "ceosuite/location/one-pacific-place.html",
+      "sha256": "c7088980f9b73b78954268b9b56a8f7602f5f669e20a40b0e02c2d11c298f26a",
+      "bytes": 146086
+    },
+    {
+      "path": "ceosuite/location/parnas-tower.html",
+      "sha256": "e11b76dd380001a289ace035640f6c36be6fd1ee022782f3655dd4f3caaf9ee8",
+      "bytes": 145877
+    },
+    {
+      "path": "ceosuite/location/ping-an-finance-center.html",
+      "sha256": "4ce2e08485d17a0b2e9e631110ae8157399a21a4a5d34185348a03498bd4207d",
+      "bytes": 146349
+    },
+    {
+      "path": "ceosuite/location/q-sentral.html",
+      "sha256": "9f6e9254733fd434404afb220dc89c74341d9a1b8174f149dce74f9002f0115c",
+      "bytes": 146335
+    },
+    {
+      "path": "ceosuite/location/sahid-sudirman-center.html",
+      "sha256": "4c30c2646e376f3bdbdfddd326d08b214a33faa7b9a962d71171a24d483d9939",
+      "bytes": 146510
+    },
+    {
+      "path": "ceosuite/location/shanghai-puxi-hong-kong-new-world.html",
+      "sha256": "af98e1eaf12a100a29ba6e1ea33d7ba0677853a47f703a7543ecbf3eb9932a1c",
+      "bytes": 146794
+    },
+    {
+      "path": "ceosuite/location/shanghai-world-financial-centre.html",
+      "sha256": "095823ebe0d528b1e6b78b637a5bd2ddbc283d3719281cf900065975ed758c5e",
+      "bytes": 146088
+    },
+    {
+      "path": "ceosuite/location/sunshine-financial-center.html",
+      "sha256": "29a4ee7a63708bd1b74c9b748ba87d304df5df0f61c282735c74bd044dfffc0e",
+      "bytes": 160089
+    },
+    {
+      "path": "ceosuite/location/the-exchange-twin-towers.html",
+      "sha256": "69948dbbf3250d1e1b20dfff73a5b8f59318609e210aa674163a5699bece2f9e",
+      "bytes": 151033
+    },
+    {
+      "path": "ceosuite/location-listing/index--1ed87b3538.html",
+      "sha256": "995b2c5d9eff82c174458bb8d1dfb795f6749d8bdfd79de3e350cf5199b0fdca",
+      "bytes": 153773
+    },
+    {
+      "path": "ceosuite/location-listing/index--3d04dbc462.html",
+      "sha256": "29ca09b65ee3c2ee3d2aa27ef63435e6a368d4e29ead71c987f4541f81553a92",
+      "bytes": 153859
+    },
+    {
+      "path": "ceosuite/location-listing/index--498e5f6da1.html",
+      "sha256": "696f4ee54209c03ee7f7340a8660ce4502725af60fcf7ae065aa94031b364d16",
+      "bytes": 158510
+    },
+    {
+      "path": "ceosuite/location-listing/index--63c6145112.html",
+      "sha256": "1a2726278e87a7e65ba6717a48be3887a23efbd9f5105a051f37595788cd49f9",
+      "bytes": 162110
+    },
+    {
+      "path": "ceosuite/location-listing/index--6445dfc5b3.html",
+      "sha256": "f97d9d624b434d51974eee11123f0a9053aca95bc4f21d1f91d140a7f6e8a484",
+      "bytes": 152881
+    },
+    {
+      "path": "ceosuite/location-listing/index--7a9c1cd95f.html",
+      "sha256": "a4f1877dcd0cf4cefbe4ccef1a72989dc84548941554499f9b248b5086adae58",
+      "bytes": 162422
+    },
+    {
+      "path": "ceosuite/location-listing/index--888597585c.html",
+      "sha256": "86658bfd7d2ddcf87c742dd1fe7343d03b9f2771d7e84708c356f201d60b3e75",
+      "bytes": 153963
+    },
+    {
+      "path": "ceosuite/location-listing/index--89e91408b8.html",
+      "sha256": "675d17acf915c3da49bf1e60e990c7d58a7ba655efc7c713b53055dc2c3878ad",
+      "bytes": 153627
+    },
+    {
+      "path": "ceosuite/location-listing/index--8edf64712b.html",
+      "sha256": "75e9b969cb29ad2c71376d77de5787521c79d5d56f521cda678d537b5d99c030",
+      "bytes": 166038
+    },
+    {
+      "path": "ceosuite/location-listing/index--ce2f6dbda6.html",
+      "sha256": "7c7e46654571dbf36bbb89c6cfbafa39660c74da9bc5cc31a69e77ca00811898",
+      "bytes": 153895
+    },
+    {
+      "path": "ceosuite/location-listing/index--dc91cad6f9.html",
+      "sha256": "65bc96be781b0ec79ca424caa4aa95769279d3084e8c9676e531bc2812262c0c",
+      "bytes": 161133
+    },
+    {
+      "path": "ceosuite/location-listing/index--f32ff16778.html",
+      "sha256": "b0a535d5db09321e8c3f7f93d86cc09a0a573301bace62bd78a0111cae1c2065",
+      "bytes": 166195
+    },
+    {
+      "path": "ceosuite/location.html",
+      "sha256": "c169c0861ab673e923b9991b497346e931427b1cd01a1f599e46d8f0403e28d6",
+      "bytes": 1516
+    },
+    {
+      "path": "ceosuite/locations.html",
+      "sha256": "9701d72085e607996fa3b397687037d3511aef365f6529b755198d2ff080474a",
+      "bytes": 249857
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-3.html",
+      "sha256": "ab832e589513b9758cf92509199eb17394cca9286105259ee585c7a6d971bd62",
+      "bytes": 122142
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary-2.html",
+      "sha256": "6c6d8660864ac1091509a6049c452620b60a0244d7e8c21e215c04b13e802e8c",
+      "bytes": 124596
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary.html",
+      "sha256": "cbd40021d27e49184126f5a6624e45a29e05df13df1b87e7537251f48ad1a069",
+      "bytes": 125331
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-expanding-in-region-on-bullish-demand.html",
+      "sha256": "b412cff38d9eb8cdcfd8addcf7090fb88b9c9bba2de33631649d6264ab2e7ace",
+      "bytes": 125441
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia-2.html",
+      "sha256": "7c5a1056d0edbf98d6aa8ed6b8738fa614ed67660b14b97db25e47a599b6acd2",
+      "bytes": 124164
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia.html",
+      "sha256": "a66dbf6712b78a7241025a0002fc4306d3be2a1efda95eef0c6ecd30840fb3c4",
+      "bytes": 124876
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok-2.html",
+      "sha256": "30cda59e4923af08f99d14c1b1cc80aff0bfaceb39a074a195df6f4832b96b1e",
+      "bytes": 123136
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok.html",
+      "sha256": "6794681aeae7b60c67180347d2b1ba01cf41049e576d1689104357d8ccd4630b",
+      "bytes": 123871
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-jakarta-one-pacific-place-2.html",
+      "sha256": "920cd3d910748a7c98d0a0d697f8f179ba6ce46b7e8c47325e8e5772d7067383",
+      "bytes": 122962
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-jakarta-one-pacific-place.html",
+      "sha256": "42384ecbc011fd689e2ebb52d8d017a0806d5b1d3a5827e3af6a982e1bdd1ee0",
+      "bytes": 123657
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-launches-exclusive-deals-for-visa-corporate-cardholders-in-asia-pacific.html",
+      "sha256": "0d57be840dbbc9c2ae3dc0e56fd5b7ed7351499111f1fcb38cac83b230721b11",
+      "bytes": 125160
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-opens-its-first-location-in-vietnam-offering-premium-serviced-offices-at-hanoi-lotte-center.html",
+      "sha256": "f700ff10b91164610caf038c3464fd5d7681d1d9382d207376b93312e2d5a879",
+      "bytes": 126553
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-regions-finest-serviced-office-2.html",
+      "sha256": "7da251193e7b40ce7c0eb5eda19f35698101277b65b4e36f4a5c91f046a82b05",
+      "bytes": 124571
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-regions-finest-serviced-office.html",
+      "sha256": "c88061374b3ef0b1fb717af01b04e3111d24bd41373de06bab9bca700968bebc",
+      "bytes": 125280
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-sets-up-in-bangkok-2.html",
+      "sha256": "d395bef5b1ad3f06f5070513337efc63fcd98cbbac0086705b672194acf4aca4",
+      "bytes": 123872
+    },
+    {
+      "path": "ceosuite/news/ceo-suite-sets-up-in-bangkok.html",
+      "sha256": "1d6cd895f32d74595cb838c4a7408b384b078b051724f2c0b55a40571840800b",
+      "bytes": 124607
+    },
+    {
+      "path": "ceosuite/news/ceo-suite.html",
+      "sha256": "19fc71086c9caedf0b01ff9de34f92bca6c2d0f6c5c10295440cba1642283881",
+      "bytes": 122964
+    },
+    {
+      "path": "ceosuite/news/for-a-balanced-life.html",
+      "sha256": "f8cec7bf361abb8b6d3604b061e029fb043d0e8289cc775539a238ba1738dbcc",
+      "bytes": 129157
+    },
+    {
+      "path": "ceosuite/news/instant-office-2.html",
+      "sha256": "05909a97ccbc79dd07bfcb8cacb5e0698ef5d6d7cee0379d3843aa651f5244ee",
+      "bytes": 129332
+    },
+    {
+      "path": "ceosuite/news/instant-office.html",
+      "sha256": "4208b9f505988fbe1bcb2c432779239588630762a44fb4fa1bfe77d227822013",
+      "bytes": 130021
+    },
+    {
+      "path": "ceosuite/news/interview-feng-shui-matters-for-business-in-asia-ceo-suite-chief.html",
+      "sha256": "2231236720b5562e4854c171bf1fcf4a865d1a7cd42587dc6ccb871cfb15c8a7",
+      "bytes": 130493
+    },
+    {
+      "path": "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati-2.html",
+      "sha256": "6385a730deb0bdbe59a93c2507578c6a504da342bf283658fe07b6df7c005f5a",
+      "bytes": 124852
+    },
+    {
+      "path": "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati.html",
+      "sha256": "6e1f1e9217102708fc53753ebf67ccfedb9fd696dc65a8d0ff976fecb3d797e4",
+      "bytes": 125574
+    },
+    {
+      "path": "ceosuite/news/kls-finest-serviced-offices.html",
+      "sha256": "01f05ae22514bf5291af6b3bdb57bb699415e7e1f4e8210d97c03c7dac98c310",
+      "bytes": 127750
+    },
+    {
+      "path": "ceosuite/news/luxurious-office-2.html",
+      "sha256": "e2eecf35026fdb246561d4d188c167c2940b4d06781c9a39faf7990fed9b9919",
+      "bytes": 121674
+    },
+    {
+      "path": "ceosuite/news/luxurious-office.html",
+      "sha256": "b92711c4a8c4079d808057bdc8c19bc5ba16a801c3f856c9372d1bc56f396d7e",
+      "bytes": 122457
+    },
+    {
+      "path": "ceosuite/news/open-your-jakarta-office-in-10-minutes-2.html",
+      "sha256": "60a3b915a3d3f6703d717b8064bb8ac32b56f449adf241a7bb9c7c64871f2868",
+      "bytes": 125789
+    },
+    {
+      "path": "ceosuite/news/open-your-jakarta-office-in-10-minutes.html",
+      "sha256": "cdc2ddaef77ee7080e9344880ae5647f5f12b9497b9796488e4881a833a8c979",
+      "bytes": 126756
+    },
+    {
+      "path": "ceosuite/news/pursuing-the-indonesian-dream.html",
+      "sha256": "f542109048e4e25245ee14360df3492fe47cf7a49ebd8350c143f2a9afe3c866",
+      "bytes": 131686
+    },
+    {
+      "path": "ceosuite/news/rent-an-office-on-hourly-basis-why-not-2.html",
+      "sha256": "1874edfc262a39825563dd40f5913c035aa05d1211fb9091b5df0ebaac370c5e",
+      "bytes": 123784
+    },
+    {
+      "path": "ceosuite/news/rent-an-office-on-hourly-basis-why-not.html",
+      "sha256": "cc4fc27f69c139c0525af1053dc8689e4383fd5f48c855b18e91a75970c7dad4",
+      "bytes": 124532
+    },
+    {
+      "path": "ceosuite/news/serviced-offices-popular-among-foreign-firms-2.html",
+      "sha256": "328b1fc0f173a3e5be9df9529fff76478cda8fb638595311f1b5007bd93d1818",
+      "bytes": 130981
+    },
+    {
+      "path": "ceosuite/news/serviced-offices-popular-among-foreign-firms.html",
+      "sha256": "c7476dccbb28c6d5815cedc4b253127856162ac66edc9a5ef2d894491897ad5f",
+      "bytes": 131737
+    },
+    {
+      "path": "ceosuite/news/tailored-suites.html",
+      "sha256": "4c6241efbefc082c6fe267a24906d609c14851171a286070c8cca83026bfcc4a",
+      "bytes": 128826
+    },
+    {
+      "path": "ceosuite/news/vietnam-and-korea-business-ties-intensify-with-ceo-suite-hanoi-lotte-center-launch.html",
+      "sha256": "3abd6188f68587106caa9af8714644f3b0d503f9a9abe67f19493c9ae8d2ef55",
+      "bytes": 126265
+    },
+    {
+      "path": "ceosuite/news/virtual-office-a-promising-business-2.html",
+      "sha256": "aa2e10e22dfb7327456169e3e20c7db4b886d9bef7b8417d7b8a03c6bb3b95d3",
+      "bytes": 123666
+    },
+    {
+      "path": "ceosuite/news/virtual-office-a-promising-business.html",
+      "sha256": "4731caea5f426926b4dc20e55a68b56380961a34e3f6d217e41f77d2b61d671a",
+      "bytes": 124474
+    },
+    {
+      "path": "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand-2.html",
+      "sha256": "1799e44bc166d290599b66a504fdc4d063d5a75a176ad7b5952bc037eb483152",
+      "bytes": 125105
+    },
+    {
+      "path": "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand.html",
+      "sha256": "8017cfddee2e7919993a8b50e86965c84857580787cdc0b95352c6a52087d357",
+      "bytes": 125734
+    },
+    {
+      "path": "ceosuite/news/why-set-up-virtual-office-in-hong-kong.html",
+      "sha256": "16395d288d5bcc831afffb554d8c80045d7d5915213f94b7a0facafa2e72f127",
+      "bytes": 125870
+    },
+    {
+      "path": "ceosuite/news.html",
+      "sha256": "a9bb3be8fb6bb44104cdb3e961253fc448b6e52aee4c63fc8680ae805b04889c",
+      "bytes": 139542
+    },
+    {
+      "path": "ceosuite/office-amp-services-business.html",
+      "sha256": "e086cf8fafa4061576f0da9b5fb98c7625bdc39ae1a160dda7408fec5289f411",
+      "bytes": 183941
+    },
+    {
+      "path": "ceosuite/office-amp-services-coworking.html",
+      "sha256": "d2370b31f515a3ff89e1dcf2f19641b1d62d0b5948b053446a7c17e5fb1fb55b",
+      "bytes": 185108
+    },
+    {
+      "path": "ceosuite/office-amp-services-meeting.html",
+      "sha256": "50cf8633068c55fca3bdb39011cfcb4ffa28c2d58a118fe6a16a5c0db4573453",
+      "bytes": 185008
+    },
+    {
+      "path": "ceosuite/office-amp-services-virtual-offices.html",
+      "sha256": "edb904551f89b24c5da9745983cf031645e135639961c2baed237b65410f6793",
+      "bytes": 185251
+    },
+    {
+      "path": "ceosuite/office-services.html",
+      "sha256": "f86c17893549abb04efb944ffaf124bf57b5b7262c54601a56b4ad8da76b813f",
+      "bytes": 203214
+    },
+    {
+      "path": "ceosuite/our-brands.html",
+      "sha256": "54e5fce5dcdd67fc7999f42d1a8ff2ac303294b004ef9357511418146278ba05",
+      "bytes": 121737
+    },
+    {
+      "path": "ceosuite/partials/book-a-meeting-room.html",
+      "sha256": "1481843d40742d196295ae2bef1601bb5ccb712d178aec4a08a307c15a3a095e",
+      "bytes": 1668
+    },
+    {
+      "path": "ceosuite/partials/contact-us.html",
+      "sha256": "fd2cc3f3c3d65172dcd41e739f78e3e6e70daeaeeb2cce9d319e9d2af5b5a21f",
+      "bytes": 1726
+    },
+    {
+      "path": "ceosuite/partials/partner-page.html",
+      "sha256": "2a03a67c4b0fc5bf67b83a29a715a22f61b424068c71252991fedb5e06658ec3",
+      "bytes": 1497
+    },
+    {
+      "path": "ceosuite/partials/service-booking.html",
+      "sha256": "8c5bfeaa12bc9fd5cf9d1e3f6055f63e671e4f09f6446c62e860da2051681cda",
+      "bytes": 1576
+    },
+    {
+      "path": "ceosuite/partner-page.html",
+      "sha256": "e16fdefd729436c43f9b512d1f194cbf43c9374a1a3553fb276331dc7aacde37",
+      "bytes": 135909
+    },
+    {
+      "path": "ceosuite/post.html",
+      "sha256": "8f979b05eb0a4eb579e05d59f6e692812af75630165090eb2a4a48ecebdaacb3",
+      "bytes": 1513
+    },
+    {
+      "path": "ceosuite/privacy-policy.html",
+      "sha256": "5f71acb6dca4d4bf6d81d3c21efa1990d5cda3f64b9ad370f430d9fdb6e2c979",
+      "bytes": 116235
+    },
+    {
+      "path": "ceosuite/service-booking.html",
+      "sha256": "5891f1b712bfc8948fa73d9ed5aade2be8afd75faec5654c80b16113c4f78f5e",
+      "bytes": 460787
+    },
+    {
+      "path": "ceosuite/serviced-office.html",
+      "sha256": "726763b1e5feeea787aa9a6fa70e36be4d7faea3db52d5ecd5bdbe166146fb4e",
+      "bytes": 141259
+    },
+    {
+      "path": "ceosuite/services.html",
+      "sha256": "482b74f381c4cf1513396724e75c67691b0c0a9139b74e5b0ed8f0d593e4a977",
+      "bytes": 133173
+    },
+    {
+      "path": "ceosuite/terms-of-use.html",
+      "sha256": "58be5b6b00f5cd1f2a0da5ae5d9a5c754b632c27a1e271dbd0b2dc3d143f0d8a",
+      "bytes": 118302
+    },
+    {
+      "path": "ceosuite/virtual-offices.html",
+      "sha256": "b1911a17feaa7a50401f398c4db39cb354f6a484e728cbaeada778147eafe657",
+      "bytes": 134235
+    },
+    {
+      "path": "index.html",
+      "sha256": "d6d6b52836b31247a3418060b8dd0ef87026e3535c441cf9c532a76fa5f8e3df",
+      "bytes": 550
+    },
+    {
+      "path": "package.json",
+      "sha256": "55d243f7de723a7ac142691f43a037fdee2324e4c6065e863d42ee8c35e477de",
+      "bytes": 1300
+    },
+    {
+      "path": "render.yaml",
+      "sha256": "9f1184566824544f6f7ce5cde17666a2807ac72e5fd5bedb5f73fd2c946e0c8b",
+      "bytes": 1377
+    },
+    {
+      "path": "scripts/audit-locales.py",
+      "sha256": "9e2e2aa0f06fd52183f6ac95b1a13900ca4d1b6dbf19d596f0cf136eca66a9a4",
+      "bytes": 2384
+    },
+    {
+      "path": "scripts/brand_design.py",
+      "sha256": "c145025650dc63692b51bcf1884c1e5299f7ce3c868b6d2b4f72c78681b7e31f",
+      "bytes": 37379
+    },
+    {
+      "path": "scripts/build-mirror.mjs",
+      "sha256": "400f46f41eefdd879b23655d7d6d39c32729878492b4f5c5e447986191c75ac0",
+      "bytes": 632
+    },
+    {
+      "path": "scripts/build.mjs",
+      "sha256": "6027b55d340c667c63eab5c88b57e48c30f82fc8417ad138b208c557a6c33566",
+      "bytes": 1994
+    },
+    {
+      "path": "scripts/ceo-home-content.json",
+      "sha256": "56b81da379a887c6271ece6514ac4496d19ab3bab786503ff4e611b65c8c4814",
+      "bytes": 2347
+    },
+    {
+      "path": "scripts/check-dependencies.mjs",
+      "sha256": "4cb8da9c7186a60462b994b610c7d6e2ca2f2cca8623a5ce3786e45ad8d905c4",
+      "bytes": 3265
+    },
+    {
+      "path": "scripts/check-live-links.py",
+      "sha256": "0b7bbc66902852b817065fb8a2773712a91b1802ceb7646240f3f0c0de123d04",
+      "bytes": 3882
+    },
+    {
+      "path": "scripts/check-mirror.mjs",
+      "sha256": "c74345e3caf36f32e69af4668c836a55c1524225606670b5417372df1b22a91d",
+      "bytes": 3180
+    },
+    {
+      "path": "scripts/check-public.mjs",
+      "sha256": "6b57b4de0006ceea0008aa7d1a4dd4b3742c74815cbf240876998aedbad81cee",
+      "bytes": 1660
+    },
+    {
+      "path": "scripts/check-public.test.mjs",
+      "sha256": "de1b22eb8f5e694099deed14b360a7a2f12599be780ef024066dcfe9e76e187a",
+      "bytes": 878
+    },
+    {
+      "path": "scripts/check-syntax.mjs",
+      "sha256": "2cc56beefd0655e3f6729e69989d487e18820a8998ab42d6a5040688ad3f6709",
+      "bytes": 1083
+    },
+    {
+      "path": "scripts/check.mjs",
+      "sha256": "f819348015818ff4fe04c63ed19208726e0066120d5955bf2ccf8016316bbea4",
+      "bytes": 3063
+    },
+    {
+      "path": "scripts/collect-locale-content.py",
+      "sha256": "660290b7078247bf4949e3bb9f9642fb6fdb6d17d10cde6e73436b01b6463308",
+      "bytes": 9342
+    },
+    {
+      "path": "scripts/compare-design.py",
+      "sha256": "d947a777562d180c19930c539e57f17a4e069f34cb5bf11c766ddb220ae03ca9",
+      "bytes": 8413
+    },
+    {
+      "path": "scripts/complete-enquiry-translations.py",
+      "sha256": "2fc3ec3816a1869a031dd57d4e41aa65850d556dc56b4536f6c601d4d44b1c19",
+      "bytes": 13176
+    },
+    {
+      "path": "scripts/complete-locale-interface.py",
+      "sha256": "8590badc95fb200f9a2b9ad21e58d069a77fd78efe122d1bad68252faf71ddd1",
+      "bytes": 9893
+    },
+    {
+      "path": "scripts/configure-locales.py",
+      "sha256": "cc0e80abdfae22386ff3d6a750e6927f82b1c2ee8b7c36201aa17365eafadd43",
+      "bytes": 4603
+    },
+    {
+      "path": "scripts/contact-templates.test.mjs",
+      "sha256": "b694706e566a89256761af67d8756ec1ad0b839b5ed284d0e2054161bd4e35e1",
+      "bytes": 8594
+    },
+    {
+      "path": "scripts/deploy.test.mjs",
+      "sha256": "d74d42542decfdb18f9223c46a97194690f985d787613fed286a9bea9292fbc3",
+      "bytes": 4062
+    },
+    {
+      "path": "scripts/enquiry-schedule.test.mjs",
+      "sha256": "8698ea8326fcb956048aaded090e24a6f2f5e713b6f6653302124ac719478fc6",
+      "bytes": 1650
+    },
+    {
+      "path": "scripts/enquiry-time.test.mjs",
+      "sha256": "6b71bbf8ae31e2974a17d152ed16fd37843f7e795be31cfd8a7ff5f95aaa60ac",
+      "bytes": 1603
+    },
+    {
+      "path": "scripts/env.mjs",
+      "sha256": "3fff0e05179a9789955c86535d04f1bf18ad4e733e3d3b195c7c42486895e18d",
+      "bytes": 3673
+    },
+    {
+      "path": "scripts/harden-html.mjs",
+      "sha256": "93b7848ad7a07b5ca8eb5dc67c0cba998cb58b00752d83e33703ace0cc43a687",
+      "bytes": 3726
+    },
+    {
+      "path": "scripts/import-design.py",
+      "sha256": "0958a2279f944031fc2ed813c7173e387e438e8e49e57c1fb27e3b8d6dd95b63",
+      "bytes": 21523
+    },
+    {
+      "path": "scripts/import-office-exteriors.py",
+      "sha256": "a225ac0da9666098274f8f6b15ee3d9908a14e1566c3b923a626cea58888775a",
+      "bytes": 2877
+    },
+    {
+      "path": "scripts/locale-routes.mjs",
+      "sha256": "c5084fd1265cf939cfea819af31a80814ea10280255a8dd4fbc846c2ed8063ba",
+      "bytes": 5380
+    },
+    {
+      "path": "scripts/localization.test.mjs",
+      "sha256": "4684151effa9022be2aaa1cc46b74d172fd12ee4c33278122d62fc5d8074a3b2",
+      "bytes": 4403
+    },
+    {
+      "path": "scripts/localize-mirror.mjs",
+      "sha256": "5fd07c02c7fd1585e676b2eb0561e941bb314512ac0fbd00af40a4fd15027aa5",
+      "bytes": 1336
+    },
+    {
+      "path": "scripts/mirror-lib.mjs",
+      "sha256": "31b5070df4c257ee8db3bcc715deee63c2b825fa15aced7d42cf0256d0242ab7",
+      "bytes": 11067
+    },
+    {
+      "path": "scripts/mirror.test.mjs",
+      "sha256": "744b60ec36c144de2e603c93f51ccbb7c1918d3d8cdd69c8de7c91fc11bdd3a5",
+      "bytes": 5243
+    },
+    {
+      "path": "scripts/optimize-assets.py",
+      "sha256": "57b969a1d5f52348bfae1e187420a7d2f8489e56970f7257f872d8211aa70435",
+      "bytes": 12329
+    },
+    {
+      "path": "scripts/preview-policy.mjs",
+      "sha256": "3ba1ba14cd05b6b13566f4456f1c63f616eeb1f4c08e926953d13a0030928a62",
+      "bytes": 555
+    },
+    {
+      "path": "scripts/recover.mjs",
+      "sha256": "3211322a214efe9a3f2f00c2f8c4272913ad81c03fc2d74a9341df94328231e5",
+      "bytes": 9892
+    },
+    {
+      "path": "scripts/refresh-atlas-geography.py",
+      "sha256": "f79887fabf339adf74bfffcaceb18e038b8c0b44811220ef37f8ed2c0fa6cc34",
+      "bytes": 2151
+    },
+    {
+      "path": "scripts/regional-settings.test.mjs",
+      "sha256": "221f6747ddc8b6d019d31f3036bff046e0caf7da2b41f020f7ac9495aeec61e1",
+      "bytes": 2254
+    },
+    {
+      "path": "scripts/security-policy.mjs",
+      "sha256": "bfa2f766245f584c86356b987a2a94d61821f85d6e9f32731c91ce500049cedb",
+      "bytes": 795
+    },
+    {
+      "path": "scripts/security.test.mjs",
+      "sha256": "124761275fd17b611be4c82c29913db2cf6a762a4b4772261718e5a8dbce4096",
+      "bytes": 4299
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "sha256": "d94e1dc646ba62a18dbc388528829c8f5936d5ed4b04462b376a2999b7fc83ea",
+      "bytes": 4508
+    },
+    {
+      "path": "scripts/test-ambient-backgrounds.py",
+      "sha256": "87b31b235d7dbeeff8c684cb667e88bb82bf5a15ee6713681faef97a28f5e2a0",
+      "bytes": 2121
+    },
+    {
+      "path": "scripts/test-architectural-glass.py",
+      "sha256": "13812c58bfb5d68718b716aa7e8c9d76ae2d75a75b097be5232ae92102fcdc16",
+      "bytes": 6117
+    },
+    {
+      "path": "scripts/test-audited-controls.py",
+      "sha256": "88a449b0d2051c4445e5e0aa1920f499888816f0ff9e68492fe911cf9ede527e",
+      "bytes": 5278
+    },
+    {
+      "path": "scripts/test-card-glass.py",
+      "sha256": "ea9173ee771fbd8416951f4985835cb01523b7d77a87f35cbeac7745d8e789e5",
+      "bytes": 1160
+    },
+    {
+      "path": "scripts/test-card-material.py",
+      "sha256": "56b98141b13683376693492357166460b84ee4876a497b63e83003fa23cab0f2",
+      "bytes": 2975
+    },
+    {
+      "path": "scripts/test-carousel-glass-fixes.py",
+      "sha256": "9583a943e77a07042ce8949b3be7d9366c5e7f01e6db5000f85f4c510b95db08",
+      "bytes": 1868
+    },
+    {
+      "path": "scripts/test-ceo-buttons.py",
+      "sha256": "d5069509157cc78a732b37921eda01bb05e8bd3737bd5f2675ebda7fc91bd680",
+      "bytes": 8081
+    },
+    {
+      "path": "scripts/test-ceo-flow.py",
+      "sha256": "8e5da2091eeab7c6920f7b56a8b20cec3cd27585a62beeb3702142c08fa5d592",
+      "bytes": 3566
+    },
+    {
+      "path": "scripts/test-city-listings.py",
+      "sha256": "407aa76f6c5c696c2a9e5b6c4ebac23cd45f23f54c747eb4d3ea6e90208495e3",
+      "bytes": 1598
+    },
+    {
+      "path": "scripts/test-client-carousels.py",
+      "sha256": "b381b5f0d0d809e2bef69ad7887d8c255fef235cb8a0a36d787c8c088ac6cb63",
+      "bytes": 2740
+    },
+    {
+      "path": "scripts/test-company-photo-orbit.py",
+      "sha256": "6f8ec7a1bab9b6f82a92bd962aaba2a1f20a299e467b89e0f3aede88bc3789d2",
+      "bytes": 2991
+    },
+    {
+      "path": "scripts/test-content-functionality.py",
+      "sha256": "64cd2f58dcc63944ed270d0999359a71b9c62ecc97b0c5bc7d9fa84ae72c25fb",
+      "bytes": 8068
+    },
+    {
+      "path": "scripts/test-design-draft.py",
+      "sha256": "a9b5e6d9d10f219dc6001d5cff24f947566fd097f6432d833185b2092f1f273c",
+      "bytes": 9082
+    },
+    {
+      "path": "scripts/test-disclosures.py",
+      "sha256": "3bb902de0d62c4da7b4472653076a2db845f1a6aa5df2a73be874a836d594628",
+      "bytes": 9528
+    },
+    {
+      "path": "scripts/test-dropdown-navigation.py",
+      "sha256": "29f8a46ccd68a86429182219e3010b60dc4ee16256cb284aaece40f5b9bad1f4",
+      "bytes": 3051
+    },
+    {
+      "path": "scripts/test-dropdowns.py",
+      "sha256": "3c55f7ce3a725511225adc3da90abe85740296adc0c032f3dc1dc99b002005be",
+      "bytes": 5070
+    },
+    {
+      "path": "scripts/test-editorial-navigation.py",
+      "sha256": "133f4dfdbcde112e96c9e0a3fb920bde2c457d0b015f186d3e519220c8fa0082",
+      "bytes": 5575
+    },
+    {
+      "path": "scripts/test-enquiries.py",
+      "sha256": "1c466c83aa08ff77f55224e7b870d69496dc7651e6eb2981f083a5bce4452db7",
+      "bytes": 7523
+    },
+    {
+      "path": "scripts/test-enquiry-flow.py",
+      "sha256": "f3d7694da39844a7937812691c0df364e02442fc60b73db5bd866f2056cdb488",
+      "bytes": 5386
+    },
+    {
+      "path": "scripts/test-enquiry-locale-motion.py",
+      "sha256": "d7b4ca01752cda3fa4ae9f9045be7d61dedcd179e6a6b7429e583f7b02e91cf2",
+      "bytes": 3179
+    },
+    {
+      "path": "scripts/test-enquiry-locale-polish.py",
+      "sha256": "8ecdf82c3b7b8ea4e0b1d813d88ca9ce92e626c546bcf38a96093fd9ecc0c852",
+      "bytes": 2572
+    },
+    {
+      "path": "scripts/test-enquiry-motion.py",
+      "sha256": "e91cf43247dacedfa0d11d8bb38de1babfd0fa586598db610c742c8441a10f0a",
+      "bytes": 2667
+    },
+    {
+      "path": "scripts/test-enquiry-schedule.py",
+      "sha256": "ec0640f196637206337027e7efa5d0262b42bea5edb27a1471a5cb46f9728e08",
+      "bytes": 2559
+    },
+    {
+      "path": "scripts/test-enquiry-timezones.py",
+      "sha256": "7a65b588a7f08274695f957506a7f0f28ab95f98705fbbc76a16ad39f36c9c79",
+      "bytes": 2668
+    },
+    {
+      "path": "scripts/test-footer-hover.py",
+      "sha256": "b8a715782d3ee542da3402ff0e6138aca80537224f60730c5c77626c86299d46",
+      "bytes": 1516
+    },
+    {
+      "path": "scripts/test-glass-intro.py",
+      "sha256": "a049277c2ed9eadd05572afd9e0d6ed4e2ecfa03b241b505e2421a2821323330",
+      "bytes": 1798
+    },
+    {
+      "path": "scripts/test-glass-navbar.py",
+      "sha256": "4f935d3c80ab300bfa57bb1ee8ddaa2d728b2aa70616896c0e4c0593116a6911",
+      "bytes": 3847
+    },
+    {
+      "path": "scripts/test-glass-refinement.py",
+      "sha256": "ac1bffbae30dee3351f31257a3e4ace69b7791266bdac66c8c79a878df3f29af",
+      "bytes": 9771
+    },
+    {
+      "path": "scripts/test-globe-interactions.py",
+      "sha256": "513ea62212958363e1579488e5fbff68e62541a39e1b11cc95ae896e4453a7a4",
+      "bytes": 6383
+    },
+    {
+      "path": "scripts/test-hero-shimmer.py",
+      "sha256": "adae88ef0944419d5bc909b30c821bfafd20ecaef5bfdf8d9caf04d2550b9f0f",
+      "bytes": 2740
+    },
+    {
+      "path": "scripts/test-home-globe.py",
+      "sha256": "08143d1a17aa69fae427fc4ba12d76e49edea4c0c46b549299366e73da9ceb3d",
+      "bytes": 3162
+    },
+    {
+      "path": "scripts/test-home-hero.py",
+      "sha256": "b621eb9a8dd03da337a5318cd9dfea16780a89000aa21d026d3e512c547feade",
+      "bytes": 3260
+    },
+    {
+      "path": "scripts/test-home-squeeze.py",
+      "sha256": "22d9fab0d47c30c9450cd1be1f46a82137f259b34d97a385b82c139ec9d0243b",
+      "bytes": 2398
+    },
+    {
+      "path": "scripts/test-locale-layout.py",
+      "sha256": "be0fe94edd7207b6029503b5d106a57277175617666727fa360161e799f82cd6",
+      "bytes": 2432
+    },
+    {
+      "path": "scripts/test-localization.py",
+      "sha256": "b2da723184ab46cf8eb4b3b80a69f7d83bb2023b64b2ce5ce4f0439aad20864c",
+      "bytes": 6433
+    },
+    {
+      "path": "scripts/test-localized-search.py",
+      "sha256": "3774dc79f716fb84141b03370778af389300cce410f4d078e6b54e625451fc92",
+      "bytes": 1666
+    },
+    {
+      "path": "scripts/test-map-popups.py",
+      "sha256": "26d88894ca6ed94c31b7aa0b161c3004c4ca9d971cba27826151da45fc401b4a",
+      "bytes": 4799
+    },
+    {
+      "path": "scripts/test-mobile-locales.py",
+      "sha256": "e97924b457809c89ca8f967c770b6a7cdbf65f16303b2a1d68ec173c8b0f0cbd",
+      "bytes": 4029
+    },
+    {
+      "path": "scripts/test-motion.py",
+      "sha256": "06302ca343b4bfe4840ac03da822e121a392b22b75f46aab29b3bcbcd7fb8f60",
+      "bytes": 22056
+    },
+    {
+      "path": "scripts/test-navigation.py",
+      "sha256": "394725581bc91b25c1049a0e03e38b9b7703515a70e653c376781ee4664af472",
+      "bytes": 19522
+    },
+    {
+      "path": "scripts/test-office-arc.py",
+      "sha256": "0a8418e373f52c325a6a769a5917c225106d0d693aa359d951fe8bad0d87160a",
+      "bytes": 1836
+    },
+    {
+      "path": "scripts/test-office-carousel.py",
+      "sha256": "9b2124be635fd1cbf8ab5fa768f33dfd875e4131b66781b18196d8306838bb45",
+      "bytes": 4107
+    },
+    {
+      "path": "scripts/test-office-globe.py",
+      "sha256": "1ce2f5ed7b14426ce60320f3729d152d2bd6f6887201369b108d0f9fba743d75",
+      "bytes": 4392
+    },
+    {
+      "path": "scripts/test-page-arrival.py",
+      "sha256": "2be8253b0e21c1f6522430048b7b8c8fd28d1653bdbd28d3a308f07c11e4c5a8",
+      "bytes": 3504
+    },
+    {
+      "path": "scripts/test-page-entrance.py",
+      "sha256": "098c83b9a991e3e2288eebc5bafcc0f705ead2080de49f639169b190752efad7",
+      "bytes": 1275
+    },
+    {
+      "path": "scripts/test-page-heroes.py",
+      "sha256": "5fdb2ccf02999e0a1b43651835a8709cba83da8e43bc3b7a7553cf52fdf5d676",
+      "bytes": 4020
+    },
+    {
+      "path": "scripts/test-photo-glass.py",
+      "sha256": "059d525993c66c72301a20fffe2a2486eb0f2b41ac726605cb8df2eabc3d8da4",
+      "bytes": 4380
+    },
+    {
+      "path": "scripts/test-photo-scroll.py",
+      "sha256": "3f87b227dd427472d181c47a71427cc5baa05271d19d8efd81c175d029a5742c",
+      "bytes": 2332
+    },
+    {
+      "path": "scripts/test-plain-accordion.py",
+      "sha256": "ffbacc9cb84849892ca219a95cb300a80b4888bfa1620c464399beea7603ee5a",
+      "bytes": 3258
+    },
+    {
+      "path": "scripts/test-pricing-glass.py",
+      "sha256": "d1bd13b40f306ac725e2d634de9a7c480dcd5f575c98b6be15f7788955553e8b",
+      "bytes": 2682
+    },
+    {
+      "path": "scripts/test-pricing-motion.py",
+      "sha256": "dff4aefcd9de62ddbda748d6b7d6b84251b2acba921f8208b108cec15c1712d5",
+      "bytes": 7134
+    },
+    {
+      "path": "scripts/test-responsive-layout.py",
+      "sha256": "090af3880ad5a12c4337b8f187578fa3e5fb84663dbcc45329fc032751e60104",
+      "bytes": 4603
+    },
+    {
+      "path": "scripts/test-section-surfaces.py",
+      "sha256": "8ffbb66aa5ced9fdbc00ee2f0a6c25de6abc1c86d22e9ea0d976a9163db2769a",
+      "bytes": 2160
+    },
+    {
+      "path": "scripts/test-service-design.py",
+      "sha256": "743fa0b6217da84b16a4a61282d80e5874df4aa51b7c8ed02020dfd967094960",
+      "bytes": 4416
+    },
+    {
+      "path": "scripts/test-service-glass.py",
+      "sha256": "7f4916699e58fefa59c0d5384868c6cdeb11f4ced5a4e148537441117eb71a53",
+      "bytes": 1554
+    },
+    {
+      "path": "scripts/test-swiper-upgrade.py",
+      "sha256": "75c8e3c05716e4f082398b1382555da6dfd9933a771b60d72d69ab6ecfb91f09",
+      "bytes": 5990
+    },
+    {
+      "path": "scripts/test-typography.py",
+      "sha256": "41594662d7be41a3f4feb368857896f56c5d352c130a13865435a5aafe691e52",
+      "bytes": 2032
+    },
+    {
+      "path": "scripts/test-utility-controls.py",
+      "sha256": "9eb69456b430d0608464d8ea545c1be9c75aee9fa86499fcc0d9ab208c6aa161",
+      "bytes": 2366
+    },
+    {
+      "path": "scripts/test-va-runtime.py",
+      "sha256": "6f2102bc91d2d4e91faf900d5ddb101735810574d424e0b87c22653cea0a4f76",
+      "bytes": 3540
+    },
+    {
+      "path": "scripts/test-wavy-glass.py",
+      "sha256": "38db40398ab5ecfd5a72f5eccd7ef017e64298782cabb5eb04a588741c4bb6bf",
+      "bytes": 2160
+    },
+    {
+      "path": "scripts/test-workwise-ambient.py",
+      "sha256": "7dc53d49187caf2b7e3504393185eaebf32a75c954408ad29cd6488d5b864df4",
+      "bytes": 3177
+    },
+    {
+      "path": "scripts/test-workwise-chat.py",
+      "sha256": "cbf0c99a5d80eda97f36b2c5ea42fd670bb68e484e1a55638d3b09f5e82b5cef",
+      "bytes": 3016
+    },
+    {
+      "path": "scripts/test-workwise-enquiry-polish.py",
+      "sha256": "afd855927733039216effafb0e1d8e1ee1229ded6b4ee9b7e11e880d56884c2d",
+      "bytes": 4770
+    },
+    {
+      "path": "scripts/test-workwise-hero.py",
+      "sha256": "151751e36c5d01f6e067dedaada798883c5d997eaef5c444efb10a0d0d892a07",
+      "bytes": 6280
+    },
+    {
+      "path": "scripts/test-workwise-location-hero.py",
+      "sha256": "e4b5a3ca499b9e580466e627e7950441008e1b59d8a8eebd8ee2d13f30b62ab4",
+      "bytes": 3321
+    },
+    {
+      "path": "scripts/test-workwise-motion.py",
+      "sha256": "d97173543287e6205971a11a172b5d9c0fa2d3cd81b2446adda8ea0083ffbfb3",
+      "bytes": 10102
+    },
+    {
+      "path": "scripts/test-workwise-redesign.py",
+      "sha256": "06b39baa8c4c8ce1e4a8bee7268912ef4e0c985f929b3c8009b3496d67573dde",
+      "bytes": 9320
+    },
+    {
+      "path": "scripts/test-workwise.py",
+      "sha256": "ee9e71f0d0cf101048fb1b52e20302d6da675777d8ede95107f6a7772d14e48b",
+      "bytes": 5690
+    },
+    {
+      "path": "scripts/update-swiper.py",
+      "sha256": "da86abe75dbea52ab78fd8eb4f85762272f5d2b02032760ba123ac301a3c872d",
+      "bytes": 6934
+    },
+    {
+      "path": "scripts/vendor-inventory.mjs",
+      "sha256": "634b58fd21c0b3b6af0be836814a30bd64a8eaebfad8ffed818c3df6104cb3ea",
+      "bytes": 1547
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "35878abbca722a97a851e49b1aa115c51a8b604b3e950be5686541ea7b8a138c",
+      "bytes": 2081
+    },
+    {
+      "path": "shared/css/about-page.css",
+      "sha256": "9ce599bb639dcecbe89ba99bd40a52a3d154ab04b5d221308930a86e11bce436",
+      "bytes": 10458
+    },
+    {
+      "path": "shared/css/architectural-glass.css",
+      "sha256": "1c3d0b0f11701dd7acc10aacfb6c6535fbcb4e72f24444a8f777ebd03f5beacf",
+      "bytes": 52983
+    },
+    {
+      "path": "shared/css/article-list.css",
+      "sha256": "ca6efcbfa44150658ab66857cdbe5f887d34d51da8a724972647325b340b3445",
+      "bytes": 8048
+    },
+    {
+      "path": "shared/css/atlas-navigation.css",
+      "sha256": "022823e856abd9244c4253f42a2e1084e08d9990c1bf82ac2abe74b869039de8",
+      "bytes": 6633
+    },
+    {
+      "path": "shared/css/base.css",
+      "sha256": "4e92166cb85bd02d975b5ec221e688e048288f8d32263c173454fa49e261285f",
+      "bytes": 6226
+    },
+    {
+      "path": "shared/css/brand-design.css",
+      "sha256": "1725dbd7b753a4e9902edb45b5f84f50eb8d327df18368a6caab89d2c68bd90a",
+      "bytes": 168457
+    },
+    {
+      "path": "shared/css/brand-forms.css",
+      "sha256": "7d801c89cc18c5070a2bb042b5e8e0356ad4446601e100c6c88c84e258714330",
+      "bytes": 2783
+    },
+    {
+      "path": "shared/css/brand-switch.css",
+      "sha256": "51609456f7801160d2028a6a4003e0abc3bc4c9589ed896e1c06deaf0df8b1eb",
+      "bytes": 2335
+    },
+    {
+      "path": "shared/css/career-dialog.css",
+      "sha256": "16b0fe79c0ef3d792c050d7de5fa186fb81359078f8f817488aceb8b015d9240",
+      "bytes": 2974
+    },
+    {
+      "path": "shared/css/ceo-buttons.css",
+      "sha256": "76a897b5e4acf0357bfded64b28cc1bf6ee62faa15a7f5db28a7b0cea1dd4274",
+      "bytes": 14800
+    },
+    {
+      "path": "shared/css/ceo-flow.css",
+      "sha256": "4b55a03928e0301497e127aacc0dbff3f199408f7cf23a0aef91f7d966ebd468",
+      "bytes": 22423
+    },
+    {
+      "path": "shared/css/chat-preview.css",
+      "sha256": "566140d0484dbd8c1ae03f937932bc8b5bc67dd42b9c39109091ad15d01aa915",
+      "bytes": 8225
+    },
+    {
+      "path": "shared/css/dropdown-navigation.css",
+      "sha256": "851848fb8b8a890ee8a4a1e0bd3929efcd230c44375d58e9df2bcb626c02981e",
+      "bytes": 13914
+    },
+    {
+      "path": "shared/css/enquiry-flow.css",
+      "sha256": "2c361835d3bddfad5e69a04a48b5c672c906c9103f734d82bb7b0f3478bfaa02",
+      "bytes": 39370
+    },
+    {
+      "path": "shared/css/home-office-squeeze.css",
+      "sha256": "b96cafe98dcb22ab714ffc5a5a3aa0953d9d08f19b5de333334e768544bc5a29",
+      "bytes": 2665
+    },
+    {
+      "path": "shared/css/ivory-theme.css",
+      "sha256": "3a018c168798f85a1a50d56bc29a6db33990acf741c8c6980fffdfb0c9b6c903",
+      "bytes": 50071
+    },
+    {
+      "path": "shared/css/liquid-accordion.css",
+      "sha256": "cb8e2bd678763a86e79d200dc658384b6eecd7c1eeb1c58efd96c072ac7f32a5",
+      "bytes": 3723
+    },
+    {
+      "path": "shared/css/office-arc-carousel.css",
+      "sha256": "79c4cfe49066b0e475e3e7955753c99c30a96ab97641f319a7cda8618e7c9bbb",
+      "bytes": 4146
+    },
+    {
+      "path": "shared/css/office-comparison.css",
+      "sha256": "204da14cb0e3faa7a61ad0d13e5aea61ed2142e56c436909b13be26b745c1335",
+      "bytes": 8181
+    },
+    {
+      "path": "shared/css/our-brands.css",
+      "sha256": "193c8bd50a8fd4e4a2aefdec045abc311c2fb3590a87b12d7d82cc3dae2d893c",
+      "bytes": 4106
+    },
+    {
+      "path": "shared/css/photo-glass.css",
+      "sha256": "8f1524e289dfb4b4aa53de7ca307f6686e4d50e51d36241836adae9fca03dced",
+      "bytes": 8951
+    },
+    {
+      "path": "shared/css/premium-workspace-cards.css",
+      "sha256": "25fd316fa671a5baf24260474bc8fca17c3066542b30ede75eee5c8aa9850cd9",
+      "bytes": 10475
+    },
+    {
+      "path": "shared/css/regional-navigation.css",
+      "sha256": "0ac1abc84e2bcb6b56693c876ac009b66b7f63257e1053c0b602f41e4fd4d9ba",
+      "bytes": 13075
+    },
+    {
+      "path": "shared/css/regional.css",
+      "sha256": "3199f40c171c4eb5182bc2b69ae22e28df10300cc748dc6d3e5dcbdf35df0d3a",
+      "bytes": 4025
+    },
+    {
+      "path": "shared/css/section-ambience.css",
+      "sha256": "19ce1df08adc8b2f71e44638c4cfaf0223801a9c1450d53575ff335755384032",
+      "bytes": 5965
+    },
+    {
+      "path": "shared/css/section-flow.css",
+      "sha256": "5ad571ff82dd559c83e10415bea48fe3da9fbe137bb8b79d73edcc5f72777c7d",
+      "bytes": 1327
+    },
+    {
+      "path": "shared/css/service-design.css",
+      "sha256": "dbd7ebc03b2966fb174e65cff13f56aa2e0fd4d551816ea396aef47f077f808c",
+      "bytes": 8616
+    },
+    {
+      "path": "shared/css/site-search.css",
+      "sha256": "347f296b2076254f16d7925bf5bddbc4999b19b5fbef668b7045701d36d6573b",
+      "bytes": 6153
+    },
+    {
+      "path": "shared/css/typography.css",
+      "sha256": "64026ba6cf5bc7ccb0fc70e6b9ee5539edbc899c59fe63575b3b59fd9e162b25",
+      "bytes": 2206
+    },
+    {
+      "path": "shared/data/atlas-geography.json",
+      "sha256": "cb1e06516c6336ef8d497e528f7c2d09b36a607f569b6d32efefcaec34ecaa6d",
+      "bytes": 99958
+    },
+    {
+      "path": "shared/data/localization/ceosuite-fil-ph.json",
+      "sha256": "50a7ae9318e2cb297554399c4af00f7232f204552117eedfeb9ea128ee07a44e",
+      "bytes": 819909
+    },
+    {
+      "path": "shared/data/localization/ceosuite-id-id.json",
+      "sha256": "d73267366b04967dafd9d0ceee9421bcf9380c1444715ec5ed1895ac8e851834",
+      "bytes": 729958
+    },
+    {
+      "path": "shared/data/localization/ceosuite-ja-jp.json",
+      "sha256": "fb9bb05847b2e07662ffe8e6b2f374f45ba2df2bb0e2f1c29ef1c06e0bb07003",
+      "bytes": 854247
+    },
+    {
+      "path": "shared/data/localization/ceosuite-ko-kr.json",
+      "sha256": "af213c2cb566da63a9ee3c017c42c160c410c47d8ebc7647b23c281f1c70b42f",
+      "bytes": 813134
+    },
+    {
+      "path": "shared/data/localization/ceosuite-ms-my.json",
+      "sha256": "7b8b4667beda7919b447127885caa648ecef2e683c00f53bcf98cb7169cabc45",
+      "bytes": 808374
+    },
+    {
+      "path": "shared/data/localization/ceosuite-th-th.json",
+      "sha256": "c0c270c007cc65240ee14ca12ff23ace2cbde56a37a29dff095d92487562b49c",
+      "bytes": 1387951
+    },
+    {
+      "path": "shared/data/localization/ceosuite-vi-vn.json",
+      "sha256": "50105eb149bec902fe2dc4cf81a1bbd4ad245148251c2598a8d88e6fc9df84d7",
+      "bytes": 856395
+    },
+    {
+      "path": "shared/data/localization/ceosuite-zh-cn.json",
+      "sha256": "9758fe1d0f2d64c827a9e2ae75c519cbe8ef77e10d1ed566187b070209c38541",
+      "bytes": 769080
+    },
+    {
+      "path": "shared/data/localization/ceosuite-zh-hk.json",
+      "sha256": "588ef7d46a1717fda2dcd2a1441871bc473c8bbeef2eda076bb38927f1aad328",
+      "bytes": 758186
+    },
+    {
+      "path": "shared/data/localization/ceosuite-zh-sg.json",
+      "sha256": "967978c956e617324d6170f57d52a3e3c6d6de7bd613d596df03ef13f6b4d25e",
+      "bytes": 766409
+    },
+    {
+      "path": "shared/data/localization/interface.json",
+      "sha256": "77058e51e3615169049734ddb754917e900cba7e8f33b77bd47fe9a99337f61e",
+      "bytes": 89831
+    },
+    {
+      "path": "shared/data/localization/regions.json",
+      "sha256": "a148bea34f4a67e591ce520b226a01a9bbc75ffcb8e65b636b56155a9c0aeec1",
+      "bytes": 27506
+    },
+    {
+      "path": "shared/data/localization/routes.json",
+      "sha256": "b4c3c51c0fdab0f9eaa1760cf9c436ec9a0545b298de893d6d6342f7ba5ad6c7",
+      "bytes": 39656
+    },
+    {
+      "path": "shared/data/localization/workwise-zh-cn.json",
+      "sha256": "37e8519a28e971049c1f519a8faa2ff14f217e0ab6042d58a3021397faf281c9",
+      "bytes": 5886
+    },
+    {
+      "path": "shared/data/localization/workwise-zh-hans.json",
+      "sha256": "226e5d4b121f6bb68f672ea96f79d172dabbbef08d9c340eaa474c68984cd72f",
+      "bytes": 77381
+    },
+    {
+      "path": "shared/data/localization/workwise-zh-hk.json",
+      "sha256": "45ede372d2c6da77b069ae07b8e5b6006c8ff5d5b902d60a5b3424bea7e5c516",
+      "bytes": 86984
+    },
+    {
+      "path": "shared/data/office-photo-sources.json",
+      "sha256": "6d15a4393dbee28374d98af7efecd19910c25c0999ade4aefaf6677107653dc1",
+      "bytes": 4348
+    },
+    {
+      "path": "shared/js/architectural-glass.js",
+      "sha256": "e7eca6ef559fd3ac34fa563ea6157ff7971a34519c7906c11908eb5c9a2dc2f3",
+      "bytes": 12680
+    },
+    {
+      "path": "shared/js/atlas-basemap.js",
+      "sha256": "0fc42a986f189bf1f630841b97c6a129e6787154206b88768c21effd07f454e1",
+      "bytes": 664
+    },
+    {
+      "path": "shared/js/atlas-boundaries.js",
+      "sha256": "044417bf6afaf3000c3791ca76f64f5304100edec48db89f720ad9070948f7a0",
+      "bytes": 335422
+    },
+    {
+      "path": "shared/js/atlas-detail.js",
+      "sha256": "a11b8fdca0efbcf507b50908e21cdf844dc5a0de5edaeb773485bcb0e4d0c9b8",
+      "bytes": 244409
+    },
+    {
+      "path": "shared/js/atlas-sphere.js",
+      "sha256": "246cf1cccf763e4c9a31ed14b2c56bbae504599a8d30cd4bebb71ce8f02791ca",
+      "bytes": 9311
+    },
+    {
+      "path": "shared/js/atlas-state-map.js",
+      "sha256": "0c223d661efdb3214ef96b031d40bb4126d0f0bb941eda91e17b8cf65a01f8e0",
+      "bytes": 9886
+    },
+    {
+      "path": "shared/js/brand-logo-hover.js",
+      "sha256": "ea603320e9047f0fb86ec4bc9e736dacb51eeb8ceb7aaff191b712ddc60f3c80",
+      "bytes": 3338
+    },
+    {
+      "path": "shared/js/brand-pages.js",
+      "sha256": "a41aeb745c6d2722eb7a747a99da280c6cd700da309e6788d63ed15fcb06c294",
+      "bytes": 100388
+    },
+    {
+      "path": "shared/js/brand-view.js",
+      "sha256": "b3aa9e860a76dc43a824687bc0b2e3d7ec5354108ba80c56844f1febd8d13ef7",
+      "bytes": 8514
+    },
+    {
+      "path": "shared/js/card-glass.js",
+      "sha256": "5e41ca59cd5762702a3e98db3e463857dc9003bcc9339772c92dd50c777c0976",
+      "bytes": 2254
+    },
+    {
+      "path": "shared/js/career-dialog.js",
+      "sha256": "8697708817d42ae1c3fe575ede965a12b9800791c67c2162c6cb7066adff4e8e",
+      "bytes": 2365
+    },
+    {
+      "path": "shared/js/ceo-buttons.js",
+      "sha256": "00bea82f1ccf9ece320bc4cf7f2f94d3716a011dab69fcde32ca174f9f8569f6",
+      "bytes": 7757
+    },
+    {
+      "path": "shared/js/chat-preview.js",
+      "sha256": "91bbba67ab9b43db154793360483a52936bb999ff32cf71d4e1e6fcef2a52e97",
+      "bytes": 12521
+    },
+    {
+      "path": "shared/js/company-photo-orbit.js",
+      "sha256": "1c2e1ece2e9f372045942f703db6de359f6b90ac69ca1d04eda9f6824883a9b9",
+      "bytes": 2927
+    },
+    {
+      "path": "shared/js/contact.js",
+      "sha256": "6db57cc52822407c7d60614338beb86d8556a5579d6411c8174562b7ddb15b8c",
+      "bytes": 16086
+    },
+    {
+      "path": "shared/js/content-safety.js",
+      "sha256": "b343604fc9dcc3c8a97d1b90d852fe3571e38b5b7cb6415f4a91de6e148ca269",
+      "bytes": 1362
+    },
+    {
+      "path": "shared/js/dropdown-navigation.js",
+      "sha256": "db63a0a4ce552d68382508470bc8a018850186048ee2f03bd7decf7c469709ee",
+      "bytes": 4404
+    },
+    {
+      "path": "shared/js/enquiry-clock.js",
+      "sha256": "7fd430a1a14591364d5b6f0952133a8ad9bf53dd9b9fc3b09aa46900a87b81d4",
+      "bytes": 9072
+    },
+    {
+      "path": "shared/js/enquiry-flow.js",
+      "sha256": "c188def54b6eb4087457f7fda2a5a525b8ae7002a77d96c89f4562b5f9892aa9",
+      "bytes": 30014
+    },
+    {
+      "path": "shared/js/enquiry-schedule.js",
+      "sha256": "168686be0b1363d4a2f7a3c4631f4931fed043607902e4c21ee467870bc6e789",
+      "bytes": 7678
+    },
+    {
+      "path": "shared/js/enquiry-time.js",
+      "sha256": "246c5987535887135ef9751948be34e6ad5598b25fa872428dd29e1024a06abf",
+      "bytes": 1028
+    },
+    {
+      "path": "shared/js/env.generated.js",
+      "sha256": "c488d2cde1f9c5a5049dc099c34ffdd335c7d16ff109c17eea19e7b4fbc9ae63",
+      "bytes": 263
+    },
+    {
+      "path": "shared/js/home-office-squeeze.js",
+      "sha256": "a93dbe5357c5ebdb5af1c2b1dbab2779a676707368cd57c187a6a463c7446824",
+      "bytes": 6198
+    },
+    {
+      "path": "shared/js/legacy-events.js",
+      "sha256": "86ee51f9418d0373b41d6ea97bbc3711c78ecdb6538ad442fdab376781461b7e",
+      "bytes": 1048
+    },
+    {
+      "path": "shared/js/liquid-accordion.js",
+      "sha256": "5fb0657a3af85850bf51aaaced4e055eaa29d88b6b4addface8d914b0b23bb42",
+      "bytes": 1241
+    },
+    {
+      "path": "shared/js/liquid-logo-reveal.js",
+      "sha256": "94d9ce5af21ec9fa2cf6079cc663325aa931ba3e70530c9668a1581ec5f67dfa",
+      "bytes": 41243
+    },
+    {
+      "path": "shared/js/location-directory.js",
+      "sha256": "0a30a63b9b3c01ba027ef8b928328e0bb01332ddaff681d4ee147eb22e6635fd",
+      "bytes": 2358
+    },
+    {
+      "path": "shared/js/map-popup-position.js",
+      "sha256": "8fa099cde76cf73614da50f772d4a19c5dda0c0bb3dfbac529f4eb0c36411233",
+      "bytes": 986
+    },
+    {
+      "path": "shared/js/navigation.js",
+      "sha256": "dd81cc34dafb0fdd8f5ed2d793a246d579d574ab122f5fd2eb5498b11710a286",
+      "bytes": 21248
+    },
+    {
+      "path": "shared/js/office-arc-carousel.js",
+      "sha256": "7a94b952e08b075b2cf46af57635c12919a979e1330f8c1c77e8c5004ae6f52e",
+      "bytes": 10350
+    },
+    {
+      "path": "shared/js/office-caption-sizing.js",
+      "sha256": "f1b7cfa480147fca40f73eeca071135eddd336c8e6ce151aef1ecee7b7c5c2aa",
+      "bytes": 1756
+    },
+    {
+      "path": "shared/js/office-carousel.js",
+      "sha256": "b269b904d625f03613e7675f1cc72d890703ecba3f8c0d30b5911b111ee7c892",
+      "bytes": 8754
+    },
+    {
+      "path": "shared/js/office-comparison.js",
+      "sha256": "e9499b205039fdb238481ea4a7c4f3f246a6da62768d80a141fe77a83ab1b18f",
+      "bytes": 7249
+    },
+    {
+      "path": "shared/js/office-globe-data.js",
+      "sha256": "1d96c8f69cbf92300d009b2261e9bd38177c55293c9963ecf9a3c2abbc048e36",
+      "bytes": 26707
+    },
+    {
+      "path": "shared/js/office-globe.js",
+      "sha256": "d12f660d4cde23266a149bc1b6162033d67f07c3aefd29a842eede2df3a8e7f8",
+      "bytes": 11570
+    },
+    {
+      "path": "shared/js/page-arrival.js",
+      "sha256": "71fc39173f49f86f4f840883567edaaa0c9e745c34e53f02db5a8164f797b6bf",
+      "bytes": 4234
+    },
+    {
+      "path": "shared/js/photo-glass.js",
+      "sha256": "f62b970a10e3d65e6d288b7a187ef7ba9a1d15cc23fb0cf5f32725bc69d1ac76",
+      "bytes": 5002
+    },
+    {
+      "path": "shared/js/premium-workspace-cards.js",
+      "sha256": "d5f6781ab860d00671ee806306147baa4355214a7ed9cbc85f035ccae66d8833",
+      "bytes": 2449
+    },
+    {
+      "path": "shared/js/pricing-stars.js",
+      "sha256": "0e3d9873ed13ff7e00fc91cf3fda96f7a35913fd49a05845d588c9b2d3663761",
+      "bytes": 5608
+    },
+    {
+      "path": "shared/js/recovered-inline/01b3289c947e396b2fba7176.js",
+      "sha256": "7ded2a3fcdbec1c6514e14b74290d476e6f076064f6a70bdd36d84f46e9730d5",
+      "bytes": 613
+    },
+    {
+      "path": "shared/js/recovered-inline/01e19e290d42d5ce000ebebf.js",
+      "sha256": "9ef3fb1ea80a7bde427b7a8b3b0256cbd6ac930c02afd9525f819fc97daf7be5",
+      "bytes": 630
+    },
+    {
+      "path": "shared/js/recovered-inline/03c8d16296594d8aff74787c.js",
+      "sha256": "f369b0772583c79ce042414fff8a5c4f1d74ce63cc2859676cc4dfe9eaabefc0",
+      "bytes": 586
+    },
+    {
+      "path": "shared/js/recovered-inline/055bb133d5e7249388fbcd59.js",
+      "sha256": "584e972816a8d49e86926aed0061e454e342069c99e0e3a2cb12e5216b7cebdf",
+      "bytes": 654
+    },
+    {
+      "path": "shared/js/recovered-inline/06b89299aea5a5bd5eb90961.js",
+      "sha256": "06b89299aea5a5bd5eb909616a040cc340a33560864fe32ee85c92bd3171893d",
+      "bytes": 251
+    },
+    {
+      "path": "shared/js/recovered-inline/077d691f92e4c857b258612c.js",
+      "sha256": "56b28ab1b4ad82d57bef9a06fb69e0173c621fbb76be0894e940af66cf3f156b",
+      "bytes": 592
+    },
+    {
+      "path": "shared/js/recovered-inline/08a4c9f93fe31a3d949f6c49.js",
+      "sha256": "ffda4d72df13f19eb457917dfed5cab955dd069bfca3102ee1223539922bf0ab",
+      "bytes": 602
+    },
+    {
+      "path": "shared/js/recovered-inline/0e3dc7fbd6467874f88d8148.js",
+      "sha256": "0e3dc7fbd6467874f88d814803e25f9f0a47b15c07404cd1a55c44d86d44fdac",
+      "bytes": 276
+    },
+    {
+      "path": "shared/js/recovered-inline/0fff0bcf97f49d960f9b08bd.js",
+      "sha256": "0fff0bcf97f49d960f9b08bd760211062c138b120c8d73edfdecea85446e1d8f",
+      "bytes": 1407
+    },
+    {
+      "path": "shared/js/recovered-inline/113fd488d58c385ba8570645.js",
+      "sha256": "113fd488d58c385ba8570645b7b429d6bbeea63f5957c18efef1b9729c135855",
+      "bytes": 252
+    },
+    {
+      "path": "shared/js/recovered-inline/14ee869b24c707e840e1e159.js",
+      "sha256": "1d53267cdba91fb320284542e82ac224100ca35e83d317b898888098503f4940",
+      "bytes": 589
+    },
+    {
+      "path": "shared/js/recovered-inline/184f0c7e58bc33504e4263dd.js",
+      "sha256": "add6bf0c44341bd38370d64f03d6af662eae6a631f559f3e2a2e1aa425d8c0dd",
+      "bytes": 620
+    },
+    {
+      "path": "shared/js/recovered-inline/1980369a6cc90a7c53f127ee.js",
+      "sha256": "d342a7874545a4e7cd764aafbab8a187dc20f6b626d609e58f959879c6de4420",
+      "bytes": 637
+    },
+    {
+      "path": "shared/js/recovered-inline/1a95e84cae6c54e3f06217ca.js",
+      "sha256": "d6277743fad4f64227bb82bfafbce109f09bd10c83a50ffaa7c5179a0ab797ec",
+      "bytes": 622
+    },
+    {
+      "path": "shared/js/recovered-inline/1d9be9652971fdc4a6a38c0a.js",
+      "sha256": "8a5b324d46c68f5e1c7ded5083e0bb34c0fee57159dc0df2fc9c464a61a7da8c",
+      "bytes": 640
+    },
+    {
+      "path": "shared/js/recovered-inline/1e8d6a9f1dabdc5755a3fe79.js",
+      "sha256": "6214c75ae433cbaaf3e3dfeee330e84a7db6cd9939ac947f0a48e5e69190e0d3",
+      "bytes": 596
+    },
+    {
+      "path": "shared/js/recovered-inline/27bd8a3bb838225dd18089ef.js",
+      "sha256": "208205f2bab5267fc4468c44c0f84e8552a8ad0587fb223b53be70066f0ba87b",
+      "bytes": 638
+    },
+    {
+      "path": "shared/js/recovered-inline/2877f2b9fb42f642ba56f770.js",
+      "sha256": "2877f2b9fb42f642ba56f770a673a544791d17271cf830c9b8cec10908efe312",
+      "bytes": 238
+    },
+    {
+      "path": "shared/js/recovered-inline/28958cb3a387b6c1b5d25e4e.js",
+      "sha256": "a8a5ccb00383e1598f99499959cfe3384c4c269a5cda887426479afa0d35eca8",
+      "bytes": 623
+    },
+    {
+      "path": "shared/js/recovered-inline/2a9958f196266359717429c0.js",
+      "sha256": "5955fcbdd13f2702a7cc8dd9510884cd753ef8fd21bf5ce2074d96d52189c59d",
+      "bytes": 617
+    },
+    {
+      "path": "shared/js/recovered-inline/2dd2927cba57b0d2e7bc979b.js",
+      "sha256": "01cd58df138628fb300170a3aeb19c813530ac167e9cdc5e6350625680f4917e",
+      "bytes": 612
+    },
+    {
+      "path": "shared/js/recovered-inline/3181a9df161c2dd7a7e39f89.js",
+      "sha256": "ea98c23c16c118fb9df97bcc015a2e41381b92b0b061909b406407e897b4bbe4",
+      "bytes": 602
+    },
+    {
+      "path": "shared/js/recovered-inline/326e497a2c976b842cc607d7.js",
+      "sha256": "326e497a2c976b842cc607d7797f594225864632cbbb7f1bcd600786f49ba317",
+      "bytes": 85
+    },
+    {
+      "path": "shared/js/recovered-inline/34957b4c1f79ba42575ab53c.js",
+      "sha256": "16214be21cc4e2835d069ab50681f9d7600322850fa18f48434b8be6ef4d7daf",
+      "bytes": 589
+    },
+    {
+      "path": "shared/js/recovered-inline/34b5fe8a036c3c7745134371.js",
+      "sha256": "b1b90f2591cd28f01da15899d2bea44b0e5aa63258f3cfe09f8cc6557e76bc0d",
+      "bytes": 589
+    },
+    {
+      "path": "shared/js/recovered-inline/3537d7971b79e96711f1dc5e.js",
+      "sha256": "c392fc67419d5578df627ee946ad521e6010616b92b47d20aabe371d4d856a5e",
+      "bytes": 637
+    },
+    {
+      "path": "shared/js/recovered-inline/37fd719f24ed298d6e884149.js",
+      "sha256": "5a0ef3d798f0f8f42308e5b360a035018be55322606cb8e4c44a5ec8b06ed5d4",
+      "bytes": 613
+    },
+    {
+      "path": "shared/js/recovered-inline/39c2a86100848004d20f2e55.js",
+      "sha256": "39c2a86100848004d20f2e55686319c1bd395ad2a3b514d31e7f3e8a78c5c952",
+      "bytes": 99
+    },
+    {
+      "path": "shared/js/recovered-inline/3a1ab17ac3e564f331e56d6a.js",
+      "sha256": "3a1ab17ac3e564f331e56d6ae3dff91c29357286a5713022d700e8e4e078bff2",
+      "bytes": 168
+    },
+    {
+      "path": "shared/js/recovered-inline/3a36e364dffa2a9966555ded.js",
+      "sha256": "209afa5a95475f642e810cb6da42e207ab355b081c8abf42b35f85c3c50a79b9",
+      "bytes": 606
+    },
+    {
+      "path": "shared/js/recovered-inline/3abecd5604cc3dc1c5c746ee.js",
+      "sha256": "60ebc72ec60671c1537aa7556434a2e7d7b2773699e92775c272a99389f64473",
+      "bytes": 601
+    },
+    {
+      "path": "shared/js/recovered-inline/3e83e3c432141af3b6a27f9a.js",
+      "sha256": "00f2d79b5bccd6ada48b88af9a4dfa608612915c3a99718de518766e8e86f2fd",
+      "bytes": 601
+    },
+    {
+      "path": "shared/js/recovered-inline/3eae56af73c9cac9ed23f513.js",
+      "sha256": "e98784b2b5c1c81143882c0eb291d234fd5268db4e753586bcebc2c91dfcdbc6",
+      "bytes": 594
+    },
+    {
+      "path": "shared/js/recovered-inline/415bcf1e26f8bb2d83f9386a.js",
+      "sha256": "22b8fb54bd189aa796989905dcd34785f090b9037c2f30d3109cbe54f20b3de9",
+      "bytes": 601
+    },
+    {
+      "path": "shared/js/recovered-inline/41bc0f9f78fe6c884d1ca468.js",
+      "sha256": "9668794ed13dc629b09cb2904389d5601e994083df9945cced3b9745cbbad339",
+      "bytes": 621
+    },
+    {
+      "path": "shared/js/recovered-inline/424702cd82f0542aa039fe8d.js",
+      "sha256": "0dad9c6a158dd58f19443baacc707cbb242b714d445ec90284482aff964e4abb",
+      "bytes": 623
+    },
+    {
+      "path": "shared/js/recovered-inline/42637ef4ddee603e53a9fbce.js",
+      "sha256": "8c69c784c3952171563e9f58255cafef0245faf0d3eca18dabd253b30da28ce1",
+      "bytes": 624
+    },
+    {
+      "path": "shared/js/recovered-inline/43d74e69a67ea1cd0cbbf020.js",
+      "sha256": "1beb031ce2b6663c55115da600e10ba43e05d68fcb94fc6a28b31ef00fb549cd",
+      "bytes": 610
+    },
+    {
+      "path": "shared/js/recovered-inline/493ef608ec91735f9a954e0f.js",
+      "sha256": "9b18b9bd1b9c8da784d5cd2bc9fd6cc6515babac8e3df325b57ecc84b6d7bddf",
+      "bytes": 599
+    },
+    {
+      "path": "shared/js/recovered-inline/4b943e977679c6e9429d1f53.js",
+      "sha256": "b859a014da8f8e0c7ed64f658db0ccc3fa402af136cf14f93a0dc37b8c4557d6",
+      "bytes": 635
+    },
+    {
+      "path": "shared/js/recovered-inline/4ea769c42f1baf08956dd39d.js",
+      "sha256": "a74439a6fdf9fd5d0e81ad1c9e1145839d0de5d87afddc5da2573cc2e6e17fcc",
+      "bytes": 598
+    },
+    {
+      "path": "shared/js/recovered-inline/4eaad86b2c45dd079846f650.js",
+      "sha256": "d73327920f9a14236773978cc6d6926a2be3f083dd2e7c1a0ae4544ee9472c85",
+      "bytes": 593
+    },
+    {
+      "path": "shared/js/recovered-inline/518e2de003d6e7df21f4fdd7.js",
+      "sha256": "7b44e536e63a9dcc2c7b607ed6391876e3009a7e150db45aec2ffdfc3c8d0c76",
+      "bytes": 608
+    },
+    {
+      "path": "shared/js/recovered-inline/53675f9432c3b1e416f46f4c.js",
+      "sha256": "0d506a4e4e82e31251b40e19300c3f42732781b2e3626cbefd109719ec791f1e",
+      "bytes": 640
+    },
+    {
+      "path": "shared/js/recovered-inline/540417743789281931f6b3a7.js",
+      "sha256": "b269f2dacfc06c3b2154a8d7da04ad739c5b11922a0418ad225e84abb661f542",
+      "bytes": 604
+    },
+    {
+      "path": "shared/js/recovered-inline/55d2b132a6a7f8011a274162.js",
+      "sha256": "743cdda8ec1afebed068e3c189c5dca379661c89ce16a35d2641118faf0059af",
+      "bytes": 630
+    },
+    {
+      "path": "shared/js/recovered-inline/582d2cf4e8248de5b2749f3c.js",
+      "sha256": "05e84f6980cf960018e9104450332ac6d7cf0e00e6df21fc763f066cf7e34de6",
+      "bytes": 601
+    },
+    {
+      "path": "shared/js/recovered-inline/5992560e559e8171e478780e.js",
+      "sha256": "5992560e559e8171e478780ec237f58dace1a4c4fc854eca7385ca8abb2e9388",
+      "bytes": 444
+    },
+    {
+      "path": "shared/js/recovered-inline/5b66c825d4c89547906a49a3.js",
+      "sha256": "961dd6b4a12b0e738b1f6cd7d231e1196b7d6415305d71de7a9fc5d82c15402c",
+      "bytes": 600
+    },
+    {
+      "path": "shared/js/recovered-inline/606dd50fc7e85973bb74c9c1.js",
+      "sha256": "602efe41b3d02354487faa3bd6094ac504903cd34febe71823f875111854eb23",
+      "bytes": 674
+    },
+    {
+      "path": "shared/js/recovered-inline/6142eb1746823c6095ceefff.js",
+      "sha256": "9e098248dcf8d7db8ae52b5801a37f8cb946ad64e7a11af5ae04b3b89d0123f4",
+      "bytes": 591
+    },
+    {
+      "path": "shared/js/recovered-inline/622f0bae272f892f439c99a7.js",
+      "sha256": "5af1dfe7a02c562eb8ebde408e4a6b6a91861a630617a470801d1f1bf94216ac",
+      "bytes": 610
+    },
+    {
+      "path": "shared/js/recovered-inline/66fd7b881ac08d06d6256252.js",
+      "sha256": "abbb9d9562c1879621b567990c4ff84d443580463705777419caa883055e339f",
+      "bytes": 599
+    },
+    {
+      "path": "shared/js/recovered-inline/6717658569e303951c6bb1b8.js",
+      "sha256": "05ca1db3624aa2d6199cb8953af6683a492b68985dd1ae7b716a622f1e3a8d31",
+      "bytes": 637
+    },
+    {
+      "path": "shared/js/recovered-inline/682aa49eb41677164fea9514.js",
+      "sha256": "40028507e8175782d512e51b0922a8c0d40d00735a967463b2cd637a8999f421",
+      "bytes": 594
+    },
+    {
+      "path": "shared/js/recovered-inline/6bf018d621a9ebf2374ae7b5.js",
+      "sha256": "6bf018d621a9ebf2374ae7b5050c7c89ae62873b8409bc4855588b1ed8abe8e6",
+      "bytes": 168
+    },
+    {
+      "path": "shared/js/recovered-inline/6de2b202c8c0e3a37491a945.js",
+      "sha256": "6de2b202c8c0e3a37491a945bcf2c53bd3fc1d45daa5add6cb2cc6d569345880",
+      "bytes": 455
+    },
+    {
+      "path": "shared/js/recovered-inline/6f16f7ceb3b7ca7020a1824e.js",
+      "sha256": "fdd7eaa2c4e3d979e040a449879ec528341cb3d4da0931c73aa278c7dfde1816",
+      "bytes": 581
+    },
+    {
+      "path": "shared/js/recovered-inline/6fb8cb552af4f387f92bb47b.js",
+      "sha256": "5defc8f033933f66f58431f4979915deda1d810b27ffb97d16de1c817e68ebc0",
+      "bytes": 655
+    },
+    {
+      "path": "shared/js/recovered-inline/73b9d55011abdaea0f48413c.js",
+      "sha256": "bbf9a41ac398bc0718cce4d5eeda60f6ba254e3fd6afaec24fd6b7c0345ddfef",
+      "bytes": 577
+    },
+    {
+      "path": "shared/js/recovered-inline/73ee4b34efb32f133431eeeb.js",
+      "sha256": "73ee4b34efb32f133431eeeb9be52bf443416e6d593f1ca84fd84f246cd8b9fc",
+      "bytes": 1587
+    },
+    {
+      "path": "shared/js/recovered-inline/74a76bd94c1550a29076ce43.js",
+      "sha256": "74a76bd94c1550a29076ce43a1fc02bd99b772cac242e4aaa3e7d5f5288b04b5",
+      "bytes": 3727
+    },
+    {
+      "path": "shared/js/recovered-inline/7835e329e81aa10c96dfb10e.js",
+      "sha256": "7835e329e81aa10c96dfb10efefb98ba66eee9b6ae88da5b2a005cc065fc9218",
+      "bytes": 455
+    },
+    {
+      "path": "shared/js/recovered-inline/78fa284a91bf663c064ef6a7.js",
+      "sha256": "2e8971b48b0112de05bce8bfe570caae1d1308c2070553a07b873c9d75420e49",
+      "bytes": 640
+    },
+    {
+      "path": "shared/js/recovered-inline/79c322cb283dd2677fad30aa.js",
+      "sha256": "90ccd00a768f0861dd1072fb0ea0fee923cddff370a8863a5753ebed7e256c50",
+      "bytes": 591
+    },
+    {
+      "path": "shared/js/recovered-inline/7cd078cb38bdb4de485046ec.js",
+      "sha256": "7c56b1381c30cbdb13c08c3551d5653d49a6ffee80e0277f26d2e614021ec366",
+      "bytes": 614
+    },
+    {
+      "path": "shared/js/recovered-inline/7e26dcb5c8b11f4c8a7c359a.js",
+      "sha256": "2565fea6153848427e2d9a3b092b6dca01a1d9f787d8aa630429efaf9b947886",
+      "bytes": 586
+    },
+    {
+      "path": "shared/js/recovered-inline/837d4925c079ed368653eb47.js",
+      "sha256": "9aa6662e59742762e6245824812eda813d4a8e91c97e25e3a37eff75ed8de4d3",
+      "bytes": 593
+    },
+    {
+      "path": "shared/js/recovered-inline/87fa1212844ac0277a71a752.js",
+      "sha256": "d574cff95ac50bf9557d36ee35b3e38488a46ed33ec63f6bb5b703d4c970f201",
+      "bytes": 601
+    },
+    {
+      "path": "shared/js/recovered-inline/8abef204963d2d0590a6543a.js",
+      "sha256": "a4782c50e31573b688bf8e17fd3e50d28e080ad5e5ddd43970817b1fcdbc8290",
+      "bytes": 615
+    },
+    {
+      "path": "shared/js/recovered-inline/8ffa73eb2b0c0c4130d7e06d.js",
+      "sha256": "5089008e007de5b2b4e7ad992beae6c6794763c54b823b201155690b150c585d",
+      "bytes": 621
+    },
+    {
+      "path": "shared/js/recovered-inline/90a6faa555f15be86d8e94da.js",
+      "sha256": "6b670db22ee813a853d12f6b4201feaa0bae3711fe06dc5160a780d63425d79a",
+      "bytes": 579
+    },
+    {
+      "path": "shared/js/recovered-inline/938cbcd283d227f49fbe56be.js",
+      "sha256": "a861ab6b914d7eb9b957966127afff49de5a9c3e48793eaedd2851c2def3729f",
+      "bytes": 616
+    },
+    {
+      "path": "shared/js/recovered-inline/93c552fcda050aedf5019951.js",
+      "sha256": "442c5234754b9bd0c4e050bae3d45f3d10a9dadc5f3ae6764b81e048769a8ce6",
+      "bytes": 610
+    },
+    {
+      "path": "shared/js/recovered-inline/95d133b866bcd74b90be5baa.js",
+      "sha256": "95d133b866bcd74b90be5baa054a9ab8e62666459c90a064807aa4255fb8c2db",
+      "bytes": 567
+    },
+    {
+      "path": "shared/js/recovered-inline/96c3dab2a1d5924a2309eed4.js",
+      "sha256": "9e5d1d6c3fd7f3b801344c17ed9e614fae9ff25f683e9e0ec91db7f9894f4ce3",
+      "bytes": 619
+    },
+    {
+      "path": "shared/js/recovered-inline/976789a0aaba3883875cccd5.js",
+      "sha256": "99f74444c5802ea4b09dd1992a34d7cb19c62091618aae15e247bcc1e7e9a035",
+      "bytes": 590
+    },
+    {
+      "path": "shared/js/recovered-inline/994d5e445ca1cab121e58451.js",
+      "sha256": "079ea67cbf0761911c79dbc164384d6c08b816f3ce3f20cbc305c3cecf4dece3",
+      "bytes": 624
+    },
+    {
+      "path": "shared/js/recovered-inline/9ce350d52cb7de6bd44e3837.js",
+      "sha256": "9ce350d52cb7de6bd44e383760d0ab63423885f20a522f6821be650918189fa7",
+      "bytes": 158
+    },
+    {
+      "path": "shared/js/recovered-inline/a115a855ecb173e56fae6dd1.js",
+      "sha256": "dc619b023b7fcae5dd90c0e1dcdbf238006d700bdc3d34e14079d58ea91c5032",
+      "bytes": 635
+    },
+    {
+      "path": "shared/js/recovered-inline/a3666f74a6d82ebd6d3313eb.js",
+      "sha256": "51e46a6db147ca8b2d7a192071c9320d05c76b7bf61d312cca060a899b395569",
+      "bytes": 582
+    },
+    {
+      "path": "shared/js/recovered-inline/a395853f053478838991aa73.js",
+      "sha256": "0b3d25b82bcf3c183267d5d15a937c408e766def217477665536c25ae92e2315",
+      "bytes": 602
+    },
+    {
+      "path": "shared/js/recovered-inline/a4d644b09f277776994a35e9.js",
+      "sha256": "e9e22b2074702cf08ac137f64657315eb82bafd5ca5ce9c9aad37c9870d48ee8",
+      "bytes": 613
+    },
+    {
+      "path": "shared/js/recovered-inline/a60219c6fa474212e789bceb.js",
+      "sha256": "a60219c6fa474212e789bcebff475e4e7922befb9eee25aa9f29bbd77566f37c",
+      "bytes": 194
+    },
+    {
+      "path": "shared/js/recovered-inline/a8dbffb9344e3a4e691ca12b.js",
+      "sha256": "a8dbffb9344e3a4e691ca12b8b627a66a09e2d31fee057fcd26f5d9f4d1448ca",
+      "bytes": 1220
+    },
+    {
+      "path": "shared/js/recovered-inline/aa083b253c58ea092c6d19ae.js",
+      "sha256": "f280444980cb25ddbdf057bf50718ae97e25fb0fa4ff1c2245b31d83b31d9e57",
+      "bytes": 599
+    },
+    {
+      "path": "shared/js/recovered-inline/acfb685a2a24ef632bcb1749.js",
+      "sha256": "54750fe91e71e2c685e6922ba93d41bf7e9c58e55c093aa5e3de39a13ea884de",
+      "bytes": 616
+    },
+    {
+      "path": "shared/js/recovered-inline/b271bb99a7d3b90dac3d4cd9.js",
+      "sha256": "480b388ec4549f1cc0ab21fb664ed43d8c32edf81b4d78c29eefa95161ed387c",
+      "bytes": 621
+    },
+    {
+      "path": "shared/js/recovered-inline/b508b0a86dbbef4276c316c4.js",
+      "sha256": "31b1d14a644bd81586b0bfe676be39b13b550e8076576f29e8382f7d016e72f8",
+      "bytes": 611
+    },
+    {
+      "path": "shared/js/recovered-inline/b5a59936877f5ca0222dc8e1.js",
+      "sha256": "3343aa5617e9b7d67ea92ca8c2fd1aca68d1304c2b28011a6f52dd60aa66569d",
+      "bytes": 615
+    },
+    {
+      "path": "shared/js/recovered-inline/bae3d93a82ea46ce220d190c.js",
+      "sha256": "6f9db27290d9015f6e0e47d470fec87e852affd95b22450d58646eac7420280d",
+      "bytes": 622
+    },
+    {
+      "path": "shared/js/recovered-inline/bce87426b664231c11125e01.js",
+      "sha256": "72f84c69b44c9840938942d16929279b2a1d5719c3afb26f5fc45962b02cef41",
+      "bytes": 635
+    },
+    {
+      "path": "shared/js/recovered-inline/be668b692cde80e35dda4f0c.js",
+      "sha256": "81ba384ac53f40fe041372cf9c43e5ef5c7d5e9605a18412cffbbb5ce9a6194d",
+      "bytes": 589
+    },
+    {
+      "path": "shared/js/recovered-inline/bf5ec599f5f1c9a3d74ff33b.js",
+      "sha256": "99e76d8bfe5f24c9918be35d68d534ad11a25dea601bc9109d5213bab09f891a",
+      "bytes": 589
+    },
+    {
+      "path": "shared/js/recovered-inline/c0812ddf206a11908c1d854b.js",
+      "sha256": "a32303502a14ab9533fc056101e967c1c8a6235bddd769cea7b3aae6dcbf44df",
+      "bytes": 588
+    },
+    {
+      "path": "shared/js/recovered-inline/c0899f9e57a8c30eb7916162.js",
+      "sha256": "7c4e5e7017d40f1fb078a8993b702adad2dca9657346b3305c67cc8a1f34412e",
+      "bytes": 636
+    },
+    {
+      "path": "shared/js/recovered-inline/c273e50b869b116f5eb89a87.js",
+      "sha256": "c4e474e35f2de9656b49e62dd63ed1b56bbe9fb452cc1381bf0d71ddafba9e41",
+      "bytes": 602
+    },
+    {
+      "path": "shared/js/recovered-inline/c30656df7db3aaaa1f1fd456.js",
+      "sha256": "ff0344846fdedfe278721b0c224fede6803db1b8678521d323027470dafa57bc",
+      "bytes": 619
+    },
+    {
+      "path": "shared/js/recovered-inline/c5e3d4f069de13038042f66a.js",
+      "sha256": "8ab9c98bab6c5bedb77c2e2606901c4cfea6030e425d0efc25a7ab2145d8e617",
+      "bytes": 611
+    },
+    {
+      "path": "shared/js/recovered-inline/c5e877c745d7303fcee86d9b.js",
+      "sha256": "807de83122152535841df5ccef1c58689dc789b0f961e6148ed94daf8e13531f",
+      "bytes": 611
+    },
+    {
+      "path": "shared/js/recovered-inline/c99d09aec5439a648b02100d.js",
+      "sha256": "c99d09aec5439a648b02100d968f777f923eb34dffa0caff26e57a2bc6e39ef0",
+      "bytes": 307
+    },
+    {
+      "path": "shared/js/recovered-inline/ca4fd05656fdeb45f1e6baad.js",
+      "sha256": "3d3b059f409d8f834d5992ceac522e0e00398e9eb945dcc9d64262ca7684c0bd",
+      "bytes": 613
+    },
+    {
+      "path": "shared/js/recovered-inline/ce2004df22b8accb23eefbef.js",
+      "sha256": "40df34fcf4570806560c6bfce7240ceb06b49f50fcc7b8184856e1a323b559de",
+      "bytes": 584
+    },
+    {
+      "path": "shared/js/recovered-inline/ce48138c8126b0342820bc2c.js",
+      "sha256": "3232333e65d24101a40e8e190500f13b5067543bf129e8e0d24cae1c2c866574",
+      "bytes": 635
+    },
+    {
+      "path": "shared/js/recovered-inline/cf8b0b2d3389896e844ede4f.js",
+      "sha256": "80e9e5835aafe7d03b89859680d0efcb349d2e290884cc69d256c9ec9122ccba",
+      "bytes": 613
+    },
+    {
+      "path": "shared/js/recovered-inline/d6efb2d859650cf44e87238e.js",
+      "sha256": "792d21551786b2190602a2e21618ad03af7328c3e4f53dfc9d9075b1e6bd3530",
+      "bytes": 605
+    },
+    {
+      "path": "shared/js/recovered-inline/d70f791cec2d2aa796de065b.js",
+      "sha256": "53757ba6eab36f6698de31c0018de56d0c7ff2a098bcb8e95831d0971bbf83d7",
+      "bytes": 609
+    },
+    {
+      "path": "shared/js/recovered-inline/d855cf5b2d8e8e08454f5486.js",
+      "sha256": "c26109a6946e7ed6223be9e7bd53a7cdbf6552fd359933d0b9e1268391937c30",
+      "bytes": 587
+    },
+    {
+      "path": "shared/js/recovered-inline/d85be9bd090443b79c332f44.js",
+      "sha256": "cf30293993dbba38c6087bb3bbcf8e79b6c9ae63d6f66543dc4ba9fcb7540ade",
+      "bytes": 620
+    },
+    {
+      "path": "shared/js/recovered-inline/da35a3c83ed3df15e3a98584.js",
+      "sha256": "00736d1df671d4c616516fb3271fd21364bf096bf8a03c1bb7a2105f17f99125",
+      "bytes": 610
+    },
+    {
+      "path": "shared/js/recovered-inline/da9208eac00948d4c6f74be2.js",
+      "sha256": "76ba9b7d07fa619c6d8fa9c270d7fbd7d05835f114939f9021a6e8bd599c7563",
+      "bytes": 581
+    },
+    {
+      "path": "shared/js/recovered-inline/dc05e6f181abbe0bac210c46.js",
+      "sha256": "8902238ead16e357a3721fd9abfc38264163f0e2ce1732c0e1edba65aad0a50f",
+      "bytes": 603
+    },
+    {
+      "path": "shared/js/recovered-inline/dce7835c63fe275aed538669.js",
+      "sha256": "dce7835c63fe275aed538669418eacd3a9394a35aef2e1db7ef4186451d8ff71",
+      "bytes": 1758
+    },
+    {
+      "path": "shared/js/recovered-inline/ddd723e983896ef3df7b1e57.js",
+      "sha256": "bff7c95216248c9bfc71c57d530bce9a5772d165b9955f38fc087262c2fcf24e",
+      "bytes": 586
+    },
+    {
+      "path": "shared/js/recovered-inline/ddec62b4ec7be9ebb4170e27.js",
+      "sha256": "d602aecc6af4d866c2457f4770fad3c0534a12378f0e8d87ad5a64d6ba18daf1",
+      "bytes": 594
+    },
+    {
+      "path": "shared/js/recovered-inline/de633d90ae2dac4aec0c56d7.js",
+      "sha256": "c95c6e4a9baaea5f32503d56c4ff1ed9232793ed7515ead55f34567706867fc0",
+      "bytes": 608
+    },
+    {
+      "path": "shared/js/recovered-inline/e2f111d69411b9f9bb00cd14.js",
+      "sha256": "008d9178415bd9e94aaee21eb540dc798835070a5ee5e07f4be592b792db511b",
+      "bytes": 594
+    },
+    {
+      "path": "shared/js/recovered-inline/e3df52c973a25c32f6d3c16e.js",
+      "sha256": "d31e30b9e9316275e9eea8050a28a56710a090fd62c884280207af4be88deea0",
+      "bytes": 608
+    },
+    {
+      "path": "shared/js/recovered-inline/e467f09450df5a9688a5aaba.js",
+      "sha256": "b5cf998e73dd6c0520027dd54c60da38b6492781d5f2de93da444d862a51141a",
+      "bytes": 638
+    },
+    {
+      "path": "shared/js/recovered-inline/e716324a165cabca6d7bb627.js",
+      "sha256": "849cfcd1cfaac603cdd45ee35a8e06907c61e6cd72921b64098ea868bc144b25",
+      "bytes": 610
+    },
+    {
+      "path": "shared/js/recovered-inline/ec949078e5ad940a42394fc7.js",
+      "sha256": "d162d6656017e9e4bb195673abe1ae2e75a1806e457220129d55b44229a597b5",
+      "bytes": 595
+    },
+    {
+      "path": "shared/js/recovered-inline/edd753fcfe429065b10e8a17.js",
+      "sha256": "edd753fcfe429065b10e8a17077047e017dcc9ac01c6463b208e2f35e6fdfe3b",
+      "bytes": 1797
+    },
+    {
+      "path": "shared/js/recovered-inline/ee4d16b9b7380f98562eb603.js",
+      "sha256": "9c9b9dd5f085d2a3f4dec4ddcff75fe48a99cb9e4e87175e8a81d0607ce4a31e",
+      "bytes": 592
+    },
+    {
+      "path": "shared/js/recovered-inline/f078801d5894bc19b0cf475a.js",
+      "sha256": "69c6379865ef1634d2b33add273f4f231123d7866079c766a61e454c6295263d",
+      "bytes": 614
+    },
+    {
+      "path": "shared/js/recovered-inline/f6b068f9e4422d4ccca1abf7.js",
+      "sha256": "ad73b919dbdb581d38ffedfe160ac2710a09fa56621006c9bdbdb1264bc75c9c",
+      "bytes": 599
+    },
+    {
+      "path": "shared/js/recovered-inline/f76ce567c0e824d4f5e3df05.js",
+      "sha256": "9cd460dd7217c65da5459182e0ac1d1104c426c510a6fc15be6a1ed54577d491",
+      "bytes": 602
+    },
+    {
+      "path": "shared/js/recovered-inline/fa61affb3187e1a957f7a2aa.js",
+      "sha256": "4b3f9b87ee2599af396e87bbe36f971048129489522bb030bd015d09ba17c5ea",
+      "bytes": 623
+    },
+    {
+      "path": "shared/js/recovered-inline/fde34b48db8df9f492f39755.js",
+      "sha256": "00c1a158fe314c172435c5a2798b26cb5d05894fce6b42bfcc41a63246f3ea86",
+      "bytes": 614
+    },
+    {
+      "path": "shared/js/recovered-inline/index.json",
+      "sha256": "87f33a39b8a330f1f88126d503d27579ef378c8d5e72efb75ce0a7aae33c210f",
+      "bytes": 56204
+    },
+    {
+      "path": "shared/js/regional-navigation.js",
+      "sha256": "b1df043faf14435aee9029a3561b27e22de684a1dc5e8c85ce682b7d41e78fb9",
+      "bytes": 21889
+    },
+    {
+      "path": "shared/js/regional-settings.js",
+      "sha256": "4c32e2bb7a57cd7ce331d257201f6a5ad899ed306e8da1fc64bdcd13c9942c4e",
+      "bytes": 1576
+    },
+    {
+      "path": "shared/js/section-flow.js",
+      "sha256": "04dc25bb6f9b8d19af22c28f57292563cc99621bd99f4136cf482bd424a01ef6",
+      "bytes": 2920
+    },
+    {
+      "path": "shared/js/service-design.js",
+      "sha256": "10daf77db359fa1eb32a2ef4bbc84ce9b394e9e6e6e19a36fd5fdca33d06b4b2",
+      "bytes": 6662
+    },
+    {
+      "path": "shared/js/site-search.js",
+      "sha256": "348a44e907d2d554327340891ba7451b8f6a500a3e194e450a7b1a5afac253be",
+      "bytes": 6203
+    },
+    {
+      "path": "shared/js/stagger-testimonials.js",
+      "sha256": "049acc87fe1be05b6b61d2655e35eabd7025f7c88c24ac6ee2d5a7b90c91debe",
+      "bytes": 3715
+    },
+    {
+      "path": "shared/js/ui.js",
+      "sha256": "16ad945bf05b1b6322ca02c6d3eaf552c88e402e32e7b8c81068be1ca3ab4ef9",
+      "bytes": 7889
+    },
+    {
+      "path": "shared/js/vendor/alpine-csp-version.json",
+      "sha256": "0fb550be5b023c27151a5305f0800638701f5c9a123ba106cb380f93ff78c8a1",
+      "bytes": 122
+    },
+    {
+      "path": "shared/js/vendor/alpine-csp.LICENSE.md",
+      "sha256": "08b7502da6e7aa1d0bbdc97d220fbf669b9366c61bd0f072238283c89bc4773a",
+      "bytes": 1092
+    },
+    {
+      "path": "shared/js/vendor/asset-inventory.json",
+      "sha256": "cf077e40c886d3aec94928c4020c092899e0f37c3dad53b94d45c671bb5348f2",
+      "bytes": 24960
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shader-mount.js",
+      "sha256": "caf937fc64f54e72edca755bca304340d5543b210daa7c6a28c6b1fd3337e268",
+      "bytes": 22347
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shader-sizing.js",
+      "sha256": "43967cfb9b6a5d4ec9c7aa83e055e42255e2839e63d70273c7b1b2948b1778c5",
+      "bytes": 796
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shader-utils.js",
+      "sha256": "c1fac8dd76a025beed6461d39fe09f5f45f71d05e6a1226c0204291043f01a5f",
+      "bytes": 3800
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/shaders/liquid-metal.js",
+      "sha256": "3c30f2d1b8286d26f8874d0124a37c4bfe5164a4fbdfc5987670af65b6c1245b",
+      "bytes": 23564
+    },
+    {
+      "path": "shared/js/vendor/paper-shaders/vertex-shader.js",
+      "sha256": "f5b3b97226c9f1b05631f5b206c93fae7818fa5e85c048bc3c9578f33c4887ec",
+      "bytes": 5530
+    },
+    {
+      "path": "shared/js/vendor/security-inventory.json",
+      "sha256": "fced926e6a5a76f2103eb1b89171b8435a08a446b3d7886e0fc4c60b8ce3db4c",
+      "bytes": 505
+    },
+    {
+      "path": "shared/js/vendor/swiper-version.json",
+      "sha256": "f966acf7db9965b20b323a8475c39f8712189b723aa1abb6fb86f3e87501d1f9",
+      "bytes": 1134
+    },
+    {
+      "path": "shared/js/workspace-entry.js",
+      "sha256": "54e90543c116e534ff5522a3948c4449c3c864d2578abbb29d8acd28bf2cfb22",
+      "bytes": 4474
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/intlTelInput.min.css",
+      "sha256": "078832dcb6a6adfbf56d233760efad1fb067c78d72527fb000bedfe42b962196",
+      "bytes": 65004
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-foundation.min.css",
+      "sha256": "cdc33d362b1699556d788eb42fd4ee9de41a7380eadcc5ba40eb919b654c7d1a",
+      "bytes": 50273
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/css/woocommerce.css",
+      "sha256": "cb576d4fab2f17a54a16850d25f0c8f974740a7f9a3dff9da589a5c85e53e4fd",
+      "bytes": 87796
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/css/app.css",
+      "sha256": "e6293576418b8fb524edb74f14f7d443c188ac6bd8bef68c4b99d005f5e6bbf7",
+      "bytes": 549946
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/cache/background-css/2/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/resources/leaflet/leaflet.css",
+      "sha256": "a2543f041a92aff253857ed7938a7f6db9c104d6496a6b549ce0f42ef3ecd302",
+      "bytes": 14930
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/gfphone.css",
+      "sha256": "a1cbdc8ac34007f94f6977fbea72feae02c88960f410c4e93f8e7572fb23c422",
+      "bytes": 140
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-orbital-theme.min.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-framework.min.css",
+      "sha256": "b0714e6b04d78cfea24f759e69ec1ef8cb77e2badd1b7fb8799172196f899755",
+      "bytes": 350712
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-reset.min.css",
+      "sha256": "34ed8418c93318b960de1134c054e44b3e2eb1751c10626963962d52c074f608",
+      "bytes": 2579
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css",
+      "sha256": "29e61ebc83ffbbee03f4d2eb315fd09e01bc2e133f88e82dc16e78a0122a974e",
+      "bytes": 14008
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css",
+      "sha256": "f08ac78e030bcc5a564b31c82abdf7f94fc7157132a4c3d1cb3e8d1648f13537",
+      "bytes": 19755
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css",
+      "sha256": "f9600d57ec220ac283234eeaa0ed2ed4bf1aeeb5bf38ecf0188efd7c43e79996",
+      "bytes": 8630
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/woocommerce-multilingual/templates/currency-switchers/legacy-dropdown/style.css",
+      "sha256": "b1747780e106b1a5591bbc7316ba0f9d6343ff08f3f2a50510627b84e4eb74ac",
+      "bytes": 1775
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/plugins/wp-rocket/assets/js/lazyload/17.8.3/lazyload.min.js",
+      "sha256": "f40767552e5e94b2d5f9a65d7f640cfa7d225298023dbd682095e040809a3d1a",
+      "bytes": 8892
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/blocks/ceo-location-list/ceo-location-list-compare.js",
+      "sha256": "5ef95762810fa734091f3f4b6134a7623b332f381b850e626aeb7f46e7fc60e2",
+      "bytes": 14435
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/blocks/ceo-location-list/ceo-location-list-filter.js",
+      "sha256": "a698ede6121671916f872f4860e8f6e77ee80a538c32d9b8bde16abdcf72898c",
+      "bytes": 20851
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/blocks/ceo-location-list/ceo-location-list-map.js",
+      "sha256": "48cbad0de283ac441a8bb74568abb71dc78ae5d6f77c30739dffee3d7ea3c940",
+      "bytes": 3656
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/js/app.js",
+      "sha256": "2fe0cd0accf2146de46a780554f2e98ee2fc11f1ca34efa2e54003bc0b8de3bd",
+      "bytes": 752401
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/js/directives.js",
+      "sha256": "2ed1e5632a8e47f005a989a14fbcffe156d1675d8c67cfe1cfa8012d564f0c1f",
+      "bytes": 5008
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/public/js/_alpine-morph.min.js",
+      "sha256": "e437d7cf707d98d4e0caa865190d91f5511c7a3f1848eee04aa301711f4e5015",
+      "bytes": 3969
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/public/js/_alpine.min.js",
+      "sha256": "48c170c92032e527cbae71b8ce75cf1f96ca06fa869a6120ef0fe438d8e92c36",
+      "bytes": 72242
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/resources/js/booking.js",
+      "sha256": "24a227e3f082dda3ec430bf01d6fd9726fd92e02f046782c7a598aef31cd7040",
+      "bytes": 40524
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-content/themes/ceo-suite-workwise/resources/leaflet/leaflet.js",
+      "sha256": "a4f466d139ec76d246b78979b25128d09ee337cedbd10cda000f34debb046f9b",
+      "bytes": 147568
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/jquery-migrate.min.js",
+      "sha256": "16496529f57ac8915f194e00479b04af942c33d7897bcfd9a55dd072bbec1411",
+      "bytes": 13579
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/jquery.min.js",
+      "sha256": "8691c19f329f1b848d226d5322b09dc8ea1b6861f83a93e141d95ad4379a8120",
+      "bytes": 87555
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/ui/core.min.js",
+      "sha256": "25e7d5dcbed35e17315daf1058f213a550a63793d843363e3741d787fa63f7dc",
+      "bytes": 18724
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/workwise/wp-includes/js/jquery/ui/datepicker.min.js",
+      "sha256": "e2fdbf1523da65f00e9210b2320ec1267a45101cae0dcacf358eff590bb0555e",
+      "bytes": 36748
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/d-menu-icons/css/extra.min.css",
+      "sha256": "968ab8ae6f33119ee267a11ce60920934e0d5e9d4714a3eb6b47cb9f05e42a0f",
+      "bytes": 815
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/gfphone.css",
+      "sha256": "a1cbdc8ac34007f94f6977fbea72feae02c88960f410c4e93f8e7572fb23c422",
+      "bytes": 140
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/d-telephone-field-for-gravity-forms/frontend/lib/css/intlTelInput.min.css",
+      "sha256": "c768457a101b2095511f696c6ad29d8126e13974709b03d0aa203f7491d184af",
+      "bytes": 64780
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-orbital-theme.min.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-foundation.min.css",
+      "sha256": "1d7b99004997b7a282d1c159c3e479d88298c5f28f681249d4191a59edddc6c4",
+      "bytes": 50256
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-framework.min.css",
+      "sha256": "b0714e6b04d78cfea24f759e69ec1ef8cb77e2badd1b7fb8799172196f899755",
+      "bytes": 350712
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-reset.min.css",
+      "sha256": "34ed8418c93318b960de1134c054e44b3e2eb1751c10626963962d52c074f608",
+      "bytes": 2579
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css",
+      "sha256": "29e61ebc83ffbbee03f4d2eb315fd09e01bc2e133f88e82dc16e78a0122a974e",
+      "bytes": 14008
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css",
+      "sha256": "f08ac78e030bcc5a564b31c82abdf7f94fc7157132a4c3d1cb3e8d1648f13537",
+      "bytes": 19755
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css",
+      "sha256": "f9600d57ec220ac283234eeaa0ed2ed4bf1aeeb5bf38ecf0188efd7c43e79996",
+      "bytes": 8630
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css",
+      "sha256": "35f84d447688444c7964b6e7896777c1ff0061c3f4bb091c9cdc36c5ccc05f3d",
+      "bytes": 87405
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/plugins/woocommerce-multilingual/templates/currency-switchers/legacy-dropdown/style.css",
+      "sha256": "b1747780e106b1a5591bbc7316ba0f9d6343ff08f3f2a50510627b84e4eb74ac",
+      "bytes": 1775
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/blocks/ceo-location-list/ceo-location-list-compare.js",
+      "sha256": "5ef95762810fa734091f3f4b6134a7623b332f381b850e626aeb7f46e7fc60e2",
+      "bytes": 14435
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/blocks/ceo-location-list/ceo-location-list-filter.js",
+      "sha256": "2fce590d0bd1c1e88ad3c8943964a2c68511932d635b6b3de913d4d3007ddf63",
+      "bytes": 29468
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/blocks/ceo-location-list/ceo-location-list-map.js",
+      "sha256": "7a536595c3a819f9ef4ca085db15a275556ea4d745fcfb9965373ea8036a8683",
+      "bytes": 18840
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/css/app.css",
+      "sha256": "47b750cb37acefe081b28bcc29fae30931da89c7818ddfa5c36fd60fccedc4bf",
+      "bytes": 595537
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/js/app.js",
+      "sha256": "47f0a06de423a5feb3566fb0118f2e9b847c00d26c8ecc6065927a4f609d7fe1",
+      "bytes": 828114
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/js/directives.js",
+      "sha256": "2ed1e5632a8e47f005a989a14fbcffe156d1675d8c67cfe1cfa8012d564f0c1f",
+      "bytes": 5008
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/public/js/_alpine-morph.min.js",
+      "sha256": "e437d7cf707d98d4e0caa865190d91f5511c7a3f1848eee04aa301711f4e5015",
+      "bytes": 3969
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/public/js/_alpine.min.js",
+      "sha256": "48c170c92032e527cbae71b8ce75cf1f96ca06fa869a6120ef0fe438d8e92c36",
+      "bytes": 72242
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/js/embed.js",
+      "sha256": "fd32a876c90c5653144318cec82af842cc9d2f91939df14a0ce7c3cc2d65249b",
+      "bytes": 2233
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/leaflet/leaflet.css",
+      "sha256": "50fae76afcc443ee602bb39bc857f056f1e0662d35139125d23abd1d7d713dc6",
+      "bytes": 14812
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/resources/leaflet/leaflet.js",
+      "sha256": "a4f466d139ec76d246b78979b25128d09ee337cedbd10cda000f34debb046f9b",
+      "bytes": 147568
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/css/dashicons.min.css",
+      "sha256": "a85a3b067b35ab026971a55ae7f9d559d0741afc5f48b8117b0a2153010b25bc",
+      "bytes": 58906
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/jquery-migrate.min.js",
+      "sha256": "16496529f57ac8915f194e00479b04af942c33d7897bcfd9a55dd072bbec1411",
+      "bytes": 13579
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/jquery.min.js",
+      "sha256": "8691c19f329f1b848d226d5322b09dc8ea1b6861f83a93e141d95ad4379a8120",
+      "bytes": 87555
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/ui/core.min.js",
+      "sha256": "25e7d5dcbed35e17315daf1058f213a550a63793d843363e3741d787fa63f7dc",
+      "bytes": 18724
+    },
+    {
+      "path": "shared/site-assets/prelive.ceosuite.com/wp-includes/js/jquery/ui/datepicker.min.js",
+      "sha256": "e2fdbf1523da65f00e9210b2320ec1267a45101cae0dcacf358eff590bb0555e",
+      "bytes": 36748
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "0194b9b27499cb89d7c434893be75bc8a5592e0e6bee012cb76d70f3beafc9d7",
+      "bytes": 4199
+    },
+    {
+      "path": "workwise/404.html",
+      "sha256": "f6a505f5a5fc476c4301af8dac2494458e5d6a6677ae4b338df24f6babab8c16",
+      "bytes": 1682
+    },
+    {
+      "path": "workwise/blog/future-of-flexible-work-asia.html",
+      "sha256": "a9dc7a58cbaec71722194dcb64138b15a8cd12a381858a8150d1602689f779a7",
+      "bytes": 127391
+    },
+    {
+      "path": "workwise/blog/why-hospitality-led-workspaces-matter.html",
+      "sha256": "6cb59934c50ffa4f026933d534a0fedd2f75abf6b0cfce575766ee213afe05f0",
+      "bytes": 126587
+    },
+    {
+      "path": "workwise/blog-post.html",
+      "sha256": "227b28dfaaad0a97c18a58cc7f6adcbdb1301845a76072b06c2dfd4a49980ecb",
+      "bytes": 1610
+    },
+    {
+      "path": "workwise/blog.html",
+      "sha256": "6f5b6fa36693107e64bfecf64c213e9398e5246445dc7ebd8a434944ccb894c5",
+      "bytes": 119873
+    },
+    {
+      "path": "workwise/blogs.html",
+      "sha256": "3a62352389c58e25bd9c42023885d413bcd2d37cff2bf49722d2ac8a7fb16cc9",
+      "bytes": 108124
+    },
+    {
+      "path": "workwise/book-a-tour.html",
+      "sha256": "8906332b6a3c9986e2bec2bb9194746019342717b31c1e3ca71ba32e235d43d8",
+      "bytes": 109697
+    },
+    {
+      "path": "workwise/booking.html",
+      "sha256": "1e6de219b71fe920b4cff3dd216881b750c98a8727a299e7265c9f410dbad337",
+      "bytes": 509
+    },
+    {
+      "path": "workwise/coworking.html",
+      "sha256": "9be8226c6c1e1c91f2c88605e4e24e96608172aae7c89a0db03ab61135b59b13",
+      "bytes": 119954
+    },
+    {
+      "path": "workwise/css/ambient.css",
+      "sha256": "c3a3d60264ffbe047eab37127776cfe9e5f90e5587361204b5d634dcd15e476e",
+      "bytes": 2332
+    },
+    {
+      "path": "workwise/css/blue-white.css",
+      "sha256": "c482e4aa8c554119f3b92bf774f2733e9ce2041c7e2062cdba5b23deedaee2ee",
+      "bytes": 66022
+    },
+    {
+      "path": "workwise/css/hero.css",
+      "sha256": "ac2724dcadc5eeb208bfac16a972e95afa65c1fb7831a45d14afb381a96dffa6",
+      "bytes": 8632
+    },
+    {
+      "path": "workwise/css/location-hero.css",
+      "sha256": "c000eec7bebc98c6ecdf0f114d23d001fcf8f67a63d0ff0a8752747209dfe647",
+      "bytes": 5386
+    },
+    {
+      "path": "workwise/css/theme.css",
+      "sha256": "e617007c87130a86170995004144f5cf4404dcc2ebfc914b9492f9e5019ea734",
+      "bytes": 23128
+    },
+    {
+      "path": "workwise/data/blogs.js",
+      "sha256": "4843f630852ad36b7dca8d242c9d049f4b1ff8e63be1b71ec6c17c1119902a93",
+      "bytes": 15560
+    },
+    {
+      "path": "workwise/data/contact-templates.js",
+      "sha256": "7cfc3ea4002b771e1ffae4919b1c581f1b93db548b1fb8d7468842bb32747b80",
+      "bytes": 390
+    },
+    {
+      "path": "workwise/data/faqs.js",
+      "sha256": "6af82bb8d2ae17a84eaed1ea98d8d313939311db86c4b8e310f5a02ce28129e0",
+      "bytes": 2531
+    },
+    {
+      "path": "workwise/data/legal.js",
+      "sha256": "6d1cf2f64cc928af905395cdb5d5144de11e41a07392f2f70c4b006c9fd5496b",
+      "bytes": 8487
+    },
+    {
+      "path": "workwise/data/locations.js",
+      "sha256": "22a7d87dcea5fd01994b917b699953b1bee399b806775b478ec23c7b6cc5c127",
+      "bytes": 4465
+    },
+    {
+      "path": "workwise/data/page-index.js",
+      "sha256": "220cf24675e4d04b7667888d5698d4153d37bd8f54212ce4a66e915d833e000a",
+      "bytes": 3394
+    },
+    {
+      "path": "workwise/data/site.js",
+      "sha256": "d49d70fbefd41841dd1d1f751678e64efa3eed53289bce360b3bb7a83945313f",
+      "bytes": 864
+    },
+    {
+      "path": "workwise/data/spaces.js",
+      "sha256": "8f272fcb6409276d177fa09c13866162ae51de7c396cb0c5254b8aa40c4deb75",
+      "bytes": 9462
+    },
+    {
+      "path": "workwise/document-template/README.md",
+      "sha256": "c151fe20d671185bd76b5c332da7fac204e8a01b1e309111be17313ca51babc0",
+      "bytes": 4281
+    },
+    {
+      "path": "workwise/faqs.html",
+      "sha256": "d35a3e885d4996bb845568441801b31118642f59f3b0a21d741145839522dcf1",
+      "bytes": 122925
+    },
+    {
+      "path": "workwise/get-in-touch.html",
+      "sha256": "2369b15fedcc0cc92bfdb90edc128363eb5f927dd5020003615a2302776db340",
+      "bytes": 142962
+    },
+    {
+      "path": "workwise/index.html",
+      "sha256": "2d6bf5ac196912562353a4857776b5b671bfe72f65225c9aab5f819f7eba6283",
+      "bytes": 12230
+    },
+    {
+      "path": "workwise/js/ambient.js",
+      "sha256": "a707d39aa987505fa2ec43615e82724c9b7ee42518cf4292129db68bbea7d04a",
+      "bytes": 2490
+    },
+    {
+      "path": "workwise/js/blue-white.js",
+      "sha256": "b920ee7327bfbbb6d2609ec2e204fb318354e40cb2e68458cfd86aac3bab8b37",
+      "bytes": 21874
+    },
+    {
+      "path": "workwise/js/components.js",
+      "sha256": "2e9c8165d82904afd4b0c6bc1850c82897a7979a3f0ddc1143d83567ccbd3245",
+      "bytes": 8205
+    },
+    {
+      "path": "workwise/js/entry.js",
+      "sha256": "f7e643d3e9a0b29065e55a192d184b425fc62e357bbce10aab0280b5c91cac5c",
+      "bytes": 5745
+    },
+    {
+      "path": "workwise/js/hero-scroll.js",
+      "sha256": "c232c1054237f28e6b44fb63911d023673e40065f851ccf0287f64028326d0cc",
+      "bytes": 2421
+    },
+    {
+      "path": "workwise/js/hero-shader.js",
+      "sha256": "648e1ece18e1c53626cee1a3495a1b6fbfb6646cf2a376529ba9210447e38b26",
+      "bytes": 4147
+    },
+    {
+      "path": "workwise/js/kiln-geometry.js",
+      "sha256": "ebc736af6fa6c09b11e73355ff6655f744421d2c5266e45cfa105d226cffe9ed",
+      "bytes": 11110
+    },
+    {
+      "path": "workwise/js/logo-wave.js",
+      "sha256": "8d66ce272bd4bb37cf2151319aa90fcd40ccaba961feb0d30a25f730c8e386a2",
+      "bytes": 2240
+    },
+    {
+      "path": "workwise/js/motion.js",
+      "sha256": "d08c3d030729380d59fdc7aad19755f0eb744cda66ca03e3acb99f67b34a3862",
+      "bytes": 5249
+    },
+    {
+      "path": "workwise/js/pages/blogs.js",
+      "sha256": "3522d77cb0d728b08e8e0ac5358695cfeb0be9a047825ad0fc49756917a27755",
+      "bytes": 1699
+    },
+    {
+      "path": "workwise/js/pages/forms.js",
+      "sha256": "519d50c63d57138047fe5eb348430c4c7293ccf9f9dfd0eb7b32bac72cdad113",
+      "bytes": 2008
+    },
+    {
+      "path": "workwise/js/pages/location.js",
+      "sha256": "f66f03bdbb9af1e89b4c238ec99e51ef197760914f5e7188ffd12c122444486d",
+      "bytes": 4291
+    },
+    {
+      "path": "workwise/js/pages/space.js",
+      "sha256": "ff6f8c53ff22b9e8c5fe3a7da7f676dbf56dba68b306c56d6d26c832232846a0",
+      "bytes": 3972
+    },
+    {
+      "path": "workwise/js/wordmark.js",
+      "sha256": "215cea127b7a8bd1b39f479bcc48a03c80d62bce052d94db060ab1a15cf41c6e",
+      "bytes": 8689
+    },
+    {
+      "path": "workwise/location/nan-fung-tower.html",
+      "sha256": "3e5376627b758584c88a7a76aac55bb18124e5837b7c46cbd87106d7b9fa6386",
+      "bytes": 128264
+    },
+    {
+      "path": "workwise/location/work-wise-hong-kong-2.html",
+      "sha256": "c4e8a7a59845d633ebe0edb28a0fe908fc929471db626f2a1d234d4582ed1bae",
+      "bytes": 131935
+    },
+    {
+      "path": "workwise/location.html",
+      "sha256": "6ef037f0ecbabb8358f25346d14d291b0d7774db4b0f3165ac30f098f47b89dc",
+      "bytes": 1519
+    },
+    {
+      "path": "workwise/locations.html",
+      "sha256": "b576e395bc5b943ad77d008be7324b6feb27ae7c8f4d7040b88ad514ca4f2297",
+      "bytes": 119456
+    },
+    {
+      "path": "workwise/meeting-room.html",
+      "sha256": "a86cf61cac1ba53d6053853020e13bdad35d466c1483521436be2a6956a240da",
+      "bytes": 120497
+    },
+    {
+      "path": "workwise/partials/book-a-tour.html",
+      "sha256": "f792d5c2c2b6de9ac6f6665f36fdb19017475dca68b982a8a8e59c1d986814a4",
+      "bytes": 1884
+    },
+    {
+      "path": "workwise/partials/booking.html",
+      "sha256": "4da695d89af22e7b40eb3b79f747b141d91a662031079d7449649abd4b1e73ed",
+      "bytes": 1744
+    },
+    {
+      "path": "workwise/partials/get-in-touch.html",
+      "sha256": "6918084e8865a78e51578c1fa9d4616380430f26836c2c7a803d0fcb694e6823",
+      "bytes": 1602
+    },
+    {
+      "path": "workwise/partials/property-owner.html",
+      "sha256": "57a42cb35e51caf8805ee59411e7b6230140a0085c372ac5e0515902e477cc9a",
+      "bytes": 1257
+    },
+    {
+      "path": "workwise/privacy-policy.html",
+      "sha256": "71cbf477fa29650e9e295a080282302f76c39d247821067a2d58e08469448f5d",
+      "bytes": 103735
+    },
+    {
+      "path": "workwise/private-offices.html",
+      "sha256": "03c08120cb505ec0c347eab847726a94c4341a34e9518a169da0506e0dc3c8bb",
+      "bytes": 128145
+    },
+    {
+      "path": "workwise/product/coworking-zone.html",
+      "sha256": "f5c7df9de27629cd7a1e5573ead3a0c7ee654a362c4edc8735e5d6963ce70d00",
+      "bytes": 124192
+    },
+    {
+      "path": "workwise/product/meeting-room.html",
+      "sha256": "ef121b8b51a14565075e13149f109bf7434dc5c0b8df01a9fb9fdcb69fa8aac7",
+      "bytes": 125055
+    },
+    {
+      "path": "workwise/product/private-office.html",
+      "sha256": "518a3e45fad5dc6bc07624cf338ea74a3d541aecfd0bf1497b60243d9750726c",
+      "bytes": 124559
+    },
+    {
+      "path": "workwise/product-category/uncategorized-en-hk.html",
+      "sha256": "75bf167bd8a6f7c59ee87d2d3171057b0645de504b09e6790c45a2144e5237c4",
+      "bytes": 118101
+    },
+    {
+      "path": "workwise/property-owner.html",
+      "sha256": "4b494bb73799f26209059c581c190d9f078ff9047ed58ccf2b9a3780315633ac",
+      "bytes": 122332
+    },
+    {
+      "path": "workwise/space/flexible-space-on-your-terms.html",
+      "sha256": "0f788ef36f7560fd9326867fd57fb1e630835fd67087c4c1492f06f72ba42a2b",
+      "bytes": 120535
+    },
+    {
+      "path": "workwise/space/for-teams-who-need-focus-and-privacy.html",
+      "sha256": "3ed66479ea83ecf1b10bb4f96d2f3ce2e793e5cc669b8cbaecb2da8cf9d318dc",
+      "bytes": 128806
+    },
+    {
+      "path": "workwise/space.html",
+      "sha256": "518cd638f7d81931cd9587a978f2ba5b73f5c1c35865ed388928b68164412d47",
+      "bytes": 130202
+    },
+    {
+      "path": "workwise/spaces.html",
+      "sha256": "29955456d0850d72750abf67ff04f4026ea4b82be6cf05861136c22c4b0e25eb",
+      "bytes": 133563
+    },
+    {
+      "path": "workwise/terms-of-use.html",
+      "sha256": "65f078999d2fe8fd9f48b61503cc405acfb2aeda4d42e620f4a74b65547e69be",
+      "bytes": 105888
+    },
+    {
+      "path": "workwise/virtual-office.html",
+      "sha256": "11584cf554e37aa1034facc00115c19f2638100105dbb9d8c42e763cf607cbeb",
+      "bytes": 119275
+    },
+    {
+      "path": "workwise/why-choose-us.html",
+      "sha256": "4d3b0d491682741eb002be75067d99732a8d29e8288e258b9c88e9a5e61640b5",
+      "bytes": 115931
+    },
+    {
+      "path": "workwise/workplace-solution-landing-page.html",
+      "sha256": "7a8317a7b337f3c2077e114a5f56583ab223893746cae7eb6a7b450bbe272e6c",
+      "bytes": 178276
+    }
+  ],
+  "sourceAggregateSHA256": "0b86a3b6de2330657551eee29067c2cb9668617121d7cae12f9a702cc1a7ac3b"
+}

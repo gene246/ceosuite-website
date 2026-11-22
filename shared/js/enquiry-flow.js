@@ -374,19 +374,24 @@ function mount() {
     if(event.key==='Enter'&&event.target.tagName==='INPUT'&&event.target.type!=='search') {event.preventDefault();if(valid()){advance();render();}}
     if(event.key==='Escape')host.querySelectorAll('details[open]').forEach(d=>d.open=false);
   });
+  const draftFields=new Set(['space','interest','service','cityChoice','location','duration','date','startDate','time','endTime','people','room']);
+  const safeDraftValues=values=>Object.fromEntries(Object.entries(values).filter(([key,value])=>draftFields.has(key)&&typeof value==='string'&&value.length<=200));
   const draftKey='enquiry-language-draft-'+(wise?'workwise':'ceosuite');
   try {
     const saved=JSON.parse(sessionStorage.getItem(draftKey)||'null');
-    if(saved&&saved.locale!==document.documentElement.lang&&sources.has(saved.purpose)) {
-      for(const [key,values] of saved.answers)if(answers.has(key))Object.assign(answers.get(key),values);
-      purpose=saved.purpose;index=Math.min(saved.index,steps().length-1);
+    if(saved&&(saved.version!==2||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt>=15*60*1000||saved.savedAt>Date.now()))sessionStorage.removeItem(draftKey);
+    if(saved&&saved.version===2&&Number.isFinite(saved.savedAt)&&saved.savedAt<=Date.now()&&Date.now()-saved.savedAt<15*60*1000&&saved.locale!==document.documentElement.lang&&sources.has(saved.purpose)) {
+      for(const [key,values] of saved.answers)if(answers.has(key))Object.assign(answers.get(key),safeDraftValues(values));
+      purpose=saved.purpose;index=0;
     }
-  }catch{}
+  }catch{console.warn('[enquiry] Draft restore unavailable');}
   const saveDraft=()=>{
     if(!main.isConnected)return;
-    try{sessionStorage.setItem(draftKey,JSON.stringify({locale:document.documentElement.lang,purpose,index,answers:[...answers]}));}catch{}
+    try{sessionStorage.setItem(draftKey,JSON.stringify({version:2,savedAt:Date.now(),locale:document.documentElement.lang,purpose,answers:[...answers].map(([key,values])=>[key,safeDraftValues(values)])}));}catch{console.warn('[enquiry] Draft storage unavailable');}
   };
-  window.addEventListener('pagehide',saveDraft);
+  const draftEvents=new AbortController();
+  window.addEventListener('pagehide',saveDraft,{signal:draftEvents.signal});
+  window.addEventListener('brand:visit',()=>{if(!main.isConnected)draftEvents.abort();},{signal:draftEvents.signal});
   if(query.has('location')&&purpose){
     const sequence=steps();
     while(index<sequence.length-1&&sequence[index].fields.every(f=>['cityChoice','location'].includes(f.name)&&val()[f.name]))index++;

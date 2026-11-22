@@ -7,7 +7,7 @@
  *   1. bakes `.env` into shared/js/env.generated.js
  *   2. copies the three things a host needs (index.html, ceosuite/, workwise/,
  *      shared/) into `dist/`
- *   3. generates locale directories for Render and source-root static previews
+ *   3. generates locale directories for Render only
  * Upload the contents of `dist/` to any static host (Netlify, Vercel, S3,
  * GitHub Pages, cPanel...). `mirror/`, `scripts/` and `.env` are NOT copied.
  * ---------------------------------------------------------------------------
@@ -21,7 +21,7 @@ import { exportLocaleRoutes, regionalSettings } from './locale-routes.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 
-writeEnvFile();
+// Public configuration is written only into the deployment output.
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 
@@ -35,7 +35,7 @@ for (const entry of ['index.html', 'ceosuite', 'workwise', 'shared']) {
     },
   });
 }
-console.log(`[build] generated ${exportLocaleRoutes(DIST)} official locale routes`);
-// Keep Go Live / plain file servers working from the unchanged workspace root.
-console.log(`[build] prepared ${exportLocaleRoutes(ROOT)} source-preview locale routes`);
+writeEnvFile(path.join(DIST,'shared/js/env.generated.js'));
+console.log(`[build] generated ${await exportLocaleRoutes(DIST)} official locale routes`);
+// Source previews are prepared explicitly with npm run routes:local.
 console.log(`[build] done → ${path.relative(ROOT, DIST)}/  (upload this folder)`);

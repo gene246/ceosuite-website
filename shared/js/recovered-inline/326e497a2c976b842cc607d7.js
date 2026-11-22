@@ -1,0 +1,1 @@
+location.replace(new URL('en-sg/' + location.search + location.hash, location.href));

@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-11-17",
+  "verifiedAt": "2026-11-22",
   "ceosuite": {
     "defaultLocale": "en-sg",
     "regions": [
@@ -9,20 +9,18 @@
         "flag": "/shared/assets/regional/sg.svg",
         "defaultLocale": "en-sg",
         "locales": [
-          "en-sg",
-          "zh-hans-sg",
-          "zh-hant-sg"
+          "zh-sg",
+          "en-sg"
         ]
       },
       {
         "code": "hk",
         "name": "Hong Kong",
         "flag": "/shared/assets/regional/hk.svg",
-        "defaultLocale": "zh-hant-hk",
+        "defaultLocale": "zh-hk",
         "locales": [
-          "en-hk",
-          "zh-hans-hk",
-          "zh-hant-hk"
+          "zh-hk",
+          "en-hk"
         ]
       },
       {
@@ -31,9 +29,8 @@
         "flag": "/shared/assets/regional/kr.svg",
         "defaultLocale": "en-kr",
         "locales": [
-          "en-kr",
-          "zh-hans-kr",
-          "zh-hant-kr"
+          "ko-kr",
+          "en-kr"
         ]
       },
       {
@@ -42,9 +39,8 @@
         "flag": "/shared/assets/regional/my.svg",
         "defaultLocale": "en-my",
         "locales": [
-          "en-my",
-          "zh-hans-my",
-          "zh-hant-my"
+          "ms-my",
+          "en-my"
         ]
       },
       {
@@ -53,9 +49,8 @@
         "flag": "/shared/assets/regional/id.svg",
         "defaultLocale": "en-id",
         "locales": [
-          "en-id",
-          "zh-hans-id",
-          "zh-hant-id"
+          "id-id",
+          "en-id"
         ]
       },
       {
@@ -64,9 +59,8 @@
         "flag": "/shared/assets/regional/ph.svg",
         "defaultLocale": "en-ph",
         "locales": [
-          "en-ph",
-          "zh-hans-ph",
-          "zh-hant-ph"
+          "fil-ph",
+          "en-ph"
         ]
       },
       {
@@ -75,9 +69,8 @@
         "flag": "/shared/assets/regional/th.svg",
         "defaultLocale": "en-th",
         "locales": [
-          "en-th",
-          "zh-hans-th",
-          "zh-hant-th"
+          "th-th",
+          "en-th"
         ]
       },
       {
@@ -86,20 +79,28 @@
         "flag": "/shared/assets/regional/vn.svg",
         "defaultLocale": "en-vn",
         "locales": [
-          "en-vn",
-          "zh-hans-vn",
-          "zh-hant-vn"
+          "vi-vn",
+          "en-vn"
         ]
       },
       {
         "code": "cn",
         "name": "China",
         "flag": "/shared/assets/regional/cn.svg",
-        "defaultLocale": "zh-hans-cn",
+        "defaultLocale": "zh-cn",
         "locales": [
-          "en-cn",
-          "zh-hans-cn",
-          "zh-hant-cn"
+          "zh-cn",
+          "en-cn"
+        ]
+      },
+      {
+        "code": "jp",
+        "name": "Japan",
+        "flag": "/shared/assets/regional/jp.svg",
+        "defaultLocale": "ja-jp",
+        "locales": [
+          "ja-jp",
+          "en-jp"
         ]
       }
     ],
@@ -117,7 +118,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/en-sg/"
+        "source": "https://www.ceosuite.com/en-sg/",
+        "contentLocale": "en-sg",
+        "language": "en",
+        "contentSourceSha256": "08eb2c25b68b572dd5b18ea3fce9d59ac6b41dd586fbdf4c0acd9c6328211198"
       },
       "zh-sg": {
         "region": "sg",
@@ -132,7 +136,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/zh-sg/"
+        "source": "https://www.ceosuite.com/zh-sg/",
+        "contentLocale": "zh-sg",
+        "language": "zh-Hans",
+        "contentSourceSha256": "f197b90c11395155009eb652b4ebdeaa51c61b1a0fbba65e8e49e6025fd140d6"
       },
       "en-hk": {
         "region": "hk",
@@ -147,11 +154,14 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/en-hk/"
+        "source": "https://www.ceosuite.com/en-hk/",
+        "contentLocale": "en-hk",
+        "language": "en",
+        "contentSourceSha256": "9898fbf488645fe3f6d8c29295e8462a74b02cea4eebfbcdc97b199e056d118f"
       },
       "zh-hk": {
         "region": "hk",
-        "label": "繁體中文",
+        "label": "繁体中文",
         "shortLabel": "ZH",
         "phone": "tel:+85260866673",
         "phoneLabel": "+852 6086 6673",
@@ -162,7 +172,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/zh-hk/"
+        "source": "https://www.ceosuite.com/zh-hk/",
+        "contentLocale": "zh-hk",
+        "language": "zh-Hant",
+        "contentSourceSha256": "c29bf7d10288f52134da482c8a832f6e411aa9cdfb1295c595025da54580b5d3"
       },
       "en-kr": {
         "region": "kr",
@@ -183,7 +196,10 @@
             "account": "CEOSUITEKYB"
           }
         ],
-        "source": "https://www.ceosuite.com/en-kr/"
+        "source": "https://www.ceosuite.com/en-kr/",
+        "contentLocale": "en-kr",
+        "language": "en",
+        "contentSourceSha256": "3c149a281485b68ba4c84e490f3250ef891022225e7dae510f61ad235fe1bfdf"
       },
       "ko-kr": {
         "region": "kr",
@@ -204,7 +220,10 @@
             "account": "CEOSUITEKYB"
           }
         ],
-        "source": "https://www.ceosuite.com/ko-kr/"
+        "source": "https://www.ceosuite.com/ko-kr/",
+        "contentLocale": "ko-kr",
+        "language": "ko",
+        "contentSourceSha256": "c7afaf93ad065e981ef8b93ef850e14cee338565440a30794900622dc1bcc6f3"
       },
       "en-my": {
         "region": "my",
@@ -219,11 +238,14 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/en-my/"
+        "source": "https://www.ceosuite.com/en-my/",
+        "contentLocale": "en-my",
+        "language": "en",
+        "contentSourceSha256": "84ebfa30611507a3b39010bb0f1b59b8eb216db12a3c20f44bfbf187e78fb162"
       },
       "ms-my": {
         "region": "my",
-        "label": "Bahasa Melayu",
+        "label": "Bahasa Malaysia",
         "shortLabel": "MS",
         "phone": "tel:+60326150000",
         "phoneLabel": "+603 2615 0000",
@@ -234,7 +256,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/ms-my/"
+        "source": "https://www.ceosuite.com/ms-my/",
+        "contentLocale": "ms-my",
+        "language": "ms",
+        "contentSourceSha256": "c25ddbbdd5a097d6c908379697006135d6873fd135f61a1c46ace4b582d16dba"
       },
       "en-id": {
         "region": "id",
@@ -249,7 +274,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/en-id/"
+        "source": "https://www.ceosuite.com/en-id/",
+        "contentLocale": "en-id",
+        "language": "en",
+        "contentSourceSha256": "9a0eb649853f914317bad64354826d2271a935aa9229e67b6bb677c87e1bf804"
       },
       "id-id": {
         "region": "id",
@@ -264,7 +292,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/id-id/"
+        "source": "https://www.ceosuite.com/id-id/",
+        "contentLocale": "id-id",
+        "language": "id",
+        "contentSourceSha256": "5c465736bb60e91ca34819ec894ee7fffcb685d0f300711b740f3fcb6125fbee"
       },
       "en-ph": {
         "region": "ph",
@@ -279,7 +310,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/en-ph/"
+        "source": "https://www.ceosuite.com/en-ph/",
+        "contentLocale": "en-ph",
+        "language": "en",
+        "contentSourceSha256": "934ce26a5672d32017e11dd7dfc5202ee4a9154de6c2de15da00846b1c9ea5f7"
       },
       "fil-ph": {
         "region": "ph",
@@ -294,7 +328,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/fil-ph/"
+        "source": "https://www.ceosuite.com/fil-ph/",
+        "contentLocale": "fil-ph",
+        "language": "fil",
+        "contentSourceSha256": "536f50dc8a3dcda92ac0d35219042b118753bbdbc611b9e50e4e32eec40f7c28"
       },
       "en-th": {
         "region": "th",
@@ -314,11 +351,14 @@
             "qr": "/shared/assets/regional/line-qr.jpeg"
           }
         ],
-        "source": "https://www.ceosuite.com/en-th/"
+        "source": "https://www.ceosuite.com/en-th/",
+        "contentLocale": "en-th",
+        "language": "en",
+        "contentSourceSha256": "b6384cae5306e2fe261313e23c3516fb9a4950002277d852c76ce902ea767764"
       },
       "th-th": {
         "region": "th",
-        "label": "ไทย",
+        "label": "แบบไทย",
         "shortLabel": "TH",
         "phone": "tel:+66830678870",
         "phoneLabel": "+66 83 067 8870",
@@ -334,7 +374,10 @@
             "qr": "/shared/assets/regional/line-qr.jpeg"
           }
         ],
-        "source": "https://www.ceosuite.com/th-th/"
+        "source": "https://www.ceosuite.com/th-th/",
+        "contentLocale": "th-th",
+        "language": "th",
+        "contentSourceSha256": "e9d1c861e8bf6392bfef38b4f369dae64328eb74caf76e30341dde61ce893e04"
       },
       "en-vn": {
         "region": "vn",
@@ -349,7 +392,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/en-vn/"
+        "source": "https://www.ceosuite.com/en-vn/",
+        "contentLocale": "en-vn",
+        "language": "en",
+        "contentSourceSha256": "d45caa5146e6aac2487110b9dcb458c4b8036f07e56f6a09158be0a7127feef1"
       },
       "vi-vn": {
         "region": "vn",
@@ -364,7 +410,10 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/vi-vn/"
+        "source": "https://www.ceosuite.com/vi-vn/",
+        "contentLocale": "vi-vn",
+        "language": "vi",
+        "contentSourceSha256": "446d6448fa5a09034c9e706b85e453c869ebafba01c663f4bd4d29e96ca5d400"
       },
       "en-cn": {
         "region": "cn",
@@ -379,7 +428,10 @@
             "qr": "/shared/assets/regional/wechat-qr.jpeg"
           }
         ],
-        "source": "https://www.ceosuite.com/en-cn/"
+        "source": "https://www.ceosuite.com/en-cn/",
+        "contentLocale": "en-cn",
+        "language": "en",
+        "contentSourceSha256": "0e15518631622afc13735eab8dae91bd841749b1383b603f1e98eeed6c1aa6e0"
       },
       "zh-cn": {
         "region": "cn",
@@ -394,7 +446,10 @@
             "qr": "/shared/assets/regional/wechat-qr.jpeg"
           }
         ],
-        "source": "https://www.ceosuite.com/zh-cn/"
+        "source": "https://www.ceosuite.com/zh-cn/",
+        "contentLocale": "zh-cn",
+        "language": "zh-Hans",
+        "contentSourceSha256": "7d08b2d4c12328848111855874c6259bf902ece6ef3bcac9d65d3c7cc21150b0"
       },
       "en-jp": {
         "region": "jp",
@@ -414,7 +469,10 @@
             "qr": "/shared/assets/regional/line-qr.jpeg"
           }
         ],
-        "source": "https://www.ceosuite.com/en-jp/"
+        "source": "https://www.ceosuite.com/en-jp/",
+        "contentLocale": "en-jp",
+        "language": "en",
+        "contentSourceSha256": "2390d8b4083a2a6574c405ef9bff1fc453b26c0efc70092e932f9fcd85543a3d"
       },
       "ja-jp": {
         "region": "jp",
@@ -434,7 +492,10 @@
             "qr": "/shared/assets/regional/line-qr.jpeg"
           }
         ],
-        "source": "https://www.ceosuite.com/ja-jp/"
+        "source": "https://www.ceosuite.com/ja-jp/",
+        "contentLocale": "ja-jp",
+        "language": "ja",
+        "contentSourceSha256": "e2e5773ab1d4f22c8cb58771fbea868c11a24ba8e5612c33a33f612955f2550e"
       },
       "zh-hans-sg": {
         "region": "sg",
@@ -451,7 +512,8 @@
         ],
         "source": "https://www.ceosuite.com/en-sg/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "zh-sg"
       },
       "zh-hant-sg": {
         "region": "sg",
@@ -468,7 +530,8 @@
         ],
         "source": "https://www.ceosuite.com/en-sg/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "zh-sg"
       },
       "zh-hans-hk": {
         "region": "hk",
@@ -485,7 +548,8 @@
         ],
         "source": "https://www.ceosuite.com/en-hk/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "zh-hk"
       },
       "zh-hant-hk": {
         "region": "hk",
@@ -502,7 +566,8 @@
         ],
         "source": "https://www.ceosuite.com/en-hk/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "zh-hk"
       },
       "zh-hans-kr": {
         "region": "kr",
@@ -525,7 +590,8 @@
         ],
         "source": "https://www.ceosuite.com/en-kr/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "en-kr"
       },
       "zh-hant-kr": {
         "region": "kr",
@@ -548,7 +614,8 @@
         ],
         "source": "https://www.ceosuite.com/en-kr/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "en-kr"
       },
       "zh-hans-my": {
         "region": "my",
@@ -565,7 +632,8 @@
         ],
         "source": "https://www.ceosuite.com/en-my/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "en-my"
       },
       "zh-hant-my": {
         "region": "my",
@@ -582,7 +650,8 @@
         ],
         "source": "https://www.ceosuite.com/en-my/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "en-my"
       },
       "zh-hans-id": {
         "region": "id",
@@ -599,7 +668,8 @@
         ],
         "source": "https://www.ceosuite.com/en-id/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "en-id"
       },
       "zh-hant-id": {
         "region": "id",
@@ -616,7 +686,8 @@
         ],
         "source": "https://www.ceosuite.com/en-id/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "en-id"
       },
       "zh-hans-ph": {
         "region": "ph",
@@ -633,7 +704,8 @@
         ],
         "source": "https://www.ceosuite.com/en-ph/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "en-ph"
       },
       "zh-hant-ph": {
         "region": "ph",
@@ -650,7 +722,8 @@
         ],
         "source": "https://www.ceosuite.com/en-ph/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "en-ph"
       },
       "zh-hans-th": {
         "region": "th",
@@ -672,7 +745,8 @@
         ],
         "source": "https://www.ceosuite.com/en-th/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "en-th"
       },
       "zh-hant-th": {
         "region": "th",
@@ -694,7 +768,8 @@
         ],
         "source": "https://www.ceosuite.com/en-th/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "en-th"
       },
       "zh-hans-vn": {
         "region": "vn",
@@ -711,7 +786,8 @@
         ],
         "source": "https://www.ceosuite.com/en-vn/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "en-vn"
       },
       "zh-hant-vn": {
         "region": "vn",
@@ -728,7 +804,8 @@
         ],
         "source": "https://www.ceosuite.com/en-vn/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "en-vn"
       },
       "zh-hans-cn": {
         "region": "cn",
@@ -745,7 +822,8 @@
         ],
         "source": "https://www.ceosuite.com/en-cn/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "zh-cn"
       },
       "zh-hant-cn": {
         "region": "cn",
@@ -762,7 +840,8 @@
         ],
         "source": "https://www.ceosuite.com/en-cn/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "zh-cn"
       },
       "zh-hans-jp": {
         "region": "jp",
@@ -784,7 +863,8 @@
         ],
         "source": "https://www.ceosuite.com/en-jp/",
         "language": "zh-Hans",
-        "catalogLocale": "zh-cn"
+        "catalogLocale": "zh-cn",
+        "contentLocale": "en-jp"
       },
       "zh-hant-jp": {
         "region": "jp",
@@ -806,7 +886,8 @@
         ],
         "source": "https://www.ceosuite.com/en-jp/",
         "language": "zh-Hant",
-        "catalogLocale": "zh-hk"
+        "catalogLocale": "zh-hk",
+        "contentLocale": "en-jp"
       }
     },
     "legacyRegions": [
@@ -816,8 +897,8 @@
         "flag": "/shared/assets/regional/jp.svg",
         "defaultLocale": "ja-jp",
         "locales": [
-          "en-jp",
-          "ja-jp"
+          "ja-jp",
+          "en-jp"
         ]
       }
     ]
@@ -852,7 +933,9 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/workwise/en-hk/"
+        "source": "https://www.ceosuite.com/workwise/en-hk/",
+        "contentLocale": "en-hk",
+        "contentSourceSha256": "5b3f8787895b89c19fd4f1232d458e521bb41c05938d77020f8acd8057a6ac41"
       },
       "zh-hk": {
         "region": "hk",
@@ -868,7 +951,9 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/workwise/zh-hk/"
+        "source": "https://www.ceosuite.com/workwise/zh-hk/",
+        "contentLocale": "zh-hk",
+        "contentSourceSha256": "b719ffe0983e3751ccdc8c0f08713bc32ce5a80156b25585f6ec6ed631f671bc"
       },
       "en-sg": {
         "region": "hk",
@@ -884,7 +969,9 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/workwise/en-sg/"
+        "source": "https://www.ceosuite.com/workwise/en-sg/",
+        "contentLocale": "en-sg",
+        "contentSourceSha256": "5b4ce23eb5aeec31dfd1ffb0475d1913029139a2b1ba91e411b741d6f4f01d55"
       },
       "zh-cn": {
         "region": "hk",
@@ -901,7 +988,9 @@
           }
         ],
         "source": "https://www.ceosuite.com/workwise/zh-cn/",
-        "catalogLocale": "zh-hans"
+        "catalogLocale": "zh-hans",
+        "contentLocale": "zh-cn",
+        "contentSourceSha256": "8d8522b4e04dba2a5f15aded0e15c7480f83ebe357761d85ad5885257a3ff0f9"
       },
       "zh-hans": {
         "region": "hk",
@@ -917,7 +1006,9 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/workwise/zh-hans/"
+        "source": "https://www.ceosuite.com/workwise/zh-hans/",
+        "contentLocale": "zh-hans",
+        "contentSourceSha256": "4a7bc55d65e2e8943bdd16728cbf05d9b45f8658e7e8255df409f2e81e6c54cd"
       },
       "en-th": {
         "region": "hk",
@@ -933,7 +1024,9 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/workwise/en-th/"
+        "source": "https://www.ceosuite.com/workwise/en-th/",
+        "contentLocale": "en-th",
+        "contentSourceSha256": "8271048f1ba0dc588b4fbc082192bd244a33debe6e6e0eb740eae9a70b5676a9"
       },
       "en-vn": {
         "region": "hk",
@@ -949,7 +1042,9 @@
             "icon": "whatsapp"
           }
         ],
-        "source": "https://www.ceosuite.com/workwise/en-vn/"
+        "source": "https://www.ceosuite.com/workwise/en-vn/",
+        "contentLocale": "en-vn",
+        "contentSourceSha256": "0eef1820c423b51c270ac9c5c6dc493e37f8cd59064ae9c4851406f42dd334dd"
       }
     }
   }

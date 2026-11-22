@@ -56,12 +56,13 @@
     }
     const triggers = document.querySelectorAll('header.workspace-header :is(.nav-menu,.primary-menu > .menu) > li > a');
     for (const anchor of triggers) {
-      if (anchor.textContent.trim().toLowerCase() !== 'locations') continue;
       const item = anchor.parentElement;
+      const directoryLink=/(?:locations\.html|\/location-listing\/?)(?:[?#]|$)/.test(anchor.getAttribute('href')||'');
+      if(!directoryLink&&!item.querySelector('a[href*="ceo_loc="]'))continue;
       item.className = 'regional-menu-item';
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = 'Locations';
+      button.textContent = anchor.textContent.trim() || 'Locations';
       const menu = document.createElement('ul');
       menu.className = 'regional-menu-options';
       menu.id = 'region-options-' + (item.closest('.mobile-menu') ? 'mobile' : 'desktop');
@@ -559,73 +560,6 @@
   mountInteriorHero();
   window.addEventListener('brand:visit',mountInteriorHero);
   document.addEventListener('DOMContentLoaded',mountInteriorHero,{once:true});
-
-  function openWorkspaceIntro() {
-    if (site === 'workwise') return; // Work Wise owns its circle-inversion entrance.
-    if (window !== window.top || reducedMotion.matches || root.dataset.page === '404') return;
-    const navigation = performance.getEntriesByType('navigation')[0];
-    if (navigation?.type === 'back_forward' || navigation?.type === 'prerender') return;
-    if (navigation?.type !== 'reload' && document.referrer) {
-      const from = new URL(document.referrer);
-      const internal = ['ceosuite','workwise'].some(brand =>
-        from.origin === location.origin && from.pathname.startsWith(new URL('../'+brand+'/',base).pathname));
-      if (internal) return;
-    }
-    const intro = document.createElement('div');
-    intro.className = 'workspace-intro glass-intro';
-    const scene = document.createElement('div');
-    scene.className = 'glass-intro-scene';
-    scene.setAttribute('aria-hidden','true');
-    scene.innerHTML = '<div class="glass-intro-grid"></div><div class="glass-intro-pane pane-left"></div><div class="glass-intro-pane pane-right"></div><div class="glass-intro-drop"></div><div class="glass-intro-ripple"></div><div class="glass-intro-brand"><div class="glass-intro-wordmark"></div><p>Exceptional Spaces. Endless Possibilities.</p></div>';
-    const logo = document.querySelector('header .logo .default-logo,header .logo img[src*="Blue"]');
-    const wordmark = scene.querySelector('.glass-intro-wordmark');
-    let mark;
-    if (logo) {
-      mark = new Image();mark.alt = '';mark.src = logo.src;
-      wordmark.append(mark);
-      mark.onerror = ()=>{wordmark.textContent=site==='workwise'?'Work Wise':'CEO SUITE'};
-    } else wordmark.textContent=site==='workwise'?'Work Wise':'CEO SUITE';
-    const skip = document.createElement('button');
-    skip.type = 'button';
-    skip.textContent = 'Skip Intro';
-    intro.append(scene,skip);
-    document.body.prepend(intro);
-    const events = new AbortController();
-    function dismiss() {
-      clearTimeout(deadline);
-      events.abort();
-      intro.remove();
-      window.dispatchEvent(new Event('workspace:intro-end'));
-    }
-    let deadline = setTimeout(dismiss,5000);
-    // Decode first so the logo is fully present before the final zoom begins.
-    Promise.race([mark?.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,800))]).then(async ()=>{
-      if (!intro.isConnected) return;
-      if(mark?.complete && mark.naturalWidth) {
-        try {
-          const {createLogoReveal}=await import(new URL('liquid-logo-reveal.js',document.querySelector('script[src*="brand-pages.js"]').src));
-          if(events.signal.aborted)return;
-          if(await createLogoReveal(scene,mark.src,events.signal)) intro.classList.add('shader-intro');
-        } catch (_) { /* The existing CSS reveal is the no-WebGL fallback. */ }
-      }
-      if(!intro.isConnected)return;
-      intro.classList.add('intro-ready');
-      clearTimeout(deadline);
-      deadline=setTimeout(dismiss,intro.classList.contains('shader-intro')?3500:3300);
-    });
-    const options = {capture:true,passive:true,signal:events.signal};
-    for (const type of ['wheel','pagehide','brand:visit']) {
-      window.addEventListener(type,dismiss,options);
-    }
-    window.addEventListener('pointerdown',event=>{ if (event.target !== skip) dismiss(); },options);
-    window.addEventListener('keydown',event=>{
-      if (event.target !== skip || !['Enter',' '].includes(event.key)) dismiss();
-    },options);
-    skip.addEventListener('click',dismiss,options);
-    reducedMotion.addEventListener('change',dismiss,options);
-  }
-
-  openWorkspaceIntro();
 
   const gallery = document.querySelector('.concept-hero');
   if (gallery) {
@@ -1513,13 +1447,20 @@
       grid.classList.add('article-grid');
     }
     function draw() {
+      const publishedText=value=>window.SiteLocale?.translate(value||'')||value||'';
       const query = new FormData(form);
       const term = String(query.get(kind+'_search') || '').trim().toLowerCase();
       const category = query.get('selected_category');
-      const list = data.filter(post => (post.title+' '+post.excerpt).toLowerCase().includes(term) &&
-        (!category || category === 'all' || pages.find(p=>p.path===kind+'/'+post.slug+'.html')?.categories?.includes(category)));
+      const identities=new Set();
+      const list = data.filter(post => {
+        if(!(post.title+' '+post.excerpt+' '+publishedText(post.title)+' '+publishedText(post.excerpt)).toLowerCase().includes(term)||
+          (category&&category!=='all'&&!pages.find(p=>p.path===kind+'/'+post.slug+'.html')?.categories?.includes(category)))return false;
+        const identity=window.SiteLocale?.contentIdentity(kind+'/'+post.slug+'.html')||post.slug;
+        if(identities.has(identity))return false;
+        identities.add(identity);return true;
+      });
       const sort = query.get(kind+'_sorting') || 'newest-to-oldest';
-      list.sort((a,b) => sort === 'a-to-z' ? a.title.localeCompare(b.title) : sort === 'z-to-a' ? b.title.localeCompare(a.title) :
+      list.sort((a,b) => sort === 'a-to-z' ? publishedText(a.title).localeCompare(publishedText(b.title)) : sort === 'z-to-a' ? publishedText(b.title).localeCompare(publishedText(a.title)) :
         sort === 'oldest-to-newest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date) || rank(a.slug)-rank(b.slug));
       const count = Math.ceil(list.length/9);
       current = Math.max(1,Math.min(current,count));
@@ -1530,12 +1471,12 @@
         const img = copy.querySelector('img'); img.removeAttribute('data-lazy-srcset'); img.removeAttribute('srcset');
         img.removeAttribute('data-lazy-src');
         img.src = post.image ? local(post.image) : local(site==='workwise' ? 'img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg' : '../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/Group-11.svg');
-        img.alt = post.title;
+        img.alt = publishedText(post.title);
         if(!post.image){img.style.objectFit='contain';img.style.padding='40px';img.style.background='#f6f1e9';img.style.boxSizing='border-box';}
-        copy.querySelector('h6').textContent = post.title;
+        copy.querySelector('h6').textContent = publishedText(post.title);
         copy.querySelector('p').textContent = post.date.split('-').reverse().join('/');
         const description = copy.querySelector('h6 + div');
-        if (description) description.textContent = post.excerpt || '';
+        if (description) description.textContent = publishedText(post.excerpt);
         return copy;
       });
       if (site === 'ceosuite') styleArticleCards(cards);
@@ -1578,6 +1519,7 @@
     form.addEventListener('change', event=>{ if (event.target.tagName === 'SELECT') update(); });
     form.querySelector('input[name="'+kind+'_search"]')?.addEventListener('input',update);
     draw();
+    window.addEventListener('official:copy-ready',()=>{if(form.isConnected)draw();},{once:true});
   }
   articleList();
   window.addEventListener('brand:visit',articleList);

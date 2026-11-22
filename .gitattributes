@@ -1,0 +1,4 @@
+# Vendor integrity checks use exact bytes, including original line endings.
+# Preserve those bytes on Windows and Linux checkouts.
+shared/site-assets/** -text
+shared/js/vendor/** -text

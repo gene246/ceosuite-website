@@ -1,0 +1,35 @@
+{
+  "/en-sg/": [
+    "ceo-client",
+    "ceo-location-near-you",
+    "ceo-premium-workspace"
+  ],
+  "/en-sg/office-amp-services-coworking/": [
+    "ceo-featured-workspace",
+    "ceo-office-banner-slider",
+    "ceo-service-text-and-image"
+  ],
+  "/en-sg/location/athenee-tower/": [
+    "ceo-explore-building",
+    "location-detail-images"
+  ],
+  "/en-sg/about-us/": [
+    "ceo-banner-slider",
+    "ceo-client"
+  ],
+  "/en-sg/partner-page/": [
+    "ceo-partnership-model-slider"
+  ],
+  "/en-sg/booking-detail/": [
+    "ceo-booking-form-and-image-slider"
+  ],
+  "/workwise/en-hk/location/nan-fung-tower/": [
+    "workwise-location-detail-banner-slider"
+  ],
+  "/workwise/en-hk/space/coworking/": [
+    "workwise-space-detail-banner-slider"
+  ],
+  "/workwise/en-hk/workplace-solution-landing-page/": [
+    "wise-image-slider"
+  ]
+}

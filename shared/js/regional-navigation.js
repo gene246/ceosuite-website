@@ -50,8 +50,11 @@ async function start(){
     if(contact&&hero.email){const email=node('a','',hero.email.slice(7));email.href=hero.email;contact.replaceChildren(email);}
   }
   const publicUrl=(site,file,selected,search='',hash='')=>{
-    const row=routes[site]?.[file];if(!row)return null;
-    const url=new URL(prefix(site,selected)+(row.slug?row.slug+'/':''),location.origin);
+    const original=routes[site]?.[file];
+    const row=original?.contentAlias?routes[site][original.contentAlias]:original;if(!row)return null;
+    const effective=settings[site].locales[selected]?.contentLocale||selected;
+    const slug=row.localeSlugs?.[effective]??row.slug;
+    const url=new URL(prefix(site,selected)+(slug?slug+'/':''),location.origin);
     url.search=search||row.query;url.hash=hash;return url;
   };
   const currentUrl=selected=>publicUrl(brand,internal(),selected,location.search,location.hash)||new URL(prefix(brand,selected),location.origin);
@@ -79,15 +82,19 @@ async function start(){
   const identify=value=>{
     const url=new URL(value,location.href);
     if(url.origin!==location.origin)return null;
-    const parts=url.pathname.split('/').filter(Boolean);
+    const parts=decodeURIComponent(url.pathname).split('/').filter(Boolean);
     const site=parts[0]==='workwise'?'workwise':'ceosuite';
     const selected=parts[site==='workwise'?1:0];
     if(!settings[site].locales[selected])return null;
     const slug=parts.slice(site==='workwise'?2:1).join('/').replace(/\/index\.html$/,'').replace(/^index\.html$/,'');
-    const entry=Object.entries(routes[site]).find(([,row])=>row.slug===slug&&!row.query);
+    const entry=Object.entries(routes[site]).find(([,row])=>(row.slug===slug||row.localeSlugs?.[selected]===slug)&&!row.query&&!row.contentAlias);
     return entry?{brand:site,locale:selected,path:entry[0]}:null;
   };
-  window.SiteLocale={brand,locale,identify,region:current.region,url:currentUrl,resolve:url=>{const a=node('a');a.href=url;localizeLink(a);return a.href;},link:(file,search='',hash='')=>publicUrl(brand,file,locale,search,hash)?.href};
+  const contentIdentity=file=>{
+    const ids=routes[brand]?.[file]?.sourceIdentities;
+    return ids?.[current.contentLocale||locale]||ids?.['en-'+current.region]||ids?.[config.defaultLocale]||file;
+  };
+  window.SiteLocale={brand,locale,identify,contentIdentity,region:current.region,url:currentUrl,resolve:url=>{const a=node('a');a.href=url;localizeLink(a);return a.href;},link:(file,search='',hash='')=>publicUrl(brand,file,locale,search,hash)?.href};
 
   // The original header's Alpine locale controls point at production; replace them.
   document.getElementById('region-modal')?.remove();
@@ -199,7 +206,8 @@ async function start(){
   await import('./chat-preview.js');
   const chat=document.querySelector('.workspace-chat');if(chat){dock.append(chat);chat.classList.add('regional-contact');chat.querySelector('span')?.classList.add('regional-tooltip');}
 
-  // Whole-document navigation keeps locale-specific data and legacy widgets isolated.
+  // Locale changes use document navigation; compatible same-locale pages may
+  // retain the shell and dispatch brand:visit after replacing the main content.
   // Rewrite only page links, leaving assets, external services and enquiry actions intact.
   rewriteLinks(document);
   const footerLocations=[...document.querySelectorAll('footer a[href*="ceo_loc="]')];
@@ -208,46 +216,13 @@ async function start(){
   slots.forEach((slot,i)=>slot.replaceChildren(sorted[i]));
   new MutationObserver(changes=>{for(const change of changes){if(change.type==='attributes')localizeLink(change.target);else change.addedNodes.forEach(n=>{if(n.nodeType===1)rewriteLinks(n);});}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
 
-  if(!locale.startsWith('en-')){
-    const [catalog,custom]=await Promise.all([json(`${brand}-${current.catalogLocale||locale}.json`).catch(()=>null),json('interface.json')]);
-    const languageKey=current.language||(locale.startsWith('zh-')?(locale==='zh-hk'?'zh-Hant':'zh-Hans'):locale.split('-')[0]);
-    const fallback=brand==='workwise'&&locale==='zh-cn'?await json('workwise-zh-hans.json'):null;
-    const entries=()=>({...fallback?.messages,...fallback?.pageMessages?.[internal()],...catalog?.messages,...catalog?.pageMessages?.['index.html'],...catalog?.pageMessages?.[internal()],...custom[languageKey]});
-    const messages=new Map(Object.entries(entries()).map(([a,b])=>[normalize(a),b]));
-    const translate=text=>{
-      const direct=messages.get(normalize(text));if(direct)return direct;
-      if(text.startsWith('Edit '))return (messages.get(normalize('Edit'))||'Edit')+' '+(translate(text.slice(5))||text.slice(5));
-      if(text.includes(': ')){
-        const [label,...parts]=text.split(': '),translated=messages.get(normalize(label));
-        if(translated)return translated+': '+(translate(parts.join(': '))||parts.join(': '));
-      }
-      const priced=text.replace(/\b(Per Month|Per Day|Per Hour|Billed Annually|You save|per year)\b/gi,part=>messages.get(normalize(part))||part);
-      if(priced!==text)return priced;
-      if(text.includes(' · '))return text.split(' · ').map(part=>messages.get(normalize(part))||part).join(' · ');
-      const decorated=text.match(/^([←−]\s*)?(.+?)(\s*\*|\s*→)?$/);
-      const inner=decorated&&messages.get(normalize(decorated[2]));
-      return inner?(decorated[1]||'')+inner+(decorated[3]||''):null;
-    };
-    window.SiteLocale.translate=text=>translate(text)||text;
-    const skipped='script,style,svg,code,textarea,[data-no-localize],.ww-logo,.workspace-logo,.leaflet-control-attribution,.ww-wordmark,.ww-logo-wave,[translate="no"]';
-    const apply=scope=>{
-      if(scope.nodeType===1&&scope.closest(skipped))return;
-      const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:text=>text.parentElement?.closest(skipped)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
-      const texts=[];if(scope.nodeType===3)texts.push(scope);else while(walker.nextNode())texts.push(walker.currentNode);
-      for(const text of texts){if(text.parentElement?.closest(skipped))continue;const translated=translate(text.nodeValue.trim());if(translated&&text.nodeValue.trim()!==translated)text.nodeValue=text.nodeValue.replace(/\S[\s\S]*\S|\S/,()=>translated);}
-      scope.querySelectorAll?.('[placeholder],[aria-label],[title]').forEach(el=>{for(const attribute of ['placeholder','aria-label','title']){const text=el.getAttribute(attribute);if(text){const value=translate(text);if(value)el.setAttribute(attribute,value);}}});
-    };
-    const hero=document.querySelector('#home-title');
-    const heading=messages.get(normalize('Asia’s Premium Serviced Offices for Rent'));
-    if(hero&&heading)hero.textContent=heading;
-    apply(document.body);
-    window.addEventListener('brand:visit',()=>{
-      messages.clear();for(const [a,b] of Object.entries(entries()))messages.set(normalize(a),b);
-      apply(document.querySelector('main')||document.body);
-    });
-    new MutationObserver(changes=>{for(const change of changes){if(change.type==='characterData')apply(change.target);else change.addedNodes.forEach(apply);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
-    root.dataset.translationSource='official-catalog';
-  }
+  const {mountOfficialContent}=await import('./official-content.js');
+  window.addEventListener('brand:visit',()=>{
+    delete root.dataset.localeReady;
+    mountOfficialContent({brand,page:internal(),locale:current.contentLocale||locale})
+      .then(()=>{root.dataset.localeReady='true';}).catch(console.error);
+  });
+  const official=await mountOfficialContent({brand,page:internal(),locale:current.contentLocale||locale});
   root.dataset.localeReady='true';
   const formatPrices=scope=>{
     const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
@@ -258,8 +233,10 @@ async function start(){
       if(formatted!==text.nodeValue)text.nodeValue=formatted;
     }
   };
-  formatPrices(document.body);
-  new MutationObserver(changes=>{for(const change of changes){if(change.type==='characterData')formatPrices(change.target);else change.addedNodes.forEach(formatPrices);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+  if(!official){
+    formatPrices(document.body);
+    new MutationObserver(changes=>{for(const change of changes){if(change.type==='characterData')formatPrices(change.target);else change.addedNodes.forEach(formatPrices);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+  }
   window.dispatchEvent(new CustomEvent('locale:ready',{detail:{brand,locale}}));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>start().catch(console.error),{once:true});

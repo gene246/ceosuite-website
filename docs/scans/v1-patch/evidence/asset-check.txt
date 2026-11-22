@@ -1,0 +1,1 @@
+✓ brand links/images and shared/root scripts, CSS, imports and fonts resolve locally

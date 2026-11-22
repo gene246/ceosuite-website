@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-22T12:53:49.932Z",
+  "source": "https://api.osv.dev/v1/query",
+  "reports": [
+    {
+      "name": "swiper",
+      "version": "14.4.0",
+      "advisories": []
+    },
+    {
+      "name": "@alpinejs/csp",
+      "version": "3.17.5",
+      "advisories": []
+    },
+    {
+      "name": "jquery",
+      "version": "3.7.1",
+      "advisories": []
+    },
+    {
+      "name": "jquery-migrate",
+      "version": "3.4.1",
+      "advisories": []
+    },
+    {
+      "name": "jquery-ui",
+      "version": "1.14.2",
+      "advisories": []
+    },
+    {
+      "name": "leaflet",
+      "version": "1.9.4",
+      "advisories": []
+    },
+    {
+      "name": "intl-tel-input",
+      "version": "25.3.0",
+      "advisories": []
+    },
+    {
+      "name": "vanilla-lazyload",
+      "version": "17.8.3",
+      "advisories": []
+    }
+  ]
+}

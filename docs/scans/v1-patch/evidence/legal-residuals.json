@@ -1,0 +1,71 @@
+[
+  {
+    "path": "ceosuite/privacy-policy.html",
+    "pattern": "Month date, year",
+    "count": 1,
+    "lines": [
+      589
+    ]
+  },
+  {
+    "path": "ceosuite/privacy-policy.html",
+    "pattern": "process your payments",
+    "count": 1,
+    "lines": [
+      575
+    ]
+  },
+  {
+    "path": "ceosuite/privacy-policy.html",
+    "pattern": "email us at prelive\\.ceosuite\\.com",
+    "count": 1,
+    "lines": [
+      593
+    ]
+  },
+  {
+    "path": "workwise/terms-of-use.html",
+    "pattern": "\\bABC\\b",
+    "count": 8,
+    "lines": [
+      411,
+      424,
+      429,
+      435,
+      438,
+      441
+    ]
+  },
+  {
+    "path": "ceosuite/data/legal.js",
+    "pattern": "Month date, year",
+    "count": 1,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "path": "ceosuite/data/legal.js",
+    "pattern": "process your payments",
+    "count": 1,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "path": "ceosuite/data/legal.js",
+    "pattern": "email us at prelive\\.ceosuite\\.com",
+    "count": 1,
+    "lines": [
+      3
+    ]
+  },
+  {
+    "path": "workwise/data/legal.js",
+    "pattern": "\\bABC\\b",
+    "count": 8,
+    "lines": [
+      4
+    ]
+  }
+]

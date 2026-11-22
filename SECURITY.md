@@ -1,0 +1,14 @@
+# Security maintenance
+
+Report suspected vulnerabilities privately to the repository maintainer through your existing project contact. Do not put credentials or personal data into a public issue. A dedicated public security mailbox has not been established by this codebase.
+
+Only public contact destinations belong in generated browser configuration. Keep credentials out of browser code, screenshots, logs and documentation. `env.mjs` emits a fixed allow-list; the production build writes it directly into `dist`.
+
+The CSP permits inline styles for recovered layouts and animation geometry; executable inline scripts and string evaluation are prohibited. Same-origin framing is required by BrandView. Maps/Matterport have explicit frame permissions. Hosting headers are configured locally in `render.yaml`; verify actual HTTPS response headers after an authorized deployment. HSTS deliberately excludes subdomains and preload.
+
+Rich article, career and legal data is maintained by the project team and passes through `SafeContent.html`. A future CMS must preserve this boundary and validate URL schemes. Enquiry draft restoration excludes named contact/message fields and permits bounded workspace selections for up to 15 minutes. Expiry is checked when the form mounts; there is no guaranteed timed erasure or automatic redaction of arbitrary selection text. Preview chat clears on close. Contact buttons open external drafts and do not prove message delivery.
+
+Use Node 22.23.5 or a later security patch within Node 22 and review the [third-party inventory](THIRD_PARTY.md) when changing vendored files. CI runs syntax, link/asset, build, test and secret checks. Hosted branch protection must be configured separately; no local file can enforce it. Use change subjects that describe affected behavior and record validation in review descriptions. No history rewriting is required.
+
+
+The browser bundles contain upstream Swiper 14.4.0, verified against npm integrity and an embedded payload hash. Run `npm run check:dependencies` and its `--dist` counterpart to reject affected version signatures or unreviewed vendor changes. Run `npm run check:advisories` for current OSV checks; do not substitute version-only checks for runtime regression testing.

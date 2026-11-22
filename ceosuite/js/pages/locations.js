@@ -23,6 +23,7 @@
   };
 
   var state = { city: CEO.qs('city') || '', service: CEO.qs('service') || '' };
+  if (!Object.hasOwn(SERVICE_MATCH,state.service)) state.service = '';
   var citySel = document.getElementById('f-city');
   var chips = document.getElementById('f-service');
   var grid = document.getElementById('grid');
@@ -54,7 +55,8 @@
   citySel.addEventListener('change', function () { state.city = citySel.value; draw(); });
   chips.addEventListener('click', function (e) {
     var c = e.target.closest('.chip'); if (!c) return;
-    state.service = c.getAttribute('data-service'); draw();
+    var service = c.getAttribute('data-service');
+    state.service = Object.hasOwn(SERVICE_MATCH,service) ? service : ''; draw();
   });
   draw();
 })();

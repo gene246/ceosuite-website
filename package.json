@@ -14,9 +14,17 @@
     "check:mirror": "node scripts/check-mirror.mjs",
     "localize:mirror": "node scripts/localize-mirror.mjs",
     "build:mirror": "node scripts/build-mirror.mjs",
-    "test:recovery": "node --test scripts/mirror.test.mjs"
+    "test:recovery": "node --test scripts/mirror.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs",
+    "harden:html": "node scripts/harden-html.mjs",
+    "validate": "npm run check:syntax && npm run check && npm run check:dependencies && npm run build && node scripts/check-dependencies.mjs --dist && npm test",
+    "test:browser": "python scripts/test-va-runtime.py",
+    "check:dependencies": "node scripts/check-dependencies.mjs",
+    "check:advisories": "node scripts/check-dependencies.mjs --online",
+    "inventory:vendor": "node scripts/vendor-inventory.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.23.5 <23"
   }
 }

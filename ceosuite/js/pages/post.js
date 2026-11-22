@@ -20,7 +20,7 @@
     '<div class="article"><a class="link-arrow" href="' + type + '.html">Back</a><h1>' + E(post.title) + '</h1>' +
     '<time class="muted" datetime="' + E(post.date) + '">' + E(CEO.fmtDate(post.date)) + '</time>' +
     (post.image ? '<img class="article__hero" src="' + E(post.image) + '" alt="">' : '') +
-    '<div class="article__body">' + post.body + '</div></div>' +
+    '<div class="article__body">' + SafeContent.html(post.body) + '</div></div>' +
     (more.length ? '<div style="margin-top:64px"><div class="section__head"><h2>Recent Posts</h2></div><div class="post-grid">' + more.map(function (p) {
       return '<a class="post-card" href="post.html?type=' + type + '&slug=' + encodeURIComponent(p.slug) + '">' +
         (p.image ? '<img src="' + E(p.image) + '" alt="" loading="lazy">' : '') +

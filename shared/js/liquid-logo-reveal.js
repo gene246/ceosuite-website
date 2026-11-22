@@ -731,6 +731,7 @@ function frameAt(T, P, outro = 0) {
  * ------------------------------------------------------------------ */
 
 export async function createLogoReveal(scene, logoUrl, signal) {
+  if(signal.aborted)return false;
   const canvas=document.createElement('canvas');canvas.className='liquid-logo-canvas';canvas.setAttribute('aria-hidden','true');
   let renderer,raf=0;
   const cleanup=()=>{cancelAnimationFrame(raf);renderer?.dispose();renderer=null;canvas.remove()};
