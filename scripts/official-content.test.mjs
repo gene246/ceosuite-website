@@ -24,6 +24,27 @@ test('official page packs match the current templates and contain escaped text o
   }
 });
 
+test('localized heroes wrap naturally and the homepage keeps one Work Wise description',()=>{
+  for(const page of ['careers.html','our-brands.html','index.html']){
+    const pack=officialContent('ceosuite',page);
+    const source=fs.readFileSync(path.join(ROOT,'ceosuite',page),'utf8');
+    for(const locale of Object.keys(pack.variants)){
+      const html=renderOfficialContent(source,'ceosuite',page,locale);
+      if(page==='index.html'){
+        const panel=html.match(/<div class="flow-workwise">([\s\S]*?)<\/div>/)[1];
+        assert.doesNotMatch(panel,/flow-eyebrow/,locale);
+        assert.equal((panel.match(/<p[ >]/g)||[]).length,1,locale);
+      }else{
+        const title=html.match(/<h1 id="(?:careers|brands)-title">([\s\S]*?)<\/h1>/)[1];
+        assert.doesNotMatch(title,/<br\b/i,locale);
+        const expected=pack.variants[locale].rules.find(rule=>['#careers-title','main h1'].includes(rule.target)).text;
+        assert.equal(plain(title),expected,locale);
+        if(page==='our-brands.html')assert.doesNotMatch(html,/<p class="brands-eyebrow">/,locale);
+      }
+    }
+  }
+});
+
 test('country prices come from their actual official page without currency conversion',()=>{
   const observed=[];
   for(const locale of ['en-sg','en-hk','en-my','zh-sg','ko-kr']){

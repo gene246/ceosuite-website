@@ -20,6 +20,23 @@ async function start(){
   const locale=config.locales[root.dataset.locale||urlLocale]?root.dataset.locale||urlLocale:config.defaultLocale;
   const current=config.locales[locale];
   const selectedLanguage=current.language||(locale==='zh-hk'?'zh-Hant':locale.startsWith('zh-')?'zh-Hans':'en');
+  const regionNames=new Intl.DisplayNames([selectedLanguage],{type:'region'});
+  const countryName=r=>r.code==='hk'&&selectedLanguage.startsWith('zh')
+    ?(selectedLanguage==='zh-Hant'?'中國 · 香港':'中国 · 香港')
+    :regionNames.of(r.code.toUpperCase());
+  const navigationLabels={
+    en:['Choose Your Country','Choose Your Language','Email'],
+    'zh-Hans':['选择国家','选择语言','电子邮件'],
+    'zh-Hant':['選擇國家','選擇語言','電子郵件'],
+    ja:['国を選択','言語を選択','メール'],
+    ko:['국가 선택','언어 선택','이메일'],
+    ms:['Pilih Negara Anda','Pilih Bahasa Anda','E-mel'],
+    id:['Pilih Negara Anda','Pilih Bahasa Anda','Email'],
+    fil:['Piliin ang Iyong Bansa','Piliin ang Iyong Wika','Email'],
+    th:['เลือกประเทศ','เลือกภาษา','อีเมล'],
+    vi:['Chọn quốc gia','Chọn ngôn ngữ','Email']
+  };
+  const labels=navigationLabels[selectedLanguage]||navigationLabels.en;
   const otherLocale=site=>{
     if(site===brand)return locale;
     if(site==='workwise')return selectedLanguage==='zh-Hans'?'zh-hans':selectedLanguage==='zh-Hant'?'zh-hk':'en-hk';
@@ -118,7 +135,8 @@ async function start(){
   const menu=(kind,label,items)=>{
     const button=node('button','regional-trigger');button.type='button';button.setAttribute('aria-label',label);button.title=label;button.setAttribute('aria-expanded','false');
     const panel=node('div',`regional-panel regional-panel-${kind}`);panel.hidden=true;panel.inert=true;panel.setAttribute('aria-hidden','true');panel.id='regional-'+kind;panel.setAttribute('aria-label',label);panel.setAttribute('role','navigation');button.setAttribute('aria-controls',panel.id);
-    panel.append(node('p','regional-panel-heading',kind==='region'?'Choose Your Country':'Choose Your Language'));
+    panel.dataset.noLocalize='';
+    panel.append(node('p','regional-panel-heading',kind==='region'?labels[0]:labels[1]));
     const list=node('div','regional-options');
     for(const item of items){const a=node('a','regional-option');a.href=item.href;if(item.locale)a.dataset.locale=item.locale;if(item.active)a.setAttribute('aria-current','true');if(item.flag)a.append(image(item.flag));a.append(node('span','regional-option-label',item.label));list.append(a);}
     panel.append(list);document.body.append(panel);
@@ -158,17 +176,17 @@ async function start(){
   const region=config.regions.find(r=>r.code===current.region)||{
     ...[...settings.ceosuite.regions,...(settings.ceosuite.legacyRegions||[])].find(r=>r.code===current.region),locales:[locale],defaultLocale:locale
   };
-  const flag=menu('region',`Country: ${region.name}`,config.regions.map(r=>{
+  const flag=menu('region',`${labels[0]}: ${countryName(region)}`,config.regions.map(r=>{
     const languageOf=l=>config.locales[l].language||(l==='zh-hk'?'zh-Hant':l.startsWith('zh-')?'zh-Hans':l.split('-')[0]);
     const same=r.locales.find(l=>languageOf(l)===languageOf(locale));
-    return {label:r.code==='hk'&&locale.startsWith('zh-')?(current.language==='zh-Hant'||locale==='zh-hk'?'中國 · 香港':'中国 · 香港'):r.name,flag:r.flag,active:r.code===current.region,locale:same||r.defaultLocale,href:currentUrl(same||r.defaultLocale).href};
-  }));flag.append(image(region.flag,region.name));flag.insertAdjacentHTML('beforeend',chevronIcon);
+    return {label:countryName(r),flag:r.flag,active:r.code===current.region,locale:same||r.defaultLocale,href:currentUrl(same||r.defaultLocale).href};
+  }));flag.append(image(region.flag,countryName(region)));flag.insertAdjacentHTML('beforeend',chevronIcon);
   if(brand==='workwise'){
-    const display=node('span','regional-fixed-region');display.title='Hong Kong';
-    display.append(image('/shared/assets/regional/hk.svg','Hong Kong'));
+    const display=node('span','regional-fixed-region');display.title=countryName({code:'hk'});
+    display.append(image('/shared/assets/regional/hk.svg',display.title));
     flag.replaceWith(display);document.getElementById('regional-region')?.remove();
   }
-  const language=menu('language',`Language: ${current.label}`,region.locales.map(l=>({label:config.locales[l].label,active:l===locale,locale:l,href:currentUrl(l).href})));
+  const language=menu('language',`${labels[1]}: ${current.label}`,region.locales.map(l=>({label:config.locales[l].label,active:l===locale,locale:l,href:currentUrl(l).href})));
   language.append(node('span','',current.shortLabel));language.insertAdjacentHTML('beforeend',chevronIcon);
   const ceoSlot=document.querySelector('header .language-div');
   const wiseSlot=document.querySelector('.ww-header-inner');
@@ -184,7 +202,7 @@ async function start(){
   const dock=node('aside','regional-contact-dock');dock.setAttribute('aria-label','Contact options');dock.dataset.noLocalize='';
   document.querySelectorAll('.workspace-call,.workspace-whatsapp').forEach(el=>el.remove());
   const call=node('a','regional-contact workspace-call');call.href=current.phone;call.innerHTML=phoneIcon;call.append(node('span','regional-tooltip','Phone'));call.setAttribute('aria-label',`Phone ${current.phoneLabel}`);dock.append(call);
-  if(emailAddress){const email=node('a','regional-contact','@');email.href='mailto:'+emailAddress;email.setAttribute('aria-label','Email');dock.append(email);}
+  if(emailAddress){const email=node('a','regional-contact','@');email.href='mailto:'+emailAddress;email.setAttribute('aria-label',labels[2]);email.append(node('span','regional-tooltip',labels[2]));dock.append(email);}
   for(const channel of channels){
     const control=node(channel.href?'a':'button','regional-contact'+(channel.icon==='whatsapp'?' workspace-whatsapp':''));
     if(channel.href){control.href=channel.href;control.target='_blank';control.rel='noopener noreferrer';}else{control.type='button';control.setAttribute('aria-haspopup','dialog');}

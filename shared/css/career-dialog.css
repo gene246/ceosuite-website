@@ -11,7 +11,7 @@ html[data-site] .career-form :focus-visible{outline:2px solid #772b35;outline-of
 html[data-site="ceosuite"] main .careers-editorial{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:calc(100svh - 76px);margin:0;padding:80px max(calc((100vw - 1440px)/2 + 120px),8vw);border-radius:0;background:var(--ink,#28231f);color:var(--cream,#fffcf7)}
 html[data-site="ceosuite"] .careers-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
 .careers-overlay{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#211a17e0 0%,#211a1799 52%,#211a1726 100%);pointer-events:none}
-.careers-message{width:100%;max-width:850px;text-align:left}
+.careers-message{width:100%;min-width:0;max-width:850px;text-align:left}
 .careers-kicker{font:600 12px/1.5 var(--ui);letter-spacing:.16em;color:var(--wash,#e9dfd2);margin:0}
 html[data-site="ceosuite"] main .careers-message h1{font:500 clamp(46px,6.2vw,88px)/1.04 var(--display);letter-spacing:-.035em;color:var(--cream,#fffcf7);margin:20px 0 24px;text-wrap:balance}
 .careers-message>p:not(.careers-kicker){max-width:480px;margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 var(--body);color:var(--cream,#fffcf7)}
