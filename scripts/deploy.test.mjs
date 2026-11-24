@@ -8,7 +8,7 @@ import {ROOT,regionalSettings,routeCatalog,prefix,renderLocalePage} from './loca
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 test('Render export contains both brands, nested pages and shared modules only', () => {
-  assert.deepEqual(fs.readdirSync(dist).sort(), ['ceosuite','index.html','shared','workwise',...Object.keys(regionalSettings.ceosuite.locales)].sort());
+  assert.deepEqual(fs.readdirSync(dist).sort(), ['ceosuite','index.html','robots.txt','shared','workwise',...(fs.existsSync(`${dist}/sitemap.xml`)?['sitemap.xml']:[]),...Object.keys(regionalSettings.ceosuite.locales)].sort());
   for(const locale of Object.keys(regionalSettings.ceosuite.locales))assert.ok(fs.existsSync(`${dist}/${locale}/index.html`));
   for(const locale of Object.keys(regionalSettings.workwise.locales))assert.ok(fs.existsSync(`${dist}/workwise/${locale}/index.html`));
   for (const file of [
@@ -73,4 +73,15 @@ test('hosting contact variables override defaults without exposing unrelated sec
       else process.env[key] = value;
     }
   }
+});
+
+test('SITE_URL drives robots.txt and sitemap.xml without touching page markup', async () => {
+  const { resolveSiteUrl, buildRobots, buildSitemap } = await import('./seo.mjs');
+  assert.equal(resolveSiteUrl({ SITE_URL: 'example.test/' }), 'https://example.test');
+  assert.equal(resolveSiteUrl({ SITE_URL: 'https://www.example.test/ignored/path' }), 'https://www.example.test');
+  assert.match(buildRobots('https://example.test'), /Sitemap: https:\/\/example\.test\/sitemap\.xml/);
+  assert.doesNotMatch(buildRobots(''), /Sitemap:/);
+  const sitemap = buildSitemap('https://example.test');
+  assert.match(sitemap, /<loc>https:\/\/example\.test\/en-sg\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/example\.test\/workwise\/en-hk\/<\/loc>/);
 });

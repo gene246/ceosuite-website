@@ -129,5 +129,10 @@ lxml and the matching local official-content capture. If those captures
 are unavailable on this computer, STOP and follow docs/localization.md.
 Do not disable the stale-content check. Run npm run validate again.
 
+Domain: attach it in Render (Settings > Custom Domains), then set SITE_URL
+(for example https://www.yourdomain.com) in Render's Environment tab and
+redeploy. Locally, put the same value in .env. It creates robots.txt and
+sitemap.xml during the build. Leaving it empty is safe.
+
 Never share or commit your .env file. Public hosting contact settings
 belong in the Render dashboard environment settings.

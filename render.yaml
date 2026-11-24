@@ -7,6 +7,18 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22.23.5"
+      # Public settings. Set the values in the Render dashboard (sync: false keeps
+      # them out of git). SITE_URL is the custom domain, e.g. https://www.example.com
+      - key: SITE_URL
+        sync: false
+      - key: CEOSUITE_WHATSAPP_NUMBER
+        sync: false
+      - key: CEOSUITE_CONTACT_EMAIL
+        sync: false
+      - key: WORKWISE_WHATSAPP_NUMBER
+        sync: false
+      - key: WORKWISE_CONTACT_EMAIL
+        sync: false
     buildCommand: npm run build
     staticPublishPath: ./dist
     routes:
