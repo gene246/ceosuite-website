@@ -19,9 +19,9 @@ with sync_playwright() as p:
     assert btn.locator('.glass-button-text').evaluate('e=>getComputedStyle(e).color')=='rgb(23, 23, 23)'
     panel=page.locator('.squeeze-panel').first;panel.scroll_into_view_if_needed();page.wait_for_timeout(300)
     assert page.locator('.ceo-location-near-you .office-expanding>.architectural-backdrop').count()==0
-    page.screenshot(path=f'reports/glass-refinement/carousel-fix-{width}.png')
+    page.screenshot(path=f'docs/reports/glass-refinement/carousel-fix-{width}.png')
    if 'questions' in route:
-    page.locator('.faq-question').first.scroll_into_view_if_needed();page.screenshot(path=f'reports/glass-refinement/faq-fix-{width}.png')
+    page.locator('.faq-question').first.scroll_into_view_if_needed();page.screenshot(path=f'docs/reports/glass-refinement/faq-fix-{width}.png')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),route
    print('PASS',width,route,flush=True)
   page.close()

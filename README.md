@@ -1,6 +1,6 @@
 # CEO SUITE and Work Wise
 
-One static website serves CEO SUITE at its official locale paths (such as `/en-sg/` and `/zh-hk/`) and Work Wise under `/workwise/en-hk/`, `/workwise/zh-hk/`, and its other published locale paths. The project root opens `/en-sg/`. Legacy `/ceosuite/*.html` and `/workwise/*.html` links remain available. CEO SUITE uses warm ivory and burgundy with selective frosted glass. Work Wise has a separate bright blue-and-white identity, Albert Sans typography, playful photography and interactive workspace discovery. The brands retain shared booking and enquiry infrastructure. The older concept boards remain in `wireframes/`.
+One static website serves CEO SUITE at its official locale paths (such as `/en-sg/` and `/zh-hk/`) and Work Wise under `/workwise/en-hk/`, `/workwise/zh-hk/`, and its other published locale paths. The project root opens `/en-sg/`. Legacy `/ceosuite/*.html` and `/workwise/*.html` links remain available. CEO SUITE uses warm ivory and burgundy with selective frosted glass. Work Wise has a separate bright blue-and-white identity, Albert Sans typography, playful photography and interactive workspace discovery. The brands retain shared booking and enquiry infrastructure. The older concept boards remain in `docs/wireframes/`.
 
 ## Preview
 
@@ -28,9 +28,9 @@ The shared location directory is `shared/js/location-directory.js`; the existing
 
 Edit the separate `*-email.txt` and `*-whatsapp.txt` files in [CEO SUITE's document-template folder](ceosuite/document-template/README.md) or [Work Wise's document-template folder](workwise/document-template/README.md) to change enquiry wording. Each email file includes its subject; optional sentences and paragraph breaks are editable in the same file. `data/contact-templates.js` only maps purpose keys to filenames. `shared/js/contact.js` fetches fresh text on page load, fills fields, and builds the handoff URLs. Run `node --test scripts/contact-templates.test.mjs` to validate rendering, retained details, channel lengths, and loading failures. The guided flow omits contact/notes screens, requests company only for partnerships, advances single choices immediately, and provides a keyboard/touch clock in 30-minute increments.
 
-To repeat the offline import, run `python scripts/import-design.py` with Python 3.9+ and `lxml` installed. This overwrites the imported HTML pages and both generated page indexes. Run `npm run harden:html` afterwards to restore external scripts, safe destinations and compatibility attributes. Make reusable template changes in the importer and the brand `partials/` folders before regenerating. The original hand-built pages replaced during import were backed up in `reports/rebuild/original-pages/`. Normal editing, preview and build require only Node.
+To repeat the offline import, run `python scripts/import-design.py` with Python 3.9+ and `lxml` installed. This overwrites the imported HTML pages and both generated page indexes. Run `npm run harden:html` afterwards to restore external scripts, safe destinations and compatibility attributes. Make reusable template changes in the importer and the brand `partials/` folders before regenerating. The original hand-built pages replaced during import were backed up in `docs/reports/rebuild/original-pages/`. Normal editing, preview and build require only Node.
 
-With the dev server running on port 8080, `python scripts/compare-design.py` uses Python Playwright and Chromium to compare every imported route at 390px and 1440px. The paired layout measurements, changed link destinations and local anchor checks are in `reports/rebuild/`. Pass `rebuild` to rerun against the saved reference measurements.
+With the dev server running on port 8080, `python scripts/compare-design.py` uses Python Playwright and Chromium to compare every imported route at 390px and 1440px. The paired layout measurements, changed link destinations and local anchor checks are in `docs/reports/rebuild/`. Pass `rebuild` to rerun against the saved reference measurements.
 
 CEO SUITE entrance timing lives in `shared/js/page-arrival.js`. It sequences the visible navbar, headings and existing actions after the intro, partial visits and legacy-view reveals. It never blocks navigation, settles on user input, honours reduced motion and leaves Work Wise unchanged. The motion reference is [Aurex Finance](https://ottermind.ai/explore/website/aurex-finance); its visual design and media are not copied.
 
@@ -51,7 +51,7 @@ For live audits, set `TEST_BASE_URL` to the deployed site origin. Both typograph
 
 ## Design validation
 
-With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered. Run `python scripts/test-page-arrival.py` for entrance sequencing, interruption, page history, office views and reduced-motion checks.
+With the local server running, `python scripts/test-design-draft.py` audits public routes at 320, 768 and 1440 pixels and checks partial navigation/history. Results are saved under the ignored `docs/reports/design-draft/` folder. Run `python scripts/test-content-functionality.py` for enquiry, comparison and map regressions. No messages are delivered. Run `python scripts/test-page-arrival.py` for entrance sequencing, interruption, page history, office views and reduced-motion checks.
 
 `python scripts/test-home-globe.py` checks country navigation and readable card actions at five viewport widths. `python scripts/test-globe-interactions.py` checks high-density rendering, limited texture sizes, the software fallback, projection consistency, cropping and free-axis dragging. `python scripts/test-ceo-flow.py` checks the retained homepage content, image loading and tour controls. Its content snapshot reflects the homepage before the second design pass, excluding the retired regional links.
 
@@ -62,7 +62,7 @@ With the local server running, `python scripts/test-design-draft.py` audits publ
 3. `npm run localize:mirror`: reapply link rewriting without network requests, using raw source responses where available.
 4. `npm run check:mirror`: check saved files and local references; report remote source dependencies separately.
 
-The crawler uses built-in Node APIs with three concurrent GET requests by default. Options: `--concurrency=2` (maximum four), `--max-downloads=2500`. Exit code 2 means the cap was reached; deferred URLs are recorded. Failed refreshes preserve cached files. Newly fetched text responses are saved before rewriting in `reports/recovery/source/` (ignored by Git). Original manifest/failure snapshots are retained in `reports/recovery/*-before.json`.
+The crawler uses built-in Node APIs with three concurrent GET requests by default. Options: `--concurrency=2` (maximum four), `--max-downloads=2500`. Exit code 2 means the cap was reached; deferred URLs are recorded. Failed refreshes preserve cached files. Newly fetched text responses are saved before rewriting in `docs/reports/recovery/source/` (ignored by Git). Original manifest/failure snapshots are retained in `docs/reports/recovery/*-before.json`.
 
 Scope is English Singapore and Work Wise English Hong Kong on prelive, plus linked public production pages. Previously captured other-language pages are retained. Other staging locales remain source links. Cart, checkout, account, administration, and mutation URLs are excluded. Uncaptured destinations remain absolute source URLs rather than broken localhost paths. A completed crawl does not imply that every upstream resource exists.
 
@@ -122,7 +122,7 @@ Photo captions share the light frosted material in `shared/css/photo-glass.css`.
 
 Scraping recovers browser-delivered HTML, CSS, JavaScript, fonts, and media. It cannot recover original WordPress PHP, theme/plugin source, the database, or CMS access. Compiled browser bundles remain compiled. Booking availability, form delivery, newsletter signup, accounts/payments, server-backed search/filtering, and chatbot services need their own implementation or authorized backend access. Third-party tours, videos, maps, and other embeds may still need internet access. Do not submit customer data through the reference copy.
 
-`mirror/_manifest.json` maps source URLs to files. `_failures.json` retains historical unresolved attempts, including malformed URLs from the previous scraper. `reports/recovery/latest.json` records the latest crawl; `integrity.json` records local and remote dependencies. Raw source responses are retained separately to make rewriting repeatable.
+`mirror/_manifest.json` maps source URLs to files. `_failures.json` retains historical unresolved attempts, including malformed URLs from the previous scraper. `docs/reports/recovery/latest.json` records the latest crawl; `integrity.json` records local and remote dependencies. Raw source responses are retained separately to make rewriting repeatable.
 
 
 ## Security and release checks

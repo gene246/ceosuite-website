@@ -17,7 +17,7 @@ from playwright.async_api import async_playwright
 from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "reports/rebuild"
+REPORT = ROOT / "docs/reports/rebuild"
 BASE = "http://127.0.0.1:8080/"
 MEASURE = """() => {
   const main = document.querySelector('main');
@@ -90,7 +90,7 @@ async def audit(side):
     (REPORT / f"desktop-mobile-{side}.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf8")
     print(side, len(results), "renders,", sum("error" in r for r in results), "navigation errors")
     if side == "live" and any(r.get("status") != 200 or r.get("overflow",0)>1 or r.get("issues") or not r.get("sections") for r in results):
-        raise SystemExit("Review the failing Live Server routes in reports/rebuild/desktop-mobile-live.json")
+        raise SystemExit("Review the failing Live Server routes in docs/reports/rebuild/desktop-mobile-live.json")
     if side == "rebuild":
         broken = check_links(importer, pairs)
         source_report = REPORT / "desktop-mobile-reference.json"
@@ -106,7 +106,7 @@ async def audit(side):
                     "sourceHeadingsChanged":sorted(set(origin.get("headings",[]))-set(r.get("headings",[])))})
             (REPORT / "layout-comparison.json").write_text(json.dumps(comparison, indent=1, ensure_ascii=False),encoding="utf8")
         if broken or any(r.get("status") != 200 or r.get("overflow",0)>1 or r.get("issues") or not r.get("sections") for r in results):
-            raise SystemExit("Review the failed rebuilt page checks in reports/rebuild")
+            raise SystemExit("Review the failed rebuilt page checks in docs/reports/rebuild")
 
 
 def check_links(importer, pairs):

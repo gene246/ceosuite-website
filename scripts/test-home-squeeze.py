@@ -30,7 +30,7 @@ with sync_playwright() as p:
         page.keyboard.press('Home');page.wait_for_timeout(1150)
         expect(section.locator('.squeeze-count')).to_contain_text('01')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-        page.screenshot(path=f'reports/design-draft/squeeze-verified-{width}.png')
+        page.screenshot(path=f'docs/reports/design-draft/squeeze-verified-{width}.png')
         page.emulate_media(reduced_motion='reduce');prev.click();page.wait_for_timeout(100)
         expect(section.locator('.squeeze-count')).to_contain_text('04')
         assert not errors,errors

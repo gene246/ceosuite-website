@@ -41,7 +41,7 @@ if(process.argv.includes('--online')){
     if(advisories.length)issues.push(`${name}@${version}: ${advisories.join(', ')}`);
     return {name,version,advisories};
   }));
-  const folder=path.join(ROOT,'reports/va-remediation');fs.mkdirSync(folder,{recursive:true});
+  const folder=path.join(ROOT,'docs/reports/va-remediation');fs.mkdirSync(folder,{recursive:true});
   fs.writeFileSync(path.join(folder,'dependency-advisories.json'),JSON.stringify({checkedAt:new Date().toISOString(),source:'https://api.osv.dev/v1/query',reports},null,2)+'\n');
   console.log(JSON.stringify(reports));
 }

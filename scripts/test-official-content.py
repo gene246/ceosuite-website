@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = os.getenv('VA_BASE_URL', 'http://127.0.0.1:8084').rstrip('/')
 DATA = ROOT / 'shared/data/official-content'
 SETTINGS = json.loads((ROOT / 'shared/data/localization/regions.json').read_text(encoding='utf8'))
-OUTPUT = ROOT / 'reports/localization/official-2026-11-22/browser-verification.json'
+OUTPUT = ROOT / 'docs/reports/localization/official-2026-11-22/browser-verification.json'
 normal = lambda value: ' '.join(value.split())
 
 

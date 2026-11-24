@@ -18,7 +18,7 @@ def asset(url,name):
     return '/shared/assets/regional/'+name
 
 def read(brand,locale):
-    return html.fromstring((ROOT/f'reports/localization/{brand}-{locale}.html').read_text(encoding='utf8'))
+    return html.fromstring((ROOT/f'docs/reports/localization/{brand}-{locale}.html').read_text(encoding='utf8'))
 
 config={'verifiedAt':'2026-11-17','ceosuite':{'defaultLocale':'en-sg','regions':[],'locales':{}},'workwise':{'defaultLocale':'zh-hk','regions':[],'locales':{}}}
 for code,name,default,native,label in REGIONS:

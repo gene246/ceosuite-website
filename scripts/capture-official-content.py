@@ -1,6 +1,6 @@
 """Capture current official pages and advertised translations; never import executable code.
 
-Snapshots are kept in ignored reports/localization. A dated manifest records exact
+Snapshots are kept in ignored docs/reports/localization. A dated manifest records exact
 response destinations and hashes, including missing/redirected translations.
 """
 import concurrent.futures
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = os.getenv('OFFICIAL_CONTENT_SNAPSHOT', '2026-11-22')
 if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', SNAPSHOT):
     raise ValueError('OFFICIAL_CONTENT_SNAPSHOT must be YYYY-MM-DD')
-CACHE = ROOT / ('reports/localization/official-' + SNAPSHOT)
+CACHE = ROOT / ('docs/reports/localization/official-' + SNAPSHOT)
 CACHE.mkdir(parents=True, exist_ok=True)
 ROUTES = json.loads((ROOT / 'shared/data/localization/routes.json').read_text(encoding='utf8'))
 MANIFEST = CACHE / 'manifest.json'

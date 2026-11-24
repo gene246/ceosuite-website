@@ -4,7 +4,7 @@ The existing CEO SUITE and Work Wise presentation now uses source-backed officia
 
 ## Sources and coverage
 
-Public pages were captured with GET requests from [CEO SUITE](https://www.ceosuite.com/) and [Work Wise](https://www.ceosuite.com/workwise/). The dated collection includes 175 base routes and 2,579 unique advertised alternate URLs. Page packs record the selected official source URL and snapshot SHA-256; raw captures and pre-sync template backups are under the ignored `reports/localization/official-2026-11-22/` directory.
+Public pages were captured with GET requests from [CEO SUITE](https://www.ceosuite.com/) and [Work Wise](https://www.ceosuite.com/workwise/). The dated collection includes 175 base routes and 2,579 unique advertised alternate URLs. Page packs record the selected official source URL and snapshot SHA-256; raw captures and pre-sync template backups are under the ignored `docs/reports/localization/official-2026-11-22/` directory.
 
 | Coverage | Result |
 | --- | --- |

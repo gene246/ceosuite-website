@@ -13,7 +13,7 @@ from brand_design import apply_design, comparison_page, title_case_labels
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "mirror"
-BACKUP = ROOT / "reports/rebuild/original-pages"
+BACKUP = ROOT / "docs/reports/rebuild/original-pages"
 HOST = "prelive.ceosuite.com"
 BRANDS = {"ceosuite": "en-sg", "workwise": "workwise/en-hk"}
 ALIASES = {

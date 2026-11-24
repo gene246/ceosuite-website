@@ -19,7 +19,7 @@ with sync_playwright() as p:
    link=arc.locator('.arc-active a');assert '/location/' in link.get_attribute('href')
    assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    if slug=='serviced-office':
-    q.screenshot(path=f'reports/glass-refinement/arc-{w}.png')
+    q.screenshot(path=f'docs/reports/glass-refinement/arc-{w}.png')
     picker=q.locator('.ceo-location-near-you .custom-dropdown');picker.locator('[data-value="singapore"]').evaluate('e=>e.click()');q.wait_for_timeout(100)
     assert arc.locator('.arc-card').count()==1
     picker.locator('[data-value="all"]').evaluate('e=>e.click()');assert arc.locator('.arc-card').count()==4

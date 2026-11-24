@@ -5,7 +5,7 @@ import { SEEDS, allowed, kindOf, normalize, fileFor, references, resolver, rewri
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MIRROR = path.join(ROOT, 'mirror');
-const REPORT = path.join(ROOT, 'reports', 'recovery');
+const REPORT = path.join(ROOT, 'docs', 'reports', 'recovery');
 const RAW = path.join(REPORT, 'source');
 const args = process.argv.slice(2);
 const option = (name, fallback) => Number(args.find(x => x.startsWith(`--${name}=`))?.split('=')[1] || fallback);

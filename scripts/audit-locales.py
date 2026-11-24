@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'reports/localization'
+OUT = ROOT / 'docs/reports/localization'
 OUT.mkdir(parents=True, exist_ok=True)
 CEO = ['en-sg','zh-sg','en-hk','zh-hk','en-cn','zh-cn','en-my','ms-my','en-kr','ko-kr','en-id','id-id','en-ph','fil-ph','en-th','th-th','en-vn','vi-vn','en-jp','ja-jp']
 WISE = ['en-hk','zh-hk','zh-cn','en-sg','en-th','en-vn','zh-hans']

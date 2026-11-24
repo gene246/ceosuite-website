@@ -6,11 +6,11 @@
 !/mirror/_manifest.json
 !/mirror/_failures.json
 !/mirror/index.html
-/reports/recovery/
-/reports/rebuild/original-pages/
-/reports/visual-references/
-/reports/localization/
-/reports/design-draft/
+/docs/reports/recovery/
+/docs/reports/rebuild/original-pages/
+/docs/reports/visual-references/
+/docs/reports/localization/
+/docs/reports/design-draft/
 
 # Generated source-preview locale routes (npm run routes:local / npm run build)
 /en-*/
@@ -29,7 +29,7 @@
 /dist/
 /dist-reference/
 .serena/
-reports/recovery/source/
+docs/reports/recovery/source/
 
 # Tooling noise
 __pycache__/

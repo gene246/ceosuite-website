@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE=os.environ.get('TEST_BASE_URL','http://127.0.0.1:8080')
-REPORT=Path(__file__).resolve().parents[1]/'reports'/'content-functionality'
+REPORT=Path(__file__).resolve().parents[1]/'docs'/'reports'/'content-functionality'
 REPORT.mkdir(exist_ok=True)
 
 def finish(page,purpose):

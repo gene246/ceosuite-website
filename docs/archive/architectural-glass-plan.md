@@ -23,7 +23,7 @@ Static HTML pages are enhanced by shared/JS modules; brand-design.css and ceo-fl
 
 ## Validation strategy
 
-Compare original text/link/image/tour inventories from reports/architectural-glass/baseline.json. Hash-check unchanged globe, intro and existing shared styles. Use root Live Server to inspect real screenshots and exercise existing controls at multiple sizes and reduced motion. Ensure no horizontal overflow, preserved equal-height cards and no styling leakage into other pages.
+Compare original text/link/image/tour inventories from docs/reports/architectural-glass/baseline.json. Hash-check unchanged globe, intro and existing shared styles. Use root Live Server to inspect real screenshots and exercise existing controls at multiple sizes and reduced motion. Ensure no horizontal overflow, preserved equal-height cards and no styling leakage into other pages.
 
 ## Decisions and risks
 
@@ -48,7 +48,7 @@ Compare original text/link/image/tour inventories from reports/architectural-gla
 
 The latest request expands the scope to both regional pages, shared office carousels, both testimonial sections and existing accordions. Preserve all content, globe and intro implementations, regional stacks and every tour. No Git commands.
 
-- [x] Capture a fresh content/protected-code baseline in reports/glass-refinement/baseline.json.
+- [x] Capture a fresh content/protected-code baseline in docs/reports/glass-refinement/baseline.json.
 - [x] Inspect public 21st demos: expanding cards, liquid glass accordion and border beam panel. Source download requires authentication; implement the behaviours using existing dependencies.
 - [x] Move the dark achievement strip immediately below the hero; alternate distinct section surfaces.
 - [x] Refine pricing and regional glass; balance testimonials; adapt nonregional expanding cards and accordion surfaces.

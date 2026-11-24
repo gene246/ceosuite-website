@@ -25,7 +25,7 @@ with sync_playwright() as p:
                     assert 'book-a-meeting-room.html?location_category=singapore' in button.get_attribute('href')
                     assert button.evaluate('e=>e.getBoundingClientRect().height') >= 44
                 page.locator('.ceo-choose-perfect-meeting-plan').scroll_into_view_if_needed()
-                page.screenshot(path=f'reports/design-draft/card-material-{width}.png')
+                page.screenshot(path=f'docs/reports/design-draft/card-material-{width}.png')
             print('PASS standalone cards', width, route, flush=True)
         assert not errors, errors
         page.close()

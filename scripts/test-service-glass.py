@@ -18,7 +18,7 @@ with sync_playwright() as p:
   button.click();assert button.get_attribute('aria-expanded')=='true'
   button.click();assert button.get_attribute('aria-expanded')=='false'
   assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-  s.scroll_into_view_if_needed();q.screenshot(path=f'reports/glass-refinement/services-{w}.png')
+  s.scroll_into_view_if_needed();q.screenshot(path=f'docs/reports/glass-refinement/services-{w}.png')
   q.emulate_media(reduced_motion='no-preference');q.mouse.move(w//3,500);q.wait_for_timeout(250)
   assert s.evaluate('e=>!!e.style.getPropertyValue("--ambient-x")')
   print('PASS',w,'card surfaces, action contrast, disclosure, bounds and pointer response',flush=True)

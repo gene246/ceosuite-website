@@ -1,13 +1,16 @@
 # Project documentation
 
+- First-time setup and Render deploy walkthrough: [start-here.txt](start-here.txt).
 - Current build, preview and setup: [root README](../README.md).
-- Regional routing and content ownership: [localization](localization.md) and [routing decisions](localization-routing-plan.md).
+- Generated reports and design wireframes: [reports/](reports/), [wireframes/](wireframes/).
+- Superseded design and implementation plans: [archive/](archive/).
+- Regional routing and content ownership: [localization](localization.md) and [routing decisions](archive/localization-routing-plan.md).
 - Assets and optimization: [asset optimization](asset-optimization.md).
 - Security findings, corrections and evidence: [VA scans](scans/Compiled-VA-and-Developer-Practices-Report-2026-11-21.md).
 - Current remediation work: [execution plan](va-remediation-execplan.md) and [disposition](va-remediation-results.md).
-- Third-party provenance and security backports: [dependency inventory](../THIRD_PARTY.md).
+- Third-party provenance and security backports: [dependency inventory](third-party.md).
 
-The other design and implementation plans retain historical decisions; their existence does not mean unfinished work. Update the owning topic when behavior changes instead of creating parallel descriptions. The repository maintainer owns build/runtime updates; brand content and legal policy require the relevant business owner.
+The plans in `archive/` retain historical decisions; their existence does not mean unfinished work. Update the owning topic when behavior changes instead of creating parallel descriptions. The repository maintainer owns build/runtime updates; brand content and legal policy require the relevant business owner.
 
 ## Content and route policy
 

@@ -1,7 +1,7 @@
 """Collect official bilingual text pairs and route metadata without changing page layouts.
 
 Only structurally corresponding text nodes are paired. Ambiguous translations are
-omitted. Source snapshots stay in ignored reports/localization; catalogs are editable.
+omitted. Source snapshots stay in ignored docs/reports/localization; catalogs are editable.
 """
 import concurrent.futures
 import hashlib
@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = ROOT / 'reports/localization/pages'
+CACHE = ROOT / 'docs/reports/localization/pages'
 CACHE.mkdir(parents=True, exist_ok=True)
 DATA = ROOT / 'shared/data/localization'
 DATA.mkdir(parents=True, exist_ok=True)
@@ -160,5 +160,5 @@ if __name__=='__main__':
         payload={'locale':locale,'brand':brand,'source':'https://www.ceosuite.com/','messages':messages,'pageMessages':page_messages[(brand,locale)],'pages':sources[(brand,locale)]}
         (DATA/f'{brand}-{locale}.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         print(brand,locale,len(messages),'unambiguous official text pairs')
-    (ROOT/'reports/localization/collection-errors.json').write_text(json.dumps(ERRORS,indent=2),encoding='utf8')
+    (ROOT/'docs/reports/localization/collection-errors.json').write_text(json.dumps(ERRORS,indent=2),encoding='utf8')
     print('Source gaps:',len(ERRORS))

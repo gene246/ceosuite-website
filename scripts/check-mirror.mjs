@@ -48,7 +48,7 @@ for (const [url, entry] of Object.entries(manifest)) {
 }
 const deduped = [...new Map(broken.map(e => [e.file + '\n' + e.reference, e])).values()];
 const result = { checkedAt: new Date().toISOString(), uniqueFiles: seen.size, missingFiles, brokenLocalReferences: deduped, remoteFirstPartyReferences: [...remote.values()] };
-const reports = path.join(ROOT, 'reports', 'recovery');
+const reports = path.join(ROOT, 'docs', 'reports', 'recovery');
 fs.mkdirSync(reports, { recursive: true });
 fs.writeFileSync(path.join(reports, 'integrity.json'), JSON.stringify(result, null, 2));
 console.log(JSON.stringify({ uniqueFiles: seen.size, missingFiles: missingFiles.length, brokenLocalReferences: deduped.length, remoteFirstPartyReferences: remote.size, examples: deduped.slice(0, 12) }, null, 2));

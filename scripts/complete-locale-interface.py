@@ -22,11 +22,11 @@ def links(doc):
     return output
 
 for brand in ['ceosuite','workwise']:
-    source=links(html.fromstring((ROOT/'reports/localization'/f"{brand}-{'en-hk' if brand=='workwise' else 'en-sg'}.html").read_text(encoding='utf8')))
+    source=links(html.fromstring((ROOT/'docs/reports/localization'/f"{brand}-{'en-hk' if brand=='workwise' else 'en-sg'}.html").read_text(encoding='utf8')))
     for locale in settings[brand]['locales']:
         file=DATA/f'{brand}-{locale}.json'
         if locale.startswith('en-') or not file.exists():continue
-        target=links(html.fromstring((ROOT/'reports/localization'/f'{brand}-{locale}.html').read_text(encoding='utf8')))
+        target=links(html.fromstring((ROOT/'docs/reports/localization'/f'{brand}-{locale}.html').read_text(encoding='utf8')))
         catalog=json.loads(file.read_text(encoding='utf8'))
         for route,values in source.items():
             if route not in target:continue

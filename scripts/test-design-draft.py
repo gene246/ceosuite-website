@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('TEST_BASE_URL', 'http://127.0.0.1:8080').rstrip('/')
-REPORT = ROOT / 'reports/design-draft'
+REPORT = ROOT / 'docs/reports/design-draft'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--navigation-only', action='store_true', help='Only rerun interactive journeys')
 parser.add_argument('--retry-failed', action='store_true', help='Recheck failing route/viewports from the last report')

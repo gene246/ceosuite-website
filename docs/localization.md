@@ -36,7 +36,7 @@ CSS, image presentation, intro animations, the Swiper 14.4.0 adapter, CSP, HTML 
 
 ## Refreshing content
 
-The scripts use the existing Python/lxml tooling and perform GET requests only. Raw snapshots and pre-sync template backups live under the ignored `reports/localization/official-YYYY-MM-DD/` directory. The default snapshot for this change is `2026-11-22`. Set `OFFICIAL_CONTENT_SNAPSHOT` to a new date before a deliberately fresh capture; an existing dated snapshot is reused for reproducibility.
+The scripts use the existing Python/lxml tooling and perform GET requests only. Raw snapshots and pre-sync template backups live under the ignored `docs/reports/localization/official-YYYY-MM-DD/` directory. The default snapshot for this change is `2026-11-22`. Set `OFFICIAL_CONTENT_SNAPSHOT` to a new date before a deliberately fresh capture; an existing dated snapshot is reused for reproducibility.
 
 1. Run `python scripts/capture-official-content.py` to capture base pages and actual advertised alternate URLs, including different native slugs.
 2. Run `python scripts/sync-official-regions.py` to refresh official language/contact settings.

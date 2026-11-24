@@ -10,7 +10,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--record-baseline', action='store_true')
 args = parser.parse_args()
 base = os.getenv('VA_BASE_URL', 'http://127.0.0.1:8080').rstrip('/')
-out = Path('reports/va-remediation/swiper-upgrade')
+out = Path('docs/reports/va-remediation/swiper-upgrade')
 out.mkdir(parents=True, exist_ok=True)
 routes = ['/en-sg/', '/en-sg/office-amp-services-coworking/',
           '/en-sg/location/athenee-tower/', '/en-sg/about-us/', '/en-sg/partner-page/',

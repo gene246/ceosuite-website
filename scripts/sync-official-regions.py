@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = os.getenv('OFFICIAL_CONTENT_SNAPSHOT', '2026-11-22')
 if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', SNAPSHOT):
     raise ValueError('OFFICIAL_CONTENT_SNAPSHOT must be YYYY-MM-DD')
-CACHE = ROOT / ('reports/localization/official-' + SNAPSHOT)
+CACHE = ROOT / ('docs/reports/localization/official-' + SNAPSHOT)
 FILE = ROOT / 'shared/data/localization/regions.json'
 
 

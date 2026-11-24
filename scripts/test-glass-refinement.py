@@ -12,10 +12,10 @@ BASE = 'http://127.0.0.1:5500'
 
 
 def verify_content():
-    baseline = ROOT / 'reports/glass-refinement/baseline.json'
+    baseline = ROOT / 'docs/reports/glass-refinement/baseline.json'
     if not baseline.exists():
         raise AssertionError('Missing pre-change content inventory')
-    approved_path = ROOT / 'reports/glass-refinement/approved-intro-revision.json'
+    approved_path = ROOT / 'docs/reports/glass-refinement/approved-intro-revision.json'
     approved = json.loads(approved_path.read_text()) if approved_path.exists() else {}
     for name, original in json.loads(baseline.read_text(encoding='utf-8')).items():
         if name == 'intro-function':
@@ -97,13 +97,13 @@ def run():
             if width>=1100:
                 assert cards.last.bounding_box()['x']+cards.last.bounding_box()['width']<=width+1
             stories(page,width)
-            page.locator('.glass-stories').screenshot(path=str(ROOT/f'reports/glass-refinement/home-stories-{width}.png'))
+            page.locator('.glass-stories').screenshot(path=str(ROOT/f'docs/reports/glass-refinement/home-stories-{width}.png'))
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if width in [1440,390]:
                 page.goto(BASE+'/ceosuite/about-us.html',wait_until='domcontentloaded')
                 page.locator('.glass-stories').wait_for()
                 stories(page,width)
-                page.locator('.glass-stories').screenshot(path=str(ROOT/f'reports/glass-refinement/about-stories-{width}.png'))
+                page.locator('.glass-stories').screenshot(path=str(ROOT/f'docs/reports/glass-refinement/about-stories-{width}.png'))
                 page.goto(BASE+'/ceosuite/office-services.html',wait_until='domcontentloaded')
                 gallery=page.locator('.office-expanding');gallery.wait_for()
                 assert gallery.locator('.squeeze-panel').count()==25
@@ -121,7 +121,7 @@ def run():
                 gallery.get_by_role('button',name='Next office',exact=True).focus()
                 page.keyboard.press('End');expect(gallery.locator('.squeeze-count')).to_have_text('25 / 25')
                 page.keyboard.press('Home');expect(gallery.locator('.squeeze-count')).to_have_text('01 / 25')
-                gallery.screenshot(path=str(ROOT/f'reports/glass-refinement/office-expanding-{width}.png'))
+                gallery.screenshot(path=str(ROOT/f'docs/reports/glass-refinement/office-expanding-{width}.png'))
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             assert not errors, errors
             print('PASS',width,'achievement position, readable/equal cards, balanced stories, expanding office links and bounds',flush=True)

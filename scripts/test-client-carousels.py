@@ -35,7 +35,7 @@ with sync_playwright() as p:
         assert ribbon.locator('.client-logo-track').evaluate('(e)=>getComputedStyle(e).animationPlayState')=='paused'
         if route=='index.html': expect(page.locator('.company-services')).to_have_count(0)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-        section.scroll_into_view_if_needed();page.screenshot(path=f'reports/glass-refinement/clients-{route}-{width}.png')
+        section.scroll_into_view_if_needed();page.screenshot(path=f'docs/reports/glass-refinement/clients-{route}-{width}.png')
         print('PASS',route,width,'hover, keyboard, swipe, logo assets and bounds',flush=True)
         page.close()
     browser.close()

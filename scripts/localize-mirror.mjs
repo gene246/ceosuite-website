@@ -15,7 +15,7 @@ for (let offset = 0; offset < entries.length; offset += 16) {
     let source = before;
     let original = false;
     try {
-      source = await fs.readFile(path.join(ROOT, 'reports/recovery/source', entry.file), 'utf8');
+      source = await fs.readFile(path.join(ROOT, 'docs/reports/recovery/source', entry.file), 'utf8');
       original = true;
     } catch (error) { if (error.code !== 'ENOENT') throw error; }
     const after = rewrite(source, entry, manifest, original, urlResolver);

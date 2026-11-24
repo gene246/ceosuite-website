@@ -23,7 +23,7 @@ A live **client** website, static HTML/CSS/JS, deployed to Render. No framework,
 - `npm run build`: produces `dist/`
 - `npm run env`: regenerates `shared/js/env.generated.js`
 - Browser checks (`python scripts/test-*.py`) need the dev server running; pick only the ones relevant to your change.
-- If validation says official content is stale after an HTML edit, follow `START-HERE.txt` / `docs/localization.md`. Never disable the check.
+- If validation says official content is stale after an HTML edit, follow `docs/start-here.txt` / `docs/localization.md`. Never disable the check.
 
 ## Environment variables
 | Variable | Purpose |

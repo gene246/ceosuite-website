@@ -8,7 +8,7 @@ The root opens CEO SUITE. Its About Us menu leads to Our Company → Our Brands.
 
 Compatible routes fetch their main content and keep the current document. The starting page's initialized controls are retained for browser Back. The two cross-brand links keep the top-level document open. Each destination theme runs in a same-origin iframe so its menus, sliders and forms initialize normally. The address bar follows the visible page, and refreshing or sharing the URL opens its standalone HTML. Static hosting must allow same-origin framing for this enhancement. Ordinary links provide the fallback.
 
-Validate the original menu path, brand switching and history with `scripts/test-navigation.py`. Run `scripts/compare-design.py live` to check all 166 pages at 320, 390, 768, 1024 and 1440 pixels. The HTTP audit includes the root entry point and saves its results in `reports/rebuild/live-server-links.json`.
+Validate the original menu path, brand switching and history with `scripts/test-navigation.py`. Run `scripts/compare-design.py live` to check all 166 pages at 320, 390, 768, 1024 and 1440 pixels. The HTTP audit includes the root entry point and saves its results in `docs/reports/rebuild/live-server-links.json`.
 
 The interactive checks covered brand switching, mobile menus, office search and the Work Wise booking enquiry. Live-reload WebSocket connections were also verified in landscape and widescreen layouts. The local raw reference downloads and private configuration are excluded from the initial Git snapshot.
 
@@ -16,7 +16,7 @@ The interactive checks covered brand switching, mobile menus, office search and 
 
 The white-theme update keeps the two brand accents and local office photographs. The current CEO SUITE Home and regional layouts are maintained in their static HTML, `shared/css/ceo-flow.css` and `shared/js/regional.js`. The recovery generator is historical and must not overwrite these authored layouts. The shared CSS and interactions also serve the interior pages. Design references and motion decisions live in `.21st/DESIGN.md`. The navigation test exercises the gallery controls and the location section links in addition to the cross-brand journey.
 
-Use the two concept boards in `wireframes/` to restyle the English sites. Keep the source copy, regional inventory, legacy routes and local enquiry behaviour. Preserve subsequent authored changes when refreshing recovered templates.
+Use the two concept boards in `docs/wireframes/` to restyle the English sites. Keep the source copy, regional inventory, legacy routes and local enquiry behaviour. Preserve subsequent authored changes when refreshing recovered templates.
 
 - [x] Identify the 159 source-to-rebuild routes and render the reference at 390 and 1440 pixels.
 - [x] Adapt the home, directory, detail, solutions and enquiry layouts for each brand.
@@ -26,7 +26,7 @@ Use the two concept boards in `wireframes/` to restyle the English sites. Keep t
 
 All 159 paired routes rendered at 390 × 844 and 1440 × 900. The final rebuild had zero navigation errors, page-level horizontal overflow, uncaught browser errors or local HTTP errors in those runs. All 11,461 local anchor occurrences resolved, including fragment targets. The seven additional legacy and error templates opened at both widths. The comparison uses the recovered English staging pages as its baseline.
 
-The paired measurements are in `reports/rebuild/layout-comparison.json`. The per-page destination differences are in `reports/rebuild/link-comparison.json`. The interior contact sheets in the same directory cover the location lists, location details, solutions and enquiry pages for both brands. Desktop and mobile checks included the region finder, mobile menus, photo controls, solution selection, office section navigation and Work Wise booking handoff. Hosted map imagery and external destinations require network access. The checks did not send enquiries or make bookings.
+The paired measurements are in `docs/reports/rebuild/layout-comparison.json`. The per-page destination differences are in `docs/reports/rebuild/link-comparison.json`. The interior contact sheets in the same directory cover the location lists, location details, solutions and enquiry pages for both brands. Desktop and mobile checks included the region finder, mobile menus, photo controls, solution selection, office section navigation and Work Wise booking handoff. Hosted map imagery and external destinations require network access. The checks did not send enquiries or make bookings.
 
 ## Purpose and existing system
 The existing plain HTML rebuild has working enquiry templates and simplified page layouts. The Singapore and Hong Kong captures contain the original responsive templates, theme styles, motion, media and localized content. The normal brand URLs and static build must expose the restored layouts.

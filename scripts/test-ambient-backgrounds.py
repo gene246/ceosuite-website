@@ -21,7 +21,7 @@ with sync_playwright() as p:
    section=sections.first;section.scroll_into_view_if_needed();q.wait_for_timeout(200)
    assert q.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    if route in ['ceosuite/about-us.html','workwise/']:
-    q.screenshot(path='reports/glass-refinement/ambient-'+route.replace('/','-')+str(width)+'.png')
+    q.screenshot(path='docs/reports/glass-refinement/ambient-'+route.replace('/','-')+str(width)+'.png')
    q.emulate_media(reduced_motion='no-preference');q.wait_for_timeout(100)
    layer=section.locator(':scope > .architectural-backdrop i').first
    before=layer.evaluate('e=>getComputedStyle(e).transform');q.wait_for_timeout(500)

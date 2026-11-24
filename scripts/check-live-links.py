@@ -76,7 +76,7 @@ def main():
     with ThreadPoolExecutor(max_workers=8) as pool:
         failures = sorted(filter(None,pool.map(head,urls)))
     report = dict(server=BASE,pages=len(pages),references=total,uniqueLocalPaths=len(urls),missingFragments=broken,httpFailures=failures)
-    output = ROOT/"reports/rebuild/live-server-links.json"
+    output = ROOT/"docs/reports/rebuild/live-server-links.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print(f"{total} local references; {len(urls)} HTTP paths; {len(broken)} broken fragments; {len(failures)} HTTP failures")

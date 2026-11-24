@@ -26,9 +26,9 @@ with sync_playwright() as p:
   photo=q.locator('img.scroll-photograph').first
   photo.evaluate('e=>window.scrollBy(0,e.getBoundingClientRect().top-innerHeight*.83)');q.wait_for_timeout(400)
   assert float(photo.evaluate('e=>e.style.getPropertyValue("--photo-inset-x")').rstrip('%'))==0
-  q.screenshot(path=f'reports/glass-refinement/wavy-meetings-{w}.png')
+  q.screenshot(path=f'docs/reports/glass-refinement/wavy-meetings-{w}.png')
   q.close()
  b.close()
-for f,h in json.loads(Path('reports/glass-refinement/wavy-protected.json').read_text()).items():
+for f,h in json.loads(Path('docs/reports/glass-refinement/wavy-protected.json').read_text()).items():
  assert hashlib.sha256(Path(f).read_bytes()).hexdigest()==h,f
 print('PASS protected globe, loader and base styles unchanged')
