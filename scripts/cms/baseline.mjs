@@ -39,6 +39,8 @@ for (const [brand, names] of Object.entries(symbols)) {
       description:[record.description].flat().filter(Boolean).join('\n\n'),
       info:(record.buildingInfo || record.access || []).join('\n'),
       phone:record.phone || '', email:record.email || '', hours:record.hours || '',
+      amenities:(record.highlights || record.perks || []).map(item=>item.label || '').filter(Boolean).join('\n'),
+      services:(record.prices || record.solutions || []).map(item=>[item.service || item.title || '',item.price || item.text || ''].join(' | ')).join('\n'),
     };
     return [id,{office, record, pin}];
   }));

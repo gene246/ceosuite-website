@@ -151,7 +151,7 @@ async function pages() {
   const binding=key=>key.slice(0,key.lastIndexOf('-'));
   const missing=state.locales.filter(lang=>lang!==locale&&Object.keys(changes).some(key=>
     !Object.keys(locales[lang]||{}).some(existing=>binding(existing)===binding(key))));
-  make('p',missing.length?'Edited fields without matching translations: '+missing.join(', ')+'. Existing site copy is used for other editions.':'Existing official copy is prefilled for each language.',panel);
+  make('p',missing.length?'Other language editions still use their own existing site content: '+missing.join(', ')+'. Enter changes in each edition manually.':'Each language edition has its own editable site content. No content is generated from another language.',panel);
   const fields=await api(endpoint('/fields')+'?'+new URLSearchParams({page:selected,locale}));
   const form=beginForm();
   const groups=new Map();
@@ -213,17 +213,32 @@ async function offices() {
     markets[lang.split('-').at(-1)]&&!markets[lang.split('-').at(-1)].archived);
   const translations=structuredClone(current.translations||{});
   const translated=make('details',null,form);
-  make('summary','Showcase translations',translated);
+  make('summary','Content for each language',translated);
   const translationStatus=make('p',null,translated);
-  const language=field(translated,'translationLocale','Language edition',languages[0],{choices:languages});
+  const language=field(translated,'translationLocale','Language edition',locale&&languages.includes(locale)?locale:languages[0],{choices:languages});
   const words=make('div',null,translated);
-  const translatedFields=officeFields.filter(([key])=>['headline','description','info'].includes(key));
-  function renderTranslations() {
-    const incomplete=languages.filter(lang=>!translations[lang]?.description);
-    translationStatus.textContent=incomplete.length?'Base description is used for editions without a translation: '+incomplete.join(', ')+'.':'All listed editions have a description.';
+  const localizedKeys=['name','city','address','headline','description','info','hours','amenities','services'];
+  const editionNames={name:'Office title in this edition',city:'Locality in this edition',
+    address:'Postal location in this edition',headline:'Showcase heading in this edition',
+    description:'Showcase body in this edition',info:'Building details in this edition',
+    hours:'Opening times in this edition'};
+  const translatedFields=[...officeFields.filter(([key])=>localizedKeys.includes(key)),
+    ['amenities','Facilities in this edition, one per line'],['services',brandSelect.value==='ceosuite'?
+      'Offerings in this edition, one per line (title | approved price)':
+      'Offerings in this edition, one per line (title | details)']];
+  function renderLanguageContent() {
+    locale=language.value;
+    const required=brandSelect.value==='ceosuite'?['name','city','address','headline','description']:['name','city','address','description'];
+    for(const key of ['info','hours','amenities','services']) if(form.elements[key]?.value.trim()) required.push(key);
+    const incomplete=languages.filter(lang=>required.some(key=>!translations[lang]?.[key]?.trim()));
+    translationStatus.textContent=isNew?(incomplete.length?'Enter content manually for these language editions before publishing: '+incomplete.join(', ')+'.':
+      'All language editions have the required showcase content.'):
+      'Existing site content remains in place until you enter content for this language. Each edition is edited separately.';
     words.replaceChildren();
     for(const [key,name] of translatedFields) {
-      const input=field(words,'translation-'+key,name,translations[language.value]?.[key],{type:key==='headline'?'text':'textarea'});
+      const base=state.offices[selected]?.[key]||'';
+      const input=field(words,'language-'+key,editionNames[key]||name,translations[language.value]?.[key]??base,
+        {type:['description','info','amenities','services'].includes(key)?'textarea':'text',required:isNew&&required.includes(key)});
       input.oninput=()=>{
         const copy=translations[language.value]||={};
         if(input.value.trim()) copy[key]=input.value.trim();
@@ -233,8 +248,8 @@ async function offices() {
     }
   }
   language.oninput=event=>event.stopPropagation();
-  language.onchange=renderTranslations;
-  renderTranslations();
+  language.onchange=renderLanguageContent;
+  renderLanguageContent();
   let photo=current.photo;
   const original=current.originalPhoto?endpoint('/office-photo/'+selected):null;
   const preview=photoPanel(form,original,photo,async key=>{photo=key;markDirty(true);show('Photo uploaded. Save the draft to attach it.');});
@@ -371,7 +386,7 @@ async function refreshHistory() {
 }
 async function loadBrand() {
   state=await api(endpoint('/editor'));
-  state.baselineLocales=state.locales;
+  state.baselineLocales=state.supportedLocales;
   updateLocales();
   const nav=get('categories');
   nav.replaceChildren();

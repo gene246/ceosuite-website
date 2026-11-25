@@ -75,6 +75,10 @@ export function validateBrand(brand,data,{draft=false}={}) {
   requireThat(Object.values(markets).some(market=>!market.archived),'Keep at least one active CEO SUITE market.');
   const activeNames=Object.values(markets).filter(market=>!market.archived).map(market=>market.name.toLowerCase());
   requireThat(new Set(activeNames).size===activeNames.length,'Market names must be unique.');
+  const officeLocales=brand==='workwise'?regionalSettings.workwise.regions[0].locales:
+    Object.entries(markets).flatMap(([code,market])=>market.languages.map(lang=>lang+'-'+code));
+  const activeOfficeLocales=brand==='workwise'?officeLocales:
+    Object.entries(markets).filter(([,market])=>!market.archived).flatMap(([code,market])=>market.languages.map(lang=>lang+'-'+code));
   const baseline=repoOffices[brand];
   const routeIds=new Set(Object.keys(routeCatalog[brand]).filter(file=>file.startsWith('location/')));
   const reservedSlugs=new Set(Object.keys(regionalSettings[brand].locales).flatMap(locale=>
@@ -99,9 +103,13 @@ export function validateBrand(brand,data,{draft=false}={}) {
     if (row.translations!==undefined) {
       requireThat(object(row.translations),'Enter office text for a supported language.');
       for (const [locale,copy] of Object.entries(row.translations)) {
-        requireThat(brand==='workwise'?regionalSettings.workwise.regions[0].locales.includes(locale):validLocale(locale),'Unknown office language.');
-        plain(copy,brand==='ceosuite'?['headline','description','info']:['description','info']);
-        for(const [key,value] of Object.entries(copy)) requireThat(validText(value,key==='headline'?700:16000),'Invalid translated office '+key+'.');
+        requireThat(officeLocales.includes(locale),'Unknown office language.');
+        plain(copy,['name','city','address','headline','description','info','hours','amenities','services']);
+        for(const [key,value] of Object.entries(copy)) requireThat(validText(value,['description','info','amenities','services'].includes(key)?16000:700),'Invalid office '+locale+' '+key+'.');
+        if(copy.services) requireThat(copy.services.split('\n').filter(line=>line.trim()).every(line=>{
+          const parts=line.split('|').map(part=>part.trim());
+          return parts.length===2 && parts.every(Boolean);
+        }),'Write each '+locale+' service as a name and its approved details separated by |.');
       }
     }
     if (row.archived!==undefined) requireThat(typeof row.archived==='boolean','Archive must be a checkbox.');
@@ -121,6 +129,10 @@ export function validateBrand(brand,data,{draft=false}={}) {
       if (!own(baseline,id)) {
         requireThat((brand==='workwise'||nonempty(office.headline)) && office.photo && Number.isFinite(office.lat) && Number.isFinite(office.lon),
           'Add the showcase fields, photo and verified map pin for '+id+'.');
+        const required=brand==='ceosuite'?['name','city','address','headline','description']:['name','city','address','description'];
+        for(const key of ['info','hours','amenities','services']) if(nonempty(office[key])) required.push(key);
+        for(const locale of activeOfficeLocales) requireThat(required.every(key=>nonempty(office.translations?.[locale]?.[key])),
+          'Enter the '+locale+' showcase content for '+id+' before publishing.');
       }
       if (!own(baseline,id) || ['lat','lon','address','city','market'].some(key=>own(row,key))) {
         requireThat(Number.isFinite(office.lat) && Number.isFinite(office.lon),'Verify the map pin for '+id+'.');

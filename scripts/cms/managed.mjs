@@ -58,11 +58,20 @@ function actualOffices(brand, changes, markets) {
     if (patch) {
       for (const key of ['name','city','address','phone','email','hours']) record[key]=office[key]||'';
       const lines=(value,split)=>String(value||'').split(split).map(text=>text.trim()).filter(Boolean);
-      const translations=Object.fromEntries(Object.entries(office.translations||{}).map(([locale,copy])=>[locale,{
-        ...copy,
-        ...(copy.description!==undefined&&brand==='ceosuite'?{description:lines(copy.description,/\n\s*\n/)}:{}),
-        ...(copy.info!==undefined?{buildingInfo:lines(copy.info,/\n/),access:lines(copy.info,/\n/)}:{}),
-      }]));
+      const translations=Object.fromEntries(Object.entries(office.translations||{}).map(([locale,copy])=>{
+        const amenities=copy.amenities===undefined?null:lines(copy.amenities,/\n/).map(label=>({label}));
+        const services=copy.services===undefined?null:lines(copy.services,/\n/).map(line=>line.split('|').map(value=>value.trim()));
+        return [locale,{
+          ...copy,
+          ...(copy.address!==undefined?{detailAddress:copy.address,locationLine:copy.address}:{}),
+          ...(copy.city!==undefined?{badge:copy.city.toUpperCase()}:{}),
+          ...(copy.description!==undefined&&brand==='ceosuite'?{description:lines(copy.description,/\n\s*\n/)}:{}),
+          ...(copy.info!==undefined?{buildingInfo:lines(copy.info,/\n/),access:lines(copy.info,/\n/)}:{}),
+          ...(amenities?{highlights:amenities,perks:amenities}:{}),
+          ...(services?{prices:services.map(([service,price])=>({service,price})),
+            solutions:services.map(([title,text],index)=>({...record.solutions?.[index],title,text}))}:{}),
+        }];
+      }));
       const amenities=lines(office.amenities,/\n/).map(label=>({label}));
       const services=lines(office.services,/\n/).map(line=>line.split('|').map(value=>value.trim()));
       Object.assign(record,{slug:id,country,brand,headline:office.headline||office.name,badge:office.city.toUpperCase(),
@@ -138,7 +147,9 @@ function globeFor(brand,offices,media,world) {
   for (const row of Object.values(offices)) {
     const {office,original,country,photo,file,patch}=row;
     if ((!patch && !world[office.market]?.customName) || office.archived) continue;
-    const pin={...original?.pin,name:office.name,address:office.address,country,href:'/'+brand+'/'+file,lat:office.lat,lon:office.lon};
+    const pin={...original?.pin,name:office.name,address:office.address,country,href:'/'+brand+'/'+file,lat:office.lat,lon:office.lon,
+      translations:Object.fromEntries(Object.entries(office.translations||{}).map(([locale,copy])=>[locale,
+        {name:copy.name,address:copy.address,city:copy.city}]))};
     if (photo) Object.assign(pin,{image:photo,exteriorPhotos:[photo]});
     let city=groups.find(group=>group.name===office.city && (!group.country||group.country===country));
     if (!city) {city={name:office.city,country,lat:office.lat,lon:office.lon,offices:[]};groups.push(city);}
@@ -157,8 +168,9 @@ function globeFor(brand,offices,media,world) {
 }
 
 function officeTemplate(source,brand,row,locale) {
-  const label=escapeHtml(row.office.name)+' | '+(brand==='ceosuite'?'CEO SUITE':'Work Wise');
-  const description=row.office.translations?.[locale]?.headline||row.office.headline||row.office.name;
+  const edition=row.office.translations?.[locale]||{};
+  const label=escapeHtml(edition.name||row.office.name)+' | '+(brand==='ceosuite'?'CEO SUITE':'Work Wise');
+  const description=edition.headline||edition.description||row.office.headline||row.office.name;
   return source.replace('<html ','<html data-cms-office="'+row.id+'" data-cms-edition="'+locale+'" ')
     .replace(/<title>[\s\S]*?<\/title>/i,()=>'<title>'+label+'</title>')
     .replace('</head>','<meta name="description" content="'+escapeHtml(description)+'"></head>');
@@ -218,6 +230,7 @@ export function prepareSnapshot(snapshot) {
       oldDetailAddress:original?.record.detailAddress,oldLocationLine:original?.record.locationLine,
       oldPhone:original?.office.phone,oldEmail:original?.office.email,oldMap:original?.record.map,
       oldHeadline:original?.office.headline,oldDescription:original?.office.description,oldInfo:original?.office.info,
+      oldAmenities:original?.office.amenities,oldServices:original?.office.services,
       name:office.name,address:office.address,city:office.city,market:office.market,country,
       changed:Object.keys(offices[brand][id].patch),
       archived:!!office.archived,redirect:office.redirect,photo:photo||null,phone:office.phone,email:office.email,hours:office.hours,

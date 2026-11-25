@@ -90,7 +90,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
    const all=document.createElement('li');all.dataset.value='all';all.textContent='All Locations';options.append(all);
    for(const group of countryGroups()){
     const label=document.createElement('li');label.className='office-country-label';label.textContent=group.country;label.setAttribute('role','presentation');options.append(label);
-    for(const state of group.states){const li=document.createElement('li');li.dataset.value=state.name;li.className='office-state-option';li.textContent=state.name;options.append(li);}
+    for(const state of group.states){const li=document.createElement('li');li.dataset.value=state.name;li.className='office-state-option';li.textContent=state.displayName||state.name;options.append(li);}
    }
   }
   picker.querySelector('.selected-text').textContent='All Locations';

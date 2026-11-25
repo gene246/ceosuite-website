@@ -80,7 +80,7 @@
           const states=document.createElement('ul');
           for(const state of group.states) {
             const li=document.createElement('li'),link=document.createElement('a');
-            link.href=site==='workwise'?local('locations.html'):stateUrl(state.name);link.textContent=state.name;
+            link.href=site==='workwise'?local('locations.html'):stateUrl(state.name);link.textContent=state.displayName||state.name;
             if(location.pathname===new URL(link.href).pathname)link.setAttribute('aria-current','page');
             li.append(link);states.append(li);
           }
