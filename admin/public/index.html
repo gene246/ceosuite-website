@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Website content editor</title>
+  <link rel="stylesheet" href="/admin/editor.css">
+  <script type="module" src="/admin/editor.js"></script>
+</head>
+<body>
+  <header><h1>Website content editor</h1><button id="logout" type="button" class="quiet" hidden>Sign out</button></header>
+  <main>
+    <p id="message" role="status" aria-live="polite" hidden></p>
+    <form id="login" hidden>
+      <h2>Staff sign in</h2>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Sign in</button>
+    </form>
+    <section id="editor" hidden>
+      <div class="toolbar">
+        <label>Brand <select id="brand"></select></label>
+        <div class="publication">
+          <strong id="deployment" aria-live="polite"></strong>
+          <button id="retry" type="button" class="quiet" hidden>Retry deploy</button>
+        </div>
+      </div>
+      <nav id="categories" aria-label="Content categories"></nav>
+      <section id="content" aria-label="Content fields"></section>
+      <section class="workflow">
+        <h2>Publish</h2>
+        <div class="actions">
+          <button id="preview" type="button" class="quiet">Generate draft preview</button>
+          <a id="preview-link" target="_blank" rel="noopener" hidden>Open draft preview</a>
+          <button id="publish" type="button">Publish saved draft</button>
+        </div>
+        <details><summary>Revision history</summary><div id="history"></div></details>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

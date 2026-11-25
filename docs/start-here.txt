@@ -114,6 +114,7 @@ Shared styling, scripts and language settings live in shared/.
 Official language content lives in shared/data/official-content/.
 Country settings live in shared/data/localization/regions.json.
 See docs/localization.md before changing the content pipeline.
+For staff editing, local MySQL or CMS-managed preview builds, see docs/cms.md.
 
 Do NOT edit generated country/language folders or dist/.
 They are gitignored on purpose. Render rebuilds them from the real source.

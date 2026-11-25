@@ -24,7 +24,7 @@ async function start(){
   const regionNames=new Intl.DisplayNames([selectedLanguage],{type:'region'});
   const countryName=r=>r.code==='hk'&&selectedLanguage.startsWith('zh')
     ?(selectedLanguage==='zh-Hant'?'中國 · 香港':'中国 · 香港')
-    :regionNames.of(r.code.toUpperCase());
+    :r.customName||regionNames.of(r.code.toUpperCase());
   const navigationLabels={
     en:['Choose Your Country','Choose Your Language','Email'],
     'zh-Hans':['选择国家','选择语言','电子邮件'],
@@ -42,7 +42,8 @@ async function start(){
     if(site===brand)return locale;
     if(site==='workwise')return selectedLanguage==='zh-Hans'?'zh-hans':selectedLanguage==='zh-Hant'?'zh-hk':'en-hk';
     if(settings.ceosuite.locales[locale])return locale;
-    return selectedLanguage==='zh-Hans'?'zh-hans-hk':selectedLanguage==='zh-Hant'?'zh-hant-hk':'en-hk';
+    const fallback=selectedLanguage==='zh-Hans'?'zh-hans-hk':selectedLanguage==='zh-Hant'?'zh-hant-hk':'en-hk';
+    return settings.ceosuite.locales[fallback]?fallback:settings.ceosuite.defaultLocale;
   };
   root.dataset.locale=locale;root.lang=locale;
   const contactCountry=settings.ceosuite.regions.find(r=>r.code===current.region)?.name||'Hong Kong';
@@ -70,6 +71,7 @@ async function start(){
   const publicUrl=(site,file,selected,search='',hash='')=>{
     const original=routes[site]?.[file];
     const row=original?.contentAlias?routes[site][original.contentAlias]:original;if(!row)return null;
+    if(row.locales&&!row.locales.includes(selected))selected=settings[site].defaultLocale;
     const effective=settings[site].locales[selected]?.contentLocale||selected;
     const slug=row.localeSlugs?.[effective]??row.slug;
     const url=new URL(prefix(site,selected)+(slug?slug+'/':''),location.origin);

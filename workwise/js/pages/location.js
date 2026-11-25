@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var E = WW.esc, slug = WW.qs('slug');
+  var E = WW.esc, slug = document.documentElement.dataset.cmsOffice || WW.qs('slug');
   var L = (window.WW_LOCATIONS || []).filter(function (l) { return l.slug === slug; })[0];
   var main = document.getElementById('main');
 
@@ -16,6 +16,7 @@
     main.innerHTML = '<section class="section"><div class="container"><h1>Location not found</h1><p style="margin:14px 0 24px" class="muted">We could not find that location.</p><a class="btn btn--navy" href="locations.html">See all locations</a></div></section>';
     return;
   }
+  if(L.translations) L={...L,...L.translations[document.documentElement.dataset.cmsEdition||document.documentElement.lang]};
 
   var html = '';
   /* Hero */
@@ -30,7 +31,7 @@
 
   /* Perks */
   html += '<section class="section section--soft"><div class="container"><div class="section__head section__head--center"><h2>Perks that Matter</h2></div><div class="perks-grid">' +
-    L.perks.map(function (p) { return '<div class="perk-item"><img src="' + E(p.icon) + '" alt="">' + E(p.label) + '</div>'; }).join('') + '</div></div></section>';
+    L.perks.map(function (p) { return '<div class="perk-item">' + (p.icon ? '<img src="' + E(p.icon) + '" alt="">' : '') + E(p.label) + '</div>'; }).join('') + '</div></div></section>';
 
   /* Office solutions */
   html += '<section class="section"><div class="container"><div class="section__head section__head--center"><h2>Office Solutions</h2></div><div class="solutions">' +
@@ -42,7 +43,9 @@
   /* Location details */
   html += '<section class="section section--soft"><div class="container"><div class="section__head"><h2>Location</h2></div>' +
     '<div class="info-bar"><span><img src="img/theme/location/location-white.svg" alt="">' + E(L.locationLine) + '</span><span><img src="img/theme/location/time-white.svg" alt="">' + E(L.hours) + '</span></div>' +
-    '<h3 style="margin:28px 0 12px">Accessibility</h3><ul class="check-list">' + L.access.map(function (a) { return '<li>' + E(a) + '</li>'; }).join('') + '</ul></div></section>';
+    '<h3 style="margin:28px 0 12px">Accessibility</h3><ul class="check-list">' + L.access.map(function (a) { return '<li>' + E(a) + '</li>'; }).join('') + '</ul>' +
+    (L.map ? '<iframe src="' + E(L.map) + '" width="600" height="375" style="border:0;width:100%;border-radius:12px" loading="lazy" title="Map of ' + E(L.name) + '"></iframe>' : '') +
+    '</div></section>';
 
   /* CTA */
   html += '<section class="section"><div class="container"><div class="cta-band"><h2>Let’s get you set up</h2><p>Come see what Work Wise feels like.</p>' +

@@ -175,22 +175,24 @@
 
   /* ---------- 2. URL building -------------------------------------------- */
 
-  function whatsappUrl(text) {
-    return 'https://wa.me/' + ENV.whatsapp + '?text=' + encodeURIComponent(text);
+  function whatsappUrl(text, recipient) {
+    return 'https://wa.me/' + recipient + '?text=' + encodeURIComponent(text);
   }
-  function mailtoUrl(subject, body) {
+  function mailtoUrl(subject, body, recipient) {
     // mailto: wants CRLF line breaks inside the body.
-    return 'mailto:' + ENV.email + '?subject=' + encodeURIComponent(subject) +
+    return 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
   }
 
   /** Is this channel configured in .env? */
-  function isConfigured(channel) { return channel === 'whatsapp' ? !!ENV.whatsapp : !!ENV.email; }
+  function recipientFor(channel, vars) { return window.CMSContactFor?.(vars)?.[channel] || ENV[channel]; }
+  function isConfigured(channel, vars) { return !!recipientFor(channel, vars); }
 
   /** Build the final URL for a channel + template + values. */
   function urlFor(channel, templateKey, vars) {
     var msg = buildMessage(templateKey, vars || {}, channel);
-    return channel === 'whatsapp' ? whatsappUrl(msg.body) : mailtoUrl(msg.subject, msg.body);
+    var recipient = recipientFor(channel, vars);
+    return channel === 'whatsapp' ? whatsappUrl(msg.body, recipient) : mailtoUrl(msg.subject, msg.body, recipient);
   }
 
   /* ---------- 3. Toast (tiny feedback bubble) ---------------------------- */
@@ -220,7 +222,7 @@
 
   /** Load the template and open a draft; never send a message automatically. */
   async function send(channel, templateKey, vars) {
-    if (!isConfigured(channel)) { notConfigured(channel); return false; }
+    if (!isConfigured(channel, vars)) { notConfigured(channel); return false; }
     const key = Object.hasOwn(TEMPLATE_FILES, templateKey) ? templateKey : 'general';
     let draftWindow = null;
     const needsLoad = !TEMPLATES[key]?.[channel];

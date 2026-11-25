@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {emptySnapshot,exteriorSlot,keysOf} from './cms/snapshot.mjs';
+import {fieldsIn,pageSource,repoOffices} from './cms/baseline.mjs';
+import {prepareSnapshot} from './cms/managed.mjs';
+import {renderLocalePage,routeSlug} from './locale-routes.mjs';
+import {buildSitemap} from './seo.mjs';
+
+const photo='ceosuite/3aebcc27-2af1-44eb-a11b-16c8d0c39a5e.png';
+const office={name:'Test Office',market:'nz',city:'Auckland',address:'1 Test Street, Auckland',
+  headline:'Office showcase',description:'A test fixture.',lat:-36.85,lon:174.76,photo};
+const market={name:'New Zealand',order:10,currency:'NZD',languages:['en'],defaultLanguage:'en'};
+
+test('an empty snapshot leaves all site route and locale renderers in default mode',()=>{
+  assert.deepEqual(prepareSnapshot(emptySnapshot()),{});
+});
+
+test('managed locale copy is escaped, identified and stays local to its requested edition',()=>{
+  const snapshot=emptySnapshot();
+  const page='index.html', brand='ceosuite', locale='zh-sg';
+  const fields=Object.entries(fieldsIn(pageSource(brand,page,locale)));
+  const field=fields.find(([,row])=>row.label==='Heading')[0];
+  snapshot.brands[brand].pages[page]={[locale]:{[field]:'新办公室 <Suite> & more'}};
+  const context=prepareSnapshot(snapshot);
+  assert.match(renderLocalePage({brand,locale,internal:page},context),/data-cms-copy="">[^<]*新办公室 &lt;Suite&gt; &amp; more/);
+  assert.doesNotMatch(renderLocalePage({brand,locale:'en-sg',internal:page},context),/新办公室 &lt;Suite&gt;/);
+  assert.equal(renderLocalePage({brand:'workwise',locale:'en-hk',internal:page},context),
+    renderLocalePage({brand:'workwise',locale:'en-hk',internal:page}));
+});
+
+test('markets and offices share validated data, with stable routes and explicit archival',()=>{
+  const snapshot=emptySnapshot();
+  snapshot.brands.ceosuite.markets.nz=market;
+  snapshot.brands.ceosuite.offices['test-office']=office;
+  const context=prepareSnapshot(snapshot);
+  const route={brand:'ceosuite',locale:'en-nz',internal:'location/test-office.html'};
+  assert.equal(routeSlug(route.brand,route.internal,route.locale,context),'location/test-office');
+  const shown=renderLocalePage(route,context);
+  assert.match(shown,/data-cms-office="test-office"/);
+  assert.match(shown,/<link rel="canonical" href="\/en-nz\/location\/test-office\/">/);
+  assert.match(buildSitemap('https://preview.example',context),/\/en-nz\/location\/test-office\//);
+  assert.doesNotMatch(buildSitemap('https://preview.example',context),/\/workwise\/en-hk\/location\/test-office\//);
+  snapshot.brands.ceosuite.offices['test-office']={...office,name:'Renamed',address:'2 Test Street, Auckland'};
+  assert.equal(prepareSnapshot(snapshot).routes.ceosuite[route.internal].slug,'location/test-office');
+  snapshot.brands.ceosuite.markets.nz={...market,archived:true};
+  assert.throws(()=>prepareSnapshot(snapshot),/explicitly archive/);
+  snapshot.brands.ceosuite.offices['test-office'].archived=true;
+  const archived=prepareSnapshot(snapshot);
+  assert.equal(archived.routes.ceosuite[route.internal],undefined);
+  assert.equal(archived.settings.ceosuite.locales['en-nz'],undefined);
+  assert.deepEqual(keysOf(snapshot),[]);
+  snapshot.brands.ceosuite.offices['test-office'].archived=false;
+  snapshot.brands.ceosuite.markets.nz.archived=false;
+  assert.equal(prepareSnapshot(snapshot).routes.ceosuite[route.internal].slug,'location/test-office');
+});
+
+test('office, media and URL collisions are rejected at publication',()=>{
+  const snapshot=emptySnapshot();
+  snapshot.brands.workwise.offices['foreign-office']=office;
+  assert.throws(()=>prepareSnapshot(snapshot),/Hong Kong/);
+  snapshot.brands.workwise.offices={};
+  snapshot.brands.ceosuite.offices['kyobo-building-2']=office;
+  assert.throws(()=>prepareSnapshot(snapshot),/URL is already in use/);
+  snapshot.brands.ceosuite.offices={};
+  snapshot.brands.ceosuite.media[exteriorSlot]=photo;
+  assert.ok(keysOf(snapshot).includes(photo));
+  snapshot.brands.ceosuite.offices['centennial-tower']={archived:true};
+  const archived=prepareSnapshot(snapshot);
+  assert.equal(archived.routes.ceosuite['location/centennial-tower.html'],undefined);
+  assert.doesNotMatch(renderLocalePage({brand:'ceosuite',locale:'en-sg',internal:'locations.html'},archived),
+    /(?:href|data-product-permalink)="[^"]*\/location\/centennial-tower\.html"/);
+  assert.deepEqual(keysOf(snapshot),[]);
+  assert.ok(repoOffices.ceosuite['centennial-tower'].pin.exteriorPhotos.includes(repoOffices.ceosuite['centennial-tower'].pin.image));
+});
+
+test('a new Work Wise office has only Hong Kong editions while historical routes survive',()=>{
+  const snapshot=emptySnapshot();
+  const wisePhoto=photo.replace('ceosuite/','workwise/');
+  snapshot.brands.workwise.offices['new-hk-office']={...office,market:'hk',city:'Hong Kong',photo:wisePhoto,
+    translations:{'zh-hk':{description:'香港辦公室'}}};
+  const context=prepareSnapshot(snapshot);
+  assert.deepEqual(context.routes.workwise['location/new-hk-office.html'].locales,['en-hk','zh-hk','zh-hans']);
+  assert.match(buildSitemap('https://preview.example',context),/\/workwise\/zh-hk\/location\/new-hk-office\//);
+  assert.doesNotMatch(buildSitemap('https://preview.example',context),/\/workwise\/en-sg\/location\/new-hk-office\//);
+  assert.ok(context.settings.workwise.locales['en-sg']);
+});

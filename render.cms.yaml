@@ -1,0 +1,128 @@
+# Optional hosted test stack. Select this file only after approval.
+# The production Static Site remains in render.yaml.
+services:
+  - type: pserv
+    name: ceosuite-cms-mysql
+    runtime: docker
+    region: singapore
+    plan: starter
+    dockerfilePath: ./admin/Dockerfile.mysql
+    dockerContext: ./admin
+    buildFilter:
+      paths:
+        - admin/Dockerfile.mysql
+    disk:
+      name: cms-mysql
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MYSQL_DATABASE
+        value: ceosuite_cms
+      - key: MYSQL_ROOT_PASSWORD
+        sync: false
+  - type: web
+    name: ceosuite-cms
+    runtime: node
+    region: singapore
+    plan: standard
+    buildCommand: npm ci --prefix admin --omit=dev
+    startCommand: npm --prefix admin start
+    healthCheckPath: /healthz
+    buildFilter:
+      paths:
+        - admin/**
+        - scripts/**
+        - ceosuite/**
+        - workwise/**
+        - shared/**
+        - index.html
+        - package.json
+        - .env.example
+      ignoredPaths:
+        - admin/Dockerfile.mysql
+    envVars:
+      - key: NODE_VERSION
+        value: "22.23.5"
+      - key: NODE_ENV
+        value: production
+      - key: CMS_ORIGIN
+        sync: false
+      - key: CMS_SESSION_SECRET
+        generateValue: true
+      - key: CMS_BUILD_TOKEN
+        sync: false
+      - key: CMS_MYSQL_HOST
+        sync: false
+      - key: CMS_MYSQL_PORT
+        value: "3306"
+      - key: CMS_MYSQL_DATABASE
+        value: ceosuite_cms
+      - key: CMS_MYSQL_USER
+        value: ceosuite_app
+      - key: CMS_MYSQL_PASSWORD
+        sync: false
+      - key: CMS_MEDIA_DRIVER
+        value: r2
+      - key: CMS_R2_ENDPOINT
+        sync: false
+      - key: CMS_R2_BUCKET
+        sync: false
+      - key: CMS_R2_ACCESS_KEY_ID
+        sync: false
+      - key: CMS_R2_SECRET_ACCESS_KEY
+        sync: false
+  - type: web
+    name: ceosuite-content-preview
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: redirect
+        source: /ceosuite/
+        destination: /en-sg/
+      - type: redirect
+        source: /workwise/
+        destination: /workwise/en-hk/
+    buildFilter:
+      paths:
+        - ceosuite/**
+        - workwise/**
+        - shared/**
+        - scripts/**
+        - index.html
+        - package.json
+        - .env.example
+    envVars:
+      - key: NODE_VERSION
+        value: "22.23.5"
+      - key: CMS_MODE
+        value: managed
+      - key: CMS_BUILD_URL
+        sync: false
+      - key: CMS_BUILD_TOKEN
+        sync: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=()"
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000"
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://www.google.com https://maps.google.com https://my.matterport.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+      - path: /*
+        name: X-Robots-Tag
+        value: "noindex, nofollow"
+      - path: /cms-revision.json
+        name: Cache-Control
+        value: "no-store"

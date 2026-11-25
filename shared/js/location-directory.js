@@ -31,5 +31,7 @@ export function countryGroups(offices=directory) {
 
 export function stateUrl(name) {
   const page=(window.BRAND_PAGES||[]).find(p=>p.city===slug(name));
-  return new URL(page?.path||'locations.html?city='+encodeURIComponent(name),ceoRoot).href;
+  const managed=window.CMS_PUBLISHED?.officeChanges.length;
+  const query=managed?'ceo_loc='+encodeURIComponent(slug(name)):'city='+encodeURIComponent(name);
+  return new URL(page?.path||'locations.html?'+query,ceoRoot).href;
 }

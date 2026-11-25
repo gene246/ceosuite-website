@@ -46,6 +46,8 @@ The scripts use the existing Python/lxml tooling and perform GET requests only. 
 
 The renderer rejects stale template offsets after an HTML edit. Recompile that page before building; the preview reports the problem without stopping its server.
 
+In CMS-managed builds, reviewed text overrides are applied after the official patches. The build marks edited text so browser localization preserves it. The CMS leaves checked-in packs and their template checksums in place. Locale-specific edits fall back to approved repository copy where no override exists. See [Fixed-template CMS](cms.md).
+
 ## Why generated countries are ignored
 
 Country directories, `dist/`, raw captures and intermediate reports are generated outputs. Their ignore rules prevent duplicate HTML and captured material from entering source control. The canonical HTML, official content packs, route mappings, region settings and synchronization scripts are the durable source. Rebuilding reproduces the country/language pages from those files. No Git operations are needed to generate or review them.

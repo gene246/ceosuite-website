@@ -156,6 +156,10 @@ function mount() {
     const stateField=f.name==='cityChoice'||(f.name==='location'&&f.fill==='cities');
     if(stateField&&!wise)parent.classList.add('ef-state-groups');
     const groups=stateField?countryGroups().map(g=>({country:g.country,options:options.filter(o=>g.states.some(s=>s.name===o.value)).sort((a,b)=>a.label.localeCompare(b.label))})).filter(g=>g.options.length):[{options}];
+    if(stateField) {
+      const unmatched=options.filter(option=>!groups.some(group=>group.options.includes(option)));
+      if(window.CMS_PUBLISHED&&unmatched.length) groups.push({options:unmatched});
+    }
     const columns=stateField&&!wise?[node('div',parent,'','ef-state-column'),node('div',parent,'','ef-state-column')]:null;
     for(const [groupIndex,group] of groups.entries()) {
       const groupHost=columns?node('section',columns[groupIndex<4?0:1],'','ef-country-group'):parent;

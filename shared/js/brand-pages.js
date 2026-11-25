@@ -68,7 +68,13 @@
       menu.id = 'region-options-' + (item.closest('.mobile-menu') ? 'mobile' : 'desktop');
       button.setAttribute('aria-controls',menu.id);
       import('./location-directory.js').then(({countryGroups,stateUrl,directory})=>{
-        for(const group of countryGroups(site==='workwise'?directory.filter(o=>o.href.includes('/workwise/')):directory)) {
+        const groups=countryGroups(site==='workwise'?directory.filter(o=>o.href.includes('/workwise/')):directory);
+        for(const market of window.CMS_PUBLISHED?.markets||[]) {
+          if(market.flag.endsWith('/global.svg')&&!groups.some(group=>group.country===market.name)) {
+            groups.push({country:market.name,states:[],homepage:'/'+market.defaultLocale+'/'});
+          }
+        }
+        for(const group of groups) {
           const row=document.createElement('li');
           const label=document.createElement('span');label.className='location-country-label';label.textContent=group.country;
           const states=document.createElement('ul');
@@ -77,6 +83,10 @@
             link.href=site==='workwise'?local('locations.html'):stateUrl(state.name);link.textContent=state.name;
             if(location.pathname===new URL(link.href).pathname)link.setAttribute('aria-current','page');
             li.append(link);states.append(li);
+          }
+          if(group.homepage) {
+            const li=document.createElement('li'),link=document.createElement('a');
+            link.href=group.homepage;link.textContent=group.country;li.append(link);states.append(li);
           }
           row.append(label,states);menu.append(row);
         }

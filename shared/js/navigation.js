@@ -236,6 +236,8 @@ window.BrandPageTransition=function(direction=1){
     root.dataset.page = doc.documentElement.dataset.page;
     if (doc.documentElement.dataset.routePage) root.dataset.routePage = doc.documentElement.dataset.routePage;
     else delete root.dataset.routePage;
+    if (doc.documentElement.dataset.cmsLocale) root.dataset.cmsLocale = doc.documentElement.dataset.cmsLocale;
+    else delete root.dataset.cmsLocale;
     root.dataset.siteRoot = doc.documentElement.dataset.siteRoot;
     document.title = doc.title;
     const metadata = 'link[rel="canonical"],meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]';
@@ -312,6 +314,7 @@ window.BrandPageTransition=function(direction=1){
         window.Contact?.init();
       }
       rendered = url;
+      if (!restoring) window.CMSApplyContent?.();
       window.BrandPageTransition(direction);
       window.dispatchEvent(new CustomEvent('brand:visit',{detail:{restoring}}));
       if (listing) window.ceoSuiteAfterLocationListRendered?.();

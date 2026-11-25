@@ -16,30 +16,49 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeEnvFile } from './env.mjs';
+import { parseEnv, writeEnvFile } from './env.mjs';
 import { exportLocaleRoutes, regionalSettings } from './locale-routes.mjs';
 import { writeSeoFiles } from './seo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 
-// Public configuration is written only into the deployment output.
-fs.rmSync(DIST, { recursive: true, force: true });
-fs.mkdirSync(DIST, { recursive: true });
+async function buildSite(destination, published, readMedia) {
+  const managed = published && await import('./cms/managed.mjs');
+  const context = managed ? managed.prepareSnapshot(published) : {};
+  fs.mkdirSync(destination, { recursive: true });
+  if (managed) await managed.copyPublishedMedia(destination,published,readMedia);
 
-for (const entry of ['index.html', 'ceosuite', 'workwise', 'shared']) {
-  fs.cpSync(path.join(ROOT, entry), path.join(DIST, entry), {
-    recursive: true,
-    // Rebuild locale pages from their originals, never from previous previews.
-    filter: source => {
-      const relative=path.relative(ROOT,source).split(path.sep);
-      return !(relative[0]==='workwise' && relative.length===2 && regionalSettings.workwise.locales[relative[1]]);
-    },
-  });
+  for (const entry of ['index.html', 'ceosuite', 'workwise', 'shared']) {
+    fs.cpSync(path.join(ROOT, entry), path.join(destination, entry), {
+      recursive: true,
+      // Rebuild locale pages from their originals, never from previous previews.
+      filter: source => {
+        const relative=path.relative(ROOT,source).split(path.sep);
+        return !(relative[0]==='workwise' && relative.length===2 && regionalSettings.workwise.locales[relative[1]]);
+      },
+    });
+  }
+  writeEnvFile(path.join(destination,'shared/js/env.generated.js'));
+  console.log(`[build] generated ${await exportLocaleRoutes(destination,{...context,freshDestination:true})} official locale routes`);
+  if (managed) await managed.writeManaged(destination,published,context,readMedia,{mediaCopied:true});
+  const siteOrigin = writeSeoFiles(destination,context);
+  console.log(siteOrigin ? `[build] robots.txt + sitemap.xml for ${siteOrigin}` : '[build] SITE_URL not set: robots.txt only, no sitemap.xml');
 }
-writeEnvFile(path.join(DIST,'shared/js/env.generated.js'));
-console.log(`[build] generated ${await exportLocaleRoutes(DIST)} official locale routes`);
-const siteOrigin = writeSeoFiles(DIST);
-console.log(siteOrigin ? `[build] robots.txt + sitemap.xml for ${siteOrigin}` : '[build] SITE_URL not set: robots.txt only, no sitemap.xml');
-// Source previews are prepared explicitly with npm run routes:local.
-console.log(`[build] done → ${path.relative(ROOT, DIST)}/  (upload this folder)`);
+
+if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+  const file=path.join(ROOT,'.env');
+  const env={...(fs.existsSync(file)?parseEnv(fs.readFileSync(file,'utf8')):{}),...process.env};
+  const mode=env.CMS_MODE||'default';
+  if (!['default','managed'].includes(mode)) throw new Error('CMS_MODE must be default or managed.');
+  const input=mode==='managed'?await (await import('./cms/managed.mjs')).loadPublished(env):null;
+  const stage=fs.mkdtempSync(path.join(ROOT,'.cms-build-'));
+  try {
+    await buildSite(stage,input?.snapshot,input?.readMedia);
+    fs.rmSync(DIST,{recursive:true,force:true});
+    fs.renameSync(stage,DIST);
+    console.log('[build] done → dist/');
+  } finally {
+    fs.rmSync(stage,{recursive:true,force:true});
+  }
+}

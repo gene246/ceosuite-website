@@ -1,6 +1,6 @@
 /* Official copy inside the retained interactive components. No remote HTML or code. */
 const norm=value=>String(value||'').replace(/\s+/g,' ').trim();
-const skip='script,style,svg,textarea,noscript,[data-no-localize],[translate="no"],.price-reels';
+const skip='script,style,svg,textarea,noscript,[data-no-localize],[data-cms-copy],[translate="no"],.price-reels';
 let dispose;
 let revision=0;
 
@@ -52,6 +52,8 @@ export async function mountOfficialContent({brand,page,locale}){
     .then(response=>response.ok?response.json():{}).catch(()=>({}));
   const messages=new Map(Object.entries(variant.messages).map(([from,to])=>[norm(from),to]));
   const translated=new Set([...messages.values()].map(norm));
+  const requested=document.documentElement.dataset.cmsLocale||locale;
+  const edits=window.CMS_PUBLISHED?.interactiveCopy?.[page]?.[requested]||[];
   function apply(scope){
     if(scope.nodeType===3){
       if(!scope.parentElement?.closest(skip)){
@@ -74,9 +76,19 @@ export async function mountOfficialContent({brand,page,locale}){
       }
     }
     for(const rule of variant.rules){
+      if(edits.some(edit=>edit.target===rule.target&&edit.when===rule.when))continue;
       if(rule.when&&!document.querySelector(rule.when))continue;
       for(const element of document.querySelectorAll(rule.target)){
+        if(element.closest('[data-cms-copy]')||element.querySelector('[data-cms-copy]'))continue;
         if(rule.format==='price')replacePrice(element,rule.text);else replaceText(element,rule.text);
+      }
+    }
+    for(const edit of edits){
+      if(edit.when&&!document.querySelector(edit.when))continue;
+      for(const element of document.querySelectorAll(edit.target)){
+        if(element.closest('[data-cms-copy]')||element.querySelector('[data-cms-copy]'))continue;
+        replaceText(element,edit.text);
+        element.setAttribute('data-cms-copy','');
       }
     }
   }

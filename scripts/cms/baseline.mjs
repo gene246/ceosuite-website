@@ -1,0 +1,145 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {runInNewContext} from 'node:vm';
+import {createHash} from 'node:crypto';
+import {ROOT, regionalSettings, routeCatalog} from '../locale-routes.mjs';
+import {cities} from '../../shared/js/office-globe-data.js';
+import {officialContent,renderOfficialContent,selectOfficialVariant} from '../official-content.mjs';
+import {escapeHtml, exteriorSlot} from './snapshot.mjs';
+
+export const symbols = {
+  ceosuite:{offices:'CEO_LOCATIONS', site:'CEO_SITE'},
+  workwise:{offices:'WW_LOCATIONS', site:'WW_SITE'},
+};
+export const officeFiles = {
+  ceosuite:{'kyobo-building':'kyobo-building-2', 'vietcombank-tower':'lotte-center-copy'},
+  workwise:{'chinachem-tower':'work-wise-hong-kong-2'},
+};
+export const officeFile = (brand,id) => 'location/' + (officeFiles[brand][id] || id) + '.html';
+export const marketCodes = {Singapore:'sg','Hong Kong':'hk',Korea:'kr','South Korea':'kr',Malaysia:'my',Indonesia:'id',Philippines:'ph',Thailand:'th',Vietnam:'vn',China:'cn',Japan:'jp'};
+export const currencies = {sg:'SGD',hk:'HKD',kr:'KRW',my:'MYR',id:'IDR',ph:'PHP',th:'THB',vn:'VND',cn:'CNY',jp:'JPY'};
+export const repoCities = cities;
+export const repoOffices = {};
+export const repoSites = {};
+
+for (const [brand, names] of Object.entries(symbols)) {
+  const window = {};
+  for (const file of ['locations','site']) {
+    runInNewContext(fs.readFileSync(path.join(ROOT,brand,'data',file+'.js'),'utf8'), {window},
+      {timeout:1000,contextCodeGeneration:{strings:false,wasm:false}});
+  }
+  repoSites[brand] = window[names.site];
+  repoOffices[brand] = Object.fromEntries(window[names.offices].map(record => {
+    const id = record.slug;
+    const pin = cities.flatMap(city => city.offices).find(office => office.href.endsWith('/'+brand+'/'+officeFile(brand,id)));
+    const market = brand === 'workwise' ? 'hk' : marketCodes[record.country];
+    const office = {
+      name:record.name, market, city:record.city, address:record.address,
+      lat:pin?.lat, lon:pin?.lon, headline:record.headline || '',
+      description:[record.description].flat().filter(Boolean).join('\n\n'),
+      info:(record.buildingInfo || record.access || []).join('\n'),
+      phone:record.phone || '', email:record.email || '', hours:record.hours || '',
+    };
+    return [id,{office, record, pin}];
+  }));
+}
+
+export const originalExterior = repoOffices.ceosuite['centennial-tower'].pin.image.replace(/^\.\./,'');
+export const mediaSlots = {ceosuite:{[exteriorSlot]:originalExterior},workwise:{}};
+export const siteContacts = {
+  ceosuite:{phone:repoSites.ceosuite.phone,...repoSites.ceosuite.social},
+  workwise:{phone:repoSites.workwise.phone,email:repoSites.workwise.emailDisplay,...repoSites.workwise.social},
+};
+
+export function regionBaseline() {
+  return Object.fromEntries(regionalSettings.ceosuite.regions.map((region,order) => [region.code,{
+    name:region.name, order, currency:currencies[region.code],
+    languages:region.locales.map(locale => locale.slice(0,locale.lastIndexOf('-'))),
+    defaultLanguage:region.defaultLocale.slice(0,region.defaultLocale.lastIndexOf('-')),
+  }]));
+}
+
+export const htmlTokens = /<!--[\s\S]*?-->|<(script|style)\b(?:[^"'<>]|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<(?:[^"'<>]|"[^"]*"|'[^']*')*>|[^<]+|</gi;
+export const voidElements = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
+const textTags = new Set('title h1 h2 h3 h4 h5 h6 p a button li label span strong em small dt dd figcaption td th blockquote div'.split(' '));
+const excluded = new Set(['nav','footer','header','svg','noscript','script','style','template','textarea','select']);
+const entities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',ndash:'–',mdash:'—',hellip:'…',copy:'©',reg:'®'};
+const fingerprint=value=>createHash('sha256').update(value.replace(/\s+/g,' ')).digest('hex').slice(0,12);
+export function decode(text) {
+  return text.replace(/&(#x[a-f\d]+|#\d+|\w+);/gi,(full,name) => {
+    if (!name.startsWith('#')) return entities[name] ?? full;
+    const code = name[1].toLowerCase()==='x' ? parseInt(name.slice(2),16) : Number(name.slice(1));
+    return code <= 0x10ffff ? String.fromCodePoint(code) : full;
+  });
+}
+
+export function pageSource(brand,file,locale) {
+  const source = fs.readFileSync(path.join(ROOT,brand,file),'utf8');
+  if (!locale) return source;
+  return renderOfficialContent(source,brand,file,regionalSettings[brand].locales[locale]?.contentLocale || locale);
+}
+
+export function pageList(brand) {
+  return Object.entries(routeCatalog[brand]).filter(([,row]) => !row.contentAlias && !row.query).map(([file]) => file);
+}
+
+export function fieldsIn(html, changes) {
+  const stack = [];
+  const fields = {};
+  const tokens = html.match(htmlTokens) || [];
+  let section = 'Page title';
+  let position = 0;
+  for (let index=0; index<tokens.length; index++) {
+    const token = tokens[index];
+    if (token.startsWith('<') && token.length > 1) {
+      const match = token.match(/^<(\/?)([\w:-]+)/);
+      if (!match) continue;
+      const [,close,rawTag] = match;
+      const tag = rawTag.toLowerCase();
+      if (close) {
+        const found = stack.findLastIndex(entry => entry.tag === tag);
+        if (found >= 0) stack.length = found;
+      } else if (!voidElements.has(tag) && !['script','style'].includes(tag) && !token.endsWith('/>')) {
+        stack.push({tag,index, excluded:excluded.has(tag) || /\b(?:id|class)=["'][^"']*(?:site-header|site-footer|header-root|footer-root|elementor-location-header|elementor-location-footer|mobile-menu)/i.test(token)});
+      }
+      position++;
+      continue;
+    }
+    const value = decode(token.trim());
+    const parent = stack.at(-1);
+    if (!value || !parent || !textTags.has(parent.tag) || stack.some(entry => entry.excluded) ||
+        !stack.some(entry => ['main','body','title'].includes(entry.tag)) || !/[\p{L}\p{N}]/u.test(value)) continue;
+    const binding='text-'+position+'-'+index;
+    const id = binding+'-'+fingerprint(value);
+    if (/^h[1-3]$/.test(parent.tag)) section = value.slice(0,100);
+    fields[id] = {section,binding,label:parent.tag === 'title' ? 'Browser title' :
+      /^h[1-6]$/.test(parent.tag) ? 'Heading' : parent.tag==='a' ? 'Link label' : 'Text',value};
+    if (changes && Object.hasOwn(changes,id)) {
+      tokens[index] = token.match(/^\s*/)[0]+escapeHtml(changes[id])+token.match(/\s*$/)[0];
+      if (!tokens[parent.index].includes('data-cms-copy')) {
+        tokens[parent.index] = tokens[parent.index].replace(/>$/,' data-cms-copy="">');
+      }
+    }
+  }
+  return changes ? tokens.join('') : fields;
+}
+
+const runtimeTargets = {
+  '.flow-next h2':'Find an office heading',
+  '.flow-next p':'Find an office description',
+  '.office-atlas h2':'Office globe heading',
+  '.office-carousel h2':'Office carousel heading',
+};
+
+export function runtimeFields(brand,file,locale) {
+  const variant=selectOfficialVariant(officialContent(brand,file),regionalSettings[brand].locales[locale]?.contentLocale||locale);
+  return Object.fromEntries((variant?.rules||[]).filter(rule=>Object.hasOwn(runtimeTargets,rule.target)).map(rule=>{
+    const binding='interactive-'+fingerprint(rule.target+(rule.when||''));
+    return [binding+'-'+fingerprint(rule.text),{binding,section:'Interactive sections',label:runtimeTargets[rule.target],
+      value:rule.text,target:rule.target,when:rule.when}];
+  }));
+}
+
+export function pageFields(brand,file,locale) {
+  return {...fieldsIn(pageSource(brand,file,locale)),...runtimeFields(brand,file,locale)};
+}

@@ -28,6 +28,8 @@
 # Build output
 /dist/
 /dist-reference/
+/.cms-build-*/
+/admin/local-media/
 .serena/
 docs/reports/recovery/source/
 

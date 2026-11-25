@@ -34,12 +34,12 @@ export function buildRobots(origin) {
   return `User-agent: *\nAllow: /\n${origin ? `\nSitemap: ${origin}/sitemap.xml\n` : ''}`;
 }
 
-export function buildSitemap(origin) {
+export function buildSitemap(origin, {settings=regionalSettings,routes=routeCatalog} = {}) {
   const urls = new Set();
   for (const brand of ['ceosuite', 'workwise']) {
-    for (const locale of Object.keys(regionalSettings[brand].locales)) {
-      for (const row of Object.values(routeCatalog[brand])) {
-        if (row.query) continue;
+    for (const locale of Object.keys(settings[brand].locales)) {
+      for (const row of Object.values(routes[brand])) {
+        if (row.query || row.locales && !row.locales.includes(locale)) continue;
         urls.add(origin + prefix(brand, locale) + (row.slug ? row.slug + '/' : ''));
       }
     }
@@ -54,9 +54,9 @@ export function buildSitemap(origin) {
 }
 
 /** Writes robots.txt (+ sitemap.xml when a domain is known) into `dir`. */
-export function writeSeoFiles(dir) {
+export function writeSeoFiles(dir,context) {
   const origin = resolveSiteUrl();
   fs.writeFileSync(path.join(dir, 'robots.txt'), buildRobots(origin));
-  if (origin) fs.writeFileSync(path.join(dir, 'sitemap.xml'), buildSitemap(origin));
+  if (origin) fs.writeFileSync(path.join(dir, 'sitemap.xml'), buildSitemap(origin,context));
   return origin;
 }

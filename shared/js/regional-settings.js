@@ -1,6 +1,11 @@
 // Operational settings shared by location lists, forms and price displays.
 export const locationOrder=['Singapore','Hong Kong','South Korea','Malaysia','Indonesia','Philippines','Thailand','Vietnam','China'];
 export const currencies={Singapore:'SGD','Hong Kong':'HKD','South Korea':'KRW',Malaysia:'MYR',Indonesia:'IDR',Philippines:'PHP',Thailand:'THB',Vietnam:'VND',China:'CNY'};
+const managedMarkets=globalThis.window?.CMS_PUBLISHED?.markets;
+if(managedMarkets && window.CMS_PUBLISHED.marketListsChanged){
+  locationOrder.splice(0,locationOrder.length,...managedMarkets.map(market=>market.name));
+  for(const market of managedMarkets) currencies[market.name]=market.currency;
+}
 export const messaging={default:['whatsapp','email'],'South Korea':['whatsapp','email','kakaotalk'],Thailand:['whatsapp','email','line'],China:['whatsapp','email','wechat']};
 export function compareLocations(a,b){
   const rank=name=>locationOrder.includes(name)?locationOrder.indexOf(name):locationOrder.length;
