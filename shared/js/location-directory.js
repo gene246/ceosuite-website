@@ -10,7 +10,9 @@ const ceoRoot=new URL('../../ceosuite/',import.meta.url);
 export const directory=cities.flatMap(state=>state.offices.map(office=>{
   const source=(window.CEO_LOCATIONS||[]).find(o=>o.name===office.name)||{};
   const coords=source.map?.match(/!2d(-?[\d.]+)!3d(-?[\d.]+)/);
-  return {...source,...office,city:state.name,country:state.country||countries[state.name]||source.country||office.country,
+  const edition=office.translations?.[document.documentElement.dataset.locale||document.documentElement.lang]||{};
+  return {...source,...office,...edition,city:state.name,displayCity:edition.city||state.name,
+    country:state.country||countries[state.name]||source.country||office.country,
     slug:source.slug||office.href.split('/').pop().replace('.html',''),
     href:new URL(office.href,ceoRoot).href,image:office.image?new URL(office.image,ceoRoot).href:'',
     exteriorPhotos:(office.exteriorPhotos||[office.image]).filter(Boolean).map(p=>new URL(p,ceoRoot).href),
@@ -23,7 +25,9 @@ export function countryGroups(offices=directory) {
   offices=offices.map(o=>({...o,country:displayCountry(o.country,locale)}));
   const groups=[];
   for(const country of [...new Set(offices.map(o=>o.country))].sort(countryOrder)) {
-    const states=[...new Set(offices.filter(o=>o.country===country).map(o=>o.city))].sort((a,b)=>a.localeCompare(b,'en')).map(name=>({name,offices:offices.filter(o=>o.country===country&&o.city===name)}));
+    const states=[...new Set(offices.filter(o=>o.country===country).map(o=>o.city))].sort((a,b)=>a.localeCompare(b,'en')).map(name=>({
+      name,displayName:offices.find(o=>o.country===country&&o.city===name)?.displayCity||name,
+      offices:offices.filter(o=>o.country===country&&o.city===name)}));
     groups.push({country,states});
   }
   return groups;

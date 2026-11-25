@@ -18,11 +18,11 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
     basemap=L.map(tiles,{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,zoomSnap:0,zoomAnimation:false,fadeAnimation:false});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).on('load',()=>{if([...tiles.querySelectorAll('img.leaflet-tile')].some(img=>img.naturalWidth))host.dataset.tilesReady='true';}).addTo(basemap);
   }
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-label',state.name+' Office Map');svg.setAttribute('role','img');host.append(svg);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-label',(state.displayName||state.name)+' Office Map');svg.setAttribute('role','img');host.append(svg);
   const layer=el('div',host,'','atlas-building-pins');
   const popup=el('div',host,'','atlas-building-popup');popup.hidden=true;popup.setAttribute('role','region');popup.setAttribute('aria-label','Office Details');
   const attribution=el('a',host,'© OpenStreetMap Contributors','atlas-attribution');attribution.href='https://www.openstreetmap.org/copyright';attribution.target='_blank';attribution.rel='noopener';
-  const browse=el('a',host,'View All '+state.name+' Offices ↗','atlas-state-link');browse.href=state.browseHref||stateUrl(state.name);
+  const browse=el('a',host,'View All '+(state.displayName||state.name)+' Offices ↗','atlas-state-link');browse.href=state.browseHref||stateUrl(state.name);
   let current=null,lastShown=null,closeTimer,popupMotion;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const pins=state.offices.map((office,i)=>{

@@ -56,13 +56,13 @@ export function mountGlobe(after,brand,base,options={}) {
   for(const group of countryGroups(offices)) {
     el('span',choices,group.country,'atlas-country-label');
     for(const state of group.states) {
-      const i=places.findIndex(c=>c.name===state.name),button=el('button',choices,state.name);button.type='button';button.onclick=()=>explore(i);buttons[i]=button;
+      const i=places.findIndex(c=>c.name===state.name),button=el('button',choices,state.displayName||state.name);button.type='button';button.onclick=()=>explore(i);buttons[i]=button;
     }
   }
   for(const [i,state] of places.entries()) {
-    const pin=el('button',map,'','atlas-pin');pin.type='button';pin.setAttribute('aria-label',state.name+' Offices');
+    const pin=el('button',map,'','atlas-pin');pin.type='button';pin.setAttribute('aria-label',(state.displayName||state.name)+' Offices');
     const tip=el('span',pin,'','atlas-tooltip'),photo=el('img',tip);photo.alt=state.offices[0].name+' Exterior';photo.src=state.offices[0].image;photo.loading='lazy';
-    el('strong',tip,state.name);el('small',tip,state.offices.length+' '+(state.offices.length===1?'Office':'Offices'));el('b',tip,state.offices[0].name);
+    el('strong',tip,state.displayName||state.name);el('small',tip,state.offices.length+' '+(state.offices.length===1?'Office':'Offices'));el('b',tip,state.offices[0].name);
     pin.onpointerenter=e=>{if(e.pointerType==='mouse')inspect(i);};pin.onpointerleave=e=>{if(e.pointerType==='mouse')inspect(null);};
     pin.onfocus=()=>inspect(i);pin.onblur=()=>inspect(null);pin.onclick=()=>{if(!suppressClick)explore(i);};
     pins.push(pin);
@@ -152,7 +152,7 @@ export function mountGlobe(after,brand,base,options={}) {
     const state=places[i],token=++sequence;
     const current=()=>!disposed && token===sequence;
     const returning=Boolean(section.dataset.phase);
-    section.querySelector('.atlas-value').textContent=state.name;
+    section.querySelector('.atlas-value').textContent=state.displayName||state.name;
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
     all.setAttribute('aria-pressed','false');
     plan.setAttribute('aria-busy','true');
@@ -174,7 +174,7 @@ export function mountGlobe(after,brand,base,options={}) {
       if(disposed||token!==sequence)return;
       section.dataset.phase='details';plan.inert=false;plan.removeAttribute('aria-busy');plan.replaceChildren();
       el('p',plan,'The map could not be loaded.','atlas-map-status');
-      const link=el('a',plan,'View '+state.name+' Offices');link.href=stateUrl(state.name);
+      const link=el('a',plan,'View '+(state.displayName||state.name)+' Offices');link.href=stateUrl(state.name);
     }
   }
   function overview() {

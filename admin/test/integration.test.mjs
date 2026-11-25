@@ -17,8 +17,13 @@ import {createStorage,validateImage} from '../storage.mjs';
 import {loadPublished,prepareSnapshot,writeManaged} from '../../scripts/cms/managed.mjs';
 import {exteriorSlot} from '../../scripts/cms/snapshot.mjs';
 import {originalExterior} from '../../scripts/cms/baseline.mjs';
+import {regionalSettings} from '../../scripts/locale-routes.mjs';
 
 const label='MySQL staff → draft → publish → build → preview verification';
+const edition=(locale,office)=>({name:locale==='zh-hk'&&office.market==='hk'?'香港測試辦公室':office.name,
+  city:office.city,address:office.address,headline:office.headline,
+  description:office.description,hours:office.hours||'9am to 5pm'});
+const editions=(locales,office)=>Object.fromEntries(locales.map(locale=>[locale,edition(locale,office)]));
 const image=background=>sharp({create:{width:12,height:12,channels:3,background}}).png().toBuffer();
 const close=server=>new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
 
@@ -148,13 +153,15 @@ test(label,{skip:process.env.CMS_TEST_MYSQL!=='1',timeout:900000},async t=>{
   await checkPhotos(originalExterior,'restored');
 
   v=(await save(staff,ceo,v,'markets','nz',{name:'New Zealand',order:10,currency:'NZD',languages:['en'],defaultLanguage:'en'})).version;
-  const office={name:'Fixture Office',market:'nz',city:'Auckland',address:'1 Test Street, Auckland',
+  const officeBase={name:'Fixture Office',market:'nz',city:'Auckland',address:'1 Test Street, Auckland',
     headline:'Auckland workspace',description:'A test building.',lat:-36.85,lon:174.76,photo:slotA};
+  const office={...officeBase,translations:editions([...regionalSettings.ceosuite.regions.flatMap(region=>region.locales),'en-nz'],officeBase)};
   v=(await save(staff,ceo,v,'offices','fixture-office',office)).version;
   await save(staff,ceo,'0','contact','main',{email:'stale@test.invalid'},409);
   const ceoOfficeRevision=await publish(staff,ceo,v);
-  const wiseOffice={...office,market:'hk',city:'Hong Kong',name:'Hong Kong Fixture',address:'1 Test Street, Hong Kong',
-    photo:wisePhoto,translations:{'zh-hk':{description:'香港測試辦公室'}}};
+  const wiseOfficeBase={...officeBase,market:'hk',city:'Hong Kong',name:'Hong Kong Fixture',address:'1 Test Street, Hong Kong',
+    photo:wisePhoto};
+  const wiseOffice={...wiseOfficeBase,translations:editions(regionalSettings.workwise.regions[0].locales,wiseOfficeBase)};
   let w=(await save(wise,ww,'0','offices','only-hong-kong',wiseOffice)).version;
   v=(await save(staff,ceo,v,'offices','fixture-office',{...office,name:'Fixture Renamed',address:'2 Test Street, Auckland'})).version;
   await Promise.all([publish(staff,ceo,v),publish(wise,ww,w)]);

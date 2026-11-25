@@ -34,7 +34,9 @@
   };
   const number=value=>String(value||'').replace(/\D/g,'');
   const formatTel=value=>'tel:+'+number(value);
-  const offices=brand==='ceosuite'?window.CEO_LOCATIONS:window.WW_LOCATIONS;
+  const pageLocale=root.dataset.cmsEdition||root.dataset.locale||root.lang;
+  const offices=(brand==='ceosuite'?window.CEO_LOCATIONS:window.WW_LOCATIONS).map(record=>
+    ({...record,...record.translations?.[pageLocale]}));
   const slug=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const marketHref=market=>'/'+market.defaultLocale+'/';
 
@@ -135,7 +137,9 @@
     const parent=example?.parentElement;
     const template=example?.cloneNode(true);
     const main=document.querySelector('main')||document.body;
-    for (const row of data.officeChanges) {
+    for (const originalRow of data.officeChanges) {
+      const copy=originalRow.translations?.[pageLocale]||{};
+      const row={...originalRow,...copy,changed:[...new Set([...originalRow.changed,...Object.keys(copy)])]};
       const anchors=[...document.querySelectorAll('a[href]')].filter(a=>officeLink(a,row));
       const blocks=new Set(anchors.map(anchor=>anchor.closest('[data-directory-row],.location-card,[class*="2xl:flex-row"][class*="bg-white"]')).filter(Boolean));
       if (row.archived) {
@@ -182,6 +186,15 @@
         const oldInfo=(row.oldInfo||'').split('\n');
         const info=(row.info||'').split('\n');
         oldInfo.forEach((text,index)=>{if(text && info[index]!==undefined && text!==info[index]) values.set(text,info[index]);});
+        for(const key of ['Amenities','Services']) {
+          const before=(row['old'+key]||'').split('\n');
+          const after=(row[key.toLowerCase()]||'').split('\n');
+          before.forEach((line,index)=>{
+            const original=line.split('|').map(part=>part.trim());
+            const updated=(after[index]||'').split('|').map(part=>part.trim());
+            original.forEach((text,part)=>{if(text&&updated[part]&&text!==updated[part]) values.set(text,updated[part]);});
+          });
+        }
         if(row.oldFile) patchShowcase(main,row);
         if (row.oldName && row.oldName!==row.name && !document.querySelector('title').hasAttribute('data-cms-copy')) {
           document.title=document.title.replace(row.oldName,()=>row.name);
