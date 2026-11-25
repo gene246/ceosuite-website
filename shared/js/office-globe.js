@@ -13,7 +13,7 @@ export function mountGlobe(after,brand,base,options={}) {
   const offices=directory.filter(o=>(!wise||o.href.includes('/workwise/'))&&(!options.cityNames||options.cityNames.includes(o.city)));
   const places=countryGroups(offices).flatMap(g=>g.states.map(state=>({...cities.find(c=>c.name===state.name),...state,country:g.country,browseHref:wise?new URL('../../workwise/locations.html',import.meta.url).href:stateUrl(state.name)})));
   const section=document.createElement('section');section.className='office-atlas';section.setAttribute('aria-label','Office Locations');
-  section.innerHTML='<div class="atlas-top"><div class="atlas-copy"><h2></h2><div class="atlas-field-label">Choose A State</div><details class="atlas-filter"><summary aria-label="Choose A State"><span class="atlas-value">All States</span></summary><div class="atlas-choices"></div></details></div><div class="atlas-stage"><div class="atlas-map"><canvas aria-hidden="true"></canvas></div><div class="atlas-plan"></div><button class="atlas-back" type="button">← Back To Globe</button></div></div>';
+  section.innerHTML='<div class="atlas-top"><div class="atlas-copy"><h2></h2><div class="atlas-field-label">Choose A Country</div><details class="atlas-filter"><summary aria-label="Choose A Country"><span class="atlas-value">All States</span></summary><div class="atlas-choices"></div></details></div><div class="atlas-stage"><div class="atlas-map"><canvas aria-hidden="true"></canvas></div><div class="atlas-plan"></div><button class="atlas-back" type="button">← Back To Globe</button></div></div>';
   after.after(section);
   section.querySelector('h2').textContent=options.title||(wise?'Our Hong Kong Offices':'Our Offices Across Asia');
   const stage=section.querySelector('.atlas-stage'),map=section.querySelector('.atlas-map'),plan=section.querySelector('.atlas-plan'),filter=section.querySelector('.atlas-filter'),choices=section.querySelector('.atlas-choices'),back=section.querySelector('.atlas-back');
@@ -37,6 +37,21 @@ export function mountGlobe(after,brand,base,options={}) {
   // Keep the southern offices inside the cropped opening view.
   let yaw=(wise?114:108)*rad,pitch=(wise?20:6)*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
   const pins=[],buttons=[];
+  let preview=null, cursor=-1, nextPreview=0;
+  function clearPreview(){
+    if(preview!==null)pins[preview].classList.remove('atlas-preview');
+    preview=null;
+  }
+  function cyclePreview(time){
+    if(preview!==null && (pins[preview].hidden || time>=nextPreview-650))clearPreview();
+    if(time<nextPreview)return;
+    nextPreview=time+3600;
+    for(let offset=1;offset<=pins.length;offset++){
+      const i=(cursor+offset)%pins.length;
+      if(pins[i].hidden)continue;
+      preview=cursor=i;pins[i].classList.add('atlas-preview');placeTooltip();break;
+    }
+  }
   const all=el('button',choices,'All States');all.type='button';all.onclick=overview;
   for(const group of countryGroups(offices)) {
     el('span',choices,group.country,'atlas-country-label');
@@ -58,8 +73,9 @@ export function mountGlobe(after,brand,base,options={}) {
     return [.5+.47*(z*Math.cos(yaw)-x*Math.sin(yaw)),.5-.47*(y*Math.cos(pitch)-forward*Math.sin(pitch)),forward*Math.cos(pitch)+y*Math.sin(pitch)];
   }
   function placeTooltip() {
-    if(inspected===null)return;
-    const pin=pins[inspected],tip=pin.firstElementChild,point=pin.getBoundingClientRect(),bounds=section.getBoundingClientRect();
+    const index=inspected??preview;
+    if(index===null)return;
+    const pin=pins[index],tip=pin.firstElementChild,point=pin.getBoundingClientRect(),bounds=section.getBoundingClientRect();
     const placement=mapPopupPosition({
       x:point.left+point.width/2,y:point.top+point.height/2,
       width:tip.offsetWidth,height:tip.offsetHeight,gap:18,
@@ -88,6 +104,7 @@ export function mountGlobe(after,brand,base,options={}) {
     map.dataset.yaw=yaw.toFixed(4);map.dataset.pitch=pitch.toFixed(4);placeTooltip();
   }
   function inspect(i) {
+    clearPreview();nextPreview=performance.now()+2500;
     clearInterval(carousel);carousel=0;
     if(section.dataset.phase||drag)i=null;
     inspected=i;pins.forEach((pin,j)=>pin.classList.toggle('inspected',i===j));
@@ -100,35 +117,75 @@ export function mountGlobe(after,brand,base,options={}) {
     }
     sync();
   }
+  // Wait for the actual CSS zoom, including a reversal that starts mid-transition.
+  async function zoomPhase(phase){
+    section.dataset.phase=phase;
+    getComputedStyle(map).transform;
+    await Promise.allSettled(map.getAnimations().map(animation=>animation.finished));
+  }
+
+  function rotateTo(state,token){
+    const startYaw=yaw,startPitch=pitch;
+    const angle=state.lon*rad-startYaw;
+    const turn=Math.atan2(Math.sin(angle),Math.cos(angle));
+    const tilt=state.lat*rad-startPitch;
+    const duration=580+420*Math.min(1,Math.hypot(turn,tilt)/Math.PI);
+    const start=performance.now();
+    return new Promise(resolve=>{
+      function move(now){
+        if(disposed || token!==sequence){resolve();return;}
+        const progress=motion.matches?1:Math.min(1,(now-start)/duration);
+        const eased=progress*progress*(3-2*progress);
+        yaw=startYaw+turn*eased;
+        pitch=startPitch+tilt*eased;
+        draw();
+        if(progress<1)requestAnimationFrame(move);
+        else resolve();
+      }
+      move(start);
+    });
+  }
+
   async function explore(i) {
-    inspect(null);const state=places[i],token=++sequence;
-    removeMap?.();removeMap=null;
-    yaw=state.lon*rad;pitch=state.lat*rad;draw();
-    closeFilter();section.querySelector('.atlas-value').textContent=state.name;
-    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));all.setAttribute('aria-pressed','false');
-    section.dataset.phase='zoom';plan.replaceChildren();plan.setAttribute('aria-busy','true');sync();
+    closeFilter();
+    if(section.dataset.phase==='details' && buttons[i].getAttribute('aria-pressed')==='true')return;
+    const state=places[i],token=++sequence;
+    const current=()=>!disposed && token===sequence;
+    const returning=Boolean(section.dataset.phase);
+    section.querySelector('.atlas-value').textContent=state.name;
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    all.setAttribute('aria-pressed','false');
+    plan.setAttribute('aria-busy','true');
+    plan.inert=true;
+    const pullback=zoomPhase('turn');
+    inspect(null);
+    if(returning)await pullback;
+    if(!current())return;
+    removeMap?.();removeMap=null;plan.replaceChildren();
+    await rotateTo(state,token);
+    if(!current())return;
     try {
       // The detail uses the complete cached administrative extent and refits on resize.
-      const cleanup=await mountStateMap(plan,state,()=>!disposed&&token===sequence);
+      const [cleanup]=await Promise.all([mountStateMap(plan,state,current),zoomPhase('zoom')]);
       if(disposed||token!==sequence){cleanup?.();return;}
-      removeMap=cleanup;section.dataset.phase='details';plan.removeAttribute('aria-busy');
+      removeMap=cleanup;section.dataset.phase='details';plan.inert=false;plan.removeAttribute('aria-busy');
       back.focus({preventScroll:true});
     } catch {
       if(disposed||token!==sequence)return;
-      section.dataset.phase='details';plan.removeAttribute('aria-busy');plan.replaceChildren();
+      section.dataset.phase='details';plan.inert=false;plan.removeAttribute('aria-busy');plan.replaceChildren();
       el('p',plan,'The map could not be loaded.','atlas-map-status');
       const link=el('a',plan,'View '+state.name+' Offices');link.href=stateUrl(state.name);
     }
   }
   function overview() {
-    sequence++;removeMap?.();removeMap=null;plan.replaceChildren();delete section.dataset.phase;
+    sequence++;removeMap?.();removeMap=null;plan.replaceChildren();plan.inert=true;plan.removeAttribute('aria-busy');delete section.dataset.phase;
     section.querySelector('.atlas-value').textContent='All States';all.setAttribute('aria-pressed','true');buttons.forEach(b=>b.setAttribute('aria-pressed','false'));closeFilter();
     inspect(null);draw();sync();
   }
   back.onclick=()=>{overview();filter.querySelector('summary').focus({preventScroll:true});};
   function active(){return !disposed&&!drag&&!section.dataset.phase&&visible&&!document.hidden&&!window.frameElement?.inert&&!motion.matches&&inspected===null;}
-  function tick(time){frame=0;if(!active())return;if(time-last>40){yaw+=Math.min(time-last,100)*.000045;last=time;draw();}frame=requestAnimationFrame(tick);}
-  function sync(){cancelAnimationFrame(frame);if(active()){last=performance.now();frame=requestAnimationFrame(tick);}}
+  function tick(time){frame=0;if(!active()){clearPreview();return;}if(time-last>40){yaw+=Math.min(time-last,100)*.000045;last=time;draw();cyclePreview(time);}frame=requestAnimationFrame(tick);}
+  function sync(){cancelAnimationFrame(frame);if(active()){last=performance.now();frame=requestAnimationFrame(tick);}else clearPreview();}
   map.addEventListener('pointerdown',e=>{
     if(section.dataset.phase||e.button!==0)return;
     suppressClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};sync();

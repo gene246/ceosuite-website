@@ -11,7 +11,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
  section.innerHTML='<div class="arc-heading"><h2></h2><div class="arc-controls"><button type="button" aria-label="Previous office">←</button><span class="arc-count"></span><button type="button" aria-label="Next office">→</button></div></div><div class="arc-stage" tabindex="0" aria-label="Office photos. Drag horizontally or use arrow keys."></div><span class="sr-only" role="status"></span>';
  section.querySelector('h2').textContent=home?'':heading||'Find an Office Location';
  const stage=section.querySelector('.arc-stage'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let entries=initial,panels=[],position=0,target=0,velocity=0,frame=0,last=0,drag=null,hover=false,inView=false,disposed=false,moved=false;
+ let entries=initial,panels=[],position=0,target=0,velocity=0,frame=0,last=0,drag=null,resumeAt=0,inView=false,disposed=false,moved=false;
  const counter=section.querySelector('.arc-count'),status=section.querySelector('[role=status]');let announced=-1;
  function geometry(){
   const width=stage.clientWidth;
@@ -54,7 +54,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
  function tick(now){frame=0;if(disposed)return;const dt=Math.min((now-(last||now))/1000,.04);last=now;
   if(!drag){
    if(reduced.matches){position=target;velocity=0}
-   else {if(inView&&!hover&&!section.contains(document.activeElement)&&!document.hidden&&panels.length>1)target+=dt*.045;
+   else {if(inView&&now>=resumeAt&&!window.frameElement?.inert&&!document.hidden&&panels.length>1)target+=dt*.045;
     const force=(target-position)*85-velocity*18;velocity+=force*dt;position+=velocity*dt;}
   }
   draw();if(inView&&!document.hidden&&!reduced.matches)wake();
@@ -73,7 +73,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
   section.querySelectorAll('.arc-controls button').forEach(b=>b.disabled=list.length<2);draw();wake();
  }
  const [prev,next]=section.querySelectorAll('.arc-controls button');prev.onclick=()=>select(Math.round(target)-1);next.onclick=()=>select(Math.round(target)+1);
- section.onpointerenter=()=>hover=true;section.onpointerleave=()=>hover=false;
+ for(const type of ['pointerenter','pointerdown','pointerup','pointercancel','focusin','keydown','wheel','click']) section.addEventListener(type,()=>{resumeAt=performance.now()+4500},{passive:true});
  stage.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();select(e.key==='Home'?0:e.key==='End'?entries.length-1:Math.round(target)+(e.key==='ArrowRight'?1:-1))};
  stage.onpointerdown=e=>{if(e.button!==0||e.target.closest('a'))return;moved=false;drag={x:e.clientX,y:e.clientY,start:position,lastX:e.clientX,lastTime:performance.now(),speed:0,id:e.pointerId};velocity=0};
  stage.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){drag=null;return}if(!moved&&Math.abs(dx)>8){moved=true;stage.setPointerCapture(e.pointerId)}if(!moved)return;

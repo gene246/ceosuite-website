@@ -659,12 +659,12 @@
       if (manual) {
         gallery.addEventListener('click',event=>{
           const button = event.target.closest('button[data-shift]');
-          if (button) selectPhoto(Number(button.dataset.shift));
+          if (button) {syncMotion();selectPhoto(Number(button.dataset.shift));}
         });
         gallery.querySelector('.workspace-gallery')?.addEventListener('keydown',event=>{
           if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
           event.preventDefault();
-          selectPhoto(event.key === 'ArrowRight' ? 1 : -1);
+          syncMotion();selectPhoto(event.key === 'ArrowRight' ? 1 : -1);
         });
         let start;
         frame.addEventListener('pointerdown',event=>{
@@ -675,7 +675,7 @@
           if (!start) return;
           const dx = event.clientX-start.x, dy = event.clientY-start.y;
           start = null;
-          if (Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.4) selectPhoto(dx<0 ? 1 : -1);
+          if (Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.4) {syncMotion();selectPhoto(dx<0 ? 1 : -1);}
         });
       }
     }

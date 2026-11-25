@@ -1,6 +1,7 @@
 /* Public locale URLs, regional contact channels and official text catalogs.
    Editable configuration lives in shared/data/localization. */
 const root=document.documentElement;
+import './carousel-motion.js';
 const brand=root.dataset.site;
 const dataRoot=new URL('../data/localization/',import.meta.url);
 const json=async name=>{const response=await fetch(new URL(name,dataRoot),{cache:'no-cache'});if(!response.ok)throw new Error(`Cannot load ${name}`);return response.json();};

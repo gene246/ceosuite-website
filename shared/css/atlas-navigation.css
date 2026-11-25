@@ -4,8 +4,13 @@
 .office-atlas .atlas-map::before {display:none}
 .office-atlas .atlas-map canvas {width:100%;height:auto;aspect-ratio:1}
 .office-atlas .atlas-pin {width:18px;height:18px;cursor:pointer;z-index:2}
+html[data-site] .office-atlas .atlas-map > button.atlas-pin:not([hidden]) {display:block!important}
 .office-atlas .atlas-pin[hidden] {display:none}
-.office-atlas .atlas-pin.inspected {z-index:5}
+.office-atlas .atlas-pin.inspected,.office-atlas .atlas-pin.atlas-preview {z-index:5}
+@media(prefers-reduced-motion:no-preference){
+ .office-atlas .atlas-pin.atlas-preview .atlas-tooltip {display:grid;pointer-events:none;animation:atlas-preview-cycle 3s ease both}
+}
+@keyframes atlas-preview-cycle {0%,100%{opacity:0}18%,85%{opacity:1}}
 .office-atlas .atlas-tooltip {width:min(270px,80vw)}
 .office-atlas .atlas-tooltip img {height:150px}
 .atlas-country-label {display:block;padding:18px 14px 4px;color:#b9c5cb;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}

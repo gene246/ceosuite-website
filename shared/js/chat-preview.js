@@ -91,13 +91,13 @@ function mount(){
  if(document.querySelector('.workspace-chat'))return;
  const whatsapp=document.querySelector('.workspace-whatsapp');
  const dock=document.querySelector('.regional-contact-dock');if(!whatsapp&&!dock)return;
- launcher=button('',()=>{panel.showModal();launcher.setAttribute('aria-expanded','true');});launcher.className='workspace-chat';launcher.innerHTML=icon+'<span>Chat</span>';launcher.setAttribute('aria-label','Chat');launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-expanded','false');if(dock)dock.append(launcher);else whatsapp.after(launcher);
- panel=el('dialog','ceo-chat');panel.setAttribute('aria-label','Chat with Sales');
+ launcher=button('',()=>{panel.hidden=false;panel.showModal();launcher.setAttribute('aria-expanded','true');});launcher.className='workspace-chat';launcher.innerHTML=icon+'<span>Chat</span>';launcher.setAttribute('aria-label','Chat');launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-expanded','false');if(dock)dock.append(launcher);else whatsapp.after(launcher);
+ panel=el('dialog','ceo-chat');panel.hidden=true;panel.setAttribute('aria-label','Chat with Sales');
  const header=el('header','chat-header');const avatar=el('div','chat-avatar','C');const heading=el('div');heading.append(el('strong','','Claire from '+brandName),el('small','','Workspace consultant · Preview'));const close=button('×',()=>panel.close());close.setAttribute('aria-label','Close chat');header.append(avatar,heading,el('span','chat-language','EN'),close);
  const layout=el('div','chat-layout');officePanel=el('aside','chat-office');officePanel.hidden=true;body=el('div','chat-body');body.setAttribute('role','log');body.setAttribute('aria-live','polite');layout.append(officePanel,body);
  composer=el('form','chat-composer');const input=field(composer,'Message','text','Type your question...');input.maxLength=2000;submit(composer,'Send',()=>{if(!input.value.trim())return;say(input.value,true);input.value='';say('Automated replies are unavailable in this preview. You can explore offices, request a quote, or book a tour above.');});
  panel.append(header,el('p','chat-preview-note',notice),layout,composer);document.body.append(panel);start();
- panel.addEventListener('close',()=>{lead={};composer.reset();start();launcher.setAttribute('aria-expanded','false');launcher.focus();});
+ panel.addEventListener('close',()=>{panel.hidden=true;lead={};composer.reset();start();launcher.setAttribute('aria-expanded','false');launcher.focus();});
  panel.addEventListener('click',event=>{if(event.target===panel){const r=panel.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)panel.close();}});
 }
 const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/chat-preview.css',import.meta.url);document.head.append(sheet);

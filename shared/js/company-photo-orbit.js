@@ -15,7 +15,7 @@ function mount() {
   controls.innerHTML = '<button type="button" aria-label="Previous office photo">←</button><span class="orbit-counter" aria-hidden="true"></span><button type="button" aria-label="Next office photo">→</button>';
   orbit.append(controls);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, timer, visible = false, hovered = false;
+  let current = 0, timer, visible = false;
   function select(index) {
     current = (index+photos.length)%photos.length;
     photos.forEach((photo,i)=>{
@@ -26,13 +26,13 @@ function mount() {
   }
   function sync() {
     clearInterval(timer);
-    if (visible && !hovered && !motion.matches && !document.hidden && orbit.isConnected && !window.frameElement?.inert)
+    if (visible && !motion.matches && !document.hidden && orbit.isConnected && !window.frameElement?.inert)
       timer = setInterval(()=>select(current+1),5000);
   }
   controls.firstElementChild.onclick = ()=>{select(current-1);sync()};
   controls.children[2].onclick = ()=>{select(current+1);sync()};
-  const enter = ()=>{hovered=true;sync()};
-  const leave = ()=>{hovered=false;sync()};
+  const enter = sync;
+  const leave = sync;
   orbit.addEventListener('mouseenter',enter);
   orbit.addEventListener('mouseleave',leave);
   orbit.addEventListener('focusin',enter);

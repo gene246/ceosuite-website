@@ -71,19 +71,22 @@ html[data-site="ceosuite"] header.workspace-header .desktop-menu .header-search-
  html[data-site="workwise"] .ww-header-inner{gap:4px}
  html[data-site="workwise"] .ww-header .ww-logo,html[data-site="workwise"] .ww-header .ww-logo img{width:64px}
 }
-/* Cross-brand navigation: balanced wordmarks, tactile states and a fixed HK indicator. */
-html[data-site] header .regional-sister-brand{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;box-sizing:border-box;height:44px;margin-inline:6px;padding:7px 10px;border:1px solid #29246a24;border-radius:12px;background:#f5f5fb;color:#29246a;box-shadow:0 2px 5px #29246a08;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
-html[data-site] header .regional-sister-brand img{width:54px;height:30px;object-fit:contain}
+/* Sister-brand wordmarks blend into the host navbar; reveal brand colour on interaction. */
+html[data-site] header .regional-sister-brand{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;box-sizing:border-box;height:44px;margin-inline:6px;padding:7px 10px;border:1px solid transparent;border-radius:12px;background:transparent;color:inherit;box-shadow:none;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+html[data-site] header .regional-sister-brand img{width:54px;height:30px;object-fit:contain;filter:brightness(0);opacity:.72;transition:filter .18s ease,opacity .18s ease}
 html[data-site] header .regional-sister-brand::after{display:none}
-html[data-site="workwise"] header .regional-sister-brand{background:#fffaf8;border-color:#ffffff70;color:#8b1824}
-html[data-site="workwise"] header .regional-sister-brand img{width:90px;height:24px}
+html[data-site="workwise"] header .regional-sister-brand{background:transparent;border-color:transparent;color:#fff}
+html[data-site="workwise"] header .regional-sister-brand img{width:90px;height:24px;filter:brightness(0) invert(1);opacity:1}
 html[data-site="workwise"] header .regional-sister-brand::after{display:none}
 html[data-site] header .regional-sister-brand:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 html[data-site] header .regional-sister-brand:active{transform:scale(.97)}
+html[data-site] header .regional-sister-brand:focus-visible{background:#f5f5fb}
+html[data-site="workwise"] header .regional-sister-brand:focus-visible{background:#fffaf8}
+html[data-site] header .regional-sister-brand:focus-visible img{filter:none;opacity:1}
 @media(hover:hover) and (pointer:fine){
- html[data-site] header .regional-sister-brand:hover{background:#e9e9f8;border-color:#29246a66;box-shadow:0 4px 12px #29246a18;transform:translateY(-1px)}
- html[data-site="workwise"] header .regional-sister-brand:hover{background:#fff0eb;border-color:#f4c8bf;box-shadow:0 4px 12px #11112b24}
- html[data-site] header .regional-sister-brand:hover::after{transform:translate(1px,-1px)}
+ html[data-site] header .regional-sister-brand:hover{background:#f5f5fb;border-color:transparent;box-shadow:none}
+ html[data-site="workwise"] header .regional-sister-brand:hover{background:#fffaf8;border-color:transparent;box-shadow:none}
+ html[data-site] header .regional-sister-brand:hover img{filter:none;opacity:1}
 }
 .regional-fixed-region{display:inline-flex;align-items:center;justify-content:center;flex:none;width:29px;height:40px;cursor:default}
 .regional-fixed-region img{display:block;width:25px;height:18px;object-fit:contain}
@@ -102,4 +105,4 @@ html[data-site] header .regional-sister-brand:active{transform:scale(.97)}
  html[data-site="workwise"] .ww-header .regional-controls{grid-column:3;grid-row:2;margin:0;justify-self:end}
 }
 html[data-site="workwise"] header .regional-sister-brand:focus-visible{outline-color:#fff;box-shadow:0 0 0 1px #8b1824}
-@media(prefers-reduced-motion:reduce){html[data-site] header .regional-sister-brand,html[data-site] header .regional-sister-brand::after{transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){html[data-site] header .regional-sister-brand,html[data-site] header .regional-sister-brand::after,html[data-site] header .regional-sister-brand img{transition:none!important;transform:none!important}}
