@@ -18,6 +18,7 @@ with sync_playwright() as pw:
         page.context.route("https://**/*", lambda route: route.abort())
         page.goto(origin + "/admin/")
         expect(page.get_by_role("heading", name="Staff sign in")).to_be_visible()
+        assert page.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').strip()") == "#772b35"
         page.get_by_label("Email").fill(email)
         page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
         page.get_by_role("button", name="Sign in").click()
@@ -29,6 +30,9 @@ with sync_playwright() as pw:
 
     editor = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
     expect(editor.locator("#staff-role")).to_have_text("Super")
+    expect(editor.locator("html")).to_have_attribute("data-brand", "ceosuite")
+    assert editor.locator("#content label .field-label").first.evaluate("el => getComputedStyle(el).textTransform") == "uppercase"
+    assert editor.locator("#content select").first.evaluate("el => getComputedStyle(el).textTransform") == "none"
     expect(editor.get_by_role("button", name="Countries & Markets")).to_be_visible()
     no_overflow(editor)
     dialog = editor.get_by_role("dialog")
@@ -135,6 +139,8 @@ with sync_playwright() as pw:
     expect(viewer.get_by_role("button", name="Compare").first).to_be_visible()
     expect(viewer.get_by_role("button", name="Restore", exact=True)).to_have_count(0)
     viewer.get_by_label("Brand").select_option("workwise")
+    expect(viewer.locator("html")).to_have_attribute("data-brand", "workwise")
+    assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').strip()") == "#175cd3"
     expect(viewer.get_by_role("button", name="Office Buildings")).to_be_visible()
     no_overflow(viewer)
 

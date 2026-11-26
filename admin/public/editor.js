@@ -76,7 +76,8 @@ function action(parent,text,fn) {
   return button;
 }
 function field(parent,name,label,value,{type='text',choices,required=false,readOnly=false}={}) {
-  const wrapper=make('label',label,parent);
+  const wrapper=make('label',null,parent);
+  make('span',label,wrapper).className='field-label';
   const input=make(choices?'select':type==='textarea'?'textarea':'input',null,wrapper);
   input.name=name;
   input.required=required;
@@ -589,6 +590,7 @@ async function render() {
   visiblePageFields={};
   markDirty(false);
   panel.replaceChildren();
+  get('workspace-context').textContent=labelBrand()+' / '+categories[category];
   make('h2',categories[category],panel);
   await ({pages,offices,markets,media,contact,history})[category]();
   for(const button of get('categories').querySelectorAll('button')) button.setAttribute('aria-current',String(button.dataset.category===category));
@@ -610,6 +612,7 @@ function status(info) {
   syncActions();
 }
 async function loadBrand() {
+  document.documentElement.dataset.brand=brandSelect.value;
   state=null;
   panel.replaceChildren();
   get('categories').replaceChildren();
