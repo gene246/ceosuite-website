@@ -13,18 +13,27 @@ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new
 const phoneIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.5 16.5 14l-2 2a15 15 0 0 1-6.5-6.5l2-2L8.5 4H5a2 2 0 0 0-2 2c0 8.3 6.7 15 15 15a2 2 0 0 0 2-2Z"/></svg>';
 const whatsappIcon=new URL('../site-assets/prelive.ceosuite.com/workwise/wp-content/uploads/sites/2/2026/06/ic_baseline-whatsapp.svg',import.meta.url).href;
 
-async function start(){
+export const regionalContext=readRegionalContext();
+
+async function readRegionalContext(){
   if(!['ceosuite','workwise'].includes(brand))return;
-  const [settings,routes]=await Promise.all([json('regions.json'),json('routes.json')]);
+  const settings=await json('regions.json');
   const config=settings[brand];
   const urlLocale=location.pathname.split('/')[brand==='workwise'?2:1];
-  const locale=config.locales[root.dataset.locale||urlLocale]?root.dataset.locale||urlLocale:config.defaultLocale;
+  const requested=root.dataset.locale||urlLocale;
+  const locale=config.locales[requested]?requested:config.defaultLocale;
   const current=config.locales[locale];
   const selectedLanguage=current.language||(locale==='zh-hk'?'zh-Hant':locale.startsWith('zh-')?'zh-Hans':'en');
   const regionNames=new Intl.DisplayNames([selectedLanguage],{type:'region'});
   const countryName=r=>r.code==='hk'&&selectedLanguage.startsWith('zh')
     ?(selectedLanguage==='zh-Hant'?'中國 · 香港':'中国 · 香港')
     :r.customName||regionNames.of(r.code.toUpperCase());
+  return {settings,config,locale,current,selectedLanguage,countryName};
+}
+
+async function start(){
+  if(!['ceosuite','workwise'].includes(brand))return;
+  const [{settings,config,locale,current,selectedLanguage,countryName},routes]=await Promise.all([regionalContext,json('routes.json')]);
   const navigationLabels={
     en:['Choose Your Country','Choose Your Language','Email'],
     'zh-Hans':['选择国家','选择语言','电子邮件'],
