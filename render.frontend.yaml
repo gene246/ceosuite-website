@@ -1,0 +1,35 @@
+# Optional frontend Web Service for same-origin routing to the separate Render CMS.
+services:
+  - type: web
+    name: ceosuite-frontend
+    runtime: node
+    branch: main
+    region: singapore
+    plan: free
+    previews:
+      generation: off
+    buildCommand: npm run build
+    startCommand: npm run start:frontend
+    healthCheckPath: /healthz
+    buildFilter:
+      ignoredPaths:
+        - admin/**
+        - docs/**
+        - '*.md'
+    envVars:
+      - key: NODE_VERSION
+        value: "22.23.5"
+      - key: NODE_ENV
+        value: production
+      - key: CMS_BACKEND_URL
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: CEOSUITE_WHATSAPP_NUMBER
+        sync: false
+      - key: CEOSUITE_CONTACT_EMAIL
+        sync: false
+      - key: WORKWISE_WHATSAPP_NUMBER
+        sync: false
+      - key: WORKWISE_CONTACT_EMAIL
+        sync: false

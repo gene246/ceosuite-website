@@ -1,5 +1,6 @@
 # Local contact settings (keep .env.example committed, .env stays local)
 .env
+/admin/.env.*.tmp
 
 # Optional local recovery archive, intermediate reports and development screenshots
 /mirror/*

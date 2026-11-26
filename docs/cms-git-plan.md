@@ -78,3 +78,16 @@ Keep the first save to Git behind a field diff and explicit confirmation. Restor
 Chromium passed at desktop and phone widths against the local GitHub fixture. It covered all account roles, the draft preview inside the editor, review dialogs, canceled and confirmed pushes, history comparison and restore, and both brands. API tests also passed for custom HTTPS origin, secure cookies through a configured proxy, and rejected Viewer writes.
 
 The merged-content build rendered 5,733 locale routes. `npm run validate` passed all 64 website tests. A temporary `.env` with a custom domain produced matching `robots.txt` and sitemap entries for both brands. The setup guide includes three account templates and non-Render deployment settings. Hosted GitHub and deployment smoke tests remain pending.
+
+## Disk publishing and same-domain hosting
+
+Keep GitHub mode as the default for Render. Add disk mode for the Linux VPS using the same editor and authentication. Both deployment guides use `main` after local validation on `development`.
+
+- [x] Add explicit mode selection and root commands that preserve private settings.
+- [x] Save version-checked drafts and photos to disk, build immutable releases in a child process and switch the public link after validation.
+- [x] Route private previews under a dedicated path. Add a Render frontend service that serves the static export and forwards CMS paths to the separate backend.
+- [x] Verify both workflows, proxy behavior, roles, restart persistence, and failure recovery. Document Render and Linux setup.
+
+Publish only the selected brand's draft. Build both public sites from that draft and the other brand's published content. Keep publish metadata beside the release, outside the public folder, so the active link is the source of truth.
+
+Local validation passed all 64 website tests and seven CMS checks, including Chromium in both modes and the split-service proxy for GitHub mode. The disk integration also ran the real release builder, checked photo and draft persistence, and verified that a failed build kept the active release. The local Windows test uses atomic file replacement for the release pointer. Linux uses a symlink. Render and Nginx deployment checks remain pending.

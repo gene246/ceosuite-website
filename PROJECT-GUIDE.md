@@ -11,7 +11,7 @@ One Render Static Site serves both brands and their locale routes. An optional R
 
 You need administrator access to the private GitHub repository and permission to deploy the editor. Repository members with read access can see draft branches. Use `main` as the publishing branch, matching the existing Render Static Site. Get the Git-backed CMS code onto that branch through a reviewed pull request before connecting the editor. If the former CMS holds published content or drafts you need, export them before switching. [CMS content and cutover details](docs/cms.md#verification-and-cutover)
 
-To test before merging the CMS to `main`, follow [Test the editor on development](#test-the-editor-on-development).
+Test locally on `development`. For deployment, see [Two Render Web Services](#two-render-web-services) or [Linux VPS deployment](VPS-DEPLOYMENT.md).
 
 ### 1. Create and install the GitHub App
 
@@ -103,44 +103,27 @@ Super and SEO can edit and request review. Viewer can inspect saved and publishe
 
 To rotate a password, generate a new hash and replace it in `cms-staff.json`. To revoke access, remove the account. Redeploy the editor to apply either change. A restart signs staff out and discards unsaved photo uploads.
 
-### Test the editor on development
+### Two Render Web Services
 
-Set up the GitHub App and staff accounts in steps 1 and 3. In Render, create a separate service through **New → Web Service**, select the repository, and set **Branch** to `development`. The production Blueprint `render.cms.yaml` targets `main`. [Render Web Service setup](https://render.com/docs/web-services#deploy-your-own-code)
+Deploy both services from the same repository and branch, `main`. Keep the existing public Static Site in place until you choose to move its domain.
 
-| Setting | Test value |
-| --- | --- |
-| Runtime | Node |
-| Root Directory | Repository root (leave blank) |
-| Build Command | `npm ci --prefix admin --omit=dev` |
-| Start Command | `npm --prefix admin start` |
-| Health Check Path | `/healthz` |
-| Instances | `1` |
-| `NODE_VERSION` | `22.23.5` |
-| `NODE_ENV` | `production` |
-| `CMS_GITHUB_BASE_BRANCH` | `development` |
+| Setting | Frontend | CMS backend |
+| --- | --- | --- |
+| Runtime | Node | Node |
+| Root Directory | Leave blank | Leave blank |
+| Build | `npm run build` | `npm ci --prefix admin --omit=dev` |
+| Start | `npm run start:frontend` | `npm --prefix admin start` |
+| Health check | `/healthz` | `/healthz` |
 
-Add the four environment variables and two Secret Files from step 4. Set `CMS_ORIGIN` to the test service URL, `CMS_STAFF_FILE` to `/etc/secrets/cms-staff.json`, and `CMS_GITHUB_KEY_FILE` to `/etc/secrets/cms-github-app.pem`. Generate a private value for `CMS_SESSION_SECRET` by running `node -p "require('node:crypto').randomBytes(32).toString('hex')"`.
+Create the CMS backend first. Use `render.cms.yaml` or set it up manually with the settings and Secret Files in step 4. Set `CMS_STORAGE_MODE=github`, `CMS_GITHUB_BASE_BRANCH=main`, and `CMS_PATH_ROUTING=1`. Set `CMS_ORIGIN` to the exact public HTTPS origin that users will open. Add the staff JSON and App key to the backend only. Run one CMS instance.
 
-Sign in at `/admin/`, preview an edit, then confirm the draft push. Check that the review PR targets `development`. Test changes can stay on the review branch while you verify the editor. The two `cms-review/*` branches are shared across base branches, so use one editor environment at a time against this repository.
+Create the frontend with `render.frontend.yaml` or the table above. Set `CMS_BACKEND_URL` to the backend’s HTTPS service origin and `SITE_URL` to the public HTTPS origin. Set the public enquiry variables as needed. On both services use Node 22.23.5, `NODE_ENV=production`, and turn service previews off.
 
-### Deploy on another host
+Open `/admin/` through the frontend URL. Sign in and test a preview. The frontend forwards `/admin/`, `/api/`, and `/cms-preview/`. Public pages come from the frontend build. The backend handles editor requests, so opening public pages does not call it. GitHub review PRs target `main`, and Render rebuilds the frontend after the merge.
 
-For the public site, set your actual domain in the root `.env`, run `npm run build`, and publish `dist/`. Attach the public and editor domains to their respective services and update DNS through your provider. Configure directory indexes and carry over the headers and redirects in `render.yaml` to the new host. `SITE_URL` sets the origin used by the sitemap and robots.txt.
+Free Web Services can sleep independently and share the workspace’s free instance hours. The first CMS request after idle may take longer. [Render Free limits](https://render.com/docs/free)
 
-```dotenv
-SITE_URL=https://www.example.com
-```
-
-For the editor, run `npm ci --prefix admin` followed by `npm --prefix admin start`. Start from `admin/.env.example` and keep the real values in the ignored `admin/.env` file or the host's private environment settings. Set `NODE_ENV=production`, `CMS_ORIGIN` to the editor's public HTTPS origin, and the paths to the private staff JSON and App PEM files. Keep the GitHub settings and a random `CMS_SESSION_SECRET`. The process listens on `PORT` and defaults to `0.0.0.0` in production. Set `CMS_HOST` to bind a different address.
-
-```dotenv
-NODE_ENV=production
-CMS_ORIGIN=https://staff.example.com
-CMS_STAFF_FILE=/srv/secret/cms-staff.json
-CMS_GITHUB_KEY_FILE=/srv/secret/cms-github-app.pem
-```
-
-If your host terminates HTTPS before forwarding requests, set `CMS_TRUST_PROXY` to the trusted proxy address or subnet. For example, use `loopback` for a proxy on the same machine, or `1` for exactly one trusted proxy when the app cannot be reached directly. The proxy must replace incoming `X-Forwarded-*` headers. Run one CMS instance and check `/healthz` and `/admin/` on the custom domain. [Express proxy configuration](https://expressjs.com/en/guide/behind-proxies/)
+[Web Service setup](https://render.com/docs/web-services#deploy-your-own-code) · [Linux VPS setup](VPS-DEPLOYMENT.md)
 
 ## Preview
 

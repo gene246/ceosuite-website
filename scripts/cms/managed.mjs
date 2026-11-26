@@ -279,8 +279,12 @@ export async function copyPublishedMedia(destination,snapshot,readMedia) {
   }
 }
 
-export async function writeManaged(destination, snapshot, context, readMedia,{onDemand=false,mediaCopied=false}={}) {
+export async function writeManaged(destination, snapshot, context, readMedia,{onDemand=false,mediaCopied=false,previewBase=''}={}) {
   const write = async (file,body) => {
+    if(previewBase) {
+      body=body.replace(/(["'])(\/shared\/cms-media\/)/g,'$1'+previewBase+'$2');
+      if(file.endsWith('.html')) body=body.replace(/(URL=)(\/(?!\/))/gi,'$1'+previewBase+'$2');
+    }
     const output=path.join(destination,file);
     await fs.mkdir(path.dirname(output),{recursive:true});
     await fs.writeFile(output,body);

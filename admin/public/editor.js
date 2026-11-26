@@ -34,7 +34,7 @@ function markDirty(value) {
   syncActions();
 }
 function syncActions() {
-  get('request-review').disabled=dirty||busy||!state?.status.changed;
+  get('request-review').disabled=dirty||busy||!state?.status.changed||state.status.publication?.state==='building';
   get('preview').disabled=busy||!state;
   get('view-changes').disabled=busy||!state?.status.changed;
 }
@@ -120,14 +120,16 @@ function submit(form, collect, afterSave) {
   form.onsubmit=task(async ()=>{
     const change=collect();
     const rows=recordDiff(change.category,change.id,record(change.category,change.id),change.value??undefined);
-    if(!rows.length) {markDirty(false);show('No changes to push.');return;}
+    if(!rows.length) {markDirty(false);show('No changes to save.');return;}
     const archiving=rows.some(row=>row.after===true&&['Archive this office','Archive this market'].includes(row.label));
+    const disk=state.mode==='disk';
     if(!await confirmDiff('Review changes',rows,archiving?'This archives the item in the draft.':'',
-      'Push draft','Push changes to GitHub?','The public site updates after approval and merge.')) return;
+      disk?'Save draft':'Push draft',disk?'Save these changes?':'Push changes to GitHub?',
+      disk?'The public site updates when you publish.':'The public site updates after approval and merge.')) return;
     applyDraft(await api(endpoint('/draft'),{method:'PUT',json:{...change,version:state.draft.version}}));
     afterSave?.(change);
     await render();
-    show('Draft pushed to GitHub.');
+    show(disk?'Draft saved.':'Draft pushed to GitHub.');
   });
 }
 function applyDraft(draft) {
@@ -400,7 +402,7 @@ async function offices() {
   const preview=photoPanel(form,original,photo,async key=>{photo=key;markDirty(true);show('Photo uploaded. Save the draft to attach it.');});
   if(original&&editable) action(form,'Use original photo',async()=>{
     if(!photo) {show('The original photo is already selected.');return;}
-    if(!await ask({title:'Use the original photo?',description:'The replacement stays in the draft until you push this edit.',accept:'Use original'})) return;
+    if(!await ask({title:'Use the original photo?',description:'Save the draft to apply this change.',accept:'Use original'})) return;
     photo=null;
     preview.src=original;
     preview.alt='Original photo';
@@ -479,7 +481,7 @@ async function media() {
   const img=photoPanel(form,original,picked,async key=>{picked=key;markDirty(true);show('Photo uploaded. Save the draft to attach it.');});
   if(editable) action(form,'Use original photo',async ()=>{
     if(!picked) {show('The original photo is already selected.');return;}
-    if(!await ask({title:'Use the original photo?',description:'The replacement stays in the draft until you push this edit.',accept:'Use original'})) return;
+    if(!await ask({title:'Use the original photo?',description:'Save the draft to apply this change.',accept:'Use original'})) return;
     picked=null;
     img.src=original;
     img.alt='Original photo';
@@ -597,8 +599,11 @@ function updateLocales() {
 }
 function status(info) {
   state.status=info;
-  get('review-status').textContent=info.review?'Pull request #'+info.review.number+' open':
-    info.changed?'Draft awaiting review':'Up to date';
+  const disk=state.mode==='disk';
+  get('request-review').textContent=disk?'Publish':'Request GitHub review';
+  get('review-status').textContent=disk&&info.publication?.state==='building'?'Building site…':
+    disk&&info.publication?.state==='failed'?'Publish failed':
+    info.review?'Pull request #'+info.review.number+' open':info.changed?(disk?'Draft ready to publish':'Draft awaiting review'):'Up to date';
   const review=get('review-link');
   review.hidden=!info.review;
   if(info.review) review.href=info.review.url;
@@ -616,7 +621,7 @@ async function loadBrand() {
   const nav=get('categories');
   nav.replaceChildren();
   for(const [key,name] of Object.entries(categories)) {
-    if(key==='markets'&&brandSelect.value==='workwise') continue;
+    if((key==='markets'&&brandSelect.value==='workwise')||(key==='history'&&state.mode==='disk')) continue;
     const button=action(nav,name,async()=>{
       if(category===key||!await mayDiscard()) return;
       category=key;
@@ -626,10 +631,52 @@ async function loadBrand() {
     button.dataset.category=key;
   }
   status(state.status);
+  if(state.mode==='disk'&&state.status.publication?.state==='building') watchPublication(brandSelect.value,state.status.publication);
+  if(state.mode==='disk'&&state.status.publication?.state==='failed') show(state.status.publication.message,true);
   await render();
 }
+
+const watched=new Set();
+function watchPublication(brand,job) {
+  if(!job||watched.has(brand)) return;
+  watched.add(brand);
+  const url='/api/brands/'+brand;
+  async function poll() {
+    try {
+      const result=await api(url+'/publication');
+      if(result?.state==='building'&&result.id===job.id) {setTimeout(poll,1500);return;}
+      watched.delete(brand);
+      if(brandSelect.value!==brand||state?.mode!=='disk') return;
+      const latest=await api(url+'/editor');
+      if(brandSelect.value!==brand||state?.mode!=='disk') return;
+      state.published=latest.published;
+      const sameDraft=equal(latest.draft.content,state.draft.content);
+      if(sameDraft) state.draft.version=latest.draft.version;
+      status({...latest.status,changed:!equal(state.draft.content,state.published)});
+      if(result?.id!==job.id) show('Publication status changed. Check the live site before retrying.',true);
+      else if(result.state==='failed') show(result.message,true);
+      else if(sameDraft) show('Published.');
+      else show('Published. Reload to see the latest saved draft.');
+    } catch {
+      watched.delete(brand);
+      if(brandSelect.value===brand&&state?.mode==='disk') {
+        show('Could not check the build. Reload the editor to see its status.',true);
+      }
+    }
+  }
+  setTimeout(poll,1500);
+}
+
 async function requestReview() {
   if(dirty) throw Error('Save the form before requesting review.');
+  if(state.mode==='disk') {
+    if(!await confirmDiff('Review changes to publish',pendingDiff(),'','Publish','Publish this draft?',
+      'This builds both sites and publishes the selected brand’s saved draft.','Published','Draft')) return;
+    const job=await api(endpoint('/publish'),{method:'POST',json:{version:state.draft.version}});
+    status({...state.status,publication:job});
+    watchPublication(brandSelect.value,job);
+    return;
+  }
   if(!await confirmDiff('Review draft against published',pendingDiff(),'These are the changes in the review branch.',
     'Request review','Request GitHub review?','GitHub will open or reuse a pull request.','Published','Draft')) return;
   const review=await api(endpoint('/review'),{method:'POST',json:{version:state.draft.version}});

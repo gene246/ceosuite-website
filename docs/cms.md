@@ -1,6 +1,6 @@
 # Fixed-template CMS
 
-The editor keeps the existing CEO SUITE and Work Wise templates. Staff can preview their form edits, review the changed fields, confirm a push to a draft branch, and request GitHub review. A maintainer merges the pull request. The static site is built from the merged commit.
+The editor keeps the existing CEO SUITE and Work Wise templates. In GitHub mode, staff preview edits, push to a draft branch, and request review. The static site builds from the merged commit. For local draft files and direct publication, see [VPS disk mode](../VPS-DEPLOYMENT.md).
 
 For the GitHub App, branch protection and Render Secret Files, follow [Set up the staff editor](../PROJECT-GUIDE.md#set-up-the-staff-editor).
 

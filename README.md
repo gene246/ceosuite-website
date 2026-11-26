@@ -1,36 +1,31 @@
 # CEO SUITE and Work Wise
 
-This repository contains both brands’ public websites and an optional staff editor. The public site is static and runs on Render. The editor saves changes to GitHub for review and runs without a database.
+Both public sites are static. Staff use `/admin/` on the same hostname. Work on `development` and deploy from `main`.
 
 ## Run locally
 
-Install Node.js 22.23.5 or a newer patch in the Node 22 series. From the project root, run:
+Use Node 22.23.5 or a newer Node 22 patch. Run `npm run dev` from the project root to preview the public site at `http://localhost:8080`.
 
 ```sh
-npm run dev
+npm ci --prefix admin
+npm run mode:view
 ```
 
-Open [localhost:8080](http://localhost:8080/). Press `Ctrl+C` to stop the server. The public site needs no npm install. For custom enquiry settings, copy `.env.example` to `.env` and update the values there.
+For the CMS, copy `admin/.env.example` to `admin/.env` and set up the [staff accounts](PROJECT-GUIDE.md#3-generate-the-staff-password-hashes). In disk mode, set `CMS_DATA_DIR` to an absolute path outside the checkout. Run `npm --prefix admin start` and open `http://localhost:3080/admin/`.
 
-## Where to make changes
+## Choose a CMS mode
 
-| Change | Where to edit |
+| Command | Result |
 | --- | --- |
-| CEO SUITE pages | `ceosuite/` |
-| Work Wise pages | `workwise/` |
-| Shared styles, scripts and locale settings | `shared/` |
-| Staff-managed copy, locations and photos | The staff editor |
+| `npm run mode:view` | Show the effective mode and where it came from. |
+| `npm run mode:switch -- github` | Save drafts to GitHub and request review. This is the Render prototype and the default. |
+| `npm run mode:switch -- disk` | Save drafts and photos to disk. Publish builds and switches the VPS release. |
 
-Edit the source files. Render rebuilds `dist/` and the generated locale pages.
+The switch edits `admin/.env`. Restart the CMS to apply it. Service environment variables take precedence. The root `.env` supplies public settings such as `SITE_URL` and enquiry contacts. Use `.env.example` for those keys. Switching modes leaves each mode’s drafts in its own storage.
 
-## How changes go live
+## Deploy
 
-Staff preview changes in the editor, check the diff, then confirm a push to GitHub for review. Once the pull request is approved and merged into `main`, Render builds and deploys both brands from Git. Developers also use pull requests for source changes.
+- [Render prototype](PROJECT-GUIDE.md#two-render-web-services). Connect both Web Services to `main`. The frontend serves the static build and forwards `/admin/`, `/api/` and private preview requests to the CMS.
+- [Linux VPS](VPS-DEPLOYMENT.md). Set disk mode, build the first release and point Nginx at the live folder. Super and SEO can publish independently. Viewer has read-only access.
 
-Run `npm run validate` before opening a pull request. To build a local copy of the deployed output, run `npm run build` and serve `dist/`.
-
-## More details
-
-- [Set up the staff editor](PROJECT-GUIDE.md#set-up-the-staff-editor) for the GitHub App, branch protection and Render Secret Files.
-- [Deploy on another host](PROJECT-GUIDE.md#deploy-on-another-host) to use your own domains and hosting service.
-- [Project guide](PROJECT-GUIDE.md) for Render deployment, localization, design checks and recovering the reference site.
+Run `npm run validate` for the public site and `npm --prefix admin test` for the CMS. See the [project guide](PROJECT-GUIDE.md) for content paths, localization and build details.

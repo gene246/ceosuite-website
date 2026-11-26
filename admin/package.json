@@ -7,6 +7,7 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
+    "build:live": "node --env-file-if-exists=.env server.mjs --build-live",
     "hash-password": "node hash-password.mjs",
     "test": "node --test"
   },

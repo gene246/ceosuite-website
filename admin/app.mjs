@@ -59,7 +59,7 @@ function trustedProxy(env) {
   return addresses;
 }
 
-export function createApp({accounts,github,env=process.env}) {
+export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk}) {
   const production=env.NODE_ENV==='production'||Boolean(env.RENDER);
   if(production&&!env.CMS_ORIGIN) throw new Error('Set CMS_ORIGIN to the public HTTPS address of the editor.');
   const origin=localEndpoint(env.CMS_ORIGIN||'http://localhost:3080','CMS_ORIGIN',production).origin;
@@ -73,8 +73,8 @@ export function createApp({accounts,github,env=process.env}) {
       formAction:["'self'"],frameAncestors:["'self'"],objectSrc:["'none'"],upgradeInsecureRequests:production?[]:null},
   }});
   const store=new StaffSessions();
-  const photos=stagePhotos();
-  const repository=createRepository(github,photos);
+  const repository=disk||createRepository(github,photos);
+  const previewBase=disk||env.CMS_PATH_ROUTING==='1'?'/cms-preview':'';
   const sessions=session({name:production?'__Host-ceosuite_staff':'ceosuite_staff',secret,store,
     resave:false,saveUninitialized:false,cookie:{httpOnly:true,secure:production,sameSite:'strict',path:'/',maxAge:8*3600000}});
   const origins=(req,_res,next)=>{
@@ -133,7 +133,7 @@ export function createApp({accounts,github,env=process.env}) {
     }]));
     const locales=Object.keys(regionalSettings[brand].locales);
     const markets=brand==='ceosuite'?regionBaseline():{};
-    res.json({draft:{content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions},published:state.published[brand],
+    res.json({mode:disk?'disk':'github',draft:{content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions},published:state.published[brand],
       publishedHiddenVersions:state.publishedFile.hiddenVersions,pages:pageList(brand),locales,
       defaultLocale:regionalSettings[brand].defaultLocale,
       supportedLocales:regionalSettings[brand].regions.flatMap(region=>region.locales),
@@ -151,30 +151,42 @@ export function createApp({accounts,github,env=process.env}) {
     const record=draftRecord(brand,req.body);
     res.json(await repository.save(brand,record.version,{...record,auditId:req.staff.auditId}));
   });
-  editor.post('/review',writeAccess,async(req,res)=>{
-    const {version}=req.body||{};
-    if(typeof version!=='string'||!versionPattern.test(version)) throw clientError(422,'Invalid draft version.');
-    res.json(await repository.submit(req.params.brand,version));
-  });
-  editor.get('/history',async(req,res)=>res.json(await repository.history(req.params.brand)));
-  editor.get('/history/:id',async(req,res)=>{
-    if(!oid.test(req.params.id)) throw clientError(404,'Version not found.');
-    res.json(await repository.history(req.params.brand,req.params.id));
-  });
-  editor.get('/history/:id/media/:file',async(req,res)=>{
-    const {brand,id,file}=req.params;
-    const key=brand+'/'+file;
-    if(!oid.test(id)||!keyPattern.test(key)) throw clientError(404,'Photo not found.');
-    const media=await repository.versionMedia(brand,id,key);
-    res.type(media.type).send(media.bytes);
-  });
-  editor.post('/history/:id',writeAccess,async(req,res)=>{
-    const {version,action}=req.body||{};
-    if(!oid.test(req.params.id)||typeof version!=='string'||!versionPattern.test(version)||!['restore','hide','show'].includes(action)) {
-      throw clientError(422,'Invalid version action.');
-    }
-    res.json(await repository.changeVersion(req.params.brand,version,req.params.id,action,req.staff.auditId));
-  });
+  if(disk) {
+    editor.post('/publish',writeAccess,async(req,res)=>{
+      const {version}=req.body||{};
+      if(typeof version!=='string'||!versionPattern.test(version)) throw clientError(422,'Invalid draft version.');
+      res.status(202).json(await disk.publish(req.params.brand,version));
+    });
+    editor.get('/publication',(req,res)=>{
+      const result=disk.publication();
+      res.json(result?.brand===req.params.brand?result:null);
+    });
+  } else {
+    editor.post('/review',writeAccess,async(req,res)=>{
+      const {version}=req.body||{};
+      if(typeof version!=='string'||!versionPattern.test(version)) throw clientError(422,'Invalid draft version.');
+      res.json(await repository.submit(req.params.brand,version));
+    });
+    editor.get('/history',async(req,res)=>res.json(await repository.history(req.params.brand)));
+    editor.get('/history/:id',async(req,res)=>{
+      if(!oid.test(req.params.id)) throw clientError(404,'Version not found.');
+      res.json(await repository.history(req.params.brand,req.params.id));
+    });
+    editor.get('/history/:id/media/:file',async(req,res)=>{
+      const {brand,id,file}=req.params;
+      const key=brand+'/'+file;
+      if(!oid.test(id)||!keyPattern.test(key)) throw clientError(404,'Photo not found.');
+      const media=await repository.versionMedia(brand,id,key);
+      res.type(media.type).send(media.bytes);
+    });
+    editor.post('/history/:id',writeAccess,async(req,res)=>{
+      const {version,action}=req.body||{};
+      if(!oid.test(req.params.id)||typeof version!=='string'||!versionPattern.test(version)||!['restore','hide','show'].includes(action)) {
+        throw clientError(422,'Invalid version action.');
+      }
+      res.json(await repository.changeVersion(req.params.brand,version,req.params.id,action,req.staff.auditId));
+    });
+  }
   editor.post('/media',writeAccess,rateLimit({windowMs:60000,limit:12,standardHeaders:'draft-8',legacyHeaders:false}),
     express.raw({type:'application/octet-stream',limit:maxImageBytes}),async (req,res)=>{
       const {brand}=req.params;
@@ -233,7 +245,7 @@ export function createApp({accounts,github,env=process.env}) {
       const page=typeof req.body?.page==='string'?req.body.page:'index.html';
       const file=Object.hasOwn(context.routes?.[brand]||routeCatalog[brand],page)?page:'index.html';
       const slug=routeSlug(brand,file,locale,context);
-      const destination=prefix(brand,locale)+(slug?slug+'/':'');
+      const destination=previewBase+prefix(brand,locale)+(slug?slug+'/':'');
       const current=previews.get(id);
       if(current?.identity===identity && current.expires>Date.now()) return res.json({url:destination});
       dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-cms-preview-'));
@@ -242,7 +254,7 @@ export function createApp({accounts,github,env=process.env}) {
         const site=key.split('/')[0];
         const upload=change&&site===brand?photos.get(key):null;
         return (upload||await repository.readDraftMedia(site,key,site===brand?state:{baseCommit:state.baseCommit})).bytes;
-      },{onDemand:true});
+      },{onDemand:true,previewBase});
       await removePreview(id);
       previews.set(id,{dir,identity,context,expires:Date.now()+10*60000});
       dir=null;
@@ -254,7 +266,7 @@ export function createApp({accounts,github,env=process.env}) {
   });
 
   app.use('/api',(_req,res)=>res.status(404).json({error:'API endpoint not found.'}));
-  app.use((req,res,next)=>{
+  app.use(previewBase||'/',(req,res,next)=>{
     if(!['GET','HEAD'].includes(req.method)||req.path==='/cms-revision.json'||req.path.startsWith('/admin')) return next();
     if(!req.get('cookie')?.includes(production?'__Host-ceosuite_staff=':'ceosuite_staff=')) return next();
     sessions(req,res,async error=>{
@@ -266,7 +278,7 @@ export function createApp({accounts,github,env=process.env}) {
           'Content-Security-Policy':previewPolicy,'Referrer-Policy':'no-referrer'});
         express.static(preview.dir,{dotfiles:'deny',etag:false,maxAge:0,cacheControl:false})(req,res,error=>{
           if(error) return next(error);
-          servePreviewSource(req,res,preview.context).then(sent=>{if(!sent) next();},next);
+          servePreviewSource(req,res,preview.context,previewBase).then(sent=>{if(!sent) next();},next);
         });
       } catch(err) {next(err);}
     });
@@ -284,14 +296,26 @@ export function createApp({accounts,github,env=process.env}) {
     store.close();
     photos.close();
     for(const id of previews.keys()) await removePreview(id);
+    await disk?.waitForPublish();
   };
   return app;
 }
 
-async function servePreviewSource(req,res,context) {
+function previewHtml(html,base) {
+  if(!base) return html;
+  return html.replace(/(\b(?:href|src|poster|action|content|data-src|data-href)=["'])(\/(?!\/))/gi,'$1'+base+'$2')
+    .replace(/(\bsrcset=["'])([^"']*)/gi,(_all,label,value)=>label+value.replace(/(^|,\s*)(\/(?!\/))/g,'$1'+base+'$2'))
+    .replace(/<head\b[^>]*>/i,head=>head+'<script src="/admin/preview-navigation.js" defer></script>');
+}
+
+async function servePreviewSource(req,res,context,base) {
+  if(base&&req.path==='/') {
+    res.redirect(base+prefix('ceosuite',(context.settings||regionalSettings).ceosuite.defaultLocale));
+    return true;
+  }
   const localized=resolveLocaleRoute(req.url,context);
   if(localized) {
-    res.type('html').send(renderLocalePage(localized,context));
+    res.type('html').send(previewHtml(renderLocalePage(localized,context),base));
     return true;
   }
   const pathname=decodeURIComponent(req.path).replaceAll('\\','/');
@@ -300,12 +324,12 @@ async function servePreviewSource(req,res,context) {
   const [,brand,...parts]=pathname.split('/');
   const file=parts.join('/');
   if (!file && brands.includes(brand)) {
-    res.redirect(prefix(brand,(context.settings||regionalSettings)[brand].defaultLocale));
+    res.redirect(base+prefix(brand,(context.settings||regionalSettings)[brand].defaultLocale));
     return true;
   }
   if (context.routes?.[brand] && Object.hasOwn(routeCatalog[brand],file) && !Object.hasOwn(context.routes[brand],file)) return false;
   if (context.publicData?.[brand] && Object.hasOwn(context.routes[brand],file)) {
-    res.type('html').send(await renderManagedSource(brand,file,context));
+    res.type('html').send(previewHtml(await renderManagedSource(brand,file,context),base));
     return true;
   }
   const directory=await fs.realpath(path.join(root,brand));
@@ -314,7 +338,8 @@ async function servePreviewSource(req,res,context) {
   catch(error) {if(['ENOENT','ENOTDIR'].includes(error.code)) return false;throw error;}
   const relative=path.relative(directory,actual);
   if (path.isAbsolute(relative)||relative.startsWith('..')||!(await fs.stat(actual)).isFile()) return false;
-  res.sendFile(actual);
+  if(base&&actual.endsWith('.html')) res.type('html').send(previewHtml(await fs.readFile(actual,'utf8'),base));
+  else res.sendFile(actual);
   return true;
 }
 
