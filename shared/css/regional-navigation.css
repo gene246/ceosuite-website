@@ -2,6 +2,8 @@
 .regional-controls,.regional-panel{--regional-accent:#772b35;--regional-hover:#eee5df;--regional-pressed:#e5d7cf;--regional-selected-hover:#63232d}
 .regional-controls{display:flex;align-items:center;gap:4px;flex:none;position:relative;font-family:var(--ui,Arial,sans-serif)}
 header .regional-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:40px;padding:8px;border:0;border-radius:10px;background:transparent;color:inherit;font:600 13px/1 var(--ui,Arial,sans-serif);cursor:pointer;box-shadow:none;transition:background-color .18s cubic-bezier(.2,.7,.3,1),color .18s ease,transform .18s cubic-bezier(.2,.7,.3,1);-webkit-tap-highlight-color:transparent}
+html[data-site] header.workspace-header .regional-trigger{color:var(--chrome-text,#28231f)}
+html[data-site] header.workspace-header .regional-trigger>span{color:inherit}
 header .regional-trigger:before,header .regional-trigger:after{display:none!important}
 header .regional-trigger[aria-expanded="true"]{background:var(--regional-hover);color:var(--regional-accent)}
 header .regional-trigger:active{background:var(--regional-pressed);transform:scale(.95);transition-duration:90ms}
