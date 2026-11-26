@@ -46,7 +46,7 @@ The scripts use the existing Python/lxml tooling and perform GET requests only. 
 
 The renderer rejects stale template offsets after an HTML edit. Recompile that page before building; the preview reports the problem without stopping its server.
 
-In CMS-managed builds, reviewed text overrides are applied after the official patches. The build marks edited text so browser localization preserves it. The CMS leaves checked-in packs and their template checksums in place. Locale-specific edits fall back to approved repository copy where no override exists. See [Fixed-template CMS](cms.md).
+The static build applies merged CMS overrides from `content/` after the official patches. It marks edited text so browser localization preserves it. The CMS leaves checked-in packs and template checksums in place. Locale-specific edits fall back to approved repository copy where no override exists. See [Fixed-template CMS](cms.md).
 
 ## Why generated countries are ignored
 

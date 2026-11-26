@@ -11,7 +11,7 @@
     import('./chat-preview.js');
   }
   import('./section-flow.js');
-  import('./regional-navigation.js');
+  const regionalNavigation = import('./regional-navigation.js');
   if (site === 'ceosuite') import('./photo-glass.js');
   else import('./office-caption-sizing.js');
   const base = new URL(root.dataset.siteRoot || './', location.href);
@@ -67,8 +67,9 @@
       menu.className = 'regional-menu-options';
       menu.id = 'region-options-' + (item.closest('.mobile-menu') ? 'mobile' : 'desktop');
       button.setAttribute('aria-controls',menu.id);
-      import('./location-directory.js').then(({countryGroups,stateUrl,directory})=>{
-        const groups=countryGroups(site==='workwise'?directory.filter(o=>o.href.includes('/workwise/')):directory);
+      Promise.all([import('./location-directory.js'),regionalNavigation.then(({regionalContext})=>regionalContext)]).then(([{countryGroups,stateUrl,directory},{settings,locale,selectedLanguage,countryName}])=>{
+        const groups=countryGroups(site==='workwise'?directory.filter(o=>o.href.includes('/workwise/')):directory,locale);
+        const regionsByName=new Map(settings.ceosuite.regions.map(region=>[region.name,region]));
         for(const market of window.CMS_PUBLISHED?.markets||[]) {
           if(market.flag.endsWith('/global.svg')&&!groups.some(group=>group.country===market.name)) {
             groups.push({country:market.name,states:[],homepage:'/'+market.defaultLocale+'/'});
@@ -76,8 +77,14 @@
         }
         for(const group of groups) {
           const row=document.createElement('li');
-          const label=document.createElement('span');label.className='location-country-label';label.textContent=group.country;
+          const region=regionsByName.get(group.country);
+          const label=document.createElement('span');
+          label.className='location-country-label';
+          // Page snapshots can substitute a different market for the same source text.
+          label.translate=false;
+          label.textContent=region?countryName(region):group.country;
           const states=document.createElement('ul');
+          if(selectedLanguage==='en')states.translate=false;
           for(const state of group.states) {
             const li=document.createElement('li'),link=document.createElement('a');
             link.href=site==='workwise'?local('locations.html'):stateUrl(state.name);link.textContent=state.displayName||state.name;
@@ -86,7 +93,7 @@
           }
           if(group.homepage) {
             const li=document.createElement('li'),link=document.createElement('a');
-            link.href=group.homepage;link.textContent=group.country;li.append(link);states.append(li);
+            link.href=group.homepage;link.translate=false;link.textContent=label.textContent;li.append(link);states.append(li);
           }
           row.append(label,states);menu.append(row);
         }

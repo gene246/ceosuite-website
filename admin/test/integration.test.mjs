@@ -1,249 +1,497 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {once} from 'node:events';
-import {createServer} from 'node:http';
-import {randomBytes} from 'node:crypto';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
-import {fileURLToPath} from 'node:url';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import bcrypt from 'bcrypt';
+import {once} from 'node:events';
+import {createServer} from 'node:http';
+import {generateKeyPairSync,randomBytes} from 'node:crypto';
+import {execFile,spawn} from 'node:child_process';
+import {promisify} from 'node:util';
+import {fileURLToPath} from 'node:url';
 import sharp from 'sharp';
+import bcrypt from 'bcrypt';
 import {createApp} from '../app.mjs';
-import {createPool,one} from '../database.mjs';
-import {createStorage,validateImage} from '../storage.mjs';
-import {loadPublished,prepareSnapshot,writeManaged} from '../../scripts/cms/managed.mjs';
-import {exteriorSlot} from '../../scripts/cms/snapshot.mjs';
-import {originalExterior} from '../../scripts/cms/baseline.mjs';
-import {regionalSettings} from '../../scripts/locale-routes.mjs';
+import {createGitHub} from '../github.mjs';
+import {readStaff} from '../staff-file.mjs';
+import {hashPassword} from '../hash-password.mjs';
+import {githubFixture} from './github-fixture.mjs';
+import {createDiskRepository,diskPaths} from '../disk-repository.mjs';
+import {stagePhotos} from '../storage.mjs';
+import {createFrontend} from '../../scripts/frontend-server.mjs';
+import {regionalSettings,renderLocalePage} from '../../scripts/locale-routes.mjs';
+import {copyPublishedMedia,prepareSnapshot} from '../../scripts/cms/managed.mjs';
+import {loadRepositoryContent,photoFile} from '../../scripts/cms/content.mjs';
+import {exteriorSlot,keysOf} from '../../scripts/cms/snapshot.mjs';
 
-const label='MySQL staff → draft → publish → build → preview verification';
-const edition=(locale,office)=>({name:locale==='zh-hk'&&office.market==='hk'?'香港測試辦公室':office.name,
-  city:office.city,address:office.address,headline:office.headline,
-  description:office.description,hours:office.hours||'9am to 5pm'});
-const editions=(locales,office)=>Object.fromEntries(locales.map(locale=>[locale,edition(locale,office)]));
-const image=background=>sharp({create:{width:12,height:12,channels:3,background}}).png().toBuffer();
-const close=server=>new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
+const password='Fixture passphrase for tests only';
+const ceo='/api/brands/ceosuite',wise='/api/brands/workwise';
+const editions=(locales,base)=>Object.fromEntries(locales.map(locale=>[locale,
+  Object.fromEntries(['name','city','address','headline','description'].map(key=>[key,base[key]])),
+]));
+const image=color=>sharp({create:{width:20,height:20,channels:3,background:color}}).png().toBuffer();
 
-test('photo validation decodes supported formats and rejects disguised or truncated files',async()=>{
-  const valid=await image('#ffffff');
-  assert.match((await validateImage('workwise',valid)).key,/^workwise\/.+\.png$/);
-  await assert.rejects(validateImage('ceosuite',Buffer.from('<svg/>')),/valid JPEG/);
-  await assert.rejects(validateImage('ceosuite',valid.subarray(0,30)),/valid JPEG/);
+test('Root mode commands preserve private settings and report environment precedence',async t=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-mode-'));
+  t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+  for(const file of ['scripts/cms-mode.mjs','admin/mode.mjs']) {
+    const destination=path.join(dir,file);
+    await fs.mkdir(path.dirname(destination),{recursive:true});
+    await fs.copyFile(fileURLToPath(new URL('../../'+file,import.meta.url)),destination);
+  }
+  const env={...process.env};
+  delete env.CMS_STORAGE_MODE;
+  const command=(args,override=env)=>promisify(execFile)(process.execPath,[path.join(dir,'scripts/cms-mode.mjs'),...args],{env:override});
+  assert.match((await command(['view'])).stdout,/github \(default\)/);
+  assert.match((await command(['switch','disk'])).stdout,/disk \(admin\/.env\)/);
+  const settings=path.join(dir,'admin','.env');
+  const other='CMS_SESSION_SECRET=fixture-only\r\n# keep this comment\r\n';
+  await fs.writeFile(settings,other+'CMS_STORAGE_MODE="disk" # local\r\n');
+  const outcome=await command(['switch','github'],{...env,CMS_STORAGE_MODE:'disk'});
+  assert.match(outcome.stdout,/disk \(process environment\)/);
+  assert.doesNotMatch(outcome.stdout,/fixture-only/);
+  assert.equal(await fs.readFile(settings,'utf8'),other+'CMS_STORAGE_MODE=github # local\r\n');
 });
 
-test(label,{skip:process.env.CMS_TEST_MYSQL!=='1',timeout:900000},async t=>{
-  const pool=createPool();
-  const migration=createPool(process.env,{migrate:true});
-  const name=(await one(pool,'SELECT DATABASE() AS name')).name;
-  assert.match(name,/^cms_test_[a-z0-9]+$/,'Use a disposable migrated MySQL database.');
-  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-cms-test-'));
-  const uploadDir=path.join(dir,'uploads');
-  let mockFailure=true, mockMarker=null, hookCalls=0;
-  const render=createServer((req,res)=>{
-    if(req.url.startsWith('/hook')) {hookCalls++;res.writeHead(mockFailure?503:200).end();return;}
-    if(mockMarker) res.setHeader('content-type','application/json');
-    res.writeHead(mockMarker?200:404).end(mockMarker?JSON.stringify(mockMarker):'');
-  }).listen(0,'127.0.0.1');
-  await once(render,'listening');
-  const renderUrl='http://127.0.0.1:'+render.address().port;
-  const token=randomBytes(32).toString('hex');
-  const password=randomBytes(20).toString('hex');
-  const hash=await bcrypt.hash(password,12);
-  for(const brand of ['ceosuite','workwise']) {
-    const email=brand+'@test.invalid';
-    const [result]=await migration.execute('INSERT INTO cms_staff (email,password_hash) VALUES (?,?)',[email,hash]);
-    await migration.execute('INSERT INTO cms_staff_brands (staff_id,brand) VALUES (?,?)',[result.insertId,brand]);
-  }
-  await migration.end();
-  const http=createServer().listen(0,'127.0.0.1');
-  await once(http,'listening');
-  const origin='http://127.0.0.1:'+http.address().port;
-  const app=createApp({pool,storage:createStorage({CMS_MEDIA_DIR:uploadDir}),env:{
-    CMS_SESSION_SECRET:randomBytes(32).toString('hex'),CMS_BUILD_TOKEN:token,CMS_ORIGIN:origin,
-    CMS_PREVIEW_SITE_URL:renderUrl,CMS_PREVIEW_DEPLOY_HOOK:renderUrl+'/hook',
-  }});
-  http.on('request',app);
-  t.after(async()=>{
-    await close(http);
-    await close(render);
-    await app.locals.close();
-    await pool.end();
-    await fs.rm(dir,{recursive:true,force:true});
-  });
+test('Disk mode starts without GitHub credentials',async t=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-offline-'));
+  t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+  const staff=path.join(dir,'staff.json');
+  await fs.writeFile(staff,JSON.stringify([{email:'seo@test.invalid',auditId:'test-seo',role:'seo',
+    passwordHash:await hashPassword(password),brands:['ceosuite','workwise']}]));
+  // The child uses the OS environment and a disposable directory instead of the local .env.
+  const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('CMS_')&&key!=='RENDER'));
+  const probe=createServer().listen(0,'127.0.0.1');
+  await once(probe,'listening');
+  const port=probe.address().port;
+  await new Promise(resolve=>probe.close(resolve));
+  const child=spawn(process.execPath,[fileURLToPath(new URL('../server.mjs',import.meta.url))],{
+    env:{...env,NODE_ENV:'development',PORT:String(port),CMS_ORIGIN:'http://127.0.0.1:'+port,
+      CMS_STORAGE_MODE:'disk',CMS_DATA_DIR:path.join(dir,'storage'),CMS_STAFF_FILE:staff,
+      CMS_SESSION_SECRET:randomBytes(32).toString('hex')},windowsHide:true});
+  const exited=once(child,'exit');
+  t.after(async()=>{if(child.exitCode===null) child.kill();await exited;});
+  const stdout=once(child.stdout,'data');
+  await Promise.race([stdout,exited.then(([code])=>{throw new Error('CMS exited during startup: '+code);})]);
+  assert.equal((await client('http://127.0.0.1:'+port).expect('/healthz')).toString(),'ok');
+});
 
-  function visitor() {
-    let cookie='',csrf='';
-    return async (url,{method='GET',body,expected=200,bytes,forged=false,raw=false}={})=>{
-      const headers={cookie,origin};
-      if(!forged) headers['x-cms-csrf']=csrf;
-      if(body) headers['content-type']='application/json';
-      if(bytes) headers['content-type']='application/octet-stream';
-      const res=await fetch(origin+url,{headers,method,body:bytes||JSON.stringify(body),redirect:'manual'});
-      cookie=res.headers.get('set-cookie')?.split(';')[0]||cookie;
-      const data=res.headers.get('content-type')?.includes('json')?await res.json():await res.text();
-      assert.equal(res.status,expected,url+' '+JSON.stringify(data).slice(0,250));
-      if(data.csrf) csrf=data.csrf;
-      return raw?{data,cookie}:data;
-    };
-  }
-  const staff=visitor(), wise=visitor(), outside=visitor();
-  const ceo='/api/brands/ceosuite', ww='/api/brands/workwise';
-  const published=()=>loadPublished({CMS_BUILD_URL:origin,CMS_BUILD_TOKEN:token});
-  const save=(actor,base,version,category,id,value,expected=200)=>actor(base+'/draft',{method:'PUT',body:{version,category,id,value},expected});
-  const publish=(actor,base,version,restoreId,expected=201)=>actor(base+'/publish',{method:'POST',body:{version,restoreId},expected});
-  const upload=async (actor,base,color)=>(await actor(base+'/media',{method:'POST',bytes:await image(color),expected:201})).key;
-  const checkPhotos=async (photo,label)=>{
-    if(process.env.CMS_TEST_BROWSER!=='1') return;
-    await staff(ceo+'/preview',{method:'POST',body:{page:'index.html',locale:'en-sg'}});
-    const {cookie}=await staff('/api/session',{raw:true});
-    await promisify(execFile)('python',[fileURLToPath(new URL('./photos.py',import.meta.url))],{
-      timeout:45000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_COOKIE:cookie,CMS_BROWSER_PHOTO:photo},
-    });
-    t.diagnostic('Singapore globe photo verified in both states and languages: '+label);
+test('Disk CMS persists photos, isolates same-origin previews and switches live output after a successful publish',async t=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-disk-'));
+  t.after(()=>fs.rm(dir,{recursive:true,force:true}));
+  const frontendDir=path.join(dir,'frontend');
+  await fs.mkdir(frontendDir);
+  await fs.writeFile(path.join(frontendDir,'index.html'),'Public frontend');
+  const {live,root}=diskPaths(path.join(dir,'storage'));
+  let fail=false, pause, buildStarted;
+  const builder=async directory=>{
+    buildStarted?.();
+    if(pause) await pause;
+    if(fail) throw new Error('Synthetic build failure');
+    if(process.env.CMS_TEST_DISK_BUILD==='1') {
+      await promisify(execFile)(process.execPath,[fileURLToPath(new URL('../build-release.mjs',import.meta.url)),directory,path.join(root,'uploads')]);
+      return;
+    }
+    const snapshot=JSON.parse(await fs.readFile(path.join(directory,'content.json'),'utf8'));
+    const site=path.join(directory,'site');
+    await fs.mkdir(site);
+    for(const file of ['index.html','robots.txt','cms-revision.json']) await fs.writeFile(path.join(site,file),snapshot.revision);
   };
-  assert.equal((await published()).snapshot.revision,'0');
-  await outside(ceo+'/editor',{expected:401});
-  await outside('/api/build/snapshot',{expected:401});
-  await staff('/api/session');
-  await staff('/api/login',{method:'POST',body:{email:'ceosuite@test.invalid',password},forged:true,expected:403});
-  await staff('/api/login',{method:'POST',body:{email:'ceosuite@test.invalid',password}});
-  await checkPhotos(originalExterior,'original');
-  await wise('/api/session');
-  await wise('/api/login',{method:'POST',body:{email:'workwise@test.invalid',password}});
-  await staff(ww+'/editor',{expected:403});
-  await save(staff,ww,'0','contact','main',{email:'wrong@test.invalid'},403);
-  await save(wise,ww,'0','markets','nz',{},422);
-  await save(wise,ww,'0','offices','wrong-market',{market:'nz',city:'Auckland'},422);
-  await staff(ceo+'/media',{method:'POST',bytes:Buffer.from('fake image'),expected:422});
-  const slotA=await upload(staff,ceo,'#eeeeee');
-  const slotB=await upload(staff,ceo,'#cc0000');
-  const wisePhoto=await upload(wise,ww,'#0000cc');
-
-  let v=(await save(staff,ceo,'0','media',exteriorSlot,slotA)).version;
-  assert.equal((await published()).snapshot.brands.ceosuite.media[exteriorSlot],undefined);
-  await save(wise,ww,'0','offices','brand-photo',{name:'Brand photo',market:'hk',city:'Hong Kong',photo:slotA},422);
-  const a=await publish(staff,ceo,v);
-  assert.match(a.status.message,/deploy request failed/);
-  assert.equal(hookCalls,1);
-  mockFailure=false;
-  const retry=await staff(ceo+'/retry',{method:'POST'});
-  assert.equal(retry.message,'Saved, waiting for website');
-  const aInput=await published();
-  assert.equal(aInput.snapshot.brands.ceosuite.media[exteriorSlot],slotA);
-  const [slotBrand,slotFile]=slotB.split('/');
-  const unreleased=await fetch(origin+'/api/build/revisions/'+a.revision+'/media/'+slotBrand+'/'+slotFile,{headers:{authorization:'Bearer '+token}});
-  assert.equal(unreleased.status,404);
-  mockMarker={schema:1,revision:a.revision,release:'old-release'};
-  assert.notEqual((await staff(ceo+'/status')).state,'live');
-  mockMarker={...mockMarker,release:aInput.snapshot.release};
-  assert.equal((await staff(ceo+'/status')).state,'live');
-  await checkPhotos('/shared/cms-media/'+slotA,'A');
-
-  v=(await save(staff,ceo,v,'media',exteriorSlot,slotB)).version;
-  await publish(staff,ceo,v);
-  assert.equal((await published()).snapshot.brands.ceosuite.media[exteriorSlot],slotB);
-  assert.equal((await aInput.readMedia(slotA)).length>0,true);
-  await checkPhotos('/shared/cms-media/'+slotB,'B');
-  v=(await save(staff,ceo,v,'media',exteriorSlot,null)).version;
-  await publish(staff,ceo,v);
-  assert.equal((await published()).snapshot.brands.ceosuite.media[exteriorSlot],undefined);
-  await checkPhotos(originalExterior,'restored');
-
-  v=(await save(staff,ceo,v,'markets','nz',{name:'New Zealand',order:10,currency:'NZD',languages:['en'],defaultLanguage:'en'})).version;
-  const officeBase={name:'Fixture Office',market:'nz',city:'Auckland',address:'1 Test Street, Auckland',
-    headline:'Auckland workspace',description:'A test building.',lat:-36.85,lon:174.76,photo:slotA};
-  const office={...officeBase,translations:editions([...regionalSettings.ceosuite.regions.flatMap(region=>region.locales),'en-nz'],officeBase)};
-  v=(await save(staff,ceo,v,'offices','fixture-office',office)).version;
-  await save(staff,ceo,'0','contact','main',{email:'stale@test.invalid'},409);
-  const ceoOfficeRevision=await publish(staff,ceo,v);
-  const wiseOfficeBase={...officeBase,market:'hk',city:'Hong Kong',name:'Hong Kong Fixture',address:'1 Test Street, Hong Kong',
-    photo:wisePhoto};
-  const wiseOffice={...wiseOfficeBase,translations:editions(regionalSettings.workwise.regions[0].locales,wiseOfficeBase)};
-  let w=(await save(wise,ww,'0','offices','only-hong-kong',wiseOffice)).version;
-  v=(await save(staff,ceo,v,'offices','fixture-office',{...office,name:'Fixture Renamed',address:'2 Test Street, Auckland'})).version;
-  await Promise.all([publish(staff,ceo,v),publish(wise,ww,w)]);
-  let snapshot=(await published()).snapshot;
-  assert.equal(snapshot.brands.ceosuite.offices['fixture-office'].name,'Fixture Renamed');
-  assert.equal(snapshot.brands.workwise.offices['only-hong-kong'].name,'Hong Kong Fixture');
-
-  v=(await save(staff,ceo,v,'offices','fixture-office',{...office,archived:true})).version;
-  const archived=await publish(staff,ceo,v);
-  assert.equal(prepareSnapshot((await published()).snapshot).routes.ceosuite['location/fixture-office.html'],undefined);
-  await staff(ceo+'/preview',{method:'POST',body:{page:'locations.html',locale:'en-sg'}});
-  await staff('/en-nz/location/fixture-office/',{expected:404});
-  await publish(wise,ww,w,archived.revision,404);
-  w=(await save(wise,ww,w,'offices','only-hong-kong',{...wiseOffice,hours:'9am to 5pm'})).version;
-  await Promise.all([publish(staff,ceo,v,ceoOfficeRevision.revision),publish(wise,ww,w)]);
-  snapshot=(await published()).snapshot;
-  assert.equal(snapshot.brands.ceosuite.offices['fixture-office'].address,office.address);
-  assert.equal(snapshot.brands.workwise.offices['only-hong-kong'].market,'hk');
-  assert.equal(snapshot.brands.workwise.offices['only-hong-kong'].hours,'9am to 5pm');
-  v=(await staff(ceo+'/editor')).draft.version;
-
-  const editedCopy={english:'Test Workspace Heading',chinese:'测试办公室标题'};
-  const pageFields={};
-  for (const [locale,text] of [['en-sg',editedCopy.english],['zh-sg',editedCopy.chinese]]) {
-    const fields=await staff(ceo+'/fields?'+new URLSearchParams({page:'index.html',locale}));
-    const field=Object.entries(fields).find(([,item])=>item.label==='Heading')[0];
-    pageFields[locale]={[field]:text};
+  const pointer=()=>process.platform==='win32'?fs.readFile(live,'utf8'):fs.readlink(live);
+  const photos=stagePhotos();
+  const disk=await createDiskRepository(root,photos,{builder});
+  await disk.rebuildPublished();
+  const initial=await pointer();
+  const server=createServer().listen(0,'127.0.0.1');
+  await once(server,'listening');
+  const backend='http://127.0.0.1:'+server.address().port;
+  const front=createFrontend({directory:frontendDir,backendUrl:backend}).listen(0,'127.0.0.1');
+  await once(front,'listening');
+  const origin='http://127.0.0.1:'+front.address().port;
+  const passwordHash=await hashPassword(password);
+  const accounts=new Map(['super','seo','viewer'].map(role=>[role+'@test.invalid',
+    {email:role+'@test.invalid',role,brands:['ceosuite','workwise'],passwordHash}]));
+  const app=createApp({accounts,disk,photos,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
+  server.on('request',app);
+  t.after(async()=>{
+    await Promise.all([front,server].map(service=>new Promise(resolve=>service.close(resolve))));
+    await app.locals.close();
+  });
+  const seo=client(origin),superUser=client(origin),viewer=client(origin);
+  for(const [role,staff] of [['seo',seo],['super',superUser],['viewer',viewer]]) {
+    await staff.expect('/api/session');
+    await staff.expect('/api/login',200,{method:'POST',body:{email:role+'@test.invalid',password}});
   }
-  v=(await save(staff,ceo,v,'pages','index.html',pageFields)).version;
-  v=(await save(staff,ceo,v,'contact','main',{instagram:'https://www.instagram.com/cms-test/'})).version;
-  v=(await save(staff,ceo,v,'contact','nz',{email:'nz@test.invalid'})).version;
-  v=(await save(staff,ceo,v,'media',exteriorSlot,slotB)).version;
-  await publish(staff,ceo,v);
-  const preview=await staff(ceo+'/preview',{method:'POST',body:{page:'location/fixture-office.html',locale:'en-nz'}});
-  assert.equal(preview.url,'/en-nz/location/fixture-office/');
-  await outside(preview.url,{expected:404});
-  assert.match(await staff(preview.url),/data-cms-office="fixture-office"/);
+  assert.match((await seo.expect('/admin/')).toString(),/Website content editor/);
+  assert.equal((await seo.expect('/')).toString(),'Public frontend');
+  assert.equal((await seo.expect(ceo+'/editor')).mode,'disk');
+  const version=async (staff,brand)=>(await staff.expect(brand+'/editor')).draft.version;
+  const save=(staff,brand,change,code=200)=>staff.expect(brand+'/draft',code,{method:'PUT',body:change});
+  const post=(staff,brand,route,body,code=200)=>staff.expect(brand+route,code,{method:'POST',body});
+  const upload=await seo.expect(ceo+'/media',201,{method:'POST',bytes:await image('#aaaaff')});
+  const edit={version:await version(seo,ceo),category:'media',id:exteriorSlot,value:upload.key};
+  const preview=await post(seo,ceo,'/preview',{locale:'en-sg',change:edit});
+  assert.equal(preview.url,'/cms-preview/en-sg/');
+  assert.match((await seo.expect(preview.url)).toString(),/\/cms-preview\/shared\/js\/regional-navigation.js/);
+  await client(origin).expect(preview.url,404);
+  const mediaPath='/cms-preview/shared/cms-media/'+upload.key;
+  await seo.expect(mediaPath);
+  await viewer.expect(mediaPath,404);
+  await save(seo,ceo,edit);
+  await save(superUser,ceo,edit,409);
+  await save(viewer,ceo,{...edit,version:await version(viewer,ceo)},403);
+  await post(viewer,ceo,'/publish',{version:await version(viewer,ceo)},403);
+  await seo.expect(ceo+'/history',404);
+  await save(superUser,wise,{version:await version(superUser,wise),category:'contact',id:'main',value:{email:'draft@test.invalid'}});
+  const recovered=await createDiskRepository(root,undefined,{builder});
+  assert.equal((await recovered.readState('ceosuite')).draft.media[exteriorSlot],upload.key);
+  assert((await recovered.readMedia('ceosuite',upload.key)).bytes.length>0);
+  assert.equal(await pointer(),initial);
   if(process.env.CMS_TEST_BROWSER==='1') {
-    const {cookie}=await staff('/api/session',{raw:true});
+    await promisify(execFile)('python',[fileURLToPath(new URL('./disk-browser.py',import.meta.url))],{
+      timeout:60000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password}});
+    assert.equal(disk.publication(),null);
+    t.diagnostic('Disk browser passed: same-domain preview navigation and canceled publication.');
+  }
+  let resume;
+  pause=new Promise(resolve=>{resume=resolve;});
+  const started=new Promise(resolve=>{buildStarted=resolve;});
+  const job=await post(seo,ceo,'/publish',{version:await version(seo,ceo)},202);
+  try {
+    await started;
+    assert.equal(job.state,'building');
+    assert.equal(await pointer(),initial);
+    assert.equal((await seo.expect(ceo+'/publication')).id,job.id);
+    await post(superUser,wise,'/publish',{version:await version(superUser,wise)},409);
+    await save(superUser,ceo,{version:await version(superUser,ceo),category:'contact',id:'main',value:{email:'next@test.invalid'}});
+  } finally {resume();}
+  await disk.waitForPublish();
+  const activated=await pointer();
+  assert.notEqual(activated,initial);
+  assert.equal((await seo.expect(ceo+'/publication')).state,'published');
+  const after=await recovered.readState('ceosuite');
+  assert.equal(after.published.ceosuite.media[exteriorSlot],upload.key);
+  assert.deepEqual(after.published.ceosuite.contact,{});
+  assert.deepEqual(after.published.workwise.contact,{});
+  assert.equal(after.draft.contact.main.email,'next@test.invalid');
+  if(process.env.CMS_TEST_DISK_BUILD==='1') {
+    const site=path.resolve(root,activated);
+    await fs.access(path.join(site,'en-sg','index.html'));
+    await fs.access(path.join(site,'workwise','en-hk','index.html'));
+    await fs.access(path.join(site,'shared','cms-media',upload.key));
+  }
+  fail=true;
+  await post(superUser,wise,'/publish',{version:await version(superUser,wise)},202);
+  await disk.waitForPublish();
+  assert.equal((await superUser.expect(wise+'/publication')).state,'failed');
+  assert.equal(await pointer(),activated);
+});
+
+function client(origin,{publicOrigin=origin,forwardHeaders={}}={}) {
+  let cookie='',csrf='';
+  async function call(url,{method='GET',body,bytes,forged=false,requestOrigin=publicOrigin}={}) {
+    const headers={cookie,...forwardHeaders};
+    if(method!=='GET') Object.assign(headers,{Origin:requestOrigin,'X-CMS-CSRF':forged?'invalid':csrf});
+    if(body) headers['Content-Type']='application/json';
+    if(bytes) headers['Content-Type']='application/octet-stream';
+    const response=await fetch(origin+url,{method,headers,body:bytes||(body?JSON.stringify(body):undefined)});
+    cookie=response.headers.get('set-cookie')?.split(';')[0]||cookie;
+    const data=response.headers.get('content-type')?.includes('application/json')?await response.json():Buffer.from(await response.arrayBuffer());
+    if(data.csrf) csrf=data.csrf;
+    return {status:response.status,data,headers:response.headers};
+  }
+  return Object.assign(call,{
+    async expect(url,expected=200,options) {
+      const response=await call(url,options);
+      assert.equal(response.status,expected,url+' '+String(response.data?.error||''));
+      return response.data;
+    },
+    getCookie:()=>cookie,
+  });
+}
+
+test('Staff file accepts only scoped cost-12 hashes and the CLI helper uses a fresh salt',async t=>{
+  const working=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-staff-fixture-'));
+  t.after(()=>fs.rm(working,{recursive:true,force:true}));
+  const hash=await hashPassword(password);
+  assert.equal(bcrypt.getRounds(hash),12);
+  assert(await bcrypt.compare(password,hash));
+  assert.notEqual(await hashPassword(password),hash);
+  assert.throws(()=>hashPassword('short'));
+  assert.throws(()=>hashPassword('é'.repeat(37)));
+  const file=path.join(working,'cms-staff.json');
+  const entry={email:'CEO@test.invalid',auditId:'ceo-editor',passwordHash:hash,brands:['ceosuite']};
+  await fs.writeFile(file,JSON.stringify([entry]));
+  const legacy=(await readStaff(file)).get('ceo@test.invalid');
+  assert.deepEqual(legacy.brands,['ceosuite']);
+  assert.equal(legacy.role,'seo');
+  await fs.writeFile(file,JSON.stringify([entry,{...entry,email:'ceo@test.invalid'}]));
+  await assert.rejects(readStaff(file),/unique email/);
+  await fs.writeFile(file,JSON.stringify([{...entry,passwordHash:password}]));
+  await assert.rejects(readStaff(file),/bcrypt/);
+  await fs.writeFile(file,JSON.stringify([{...entry,role:'unknown'}]));
+  await assert.rejects(readStaff(file),/valid role/);
+});
+
+test('Editor saves Git drafts, previews privately and requests a review without publishing',async t=>{
+  const working=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-git-fixture-'));
+  t.after(()=>fs.rm(working,{recursive:true,force:true}));
+  const pair=generateKeyPairSync('rsa',{modulusLength:2048});
+  const key=path.join(working,'test.pem');
+  await fs.writeFile(key,pair.privateKey.export({type:'pkcs8',format:'pem'}));
+  const git=githubFixture(pair.privateKey);
+  const env={CMS_GITHUB_REPOSITORY:'example/site',CMS_GITHUB_APP_ID:'1',CMS_GITHUB_INSTALLATION_ID:'2',CMS_GITHUB_KEY_FILE:key};
+  const publicRepo=async (url,options)=>url.endsWith('/repos/example/site')?Response.json({private:false}):git.fetcher(url,options);
+  await assert.rejects(createGitHub(env,publicRepo),/private GitHub repository/);
+  const github=await createGitHub(env,git.fetcher);
+  const staffFile=path.join(working,'cms-staff.json');
+  const passwordHash=await hashPassword(password);
+  await fs.writeFile(staffFile,JSON.stringify([{email:'ceosuite@test.invalid',auditId:'ceo-editor',role:'super',passwordHash,brands:['ceosuite']},
+    {email:'workwise@test.invalid',auditId:'wise-editor',role:'seo',passwordHash,brands:['workwise']},
+    {email:'viewer@test.invalid',auditId:'boss-viewer',role:'viewer',passwordHash,brands:['ceosuite','workwise']}]));
+  const accounts=await readStaff(staffFile);
+  const server=createServer().listen(0,'127.0.0.1');
+  await once(server,'listening');
+  const origin='http://127.0.0.1:'+server.address().port;
+  const app=createApp({accounts,github,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
+  server.on('request',app);
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await app.locals.close();});
+  const staff=client(origin),workwise=client(origin),outside=client(origin),viewer=client(origin);
+  const login=(user,email,expected=200,options={})=>user.expect('/api/login',expected,{method:'POST',body:{email,password},...options});
+  const save=(user,base,version,category,id,value)=>user(base+'/draft',{method:'PUT',body:{version,category,id,value}});
+  const draft=async (...args)=>{
+    const result=await save(...args);
+    assert.equal(result.status,200,result.data.error);
+    return result.data.version;
+  };
+  const submit=(user,base,version,expected=200)=>user.expect(base+'/review',expected,{method:'POST',body:{version}});
+  const upload=async (user,base,color)=>(await user.expect(base+'/media',201,{method:'POST',bytes:await image(color)})).key;
+  await outside.expect('/healthz');
+  await outside.expect(ceo+'/editor',401);
+  await outside.expect('/api/build/snapshot',404);
+  await staff.expect('/api/session');
+  const beforeLogin=staff.getCookie();
+  await login(staff,'ceosuite@test.invalid',403,{forged:true});
+  await login(staff,'unknown@test.invalid',401);
+  await login(staff,'CEOSUITE@test.invalid');
+  assert.notEqual(staff.getCookie(),beforeLogin);
+  await workwise.expect('/api/session');
+  await login(workwise,'workwise@test.invalid');
+  await viewer.expect('/api/session');
+  await login(viewer,'viewer@test.invalid');
+  await staff.expect(wise+'/editor',403);
+  await outside.expect('/admin/cms-staff.json',404);
+  assert.deepEqual(await staff.expect('/api/me'),{email:'ceosuite@test.invalid',brands:['ceosuite'],role:'super'});
+  assert.equal((await workwise.expect('/api/me')).role,'seo');
+  assert.equal((await viewer.expect('/api/me')).role,'viewer');
+  await viewer.expect(wise+'/editor');
+  let version=(await staff.expect(ceo+'/editor')).draft.version;
+  const beforeViewerWrites=git.writes.length;
+  assert.equal((await save(viewer,ceo,version,'contact','main',null)).status,403);
+  await submit(viewer,ceo,version,403);
+  await viewer.expect(ceo+'/media',403,{method:'POST',bytes:await image('#000000')});
+  await viewer.expect(ceo+'/history/'+git.base(),403,{method:'POST',body:{version,action:'restore'}});
+  assert.equal(git.writes.length,beforeViewerWrites);
+  await submit(staff,ceo,version,409);
+  await staff.expect(ceo+'/media',422,{method:'POST',bytes:Buffer.from('invalid image')});
+  const firstPhoto=await upload(staff,ceo,'#eeeeee');
+  const wisePhoto=await upload(workwise,wise,'#0000cc');
+  const secondPhoto=await upload(staff,ceo,'#cc0000');
+  await viewer.expect(ceo+'/media/'+firstPhoto.split('/').at(-1),404);
+  const racers=await Promise.all([
+    save(staff,ceo,version,'media',exteriorSlot,firstPhoto),
+    save(staff,ceo,version,'contact','main',{instagram:'https://www.instagram.com/cms-test/'}),
+  ]);
+  assert.deepEqual(racers.map(r=>r.status).sort(),[200,409]);
+  version=(await staff.expect(ceo+'/editor')).draft.version;
+  version=await draft(staff,ceo,version,'media',exteriorSlot,firstPhoto);
+  version=await draft(staff,ceo,version,'contact','main',{instagram:'https://www.instagram.com/cms-test/'});
+  const review=(await submit(staff,ceo,version));
+  assert.equal(new URL(review.url).hostname,'github.com');
+  assert.deepEqual(await submit(staff,ceo,version),review);
+  assert.equal(git.writes.filter(r=>r.endpoint==='/pulls').length,1);
+  assert.equal(git.read('content/ceosuite.json'),undefined);
+  assert.equal(git.read(photoFile(firstPhoto)),undefined);
+  assert.deepEqual((await staff.expect(ceo+'/editor')).status.review,review);
+  const photoRoute=ceo+'/media/'+firstPhoto.split('/')[1];
+  const photo=await staff(photoRoute);
+  assert.equal(photo.status,200);
+  assert.equal(photo.headers.get('content-type'),'image/png');
+  await workwise.expect(photoRoute,403);
+  git.merge('ceosuite');
+  assert(git.read(photoFile(firstPhoto)));
+  const merged=await staff.expect(ceo+'/editor');
+  assert.equal(merged.status.changed,false);
+  assert.equal(merged.status.review,null);
+  assert.equal((await save(staff,ceo,version,'media',exteriorSlot,secondPhoto)).status,409);
+  version=merged.draft.version;
+
+  version=await draft(staff,ceo,version,'markets','nz',{name:'New Zealand',order:10,currency:'NZD',languages:['en'],defaultLanguage:'en'});
+  const office={name:'Fixture Office',market:'nz',city:'Auckland',address:'1 Test Street, Auckland',
+    headline:'Auckland workspace',description:'A test building.',lat:-36.85,lon:174.76,photo:firstPhoto};
+  version=await draft(staff,ceo,version,'offices','fixture-office',office);
+  await submit(staff,ceo,version,422);
+  office.translations=editions([...regionalSettings.ceosuite.regions.flatMap(region=>region.locales),'en-nz'],office);
+  version=await draft(staff,ceo,version,'offices','fixture-office',office);
+  const pageFields={};
+  const editedCopy={english:'Test Workspace Heading',chinese:'测试办公室标题'};
+  for(const [locale,copy] of [['en-sg',editedCopy.english],['zh-sg',editedCopy.chinese]]) {
+    const fields=await staff.expect(ceo+'/fields?page=index.html&locale='+locale);
+    const heading=Object.keys(fields).find(id=>fields[id].label==='Heading');
+    pageFields[locale]={[heading]:copy};
+  }
+  version=await draft(staff,ceo,version,'pages','index.html',pageFields);
+  version=await draft(staff,ceo,version,'contact','nz',{email:'nz@test.invalid'});
+  const earlierPhotoVersion=version.split(':').at(-1);
+  version=await draft(staff,ceo,version,'media',exteriorSlot,secondPhoto);
+  const latestPhotoVersion=version.split(':').at(-1);
+
+  const wiseOffice={...office,market:'hk',city:'Hong Kong',name:'Hong Kong Fixture',address:'1 Test Street, Hong Kong',photo:wisePhoto};
+  wiseOffice.translations=editions(regionalSettings.workwise.regions[0].locales,wiseOffice);
+  wiseOffice.translations['zh-hk']={...wiseOffice.translations['zh-hk'],name:'香港測試辦公室'};
+  let wiseVersion=(await workwise.expect(wise+'/editor')).draft.version;
+  assert.equal((await save(workwise,wise,wiseVersion,'offices','outside',{...wiseOffice,photo:firstPhoto})).status,422);
+  wiseVersion=await draft(workwise,wise,wiseVersion,'offices','only-hong-kong',wiseOffice);
+  await Promise.all([submit(staff,ceo,version),submit(workwise,wise,wiseVersion)]);
+  git.merge('workwise',{deleteBranch:true});
+  assert.equal((await save(staff,ceo,version,'contact','main',null)).status,409);
+  const preview=await staff.expect(ceo+'/preview',200,{method:'POST',body:{page:'location/fixture-office.html',locale:'en-nz'}});
+  assert.equal(preview.url,'/en-nz/location/fixture-office/');
+  await outside.expect(preview.url,404);
+  const rendered=await staff(preview.url);
+  assert.equal(rendered.status,200);
+  assert.match(rendered.headers.get('cache-control'),/private, no-store/);
+  assert.match(rendered.data.toString(),/Auckland workspace/);
+  await workwise.expect(preview.url,404);
+  assert.equal(JSON.parse(git.read('content/ceosuite.json')).offices['fixture-office'],undefined);
+
+  const unsavedClient=client(origin);
+  await unsavedClient.expect('/api/session');
+  await login(unsavedClient,'ceosuite@test.invalid');
+  const change={version:(await unsavedClient.expect(ceo+'/editor')).draft.version,category:'pages',id:'index.html',value:structuredClone(pageFields)};
+  Object.assign(change.value['en-sg'],{[Object.keys(pageFields['en-sg'])[0]]:'Unsaved preview test'});
+  const previewBody={page:'index.html',locale:'en-sg',change};
+  const writesBeforePreview=git.writes.length;
+  await viewer.expect(ceo+'/preview',403,{method:'POST',body:previewBody});
+  const unsaved=await unsavedClient.expect(ceo+'/preview',200,{method:'POST',body:previewBody});
+  assert.match((await unsavedClient.expect(unsaved.url)).toString(),/Unsaved preview test/);
+  assert.equal(git.writes.length,writesBeforePreview);
+  assert.deepEqual((await viewer.expect(ceo+'/editor')).draft.content.pages['index.html'],pageFields);
+  await viewer.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg'}});
+  const entries=(await viewer.expect(ceo+'/history')).entries;
+  assert(entries.some(row=>row.source==='published'&&Date.parse(row.date)>0));
+  assert(entries.some(row=>row.id===latestPhotoVersion&&row.auditId==='ceo-editor'&&Date.parse(row.date)>0));
+  assert.equal((await viewer.expect(ceo+'/history/'+earlierPhotoVersion)).content.media[exteriorSlot],firstPhoto);
+
+  if(process.env.CMS_TEST_BROWSER==='1') {
     const {stdout}=await promisify(execFile)('python',[fileURLToPath(new URL('./browser.py',import.meta.url))],{
-      timeout:120000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password,CMS_BROWSER_COOKIE:cookie,
-        CMS_BROWSER_EXPECTED:JSON.stringify({...editedCopy,photo:'/shared/cms-media/'+slotB})},
+      timeout:120000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password,
+        CMS_BROWSER_COOKIE:staff.getCookie(),CMS_BROWSER_EXPECTED:JSON.stringify({...editedCopy,heading:Object.keys(pageFields['en-sg'])[0],photo:'/shared/cms-media/'+secondPhoto})},
     });
     t.diagnostic(stdout.trim());
   }
-  const before=(await published()).snapshot;
-  const testBuild=process.env.CMS_TEST_BUILD==='1';
-  const dist=new URL('../../dist/',import.meta.url);
-  const revisionFile=new URL('cms-revision.json',dist);
-  const websiteRunner=mode=>promisify(execFile)(process.execPath,['scripts/build.mjs'],{
-    cwd:fileURLToPath(new URL('../../',import.meta.url)),timeout:300000,
-    env:{...process.env,CMS_MODE:mode,CMS_BUILD_URL:origin,CMS_BUILD_TOKEN:token,SITE_URL:'https://preview.example'},
-  }).then(({stdout})=>t.diagnostic(stdout.trim()),error=>{
-    if(error.stdout) t.diagnostic(error.stdout.trim());
-    throw error;
+  const alterVersion=async (id,action)=>{
+    const current=(await staff.expect(ceo+'/history')).version;
+    return staff.expect(ceo+'/history/'+id,200,{method:'POST',body:{version:current,action}});
+  };
+  await alterVersion(earlierPhotoVersion,'hide');
+  assert((await viewer.expect(ceo+'/history')).entries.find(row=>row.id===earlierPhotoVersion).hidden);
+  const hiddenVersion=(await staff.expect(ceo+'/history')).version;
+  await staff.expect(ceo+'/history/'+earlierPhotoVersion,409,{method:'POST',body:{version:hiddenVersion,action:'restore'}});
+  await alterVersion(earlierPhotoVersion,'show');
+  assert(!(await viewer.expect(ceo+'/history')).entries.find(row=>row.id===earlierPhotoVersion).hidden);
+  assert.equal((await alterVersion(earlierPhotoVersion,'restore')).content.media[exteriorSlot],firstPhoto);
+  const historicalPhoto=ceo+'/history/'+latestPhotoVersion+'/media/'+secondPhoto.split('/').at(-1);
+  assert.equal((await viewer(historicalPhoto)).headers.get('content-type'),'image/png');
+  assert.equal((await alterVersion(latestPhotoVersion,'restore')).content.media[exteriorSlot],secondPhoto);
+  await alterVersion(earlierPhotoVersion,'hide');
+  git.merge('ceosuite');
+  assert.deepEqual(JSON.parse(git.read('content/ceosuite.json')).hiddenVersions,[earlierPhotoVersion]);
+  const checkout=path.join(working,'checkout');
+  const contentFiles=['content/ceosuite.json','content/workwise.json',...[firstPhoto,secondPhoto,wisePhoto].map(photoFile)];
+  for(const file of contentFiles) {
+    const dest=path.join(checkout,file);
+    await fs.mkdir(path.dirname(dest),{recursive:true});
+    await fs.writeFile(dest,git.read(file));
+  }
+  const {snapshot,readMedia}=await loadRepositoryContent(checkout);
+  assert(!Object.hasOwn(snapshot.brands.ceosuite,'hiddenVersions'));
+  assert.deepEqual(keysOf(snapshot).sort(),[firstPhoto,secondPhoto,wisePhoto].sort());
+  const prepared=prepareSnapshot(snapshot);
+  assert.match(renderLocalePage({brand:'ceosuite',internal:'index.html',locale:'zh-sg'},prepared),/测试办公室标题/);
+  const exported=path.join(working,'exported');
+  await copyPublishedMedia(exported,snapshot,readMedia);
+  assert.deepEqual(await fs.readFile(path.join(exported,'shared/cms-media',secondPhoto)),git.read(photoFile(secondPhoto)));
+  assert.equal(await loadRepositoryContent(exported),null);
+  if(process.env.CMS_TEST_BUILD==='1') {
+    const {buildSite}=await import('../../scripts/build.mjs');
+    await buildSite(exported,snapshot,readMedia);
+    const homepage=await fs.readFile(path.join(exported,'zh-sg/index.html'),'utf8');
+    assert.match(homepage,/测试办公室标题/);
+    assert.match(await fs.readFile(path.join(exported,'en-nz/location/fixture-office/index.html'),'utf8'),/Auckland workspace/);
+    assert.match(await fs.readFile(path.join(exported,'workwise/zh-hk/location/only-hong-kong/index.html'),'utf8'),/香港測試辦公室/);
+    assert.equal(JSON.parse(await fs.readFile(path.join(exported,'cms-revision.json'),'utf8')).revision,snapshot.revision);
+    const publicEntries=await fs.readdir(exported);
+    assert(!publicEntries.includes('admin')&&!publicEntries.includes('content'));
+  }
+  await fs.writeFile(path.join(checkout,photoFile(secondPhoto)),Buffer.from('invalid public photo'));
+  await assert.rejects(readMedia(secondPhoto),/invalid or too large/);
+  await staff.expect('/api/logout',204,{method:'POST'});
+  await staff.expect(ceo+'/editor',401);
+  assert.equal(git.tokens,2,'one installation token per client');
+  assert(!git.writes.some(r=>r.endpoint==='/git/refs/heads/main'||r.endpoint.endsWith('/merge')));
+  for(const {input} of git.writes.filter(r=>r.endpoint==='/git/trees')) {
+    assert(input.tree.every(entry=>/^content\/(?:ceosuite\.json|workwise\.json|photos\/)/.test(entry.path)));
+  }
+  for(const {input} of git.writes.filter(r=>r.endpoint==='/git/commits')) {
+    assert.match(input.message,/CMS-Editor: (?:ceo|wise)-editor$/);
+    assert(!input.message.includes('@test.invalid'));
+  }
+
+  const splitBackend=createServer().listen(0,'127.0.0.1');
+  await once(splitBackend,'listening');
+  const splitPublic=path.join(working,'public');
+  await fs.mkdir(splitPublic);
+  await fs.writeFile(path.join(splitPublic,'index.html'),'Published frontend');
+  const splitFrontend=createFrontend({directory:splitPublic,backendUrl:'http://127.0.0.1:'+splitBackend.address().port})
+    .listen(0,'127.0.0.1');
+  await once(splitFrontend,'listening');
+  const splitOrigin='http://127.0.0.1:'+splitFrontend.address().port;
+  const splitApp=createApp({accounts,github,env:{CMS_ORIGIN:splitOrigin,CMS_PATH_ROUTING:'1',CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
+  splitBackend.on('request',splitApp);
+  t.after(async()=>{
+    await Promise.all([splitFrontend,splitBackend].map(service=>new Promise(resolve=>service.close(resolve))));
+    await splitApp.locals.close();
   });
-  if(testBuild) {
-    await assert.rejects(fs.access(revisionFile),{code:'ENOENT'});
-    await websiteRunner('managed');
-    assert.equal(JSON.parse(await fs.readFile(revisionFile,'utf8')).release,before.release);
-    assert.match(await fs.readFile(new URL('sitemap.xml',dist),'utf8'),/https:\/\/preview.example\/en-nz\/location\/fixture-office\//);
-    assert.match(await fs.readFile(new URL('en-nz/location/fixture-office/index.html',dist),'utf8'),/data-cms-office="fixture-office"/);
-    const assets=await fs.readdir(new URL('shared/cms-media/ceosuite/',dist));
-    assert.deepEqual(assets.sort(),[slotA,slotB].map(key=>key.split('/').at(-1)).sort());
-    assert.equal((await fs.readFile(new URL('shared/js/env.generated.js',dist),'utf8')).includes(token),false);
-  }
-  await fs.rename(path.join(uploadDir,slotA),path.join(dir,'temporarily-missing.png'));
-  await assert.rejects((await published()).readMedia(slotA),/HTTP 503/);
-  await assert.rejects(writeManaged(dir,before,{},()=>Promise.reject(new Error('Required image missing'))),/Required image missing/);
-  await publish(staff,ceo,v,ceoOfficeRevision.revision,503);
-  assert.equal((await published()).snapshot.revision,before.revision);
-  if(testBuild) {
-    await assert.rejects(websiteRunner('managed'),/CMS request returned HTTP 503/);
-    assert.equal(JSON.parse(await fs.readFile(revisionFile,'utf8')).release,before.release);
-  }
-  await fs.rename(path.join(dir,'temporarily-missing.png'),path.join(uploadDir,slotA));
-  if(testBuild) {
-    await websiteRunner('default');
-    await assert.rejects(fs.access(revisionFile),{code:'ENOENT'});
-    await assert.rejects(fs.access(new URL('en-nz/',dist)),{code:'ENOENT'});
-    assert.equal((await published()).snapshot.revision,before.revision);
-  }
-  await staff('/api/logout',{method:'POST',expected:204});
-  await staff(preview.url,{expected:404});
+  const routed=client(splitOrigin);
+  await routed.expect('/api/session');
+  await login(routed,'ceosuite@test.invalid');
+  assert.equal((await routed.expect(ceo+'/editor')).mode,'github');
+  const routedPreview=await routed.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg'}});
+  assert.equal(routedPreview.url,'/cms-preview/en-sg/');
+  assert.match((await routed.expect(routedPreview.url)).toString(),/Test Workspace Heading/);
+  assert.equal((await routed.expect('/')).toString(),'Published frontend');
+});
+
+test('A custom HTTPS origin signs in behind a configured non-Render proxy',async t=>{
+  const server=createServer().listen(0,'127.0.0.1');
+  await once(server,'listening');
+  const url='http://127.0.0.1:'+server.address().port;
+  const publicOrigin='https://staff.example.test';
+  const env={NODE_ENV:'production',CMS_ORIGIN:publicOrigin,CMS_TRUST_PROXY:'loopback',CMS_SESSION_SECRET:randomBytes(32).toString('hex')};
+  const email='viewer@example.test';
+  const accounts=new Map([[email,{email,role:'viewer',brands:['ceosuite','workwise'],passwordHash:await hashPassword(password)}]]);
+  const github={base:'main',repo:'example/site'};
+  assert.throws(()=>createApp({accounts,github,env:{...env,CMS_ORIGIN:''}}),/CMS_ORIGIN/);
+  assert.throws(()=>createApp({accounts,github,env:{...env,CMS_TRUST_PROXY:'true'}}),/CMS_TRUST_PROXY/);
+  const app=createApp({accounts,github,env});
+  server.on('request',app);
+  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await app.locals.close();});
+  const remote=client(url,{publicOrigin,forwardHeaders:{'X-Forwarded-Proto':'https','X-Forwarded-For':'198.51.100.10'}});
+  const session=await remote('/api/session');
+  assert.match(session.headers.get('set-cookie'),/^__Host-ceosuite_staff=.*; Path=\/; .*HttpOnly; Secure; SameSite=Strict$/);
+  await remote.expect('/api/login',403,{method:'POST',body:{email,password},requestOrigin:'https://another.example.test'});
+  await remote.expect('/api/login',200,{method:'POST',body:{email,password}});
+  assert.equal((await remote.expect('/api/me')).email,email);
+  assert.equal((await client(url)('/api/session')).headers.get('set-cookie'),null);
 });

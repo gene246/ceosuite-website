@@ -1,7 +1,7 @@
 # Project documentation
 
-- First-time setup and Render deploy walkthrough: [start-here.txt](start-here.txt).
-- Current build, preview and setup: [root README](../README.md).
+- First-time setup and preview: [root README](../README.md).
+- Staff editor setup, Render deployment and development reference: [project guide](../PROJECT-GUIDE.md).
 - Generated reports and design wireframes: [reports/](reports/), [wireframes/](wireframes/).
 - Superseded design and implementation plans: [archive/](archive/).
 - Regional routing and content ownership: [localization](localization.md) and [routing decisions](archive/localization-routing-plan.md).

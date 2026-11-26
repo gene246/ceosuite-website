@@ -19,11 +19,12 @@ import { fileURLToPath } from 'node:url';
 import { parseEnv, writeEnvFile } from './env.mjs';
 import { exportLocaleRoutes, regionalSettings } from './locale-routes.mjs';
 import { writeSeoFiles } from './seo.mjs';
+import { loadRepositoryContent } from './cms/content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 
-async function buildSite(destination, published, readMedia) {
+export async function buildSite(destination, published, readMedia) {
   const managed = published && await import('./cms/managed.mjs');
   const context = managed ? managed.prepareSnapshot(published) : {};
   fs.mkdirSync(destination, { recursive: true });
@@ -49,9 +50,7 @@ async function buildSite(destination, published, readMedia) {
 if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const file=path.join(ROOT,'.env');
   const env={...(fs.existsSync(file)?parseEnv(fs.readFileSync(file,'utf8')):{}),...process.env};
-  const mode=env.CMS_MODE||'default';
-  if (!['default','managed'].includes(mode)) throw new Error('CMS_MODE must be default or managed.');
-  const input=mode==='managed'?await (await import('./cms/managed.mjs')).loadPublished(env):null;
+  const input=await loadRepositoryContent(ROOT);
   const stage=fs.mkdtempSync(path.join(ROOT,'.cms-build-'));
   try {
     await buildSite(stage,input?.snapshot,input?.readMedia);

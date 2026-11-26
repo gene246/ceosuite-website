@@ -1,5 +1,6 @@
 # Local contact settings (keep .env.example committed, .env stays local)
 .env
+/admin/.env.*.tmp
 
 # Optional local recovery archive, intermediate reports and development screenshots
 /mirror/*
@@ -30,6 +31,8 @@
 /dist-reference/
 /.cms-build-*/
 /admin/local-media/
+/admin/cms-staff.json
+/admin/cms-github-app.pem
 .serena/
 docs/reports/recovery/source/
 

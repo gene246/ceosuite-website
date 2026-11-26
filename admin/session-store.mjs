@@ -1,28 +1,52 @@
 import session from 'express-session';
-import {one} from './database.mjs';
 
-export class MySqlSessionStore extends session.Store {
-  constructor(pool) {
+export class StaffSessions extends session.Store {
+  #sessions=new Map();
+
+  constructor() {
     super();
-    this.pool=pool;
-    this.cleanup=setInterval(()=>pool.execute('DELETE FROM cms_sessions WHERE expires_at<=UTC_TIMESTAMP(3)').catch(()=>{
-      console.error('[cms] Expired session cleanup failed.');
-    }),3600000);
+    this.cleanup=setInterval(()=>{
+      for(const [id,entry] of this.#sessions) if(entry.expires<=Date.now()) this.#sessions.delete(id);
+    },60000);
     this.cleanup.unref();
   }
 
-  get(id,callback) {
-    one(this.pool,'SELECT data FROM cms_sessions WHERE id=? AND expires_at>UTC_TIMESTAMP(3)',[id])
-      .then(row=>callback(null,row?.data),callback);
+  get(id,done) {
+    const entry=this.#sessions.get(id);
+    if(!entry||entry.expires<=Date.now()) {
+      this.#sessions.delete(id);
+      return done(null,null);
+    }
+    done(null,structuredClone(entry.data));
   }
 
-  set(id,data,callback) {
-    const expires=new Date(data.cookie.expires);
-    this.pool.execute('INSERT INTO cms_sessions (id,data,expires_at) VALUES (?,?,?) ON DUPLICATE KEY UPDATE data=?,expires_at=?',
-      [id,JSON.stringify(data),expires,JSON.stringify(data),expires]).then(()=>callback(),callback);
+  set(id,data,done) {
+    if(!this.#sessions.has(id)&&this.#sessions.size>=1024) {
+      // Prefer evicting a pre-login CSRF session over a signed-in user.
+      const disposable=[...this.#sessions].find(([,entry])=>!entry.data.staff||entry.expires<=Date.now());
+      if(!disposable) return done(Object.assign(new Error('Editor session capacity is busy.'),{status:503}));
+      this.#sessions.delete(disposable[0]);
+    }
+    this.#sessions.set(id,{data:structuredClone(data),expires:new Date(data.cookie.expires).getTime()});
+    done();
   }
 
-  destroy(id,callback) {
-    this.pool.execute('DELETE FROM cms_sessions WHERE id=?',[id]).then(()=>callback(),callback);
+  touch(id,data,done) {
+    const entry=this.#sessions.get(id);
+    if(entry) {
+      entry.data.cookie=structuredClone(data.cookie);
+      entry.expires=new Date(data.cookie.expires).getTime();
+    }
+    done();
+  }
+
+  destroy(id,done) {
+    this.#sessions.delete(id);
+    done?.();
+  }
+
+  close() {
+    clearInterval(this.cleanup);
+    this.#sessions.clear();
   }
 }

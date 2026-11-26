@@ -20,8 +20,7 @@ export const directory=cities.flatMap(state=>state.offices.map(office=>{
   };
 })).sort((a,b)=>countryOrder(a.country,b.country)||a.city.localeCompare(b.city,'en')||a.name.localeCompare(b.name,'en'));
 
-export function countryGroups(offices=directory) {
-  const locale=document.documentElement.lang;
+export function countryGroups(offices=directory,locale=document.documentElement.lang) {
   offices=offices.map(o=>({...o,country:displayCountry(o.country,locale)}));
   const groups=[];
   for(const country of [...new Set(offices.map(o=>o.country))].sort(countryOrder)) {
