@@ -211,8 +211,6 @@
   import('./office-comparison.js');
   const atlasSheet=document.createElement('link');atlasSheet.rel='stylesheet';atlasSheet.href=local('../shared/css/atlas-navigation.css');document.head.append(atlasSheet);
   import('./company-photo-orbit.js');
-  // Borderless wordmark diffusion; the existing home link remains interactive.
-  import('./brand-logo-hover.js');
   let stopCounters;
   function setupCounters() {
     stopCounters?.();

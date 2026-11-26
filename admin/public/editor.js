@@ -688,6 +688,10 @@ async function requestReview() {
 }
 async function signInView() {
   const session=await api('/api/session');
+  if(location.origin!==session.origin) {
+    location.replace(new URL('/admin/',session.origin).href);
+    return;
+  }
   csrf=session.csrf;
   if(!session.signedIn) {login.hidden=false;return;}
   try {

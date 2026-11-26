@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         page.context.route("https://**/*", lambda route: route.abort())
         page.goto(origin + "/admin/")
         expect(page.get_by_role("heading", name="Staff sign in")).to_be_visible()
-        assert page.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').strip()") == "#772b35"
+        assert page.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#772b35"
         page.get_by_label("Email").fill(email)
         page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
         page.get_by_role("button", name="Sign in").click()
@@ -140,7 +140,7 @@ with sync_playwright() as pw:
     expect(viewer.get_by_role("button", name="Restore", exact=True)).to_have_count(0)
     viewer.get_by_label("Brand").select_option("workwise")
     expect(viewer.locator("html")).to_have_attribute("data-brand", "workwise")
-    assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').strip()") == "#175cd3"
+    assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#175cd3"
     expect(viewer.get_by_role("button", name="Office Buildings")).to_be_visible()
     no_overflow(viewer)
 

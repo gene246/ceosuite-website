@@ -101,7 +101,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   app.use('/api',protect,noStore,sessions,express.json({limit:'512kb'}));
   app.get('/api/session',(req,res)=>{
     req.session.csrf ||= randomBytes(32).toString('base64url');
-    res.json({csrf:req.session.csrf,signedIn:accounts.has(req.session.staff)});
+    res.json({csrf:req.session.csrf,signedIn:accounts.has(req.session.staff),origin});
   });
   app.post('/api/login',origins,rateLimit({windowMs:15*60000,limit:35,skipSuccessfulRequests:true,standardHeaders:'draft-8',legacyHeaders:false,
     handler:(_req,res)=>res.status(429).json({error:'Too many sign-in attempts. Try again in 15 minutes.'})}),async(req,res)=>{

@@ -3,7 +3,7 @@ with sync_playwright() as p:
  b=p.chromium.launch();page=b.new_page(viewport={'width':1440,'height':900})
  page.goto('http://127.0.0.1:5500/ceosuite/',wait_until='domcontentloaded');page.wait_for_timeout(2200)
  logo=page.locator('header .logo>a').first
- logo.hover();assert logo.evaluate('(e)=>e.querySelector("img:not(.transparent-logo)").getAnimations().some(a=>a.id==="brand-logo-reveal")')
+ logo.hover();page.wait_for_timeout(250);assert logo.evaluate('(e)=>getComputedStyle(e,"::after").transform')=='matrix(1, 0, 0, 1, 0, 0)'
  page.wait_for_timeout(750);assert logo.locator('img:not(.transparent-logo)').evaluate('(e)=>getComputedStyle(e).filter')=='none'
  link=page.locator('footer .footer-groups .sub-menu a').first
  href=link.get_attribute('href');link.scroll_into_view_if_needed();link.hover();page.wait_for_timeout(500)

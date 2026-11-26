@@ -8,7 +8,7 @@ html[data-site] .office-atlas .atlas-map > button.atlas-pin:is(.atlas-preview,.i
 @media(prefers-reduced-motion:reduce){html[data-site] .office-atlas .atlas-map > button.atlas-pin{transition:none}}
 html[data-site] .office-atlas .atlas-map > button.atlas-pin:not([hidden]) {display:block!important}
 .office-atlas .atlas-pin[hidden] {display:none}
-.office-atlas .atlas-pin.inspected,.office-atlas .atlas-pin.atlas-preview {z-index:5}
+html[data-site] .office-atlas .atlas-map > button.atlas-pin:is(.inspected,.atlas-preview) {z-index:5}
 @media(prefers-reduced-motion:no-preference){
  .office-atlas .atlas-pin.atlas-preview .atlas-tooltip {display:grid;pointer-events:none;animation:atlas-preview-cycle 3s ease both}
 }

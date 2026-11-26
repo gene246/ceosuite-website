@@ -108,3 +108,29 @@ html[data-site] header .regional-sister-brand:focus-visible img{filter:none;opac
 }
 html[data-site="workwise"] header .regional-sister-brand:focus-visible{outline-color:#fff;box-shadow:0 0 0 1px #8b1824}
 @media(prefers-reduced-motion:reduce){html[data-site] header .regional-sister-brand,html[data-site] header .regional-sister-brand::after,html[data-site] header .regional-sister-brand img{transition:none!important;transform:none!important}}
+
+html[data-site="ceosuite"] header :is(.logo > a,.site-logo) {
+  position: relative;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+html[data-site="ceosuite"] header :is(.logo > a,.site-logo)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  background: #772b35;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+@media (hover:hover) {
+  html[data-site="ceosuite"] header :is(.logo > a,.site-logo):hover::after { transform: scaleX(1); }
+}
+html[data-site="ceosuite"] header :is(.logo > a,.site-logo):focus-visible::after { transform: scaleX(1); }
+html[data-site="ceosuite"] header :is(.logo > a,.site-logo):active { transform: translateY(1px); opacity: .75; }
+@media (prefers-reduced-motion:reduce) {
+  html[data-site="ceosuite"] header :is(.logo > a,.site-logo),
+  html[data-site="ceosuite"] header :is(.logo > a,.site-logo)::after { transition: none; }
+}

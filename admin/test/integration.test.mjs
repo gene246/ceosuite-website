@@ -122,7 +122,7 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
     await staff.expect('/api/session');
     await staff.expect('/api/login',200,{method:'POST',body:{email:role+'@test.invalid',password}});
   }
-  assert.match((await seo.expect('/admin/')).toString(),/Website content editor/);
+  assert.match((await seo.expect('/admin/')).toString(),/Content Management System/);
   assert.equal((await seo.expect('/')).toString(),'Public frontend');
   assert.equal((await seo.expect(ceo+'/editor')).mode,'disk');
   const version=async (staff,brand)=>(await staff.expect(brand+'/editor')).draft.version;
