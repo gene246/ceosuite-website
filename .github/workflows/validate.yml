@@ -1,5 +1,9 @@
 name: Validate static website
-on: [push, pull_request]
+on:
+  push:
+    branches-ignore:
+      - 'cms-review/**'
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -12,12 +16,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      - name: Limit CMS review changes to brand content
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'cms-review/')
+        env:
+          CMS_REVIEW_HEAD: ${{ github.head_ref }}
+          CMS_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CMS_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -o pipefail
+          git diff --no-renames --name-only -z "$CMS_BASE_SHA...$CMS_HEAD_SHA" |
+            node --input-type=module -e '
+              import fs from "node:fs";
+              const brands = ["ceosuite", "workwise"];
+              const filename = /^[a-f0-9-]{36}\.(jpg|png|webp)$/;
+              const brand = process.env.CMS_REVIEW_HEAD.slice("cms-review/".length);
+              const files = fs.readFileSync(0,"utf8").split("\0").filter(Boolean);
+              const photo = "content/photos/";
+              if (!brands.includes(brand) || files.some(file =>
+                file !== "content/"+brand+".json" &&
+                !(file.startsWith(photo+brand+"/") && filename.test(file.slice((photo+brand+"/").length))))) {
+                console.error("CMS review branches may only change their own content or photos.");
+                process.exitCode = 1;
+              }
+            '
       - run: npm run check:syntax
       - run: npm run check
       - run: npm run check:dependencies
       - run: npm run build
       - run: node scripts/check-dependencies.mjs --dist
       - run: npm test
+      - run: npm ci --prefix admin
+      - run: npm --prefix admin test
       - name: Scan tracked source and history for secrets
         uses: gitleaks/gitleaks-action@v2
         env:

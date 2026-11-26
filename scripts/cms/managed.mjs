@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {ROOT,regionalSettings,routeCatalog,routeSlug,prefix} from '../locale-routes.mjs';
 import {createHash} from 'node:crypto';
-import {brands,escapeHtml,exteriorSlot,keysOf,localEndpoint,maxImageBytes,maxSnapshotBytes,syntheticLanguages} from './snapshot.mjs';
+import {brands,escapeHtml,exteriorSlot,keysOf,maxImageBytes,syntheticLanguages} from './snapshot.mjs';
 import {fieldsIn,marketCodes,officeFile,regionBaseline,repoCities,repoOffices,repoSites,runtimeFields,siteContacts,symbols} from './baseline.mjs';
 import {effectiveMarkets,validateSnapshot} from './validate.mjs';
 import {renderOfficialContent} from '../official-content.mjs';
@@ -16,32 +16,6 @@ const tel = phone => 'tel:'+phone.replace(/[^\d+]/g,'');
 const stripHtml = file => file.slice(0,-5);
 const slugify = value => value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const activeData = x => Object.values(x).some(value=>Object.keys(value).length>0);
-
-async function bounded(response,max) {
-  if (!response.ok || !response.body) throw new Error('CMS request returned HTTP '+response.status+'.');
-  const length = response.headers.get('content-length');
-  if (length && Number(length)>max) throw new Error('CMS response is too large.');
-  const reader = response.body.getReader();
-  const parts = [];
-  let bytes = 0;
-  for (;;) {
-    const {done,value}=await reader.read();
-    if (done) return Buffer.concat(parts,bytes);
-    bytes+=value.length;
-    if (bytes>max) {await reader.cancel();throw new Error('CMS response is too large.');}
-    parts.push(value);
-  }
-}
-
-export async function loadPublished(env) {
-  if (!env.CMS_BUILD_URL || !env.CMS_BUILD_TOKEN) throw new Error('Managed mode requires CMS_BUILD_URL and CMS_BUILD_TOKEN.');
-  const base=localEndpoint(env.CMS_BUILD_URL,'CMS_BUILD_URL',Boolean(env.RENDER));
-  const get = (pathname,max) => fetch(new URL(pathname,base),{
-    headers:{Authorization:'Bearer '+env.CMS_BUILD_TOKEN},redirect:'error',signal:AbortSignal.timeout(30000),cache:'no-store',
-  }).then(response=>bounded(response,max));
-  const snapshot=validateSnapshot(JSON.parse(await get('/api/build/snapshot',maxSnapshotBytes)));
-  return {snapshot, readMedia:key=>get('/api/build/revisions/'+snapshot.revision+'/media/'+key,maxImageBytes)};
-}
 
 function actualOffices(brand, changes, markets) {
   const baseline=repoOffices[brand];

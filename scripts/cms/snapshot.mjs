@@ -5,7 +5,7 @@ export const maxImageBytes = 8 * 1024 * 1024;
 export const maxSnapshotBytes = 12 * 1024 * 1024;
 export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const keyPattern = /^(ceosuite|workwise)\/[a-f0-9-]{36}\.(jpg|png|webp)$/;
-export const revisionPattern = /^(?:0|[1-9][0-9]{0,19})$/;
+export const revisionPattern = /^(?:0|[1-9][0-9]{0,19}|[a-f0-9]{64})$/;
 export const syntheticLanguages = {en:'English', zh:'中文', ja:'日本語', ko:'한국어', ms:'Bahasa Melayu', id:'Bahasa Indonesia', th:'ไทย', vi:'Tiếng Việt', fil:'Filipino'};
 export const languagePattern = /^[a-z]{2,3}(?:-ha(?:ns|nt))?$/;
 export const emptyBrand = () => Object.fromEntries(categories.map(category => [category, {}]));

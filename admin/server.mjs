@@ -1,19 +1,19 @@
 import {createApp} from './app.mjs';
-import {createPool,one} from './database.mjs';
-import {createStorage} from './storage.mjs';
+import {createGitHub} from './github.mjs';
+import {readStaff} from './staff-file.mjs';
 
-const pool=createPool();
 try {
-  if(!(await one(pool,'SELECT id FROM cms_publication WHERE id=1'))) throw new Error('Run the CMS migrations first.');
-  const app=createApp({pool,storage:createStorage()});
+  const accounts=await readStaff(process.env.CMS_STAFF_FILE||(process.env.RENDER?'/etc/secrets/cms-staff.json':undefined));
+  const github=await createGitHub();
+  const app=createApp({accounts,github});
   const port=Number(process.env.PORT||3080);
-  const server=app.listen(port,process.env.RENDER?'0.0.0.0':'127.0.0.1',()=>console.log('CMS listening on port '+port));
+  const production=process.env.NODE_ENV==='production'||Boolean(process.env.RENDER);
+  const host=process.env.CMS_HOST||(production?'0.0.0.0':'127.0.0.1');
+  const server=app.listen(port,host,()=>console.log('CMS listening on port '+port));
   for (const signal of ['SIGTERM','SIGINT']) process.once(signal,()=>server.close(async()=>{
     await app.locals.close();
-    await pool.end();
   }));
 } catch(error) {
-  await pool.end();
   console.error('[cms] Startup failed:',error.code||error.message);
   process.exitCode=1;
 }

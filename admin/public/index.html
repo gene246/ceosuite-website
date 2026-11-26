@@ -9,7 +9,7 @@
   <script type="module" src="/admin/editor.js"></script>
 </head>
 <body>
-  <header><h1>Website content editor</h1><button id="logout" type="button" class="quiet" hidden>Sign out</button></header>
+  <header><h1>Website content editor</h1><div class="account"><span id="staff-role" hidden></span><button id="logout" type="button" class="quiet" hidden>Sign out</button></div></header>
   <main>
     <p id="message" role="status" aria-live="polite" hidden></p>
     <form id="login" hidden>
@@ -22,22 +22,33 @@
       <div class="toolbar">
         <label>Brand <select id="brand"></select></label>
         <div class="publication">
-          <strong id="deployment" aria-live="polite"></strong>
-          <button id="retry" type="button" class="quiet" hidden>Retry deploy</button>
+          <strong id="review-status" aria-live="polite"></strong>
+          <button id="view-changes" type="button" class="quiet">View changes</button>
         </div>
       </div>
-      <nav id="categories" aria-label="Content categories"></nav>
-      <section id="content" aria-label="Content fields"></section>
-      <section class="workflow">
-        <h2>Publish</h2>
-        <div class="actions">
-          <button id="preview" type="button" class="quiet">Generate draft preview</button>
-          <a id="preview-link" target="_blank" rel="noopener" hidden>Open draft preview</a>
-          <button id="publish" type="button">Publish saved draft</button>
+      <div class="workspace">
+        <nav id="categories" aria-label="Content categories"></nav>
+        <div class="workspace-body">
+          <div class="actions workflow" aria-label="Draft actions">
+            <button id="preview" type="button" class="quiet">Preview</button>
+            <button id="request-review" type="button">Request GitHub review</button>
+            <a id="review-link" target="_blank" rel="noopener noreferrer" hidden>Open pull request</a>
+            <span id="unsaved" class="note" aria-live="polite" hidden>Unsaved edits</span>
+          </div>
+          <section id="content" aria-label="Content fields"></section>
         </div>
-        <details><summary>Revision history</summary><div id="history"></div></details>
-      </section>
+      </div>
     </section>
   </main>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <form method="dialog">
+      <div class="dialog-heading"><h2 id="dialog-title"></h2><p id="dialog-description" hidden></p></div>
+      <div id="dialog-content" class="dialog-content" hidden></div>
+      <div class="actions dialog-actions">
+        <button value="cancel" type="submit" class="quiet" id="dialog-cancel" autofocus>Cancel</button>
+        <button value="confirm" type="submit" id="dialog-confirm"></button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

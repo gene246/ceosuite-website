@@ -1,90 +1,266 @@
-import {emptySnapshot,keysOf} from '../scripts/cms/snapshot.mjs';
-import {validateBrand,ContentError} from '../scripts/cms/validate.mjs';
+import {brands,keysOf,maxImageBytes,maxSnapshotBytes} from '../scripts/cms/snapshot.mjs';
+import {contentFile,decodeBrandFile,photoFile,photoType,snapshotFor} from '../scripts/cms/content.mjs';
+import {ContentError,validateSnapshot} from '../scripts/cms/validate.mjs';
 import {prepareSnapshot} from '../scripts/cms/managed.mjs';
-import {one,transaction} from './database.mjs';
-import {randomUUID} from 'node:crypto';
+import {oid} from './github.mjs';
 
-export class ConflictError extends Error {status=409;}
-export class MissingError extends Error {status=404;}
+const reviewRef=brand=>'cms-review/'+brand;
+const equal=(left,right)=>JSON.stringify(left)===JSON.stringify(right);
+const conflict=message=>Object.assign(new Error(message),{status:409});
+const missing=()=>Object.assign(new Error('Photo not found.'),{status:404});
+const stale=()=>conflict('The draft or base branch changed. Reload the editor and review the latest values.');
+const segments=value=>value.split('/').map(encodeURIComponent).join('/');
+const checkedOid=value=>{
+  if(!oid.test(value||'')) throw new Error('GitHub returned an invalid object ID.');
+  return value;
+};
+const ownedCommit='CMS draft: ';
+export const versionPattern=/^[a-f0-9]{40}(?::[a-f0-9]{40})?$/;
 
-export async function readPublished(db) {
-  const row=await one(db,'SELECT r.id,r.release_id,r.content FROM cms_publication p LEFT JOIN cms_revisions r ON p.revision_id=r.id WHERE p.id=1');
-  if (!row) throw new Error('CMS migration must run first.');
-  return row.id ? {...row.content,revision:String(row.id),release:row.release_id} : emptySnapshot();
+export function applyRecord(draft,{category,id,value}) {
+  const next=structuredClone(draft);
+  if(value===null) delete next[category][id];
+  else next[category][id]=value;
+  return next;
 }
 
-export async function readDraft(db,brand) {
-  const row=await one(db,'SELECT content,version FROM cms_drafts WHERE brand=?',[brand]);
-  if (!row) throw new MissingError('Draft not found.');
-  return {...row,version:String(row.version)};
-}
+const conditionsChanged=state=>!equal(state.draft,state.publishedFile.content)||!equal(state.hiddenVersions,state.publishedFile.hiddenVersions);
 
-export async function mediaFor(db,brand,key) {
-  const row=await one(db,'SELECT object_key,content_type,byte_count,sha256 FROM cms_media WHERE brand=? AND object_key=?',[brand,key]);
-  if (!row) throw new MissingError('Photo not found.');
-  return row;
-}
-
-async function verifyMedia(db,brand,data) {
-  const keys=keysOf({brands:{...emptySnapshot().brands,[brand]:data}});
-  for(const key of keys) {
-    if (!(await one(db,'SELECT 1 FROM cms_media WHERE brand=? AND object_key=?',[brand,key]))) {
-      throw new ContentError('Choose an uploaded photo for this brand.');
-    }
+export function createRepository({base,owner,repo,request},staged) {
+  const repoUrl='https://github.com/'+segments(repo);
+  const historyUrl=(brand,ref)=>repoUrl+'/commits/'+ref+'/'+contentFile(brand);
+  const refEndpoint=branch=>'/git/refs/heads/'+segments(branch);
+  const raw=(file,ref,max)=>request('/contents/'+segments(file)+'?ref='+ref,{
+    mediaType:'application/vnd.github.raw+json',limit:max,allow:[404],
+  }).then(r=>r.value);
+  const readBrand=(brand,ref)=>raw(contentFile(brand),ref,maxSnapshotBytes).then(decodeBrandFile);
+  const commitCache=new Map();
+  async function commit(ref) {
+    if(commitCache.has(ref)) return commitCache.get(ref);
+    const {value}=await request('/git/commits/'+ref);
+    if(commitCache.size>=128) commitCache.delete(commitCache.keys().next().value);
+    commitCache.set(ref,value);
+    return value;
   }
-}
+  const getRef=async (branch,optional=false)=>{
+    const result=await request('/git/ref/heads/'+segments(branch),{allow:optional?[404]:[]});
+    return result.status===404?null:checkedOid(result.value.object?.sha);
+  };
 
-export async function saveDraft(pool,brand,actor,version,{category,id,value}) {
-  return transaction(pool,async db=>{
-    const row=await one(db,'SELECT content,version FROM cms_drafts WHERE brand=? FOR UPDATE',[brand]);
-    if (String(row.version)!==version) throw new ConflictError('Someone saved this draft. Reload and review the current values.');
-    const data=row.content;
-    if (value===null) delete data[category][id];
-    else data[category][id]=value;
-    validateBrand(brand,data,{draft:true});
-    await verifyMedia(db,brand,data);
-    await db.execute('UPDATE cms_drafts SET content=?,version=version+1,updated_by=? WHERE brand=?',
-      [JSON.stringify(data),actor,brand]);
-    return {content:data,version:String(BigInt(version)+1n)};
-  });
-}
+  async function readState(brand) {
+    const [baseCommit,head]=await Promise.all([getRef(base),getRef(reviewRef(brand),true)]);
+    const sources=await Promise.all(brands.map(site=>readBrand(site,baseCommit)));
+    const published=Object.fromEntries(brands.map((site,i)=>[site,sources[i].content]));
+    const publishedFile=sources[brands.indexOf(brand)];
+    const {content:draft,hiddenVersions}=head?await readBrand(brand,head):publishedFile;
+    const version=head?baseCommit+':'+head:baseCommit;
+    return {baseCommit,head,published,publishedFile,draft,hiddenVersions,version};
+  }
 
-export async function createRevision(pool,brand,actor,version,restoreId,checkMedia) {
-  return transaction(pool,async db=>{
-    const pointer=await one(db,'SELECT revision_id FROM cms_publication WHERE id=1 FOR UPDATE');
-    const prior=pointer.revision_id ? await one(db,'SELECT brand,content FROM cms_revisions WHERE id=?',[pointer.revision_id]) : null;
-    const snapshot=prior?.content||emptySnapshot();
-    const draft=await one(db,'SELECT content,version FROM cms_drafts WHERE brand=? FOR UPDATE',[brand]);
-    if (String(draft.version)!==version) throw new ConflictError('Reload the draft before publishing.');
-    if (restoreId) {
-      const picked=await one(db,'SELECT content FROM cms_revisions WHERE brand=? AND id=?',[brand,restoreId]);
-      if (!picked) throw new MissingError('Revision not found for this brand.');
-      snapshot.brands[brand]=picked.content.brands[brand];
-    } else {
-      if(prior?.brand===brand && JSON.stringify(prior.content.brands[brand])===JSON.stringify(draft.content)) return String(pointer.revision_id);
-      snapshot.brands[brand]=draft.content;
+  async function checkBase(brand,state) {
+    if(!state.head || state.head===state.baseCommit) return;
+    const previous=await commit(state.head);
+    if(!previous.message?.startsWith(ownedCommit))
+      throw conflict('This review branch was edited outside the CMS. Resolve it in GitHub before saving.');
+    if(!conditionsChanged(state)) return;
+    const priorBase=checkedOid(previous.parents?.[0]?.sha);
+    if(priorBase!==state.baseCommit && !equal(state.publishedFile,await readBrand(brand,priorBase)))
+      throw conflict('Published content for this brand changed while this draft was open. Resolve the review branch in GitHub.');
+  }
+
+  async function image(key,ref) {
+    const bytes=await raw(photoFile(key),ref,maxImageBytes);
+    if(!bytes) return null;
+    return {bytes,type:photoType(key,bytes)};
+  }
+
+  async function readDraftMedia(brand,key,state) {
+    if(!key.startsWith(brand+'/')) throw missing();
+    const media=await image(key,state.head||state.baseCommit)
+      || (state.head && await image(key,state.baseCommit));
+    if(!media) throw missing();
+    return media;
+  }
+
+  async function newPhotoEntries(brand,state,snapshot,source) {
+    const entries=[];
+    for(const key of keysOf(snapshot).filter(key=>key.startsWith(brand+'/'))) {
+      const file=photoFile(key);
+      const lookup=ref=>request('/contents/'+segments(file)+'?ref='+ref,{
+        mediaType:'application/vnd.github.object+json',allow:[404],
+      });
+      if((await lookup(state.baseCommit)).status!==404) continue;
+      const saved=source?await lookup(source):state.head&&await lookup(state.head);
+      const photo=staged.get(key);
+      if((!saved||saved.status===404)&&!photo) throw new ContentError('Choose an uploaded photo for this brand.');
+      const sha=saved?.value?.sha || (await request('/git/blobs',{method:'POST',
+        body:{content:photo.bytes.toString('base64'),encoding:'base64'}})).value.sha;
+      entries.push({path:file,mode:'100644',type:'blob',sha:checkedOid(sha)});
     }
+    return entries;
+  }
+
+  async function save(brand,version,{category,id,value,auditId}) {
+    const state=await readState(brand);
+    if(state.version!==version) throw stale();
+    await checkBase(brand,state);
+    return writeDraft(brand,state,applyRecord(state.draft,{category,id,value}),state.hiddenVersions,category+' '+id,auditId);
+  }
+
+  function draftResult(state) {
+    return {content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions,changed:conditionsChanged(state)};
+  }
+
+  async function writeDraft(brand,state,next,hiddenVersions,message,auditId,source) {
+    const snapshot=snapshotFor({...state.published,[brand]:next});
+    validateSnapshot(snapshot,{draft:true});
+    if(equal(next,state.draft)&&equal(hiddenVersions,state.hiddenVersions)) return draftResult(state);
+    const file=hiddenVersions.length?{...next,hiddenVersions}:next;
+    const tree=[{path:contentFile(brand),mode:'100644',type:'blob',content:JSON.stringify(file,null,2)+'\n'},
+      ...await newPhotoEntries(brand,state,snapshot,source)];
+    if(Buffer.byteLength(tree[0].content)>maxSnapshotBytes) throw new ContentError('Content file is too large.');
+    const {value:createdTree}=await request('/git/trees',{method:'POST',
+      body:{base_tree:checkedOid((await commit(state.baseCommit)).tree?.sha),tree}});
+    const parents=[state.baseCommit];
+    if(state.head && state.head!==state.baseCommit) parents.push(state.head);
+    const {value:created}=await request('/git/commits',{method:'POST',body:{
+      message:ownedCommit+brand+' '+message+'\n\nCMS-Editor: '+auditId,tree:checkedOid(createdTree.sha),parents}});
+    const sha=checkedOid(created.sha);
+    const branch=reviewRef(brand);
+    const result=state.head
+      ? await request(refEndpoint(branch),{method:'PATCH',body:{sha,force:false},allow:[404,409,422]})
+      : await request('/git/refs',{method:'POST',body:{ref:'refs/heads/'+branch,sha},allow:[409,422]});
+    if(result.status>=400) throw stale();
+    for(const entry of tree.slice(1)) staged.delete(entry.path.slice('content/photos/'.length));
+    return draftResult({...state,draft:next,hiddenVersions,version:state.baseCommit+':'+sha});
+  }
+
+  function versionEntry(brand,sha,details) {
+    const message=details.message||'';
+    const prefix=ownedCommit+brand+' ';
+    const title=message.split('\n')[0].slice(0,300);
+    return {id:checkedOid(sha),title:title.startsWith(prefix)?title.slice(prefix.length):title,
+      auditId:message.match(/^CMS-Editor: ([a-z0-9][a-z0-9-]{0,39})$/m)?.[1]||null,
+      date:details.committer?.date||details.author?.date||null,url:repoUrl+'/commit/'+sha,
+      visibilityChange:title.startsWith(prefix+'history visibility ')};
+  }
+
+  async function listVersions(brand,ref) {
+    const params=new URLSearchParams({path:contentFile(brand),sha:ref,per_page:'25'});
+    const {value}=await request('/commits?'+params);
+    return value.map(({sha,commit:details})=>versionEntry(brand,sha,details));
+  }
+
+  async function draftVersions(brand,head,baseCommit) {
+    const entries=[];
+    // Every CMS commit has its base as the first parent and its previous draft as the optional second parent.
+    for(let ref=head,visited=0; ref&&ref!==baseCommit&&visited<50&&entries.length<25; visited++) {
+      const details=await commit(ref);
+      if(!details.message?.startsWith(ownedCommit+brand+' ')) break;
+      const entry=versionEntry(brand,ref,details);
+      if(!entry.visibilityChange) entries.push(entry);
+      ref=details.parents?.[1]?.sha;
+      if(ref) checkedOid(ref);
+    }
+    return entries;
+  }
+
+  async function versions(brand,state) {
+    const [published,draft]=await Promise.all([listVersions(brand,state.baseCommit),draftVersions(brand,state.head,state.baseCommit)]);
+    if(!published.length) {
+      const details=await commit(state.baseCommit);
+      published.push({id:state.baseCommit,title:'Original website content',date:details.committer?.date||details.author?.date||null,
+        url:repoUrl+'/commit/'+state.baseCommit});
+    }
+    const publishedIds=new Set(published.map(item=>item.id));
+    const entries=[...draft.filter(item=>!publishedIds.has(item.id)).map(item=>({...item,source:'draft'})),
+      ...published.map(item=>({...item,source:'published'}))].filter(item=>!item.visibilityChange);
+    const current=new Set([entries.find(item=>item.source==='draft')?.id,entries.find(item=>item.source==='published')?.id]);
+    return entries.map(({visibilityChange,...item})=>({...item,current:current.has(item.id),hidden:state.hiddenVersions.includes(item.id)}));
+  }
+
+  async function history(brand,id) {
+    const state=await readState(brand);
+    const entries=await versions(brand,state);
+    if(!id) return {entries,version:state.version,publishedUrl:historyUrl(brand,state.baseCommit),
+      draftUrl:state.head?historyUrl(brand,state.head):null};
+    const entry=entries.find(item=>item.id===id);
+    if(!entry) throw conflict('This version is no longer available. Reload the history.');
+    return {entry,content:(await readBrand(brand,id)).content,current:state.draft,version:state.version};
+  }
+
+  async function versionMedia(brand,id,key) {
+    const {content}=await history(brand,id);
+    if(!key.startsWith(brand+'/')||(!Object.values(content.media).includes(key)&&!
+      Object.values(content.offices).some(office=>office.photo===key))) throw missing();
+    const file=await image(key,id);
+    if(!file) throw missing();
+    return file;
+  }
+
+  async function changeVersion(brand,version,id,action,auditId) {
+    const state=await readState(brand);
+    if(state.version!==version) throw stale();
+    await checkBase(brand,state);
+    const entry=(await versions(brand,state)).find(item=>item.id===id);
+    if(!entry) throw conflict('This version is no longer available. Reload the history.');
+    if(action==='restore') {
+      if(entry.hidden) throw conflict('Show this version in history before restoring it.');
+      return writeDraft(brand,state,(await readBrand(brand,id)).content,state.hiddenVersions,'restore '+id.slice(0,12),auditId,id);
+    }
+    if(action==='hide'&&entry.current) throw conflict('The current draft and published versions must remain visible.');
+    const hidden=new Set(state.hiddenVersions);
+    if(action==='hide') hidden.add(id);
+    else hidden.delete(id);
+    if(hidden.size>500) throw conflict('The history removal limit has been reached.');
+    return writeDraft(brand,state,state.draft,[...hidden],'history visibility '+action+' '+id.slice(0,12),auditId);
+  }
+
+  async function openReview(brand) {
+    const params=new URLSearchParams({state:'open',head:owner+':'+reviewRef(brand),base,per_page:'1'});
+    const {value}=await request('/pulls?'+params);
+    return value[0]||null;
+  }
+
+  function reviewInfo(pull) {
+    if(!Number.isSafeInteger(pull.number)||pull.number<1) throw new Error('GitHub returned an invalid pull request.');
+    return {number:pull.number,url:repoUrl+'/pull/'+pull.number};
+  }
+
+  async function submit(brand,version) {
+    const state=await readState(brand);
+    if(state.version!==version) throw stale();
+    if(!state.head||!conditionsChanged(state)) throw conflict('Save a change before requesting review.');
+    await checkBase(brand,state);
+    const snapshot=snapshotFor({...state.published,[brand]:state.draft});
     prepareSnapshot(snapshot);
-    await verifyMedia(db,brand,snapshot.brands[brand]);
-    await checkMedia(snapshot);
-    await db.execute('INSERT INTO cms_revisions (brand,content,actor_id,restored_from,release_id) VALUES (?,?,?,?,?)',
-      [brand,JSON.stringify(snapshot),actor,restoreId||null,randomUUID()]);
-    const {id}=await one(db,'SELECT CAST(LAST_INSERT_ID() AS CHAR) AS id');
-    await db.execute('INSERT INTO cms_deploys (revision_id) VALUES (?)',[id]);
-    await db.execute('UPDATE cms_publication SET revision_id=? WHERE id=1',[id]);
-    if(restoreId) await db.execute('UPDATE cms_drafts SET content=?,version=version+1,updated_by=? WHERE brand=?',
-      [JSON.stringify(snapshot.brands[brand]),actor,brand]);
-    return id;
-  });
-}
+    for(const key of keysOf(snapshot)) {
+      const ownerBrand=key.split('/')[0];
+      await readDraftMedia(ownerBrand,key,ownerBrand===brand?state:{baseCommit:state.baseCommit});
+    }
+    if(await getRef(reviewRef(brand),true)!==state.head || await getRef(base)!==state.baseCommit) throw stale();
+    const current=await openReview(brand);
+    if(current) return reviewInfo(current);
+    const {status,value}=await request('/pulls',{method:'POST',allow:[422],body:{
+      head:reviewRef(brand),base,title:'Review '+(brand==='ceosuite'?'CEO SUITE':'Work Wise')+' website content',
+      body:'Review the content and photos in this branch. The website publishes through Render after an approved merge.',
+    }});
+    if(status!==422) return reviewInfo(value);
+    const concurrent=await openReview(brand);
+    if(concurrent) return reviewInfo(concurrent);
+    throw conflict('GitHub could not open the review. Check the branch in GitHub and try again.');
+  }
 
-export async function listRevisions(db,brand) {
-  const [rows]=await db.execute('SELECT r.id,r.restored_from,r.created_at,s.email AS actor FROM cms_revisions r JOIN cms_staff s ON s.id=r.actor_id WHERE r.brand=? ORDER BY r.id DESC LIMIT 30',[brand]);
-  return rows;
-}
+  async function status(brand,state) {
+    const pull=state.head?await openReview(brand):null;
+    return {review:pull?reviewInfo(pull):null,changed:conditionsChanged(state),
+      historyUrl:historyUrl(brand,state.baseCommit)};
+  }
 
-export async function publishedMedia(db,revision,brand,key) {
-  const row=await one(db,'SELECT content FROM cms_revisions WHERE id=?',[revision]);
-  if (!row || !keysOf(row.content).includes(key)) throw new MissingError('Photo not found in that revision.');
-  return mediaFor(db,brand,key);
+  async function readMedia(brand,key,{allowStaged=false}={}) {
+    if(!key.startsWith(brand+'/')) throw missing();
+    return (allowStaged&&staged.get(key)) || await readDraftMedia(brand,key,await readState(brand));
+  }
+
+  return {readState,save,submit,status,readMedia,readDraftMedia,history,changeVersion,versionMedia};
 }

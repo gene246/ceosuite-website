@@ -30,6 +30,8 @@
 /dist-reference/
 /.cms-build-*/
 /admin/local-media/
+/admin/cms-staff.json
+/admin/cms-github-app.pem
 .serena/
 docs/reports/recovery/source/
 

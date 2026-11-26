@@ -4,6 +4,8 @@ services:
     name: ceosuite-website
     runtime: static
     branch: main
+    previews:
+      generation: off
     envVars:
       - key: NODE_VERSION
         value: "22.23.5"

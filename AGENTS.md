@@ -3,7 +3,7 @@
 Both Claude Code and OpenAI Codex work in this repo. `CLAUDE.md` imports this file, so this is their single source of project instructions. This is an agent reference, not client documentation or website content. Keep it out of public assets and deployment output; do not duplicate these rules in tool-specific files.
 
 ## What this is
-The live **client** website is a Render Static Site with plain HTML/CSS/JS and no public npm dependencies. The repository also contains the Express staff CMS in `admin/`, a MySQL 8 migration and an optional preview stack in `render.cms.yaml`. See `docs/cms.md` for local and hosted setup. The existing live service uses the default build.
+The live **client** website is a Render Static Site with plain HTML/CSS/JS and no public npm dependencies. The optional Express staff CMS in `admin/` saves content to GitHub review branches and uses private staff credentials. Its Render Web Service is defined in `render.cms.yaml`. The static build reads merged `content/` files from the checkout. See `docs/cms.md`.
 - **CEO SUITE** (`ceosuite/`): serviced offices, meeting rooms, co-working, virtual office; office space for rent/sale. Ivory + burgundy theme.
 - **Work Wise** (`workwise/`): office/workspace renting for individual parties. Bright blue-and-white theme.
 - `shared/`: CSS, JS, fonts, data and images used by both brands.
@@ -14,7 +14,7 @@ The live **client** website is a Render Static Site with plain HTML/CSS/JS and n
 3. **Never commit `.env` or secrets.** Existing domain/contact variables are intentionally public and may appear in JS/HTML. Future backend credentials, database URLs, signing keys and privileged CMS tokens must stay in server-only configuration, outside browser assets, generated output, logs and agent notes. Never add secrets to the public environment generator.
 4. **Do not hardcode the domain** or contact details in pages or scripts. Use `SITE_URL` (see `scripts/seo.mjs`) and the `*_WHATSAPP_NUMBER` / `*_CONTACT_EMAIL` variables (see `scripts/env.mjs`).
 5. **Do not weaken security or the CSP** in `render.yaml` / `scripts/security-policy.mjs`. Tests pin them; change both together and only when asked.
-6. Keep brand identities separate (colours, fonts, copy). Font rules: see README "Typography".
+6. Keep brand identities separate (colours, fonts, copy). See "Typography" in `PROJECT-GUIDE.md`.
 7. Copy/legal content belongs to the client; do not invent prices, addresses, claims or policy text.
 
 ## Commands
@@ -22,10 +22,10 @@ The live **client** website is a Render Static Site with plain HTML/CSS/JS and n
 - `npm run validate`: full gate (syntax, checks, dependencies, build, tests). Run before saying work is done.
 - `npm run build`: produces `dist/`
 - `npm run env`: regenerates `shared/js/env.generated.js`
-- `npm ci --prefix admin`, `npm --prefix admin run migrate`, `npm --prefix admin start`: set up and run the local staff CMS. Configure the local database and staff account first as documented in `docs/cms.md`.
-- `npm --prefix admin test`: run CMS tests. The dedicated MySQL and Chromium tests use the disposable configuration in `docs/cms.md`.
+- `npm ci --prefix admin`, `npm --prefix admin run hash-password`, `npm --prefix admin start`: install the editor, generate a staff hash and start it after configuring private credentials as documented in `docs/cms.md`.
+- `npm --prefix admin test`: exercise the editor with a disposable GitHub fixture. See `docs/cms.md` for the optional Chromium check.
 - Browser checks (`python scripts/test-*.py`) need the dev server running; pick only the ones relevant to your change.
-- If validation says official content is stale after an HTML edit, follow `docs/start-here.txt` / `docs/localization.md`. Never disable the check.
+- If validation says official content is stale after an HTML edit, follow `docs/localization.md`. Never disable the check.
 
 ## Environment variables
 | Variable | Purpose |
