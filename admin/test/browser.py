@@ -174,6 +174,8 @@ with sync_playwright() as pw:
     controls.get_by_role("button", name="Countries & Markets", exact=True).click()
     controls.get_by_role("dialog").get_by_role("button", name="Discard changes", exact=True).click()
     controls.locator("select[name=record]").select_option("nz")
+    expect(controls.locator("input[name=archived]")).to_be_checked()
+    expect(controls.locator("select[name=redirect]")).to_have_value("sg")
     controls.locator("input[name=archived]").uncheck()
     expect(controls.locator("select[name=redirect]")).to_be_hidden()
     review_without_saving()
