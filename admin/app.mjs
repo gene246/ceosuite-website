@@ -11,7 +11,7 @@ import {isIP} from 'node:net';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {brands,categories,exteriorSlot,keyPattern,localEndpoint,maxImageBytes} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor} from '../scripts/cms/content.mjs';
-import {mediaSlots,pageFields,pageList,regionBaseline,repoOffices,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
+import {fieldsIn,mediaSlots,pageFields,pageList,regionBaseline,repoOffices,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
 import {regionalSettings,routeCatalog,prefix,routeSlug,resolveLocaleRoute,renderLocalePage} from '../scripts/locale-routes.mjs';
 import {writeEnvFile} from '../scripts/env.mjs';
 import {effectiveMarkets,ContentError} from '../scripts/cms/validate.mjs';
@@ -240,6 +240,8 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       const snapshot=snapshotFor({...state.published,[brand]:change?applyRecord(state.draft,change):state.draft});
       const identity=draftIdentity(snapshot);
       const context=prepareSnapshot(snapshot);
+      context.visualEditing=true;
+      context.transform ||= source=>fieldsIn(source,{},true);
       const locales=(context.settings||regionalSettings)[brand];
       const locale=Object.hasOwn(locales.locales,req.body?.locale||'')?req.body.locale:locales.defaultLocale;
       const page=typeof req.body?.page==='string'?req.body.page:'index.html';

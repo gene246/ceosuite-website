@@ -85,7 +85,7 @@ export function pageList(brand) {
   return Object.entries(routeCatalog[brand]).filter(([,row]) => !row.contentAlias && !row.query).map(([file]) => file);
 }
 
-export function fieldsIn(html, changes) {
+export function fieldsIn(html, changes, annotate=false) {
   const stack = [];
   const fields = {};
   const tokens = html.match(htmlTokens) || [];
@@ -116,8 +116,13 @@ export function fieldsIn(html, changes) {
     if (/^h[1-3]$/.test(parent.tag)) section = value.slice(0,100);
     fields[id] = {section,binding,label:parent.tag === 'title' ? 'Browser title' :
       /^h[1-6]$/.test(parent.tag) ? 'Heading' : parent.tag==='a' ? 'Link label' : 'Text',value};
+    if(annotate && parent.tag!=='title') {
+      const copy=changes?.[id]??value;
+      if(!tokens[parent.index].includes('data-cms-copy')) tokens[parent.index]=tokens[parent.index].replace(/>$/,' data-cms-copy="">');
+      tokens[index]=token.match(/^\s*/)[0]+'<span data-cms-field="'+id+'">'+escapeHtml(copy)+'</span>'+token.match(/\s*$/)[0];
+    }
     if (changes && Object.hasOwn(changes,id)) {
-      tokens[index] = token.match(/^\s*/)[0]+escapeHtml(changes[id])+token.match(/\s*$/)[0];
+      if(!annotate || parent.tag==='title') tokens[index] = token.match(/^\s*/)[0]+escapeHtml(changes[id])+token.match(/\s*$/)[0];
       if (!tokens[parent.index].includes('data-cms-copy')) {
         tokens[parent.index] = tokens[parent.index].replace(/>$/,' data-cms-copy="">');
       }

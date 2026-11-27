@@ -34,6 +34,7 @@ with sync_playwright() as pw:
         page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
         page.get_by_role("button", name="Sign in").click()
         expect(page.get_by_role("navigation", name="Content categories")).to_be_visible()
+        page.get_by_role("button", name="Page fields", exact=True).click()
         return page
 
     def no_overflow(page):
@@ -49,7 +50,7 @@ with sync_playwright() as pw:
     assert editor.locator("#content").evaluate("el => getComputedStyle(el).overflowY") == "visible"
     assert editor.locator("body").evaluate("el => getComputedStyle(el).overflowY") != "hidden"
     dialog = editor.get_by_role("dialog")
-    editor.get_by_role("button", name="Request GitHub review").click()
+    editor.get_by_role("button", name="Submit for approval").click()
     expect(dialog.locator("#dialog-title")).to_have_text("Request GitHub review?")
     expect(dialog).to_contain_text(inputs["english"])
     dialog.get_by_role("button", name="Continue", exact=True).click()
@@ -63,6 +64,13 @@ with sync_playwright() as pw:
     except AssertionError as error:
         fields = editor.locator("#content [name]").evaluate_all("els => els.slice(0, 10).map(el => [el.name, el.value])")
         raise AssertionError(f"{error}\n{editor.locator('#message').text_content()}\n{fields}\n{errors}") from error
+    editor.get_by_role("button", name="Edit page visually", exact=True).click()
+    visual = editor.frame_locator("iframe[title='Edit website text']")
+    visual_text = visual.locator("#home-title [data-cms-field]").first
+    expect(visual_text).to_have_attribute("contenteditable", "plaintext-only")
+    visual_text.fill("Visual editor regression")
+    expect(heading).to_have_value("Visual editor regression")
+    editor.get_by_role("button", name="Page fields", exact=True).click()
     heading.evaluate("el => { el.closest('details').open = true; }")
     new_copy = "Preview before saving in Chromium"
     heading.fill(new_copy)
@@ -76,19 +84,15 @@ with sync_playwright() as pw:
     expect(record).to_have_value("index.html")
     pushes = []
     editor.on("request", lambda request: pushes.append(request) if request.method == "PUT" else None)
-    editor.get_by_role("button", name="Preview", exact=True).click()
-    expect(dialog.locator("#dialog-title")).to_have_text("Preview unsaved changes")
-    dialog.get_by_role("button", name="Mobile", exact=True).click()
-    assert dialog.locator("iframe").evaluate("el => el.getBoundingClientRect().width") == 390
-    dialog.get_by_role("button", name="Desktop", exact=True).click()
-    assert dialog.locator("iframe").evaluate("el => el.getBoundingClientRect().width") > 390
-    expect(dialog.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
-    with editor.expect_popup() as new_tab:
-        dialog.get_by_role("link", name="Open in new tab").click()
-    preview = new_tab.value
-    expect(preview.locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
+    with editor.expect_popup() as review_tab:
+        editor.get_by_role("button", name="Preview", exact=True).click()
+    preview = review_tab.value
+    expect(preview.locator("#review-frame")).to_be_visible()
+    expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
+    for device, width in [("Laptop", 1366), ("Tablet", 768), ("Mobile", 390)]:
+        preview.get_by_role("button", name=device, exact=True).click()
+        assert preview.locator("iframe").evaluate("el => el.getBoundingClientRect().width") == width
     preview.close()
-    dialog.get_by_role("button", name="Close").click()
     assert not pushes
     for attempt in range(3):
         editor.get_by_role("button", name="Review changes", exact=True).click()
@@ -222,7 +226,7 @@ with sync_playwright() as pw:
     no_overflow(wise_editor)
     viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
-    expect(viewer.get_by_role("button", name="Request GitHub review")).to_have_count(0)
+    expect(viewer.get_by_role("button", name="Submit for approval")).to_have_count(0)
     expect(viewer.locator(f'#content [name="{inputs["heading"]}"]')).to_have_js_property("readOnly", True)
     viewer.get_by_role("button", name="View changes").click()
     expect(viewer.get_by_role("dialog")).to_contain_text(inputs["english"])

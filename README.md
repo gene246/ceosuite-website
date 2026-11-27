@@ -37,3 +37,13 @@ GitHub Actions runs site validation, CMS integration and browser tests, globe re
 For each existing Render service, set **Settings > Auto-Deploy > After CI Checks Pass**. The three Render YAML files use the same setting for Blueprint-managed services. A failed check blocks automatic deployment. Deployments continue to use `main`.
 
 Add regression tests alongside existing tests when fixing bugs. Files matching `scripts/*.test.mjs` and `admin/test/*.test.mjs` run automatically. Register new Python browser checks in `.github/workflows/validate.yml`. Routine full suites run in GitHub Actions. Use local targeted tests when diagnosing a failure.
+
+## Editing and review
+
+Choose a page, country and language in the CMS. Edit outlined text directly on the rendered page. Use **Page fields** for browser titles and content hidden by the template. Layout remains controlled by the website templates.
+
+Country settings include language checkboxes and a link to that country's contacts. Office creation, photos and history use their dedicated sections.
+
+**Preview** opens a separate review tab with Laptop, Tablet and Mobile widths. It shows the draft at the time you selected Preview. Select Preview again to refresh it. Private previews expire after ten minutes.
+
+In GitHub mode, **Push draft** saves to the draft branch. **Submit for approval** opens or updates a pull request. Approval and merge to `main`, followed by passing CI, trigger Render deployment. In VPS disk mode, **Publish** builds and switches the live release.

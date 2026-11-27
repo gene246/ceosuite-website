@@ -1,3 +1,4 @@
+import {bindVisualPage} from './visual-page.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
 const categories={pages:'Pages',offices:'Office Buildings',markets:'Countries & Markets',media:'Media',contact:'Contact & Social',history:'Version history'};
@@ -338,7 +339,17 @@ function photoPanel(parent,original,existing,afterUpload) {
 }
 async function pages() {
   selectRecord(state.pages.map(id=>[id,selectionLabel('pages',id,id==='index.html'?'Home':readable(id.replace(/\.html$/,'').replaceAll('/',' · ')))]),'index.html');
-  const lang=field(panel,'locale','Language edition',locale,{choices:state.locales});
+  const countries=[...new Set(state.locales.map(code=>code.split('-').at(-1)))];
+  const marketNames=effective('markets');
+  const country=field(panel,'pageCountry','Country',locale?locale.split('-').at(-1):state.defaultLocale.split('-').at(-1),
+    {choices:countries.map(code=>[code,marketNames[code]?.name||code.toUpperCase()])});
+  country.onchange=task(async()=>{
+    if(!await mayDiscard()) {country.value=locale.split('-').at(-1);return;}
+    locale=state.locales.find(code=>code.endsWith('-'+country.value));
+    await render();
+  });
+  const editions=state.locales.filter(code=>code.endsWith('-'+country.value));
+  const lang=field(panel,'locale','Language edition',locale,{choices:editions});
   if(!lang.value) lang.value=state.locales.includes(state.defaultLocale)?state.defaultLocale:state.locales[0];
   locale=lang.value;
   lang.onchange=task(async()=>{
@@ -360,7 +371,19 @@ async function pages() {
   if(missing.length) make('p',missing.length+' other editions use site copy for these fields.',panel).className='note';
   const fields=await api(endpoint('/fields')+'?'+new URLSearchParams({page:selected,locale}));
   visiblePageFields=fields;
+  const views=make('div',null,panel);views.className='actions';
+  const visual=make('section',null,panel);visual.className='visual-page';
+  const frame=make('iframe',null,visual);frame.title='Edit website text';
+  frame.setAttribute('sandbox','allow-same-origin allow-scripts');
   const form=beginForm();
+  const switchView=(fields)=>{
+    form.querySelectorAll('details').forEach(section=>section.hidden=!fields);
+    visual.hidden=fields;
+    visualButton.setAttribute('aria-pressed',String(!fields));fieldsButton.setAttribute('aria-pressed',String(fields));
+  };
+  const visualButton=action(views,'Edit page visually',()=>switchView(false));
+  const fieldsButton=action(views,'Page fields',()=>switchView(true));
+  make('p','Click outlined text to edit. Page fields include the browser title and content hidden by the page layout.',visual).className='note';
   const groups=new Map();
   for(const [id,item] of Object.entries(fields)) {
     if(!groups.has(item.section)) {
@@ -398,6 +421,12 @@ async function pages() {
     if(!Object.keys(patch).length) delete next[locale];
     return edit('pages',selected,Object.keys(next).length?next:null);
   });
+  switchView(false);
+  frame.addEventListener('load',()=>bindVisualPage(frame,fields,form,editable,()=>markDirty(true)));
+  try {
+    const preview=await api(endpoint('/preview'),{method:'POST',json:{page:selected,locale}});
+    if(frame.isConnected) frame.src=preview.url;
+  } catch(error) {switchView(true);show(error.message,true);}
 }
 // A redirect only applies to an archived item, so show it only then.
 function redirectWhenArchived(form) {
@@ -558,6 +587,8 @@ async function markets() {
   if(selected==='new') field(grid,'slug','Two-letter market slug','',{required:true,pattern:'[a-zA-Z]{2}',maxLength:2,
     hint:'Two letters, such as sg. This becomes part of the public web address.'});
   else make('p','Market slug: '+selected,grid);
+  const countryActions=make('div',null,panel);countryActions.className='actions';
+  action(countryActions,'Country contact details',async()=>{if(!await mayDiscard())return;category='contact';await render();});
   field(grid,'name','Market name',current.name,{required:true});
   field(grid,'order','Display order',current.order??Object.keys(all).length,{type:'number',required:true});
   field(grid,'currency','Currency code',current.currency,{required:true,pattern:'[a-zA-Z]{3}',maxLength:3,hint:'Three letters, such as SGD.'});
@@ -567,8 +598,21 @@ async function markets() {
   field(grid,'redirect','Redirect old market homepage',[current.redirect].filter(Boolean)[0]||'',{choices:[['','Show the site 404 page'],
     ...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])]});
   redirectWhenArchived(form);
-  field(form,'languages','Supported language codes in display order, e.g. en, zh, fr',(current.languages||['en']).join(', '),{required:true,
+  const languageInput=field(form,'languages','Supported language codes in display order, e.g. en, zh, fr',(current.languages||['en']).join(', '),{required:true,
     pattern:'\\s*'+language+'(\\s*,\\s*'+language+')*\\s*',hint:'Separate codes with commas. Codes already used on the site: '+knownLanguages+'.'});
+  const languageChoices=make('fieldset',null,form);
+  make('legend','Languages included in this country',languageChoices);
+  const candidates=[...new Set([...state.locales.map(code=>code.slice(0,code.lastIndexOf('-'))),...(current.languages||[]), 'en','zh','zh-hans','zh-hant','ko','ms','id','fil','th','vi','ja'])];
+  const displayLanguages=new Intl.DisplayNames(['en'],{type:'language'});
+  for(const code of candidates) {
+    const checkbox=field(languageChoices,'include-'+code,displayLanguages.of(code)+' ('+code+')',(current.languages||['en']).includes(code),{type:'checkbox'});
+    checkbox.onchange=()=>{
+      const listed=languageInput.value.split(',').map(value=>value.trim()).filter(Boolean);
+      languageInput.value=(checkbox.checked?[...new Set([...listed,code])]:listed.filter(value=>value!==code)).join(', ');
+      languageInput.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    languageInput.addEventListener('input',()=>{checkbox.checked=languageInput.value.split(',').map(value=>value.trim()).includes(code);});
+  }
   submit(form,()=>{
     const id=selected==='new'?form.elements.slug.value.trim().toLowerCase():selected;
     if(selected==='new'&&Object.hasOwn(all,id)) throw Error('This market slug is already in use.');
@@ -619,6 +663,7 @@ async function contact() {
   const baseline=state.contacts[selected]||{};
   const current={...baseline,...record('contact',selected)};
   for(const key of fields) field(form,key,contactNames[key],current[key],{type:key==='address'?'textarea':'text'});
+  if(selected!=='main'&&brandSelect.value==='ceosuite') action(panel,'Country languages and settings',async()=>{if(!await mayDiscard())return;category='markets';await render();});
   submit(form,()=>{
     const values=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]).filter(([key,value])=>value!==(baseline[key]||'')));
     return edit('contact',selected,Object.keys(values).length?values:null);
@@ -724,7 +769,7 @@ function updateLocales() {
 function status(info) {
   state.status=info;
   const disk=state.mode==='disk';
-  get('request-review').textContent=disk?'Publish':'Request GitHub review';
+  get('request-review').textContent=disk?'Publish':'Submit for approval';
   get('review-status').textContent=disk&&info.publication?.state==='building'?'Building site…':
     disk&&info.publication?.state==='failed'?'Publish failed':
     info.review?'Pull request #'+info.review.number+' open':info.changed?(disk?'Draft ready to publish':'Draft awaiting review'):'Up to date';
@@ -868,7 +913,8 @@ brandSelect.onchange=task(async()=>{
   selected='';locale='';
   await loadBrand();
 });
-get('preview').onclick=task(async()=>{
+let reviewWindow;
+const openReview=task(async()=>{
   if(dirty&&!activeForm?.checkValidity()) {
     editor.inert=false;
     activeForm?.reportValidity();
@@ -880,37 +926,13 @@ get('preview').onclick=task(async()=>{
   const page=category==='offices'&&office!=='new'?state.officeRoutes?.[office]||'location/'+office+'.html':category==='pages'?selected:'index.html';
   const targetLocale=category==='offices'?activeForm?.elements.translationLocale?.value||locale:locale;
   const result=await api(endpoint('/preview'),{method:'POST',json:{page,locale:targetLocale,change}});
-  const view=make('div');
-  view.className='preview-content';
-  view.dataset.device='desktop';
-  const bar=make('div',null,view);
-  bar.className='actions preview-toolbar';
-  const link=make('a','Open in new tab',bar);
-  link.href=result.url;
-  link.target='_blank';
-  link.rel='noopener noreferrer';
-  const devices=make('div',null,bar);
-  devices.className='actions';
-  devices.setAttribute('role','group');
-  devices.setAttribute('aria-label','Preview width');
-  const toggles=[['desktop','Desktop'],['mobile','Mobile']].map(([device,label])=>{
-    const toggle=make('button',label,devices);
-    toggle.type='button';
-    toggle.className='quiet';
-    toggle.setAttribute('aria-pressed',String(device==='desktop'));
-    toggle.onclick=()=>{
-      view.dataset.device=device;
-      for(const other of toggles) other.setAttribute('aria-pressed',String(other===toggle));
-    };
-    return toggle;
-  });
-  const frame=make('iframe',null,view);
-  frame.title='Website preview';
-  frame.setAttribute('sandbox','allow-same-origin allow-scripts');
-  frame.src=result.url;
-  show('');
-  await ask({title:dirty?'Preview unsaved changes':'Preview saved draft',content:view,cancel:'Close'});
+  const review=new URL('/admin/review.html',location.origin);
+  review.searchParams.set('page',result.url);
+  if(reviewWindow&&!reviewWindow.closed) {reviewWindow.location.href=review.href;reviewWindow.focus();}
+  else show('Allow popups for this CMS, then select Preview again.',true);
+
 });
+get('preview').onclick=event=>{if(busy)return;reviewWindow=window.open('/admin/review.html','cms-review');openReview(event);};
 get('request-review').onclick=task(requestReview);
 get('view-changes').onclick=task(()=>ask({title:'Draft changes',content:diffView(pendingDiff(),'Published','Draft'),cancel:'Close'}));
 window.addEventListener('beforeunload',event=>{if(dirty) event.preventDefault();});

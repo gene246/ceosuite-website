@@ -231,10 +231,10 @@ export function prepareSnapshot(snapshot) {
   }));
   const context={routes,settings,offices,publicData,retired,retiredMarkets,world,snapshot,transform(source,brand,file,locale) {
     const data=snapshot.brands[brand];
-    if (!publicData[brand]) return source;
+    if (!publicData[brand]) return context.visualEditing?fieldsIn(source,{},true):source;
     const office=Object.values(offices[brand]).find(row=>row.file===file && routes[brand][file]?.template);
     const edits=data.pages[file]?.[locale||settings[brand].defaultLocale];
-    if (edits) source=fieldsIn(source,edits);
+    if (edits || context.visualEditing) source=fieldsIn(source,edits||{},Boolean(context.visualEditing));
     source=withoutWithdrawnLinks(source,brand,file,withdrawn[brand]);
     if (publicData[brand].interactiveCopy[file]?.[locale||settings[brand].defaultLocale]) {
       source=source.replace(/<html\b/i,tag=>tag+' data-cms-locale="'+(locale||settings[brand].defaultLocale)+'"');

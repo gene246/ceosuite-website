@@ -92,3 +92,17 @@ test('a new Work Wise office has only Hong Kong editions while historical routes
   assert.doesNotMatch(buildSitemap('https://preview.example',context),/\/workwise\/en-sg\/location\/new-hk-office\//);
   assert.ok(context.settings.workwise.locales['en-sg']);
 });
+
+
+test('private visual bindings preserve distinct text fields and escape editable text',()=>{
+  const html='<html><head><title>Title</title></head><body><main><h1>Same</h1><p>Same</p></main></body></html>';
+  const fields=fieldsIn(html);
+  const ids=Object.keys(fields).filter(id=>fields[id].value==='Same');
+  assert.equal(ids.length,2);
+  const privateHtml=fieldsIn(html,{[ids[0]]:'<script>test</script>'},true);
+  assert(privateHtml.includes('data-cms-field="'+ids[0]+'"'));
+  assert(privateHtml.includes('data-cms-field="'+ids[1]+'"'));
+  assert(privateHtml.includes('&lt;script&gt;test&lt;/script&gt;'));
+  assert(!privateHtml.includes('<title><span'));
+  assert(!fieldsIn(html,{}).includes('data-cms-field'));
+});

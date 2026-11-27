@@ -14,16 +14,16 @@ with sync_playwright() as pw:
     publish = page.get_by_role("button", name="Publish", exact=True)
     expect(publish).to_be_enabled()
     expect(page.get_by_role("button", name="Version history")).to_have_count(0)
-    page.get_by_role("button", name="Preview", exact=True).click()
-    dialog = page.get_by_role("dialog")
-    expect(dialog.locator("iframe")).to_have_attribute("src", "/cms-preview/en-sg/")
-    preview = dialog.frame_locator("iframe")
+    with page.expect_popup() as review_tab:
+        page.get_by_role("button", name="Preview", exact=True).click()
+    review = review_tab.value
+    preview = review.frame_locator("iframe")
     expect(preview.locator("#regional-language")).to_be_attached()
     region = preview.locator("#regional-language a[data-locale='zh-sg']").first
     region.evaluate("link => link.click()")
     expect(preview.locator("html")).to_have_attribute("data-locale", "zh-sg")
-    assert any(frame.url == origin + "/cms-preview/zh-sg/" for frame in page.frames)
-    dialog.get_by_role("button", name="Close", exact=True).click()
+    review.close()
+    dialog = page.get_by_role("dialog")
     publish.click()
     expect(dialog.locator("#dialog-title")).to_have_text("Publish this draft?")
     dialog.get_by_role("button", name="Continue", exact=True).click()
