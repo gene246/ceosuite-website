@@ -7,7 +7,11 @@ const officeNames={name:'Building name',market:'Market',city:'City',address:'Com
   email:'Email',lat:'Latitude',lon:'Longitude',archived:'Archive this office',redirect:'Redirect old URL to an active office'};
 const contactNames={phone:'Main phone',email:'Email',address:'Address',whatsapp:'WhatsApp number (country code and digits)',facebook:'Facebook URL',
   linkedin:'LinkedIn URL',instagram:'Instagram URL'};
-let csrf='', state, category='pages', selected='', locale='', busy=false, dirty=false, editable=false;
+const mediaNames={'centennial-tower-exterior':'Centennial Tower globe exterior'};
+const recordLabels={pages:'Page',offices:'Office',markets:'Market',media:'Photo slot',contact:'Contact set'};
+const slugHint='Lowercase letters, numbers and single hyphens. This becomes part of the public web address and cannot be changed later.';
+const maxPhotoBytes=8*1024*1024;
+let csrf='', state, category='pages', selected='', locale='', busy=false, dirty=false, editable=false, hintId=0;
 let activeForm, collectEdit, visiblePageFields={};
 const make=(tag,text,parent)=>{
   const element=document.createElement(tag);
@@ -34,19 +38,55 @@ function markDirty(value) {
   syncActions();
 }
 function syncActions() {
-  get('request-review').disabled=dirty||busy||!state?.status.changed||state.status.publication?.state==='building';
+  const building=state?.status.publication?.state==='building';
+  const publish=get('request-review');
+  publish.disabled=dirty||busy||!state?.status.changed||building;
   get('preview').disabled=busy||!state;
   get('view-changes').disabled=busy||!state?.status.changed;
+  const disk=state?.mode==='disk';
+  const reason=!editable||!state||busy?'':
+    dirty?'Save your edits first: use “Review changes” at the bottom of the form.':
+    building?'Publishing is in progress. You can publish again when it finishes.':
+    !state.status.changed?'No saved draft changes to '+(disk?'publish':'send for review')+' yet.':'';
+  const hint=get('action-hint');
+  hint.textContent=reason;
+  hint.hidden=!reason;
 }
-async function api(url, {method='GET',json,bytes}={}) {
+// Plain-language progress for each server action, shown while it runs.
+function activityLabel(url,method) {
+  if(method==='GET') return 'Loading…';
+  if(url.endsWith('/login')) return 'Signing in…';
+  if(url.endsWith('/logout')) return 'Signing out…';
+  if(url.endsWith('/draft')) return 'Saving draft…';
+  if(url.endsWith('/review')) return 'Requesting review…';
+  if(url.endsWith('/publish')) return 'Starting publish…';
+  if(url.endsWith('/preview')) return 'Generating preview…';
+  if(url.endsWith('/media')) return 'Uploading photo…';
+  if(url.includes('/history/')) return 'Updating history…';
+  return 'Working…';
+}
+const running=new Map();
+function trackActivity(id,label) {
+  if(label) running.set(id,label); else running.delete(id);
+  const node=get('activity');
+  node.textContent=[...running.values()].at(-1)||'';
+  node.hidden=!running.size;
+}
+async function api(url, {method='GET',json,bytes,quiet=false}={}) {
   const headers={};
   if(method!=='GET') headers['X-CMS-CSRF']=csrf;
   if(json!==undefined) headers['Content-Type']='application/json';
   if(bytes) headers['Content-Type']='application/octet-stream';
-  const response=await fetch(url,{method,headers,body:bytes||(json===undefined?undefined:JSON.stringify(json)),cache:'no-store'});
-  const body=response.status===204?{}:await response.json().catch(()=>({}));
-  if(!response.ok) throw Error(body.error||'Request failed. Try again.');
-  return body;
+  const id=Symbol();
+  if(!quiet) trackActivity(id,activityLabel(url,method));
+  try {
+    const response=await fetch(url,{method,headers,body:bytes||(json===undefined?undefined:JSON.stringify(json)),cache:'no-store'});
+    const body=response.status===204?{}:await response.json().catch(()=>({}));
+    if(!response.ok) throw Error(body.error||'Request failed. Try again.');
+    return body;
+  } finally {
+    if(!quiet) trackActivity(id);
+  }
 }
 function task(fn) {
   return async event=>{
@@ -57,11 +97,13 @@ function task(fn) {
     if(button?.tagName==='BUTTON') button.disabled=true;
     busy=true;
     editor.inert=true;
+    editor.setAttribute('aria-busy','true');
     syncActions();
     try {await fn(event);} catch(error) {show(error.message,true);}
     finally {
       busy=false;
       editor.inert=false;
+      editor.removeAttribute('aria-busy');
       if(button?.tagName==='BUTTON') button.disabled=false;
       syncActions();
       if(button===get('login-submit')&&!login.hidden) (login.elements.password.disabled?login.elements.email:login.elements.password).focus();
@@ -76,12 +118,21 @@ function action(parent,text,fn) {
   button.addEventListener('click',task(fn));
   return button;
 }
-function field(parent,name,label,value,{type='text',choices,required=false,readOnly=false}={}) {
+function field(parent,name,label,value,{type='text',choices,required=false,readOnly=false,hint,pattern,maxLength}={}) {
   const wrapper=make('label',null,parent);
   make('span',label,wrapper).className='field-label';
   const input=make(choices?'select':type==='textarea'?'textarea':'input',null,wrapper);
   input.name=name;
   input.required=required;
+  if(pattern) input.pattern=pattern;
+  if(maxLength) input.maxLength=maxLength;
+  if(hint) {
+    const note=make('span',hint,wrapper);
+    note.className='hint';
+    note.id='field-hint-'+(++hintId);
+    input.setAttribute('aria-describedby',note.id);
+    if(pattern) input.title=hint;
+  }
   if(choices) input.append(...choices.map(choice=>Array.isArray(choice)?option(...choice):option(choice)));
   else if(type!=='textarea') input.type=type;
   if(type==='number') input.step=['lat','lon'].includes(name)?'any':'1';
@@ -96,7 +147,7 @@ function field(parent,name,label,value,{type='text',choices,required=false,readO
 }
 function selectRecord(items, defaultId) {
   if(!items.some(([id])=>id===selected)) selected=defaultId??items[0]?.[0]??'';
-  const select=field(panel,'record','Record',selected,{choices:items});
+  const select=field(panel,'record',recordLabels[category]||'Item',selected,{choices:items});
   select.onchange=task(async()=>{
     if(!await mayDiscard()) {select.value=selected;return;}
     selected=select.value;
@@ -125,9 +176,10 @@ function submit(form, collect, afterSave) {
     if(!rows.length) {markDirty(false);show('No changes to save.');return;}
     const archiving=rows.some(row=>row.after===true&&['Archive this office','Archive this market'].includes(row.label));
     const disk=state.mode==='disk';
-    if(!await confirmDiff('Review changes',rows,archiving?'This archives the item in the draft.':'',
-      disk?'Save draft':'Push draft',disk?'Save these changes?':'Push changes to GitHub?',
-      disk?'The public site updates when you publish.':'The public site updates after approval and merge.')) return;
+    const next=disk?'Saving keeps this in the draft. The public site updates when you publish.':
+      'This pushes the draft to GitHub. The public site updates after approval and merge.';
+    if(!await confirmDiff('Review changes',rows,(archiving?'This archives the item in the draft. ':'')+next,
+      disk?'Save draft':'Push draft')) return;
     applyDraft(await api(endpoint('/draft'),{method:'PUT',json:{...change,version:state.draft.version}}));
     afterSave?.(change);
     await render();
@@ -247,9 +299,10 @@ function diffView(rows,before='Before',after='After',revision) {
   return view;
 }
 
-async function confirmDiff(title,rows,description,accept,finalTitle,finalDescription,before,after) {
-  return await ask({title,description,content:diffView(rows,before,after),accept:'Continue'})&&
-    await ask({title:finalTitle,description:finalDescription,accept});
+// Review the diff, then explicitly confirm the write.
+async function confirmDiff(title,rows,description,accept,before,after,revision) {
+  return await ask({title,description,content:diffView(rows,before,after,revision),accept:'Continue'}) &&
+    await ask({title:accept+' these changes?',description,accept});
 }
 function selectionLabel(type,id,label) {
   return label+(difference(type,id)?' · Draft changed':Object.hasOwn(state.published[type],id)?' · Published':'');
@@ -261,19 +314,26 @@ function photoPanel(parent,original,existing,afterUpload) {
   img.hidden=!existing&&!original;
   if(existing||original) img.src=existing?uploadUrl(existing):original;
   if(!editable) return img;
-  const input=field(parent,'upload','Replacement JPEG, PNG or WebP',null,{type:'file'});
-  input.accept='image/jpeg,image/png,image/webp';
-  action(parent,'Upload photo',async()=>{
+  const types=['image/jpeg','image/png','image/webp'];
+  const input=field(parent,'upload','Replacement photo',null,{type:'file',
+    hint:'JPEG, PNG or WebP, up to 8 MB. The photo uploads as soon as you choose it.'});
+  input.accept=types.join(',');
+  // Upload on choice: no separate button to miss.
+  input.addEventListener('change',task(async()=>{
     const bytes=input.files[0];
-    if(!bytes) throw Error('Choose a photo to upload.');
-    if(bytes.size>8*1024*1024) throw Error('Choose a photo up to 8 MiB.');
-    const result=await api(endpoint('/media'),{method:'POST',bytes});
-    input.value='';
-    img.hidden=false;
-    img.alt='Draft photo';
-    img.src=uploadUrl(result.key);
-    await afterUpload(result.key);
-  });
+    if(!bytes) return;
+    try {
+      if(!types.includes(bytes.type)) throw Error('Choose a JPEG, PNG or WebP photo.');
+      if(bytes.size>maxPhotoBytes) throw Error('Choose a photo up to 8 MB.');
+      const result=await api(endpoint('/media'),{method:'POST',bytes});
+      img.hidden=false;
+      img.alt='Draft photo';
+      img.src=uploadUrl(result.key);
+      await afterUpload(result.key);
+    } finally {
+      input.value='';
+    }
+  }));
   return img;
 }
 async function pages() {
@@ -305,21 +365,59 @@ async function pages() {
   for(const [id,item] of Object.entries(fields)) {
     if(!groups.has(item.section)) {
       const section=make('details',null,form);
-      make('summary',item.section,section);
-      groups.set(item.section,section);
+      const summary=make('summary',null,section);
+      make('span',item.section,summary);
+      const badge=make('span',null,summary);
+      badge.className='badge';
+      groups.set(item.section,{section,badge,inputs:[]});
     }
+    const group=groups.get(item.section);
     const value=changes[id]??item.value;
-    field(groups.get(item.section),id,item.label,value,{type:item.value.length>65||value.includes('\n')?'textarea':'text'});
+    const input=field(group.section,id,item.label,value,{type:item.value.length>65||value.includes('\n')?'textarea':'text'});
+    group.inputs.push(input);
+    if(item.label==='Browser title') titleCounter(input);
   }
   if(!Object.keys(fields).length) make('p','This page has no static editable text fields.',form);
+  // Each section heading counts fields that differ from site copy, so hidden edits stay visible.
+  const countEdits=()=>{
+    for(const {badge,inputs} of groups.values()) {
+      const edited=inputs.filter(input=>input.value!==fields[input.name].value).length;
+      badge.textContent=edited?edited+' edited':'';
+      badge.hidden=!edited;
+    }
+  };
+  countEdits();
+  form.addEventListener('input',countEdits);
+  const withEdits=[...groups.values()].filter(group=>!group.badge.hidden);
+  for(const group of withEdits) group.section.open=true;
   const first=form.querySelector('details');
-  if(first) first.open=true;
+  if(first&&!withEdits.length) first.open=true;
   submit(form,()=>{
     const patch=Object.fromEntries([...new FormData(form)].filter(([key,value])=>value!==fields[key].value));
     const next={...locales,[locale]:patch};
     if(!Object.keys(patch).length) delete next[locale];
     return edit('pages',selected,Object.keys(next).length?next:null);
   });
+}
+// A redirect only applies to an archived item, so show it only then.
+function redirectWhenArchived(form) {
+  const archived=form.elements.archived,redirect=form.elements.redirect?.closest('label');
+  if(!archived||!redirect) return;
+  const sync=()=>{
+    redirect.hidden=!archived.checked;
+    if(!archived.checked) form.elements.redirect.value='';
+  };
+  archived.addEventListener('change',sync);
+  sync();
+}
+function titleCounter(input) {
+  const counter=make('span',null,input.parentElement);
+  counter.className='hint';
+  counter.id='field-hint-'+(++hintId);
+  input.setAttribute('aria-describedby',counter.id);
+  const update=()=>{counter.textContent=input.value.length+' characters. Search results usually show about the first 60.';};
+  input.addEventListener('input',update);
+  update();
 }
 function effective(type) {
   return Object.fromEntries([...new Set([...Object.keys(state[type]),...Object.keys(state.draft.content[type])])].map(id=>
@@ -331,32 +429,41 @@ async function offices() {
     ...(editable?[['new','Add office showcase']]:[])]);
   const current=all[selected]||{};
   const form=beginForm();
-  const grid=make('div',null,form);
-  grid.className='fields';
   const isNew=selected==='new';
-  if(isNew) field(grid,'slug','Permanent URL slug','',{required:true});
-  else make('p','Permanent URL slug: '+selected,grid);
+  // Grouped so related fields sit together at every width.
+  const groupOf={name:'basics',market:'basics',city:'basics',headline:'basics',description:'basics',info:'basics',
+    address:'location',lat:'location',lon:'location',hours:'contact',phone:'contact',email:'contact',archived:'status',redirect:'status'};
+  const grids={};
+  for(const [key,legend] of [['basics','Basics'],['location','Location'],['contact','Opening hours and contact'],['status','Status']]) {
+    const set=make('fieldset',null,form);
+    make('legend',legend,set);
+    grids[key]=make('div',null,set);
+    grids[key].className='fields';
+  }
+  if(isNew) field(grids.basics,'slug','Permanent URL slug','',{required:true,pattern:'[a-z0-9]+(-[a-z0-9]+)*',hint:slugHint});
+  else make('p','Permanent URL slug: '+selected,grids.basics);
   const markets=brandSelect.value==='workwise'?{hk:{name:'Hong Kong'}}:effective('markets');
   const officeFields=Object.entries(officeNames).filter(([key])=>brandSelect.value!=='workwise'||key!=='headline');
   for(const [key,name] of officeFields) {
     let choices;
     if(key==='market') choices=Object.entries(markets).filter(([id,row])=>!row.archived||id===current.market).map(([id,row])=>[id,row.name]);
     if(key==='redirect') choices=[['','Show the site 404 page'],...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])];
-    field(grid,key,name,current[key]??(key==='market'?Object.keys(markets)[0]:key==='city'&&brandSelect.value==='workwise'?'Hong Kong':''),
+    field(grids[groupOf[key]],key,name,current[key]??(key==='market'?Object.keys(markets)[0]:key==='city'&&brandSelect.value==='workwise'?'Hong Kong':''),
       {choices,type:['lat','lon'].includes(key)?'number':key==='archived'?'checkbox':['description','info'].includes(key)?'textarea':'text',
         required:['name','city','address'].includes(key),readOnly:key==='city'&&brandSelect.value==='workwise'});
   }
   const customShowcase=!Object.hasOwn(state.offices,selected);
   if(customShowcase) {
-    field(grid,'amenities','Amenities, one per line',current.amenities,{type:'textarea'});
-    field(grid,'services',brandSelect.value==='ceosuite'?'Available services, one per line (name | approved price)':
+    field(grids.basics,'amenities','Amenities, one per line',current.amenities,{type:'textarea'});
+    field(grids.basics,'services',brandSelect.value==='ceosuite'?'Available services, one per line (name | approved price)':
       'Office solutions, one per line (name | description)',current.services,{type:'textarea'});
   }
-  action(form,'Open pin in Maps',async()=>{
+  action(grids.location,'Open pin in Maps',async()=>{
     const lat=form.elements.lat.value,lon=form.elements.lon.value;
     if(!lat||!lon||!form.elements.lat.checkValidity()||!form.elements.lon.checkValidity()) throw Error('Enter valid latitude and longitude.');
     window.open(mapUrl(lat,lon),'_blank','noopener');
   });
+  redirectWhenArchived(form);
   const languages=brandSelect.value==='workwise'?state.supportedLocales:state.locales.filter(lang=>
     markets[lang.split('-').at(-1)]&&!markets[lang.split('-').at(-1)].archived);
   const translations=structuredClone(current.translations||{});
@@ -417,6 +524,7 @@ async function offices() {
     for(const [key] of officeFields) {
       const input=form.elements[key];
       if(key==='archived') {if(input.checked||current.archived) values[key]=input.checked;continue;}
+      if(key==='redirect'&&!form.elements.archived.checked) continue;
       const value=input.value.trim();
       if(['lat','lon'].includes(key)) {
         if(value!==''&&Number(value)!==state.offices[id]?.[key]) values[key]=Number(value);
@@ -445,21 +553,31 @@ async function markets() {
   const form=beginForm();
   const grid=make('div',null,form);
   grid.className='fields';
-  if(selected==='new') field(grid,'slug','Two-letter market slug','',{required:true});
+  const language='[a-zA-Z]{2,3}(-[hH][aA]([nN][sS]|[nN][tT]))?';
+  const knownLanguages=[...new Set([...state.supportedLocales,...state.locales].map(lang=>lang.split('-')[0]))].sort().join(', ');
+  if(selected==='new') field(grid,'slug','Two-letter market slug','',{required:true,pattern:'[a-zA-Z]{2}',maxLength:2,
+    hint:'Two letters, such as sg. This becomes part of the public web address.'});
   else make('p','Market slug: '+selected,grid);
   field(grid,'name','Market name',current.name,{required:true});
   field(grid,'order','Display order',current.order??Object.keys(all).length,{type:'number',required:true});
-  field(grid,'currency','Currency code',current.currency,{required:true});
-  field(grid,'defaultLanguage','Default language code',current.defaultLanguage||'en',{required:true});
+  field(grid,'currency','Currency code',current.currency,{required:true,pattern:'[a-zA-Z]{3}',maxLength:3,hint:'Three letters, such as SGD.'});
+  field(grid,'defaultLanguage','Default language code',current.defaultLanguage||'en',{required:true,pattern:language,maxLength:8,
+    hint:'Must also appear in the supported languages below.'});
   field(grid,'archived','Archive this market',current.archived,{type:'checkbox'});
   field(grid,'redirect','Redirect old market homepage',[current.redirect].filter(Boolean)[0]||'',{choices:[['','Show the site 404 page'],
     ...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])]});
-  field(form,'languages','Supported language codes in display order, e.g. en, zh, fr',(current.languages||['en']).join(', '),{required:true});
+  redirectWhenArchived(form);
+  field(form,'languages','Supported language codes in display order, e.g. en, zh, fr',(current.languages||['en']).join(', '),{required:true,
+    pattern:'\\s*'+language+'(\\s*,\\s*'+language+')*\\s*',hint:'Separate codes with commas. Codes already used on the site: '+knownLanguages+'.'});
   submit(form,()=>{
     const id=selected==='new'?form.elements.slug.value.trim().toLowerCase():selected;
     if(selected==='new'&&Object.hasOwn(all,id)) throw Error('This market slug is already in use.');
     const values=Object.fromEntries(['name','currency','defaultLanguage','redirect'].map(key=>[key,form.elements[key].value.trim()]));
+    if(!form.elements.archived.checked) delete values.redirect;
+    values.currency=values.currency.toUpperCase();
     values.defaultLanguage=values.defaultLanguage.toLowerCase();
+    const listed=form.elements.languages.value.toLowerCase().split(',').map(value=>value.trim());
+    if(!listed.includes(values.defaultLanguage)) throw Error('Add the default language code to the supported languages.');
     Object.assign(values,{order:Number(form.elements.order.value),archived:form.elements.archived.checked,
       languages:form.elements.languages.value.toLowerCase().split(',').map(value=>value.trim()).filter(Boolean)});
     if(!values.redirect) delete values.redirect;
@@ -476,7 +594,7 @@ async function markets() {
 async function media() {
   const slots=Object.keys(state.media);
   if(!slots.length) {make('p','Add office photos in Office Buildings.',panel);return;}
-  selectRecord(slots.map(id=>[id,selectionLabel('media',id,'Centennial Tower globe exterior')]));
+  selectRecord(slots.map(id=>[id,selectionLabel('media',id,mediaNames[id]||readable(id))]));
   const form=beginForm();
   let picked=record('media',selected);
   const original=endpoint('/original-media/'+selected);
@@ -516,8 +634,8 @@ async function compareVersion(item,restore=false) {
     return;
   }
   if(!rows.length) {show('This version matches the current draft.');return;}
-  if(!await ask({title:'Review version to restore',description:dateLabel(item.date),content,accept:'Continue'})) return;
-  if(!await ask({title:'Restore this version to the draft?',description:'This creates a new commit for review.',accept:'Restore version'})) return;
+  if(!await ask({title:'Review version to restore',description:dateLabel(item.date)+'. Restoring creates a new draft commit for review.',content,accept:'Continue'})) return;
+  if(!await ask({title:'Restore this version to the draft?',description:'This creates a new draft commit for review.',accept:'Restore version'})) return;
   await updateVersion(item.id,version.version,'restore','Version restored to the draft.');
 }
 
@@ -555,21 +673,22 @@ async function history() {
       meta.className='version-meta';
       const time=make('time',dateLabel(item.date),meta);
       if(item.date) time.dateTime=item.date;
-      const commit=make('a',item.id.slice(0,8),meta);
+      if(item.current) make('span','Latest',meta);
+      const commit=make('a','Commit '+item.id.slice(0,8),meta);
+      commit.className='commit';
       commit.href=item.url;
       commit.target='_blank';
       commit.rel='noopener noreferrer';
-      if(item.auditId) make('span',item.auditId,meta);
-      if(item.current) make('span','Latest',meta);
+      if(item.auditId) make('span',item.auditId,meta).className='commit';
       const actions=make('div',null,row);
       actions.className='actions version-actions';
       action(actions,'Compare',()=>compareVersion(item));
       if(editable&&!item.hidden) action(actions,'Restore',()=>compareVersion(item,true));
-      if(editable&&(!item.current||item.hidden)) action(actions,item.hidden?'Show':'Remove',async()=>{
-        const title=item.hidden?'Show this version in history?':'Remove this version from the list?';
-        const description=item.hidden?'The version will return to active history.':'The commit stays in Git. You can show it again from Removed versions.';
-        if(!await ask({title,description,accept:item.hidden?'Show version':'Remove version'})) return;
-        await updateVersion(item.id,version,item.hidden?'show':'hide',item.hidden?'Version is visible again.':'Version removed from the list.');
+      if(editable&&(!item.current||item.hidden)) action(actions,item.hidden?'Show':'Hide',async()=>{
+        const title=item.hidden?'Show this version in history?':'Hide this version from the list?';
+        const description=item.hidden?'The version will return to active history.':'Nothing is deleted: the commit stays in Git. You can show it again from Hidden versions.';
+        if(!await ask({title,description,accept:item.hidden?'Show version':'Hide version'})) return;
+        await updateVersion(item.id,version,item.hidden?'show':'hide',item.hidden?'Version is visible again.':'Version hidden from the list.');
       });
     }
   }
@@ -580,7 +699,7 @@ async function history() {
   const removed=entries.filter(item=>item.hidden);
   if(removed.length) {
     const section=make('details',null,panel);
-    make('summary','Removed versions · '+removed.length,section);
+    make('summary','Hidden versions · '+removed.length,section);
     list(removed,section);
   }
 }
@@ -650,11 +769,11 @@ function watchPublication(brand,job) {
   const url='/api/brands/'+brand;
   async function poll() {
     try {
-      const result=await api(url+'/publication');
+      const result=await api(url+'/publication',{quiet:true});
       if(result?.state==='building'&&result.id===job.id) {setTimeout(poll,1500);return;}
       watched.delete(brand);
       if(brandSelect.value!==brand||state?.mode!=='disk') return;
-      const latest=await api(url+'/editor');
+      const latest=await api(url+'/editor',{quiet:true});
       if(brandSelect.value!==brand||state?.mode!=='disk') return;
       state.published=latest.published;
       const sameDraft=equal(latest.draft.content,state.draft.content);
@@ -677,15 +796,15 @@ function watchPublication(brand,job) {
 async function requestReview() {
   if(dirty) throw Error('Save the form before requesting review.');
   if(state.mode==='disk') {
-    if(!await confirmDiff('Review changes to publish',pendingDiff(),'','Publish','Publish this draft?',
-      'This builds both sites and publishes the selected brand’s saved draft.','Published','Draft')) return;
+    if(!await confirmDiff('Publish this draft?',pendingDiff(),'This builds both sites and publishes the selected brand’s saved draft.',
+      'Publish','Published','Draft')) return;
     const job=await api(endpoint('/publish'),{method:'POST',json:{version:state.draft.version}});
     status({...state.status,publication:job});
     watchPublication(brandSelect.value,job);
     return;
   }
-  if(!await confirmDiff('Review draft against published',pendingDiff(),'These are the changes in the review branch.',
-    'Request review','Request GitHub review?','GitHub will open or reuse a pull request.','Published','Draft')) return;
+  if(!await confirmDiff('Request GitHub review?',pendingDiff(),'These are the changes in the review branch. GitHub will open or reuse a pull request.',
+    'Request review','Published','Draft')) return;
   const review=await api(endpoint('/review'),{method:'POST',json:{version:state.draft.version}});
   status({...state.status,review});
   show('Pull request #'+review.number+' is ready for review.');
@@ -760,14 +879,31 @@ get('preview').onclick=task(async()=>{
   const office=change?.category==='offices'?change.id:selected;
   const page=category==='offices'&&office!=='new'?state.officeRoutes?.[office]||'location/'+office+'.html':category==='pages'?selected:'index.html';
   const targetLocale=category==='offices'?activeForm?.elements.translationLocale?.value||locale:locale;
-  show('Generating preview…');
   const result=await api(endpoint('/preview'),{method:'POST',json:{page,locale:targetLocale,change}});
   const view=make('div');
   view.className='preview-content';
-  const link=make('a','Open in new tab',view);
+  view.dataset.device='desktop';
+  const bar=make('div',null,view);
+  bar.className='actions preview-toolbar';
+  const link=make('a','Open in new tab',bar);
   link.href=result.url;
   link.target='_blank';
   link.rel='noopener noreferrer';
+  const devices=make('div',null,bar);
+  devices.className='actions';
+  devices.setAttribute('role','group');
+  devices.setAttribute('aria-label','Preview width');
+  const toggles=[['desktop','Desktop'],['mobile','Mobile']].map(([device,label])=>{
+    const toggle=make('button',label,devices);
+    toggle.type='button';
+    toggle.className='quiet';
+    toggle.setAttribute('aria-pressed',String(device==='desktop'));
+    toggle.onclick=()=>{
+      view.dataset.device=device;
+      for(const other of toggles) other.setAttribute('aria-pressed',String(other===toggle));
+    };
+    return toggle;
+  });
   const frame=make('iframe',null,view);
   frame.title='Website preview';
   frame.setAttribute('sandbox','allow-same-origin allow-scripts');

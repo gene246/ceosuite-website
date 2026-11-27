@@ -12,6 +12,7 @@
   <header><h1>Content Management System</h1><div class="account"><span id="staff-role" hidden></span><button id="logout" type="button" class="quiet" hidden>Sign out</button></div></header>
   <main>
     <p id="message" role="status" aria-live="polite" hidden></p>
+    <p id="activity" role="status" aria-live="polite" hidden></p>
     <form id="login" hidden>
       <img class="login-logo" src="/admin/ceosuite-logo.svg" alt="CEO SUITE">
       <h2>Staff sign in</h2>
@@ -44,9 +45,10 @@
           <div class="actions workflow" aria-label="Draft actions">
             <span id="workspace-context" class="workspace-context"></span>
             <button id="preview" type="button" class="quiet">Preview</button>
-            <button id="request-review" type="button">Request GitHub review</button>
+            <button id="request-review" type="button" aria-describedby="action-hint">Request GitHub review</button>
             <a id="review-link" target="_blank" rel="noopener noreferrer" hidden>Open pull request</a>
             <span id="unsaved" class="note" aria-live="polite" hidden>Unsaved edits</span>
+            <p id="action-hint" class="hint" aria-live="polite" hidden></p>
           </div>
           <section id="content" aria-label="Content fields"></section>
         </div>

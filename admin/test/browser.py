@@ -50,9 +50,9 @@ with sync_playwright() as pw:
     assert editor.locator("body").evaluate("el => getComputedStyle(el).overflowY") != "hidden"
     dialog = editor.get_by_role("dialog")
     editor.get_by_role("button", name="Request GitHub review").click()
-    expect(dialog).to_contain_text(inputs["english"])
-    dialog.get_by_role("button", name="Continue").click()
     expect(dialog.locator("#dialog-title")).to_have_text("Request GitHub review?")
+    expect(dialog).to_contain_text(inputs["english"])
+    dialog.get_by_role("button", name="Continue", exact=True).click()
     dialog.get_by_role("button", name="Request review").click()
     expect(editor.get_by_role("link", name="Open pull request")).to_have_attribute("href", "https://github.com/example/site/pull/1")
     expect(editor.locator("#editor")).to_have_js_property("inert", False)
@@ -66,7 +66,8 @@ with sync_playwright() as pw:
     heading.evaluate("el => { el.closest('details').open = true; }")
     new_copy = "Preview before saving in Chromium"
     heading.fill(new_copy)
-    record = editor.get_by_label("Record")
+    record = editor.locator("#content select[name=record]")
+    expect(editor.locator("#content label:has(select[name=record]) .field-label")).to_have_text("Page")
     another = record.locator("option:not([value='index.html'])").first.get_attribute("value")
     record.select_option(another)
     expect(dialog.locator("#dialog-title")).to_have_text("Discard unsaved changes?")
@@ -77,6 +78,10 @@ with sync_playwright() as pw:
     editor.on("request", lambda request: pushes.append(request) if request.method == "PUT" else None)
     editor.get_by_role("button", name="Preview", exact=True).click()
     expect(dialog.locator("#dialog-title")).to_have_text("Preview unsaved changes")
+    dialog.get_by_role("button", name="Mobile", exact=True).click()
+    assert dialog.locator("iframe").evaluate("el => el.getBoundingClientRect().width") == 390
+    dialog.get_by_role("button", name="Desktop", exact=True).click()
+    assert dialog.locator("iframe").evaluate("el => el.getBoundingClientRect().width") > 390
     expect(dialog.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
     with editor.expect_popup() as new_tab:
         dialog.get_by_role("link", name="Open in new tab").click()
@@ -90,13 +95,14 @@ with sync_playwright() as pw:
         expect(dialog.locator("#dialog-title")).to_have_text("Review changes")
         expect(dialog.locator(".diff-before")).to_contain_text(inputs["english"])
         expect(dialog.locator(".diff-after")).to_contain_text(new_copy)
+        expect(dialog.locator("#dialog-description")).to_contain_text("pushes the draft to GitHub")
         if attempt == 0:
             editor.keyboard.press("Escape")
             expect(dialog).not_to_be_visible()
             assert not pushes
             continue
-        dialog.get_by_role("button", name="Continue").click()
-        expect(dialog.locator("#dialog-title")).to_have_text("Push changes to GitHub?")
+        dialog.get_by_role("button", name="Continue", exact=True).click()
+        assert not pushes
         if attempt == 1:
             dialog.get_by_role("button", name="Cancel").click()
             expect(dialog).not_to_be_visible()
@@ -113,27 +119,93 @@ with sync_playwright() as pw:
     latest_home_edits.nth(1).get_by_role("button", name="Compare").click()
     expect(dialog).to_contain_text(inputs["english"])
     dialog.get_by_role("button", name="Close").click()
-    latest_home_edits.nth(1).get_by_role("button", name="Remove").click()
-    expect(dialog.locator("#dialog-title")).to_have_text("Remove this version from the list?")
+    latest_home_edits.nth(1).get_by_role("button", name="Hide").click()
+    expect(dialog.locator("#dialog-title")).to_have_text("Hide this version from the list?")
     dialog.get_by_role("button", name="Cancel").click()
     expect(latest_home_edits).to_have_count(2)
     latest_home_edits.nth(1).get_by_role("button", name="Restore").click()
     expect(dialog.locator("#dialog-title")).to_have_text("Review version to restore")
-    dialog.get_by_role("button", name="Continue").click()
+    dialog.get_by_role("button", name="Continue", exact=True).click()
     expect(dialog.locator("#dialog-title")).to_have_text("Restore this version to the draft?")
     dialog.get_by_role("button", name="Restore version").click()
     expect(editor.get_by_text("Version restored to the draft.")).to_be_visible()
     editor.get_by_role("button", name="Pages", exact=True).click()
     expect(heading).to_have_value(inputs["english"])
     editor.get_by_role("button", name="Office Buildings").click()
-    editor.get_by_label("Record").select_option("fixture-office")
+    editor.locator("#content select[name=record]").select_option("fixture-office")
     expect(editor.get_by_label("Complete address")).to_have_value("1 Test Street, Auckland")
+    # Exercise the new controls without changing shared fixture drafts.
+    controls = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    data = controls.request.get(origin + "/api/brands/ceosuite/editor").json()
+    office_patch = data["draft"]["content"]["offices"]["fixture-office"]
+    office_patch["archived"] = True
+    office_patch["redirect"] = "centennial-tower"
+    data["draft"]["content"]["markets"]["nz"]["archived"] = True
+    data["draft"]["content"]["markets"]["nz"]["redirect"] = "sg"
+    controls.route("**/api/brands/ceosuite/editor", lambda route: route.fulfill(json=data))
+    controls.reload()
+    controls.get_by_role("button", name="Office Buildings", exact=True).click()
+    controls.locator("select[name=record]").select_option("fixture-office")
+    archive = controls.locator("input[name=archived]")
+    expect(archive).to_be_checked()
+    expect(controls.locator("select[name=redirect]")).to_have_value("centennial-tower")
+    archive.uncheck()
+    expect(controls.locator("select[name=redirect]")).to_be_hidden()
+    expect(controls.locator("select[name=redirect]")).to_have_value("")
+    writes = []
+    def intercept_draft(route):
+        writes.append(route.request.post_data_json)
+        route.fulfill(status=422, json={"error": "Regression test intercepted the write."})
+    controls.route("**/api/brands/ceosuite/draft", intercept_draft)
+    def review_without_saving():
+        modal = controls.get_by_role("dialog")
+        controls.get_by_role("button", name="Review changes", exact=True).click()
+        expect(modal.get_by_role("button", name="Continue", exact=True)).to_be_visible()
+        modal.get_by_role("button", name="Continue", exact=True).click()
+        modal.get_by_role("button", name="Push draft", exact=True).click()
+        expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
+    review_without_saving()
+    assert writes[-1]["value"]["archived"] is False
+    assert "redirect" not in writes[-1]["value"]
+    controls.get_by_role("button", name="Countries & Markets", exact=True).click()
+    controls.get_by_role("dialog").get_by_role("button", name="Discard changes", exact=True).click()
+    controls.locator("select[name=record]").select_option("nz")
+    controls.locator("input[name=archived]").uncheck()
+    expect(controls.locator("select[name=redirect]")).to_be_hidden()
+    review_without_saving()
+    assert "redirect" not in writes[-1]["value"]
+    language = controls.locator("input[name=defaultLanguage]")
+    language.fill("yue-hant")
+    controls.locator("input[name=languages]").fill("en, yue-hant")
+    assert language.evaluate("el => el.checkValidity()")
+    controls.locator("input[name=languages]").fill("invalid-language-code")
+    assert not controls.locator("input[name=languages]").evaluate("el => el.checkValidity()")
+    controls.get_by_role("button", name="Media", exact=True).click()
+    controls.get_by_role("dialog").get_by_role("button", name="Discard changes", exact=True).click()
+    uploads = []
+    def intercept_upload(route):
+        uploads.append(route.request.method)
+        route.fulfill(json={"key": "ceosuite/00000000-0000-4000-8000-000000000001.png"})
+    controls.route("**/api/brands/ceosuite/media", intercept_upload)
+    upload = controls.locator("input[type=file]")
+    upload.set_input_files({"name": "bad.txt", "mimeType": "text/plain", "buffer": b"invalid"})
+    expect(controls.locator("#message")).to_have_text("Choose a JPEG, PNG or WebP photo.")
+    assert not uploads
+    upload.set_input_files({"name": "large.png", "mimeType": "image/png", "buffer": b"x" * (8 * 1024 * 1024 + 1)})
+    expect(controls.locator("#message")).to_have_text("Choose a photo up to 8 MB.")
+    assert not uploads
+    upload.set_input_files({"name": "photo.png", "mimeType": "image/png", "buffer": b"test upload payload"})
+    expect(controls.locator("#message")).to_have_text("Photo uploaded. Save the draft to attach it.")
+    expect(controls.locator("#unsaved")).to_be_visible()
+    assert uploads == ["POST"]
+    assert upload.input_value() == ""
+    controls.close()
     wise_editor = sign_in("workwise@test.invalid", {"width": 390, "height": 844})
     expect(wise_editor.locator("#staff-role")).to_have_text("SEO")
     expect(wise_editor.get_by_role("button", name="Office Buildings")).to_be_visible()
     expect(wise_editor.get_by_role("button", name="Countries & Markets")).to_have_count(0)
     wise_editor.get_by_role("button", name="Office Buildings").click()
-    wise_editor.get_by_label("Record").select_option("only-hong-kong")
+    wise_editor.locator("#content select[name=record]").select_option("only-hong-kong")
     expect(wise_editor.get_by_label("Complete address")).to_have_value("1 Test Street, Hong Kong")
     wise_editor.get_by_text("Content for each language").click()
     wise_editor.get_by_label("Language edition").select_option("zh-hk")
