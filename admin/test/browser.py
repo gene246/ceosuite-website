@@ -161,7 +161,10 @@ with sync_playwright() as pw:
         modal = controls.get_by_role("dialog")
         assert controls.locator("#content form").evaluate("el => el.checkValidity()"), controls.locator("#content :invalid").evaluate_all("els => els.map(el => ({name:el.name,value:el.value,error:el.validationMessage}))")
         controls.get_by_role("button", name="Review changes", exact=True).click()
-        expect(modal.get_by_role("button", name="Continue", exact=True)).to_be_visible()
+        try:
+            expect(modal.get_by_role("button", name="Continue", exact=True)).to_be_visible()
+        except AssertionError as error:
+            raise AssertionError(str(error) + " CMS message: " + controls.locator("#message").inner_text()) from error
         modal.get_by_role("button", name="Continue", exact=True).click()
         modal.get_by_role("button", name="Push draft", exact=True).click()
         expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
