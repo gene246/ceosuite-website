@@ -159,6 +159,7 @@ with sync_playwright() as pw:
     controls.route("**/api/brands/ceosuite/draft", intercept_draft)
     def review_without_saving():
         modal = controls.get_by_role("dialog")
+        assert controls.locator("#content form").evaluate("el => el.checkValidity()"), controls.locator("#content :invalid").evaluate_all("els => els.map(el => ({name:el.name,value:el.value,error:el.validationMessage}))")
         controls.get_by_role("button", name="Review changes", exact=True).click()
         expect(modal.get_by_role("button", name="Continue", exact=True)).to_be_visible()
         modal.get_by_role("button", name="Continue", exact=True).click()
