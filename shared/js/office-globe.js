@@ -90,16 +90,12 @@ export function mountGlobe(after,brand,base,options={}) {
   function draw() {
     if(disposed||!map.clientWidth)return;
     renderSphere(yaw,pitch);
-    const placed=[],size=map.clientWidth,canvas=map.querySelector('canvas'),ctx=canvas.getContext('2d'),scale=canvas.width/size;
+    const size=map.clientWidth;
     pins.forEach((pin,i)=>{
       const [u,v,depth]=project(places[i].lon,places[i].lat);pin.hidden=depth<=.03||v*size>map.clientHeight-12;pin.tabIndex=pin.hidden?-1:0;
-      let x=u*size,y=v*size;
-      if(!pin.hidden) {
-        for(let step=0;placed.some(([px,py])=>Math.hypot(px-x,py-y)<25)&&step<100;step++){const angle=step*.7,r=12+step*.45;x=u*size+Math.cos(angle)*r;y=v*size+Math.sin(angle)*r;}
-        placed.push([x,y]);
-        if(Math.hypot(x-u*size,y-v*size)>2){ctx.strokeStyle='#ffffff99';ctx.lineWidth=scale;ctx.beginPath();ctx.moveTo(u*canvas.width,v*canvas.height);ctx.lineTo(x*scale,y*scale);ctx.stroke();}
-      }
-      pin.style.left=x/size*100+'%';pin.style.top=y+'px';
+      // Keep each marker anchored to its coordinates. Per-frame collision
+      // displacement snapped neighbouring markers as the globe rotated.
+      pin.style.left=u*100+'%';pin.style.top=v*size+'px';
     });
     map.dataset.yaw=yaw.toFixed(4);map.dataset.pitch=pitch.toFixed(4);placeTooltip();
   }
