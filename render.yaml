@@ -4,6 +4,7 @@ services:
     name: ceosuite-website
     runtime: static
     branch: main
+    autoDeployTrigger: checksPass
     previews:
       generation: off
     envVars:

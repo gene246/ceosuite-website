@@ -4,6 +4,7 @@ services:
     name: ceosuite-frontend
     runtime: node
     branch: main
+    autoDeployTrigger: checksPass
     region: singapore
     plan: free
     previews:

@@ -29,3 +29,11 @@ The switch edits `admin/.env`. Restart the CMS to apply it. Service environment 
 - [Linux VPS](VPS-DEPLOYMENT.md). Set disk mode, build the first release and point Nginx at the live folder. Super and SEO can publish independently. Viewer has read-only access.
 
 Run `npm run validate` for the public site and `npm --prefix admin test` for the CMS. See the [project guide](PROJECT-GUIDE.md) for content paths, localization and build details.
+
+## Automated checks and deployment
+
+GitHub Actions runs site validation, CMS integration and browser tests, globe regression checks, and the secret scan on every push and pull request. Results appear in the repository's **Actions** tab and on each commit. Tests use disposable staff accounts and local fixtures.
+
+For each existing Render service, set **Settings > Auto-Deploy > After CI Checks Pass**. The three Render YAML files use the same setting for Blueprint-managed services. A failed check blocks automatic deployment. Deployments continue to use `main`.
+
+Add regression tests alongside existing tests when fixing bugs. Files matching `scripts/*.test.mjs` and `admin/test/*.test.mjs` run automatically. Register new Python browser checks in `.github/workflows/validate.yml`. Routine full suites run in GitHub Actions. Use local targeted tests when diagnosing a failure.
