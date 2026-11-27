@@ -238,14 +238,15 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       const state=await repository.readState(brand);
       if(change&&change.version!==state.version) throw clientError(409,'The draft changed. Reload the editor and review the latest values.');
       const snapshot=snapshotFor({...state.published,[brand]:change?applyRecord(state.draft,change):state.draft});
-      const identity=draftIdentity(snapshot);
+      const visual=req.body?.visual===true;
       const context=prepareSnapshot(snapshot);
-      context.visualEditing=true;
-      context.transform ||= source=>fieldsIn(source,{},true);
       const locales=(context.settings||regionalSettings)[brand];
       const locale=Object.hasOwn(locales.locales,req.body?.locale||'')?req.body.locale:locales.defaultLocale;
       const page=typeof req.body?.page==='string'?req.body.page:'index.html';
       const file=Object.hasOwn(context.routes?.[brand]||routeCatalog[brand],page)?page:'index.html';
+      context.visualEditing=visual?{brand,file,locale}:null;
+      if(visual) context.transform ||= (source,site,path,edition)=>site===brand&&path===file&&edition===locale?fieldsIn(source,{},true):source;
+      const identity=draftIdentity(snapshot)+(visual?':visual:'+brand+':'+file+':'+locale:'');
       const slug=routeSlug(brand,file,locale,context);
       const destination=previewBase+prefix(brand,locale)+(slug?slug+'/':'');
       const current=previews.get(id);

@@ -17,6 +17,7 @@ with sync_playwright() as pw:
     with page.expect_popup() as review_tab:
         page.get_by_role("button", name="Preview", exact=True).click()
     review = review_tab.value
+    expect(review.locator("#review-frame")).to_be_visible(timeout=30000)
     preview = review.frame_locator("iframe")
     expect(preview.locator("#regional-language")).to_be_attached()
     region = preview.locator("#regional-language a[data-locale='zh-sg']").first

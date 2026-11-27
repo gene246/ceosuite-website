@@ -424,7 +424,7 @@ async function pages() {
   switchView(false);
   frame.addEventListener('load',()=>bindVisualPage(frame,fields,form,editable,()=>markDirty(true)));
   try {
-    const preview=await api(endpoint('/preview'),{method:'POST',json:{page:selected,locale}});
+    const preview=await api(endpoint('/preview'),{method:'POST',json:{page:selected,locale,visual:true}});
     if(frame.isConnected) frame.src=preview.url;
   } catch(error) {switchView(true);show(error.message,true);}
 }
