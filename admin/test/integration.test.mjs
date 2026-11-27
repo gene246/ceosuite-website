@@ -273,6 +273,8 @@ test('Editor saves Git drafts, previews privately and requests a review without 
   const beforeLogin=staff.getCookie();
   await login(staff,'ceosuite@test.invalid',403,{forged:true});
   await login(staff,'unknown@test.invalid',401);
+  await login(staff,"' OR 1=1 --",401);
+  await staff.expect('/api/login',401,{method:'POST',body:{email:{$ne:null},password:{$ne:null}}});
   await login(staff,'CEOSUITE@test.invalid');
   assert.notEqual(staff.getCookie(),beforeLogin);
   await workwise.expect('/api/session');

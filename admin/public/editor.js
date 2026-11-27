@@ -64,7 +64,8 @@ function task(fn) {
       editor.inert=false;
       if(button?.tagName==='BUTTON') button.disabled=false;
       syncActions();
-      if(button?.isConnected&&button.tagName==='BUTTON'&&!button.disabled&&!button.hidden) button.focus();
+      if(button===get('login-submit')&&!login.hidden) (login.elements.password.disabled?login.elements.email:login.elements.password).focus();
+      else if(button?.isConnected&&button.tagName==='BUTTON'&&!button.disabled&&!button.hidden) button.focus();
     }
   };
 }
@@ -589,10 +590,12 @@ async function render() {
   collectEdit=null;
   visiblePageFields={};
   markDirty(false);
+  panel.getAnimations().forEach(animation=>animation.cancel());
   panel.replaceChildren();
   get('workspace-context').textContent=labelBrand()+' / '+categories[category];
   make('h2',categories[category],panel);
   await ({pages,offices,markets,media,contact,history})[category]();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) panel.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
   for(const button of get('categories').querySelectorAll('button')) button.setAttribute('aria-current',String(button.dataset.category===category));
 }
 function updateLocales() {
@@ -630,6 +633,7 @@ async function loadBrand() {
       category=key;
       selected='';
       await render();
+      panel.scrollIntoView({block:'start',behavior:'instant'});
     });
     button.dataset.category=key;
   }
@@ -704,6 +708,7 @@ async function signInView() {
     brandSelect.replaceChildren(...staff.brands.map(brand=>option(brand,brands[brand])));
     brandSelect.dataset.last=brandSelect.value;
     login.hidden=true;
+    document.body.dataset.view='editor';
     editor.hidden=false;
     get('logout').hidden=false;
     await loadBrand();
@@ -711,10 +716,25 @@ async function signInView() {
     show(error.message,true);
   }
 }
+function loginStep(password) {
+  get('account-step').hidden=password;
+  get('password-step').hidden=!password;
+  login.elements.email.readOnly=password;
+  login.elements.password.disabled=!password;
+  get('login-back').hidden=!password;
+  get('login-submit').textContent=password?'Sign in':'Continue';
+  get('login-step').textContent=password?'Step 2 of 2 - Your Password':'Step 1 of 2 - Your Account';
+  get('login-account').textContent=password?login.elements.email.value:'';
+  (password?login.elements.password:login.elements.email).focus();
+}
+get('login-back').onclick=()=>{login.elements.password.value='';show('');loginStep(false);};
 login.onsubmit=task(async()=>{
+  if(login.elements.password.disabled) {loginStep(true);return;}
+
   const body=await api('/api/login',{method:'POST',json:Object.fromEntries(new FormData(login))});
   csrf=body.csrf;
   login.reset();
+  loginStep(false);
   await signInView();
 });
 get('logout').onclick=task(async()=>{
@@ -759,3 +779,23 @@ get('request-review').onclick=task(requestReview);
 get('view-changes').onclick=task(()=>ask({title:'Draft changes',content:diffView(pendingDiff(),'Published','Draft'),cancel:'Close'}));
 window.addEventListener('beforeunload',event=>{if(dirty) event.preventDefault();});
 signInView().catch(error=>show(error.message,true));
+
+const policies={
+  privacy:{title:'Privacy Statement',paragraphs:[
+    'This Content Management System is for authorised staff managing CEO SUITE and Work Wise website content.',
+    'The system processes your account email, role, sign-in session and content changes. Draft history can include your account identifier and action timestamps. Passwords are checked against private password hashes.',
+    'A necessary session cookie keeps you signed in. Hosting and repository services process data used to operate the CMS and store drafts. Access is limited by staff permissions.',
+    'Avoid entering personal or confidential information in website content unless it is approved for publication. Contact your CMS administrator about account access, corrections, removal requests or retention arrangements. Sign out when using a shared device.'
+  ]},
+  terms:{title:'Terms & Conditions',paragraphs:[
+    'Use this CMS only with an account issued to you and within your assigned permissions. Keep your credentials private and report suspected misuse to your administrator.',
+    'You are responsible for checking the accuracy of your edits and having permission to use submitted text and images. Review previews and changes before saving or requesting publication.',
+    'Saving a draft and publishing are separate actions. The configured review or publishing process determines when content reaches the public website.',
+    'Do not upload malicious content, attempt to bypass access controls or interfere with the service. Administrators may suspend access to protect the system. Contact your administrator for support or clarification.'
+  ]}
+};
+for(const button of document.querySelectorAll('[data-policy]')) button.onclick=()=>{
+  const policy=policies[button.dataset.policy],content=make('div');
+  for(const paragraph of policy.paragraphs) make('p',paragraph,content);
+  ask({title:policy.title,content,cancel:'Close'});
+};

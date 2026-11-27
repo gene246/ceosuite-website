@@ -19,7 +19,18 @@ with sync_playwright() as pw:
         page.goto(origin + "/admin/")
         expect(page.get_by_role("heading", name="Staff sign in")).to_be_visible()
         assert page.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#772b35"
+        expect(page.get_by_label("Password")).not_to_be_visible()
+        page.get_by_role("button", name="Privacy Statement", exact=True).click()
+        expect(page.get_by_role("dialog")).to_contain_text("necessary session cookie")
+        page.get_by_role("dialog").get_by_role("button", name="Close", exact=True).click()
+        page.get_by_role("button", name="Terms & Conditions", exact=True).click()
+        expect(page.get_by_role("dialog")).to_contain_text("assigned permissions")
+        page.get_by_role("dialog").get_by_role("button", name="Close", exact=True).click()
         page.get_by_label("Email").fill(email)
+        page.get_by_role("button", name="Continue", exact=True).click()
+        page.get_by_role("button", name="Back", exact=True).click()
+        expect(page.get_by_label("Email")).to_have_value(email)
+        page.get_by_role("button", name="Continue", exact=True).click()
         page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
         page.get_by_role("button", name="Sign in").click()
         expect(page.get_by_role("navigation", name="Content categories")).to_be_visible()
@@ -35,6 +46,8 @@ with sync_playwright() as pw:
     assert editor.locator("#content select").first.evaluate("el => getComputedStyle(el).textTransform") == "none"
     expect(editor.get_by_role("button", name="Countries & Markets")).to_be_visible()
     no_overflow(editor)
+    assert editor.locator("#content").evaluate("el => getComputedStyle(el).overflowY") == "visible"
+    assert editor.locator("body").evaluate("el => getComputedStyle(el).overflowY") != "hidden"
     dialog = editor.get_by_role("dialog")
     editor.get_by_role("button", name="Request GitHub review").click()
     expect(dialog).to_contain_text(inputs["english"])

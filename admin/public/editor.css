@@ -187,16 +187,26 @@ main { padding-block: 1rem; }
 #login h2 { margin-bottom: .5rem; }
 .login-description { margin: 0 0 1.25rem; font-size: .9rem; }
 #login label { margin-bottom: 1rem; }
-@media (min-width: 56rem) and (min-height: 40rem) {
-  body:has(#editor:not([hidden])) { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
-  body:has(#editor:not([hidden])) main { width: 100%; min-height: 0; flex: 1; display: flex; flex-direction: column; }
-  #editor { min-height: 0; flex: 1; display: flex; flex-direction: column; }
-  .workspace { min-height: 0; flex: 1; }
-  #categories { overflow-y: auto; }
-  .workspace-body { min-height: 0; display: flex; flex-direction: column; }
-  #content { min-height: 0; overflow-y: auto; width: 100%; }
-  .toolbar { padding: .75rem 1rem; }
-  .workflow { padding: .65rem 1rem; }
-  .workspace-context { flex: 1 1 auto; }
-}
 @media (max-height: 40rem) { #login { margin: .5rem auto; padding: 1rem 1.5rem; } .login-logo { margin-bottom: 1rem; } }
+
+/* The document owns scrolling; the sidebar remains navigation. */
+#content { overflow: visible; max-width: none; }
+.workspace { align-items: start; }
+#categories { position: sticky; top: 1rem; }
+body[data-view=login] { background: linear-gradient(135deg, #401820, #772b35); }
+body[data-view=login] header { display: none; }
+body[data-view=login] main { min-height: 100dvh; display: grid; align-content: center; padding: 1.25rem; }
+body[data-view=login] #message { position: static; width: min(100%, 29rem); margin: 0 auto 1rem; }
+#login { width: min(100%, 29rem); margin: 0 auto; border: 0; padding: clamp(1.5rem, 4vw, 2.5rem); }
+.login-logo { margin: 0 auto 1.5rem; }
+#login h2, .login-description { text-align: center; }
+#login .login-actions { display: flex; gap: .75rem; }
+#login .login-actions button { width: auto; flex: 1; }
+#login .login-legal { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1rem; }
+#login .login-legal button { width: auto; margin: 0; padding: .35rem; min-height: 2.5rem; border: 0; font-size: .65rem; }
+#login-account { overflow-wrap: anywhere; }
+#content, #account-step, #password-step { animation: cms-enter 180ms ease-out; }
+button, input, select, textarea { transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+@keyframes cms-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width:55rem) { #categories { position: static; } }
+@media (prefers-reduced-motion:reduce) { #content, #account-step, #password-step { animation: none; } button, input, select, textarea { transition: none; } }

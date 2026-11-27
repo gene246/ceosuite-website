@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/admin/editor.css">
   <script type="module" src="/admin/editor.js"></script>
 </head>
-<body>
+<body data-view="login">
   <header><h1>Content Management System</h1><div class="account"><span id="staff-role" hidden></span><button id="logout" type="button" class="quiet" hidden>Sign out</button></div></header>
   <main>
     <p id="message" role="status" aria-live="polite" hidden></p>
@@ -16,9 +16,19 @@
       <img class="login-logo" src="/admin/ceosuite-logo.svg" alt="CEO SUITE">
       <h2>Staff sign in</h2>
       <p class="login-description">Manage website content for CEO SUITE and Work Wise.</p>
-      <label>Email <input name="email" type="email" autocomplete="username" required></label>
-      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-      <button>Sign in</button>
+      <p id="login-step" class="note" aria-live="polite">Step 1 of 2 - Your Account</p>
+      <div id="account-step">
+        <label>Account Email <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+      </div>
+      <div id="password-step" hidden>
+        <p id="login-account" class="note"></p>
+        <label>Password <input name="password" type="password" autocomplete="current-password" disabled required></label>
+      </div>
+      <div class="login-actions">
+        <button id="login-back" type="button" class="quiet" hidden>Back</button>
+        <button id="login-submit" type="submit">Continue</button>
+      </div>
+      <div class="login-legal"><button type="button" class="quiet" data-policy="privacy">Privacy Statement</button><button type="button" class="quiet" data-policy="terms">Terms &amp; Conditions</button></div>
     </form>
     <section id="editor" hidden>
       <div class="toolbar">

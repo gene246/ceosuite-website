@@ -8,6 +8,7 @@ with sync_playwright() as pw:
     origin = os.environ["CMS_BROWSER_ORIGIN"]
     page.goto(origin + "/admin/")
     page.get_by_label("Email").fill("seo@test.invalid")
+    page.get_by_role("button", name="Continue", exact=True).click()
     page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
     page.get_by_role("button", name="Sign in").click()
     publish = page.get_by_role("button", name="Publish", exact=True)
