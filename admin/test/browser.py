@@ -145,6 +145,7 @@ with sync_playwright() as pw:
     controls.route("**/api/brands/ceosuite/editor", lambda route: route.fulfill(json=data))
     controls.reload()
     controls.get_by_role("button", name="Office Buildings", exact=True).click()
+    expect(controls.locator("#editor")).to_have_js_property("inert", False)
     controls.locator("select[name=record]").select_option("fixture-office")
     archive = controls.locator("input[name=archived]")
     expect(archive).to_be_checked()
@@ -173,6 +174,7 @@ with sync_playwright() as pw:
     assert "redirect" not in writes[-1]["value"]
     controls.get_by_role("button", name="Countries & Markets", exact=True).click()
     controls.get_by_role("dialog").get_by_role("button", name="Discard changes", exact=True).click()
+    expect(controls.locator("#editor")).to_have_js_property("inert", False)
     controls.locator("select[name=record]").select_option("nz")
     expect(controls.locator("input[name=archived]")).to_be_checked()
     expect(controls.locator("select[name=redirect]")).to_have_value("sg")
@@ -188,6 +190,7 @@ with sync_playwright() as pw:
     assert not controls.locator("input[name=languages]").evaluate("el => el.checkValidity()")
     controls.get_by_role("button", name="Media", exact=True).click()
     controls.get_by_role("dialog").get_by_role("button", name="Discard changes", exact=True).click()
+    expect(controls.locator("#editor")).to_have_js_property("inert", False)
     uploads = []
     def intercept_upload(route):
         uploads.append(route.request.method)
