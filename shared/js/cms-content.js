@@ -298,7 +298,6 @@
         (originPath(href)===originPath(data.defaults[network])||(!href&&anchor.getAttribute('aria-label')?.toLowerCase()===network))) {
         if(main[network]) anchor.href=main[network];else anchor.remove();
       }
-      if((local.whatsapp||main.whatsapp) && anchor.matches('.workspace-whatsapp')) anchor.href='https://wa.me/'+(local.whatsapp||main.whatsapp);
       if(!anchor.closest('header,footer,main')) continue;
       if(main.phone && href.startsWith('tel:') && number(href)===number(data.defaults.phone)) {
         anchor.href=formatTel(local.phone||main.phone);
@@ -309,9 +308,7 @@
         protectedText(anchor.querySelector('span')||(!anchor.children.length?anchor:null),local.email||main.email);
       }
     }
-    if (main.email || main.whatsapp) Object.assign(window.__ENV__?.[brand]||{},{
-      ...(main.email?{email:main.email}:{}),...(main.whatsapp?{whatsapp:main.whatsapp}:{}),
-    });
+    if (main.email && window.__ENV__?.[brand]) window.__ENV__[brand].email=main.email;
     const isContact=['contact-us','get-in-touch'].some(file=>(root.dataset.routePage||root.dataset.page||location.pathname).includes(file));
     if ((main.address||local.address) && isContact) {
       const existing=document.querySelector('main address,main [data-contact-address]');
@@ -412,7 +409,6 @@
     contacts();
   };
   window.CMSApplyContent=apply;
-  apply();
   window.CMSContactFor=(vars={})=>{
     const selected=offices?.find(o=>o.name===vars.location||o.slug===vars.location||o.city===(vars.cityChoice||vars.location));
     const office=data.officeChanges.find(row=>!row.archived && row.id===selected?.slug);
@@ -421,4 +417,6 @@
     const region=(root.dataset.locale||location.pathname.split('/')[1]).split('-').at(-1);
     return data.contact[market||region]||{};
   };
+  apply();
+  window.Contact?.updateWhatsAppShortcuts();
 })();

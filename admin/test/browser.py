@@ -92,7 +92,6 @@ with sync_playwright() as pw:
     for device, width in [("Laptop", 1366), ("Tablet", 768), ("Mobile", 390)]:
         preview.get_by_role("button", name=device, exact=True).click()
         assert preview.locator("iframe").evaluate("el => el.getBoundingClientRect().width") == width
-    preview.close()
     assert not pushes
     for attempt in range(3):
         editor.get_by_role("button", name="Review changes", exact=True).click()
@@ -135,6 +134,10 @@ with sync_playwright() as pw:
     expect(editor.get_by_text("Version restored to the draft.")).to_be_visible()
     editor.get_by_role("button", name="Pages", exact=True).click()
     expect(heading).to_have_value(inputs["english"])
+    expect(editor.frame_locator("iframe[title='Edit website text']").locator("#home-title")).to_be_attached()
+    preview.reload()
+    expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
+    preview.close()
     editor.get_by_role("button", name="Office Buildings").click()
     editor.locator("#content select[name=record]").select_option("fixture-office")
     expect(editor.get_by_label("Complete address")).to_have_value("1 Test Street, Auckland")

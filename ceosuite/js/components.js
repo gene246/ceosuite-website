@@ -154,8 +154,8 @@
           '</div>' +
         '</div>' +
       '</div></footer>' +
-      /* floating WhatsApp bubble - opens WhatsApp with the "general" template */
-      '<a class="workspace-whatsapp" href="https://wa.me/6580837723" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' + ICON_WA + '</a>';
+      /* floating WhatsApp shortcut, configured by the shared contact script */
+      '<a class="workspace-whatsapp" hidden target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' + ICON_WA + '</a>';
   }
 
   /* ---------- Mount ------------------------------------------------------------ */

@@ -111,13 +111,13 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(!(await bcrypt.compare(password,staff?.passwordHash||dummyHash))||!staff) throw clientError(401,'Email or password is incorrect.');
     const old=req.sessionID;
     await sessionCall(req.session,'regenerate');
-    await removePreview(old);
+    await removeSessionPreviews(old);
     Object.assign(req.session,{staff:staff.email,csrf:randomBytes(32).toString('base64url')});
     await sessionCall(req.session,'save');
     res.json({csrf:req.session.csrf});
   });
   app.post('/api/logout',origins,async (req,res)=>{
-    await removePreview(req.sessionID);
+    await removeSessionPreviews(req.sessionID);
     await sessionCall(req.session,'destroy');
     res.clearCookie(production?'__Host-ceosuite_staff':'ceosuite_staff',{path:'/',secure:production,sameSite:'strict',httpOnly:true}).sendStatus(204);
   });
@@ -212,12 +212,15 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     res.sendFile(path.resolve(root,brand,filename));
   });
 
-  const previews=new Map(), previewing=new Set();
+  const previews=new Map(), previewing=new Map();
   async function removePreview(id) {
     const preview=previews.get(id);
     if(!preview) return;
     previews.delete(id);
     await fs.rm(preview.dir,{recursive:true,force:true});
+  }
+  async function removeSessionPreviews(sessionId) {
+    await Promise.all([...previews].filter(([,preview])=>preview.sessionId===sessionId).map(([id])=>removePreview(id)));
   }
   const cleanup=setInterval(()=>{
     for(const [id,preview] of previews) if(preview.expires<Date.now()) removePreview(id).catch(()=>{});
@@ -228,11 +231,16 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const unsaved=req.body?.change;
     if(unsaved && req.staff.role==='viewer') throw clientError(403,'This account can preview saved drafts only.');
     const change=unsaved?draftRecord(brand,unsaved):null;
-    const id=req.sessionID;
-    if(previewing.has(id)||previewing.size>=2) throw clientError(409,'A preview is being generated. Try again shortly.');
-    const pending=[...previewing].filter(sessionId=>!previews.has(sessionId)).length;
-    if(previews.size+pending>=4 && !previews.has(id)) throw clientError(503,'Preview capacity is busy. Try again in ten minutes.');
-    previewing.add(id);
+    const sessionId=req.sessionID;
+    const review=req.body?.review===true;
+    const id=review?randomBytes(16).toString('hex'):sessionId;
+    const base=review?'/cms-preview/'+id:previewBase;
+    if(previewing.has(sessionId)||previewing.size>=2) throw clientError(409,'A preview is being generated. Try again shortly.');
+    // Keep the existing editor slots available even when review tabs fill their quota.
+    const active=[...previews.values()].filter(preview=>preview.review===review&&preview.expires>Date.now()).length;
+    const pending=[...previewing].filter(([session,buildingReview])=>buildingReview===review&&(review||!previews.has(session))).length;
+    if(active+pending>=(review?8:4)&&!previews.has(id)) throw clientError(503,'Preview capacity is busy. Try again in ten minutes.');
+    previewing.set(sessionId,review);
     let dir;
     try {
       const state=await repository.readState(brand);
@@ -248,7 +256,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       if(visual) context.transform ||= (source,site,path,edition)=>site===brand&&path===file&&edition===locale?fieldsIn(source,{},true):source;
       const identity=draftIdentity(snapshot)+(visual?':visual:'+brand+':'+file+':'+locale:'');
       const slug=routeSlug(brand,file,locale,context);
-      const destination=previewBase+prefix(brand,locale)+(slug?slug+'/':'');
+      const destination=base+prefix(brand,locale)+(slug?slug+'/':'');
       const current=previews.get(id);
       if(current?.identity===identity && current.expires>Date.now()) return res.json({url:destination});
       dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-cms-preview-'));
@@ -257,35 +265,40 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
         const site=key.split('/')[0];
         const upload=change&&site===brand?photos.get(key):null;
         return (upload||await repository.readDraftMedia(site,key,site===brand?state:{baseCommit:state.baseCommit})).bytes;
-      },{onDemand:true,previewBase});
+      },{onDemand:true,previewBase:base});
       await removePreview(id);
-      previews.set(id,{dir,identity,context,expires:Date.now()+10*60000});
+      previews.set(id,{dir,identity,context,sessionId,review,expires:Date.now()+10*60000});
       dir=null;
       res.json({url:destination});
     } finally {
-      previewing.delete(id);
+      previewing.delete(sessionId);
       if(dir) await fs.rm(dir,{recursive:true,force:true});
     }
   });
 
   app.use('/api',(_req,res)=>res.status(404).json({error:'API endpoint not found.'}));
-  app.use(previewBase||'/',(req,res,next)=>{
+  function servePreview(req,res,next,id,base) {
     if(!['GET','HEAD'].includes(req.method)||req.path==='/cms-revision.json'||req.path.startsWith('/admin')) return next();
     if(!req.get('cookie')?.includes(production?'__Host-ceosuite_staff=':'ceosuite_staff=')) return next();
     sessions(req,res,async error=>{
       if(error) return next(error);
-      const preview=previews.get(req.sessionID);
-      if(!accounts.has(req.session.staff) || !preview || preview.expires<Date.now()) return next();
+      const preview=previews.get(id||req.sessionID);
+      if(!accounts.has(req.session.staff) || !preview || preview.sessionId!==req.sessionID || preview.expires<Date.now()) return next();
       try {
         res.set({'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff',
           'Content-Security-Policy':previewPolicy,'Referrer-Policy':'no-referrer'});
         express.static(preview.dir,{dotfiles:'deny',etag:false,maxAge:0,cacheControl:false})(req,res,error=>{
           if(error) return next(error);
-          servePreviewSource(req,res,preview.context,previewBase).then(sent=>{if(!sent) next();},next);
+          servePreviewSource(req,res,preview.context,base).then(sent=>{if(!sent) next();},next);
         });
       } catch(err) {next(err);}
     });
+  }
+  app.use(/^\/cms-preview\/([a-f0-9]{32})(?=\/|$)/,(req,res,next)=>{
+    const id=req.params[0];
+    servePreview(req,res,error=>error?next(error):res.sendStatus(404),id,'/cms-preview/'+id);
   });
+  app.use(previewBase||'/',(req,res,next)=>servePreview(req,res,next,null,previewBase));
   app.get('/',(_req,res)=>res.redirect('/admin'));
   app.use((_req,res)=>res.sendStatus(404));
   app.use((error,_req,res,_next)=>{
@@ -308,7 +321,7 @@ function previewHtml(html,base) {
   if(!base) return html;
   return html.replace(/(\b(?:href|src|poster|action|content|data-src|data-href)=["'])(\/(?!\/))/gi,'$1'+base+'$2')
     .replace(/(\bsrcset=["'])([^"']*)/gi,(_all,label,value)=>label+value.replace(/(^|,\s*)(\/(?!\/))/g,'$1'+base+'$2'))
-    .replace(/<head\b[^>]*>/i,head=>head+'<script src="/admin/preview-navigation.js" defer></script>');
+    .replace(/<head\b[^>]*>/i,head=>head+'<script src="/admin/preview-navigation.js" data-preview-root="'+base+'" defer></script>');
 }
 
 async function servePreviewSource(req,res,context,base) {

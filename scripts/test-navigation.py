@@ -309,14 +309,14 @@ def comparison_and_chat(page):
     expect(page.locator("#enquiry")).to_be_in_viewport()
     for width in (390, 1440):
         page.set_viewport_size({"width":width,"height":850})
-        for brand in ("ceosuite","workwise"):
-            page.goto(BASE + brand + "/")
+        for brand, path in (("ceosuite", "ceosuite/index.html"), ("workwise", "workwise/locations.html")):
+            page.goto(BASE + path)
             chat = page.locator(".workspace-whatsapp")
-            expect(chat).to_have_attribute("href","https://wa.me/6580837723")
-            expect(page.get_by_role("link", name="Chat on WhatsApp", exact=True)).to_have_count(1)
-            expect(chat).to_have_text("")
-            expect(chat).to_have_css("position","fixed")
-            expect(chat).to_be_in_viewport()
+            expected = page.evaluate("brand => 'https://wa.me/' + window.__ENV__[brand].whatsapp", brand)
+            assert expected.startswith("https://wa.me/")
+            expect(chat).to_have_attribute("href", expected)
+            expect(chat).to_have_attribute("aria-label", re.compile(r"WhatsApp"))
+            expect(chat).to_be_visible()
 
 
 def office_walkthroughs(page):

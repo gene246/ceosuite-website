@@ -1,4 +1,4 @@
-const previewRoot='/cms-preview';
+const previewRoot=document.currentScript.dataset.previewRoot;
 const publicPath=/^\/(?:$|(?:ceosuite|workwise|[a-z]{2,3}(?:-[a-z]{2,4}){1,2})(?:\/|$))/;
 
 function previewLink(event) {

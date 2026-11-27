@@ -58,10 +58,15 @@ async function start(){
   const contactCountry=settings.ceosuite.regions.find(r=>r.code===current.region)?.name||'Hong Kong';
   const {messaging,formatPriceText}=await import('./regional-settings.js');
   const supported=messaging[contactCountry]||messaging.default;
-  const channels=current.channels.filter(c=>supported.includes(c.label.toLowerCase().replace(/\s/g,'')));
+  const channels=current.channels.filter(c=>c.icon!=='whatsapp'&&supported.includes(c.label.toLowerCase().replace(/\s/g,'')));
+  // Some pages have no enquiry form and do not load the contact scripts themselves.
+  if(!window.__ENV__) await import('./env.generated.js').catch(()=>{});
+  if(!window.Contact) await import('./contact.js');
+  window.Contact.configureWhatsApp(config,locale);
   const env=window.__ENV__?.[brand];
   const emailAddress=current.email||env?.email;
-  if(!channels.some(c=>c.icon==='whatsapp')&&env?.whatsapp)channels.unshift({label:'WhatsApp',icon:'whatsapp',href:'https://wa.me/'+env.whatsapp.replace(/\D/g,'')});
+  const whatsApp=window.Contact.whatsAppLink();
+  if(whatsApp) channels.unshift({label:'WhatsApp',icon:'whatsapp',href:whatsApp});
   const selectedCity=new URLSearchParams(location.search).get('ceo_loc');
   const selectedState=brand==='ceosuite'&&selectedCity?Object.entries(routes.ceosuite).find(([,r])=>new URLSearchParams(r.query).get('ceo_loc')===selectedCity):null;
   const internal=()=>{

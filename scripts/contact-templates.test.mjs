@@ -38,6 +38,39 @@ function setup(brand, respond) {
 }
 
 for(const brand of ['ceosuite','workwise']) {
+  test(brand+': shortcut and enquiry share WhatsApp routing',async()=>{
+    const {api,context}=setup(brand);
+    const {window}=context;
+    await api.ready;
+    const primary={region:'home',channels:[{icon:'whatsapp',href:'https://wa.me/6500000001'}]};
+    const regional={region:'other',channels:[{icon:'whatsapp',href:'https://wa.me/6600000001'}]};
+    const config={defaultLocale:'en-home',locales:{'en-home':primary,'en-other':regional},
+      regions:[{code:'other',name:'Thailand',defaultLocale:'en-other'}]};
+    const assertRouting=(expected,vars)=>{
+      const destination='https://wa.me/'+expected;
+      assert.equal(api.whatsAppLink(),destination);
+      assert.equal(api.urlFor('whatsapp','general',vars).split('?')[0],destination);
+    };
+
+    api.configureWhatsApp(config,'en-home');
+    assertRouting('6500000000');
+    assert.equal(api.urlFor('whatsapp','general',{country:'Thailand'}).split('?')[0],'https://wa.me/6600000001');
+    api.configureWhatsApp(config,'en-other');
+    assertRouting('6600000001');
+    window.CMS_PUBLISHED={contact:{main:{whatsapp:'6500000002'}}};
+    assertRouting('6500000002');
+    window.CMSContactFor=()=>({whatsapp:'6600000002'});
+    assertRouting('6600000002');
+    window.CMSContactFor=undefined;
+    window.CMS_PUBLISHED=undefined;
+    window.__ENV__[brand].whatsapp='';
+    api.configureWhatsApp(config,'en-home');
+    assertRouting('6500000001');
+    api.configureWhatsApp(config,'missing');
+    assert.equal(api.whatsAppLink(),'');
+    assert.equal(api.isConfigured('whatsapp'),false);
+  });
+
   test(brand+': every external template renders introductions and labeled details with shorter WhatsApp copy',async()=>{
     const {api,context,requests}=setup(brand);
     await api.ready;

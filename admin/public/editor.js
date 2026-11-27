@@ -925,7 +925,7 @@ const openReview=task(async()=>{
   const office=change?.category==='offices'?change.id:selected;
   const page=category==='offices'&&office!=='new'?state.officeRoutes?.[office]||'location/'+office+'.html':category==='pages'?selected:'index.html';
   const targetLocale=category==='offices'?activeForm?.elements.translationLocale?.value||locale:locale;
-  const result=await api(endpoint('/preview'),{method:'POST',json:{page,locale:targetLocale,change}});
+  const result=await api(endpoint('/preview'),{method:'POST',json:{page,locale:targetLocale,change,review:true}});
   const review=new URL('/admin/review.html',location.origin);
   review.searchParams.set('page',result.url);
   if(reviewWindow&&!reviewWindow.closed) {reviewWindow.location.href=review.href;reviewWindow.focus();}

@@ -91,7 +91,7 @@
           '</div>' +
         '</div>' +
       '</div></footer>' +
-      '<a class="workspace-whatsapp" href="https://wa.me/6580837723" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' + ICON_WA + '</a>';
+      '<a class="workspace-whatsapp" hidden target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">' + ICON_WA + '</a>';
   }
 
   /* ---------- Mount ------------------------------------------------------------ */

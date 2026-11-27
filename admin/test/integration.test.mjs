@@ -375,8 +375,26 @@ test('Editor saves Git drafts, previews privately and requests a review without 
   const previewBody={page:'index.html',locale:'en-sg',change};
   const writesBeforePreview=git.writes.length;
   await viewer.expect(ceo+'/preview',403,{method:'POST',body:previewBody});
-  const unsaved=await unsavedClient.expect(ceo+'/preview',200,{method:'POST',body:previewBody});
-  assert.match((await unsavedClient.expect(unsaved.url)).toString(),/Unsaved preview test/);
+  const unsaved=await unsavedClient.expect(ceo+'/preview',200,{method:'POST',body:{...previewBody,review:true}});
+  assert.match(unsaved.url,/^\/cms-preview\/[a-f0-9]{32}\/en-sg\/$/);
+  const snapshotRoot=unsaved.url.slice(0,-'/en-sg/'.length);
+  const reviewHtml=async()=> (await unsavedClient.expect(unsaved.url)).toString();
+  assert.match(await reviewHtml(),/Unsaved preview test/);
+  assert.match(await reviewHtml(),new RegExp(snapshotRoot+'/shared/js/regional-navigation.js'));
+  await unsavedClient.expect(snapshotRoot+'/shared/js/regional-navigation.js');
+  await outside.expect(unsaved.url,404);
+  await staff.expect(unsaved.url,404);
+
+  const visual=await unsavedClient.expect(ceo+'/preview',200,{method:'POST',body:{page:'compare-plans.html',locale:'en-sg',visual:true}});
+  assert.doesNotMatch((await unsavedClient.expect(visual.url)).toString(),/Unsaved preview test/);
+  assert.match(await reviewHtml(),/Unsaved preview test/);
+
+  const newer=await unsavedClient.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg',review:true}});
+  assert.notEqual(newer.url,unsaved.url);
+  assert.doesNotMatch((await unsavedClient.expect(newer.url)).toString(),/Unsaved preview test/);
+  assert.match(await reviewHtml(),/Unsaved preview test/);
+  await unsavedClient.expect('/api/logout',204,{method:'POST',body:{}});
+  await unsavedClient.expect(unsaved.url,404);
   assert.equal(git.writes.length,writesBeforePreview);
   assert.deepEqual((await viewer.expect(ceo+'/editor')).draft.content.pages['index.html'],pageFields);
   await viewer.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg'}});

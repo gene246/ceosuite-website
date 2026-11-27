@@ -460,7 +460,7 @@ def floating_whatsapp(doc):
     for previous in doc.xpath('//a[contains(@class,"footer-whatsapp-btn")]'):
         previous.getparent().remove(previous)
     link = etree.SubElement(doc.find("body"), "a", {
-        "class": "workspace-whatsapp", "href": "https://wa.me/6580837723",
+        "class": "workspace-whatsapp", "hidden": "",
         "aria-label": "Chat on WhatsApp", "target": "_blank", "rel": "noopener noreferrer"})
     icon = "../shared/site-assets/prelive.ceosuite.com/workwise/wp-content/uploads/sites/2/2026/06/ic_baseline-whatsapp.svg"
     etree.SubElement(link, "img", src=doc.get("data-site-root")+icon, alt="")

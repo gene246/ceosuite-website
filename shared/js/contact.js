@@ -53,7 +53,7 @@
   'use strict';
 
   var SITE = document.documentElement.getAttribute('data-site'); // 'ceosuite' | 'workwise'
-  var ENV = ((window.__ENV__ || {})[SITE]) || {};
+  var whatsAppMarkets, currentLocale;
   var TEMPLATE_FILES = window.CONTACT_TEMPLATE_FILES || {};
   var TEMPLATE_BASE = window.CONTACT_TEMPLATE_BASE;
   var TEMPLATES = {};
@@ -176,7 +176,7 @@
   /* ---------- 2. URL building -------------------------------------------- */
 
   function whatsappUrl(text, recipient) {
-    return 'https://wa.me/' + recipient + '?text=' + encodeURIComponent(text);
+    return recipient ? 'https://wa.me/' + recipient + (text ? '?text=' + encodeURIComponent(text) : '') : '';
   }
   function mailtoUrl(subject, body, recipient) {
     // mailto: wants CRLF line breaks inside the body.
@@ -185,7 +185,38 @@
   }
 
   /** Is this channel configured in .env? */
-  function recipientFor(channel, vars) { return window.CMSContactFor?.(vars)?.[channel] || ENV[channel]; }
+  function recipientFor(channel, vars) {
+    const env=window.__ENV__?.[SITE]?.[channel];
+    const override=window.CMSContactFor?.(vars)?.[channel];
+    if(channel!=='whatsapp') return override||env;
+    const main=window.CMS_PUBLISHED?.contact?.main?.whatsapp;
+    if(override||main) return override||main;
+    const country=vars?.country==='Korea'?'South Korea':vars?.country;
+    const market=whatsAppMarkets?.regions.find(region=>region.name===country);
+    const active=whatsAppMarkets?.locales[market?.defaultLocale||currentLocale];
+    const primary=whatsAppMarkets?.locales[whatsAppMarkets.defaultLocale];
+    const regional=active?.channels.find(channel=>channel.icon==='whatsapp')?.href?.match(/^https:\/\/wa\.me\/(\d+)\/?$/)?.[1];
+    // Keep the published contact for other markets. The brand setting controls its home market.
+    return active?.region!==primary?.region&&regional ? regional : env||regional;
+  }
+
+  function whatsAppLink() {
+    return whatsappUrl('',recipientFor('whatsapp'));
+  }
+
+  function updateWhatsAppShortcuts() {
+    const href=whatsAppLink();
+    for(const link of document.querySelectorAll('a.workspace-whatsapp')) {
+      link.hidden=!href;
+      if(href) link.href=href;
+      else link.removeAttribute('href');
+    }
+  }
+
+  function configureWhatsApp(config,locale) {
+    whatsAppMarkets=config;
+    currentLocale=locale;
+  }
   function isConfigured(channel, vars) { return !!recipientFor(channel, vars); }
 
   /** Build the final URL for a channel + template + values. */
@@ -325,12 +356,13 @@
   }
 
   function init() {
+    updateWhatsAppShortcuts();
     Array.prototype.forEach.call(document.querySelectorAll('[data-contact]'), wireLink);
     Array.prototype.forEach.call(document.querySelectorAll('form[data-contact-form]'), wireForm);
   }
 
   // Public API (handy from the console or other scripts, e.g. Contact.send('whatsapp','general',{}))
-  window.Contact = { ready: ready, loadTemplate: loadTemplate, buildMessage: buildMessage, copyEmail: copyEmail, urlFor: urlFor, send: send, isConfigured: isConfigured, toast: toast, init: init };
+  window.Contact = { ready: ready, loadTemplate: loadTemplate, buildMessage: buildMessage, copyEmail: copyEmail, urlFor: urlFor, send: send, isConfigured: isConfigured, toast: toast, init: init, whatsAppLink, configureWhatsApp, updateWhatsAppShortcuts };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
