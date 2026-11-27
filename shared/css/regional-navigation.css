@@ -134,3 +134,35 @@ html[data-site="ceosuite"] header :is(.logo > a,.site-logo):active { transform: 
   html[data-site="ceosuite"] header :is(.logo > a,.site-logo),
   html[data-site="ceosuite"] header :is(.logo > a,.site-logo)::after { transition: none; }
 }
+
+/* Glow Link motion adapted for the existing enquiry navigation. */
+html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"] {
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #ffffff26!important;
+  box-shadow:inset 0 1px 0 #ffffff24!important;
+  transition:scale 280ms cubic-bezier(.2,.8,.2,1),box-shadow 280ms ease,background-color 280ms ease!important;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]::before {
+  content:"";display:block!important;position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(85px circle at var(--enquiry-glow-x,50%) 50%,#ffffff35,transparent 100%),linear-gradient(110deg,#ffffff08,#ffffff18 48%,#ffffff08);
+  opacity:0;transition:opacity 250ms ease;z-index:-1;
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]::after {
+  content:"\2197";display:block;position:static;width:auto;height:auto;background:none;border:0;
+  font:400 18px/1 "Workspace Arrows";transform:none;transition:translate 280ms cubic-bezier(.2,.8,.2,1);pointer-events:none;
+}
+@media(hover:hover) and (pointer:fine) {
+  html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]:hover {
+    scale:1.03;box-shadow:0 4px 16px #772b3538,inset 0 1px 0 #ffffff40!important;
+  }
+  html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]:hover::before {opacity:1}
+  html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]:hover::after {translate:2px -2px}
+}
+html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]:focus-visible {outline:2px solid var(--brand);outline-offset:4px}
+html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]:focus-visible::before {opacity:1}
+html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]:active {scale:.97}
+@media(prefers-reduced-motion:reduce) {
+  html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"],
+  html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]::before,
+  html[data-site="ceosuite"][data-theme] header.workspace-header .desktop-menu a[href*="contact-us"]::after {transition:none!important;scale:1!important;translate:none!important}
+}

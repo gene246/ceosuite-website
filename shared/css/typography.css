@@ -7,14 +7,14 @@
 @font-face{font-family:Arimo;src:url('../fonts/Arimo-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
 @font-face{font-family:Arimo;src:url('../fonts/Arimo-Bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
 html[data-site="ceosuite"]{
- --display:Inter,Arial,sans-serif!important;
- --body:Arimo,Arial,sans-serif!important;
- --ui:'Albert Sans',Arial,sans-serif!important;
+ --display:"Workspace Arrows",Inter,Arial,sans-serif!important;
+ --body:"Workspace Arrows",Arimo,Arial,sans-serif!important;
+ --ui:"Workspace Arrows",'Albert Sans',Arial,sans-serif!important;
 }
 html[data-site="workwise"]{
- --display:'Albert Sans',Arial,sans-serif!important;
- --body:Inter,Arial,sans-serif!important;
- --ui:Arimo,Arial,sans-serif!important;
+ --display:"Workspace Arrows",'Albert Sans',Arial,sans-serif!important;
+ --body:"Workspace Arrows",Inter,Arial,sans-serif!important;
+ --ui:"Workspace Arrows",Arimo,Arial,sans-serif!important;
 }
 html[data-site] body,
 html[data-site] :is(p,li,blockquote,dd,dt,td,th,.font-primary){font-family:var(--body)!important}
@@ -25,3 +25,7 @@ html[data-site] :is(nav,button,summary) :is(span,a,p,li){font-family:inherit!imp
 /* Embedded maps otherwise reintroduce Helvetica and Lucida through Leaflet. */
 html[data-site] .leaflet-container,
 html[data-site] .leaflet-container :is(.leaflet-control,.leaflet-control a,.leaflet-control span,.leaflet-popup-content,.leaflet-tooltip){font-family:var(--ui)!important}
+
+/* Monochrome UI symbols prevent platform emoji fallback. */
+@font-face{font-family:"Workspace Arrows";src:url("../fonts/Workspace-Arrows.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+2190-2199}
+html[data-site]{font-variant-emoji:text}

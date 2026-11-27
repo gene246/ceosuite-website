@@ -271,3 +271,16 @@ async function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>start().catch(console.error),{once:true});
 else start().catch(console.error);
+
+// Delegation also covers navigation replaced during a brand or locale visit.
+document.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || root.dataset.site !== 'ceosuite') return;
+  const link = event.target.closest?.('header.workspace-header .desktop-menu a[href*="contact-us"]');
+  if (!link) return;
+  const bounds = link.getBoundingClientRect();
+  link.style.setProperty('--enquiry-glow-x', (event.clientX - bounds.left) + 'px');
+});
+document.addEventListener('focusin', event => {
+  const link = event.target.closest?.('header.workspace-header .desktop-menu a[href*="contact-us"]');
+  if (link?.matches(':focus-visible')) link.style.removeProperty('--enquiry-glow-x');
+});
