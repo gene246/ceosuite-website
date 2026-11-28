@@ -219,7 +219,9 @@ with sync_playwright() as pw:
     with wise_editor.expect_popup() as wise_review:
         wise_editor.get_by_role("button", name="Preview site", exact=True).click()
     wise_preview = wise_review.value
+    expect(wise_preview.locator("#review-frame")).to_be_visible()
     wise_preview.get_by_role("button", name="Mobile", exact=True).click()
+    assert wise_preview.locator("#review-frame").evaluate("el => el.offsetWidth") == 390
     wise_mobile = wise_preview.frame_locator("iframe")
     expect(wise_mobile.locator("html")).to_have_attribute("data-locale-ready", "true")
     workspace = wise_mobile.locator("#find-your-space")

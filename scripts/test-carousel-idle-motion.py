@@ -106,12 +106,13 @@ with sync_playwright() as p:
     page.emulate_media(reduced_motion='no-preference')
     page.goto(BASE + '/workwise/en-hk/', wait_until='domcontentloaded')
     spaces = page.locator('#find-your-space')
-    spaces.locator('.ww-tabs').scroll_into_view_if_needed()
+    expect(page.locator('html')).to_have_attribute('data-locale-ready','true')
+    spaces.locator('.ww-tabs').evaluate("tabs => tabs.scrollIntoView({block:'center',behavior:'instant'})")
     for name in ('Private offices', 'Meeting rooms', 'Virtual offices', 'Coworking'):
         expect(spaces.get_by_role('tab', name=name)).to_have_attribute('aria-selected', 'true', timeout=9000)
         expect(spaces.locator('.ww-space-panel:visible')).to_have_count(1)
     locations = page.locator('.ww-locations')
-    locations.scroll_into_view_if_needed()
+    locations.evaluate("rail => rail.scrollIntoView({block:'center',behavior:'instant'})")
     for name in ('Chinachem Tower', 'Nan Fung Tower'):
         active_office = locations.locator('.ww-location-active')
         expect(active_office.locator('h3')).to_have_text(name, timeout=9000)
