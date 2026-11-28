@@ -4,10 +4,11 @@ import {randomUUID,createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
-import {brands,emptySnapshot,keyPattern,maxImageBytes,maxSnapshotBytes} from '../scripts/cms/snapshot.mjs';
+import {brands,emptySnapshot,keyPattern,keysOf,maxImageBytes,maxSnapshotBytes} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor,photoType} from '../scripts/cms/content.mjs';
 import {ContentError,validateSnapshot} from '../scripts/cms/validate.mjs';
-import {applyRecord} from './repository.mjs';
+import {applyRecords} from './repository.mjs';
+import {prepareSnapshot} from '../scripts/cms/managed.mjs';
 
 const child=fileURLToPath(new URL('./build-release.mjs',import.meta.url));
 const application=fileURLToPath(new URL('../',import.meta.url));
@@ -110,14 +111,16 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
       version:digest(published[brand])+':'+digest(draft)};
   }
 
-  async function save(brand,version,record) {
+  async function saveBatch(brand,version,records,_auditId,{publish=false}={}) {
     return queue(async()=>{
       const state=await readState(brand);
       sameVersion(version,state.version);
-      const content=applyRecord(state.draft,record);
+      const content=applyRecords(state.draft,records);
       const snapshot=snapshotFor({...state.draftSnapshot.brands,[brand]:content});
       validateSnapshot(snapshot,{draft:true});
-      const keys=new Set([...Object.values(content.media),...Object.values(content.offices).map(office=>office.photo).filter(Boolean)]);
+      if(publish) prepareSnapshot(snapshotFor({...state.published,[brand]:content}));
+      const keys=new Set([...keysOf(snapshot).filter(key=>key.startsWith(brand+'/')),
+        ...Object.values(content.media),...Object.values(content.offices).map(office=>office.photo).filter(Boolean)]);
       for(const key of keys) {
         const photo=staged.get(key);
         if(!photo) {await readDiskPhoto(uploads,key);continue;}
@@ -129,6 +132,10 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
       for(const key of keys) staged.delete(key);
       return {content,version:digest(state.published[brand])+':'+digest(content),hiddenVersions:[],changed:changed(content,state.published[brand])};
     });
+  }
+
+  function save(brand,version,record) {
+    return saveBatch(brand,version,[record]);
   }
 
   async function activate(snapshot,previous) {
@@ -198,7 +205,7 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
     return (allowStaged&&staged.get(key))||await readDiskPhoto(uploads,key);
   }
 
-  return {readState,save,readMedia,readDraftMedia:readMedia,publish,rebuildPublished,
+  return {readState,save,saveBatch,readMedia,readDraftMedia:readMedia,publish,rebuildPublished,
     publication:()=>result,waitForPublish:()=>activeJob,
     status:(brand,state)=>({changed:changed(state.draft,state.published[brand]),review:null,
       publication:result?.brand===brand?result:null})};

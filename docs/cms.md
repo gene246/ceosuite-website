@@ -1,6 +1,14 @@
 # Fixed-template CMS
 
-The editor keeps the existing CEO SUITE and Work Wise templates. In GitHub mode, staff preview edits, push to a draft branch, and request review. The static site builds from the merged commit. For local draft files and direct publication, see [VPS disk mode](../VPS-DEPLOYMENT.md).
+The editor keeps the existing CEO SUITE and Work Wise templates. Staff work in the live preview of the page and use **Save changes** to send a batch through publication. [VPS disk mode](../VPS-DEPLOYMENT.md) builds and activates the updated website. GitHub mode submits an approval request and the static site builds from the approved merge.
+
+## Editing a page
+
+Choose the page, country and language. Select outlined text to edit on the page, or use the text box beside the preview. Select an outlined photo to replace it or edit its alternative text. Open **Search settings and text list** to edit the browser title, search description and text that is hard to reach on the page.
+
+Move to another page, country or office to keep adding changes. **View changes** shows the batch and **Preview site** opens the batch in a separate tab. Choose **Save changes** when the batch is ready. Keep the editor tab open while working. In disk mode the status shows when the new site is live. In GitHub mode **Awaiting approval** means an authorized reviewer must approve and merge the update.
+
+In **Offices & cities**, a new city appears in the directory when an office in that city is published. Choose a country, enter the city and the office details, and attach a photo. Add services and facilities with rows. You can enter copy for each edition or choose to fill empty editions with the main copy.
 
 For the GitHub App, branch protection and Render Secret Files, follow [Set up the staff editor](../PROJECT-GUIDE.md#set-up-the-staff-editor).
 

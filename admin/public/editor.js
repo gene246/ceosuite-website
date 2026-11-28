@@ -1,10 +1,10 @@
 import {bindVisualPage} from './visual-page.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
-const categories={pages:'Pages',offices:'Office Buildings',markets:'Countries & Markets',media:'Media',contact:'Contact & Social',history:'Version history'};
+const categories={pages:'Website pages',offices:'Offices & cities',markets:'Countries',media:'Other photos',contact:'Contact & social',history:'Version history'};
 const brands={ceosuite:'CEO SUITE',workwise:'Work Wise'};
-const officeNames={name:'Building name',market:'Market',city:'City',address:'Complete address',headline:'Showcase headline',
-  description:'Description',info:'Building information or accessibility (one item per line)',hours:'Opening hours',phone:'Phone',
+const officeNames={name:'Building name',market:'Country',city:'City',address:'Complete address',headline:'Showcase headline',
+  description:'Description',info:'Building details',hours:'Opening hours',phone:'Phone',
   email:'Email',lat:'Latitude',lon:'Longitude',archived:'Archive this office',redirect:'Redirect old URL to an active office'};
 const contactNames={phone:'Main phone',email:'Email',address:'Address',whatsapp:'WhatsApp number (country code and digits)',facebook:'Facebook URL',
   linkedin:'LinkedIn URL',instagram:'Instagram URL'};
@@ -14,6 +14,10 @@ const slugHint='Lowercase letters, numbers and single hyphens. This becomes part
 const maxPhotoBytes=8*1024*1024;
 let csrf='', state, category='pages', selected='', locale='', busy=false, dirty=false, editable=false, hintId=0;
 let activeForm, collectEdit, visiblePageFields={};
+let afterQueue;
+const queues=new Map();
+const queueVersions=new Map();
+const pageCatalogs=new Map();
 const make=(tag,text,parent)=>{
   const element=document.createElement(tag);
   if(text) element.textContent=text;
@@ -22,8 +26,12 @@ const make=(tag,text,parent)=>{
 };
 const option=(value,label=value)=>new Option(label,value);
 const endpoint=path=>'/api/brands/'+brandSelect.value+path;
-const record=(type,id)=>state.draft.content[type][id];
-const difference=(type,id)=>JSON.stringify(state.draft.content[type][id])!==JSON.stringify(state.published[type][id]);
+const queue=()=>queues.get(brandSelect.value);
+const record=(type,id)=>{
+  const pending=queue()?.get(type+':'+id);
+  return pending?pending.value??undefined:state.draft.content[type][id];
+};
+const difference=(type,id)=>!equal(record(type,id),state.published[type][id]);
 const labelBrand=()=>brands[brandSelect.value];
 const uploadUrl=(key,revision)=>endpoint((revision?'/history/'+revision:'')+'/media/'+key.split('/').at(-1));
 const equal=(left,right)=>JSON.stringify(left)===JSON.stringify(right);
@@ -35,20 +43,20 @@ function show(text,error=false) {
 }
 function markDirty(value) {
   dirty=value;
-  get('unsaved').hidden=!value;
   syncActions();
 }
 function syncActions() {
   const building=state?.status.publication?.state==='building';
   const publish=get('request-review');
-  publish.disabled=dirty||busy||!state?.status.changed||building;
+  const count=queue()?.size||0;
+  publish.disabled=busy||(!dirty&&!count&&!state?.status.changed)||building;
   get('preview').disabled=busy||!state;
-  get('view-changes').disabled=busy||!state?.status.changed;
+  get('view-changes').disabled=busy||(!count&&!dirty&&!state?.status.changed);
+  get('unsaved').hidden=!count&&!dirty;
+  get('unsaved').textContent=count?count+(count===1?' item ready to save':' items ready to save'):'Unsaved changes';
   const disk=state?.mode==='disk';
-  const reason=!editable||!state||busy?'':
-    dirty?'Save your edits first: use “Review changes” at the bottom of the form.':
-    building?'Publishing is in progress. You can publish again when it finishes.':
-    !state.status.changed?'No saved draft changes to '+(disk?'publish':'send for review')+' yet.':'';
+  const reason=!editable||!state||busy?'':building?'The website is being updated.':
+    disk?'Save changes updates the website after the build finishes.':'Save changes sends everything for approval. The website updates after approval and deployment.';
   const hint=get('action-hint');
   hint.textContent=reason;
   hint.hidden=!reason;
@@ -59,6 +67,7 @@ function activityLabel(url,method) {
   if(url.endsWith('/login')) return 'Signing in…';
   if(url.endsWith('/logout')) return 'Signing out…';
   if(url.endsWith('/draft')) return 'Saving draft…';
+  if(url.endsWith('/apply')) return 'Saving your changes…';
   if(url.endsWith('/review')) return 'Requesting review…';
   if(url.endsWith('/publish')) return 'Starting publish…';
   if(url.endsWith('/preview')) return 'Generating preview…';
@@ -146,9 +155,9 @@ function field(parent,name,label,value,{type='text',choices,required=false,readO
   }
   return input;
 }
-function selectRecord(items, defaultId) {
+function selectRecord(items, defaultId, parent=panel) {
   if(!items.some(([id])=>id===selected)) selected=defaultId??items[0]?.[0]??'';
-  const select=field(panel,'record',recordLabels[category]||'Item',selected,{choices:items});
+  const select=field(parent,'record',recordLabels[category]||'Item',selected,{choices:items});
   select.onchange=task(async()=>{
     if(!await mayDiscard()) {select.value=selected;return;}
     selected=select.value;
@@ -168,23 +177,15 @@ function beginForm() {
 function submit(form, collect, afterSave) {
   if(!editable) return;
   collectEdit=collect;
+  afterQueue=afterSave;
+  if(category==='pages') {form.onsubmit=event=>event.preventDefault();return;}
   const actions=make('div',null,form);
   actions.className='actions form-actions';
-  make('button','Review changes',actions);
+  make('button','Keep editing',actions);
   form.onsubmit=task(async ()=>{
-    const change=collect();
-    const rows=recordDiff(change.category,change.id,record(change.category,change.id),change.value??undefined);
-    if(!rows.length) {markDirty(false);show('No changes to save.');return;}
-    const archiving=rows.some(row=>row.after===true&&['Archive this office','Archive this market'].includes(row.label));
-    const disk=state.mode==='disk';
-    const next=disk?'Saving keeps this in the draft. The public site updates when you publish.':
-      'This pushes the draft to GitHub. The public site updates after approval and merge.';
-    if(!await confirmDiff('Review changes',rows,(archiving?'This archives the item in the draft. ':'')+next,
-      disk?'Save draft':'Push draft')) return;
-    applyDraft(await api(endpoint('/draft'),{method:'PUT',json:{...change,version:state.draft.version}}));
-    afterSave?.(change);
+    if(!await keepEdits()) return;
     await render();
-    show(disk?'Draft saved.':'Draft pushed to GitHub.');
+    show('Changes are ready to save. You can edit another item.');
   });
 }
 function applyDraft(draft) {
@@ -216,17 +217,39 @@ function ask({title,description='',content,accept,cancel='Cancel'}) {
   });
 }
 
-function mayDiscard() {
-  return !dirty||ask({title:'Discard unsaved changes?',accept:'Discard changes'});
+async function keepEdits() {
+  if(!dirty||!collectEdit) return true;
+  if(activeForm?.checkValidity()) {
+    const change=collectEdit();
+    const key=change.category+':'+change.id;
+    if(equal(state.draft.content[change.category][change.id],change.value??undefined)) queue().delete(key);
+    else {
+      if(!queue().has(key)&&queue().size>=100) throw Error('Save these changes before adding more items.');
+      if(!queue().size) queueVersions.set(brandSelect.value,state.draft.version);
+      queue().set(key,change);
+    }
+    markDirty(false);
+    afterQueue?.(change);
+    return true;
+  }
+  editor.inert=false;
+  activeForm?.reportValidity();
+  show('Complete the highlighted fields before continuing.',true);
+  return false;
+}
+async function mayDiscard() {
+  return await keepEdits()||ask({title:'Leave this unfinished item?',description:'Your other changes will stay ready to save.',
+    accept:'Discard this item',cancel:'Keep editing'});
 }
 
 function readable(value) {
   return value.replaceAll(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,letter=>letter.toUpperCase());
 }
 
-function fieldLabel(type,path) {
+function fieldLabel(type,path,id) {
   const key=path.at(-1);
-  const label=type==='pages'?(visiblePageFields[key]?.label||readable(key?.replace(/-\d+$/,'')||'Page copy')):
+  const label=type==='pages'?(pageCatalogs.get([brandSelect.value,id,path[0]].join(':'))?.[key]?.label||
+    (key?.startsWith('photo-')?'Page photo':'Page text')):
     (type==='offices'?officeNames[key]:type==='contact'?contactNames[key]:null)||readable(key||'Photo');
   const edition=type==='pages'?path[0]:path[0]==='translations'?path[1]:null;
   return edition&&path.length>1?label+' ('+edition+')':label;
@@ -249,10 +272,10 @@ function recordDiff(type,id,before,after) {
       return;
     }
     const fallback=formBaseline(type,id,path);
-    const photo=type==='media'||path.at(-1)==='photo';
+    const photo=type==='media'||path.at(-1)==='photo'||type==='pages'&&path.at(-1)?.startsWith('photo-');
     const before=left??fallback,after=right??fallback;
     const title=type==='pages'&&id==='index.html'?'Home':readable(id.replace(/\.html$/,''));
-    if(!equal(before,after)) rows.push({group:categories[type]+' · '+title,label:fieldLabel(type,path),before,after,photo});
+    if(!equal(before,after)) rows.push({group:categories[type]+' · '+title,label:fieldLabel(type,path,id),before,after,photo});
   }
   walk(before,after,[]);
   return rows;
@@ -264,7 +287,12 @@ function draftDiff(before,after) {
 }
 
 function pendingDiff() {
-  const rows=draftDiff(state.published,state.draft.content);
+  const current=structuredClone(state.draft.content);
+  for(const {category,id,value} of queue()?.values()||[]) {
+    if(value===null) delete current[category][id];
+    else current[category][id]=value;
+  }
+  const rows=draftDiff(state.published,current);
   if(!equal(state.publishedHiddenVersions,state.draft.hiddenVersions)) {
     const short=ids=>ids.map(id=>id.slice(0,8));
     rows.push({group:'Version history',label:'Hidden versions',before:short(state.publishedHiddenVersions),after:short(state.draft.hiddenVersions)});
@@ -306,31 +334,34 @@ async function confirmDiff(title,rows,description,accept,before,after,revision) 
     await ask({title:accept+' these changes?',description,accept});
 }
 function selectionLabel(type,id,label) {
-  return label+(difference(type,id)?' · Draft changed':Object.hasOwn(state.published[type],id)?' · Published':'');
+  return label+(difference(type,id)?' · Changed':Object.hasOwn(state.published[type],id)?' · Published':'');
 }
 function mapUrl(lat,lon) {return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon);}
+const photoTypes=['image/jpeg','image/png','image/webp'];
+async function uploadPhoto(file) {
+  if(!photoTypes.includes(file.type)) throw Error('Choose a JPEG, PNG or WebP photo.');
+  if(file.size>maxPhotoBytes) throw Error('Choose a photo up to 8 MB.');
+  return (await api(endpoint('/media'),{method:'POST',bytes:file})).key;
+}
 function photoPanel(parent,original,existing,afterUpload) {
   const img=make('img',null,parent);
   img.alt=existing?'Draft photo':'Current photo';
   img.hidden=!existing&&!original;
   if(existing||original) img.src=existing?uploadUrl(existing):original;
   if(!editable) return img;
-  const types=['image/jpeg','image/png','image/webp'];
   const input=field(parent,'upload','Replacement photo',null,{type:'file',
-    hint:'JPEG, PNG or WebP, up to 8 MB. The photo uploads as soon as you choose it.'});
-  input.accept=types.join(',');
+    hint:'JPEG, PNG or WebP, up to 8 MB.'});
+  input.accept=photoTypes.join(',');
   // Upload on choice: no separate button to miss.
   input.addEventListener('change',task(async()=>{
     const bytes=input.files[0];
     if(!bytes) return;
     try {
-      if(!types.includes(bytes.type)) throw Error('Choose a JPEG, PNG or WebP photo.');
-      if(bytes.size>maxPhotoBytes) throw Error('Choose a photo up to 8 MB.');
-      const result=await api(endpoint('/media'),{method:'POST',bytes});
+      const key=await uploadPhoto(bytes);
       img.hidden=false;
       img.alt='Draft photo';
-      img.src=uploadUrl(result.key);
-      await afterUpload(result.key);
+      img.src=uploadUrl(key);
+      await afterUpload(key);
     } finally {
       input.value='';
     }
@@ -338,29 +369,30 @@ function photoPanel(parent,original,existing,afterUpload) {
   return img;
 }
 async function pages() {
-  selectRecord(state.pages.map(id=>[id,selectionLabel('pages',id,id==='index.html'?'Home':readable(id.replace(/\.html$/,'').replaceAll('/',' · ')))]),'index.html');
-  const countries=[...new Set(state.locales.map(code=>code.split('-').at(-1)))];
+  const controls=make('div',null,panel);controls.className='page-controls';
+  selectRecord(state.pages.map(id=>[id,selectionLabel('pages',id,id==='index.html'?'Home':readable(id.replace(/\.html$/,'').replaceAll('/',' · ')))]),'index.html',controls);
+  const regionOf=code=>state.localeRegions?.[code]||code.split('-').at(-1);
+  const countries=[...new Set(state.locales.map(regionOf))];
   const marketNames=effective('markets');
-  const country=field(panel,'pageCountry','Country',locale?locale.split('-').at(-1):state.defaultLocale.split('-').at(-1),
-    {choices:countries.map(code=>[code,marketNames[code]?.name||code.toUpperCase()])});
+  const regionNames=new Intl.DisplayNames(['en'],{type:'region'});
+  const country=field(controls,'pageCountry','Country',regionOf(locale||state.defaultLocale),
+    {choices:countries.map(code=>[code,marketNames[code]?.name||regionNames.of(code.toUpperCase())])});
   country.onchange=task(async()=>{
-    if(!await mayDiscard()) {country.value=locale.split('-').at(-1);return;}
-    locale=state.locales.find(code=>code.endsWith('-'+country.value));
+    if(!await mayDiscard()) {country.value=regionOf(locale);return;}
+    locale=state.locales.find(code=>regionOf(code)===country.value);
     await render();
   });
-  const editions=state.locales.filter(code=>code.endsWith('-'+country.value));
-  const lang=field(panel,'locale','Language edition',locale,{choices:editions});
+  const editions=state.locales.filter(code=>regionOf(code)===country.value);
+  const languageNames=new Intl.DisplayNames(['en'],{type:'language'});
+  const lang=field(controls,'locale','Language edition',locale,{choices:editions.map(code=>{
+    const suffix='-'+regionOf(code);
+    return [code,languageNames.of(code.endsWith(suffix)?code.slice(0,-suffix.length):code)];
+  })});
   if(!lang.value) lang.value=state.locales.includes(state.defaultLocale)?state.defaultLocale:state.locales[0];
   locale=lang.value;
   lang.onchange=task(async()=>{
     if(!await mayDiscard()) {lang.value=locale;return;}
     locale=lang.value;
-    await render();
-  });
-  if(editable) action(panel,'Add office showcase',async()=>{
-    if(!await mayDiscard()) return;
-    category='offices';
-    selected='new';
     await render();
   });
   const locales=record('pages',selected)||{};
@@ -371,8 +403,13 @@ async function pages() {
   if(missing.length) make('p',missing.length+' other editions use site copy for these fields.',panel).className='note';
   const fields=await api(endpoint('/fields')+'?'+new URLSearchParams({page:selected,locale}));
   visiblePageFields=fields;
+  pageCatalogs.set([brandSelect.value,selected,locale].join(':'),fields);
   const views=make('div',null,panel);views.className='actions';
   const visual=make('section',null,panel);visual.className='visual-page';
+  const inspector=make('aside',null,visual);inspector.className='page-inspector';
+  make('h3','Edit this page',inspector);
+  const selection=make('div',null,inspector);
+  make('p',editable?'Select highlighted text to type on the page. Select a photo to replace it.':'Browse the current page and its settings.',selection);
   const frame=make('iframe',null,visual);frame.title='Edit website text';
   frame.setAttribute('sandbox','allow-same-origin allow-scripts');
   const form=beginForm();
@@ -382,21 +419,29 @@ async function pages() {
     visualButton.setAttribute('aria-pressed',String(!fields));fieldsButton.setAttribute('aria-pressed',String(fields));
   };
   const visualButton=action(views,'Edit page visually',()=>switchView(false));
-  const fieldsButton=action(views,'Page fields',()=>switchView(true));
-  make('p','Click outlined text to edit. Page fields include the browser title and content hidden by the page layout.',visual).className='note';
+  const fieldsButton=action(views,'Search settings and text list',()=>switchView(true));
   const groups=new Map();
   for(const [id,item] of Object.entries(fields)) {
-    if(!groups.has(item.section)) {
+    if(item.kind==='photo'||item.kind==='alt') {
+      const input=make('input',null,form);input.type='hidden';input.name=id;input.value=changes[id]||'';
+      if(item.kind==='alt') input.value=changes[id]??item.value;
+      continue;
+    }
+    const sectionName=['Browser title','Search description'].includes(item.label)?'Search settings':item.section;
+    if(!groups.has(sectionName)) {
       const section=make('details',null,form);
       const summary=make('summary',null,section);
-      make('span',item.section,summary);
+      make('span',sectionName,summary);
       const badge=make('span',null,summary);
       badge.className='badge';
-      groups.set(item.section,{section,badge,inputs:[]});
+      groups.set(sectionName,{section,badge,inputs:[]});
     }
-    const group=groups.get(item.section);
+    const group=groups.get(sectionName);
     const value=changes[id]??item.value;
-    const input=field(group.section,id,item.label,value,{type:item.value.length>65||value.includes('\n')?'textarea':'text'});
+    const input=field(group.section,id,item.label,value,{type:item.value.length>65||value.includes('\n')?'textarea':'text',
+      hint:item.label==='Search description'?'A short summary that can appear below the title in search results.':undefined});
+    if(item.label!=='Browser title'&&item.label!=='Search description'&&item.value)
+      make('p','Original: '+item.value.slice(0,140),input.parentElement).className='hint field-example';
     group.inputs.push(input);
     if(item.label==='Browser title') titleCounter(input);
   }
@@ -413,7 +458,7 @@ async function pages() {
   form.addEventListener('input',countEdits);
   const withEdits=[...groups.values()].filter(group=>!group.badge.hidden);
   for(const group of withEdits) group.section.open=true;
-  const first=form.querySelector('details');
+  const first=groups.get('Search settings')?.section||form.querySelector('details');
   if(first&&!withEdits.length) first.open=true;
   submit(form,()=>{
     const patch=Object.fromEntries([...new FormData(form)].filter(([key,value])=>value!==fields[key].value));
@@ -422,7 +467,43 @@ async function pages() {
     return edit('pages',selected,Object.keys(next).length?next:null);
   });
   switchView(false);
-  frame.addEventListener('load',()=>bindVisualPage(frame,fields,form,editable,()=>markDirty(true)));
+  let updateSelection=()=>{};
+  function selectField(id) {
+    const item=fields[id], input=form.elements[id];
+    if(!input) return;
+    updateSelection();
+    selection.replaceChildren();
+    make('strong',item.section+' · '+item.label,selection);
+    if(item.kind==='photo') {
+      if(!editable) return;
+      const alt=form.elements[item.altId];
+      const altText=field(selection,'photo-description','Alternative text',alt.value,{hint:'Describe the image for people who cannot see it.'});
+      altText.oninput=()=>{
+        alt.value=altText.value;
+        alt.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+      const picker=field(selection,'replace-photo','Choose a replacement photo',null,{type:'file',hint:'JPEG, PNG or WebP, up to 8 MB.'});
+      picker.accept=photoTypes.join(',');
+      const apply=key=>{
+        input.value=key;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        reset.hidden=!key;
+      };
+      const reset=action(selection,'Restore original photo',()=>apply(''));
+      reset.hidden=!input.value;
+      picker.onchange=task(async()=>{if(picker.files[0]) apply(await uploadPhoto(picker.files[0]));});
+      return;
+    }
+    const copy=field(selection,'selected-copy','Text on the page',input.value,{type:'textarea',readOnly:!editable});
+    const sync=()=>{if(document.activeElement!==copy) copy.value=input.value;};
+    input.addEventListener('input',sync);
+    updateSelection=()=>input.removeEventListener('input',sync);
+    copy.oninput=()=>{
+      input.value=copy.value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+  }
+  frame.addEventListener('load',()=>bindVisualPage(frame,fields,form,editable,selectField,uploadUrl));
   try {
     const preview=await api(endpoint('/preview'),{method:'POST',json:{page:selected,locale,visual:true}});
     if(frame.isConnected) frame.src=preview.url;
@@ -448,14 +529,55 @@ function titleCounter(input) {
   input.addEventListener('input',update);
   update();
 }
+function listField(parent,name,label,value,{paired}={}) {
+  const set=make('fieldset',null,parent);
+  make('legend',label,set);
+  const hidden=make('input',null,set);hidden.type='hidden';hidden.name=name;
+  const rows=make('div',null,set);
+  const update=()=>{
+    hidden.value=[...rows.children].map(row=>{
+      const [first,second]=[...row.querySelectorAll('input')].map(input=>input.value.trim());
+      return first?(paired&&second?first+' | '+second:first):'';
+    }).filter(Boolean).join('\n');
+    hidden.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  function add(line='') {
+    const row=make('div',null,rows);row.className='list-row';
+    const separator=paired?line.indexOf('|'):-1;
+    const first=field(row,'',paired?'Name':'Item',separator<0?line:line.slice(0,separator).trim(),{readOnly:!editable});
+    const second=paired?field(row,'',paired,separator<0?'':line.slice(separator+1).trim(),{readOnly:!editable,required:editable&&Boolean(first.value)}):null;
+    row.oninput=()=>{
+      if(second) {
+        first.required=Boolean(second.value.trim());
+        first.setCustomValidity(first.value.includes('|')?'Enter the name and details in separate fields.':'');
+        second.required=Boolean(first.value.trim());
+        second.setCustomValidity(second.value.includes('|')?'Enter this service’s details in plain text.':'');
+      }
+      update();
+    };
+    if(editable) {
+      const remove=make('button','Remove',row);remove.type='button';remove.className='quiet';
+      remove.onclick=()=>{row.remove();update();};
+    }
+    return first;
+  }
+  for(const line of (value||'').split(/\r?\n/).filter(line=>line.trim())) add(line);
+  hidden.value=value||'';
+  if(editable) {
+    const button=make('button','Add item',set);button.type='button';button.className='quiet';
+    button.onclick=()=>add().focus();
+  }
+  return hidden;
+}
 function effective(type) {
-  return Object.fromEntries([...new Set([...Object.keys(state[type]),...Object.keys(state.draft.content[type])])].map(id=>
-    [id,{...state[type][id],...record(type,id)}]));
+  const queued=[...queue()?.values()||[]].filter(row=>row.category===type).map(row=>row.id);
+  return Object.fromEntries([...new Set([...Object.keys(state[type]),...Object.keys(state.draft.content[type]),...queued])]
+    .filter(id=>state[type][id]||record(type,id)).map(id=>[id,{...state[type][id],...record(type,id)}]));
 }
 async function offices() {
   const all=effective('offices');
   selectRecord([...Object.entries(all).map(([id,row])=>[id,selectionLabel('offices',id,row.name+(row.archived?' · Archived':''))]),
-    ...(editable?[['new','Add office showcase']]:[])]);
+    ...(editable?[['new','Add an office or city']]:[])]);
   const current=all[selected]||{};
   const form=beginForm();
   const isNew=selected==='new';
@@ -469,7 +591,7 @@ async function offices() {
     grids[key]=make('div',null,set);
     grids[key].className='fields';
   }
-  if(isNew) field(grids.basics,'slug','Permanent URL slug','',{required:true,pattern:'[a-z0-9]+(-[a-z0-9]+)*',hint:slugHint});
+  if(isNew) field(grids.basics,'slug','Website address name','',{required:true,pattern:'[a-z0-9]+(-[a-z0-9]+)*',hint:slugHint});
   else make('p','Permanent URL slug: '+selected,grids.basics);
   const markets=brandSelect.value==='workwise'?{hk:{name:'Hong Kong'}}:effective('markets');
   const officeFields=Object.entries(officeNames).filter(([key])=>brandSelect.value!=='workwise'||key!=='headline');
@@ -477,15 +599,29 @@ async function offices() {
     let choices;
     if(key==='market') choices=Object.entries(markets).filter(([id,row])=>!row.archived||id===current.market).map(([id,row])=>[id,row.name]);
     if(key==='redirect') choices=[['','Show the site 404 page'],...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])];
-    field(grids[groupOf[key]],key,name,current[key]??(key==='market'?Object.keys(markets)[0]:key==='city'&&brandSelect.value==='workwise'?'Hong Kong':''),
+    const value=current[key]??(key==='market'?Object.keys(markets)[0]:key==='city'&&brandSelect.value==='workwise'?'Hong Kong':'');
+    if(key==='info') {
+      listField(grids.basics,key,'Building details',value);
+      continue;
+    }
+    field(grids[groupOf[key]],key,key==='market'?'Country':name,value,
       {choices,type:['lat','lon'].includes(key)?'number':key==='archived'?'checkbox':['description','info'].includes(key)?'textarea':'text',
         required:['name','city','address'].includes(key),readOnly:key==='city'&&brandSelect.value==='workwise'});
   }
+  if(isNew) {
+    let automatic=true;
+    const {name,slug}=form.elements;
+    slug.oninput=()=>{automatic=!slug.value;};
+    name.oninput=()=>{
+      if(automatic) slug.value=name.value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+        .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,90).replace(/-$/,'');
+    };
+  }
   const customShowcase=!Object.hasOwn(state.offices,selected);
+  const serviceDetail=brandSelect.value==='ceosuite'?'Approved price':'Description';
   if(customShowcase) {
-    field(grids.basics,'amenities','Amenities, one per line',current.amenities,{type:'textarea'});
-    field(grids.basics,'services',brandSelect.value==='ceosuite'?'Available services, one per line (name | approved price)':
-      'Office solutions, one per line (name | description)',current.services,{type:'textarea'});
+    listField(grids.basics,'amenities','Amenities',current.amenities);
+    listField(grids.basics,'services','Available services',current.services,{paired:serviceDetail});
   }
   action(grids.location,'Open pin in Maps',async()=>{
     const lat=form.elements.lat.value,lon=form.elements.lon.value;
@@ -508,9 +644,18 @@ async function offices() {
     description:'Showcase body in this edition',info:'Building details in this edition',
     hours:'Opening times in this edition'};
   const translatedFields=[...officeFields.filter(([key])=>localizedKeys.includes(key)),
-    ['amenities','Facilities in this edition, one per line'],['services',brandSelect.value==='ceosuite'?
-      'Offerings in this edition, one per line (title | approved price)':
-      'Offerings in this edition, one per line (title | details)']];
+    ['amenities','Facilities in this edition'],['services','Services in this edition']];
+  if(isNew&&editable) action(translated,'Use main copy in empty language editions',()=>{
+    for(const edition of languages) {
+      const values=translations[edition]||={};
+      for(const key of localizedKeys) {
+        const value=form.elements[key]?.value.trim();
+        if(value&&!values[key]) values[key]=value;
+      }
+    }
+    markDirty(true);
+    renderLanguageContent();
+  });
   function renderLanguageContent() {
     locale=language.value;
     const required=brandSelect.value==='ceosuite'?['name','city','address','headline','description']:['name','city','address','description'];
@@ -522,8 +667,10 @@ async function offices() {
     words.replaceChildren();
     for(const [key,name] of translatedFields) {
       const base=state.offices[selected]?.[key]||'';
-      const input=field(words,'language-'+key,editionNames[key]||name,translations[language.value]?.[key]??base,
-        {type:['description','info','amenities','services'].includes(key)?'textarea':'text',required:isNew&&required.includes(key)});
+      const value=translations[language.value]?.[key]??base;
+      const input=['info','amenities','services'].includes(key)?
+        listField(words,'language-'+key,editionNames[key]||name,value,{paired:key==='services'?serviceDetail:undefined}):
+        field(words,'language-'+key,editionNames[key]||name,value,{type:key==='description'?'textarea':'text'});
       input.oninput=()=>{
         const copy=translations[language.value]||={};
         if(input.value.trim()) copy[key]=input.value.trim();
@@ -537,10 +684,32 @@ async function offices() {
   renderLanguageContent();
   let photo=current.photo;
   const original=current.originalPhoto?endpoint('/office-photo/'+selected):null;
-  const preview=photoPanel(form,original,photo,async key=>{photo=key;markDirty(true);show('Photo uploaded. Save the draft to attach it.');});
-  if(original&&editable) action(form,'Use original photo',async()=>{
+  const officePreview=make('section',null);
+  officePreview.className='office-preview';
+  form.prepend(officePreview);
+  make('h3','Office preview · main copy',officePreview);
+  const preview=photoPanel(officePreview,original,photo,async key=>{photo=key;markDirty(true);show('Photo ready. Save changes to apply it.');});
+  const copy=make('div',null,officePreview);copy.className='office-preview-copy';
+  for(const [key,tag,label] of [['name','h3','Building name'],['headline','h4','Showcase headline'],['address','p','Address'],['description','p','Description']]) {
+    const input=form.elements[key];
+    if(!input) continue;
+    const node=make(tag,input.value||label,copy);
+    if(editable) {
+      node.contentEditable='plaintext-only';
+      node.role='textbox';
+      node.setAttribute('aria-label','Edit '+label+' on the preview');
+      node.onfocus=()=>{if(!input.value) node.textContent='';};
+      node.onblur=()=>{if(!input.value) node.textContent=label;};
+      node.oninput=()=>{
+        input.value=node.innerText;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+    }
+    input.addEventListener('input',()=>{if(document.activeElement!==node) node.textContent=input.value||label;});
+  }
+  if(original&&editable) action(officePreview,'Use original photo',async()=>{
     if(!photo) {show('The original photo is already selected.');return;}
-    if(!await ask({title:'Use the original photo?',description:'Save the draft to apply this change.',accept:'Use original'})) return;
+    if(!await ask({title:'Use the original photo?',description:'Select Save changes to apply it.',accept:'Use original'})) return;
     photo=null;
     preview.src=original;
     preview.alt='Original photo';
@@ -582,48 +751,55 @@ async function markets() {
   const form=beginForm();
   const grid=make('div',null,form);
   grid.className='fields';
-  const language='[a-zA-Z]{2,3}(-[hH][aA]([nN][sS]|[nN][tT]))?';
-  const knownLanguages=[...new Set([...state.supportedLocales,...state.locales].map(lang=>lang.split('-')[0]))].sort().join(', ');
-  if(selected==='new') field(grid,'slug','Two-letter market slug','',{required:true,pattern:'[a-zA-Z]{2}',maxLength:2,
-    hint:'Two letters, such as sg. This becomes part of the public web address.'});
-  else make('p','Market slug: '+selected,grid);
+  const regionNames=new Intl.DisplayNames(['en'],{type:'region',fallback:'none'});
+  if(selected==='new') {
+    const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const regions=[...letters].flatMap(first=>[...letters].map(last=>first+last))
+      .filter(code=>!Object.hasOwn(all,code.toLowerCase())&&!['AC','CP','DG','EA','EU','EZ','IC','QO','TA','UN','XA','XB','XK','ZZ'].includes(code))
+      .map(code=>[code.toLowerCase(),regionNames.of(code)]).filter(([,name])=>name)
+      .sort((a,b)=>a[1].localeCompare(b[1]));
+    const country=field(grid,'slug','Choose a country','',{required:true,choices:[['','Select a country'],...regions]});
+    country.onchange=()=>{form.elements.name.value=country.selectedOptions[0]?.text||'';};
+  }
   const countryActions=make('div',null,panel);countryActions.className='actions';
   action(countryActions,'Country contact details',async()=>{if(!await mayDiscard())return;category='contact';await render();});
-  field(grid,'name','Market name',current.name,{required:true});
+  field(grid,'name','Name shown on the website',current.name,{required:true});
   field(grid,'order','Display order',current.order??Object.keys(all).length,{type:'number',required:true});
-  field(grid,'currency','Currency code',current.currency,{required:true,pattern:'[a-zA-Z]{3}',maxLength:3,hint:'Three letters, such as SGD.'});
-  field(grid,'defaultLanguage','Default language code',current.defaultLanguage||'en',{required:true,pattern:language,maxLength:8,
-    hint:'Must also appear in the supported languages below.'});
+  const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
+  const currencies=[...new Set([...Object.values(all).map(row=>row.currency),...(Intl.supportedValuesOf?.('currency')||[])])]
+    .filter(Boolean).map(code=>[code,currencyNames.of(code)+' ('+code+')']).sort((a,b)=>a[1].localeCompare(b[1]));
+  field(grid,'currency','Currency',current.currency||'',{required:true,choices:[['','Select a currency'],...currencies]});
+  const displayLanguages=new Intl.DisplayNames(['en'],{type:'language'});
+  let listed=[...(current.languages||['en'])];
+  const defaultLanguage=field(grid,'defaultLanguage','Language visitors see first',current.defaultLanguage||'en',
+    {required:true,choices:listed.map(code=>[code,displayLanguages.of(code)])});
   field(grid,'archived','Archive this market',current.archived,{type:'checkbox'});
   field(grid,'redirect','Redirect old market homepage',[current.redirect].filter(Boolean)[0]||'',{choices:[['','Show the site 404 page'],
     ...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])]});
   redirectWhenArchived(form);
-  const languageInput=field(form,'languages','Supported language codes in display order, e.g. en, zh, fr',(current.languages||['en']).join(', '),{required:true,
-    pattern:'\\s*'+language+'(\\s*,\\s*'+language+')*\\s*',hint:'Separate codes with commas. Codes already used on the site: '+knownLanguages+'.'});
   const languageChoices=make('fieldset',null,form);
   make('legend','Languages included in this country',languageChoices);
-  const candidates=[...new Set([...state.locales.map(code=>code.slice(0,code.lastIndexOf('-'))),...(current.languages||[]), 'en','zh','zh-hans','zh-hant','ko','ms','id','fil','th','vi','ja'])];
-  const displayLanguages=new Intl.DisplayNames(['en'],{type:'language'});
+  const candidates=[...new Set([...state.locales.map(code=>code.slice(0,code.lastIndexOf('-'))),...listed,
+    'en','zh','zh-hans','zh-hant','ko','ms','id','fil','th','vi','ja','fr','de','es','pt','it','ar','hi'])];
   for(const code of candidates) {
-    const checkbox=field(languageChoices,'include-'+code,displayLanguages.of(code)+' ('+code+')',(current.languages||['en']).includes(code),{type:'checkbox'});
+    const checkbox=field(languageChoices,'include-'+code,displayLanguages.of(code),listed.includes(code),{type:'checkbox'});
     checkbox.onchange=()=>{
-      const listed=languageInput.value.split(',').map(value=>value.trim()).filter(Boolean);
-      languageInput.value=(checkbox.checked?[...new Set([...listed,code])]:listed.filter(value=>value!==code)).join(', ');
-      languageInput.dispatchEvent(new Event('input',{bubbles:true}));
+      const previous=defaultLanguage.value;
+      listed=checkbox.checked?[...listed,code]:listed.filter(value=>value!==code);
+      defaultLanguage.replaceChildren(...listed.map(value=>option(value,displayLanguages.of(value))));
+      if(listed.includes(previous)) defaultLanguage.value=previous;
     };
-    languageInput.addEventListener('input',()=>{checkbox.checked=languageInput.value.split(',').map(value=>value.trim()).includes(code);});
   }
   submit(form,()=>{
     const id=selected==='new'?form.elements.slug.value.trim().toLowerCase():selected;
-    if(selected==='new'&&Object.hasOwn(all,id)) throw Error('This market slug is already in use.');
+    if(selected==='new'&&Object.hasOwn(all,id)) throw Error('This country is already listed.');
     const values=Object.fromEntries(['name','currency','defaultLanguage','redirect'].map(key=>[key,form.elements[key].value.trim()]));
     if(!form.elements.archived.checked) delete values.redirect;
     values.currency=values.currency.toUpperCase();
     values.defaultLanguage=values.defaultLanguage.toLowerCase();
-    const listed=form.elements.languages.value.toLowerCase().split(',').map(value=>value.trim());
-    if(!listed.includes(values.defaultLanguage)) throw Error('Add the default language code to the supported languages.');
+    if(!listed.includes(values.defaultLanguage)) throw Error('Choose at least one language for this country.');
     Object.assign(values,{order:Number(form.elements.order.value),archived:form.elements.archived.checked,
-      languages:form.elements.languages.value.toLowerCase().split(',').map(value=>value.trim()).filter(Boolean)});
+      languages:listed});
     if(!values.redirect) delete values.redirect;
     const base=state.markets[id]||{};
     for(const key of Object.keys(values)) {
@@ -642,15 +818,15 @@ async function media() {
   const form=beginForm();
   let picked=record('media',selected);
   const original=endpoint('/original-media/'+selected);
-  const img=photoPanel(form,original,picked,async key=>{picked=key;markDirty(true);show('Photo uploaded. Save the draft to attach it.');});
+  const img=photoPanel(form,original,picked,async key=>{picked=key;markDirty(true);show('Photo ready. Save changes to apply it.');});
   if(editable) action(form,'Use original photo',async ()=>{
     if(!picked) {show('The original photo is already selected.');return;}
-    if(!await ask({title:'Use the original photo?',description:'Save the draft to apply this change.',accept:'Use original'})) return;
+    if(!await ask({title:'Use the original photo?',description:'Select Save changes to apply it.',accept:'Use original'})) return;
     picked=null;
     img.src=original;
     img.alt='Original photo';
     markDirty(true);
-    show('Original selected. Save the draft to restore it.');
+    show('Original selected. Save changes to restore it.');
   });
   submit(form,()=>edit('media',selected,picked||null));
 }
@@ -752,6 +928,7 @@ async function history() {
 async function render() {
   activeForm=null;
   collectEdit=null;
+  afterQueue=null;
   visiblePageFields={};
   markDirty(false);
   panel.getAnimations().forEach(animation=>animation.cancel());
@@ -769,16 +946,16 @@ function updateLocales() {
 function status(info) {
   state.status=info;
   const disk=state.mode==='disk';
-  get('request-review').textContent=disk?'Publish':'Submit for approval';
-  get('review-status').textContent=disk&&info.publication?.state==='building'?'Building site…':
+  get('review-status').textContent=disk&&info.publication?.state==='building'?'Updating website…':
     disk&&info.publication?.state==='failed'?'Publish failed':
-    info.review?'Pull request #'+info.review.number+' open':info.changed?(disk?'Draft ready to publish':'Draft awaiting review'):'Up to date';
+    info.review?'Awaiting approval':info.changed?'Saved changes are waiting to go live':'Up to date';
   const review=get('review-link');
   review.hidden=!info.review;
   if(info.review) review.href=info.review.url;
   syncActions();
 }
 async function loadBrand() {
+  if(!queue()) queues.set(brandSelect.value,new Map());
   document.documentElement.dataset.brand=brandSelect.value;
   state=null;
   panel.replaceChildren();
@@ -822,7 +999,10 @@ function watchPublication(brand,job) {
       if(brandSelect.value!==brand||state?.mode!=='disk') return;
       state.published=latest.published;
       const sameDraft=equal(latest.draft.content,state.draft.content);
-      if(sameDraft) state.draft.version=latest.draft.version;
+      if(sameDraft) {
+        if(queueVersions.get(brand)===state.draft.version) queueVersions.set(brand,latest.draft.version);
+        state.draft.version=latest.draft.version;
+      }
       status({...latest.status,changed:!equal(state.draft.content,state.published)});
       if(result?.id!==job.id) show('Publication status changed. Check the live site before retrying.',true);
       else if(result.state==='failed') show(result.message,true);
@@ -838,21 +1018,21 @@ function watchPublication(brand,job) {
   setTimeout(poll,1500);
 }
 
-async function requestReview() {
-  if(dirty) throw Error('Save the form before requesting review.');
-  if(state.mode==='disk') {
-    if(!await confirmDiff('Publish this draft?',pendingDiff(),'This builds both sites and publishes the selected brand’s saved draft.',
-      'Publish','Published','Draft')) return;
-    const job=await api(endpoint('/publish'),{method:'POST',json:{version:state.draft.version}});
-    status({...state.status,publication:job});
-    watchPublication(brandSelect.value,job);
-    return;
-  }
-  if(!await confirmDiff('Request GitHub review?',pendingDiff(),'These are the changes in the review branch. GitHub will open or reuse a pull request.',
-    'Request review','Published','Draft')) return;
-  const review=await api(endpoint('/review'),{method:'POST',json:{version:state.draft.version}});
-  status({...state.status,review});
-  show('Pull request #'+review.number+' is ready for review.');
+async function saveChanges() {
+  if(!await keepEdits()) return;
+  const rows=pendingDiff();
+  if(rows.some(row=>row.after===true&&/Archive/.test(row.label))&&
+    !await confirmDiff('Save these changes?',rows,'Archived locations will be removed from public listings.','Save changes','On the website','After saving')) return;
+  const result=await api(endpoint('/apply'),{method:'POST',json:{version:queue().size?queueVersions.get(brandSelect.value):state.draft.version,changes:[...queue().values()]}});
+  queue().clear();
+  queueVersions.delete(brandSelect.value);
+  applyDraft(result.draft);
+  status({...state.status,review:result.review,publication:result.publication});
+  if(result.publication) watchPublication(brandSelect.value,result.publication);
+  await render();
+  if(result.publicationError) show(result.publicationError,true);
+  else show(result.publication?'Changes saved. The website is being updated.':
+    result.review?'Changes saved and sent for approval.':'Everything is up to date.');
 }
 async function signInView() {
   const session=await api('/api/session');
@@ -902,12 +1082,19 @@ login.onsubmit=task(async()=>{
   await signInView();
 });
 get('logout').onclick=task(async()=>{
-  if(!await mayDiscard()) return;
+  if((dirty||[...queues.values()].some(items=>items.size))&&
+    !await ask({title:'Sign out without saving?',description:'Changes that are ready to save will be cleared.',accept:'Sign out'})) return;
   await api('/api/logout',{method:'POST'});
+  queues.clear();
+  queueVersions.clear();
+  dirty=false;
   location.reload();
 });
 brandSelect.onchange=task(async()=>{
-  if(!await mayDiscard()) {brandSelect.value=brandSelect.dataset.last;return;}
+  const next=brandSelect.value;
+  brandSelect.value=brandSelect.dataset.last;
+  if(!await mayDiscard()) return;
+  brandSelect.value=next;
   brandSelect.dataset.last=brandSelect.value;
   category='pages';
   selected='';locale='';
@@ -915,17 +1102,13 @@ brandSelect.onchange=task(async()=>{
 });
 let reviewWindow;
 const openReview=task(async()=>{
-  if(dirty&&!activeForm?.checkValidity()) {
-    editor.inert=false;
-    activeForm?.reportValidity();
-    show('Complete the required fields before previewing.',true);
-    return;
-  }
-  const change=dirty?{...collectEdit(),version:state.draft.version}:undefined;
-  const office=change?.category==='offices'?change.id:selected;
+  if(!await keepEdits()) return;
+  const office=selected;
   const page=category==='offices'&&office!=='new'?state.officeRoutes?.[office]||'location/'+office+'.html':category==='pages'?selected:'index.html';
   const targetLocale=category==='offices'?activeForm?.elements.translationLocale?.value||locale:locale;
-  const result=await api(endpoint('/preview'),{method:'POST',json:{page,locale:targetLocale,change,review:true}});
+  const changes=[...queue().values()];
+  const batch=changes.length?{changes,version:queueVersions.get(brandSelect.value)}:{};
+  const result=await api(endpoint('/preview'),{method:'POST',json:{page,locale:targetLocale,...batch,review:true}});
   const review=new URL('/admin/review.html',location.origin);
   review.searchParams.set('page',result.url);
   if(reviewWindow&&!reviewWindow.closed) {reviewWindow.location.href=review.href;reviewWindow.focus();}
@@ -933,9 +1116,12 @@ const openReview=task(async()=>{
 
 });
 get('preview').onclick=event=>{if(busy)return;reviewWindow=window.open('/admin/review.html','cms-review');openReview(event);};
-get('request-review').onclick=task(requestReview);
-get('view-changes').onclick=task(()=>ask({title:'Draft changes',content:diffView(pendingDiff(),'Published','Draft'),cancel:'Close'}));
-window.addEventListener('beforeunload',event=>{if(dirty) event.preventDefault();});
+get('request-review').onclick=task(saveChanges);
+get('view-changes').onclick=task(async()=>{
+  if(!await keepEdits()) return;
+  await ask({title:'Changes to the website',content:diffView(pendingDiff(),'On the website','With your changes'),cancel:'Close'});
+});
+window.addEventListener('beforeunload',event=>{if(dirty||[...queues.values()].some(items=>items.size)) event.preventDefault();});
 signInView().catch(error=>show(error.message,true));
 
 const policies={
@@ -948,7 +1134,7 @@ const policies={
   terms:{title:'Terms & Conditions',paragraphs:[
     'Use this CMS only with an account issued to you and within your assigned permissions. Keep your credentials private and report suspected misuse to your administrator.',
     'You are responsible for checking the accuracy of your edits and having permission to use submitted text and images. Review previews and changes before saving or requesting publication.',
-    'Saving a draft and publishing are separate actions. The configured review or publishing process determines when content reaches the public website.',
+    'Save changes starts the configured publishing process. The website updates after the build and any required approvals.',
     'Do not upload malicious content, attempt to bypass access controls or interfere with the service. Administrators may suspend access to protect the system. Contact your administrator for support or clarification.'
   ]}
 };

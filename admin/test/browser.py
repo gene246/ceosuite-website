@@ -34,7 +34,13 @@ with sync_playwright() as pw:
         page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
         page.get_by_role("button", name="Sign in").click()
         expect(page.get_by_role("navigation", name="Content categories")).to_be_visible()
-        page.get_by_role("button", name="Page fields", exact=True).click()
+        settings = page.get_by_role("button", name="Search settings and text list", exact=True)
+        try:
+            expect(settings).to_be_visible(timeout=10000)
+            settings.evaluate("el => el.scrollIntoView({block:'center'})")
+            settings.click(timeout=10000)
+        except Exception as error:
+            raise AssertionError(f"{error}\n{page.locator('#message').text_content()}\n{errors}") from error
         return page
 
     def no_overflow(page):
@@ -45,17 +51,13 @@ with sync_playwright() as pw:
     expect(editor.locator("html")).to_have_attribute("data-brand", "ceosuite")
     assert editor.locator("#content label .field-label").first.evaluate("el => getComputedStyle(el).textTransform") == "uppercase"
     assert editor.locator("#content select").first.evaluate("el => getComputedStyle(el).textTransform") == "none"
-    expect(editor.get_by_role("button", name="Countries & Markets")).to_be_visible()
+    expect(editor.get_by_role("button", name="Countries")).to_be_visible()
     no_overflow(editor)
     assert editor.locator("#content").evaluate("el => getComputedStyle(el).overflowY") == "visible"
     assert editor.locator("body").evaluate("el => getComputedStyle(el).overflowY") != "hidden"
     dialog = editor.get_by_role("dialog")
-    editor.get_by_role("button", name="Submit for approval").click()
-    expect(dialog.locator("#dialog-title")).to_have_text("Request GitHub review?")
-    expect(dialog).to_contain_text(inputs["english"])
-    dialog.get_by_role("button", name="Continue", exact=True).click()
-    dialog.get_by_role("button", name="Request review").click()
-    expect(editor.get_by_role("link", name="Open pull request")).to_have_attribute("href", "https://github.com/example/site/pull/1")
+    editor.get_by_role("button", name="Save changes").click()
+    expect(editor.get_by_role("link", name="View approval")).to_have_attribute("href", "https://github.com/example/site/pull/1")
     expect(editor.locator("#editor")).to_have_js_property("inert", False)
     expect(editor.get_by_label("Language edition")).to_have_value("en-sg")
     heading = editor.locator(f'#content [name="{inputs["heading"]}"]')
@@ -70,7 +72,20 @@ with sync_playwright() as pw:
     expect(visual_text).to_have_attribute("contenteditable", "plaintext-only")
     visual_text.fill("Visual editor regression")
     expect(heading).to_have_value("Visual editor regression")
-    editor.get_by_role("button", name="Page fields", exact=True).click()
+    picture = visual.locator("img[data-cms-photo]:visible").first
+    original = picture.get_attribute("src")
+    picture.evaluate("el => el.click()")
+    photo_url = "**/api/brands/ceosuite/media"
+    fake_key = "ceosuite/00000000-0000-4000-8000-000000000001.png"
+    editor.route(photo_url, lambda route: route.fulfill(json={"key": fake_key}))
+    editor.get_by_label("Choose a replacement photo").set_input_files(
+        {"name": "sample.png", "mimeType": "image/png", "buffer": b"test payload"}
+    )
+    expect(picture).to_have_attribute("src", re.compile(r"/api/brands/ceosuite/media/"))
+    editor.get_by_role("button", name="Restore original photo").click()
+    expect(picture).to_have_attribute("src", original)
+    editor.unroute(photo_url)
+    editor.get_by_role("button", name="Search settings and text list", exact=True).click()
     heading.evaluate("el => { el.closest('details').open = true; }")
     new_copy = "Preview before saving in Chromium"
     heading.fill(new_copy)
@@ -78,47 +93,33 @@ with sync_playwright() as pw:
     expect(editor.locator("#content label:has(select[name=record]) .field-label")).to_have_text("Page")
     another = record.locator("option:not([value='index.html'])").first.get_attribute("value")
     record.select_option(another)
-    expect(dialog.locator("#dialog-title")).to_have_text("Discard unsaved changes?")
-    dialog.get_by_role("button", name="Cancel").click()
+    expect(record).to_have_value(another)
+    expect(editor.locator("#unsaved")).to_contain_text("1 item")
+    expect(editor.locator("#editor")).to_have_js_property("inert", False)
+    record.select_option("index.html")
     expect(heading).to_have_value(new_copy)
-    expect(record).to_have_value("index.html")
-    pushes = []
-    editor.on("request", lambda request: pushes.append(request) if request.method == "PUT" else None)
+    writes = []
+    editor.on("request", lambda request: writes.append(request.post_data_json) if request.url.endswith("/apply") else None)
     with editor.expect_popup() as review_tab:
-        editor.get_by_role("button", name="Preview", exact=True).click()
+        editor.get_by_role("button", name="Preview site", exact=True).click()
     preview = review_tab.value
     expect(preview.locator("#review-frame")).to_be_visible()
     expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
     for device, width in [("Laptop", 1366), ("Tablet", 768), ("Mobile", 390)]:
         preview.get_by_role("button", name=device, exact=True).click()
         assert preview.locator("iframe").evaluate("el => el.getBoundingClientRect().width") == width
-    assert not pushes
-    for attempt in range(3):
-        editor.get_by_role("button", name="Review changes", exact=True).click()
-        expect(dialog.locator("#dialog-title")).to_have_text("Review changes")
-        expect(dialog.locator(".diff-before")).to_contain_text(inputs["english"])
-        expect(dialog.locator(".diff-after")).to_contain_text(new_copy)
-        expect(dialog.locator("#dialog-description")).to_contain_text("pushes the draft to GitHub")
-        if attempt == 0:
-            editor.keyboard.press("Escape")
-            expect(dialog).not_to_be_visible()
-            assert not pushes
-            continue
-        dialog.get_by_role("button", name="Continue", exact=True).click()
-        assert not pushes
-        if attempt == 1:
-            dialog.get_by_role("button", name="Cancel").click()
-            expect(dialog).not_to_be_visible()
-            assert not pushes
-            continue
-        dialog.get_by_role("button", name="Push draft").click()
-    expect(editor.get_by_text("Draft pushed to GitHub.")).to_be_visible()
-    assert len(pushes) == 1
+    assert not writes
+    editor.get_by_role("button", name="View changes").click()
+    expect(dialog).to_contain_text(new_copy)
+    dialog.get_by_role("button", name="Close").click()
+    editor.get_by_role("button", name="Save changes").click()
+    expect(editor.get_by_text("Changes saved and sent for approval.")).to_be_visible()
+    assert len(writes) == 1
     expect(heading).to_have_value(new_copy)
     editor.get_by_role("button", name="Version history").click()
     expect(editor.get_by_role("heading", name="Saved drafts")).to_be_visible()
     expect(editor.locator(".version-list time").first).to_have_attribute("datetime", re.compile(r"^2026-"))
-    latest_home_edits = editor.locator(".version-list li").filter(has_text="Pages · Home")
+    latest_home_edits = editor.locator(".version-list li").filter(has_text="Website pages · Home")
     latest_home_edits.nth(1).get_by_role("button", name="Compare").click()
     expect(dialog).to_contain_text(inputs["english"])
     dialog.get_by_role("button", name="Close").click()
@@ -132,13 +133,13 @@ with sync_playwright() as pw:
     expect(dialog.locator("#dialog-title")).to_have_text("Restore this version to the draft?")
     dialog.get_by_role("button", name="Restore version").click()
     expect(editor.get_by_text("Version restored to the draft.")).to_be_visible()
-    editor.get_by_role("button", name="Pages", exact=True).click()
+    editor.get_by_role("button", name="Website pages", exact=True).click()
     expect(heading).to_have_value(inputs["english"])
     expect(editor.frame_locator("iframe[title='Edit website text']").locator("#home-title")).to_be_attached()
     preview.reload()
     expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
     preview.close()
-    editor.get_by_role("button", name="Office Buildings").click()
+    editor.get_by_role("button", name="Offices & cities").click()
     editor.locator("#content select[name=record]").select_option("fixture-office")
     expect(editor.get_by_label("Complete address")).to_have_value("1 Test Street, Auckland")
     # Exercise the new controls without changing shared fixture drafts.
@@ -151,7 +152,7 @@ with sync_playwright() as pw:
     data["draft"]["content"]["markets"]["nz"]["redirect"] = "sg"
     controls.route("**/api/brands/ceosuite/editor", lambda route: route.fulfill(json=data))
     controls.reload()
-    controls.get_by_role("button", name="Office Buildings", exact=True).click()
+    controls.get_by_role("button", name="Offices & cities", exact=True).click()
     expect(controls.locator("#editor")).to_have_js_property("inert", False)
     controls.locator("select[name=record]").select_option("fixture-office")
     archive = controls.locator("input[name=archived]")
@@ -160,43 +161,26 @@ with sync_playwright() as pw:
     archive.uncheck()
     expect(controls.locator("select[name=redirect]")).to_be_hidden()
     expect(controls.locator("select[name=redirect]")).to_have_value("")
-    writes = []
-    def intercept_draft(route):
-        writes.append(route.request.post_data_json)
+    batches = []
+    def intercept_save(route):
+        batches.append(route.request.post_data_json["changes"])
         route.fulfill(status=422, json={"error": "Regression test intercepted the write."})
-    controls.route("**/api/brands/ceosuite/draft", intercept_draft)
-    def review_without_saving():
-        modal = controls.get_by_role("dialog")
-        assert controls.locator("#content form").evaluate("el => el.checkValidity()"), controls.locator("#content :invalid").evaluate_all("els => els.map(el => ({name:el.name,value:el.value,error:el.validationMessage}))")
-        controls.get_by_role("button", name="Review changes", exact=True).click()
-        try:
-            expect(modal.get_by_role("button", name="Continue", exact=True)).to_be_visible()
-        except AssertionError as error:
-            raise AssertionError(str(error) + " CMS message: " + controls.locator("#message").inner_text()) from error
-        modal.get_by_role("button", name="Continue", exact=True).click()
-        modal.get_by_role("button", name="Push draft", exact=True).click()
-        expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
-    review_without_saving()
-    assert writes[-1]["value"]["archived"] is False
-    assert "redirect" not in writes[-1]["value"]
-    controls.get_by_role("button", name="Countries & Markets", exact=True).click()
-    controls.get_by_role("dialog").get_by_role("button", name="Discard changes", exact=True).click()
-    expect(controls.locator("#editor")).to_have_js_property("inert", False)
+    controls.route("**/api/brands/ceosuite/apply", intercept_save)
+    controls.get_by_role("button", name="Countries", exact=True).click()
     controls.locator("select[name=record]").select_option("nz")
     expect(controls.locator("input[name=archived]")).to_be_checked()
     expect(controls.locator("select[name=redirect]")).to_have_value("sg")
     controls.locator("input[name=archived]").uncheck()
     expect(controls.locator("select[name=redirect]")).to_be_hidden()
-    review_without_saving()
-    assert "redirect" not in writes[-1]["value"]
-    language = controls.locator("input[name=defaultLanguage]")
-    language.fill("yue-hant")
-    controls.locator("input[name=languages]").fill("en, yue-hant")
-    assert language.evaluate("el => el.checkValidity()")
-    controls.locator("input[name=languages]").fill("invalid-language-code")
-    assert not controls.locator("input[name=languages]").evaluate("el => el.checkValidity()")
-    controls.get_by_role("button", name="Media", exact=True).click()
-    controls.get_by_role("dialog").get_by_role("button", name="Discard changes", exact=True).click()
+    controls.get_by_label("French", exact=True).check()
+    controls.get_by_label("Language visitors see first").select_option("fr")
+    controls.get_by_role("button", name="Save changes", exact=True).click()
+    expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
+    assert len(batches[-1]) == 2
+    assert all("redirect" not in change["value"] for change in batches[-1])
+    country = next(change["value"] for change in batches[-1] if change["category"] == "markets")
+    assert country["defaultLanguage"] == "fr" and "fr" in country["languages"]
+    controls.get_by_role("button", name="Other photos", exact=True).click()
     expect(controls.locator("#editor")).to_have_js_property("inert", False)
     uploads = []
     def intercept_upload(route):
@@ -211,16 +195,16 @@ with sync_playwright() as pw:
     expect(controls.locator("#message")).to_have_text("Choose a photo up to 8 MB.")
     assert not uploads
     upload.set_input_files({"name": "photo.png", "mimeType": "image/png", "buffer": b"test upload payload"})
-    expect(controls.locator("#message")).to_have_text("Photo uploaded. Save the draft to attach it.")
+    expect(controls.locator("#message")).to_have_text("Photo ready. Save changes to apply it.")
     expect(controls.locator("#unsaved")).to_be_visible()
     assert uploads == ["POST"]
     assert upload.input_value() == ""
     controls.close()
     wise_editor = sign_in("workwise@test.invalid", {"width": 390, "height": 844})
     expect(wise_editor.locator("#staff-role")).to_have_text("SEO")
-    expect(wise_editor.get_by_role("button", name="Office Buildings")).to_be_visible()
-    expect(wise_editor.get_by_role("button", name="Countries & Markets")).to_have_count(0)
-    wise_editor.get_by_role("button", name="Office Buildings").click()
+    expect(wise_editor.get_by_role("button", name="Offices & cities")).to_be_visible()
+    expect(wise_editor.get_by_role("button", name="Countries")).to_have_count(0)
+    wise_editor.get_by_role("button", name="Offices & cities").click()
     wise_editor.locator("#content select[name=record]").select_option("only-hong-kong")
     expect(wise_editor.get_by_label("Complete address")).to_have_value("1 Test Street, Hong Kong")
     wise_editor.get_by_text("Content for each language").click()
@@ -229,7 +213,7 @@ with sync_playwright() as pw:
     no_overflow(wise_editor)
     viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
-    expect(viewer.get_by_role("button", name="Submit for approval")).to_have_count(0)
+    expect(viewer.get_by_role("button", name="Save changes")).to_have_count(0)
     expect(viewer.locator(f'#content [name="{inputs["heading"]}"]')).to_have_js_property("readOnly", True)
     viewer.get_by_role("button", name="View changes").click()
     expect(viewer.get_by_role("dialog")).to_contain_text(inputs["english"])
@@ -242,7 +226,7 @@ with sync_playwright() as pw:
     viewer.get_by_label("Brand").select_option("workwise")
     expect(viewer.locator("html")).to_have_attribute("data-brand", "workwise")
     assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#175cd3"
-    expect(viewer.get_by_role("button", name="Office Buildings")).to_be_visible()
+    expect(viewer.get_by_role("button", name="Offices & cities")).to_be_visible()
     no_overflow(viewer)
 
     context = browser.new_context(reduced_motion="reduce")
@@ -300,6 +284,6 @@ with sync_playwright() as pw:
         expect(building).to_be_attached()
         building.evaluate("(el) => el.click()")
         expect(globe.locator(".atlas-building-popup img")).to_have_attribute("src", origin + inputs["photo"])
-    print("CMS browser passed: three roles, mobile navigation, unsaved preview, diff, canceled and confirmed pushes, history, both brands and public preview routes.")
+    print("CMS browser passed: three roles, mobile navigation, unsaved preview, diff, batched save, history, both brands and public preview routes.")
     assert not errors, errors
     browser.close()

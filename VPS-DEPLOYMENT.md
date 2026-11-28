@@ -88,6 +88,6 @@ Use `sudo nginx -t` before reloading Nginx. Open `/admin/` and check `/en-sg/` a
 
 ## Publish and update
 
-**Save draft** writes `data/draft.json` and referenced photos under `data/uploads/`. **Publish** builds both sites using the selected brand’s saved draft and the other brand’s published content. Once the build passes, the CMS atomically switches `data/live` to the completed site under `data/releases/`. Edits saved during the build stay in the draft. A build failure leaves the current site live. Check `sudo journalctl -u ceosuite-cms` for the service log.
+**Save changes** validates the batch, writes `data/draft.json` and photos under `data/uploads/`, then builds both sites using the selected brand’s changes and the other brand’s published content. Once the build passes, the CMS atomically switches `data/live` to the completed site under `data/releases/`. A build failure leaves the current site live and the saved changes available for retry. Check `sudo journalctl -u ceosuite-cms` for the service log.
 
 For a code update, stop the CMS service, update the approved application files from `main`, install dependencies, and run `build:live` again as `ceosuite`. It rebuilds the currently published content. Start the CMS service after the update. Back up `/srv/ceosuite/data` and `/etc/ceosuite` separately from the application checkout.

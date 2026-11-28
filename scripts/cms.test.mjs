@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {emptySnapshot,exteriorSlot,keysOf} from './cms/snapshot.mjs';
-import {fieldsIn,pageSource,repoOffices} from './cms/baseline.mjs';
+import {fieldBase,fieldsIn,pageSource,repoOffices} from './cms/baseline.mjs';
 import {prepareSnapshot} from './cms/managed.mjs';
 import {regionalSettings,renderLocalePage,routeSlug} from './locale-routes.mjs';
 import {buildSitemap} from './seo.mjs';
@@ -105,4 +105,21 @@ test('private visual bindings preserve distinct text fields and escape editable 
   assert(privateHtml.includes('&lt;script&gt;test&lt;/script&gt;'));
   assert(!privateHtml.includes('<title><span'));
   assert(!fieldsIn(html,{}).includes('data-cms-field'));
+});
+
+test('photo fields survive locale URL normalization and publish the replacement, alternative text and search description',()=>{
+  const base=fieldBase('ceosuite','index.html');
+  const photoMarkup=src=>'<html><head><title>Title</title></head><body><main><picture>'+
+    '<source srcset="/shared/old-large.jpg"><img src="'+src+'" srcset="/shared/old.jpg" alt="Old"></picture></main></body></html>';
+  const catalog=fieldsIn(photoMarkup('../shared/old.jpg'),undefined,false,base);
+  const id=Object.keys(catalog).find(key=>catalog[key].kind==='photo');
+  const edits={[id]:photo,[catalog[id].altId]:'A "new" photo','meta-description-new':'A new <summary>'};
+  const publicHtml=fieldsIn(photoMarkup('/shared/old.jpg'),edits,false,base);
+  assert.match(publicHtml,/src="\/shared\/cms-media\//);
+  assert.doesNotMatch(publicHtml,/srcset=|data-cms-photo/);
+  assert.match(publicHtml,/alt="A &quot;new&quot; photo"/);
+  assert.match(publicHtml,/content="A new &lt;summary&gt;"/);
+  const visual=fieldsIn(photoMarkup('/shared/old.jpg'),edits,true,base);
+  assert(visual.includes('data-cms-photo="'+id+'"'));
+  assert.match(visual,/src="\/shared\/old.jpg"/);
 });
