@@ -25,7 +25,6 @@
       </nav></div></header>`;
   }
   import(new URL('../../shared/js/regional-navigation.js',moduleBase));
-  import(new URL('logo-wave.js',moduleBase)).then(({mountLogoWave})=>mountLogoWave(document.querySelector('.ww-header .ww-logo')));
   import(new URL('hero-scroll.js',moduleBase)).then(({mountHeroScroll})=>{
     mountHeroScroll();
     window.addEventListener('brand:visit',mountHeroScroll);
@@ -110,7 +109,7 @@
   }
   const nav = document.querySelector('.ww-nav');
   const menuButton = document.querySelector('.ww-menu-toggle');
-  const mobile = matchMedia('(max-width:850px)');
+  const mobile = matchMedia('(max-width:960px)');
   function closeDisclosures(except) {
     nav?.querySelectorAll('details[open]').forEach(detail => { if (detail !== except) detail.open = false; });
   }
@@ -259,27 +258,82 @@
     'meeting-room': { title:'Get everyone on the same page.', copy:'Pitch, plan, or put your heads together. A proper meeting room with the equipment and support to keep things moving.', label:'For your next great conversation', perks:['Book by the hour','Video conferencing','On-site support'], image:'meeting-room.webp' },
     'virtual-office': { title:'Work anywhere. Be here.', copy:'A Hong Kong business address and a team to handle your mail. A professional presence without a full-time office.', label:'For business beyond four walls', perks:['Business address','Mail handling','Dedicated phone number'], image:'virtual-office.webp' }
   };
-  let panelAnimation;
+  let panelAnimation, firstRendered = false;
+  const phone = matchMedia('(max-width: 700px)');
+  const spaceSection = panel?.closest('section');
+  const alternate = panel?.cloneNode(true);
+  if (alternate) {
+    alternate.id = 'ww-other-space-panel';
+    alternate.hidden = true;
+    for (const node of [alternate,...alternate.querySelectorAll('*')]) {
+      for (const name of node.getAttributeNames()) {
+        if (name.startsWith('data-cms-') || name==='contenteditable') node.removeAttribute(name);
+      }
+    }
+    panel.after(alternate);
+    tabs.slice(1).forEach(tab=>tab.setAttribute('aria-controls',alternate.id));
+  }
+  function setupPhoneCarousel(section, gestureTarget, advance, label) {
+    if (!section || !gestureTarget) return;
+    const controls = document.createElement('div');
+    controls.className = 'ww-phone-carousel-controls squeeze-nav';
+    for (const delta of [-1,1]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = delta===1 ? '→' : '←';
+      button.setAttribute('aria-label',(delta===1?'Next ':'Previous ')+label);
+      if (delta===1) button.dataset.carouselNext = '';
+      button.onclick = ()=>advance(delta);
+      controls.append(button);
+    }
+    gestureTarget.before(controls);
+    phone.addEventListener('change',sync);
+    function sync(){section.toggleAttribute('data-phone-carousel',phone.matches);}
+    sync();
+    let start;
+    const swipeArea = gestureTarget===panel ? section : gestureTarget;
+    swipeArea.addEventListener('touchstart',event=>{
+      start=event.touches.length===1 ? event.touches[0] : null;
+    },{passive:true});
+    swipeArea.addEventListener('touchend',event=>{
+      if(!start || !phone.matches) return;
+      const end=event.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+      start=null;
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)) advance(dx<0?1:-1);
+    },{passive:true});
+  }
   function selectSpace(tab, focus = false) {
     const key = tab.dataset.spaceTab;
     const data = window.WW_SPACES?.[key];
     const copy = descriptions[key];
     if (!panel || !data || !copy) return;
+    const first = tab===tabs[0];
+    const selectedPanel = first ? panel : alternate;
+    panel.hidden = !first;
+    alternate.hidden = first;
     tabs.forEach(item => { item.setAttribute('aria-selected', String(item === tab)); item.tabIndex = item === tab ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', tab.id);
-    const photo = panel.querySelector('[data-space-image]');
-    photo.src = local('img/blue-white/' + copy.image); photo.alt = data.title + ' at Work Wise';
-    panel.querySelector('[data-space-title]').textContent = copy.title;
-    panel.querySelector('[data-space-copy]').textContent = copy.copy;
-    panel.querySelector('[data-space-label]').textContent = copy.label;
-    panel.querySelector('[data-space-price]').textContent = data.prices[0].value;
-    panel.querySelector('[data-space-perks]').innerHTML = copy.perks.map(perk => `<li>${escape(perk)}</li>`).join('');
-    const cta = panel.querySelector('[data-space-link]'); cta.href = local(key + '.html');
-    cta.setAttribute('aria-label', 'Explore ' + data.title.toLowerCase());
+    selectedPanel.setAttribute('aria-labelledby',tab.id);
+    if (!first || !firstRendered) {
+      const photo = selectedPanel.querySelector('[data-space-image]');
+      if (!first) {
+        photo.src = local('img/blue-white/' + copy.image);
+        photo.alt = data.title + ' at Work Wise';
+      }
+      for (const [field,value] of [['title',copy.title],['copy',copy.copy],['label',copy.label],['price',data.prices[0].value]]) {
+        const element = selectedPanel.querySelector('[data-space-'+field+']');
+        if (!element.hasAttribute('data-cms-copy')) element.textContent = value;
+      }
+      const perks = selectedPanel.querySelector('[data-space-perks]');
+      if (!perks.querySelector('[data-cms-copy]')) perks.innerHTML = copy.perks.map(perk => `<li>${escape(perk)}</li>`).join('');
+      const cta = selectedPanel.querySelector('[data-space-link]');
+      cta.href = local(key + '.html');
+      cta.setAttribute('aria-label','Explore '+data.title.toLowerCase());
+      if (first) firstRendered = true;
+    }
     const status = document.querySelector('[data-space-status]');
     if (status) status.textContent = `${data.title}. Starting from ${data.prices[0].value}.`;
     panelAnimation?.cancel();
-    if (!motion.matches) panelAnimation = panel.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
+    if (!motion.matches) panelAnimation = selectedPanel.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
     if (focus) tab.focus();
   }
   tabs.forEach((tab,index) => {
@@ -293,7 +347,40 @@
       if (next !== undefined) { event.preventDefault(); selectSpace(tabs[next], true); }
     });
   });
-  if (tabs.length) selectSpace(tabs[0]);
+  if (tabs.length) {
+    selectSpace(tabs[0]);
+    setupPhoneCarousel(spaceSection,panel,delta=>{
+      const selected=tabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true');
+      selectSpace(tabs[(selected+delta+tabs.length)%tabs.length]);
+    },'workspace');
+  }
+  const locations = document.querySelector('.ww-home .ww-locations');
+  if (locations?.children.length>1) {
+    const offices = [...locations.children];
+    let active = 0;
+    const showOffice = delta=>{
+      active=(active+delta+offices.length)%offices.length;
+      offices.forEach((office,index)=>office.classList.toggle('ww-location-active',index===active));
+    };
+    setupPhoneCarousel(locations.parentElement,locations,showOffice,'office');
+    showOffice(0);
+  }
+  function loopRibbon() {
+    const ribbon = document.querySelector('.ww-ribbon');
+    const track = ribbon?.querySelector('.ww-ribbon-track');
+    if (!track || ribbon.querySelector('.ww-ribbon-loop')) return;
+    const loop = document.createElement('div');
+    loop.className = 'ww-ribbon-loop';
+    const repeat = track.cloneNode(true);
+    repeat.setAttribute('aria-hidden','true');
+    repeat.inert = true;
+    for (const node of repeat.querySelectorAll('*')) {
+      for (const name of node.getAttributeNames()) if (name.startsWith('data-cms-')) node.removeAttribute(name);
+    }
+    track.before(loop);
+    loop.append(track,repeat);
+  }
+  window.addEventListener('locale:ready',loopRibbon,{once:true});
   const playground = document.querySelector('.ww-photo-playground');
   const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
   playground?.addEventListener('pointermove', event => {

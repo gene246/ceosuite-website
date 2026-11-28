@@ -114,37 +114,23 @@ html[data-site] header .regional-sister-brand:focus-visible img{filter:none;opac
  html[data-site="workwise"] .ww-header-inner{display:grid;grid-template-columns:minmax(0,1fr) 40px auto;column-gap:8px;row-gap:4px;padding-block:8px}
  html[data-site="workwise"] .ww-header .ww-logo{grid-column:1;grid-row:1;width:80px}
  html[data-site="workwise"] .ww-header .ww-menu-toggle{grid-column:3;grid-row:1;justify-self:end}
- html[data-site="workwise"] .ww-header .regional-sister-brand{grid-column:1;grid-row:2;justify-self:start;margin:0}
+ html[data-site="workwise"] .ww-header .regional-sister-brand{grid-column:3;grid-row:2;justify-self:end;margin:0}
  html[data-site="workwise"] .ww-header .site-search-trigger{grid-column:2;grid-row:2;width:40px;height:40px}
- html[data-site="workwise"] .ww-header .regional-controls{grid-column:3;grid-row:2;margin:0;justify-self:end}
+ html[data-site="workwise"] .ww-header .regional-controls{grid-column:1;grid-row:2;margin:0;justify-self:start}
 }
 html[data-site="workwise"] header .regional-sister-brand:focus-visible{outline-color:#fff;box-shadow:0 0 0 1px #8b1824}
 @media(prefers-reduced-motion:reduce){html[data-site] header .regional-sister-brand,html[data-site] header .regional-sister-brand::after,html[data-site] header .regional-sister-brand img{transition:none!important;transform:none!important}}
 
-html[data-site="ceosuite"] header :is(.logo > a,.site-logo) {
-  position: relative;
-  transition: transform 160ms ease, opacity 160ms ease;
-}
-html[data-site="ceosuite"] header :is(.logo > a,.site-logo)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -7px;
-  height: 2px;
-  background: #772b35;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 180ms ease;
-}
-@media (hover:hover) {
-  html[data-site="ceosuite"] header :is(.logo > a,.site-logo):hover::after { transform: scaleX(1); }
-}
-html[data-site="ceosuite"] header :is(.logo > a,.site-logo):focus-visible::after { transform: scaleX(1); }
-html[data-site="ceosuite"] header :is(.logo > a,.site-logo):active { transform: translateY(1px); opacity: .75; }
-@media (prefers-reduced-motion:reduce) {
-  html[data-site="ceosuite"] header :is(.logo > a,.site-logo),
-  html[data-site="ceosuite"] header :is(.logo > a,.site-logo)::after { transition: none; }
+html[data-site="workwise"] header .regional-sister-brand{order:5}
+header .brand-wave-ready{position:relative}
+header .brand-wave-ready .brand-wave-image{visibility:hidden}
+header .brand-logo-wave{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+header .brand-logo-wave g{transform-box:fill-box;transform-origin:center}
+header .regional-sister-brand .brand-logo-wave{inset:7px 10px;width:calc(100% - 20px);height:calc(100% - 14px);filter:brightness(0);opacity:.72}
+html[data-site="workwise"] header :is(.ww-logo,.regional-sister-brand) .brand-logo-wave{filter:brightness(0) invert(1);opacity:1}
+html[data-site] header .regional-sister-brand:focus-visible .brand-logo-wave{filter:none;opacity:1}
+@media (hover:hover){
+  html[data-site] header .regional-sister-brand:hover .brand-logo-wave{filter:none;opacity:1}
 }
 
 /* Glow Link motion adapted for the existing enquiry navigation. */
