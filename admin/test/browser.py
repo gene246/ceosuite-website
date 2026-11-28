@@ -221,6 +221,7 @@ with sync_playwright() as pw:
     wise_preview = wise_review.value
     wise_preview.get_by_role("button", name="Mobile", exact=True).click()
     wise_mobile = wise_preview.frame_locator("iframe")
+    expect(wise_mobile.locator("html")).to_have_attribute("data-locale-ready", "true")
     workspace = wise_mobile.locator("#find-your-space")
     expect(workspace).to_have_attribute("data-phone-carousel", "")
     original_panel = workspace.locator("#ww-space-panel")
