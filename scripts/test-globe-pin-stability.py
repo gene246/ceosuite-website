@@ -25,7 +25,7 @@ with sync_playwright() as p:
           const u = .5 + .47 * (z * Math.cos(yaw) - x * Math.sin(yaw));
           const v = .5 - .47 * (y * Math.cos(pitch) - forward * Math.sin(pitch));
           maxError = Math.max(maxError, Math.abs(parseFloat(pin.style.left) / 100 - u) * map.clientWidth, Math.abs(parseFloat(pin.style.top) - v * map.clientWidth));
-          if (pin.classList.contains('atlas-preview')) previews.add(city.name);
+          if (pin.classList.contains('atlas-pin-preview')) previews.add(city.name);
           samples++;
         }
       }

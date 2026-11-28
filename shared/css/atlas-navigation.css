@@ -3,14 +3,12 @@
 .office-atlas .atlas-map {width:min(92%,860px);aspect-ratio:1/.62;margin:auto;touch-action:none}
 .office-atlas .atlas-map::before {display:none}
 .office-atlas .atlas-map canvas {width:100%;height:auto;aspect-ratio:1}
-html[data-site] .office-atlas .atlas-map > button.atlas-pin {box-sizing:border-box;width:18px;height:18px;min-width:18px;min-height:18px;max-width:18px;max-height:18px;padding:0;border-radius:50%;cursor:pointer;z-index:2;transition:width .2s ease,height .2s ease;overflow:visible}
-html[data-site] .office-atlas .atlas-map > button.atlas-pin:is(.atlas-preview,.inspected) {width:20px;height:20px;min-width:20px;min-height:20px;max-width:20px;max-height:20px}
-@media(prefers-reduced-motion:reduce){html[data-site] .office-atlas .atlas-map > button.atlas-pin{transition:none}}
+html[data-site] .office-atlas .atlas-map > button.atlas-pin {box-sizing:border-box;width:18px;height:18px;min-width:18px;min-height:18px;max-width:18px;max-height:18px;padding:0;border-radius:50%;cursor:pointer;z-index:2;overflow:visible}
 html[data-site] .office-atlas .atlas-map > button.atlas-pin:not([hidden]) {display:block!important}
 .office-atlas .atlas-pin[hidden] {display:none}
-html[data-site] .office-atlas .atlas-map > button.atlas-pin:is(.inspected,.atlas-preview) {z-index:5}
+html[data-site] .office-atlas .atlas-map > button.atlas-pin:is(.inspected,.atlas-pin-preview) {z-index:5}
 @media(prefers-reduced-motion:no-preference){
- .office-atlas .atlas-pin.atlas-preview .atlas-tooltip {display:grid;pointer-events:none;animation:atlas-preview-cycle 3s ease both}
+ .office-atlas .atlas-pin-preview .atlas-tooltip {display:grid;pointer-events:none;animation:atlas-preview-cycle 3s ease both}
 }
 @keyframes atlas-preview-cycle {0%,100%{opacity:0}18%,85%{opacity:1}}
 .office-atlas .atlas-tooltip {width:min(270px,80vw)}
@@ -72,7 +70,14 @@ html[data-site] .office-atlas .atlas-tooltip {overflow:visible!important}
 
 .ceo-location-list .ceo-leaflet-popup.is-side::before {background:#fff}
 
-@media(max-width:600px){html[data-site] .office-atlas .atlas-tooltip img {height:72px}}
+/* Keep the callout visible above the short phone globe while cropping its canvas. */
+@media(max-width:700px), (hover:none) and (pointer:coarse){
+ .office-atlas:not([data-phase]) .atlas-stage {overflow:visible;z-index:3}
+ .office-atlas .atlas-copy:has(.atlas-filter[open]) {z-index:4}
+ .office-atlas:not([data-phase]) .atlas-map canvas {clip-path:inset(0 0 38%)}
+ html[data-site] .office-atlas .atlas-tooltip img {height:72px}
+}
+.office-atlas .atlas-touch-preview .atlas-tooltip {pointer-events:auto}
 
 /* Globe filter: preserve the existing type scale and clarify the groups. */
 html[data-site][data-theme] main .office-atlas .atlas-filter summary {position:relative;padding-right:48px}

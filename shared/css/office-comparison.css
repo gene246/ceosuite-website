@@ -1,4 +1,4 @@
-.office-comparison {margin:48px auto 80px;max-width:1200px;color:var(--section-text,#202124)}
+.office-comparison {margin:48px auto 80px;color:var(--section-text,#202124)}
 .office-comparison * {box-sizing:border-box}
 .oc-row {display:grid;grid-template-columns:repeat(var(--oc-columns,3),minmax(0,1fr));gap:clamp(20px,4vw,64px)}
 .oc-slot {min-width:0}
@@ -15,10 +15,14 @@
 .oc-category h3 {font-size:clamp(1.1rem,1.5vw,1.25rem);font-weight:700;color:var(--brand,#772b35);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line,#cbbca9);width:100%}
 .oc-category p {margin:0;font-size:.94rem;line-height:1.65;overflow-wrap:anywhere;white-space:pre-line}
 @media(max-width:700px){
-  .oc-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  html[data-site] main.plan-comparison:has(> .office-comparison) {padding-inline:12px}
+  html[data-site] main.plan-comparison:has(> .office-comparison) > .interior-hero {margin-inline:-12px}
+  .oc-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,18px)}
   .oc-row>:nth-child(3) {display:none}
   .oc-slot select {font-size:.78rem;padding:12px 22px 12px 8px}
-  .oc-images>div>a:first-child {border-radius:8px}
+  /* Long native option labels can extend past the picker on WebKit. */
+  .oc-slot .workspace-picker {overflow:hidden}
+  .oc-images>div>a:first-child {width:100%;border-radius:8px}
   .oc-category p {font-size:.82rem}
   .oc-category {padding-top:42px}
   .oc-images {margin:40px 0 26px}

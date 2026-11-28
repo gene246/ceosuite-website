@@ -6,12 +6,23 @@ const directory = new Map(cities.flatMap(city=>city.offices.map(office=>[office.
 const cleanups = new WeakMap();
 
 export function mountHomeCarousel(source,base,offices) {
-  const records = new Map(offices.map(office=>[office.name,office]));
-  const featured = new Set(['Centennial Tower','Parnas Tower','K11 Atelier Victoria Dockside','One Pacific Place']);
-  const entries = cities.flatMap(city=>city.offices.filter(office=>featured.has(office.name)).map(office=>({
-    name:office.name, city:city.name, office,
-    src:new URL(office.cover || records.get(office.name).cover,base).href
+  const records = new Map(offices.map(office=>[office.slug,office]));
+  const featured = ['centennial-tower','parnas-tower','k11-atelier-victoria-dockside','one-pacific-place'];
+  const locale=document.documentElement.dataset.locale;
+  const locations = new Map(cities.flatMap(city=>city.offices.map(office=>{
+    const slug=new URL(office.href,base).pathname.split('/').at(-1).replace(/\.html$/,'');
+    return [slug,{office,city:city.name}];
   })));
+  const entries=featured.flatMap(slug=>{
+    const location=locations.get(slug);
+    if(!location)return [];
+    const {office,city}=location;
+    const copy=office.translations?.[locale];
+    const cover=records.get(slug)?.cover;
+    return [{name:copy?.name||office.name,city:copy?.city||city,office,
+      src:new URL(cover||office.cover||office.image,base).href}];
+  });
+  if(!entries.length) return;
   if (document.documentElement.dataset.site==='ceosuite' && source.closest('main.ceo-home-flow')) mountHomeSqueeze(source,base,entries);
   else renderCarousel(source,base,entries);
 }

@@ -319,8 +319,8 @@
     },
     {
       "path": "shared/site-assets/prelive.ceosuite.com/wp-content/themes/ceo-suite/js/app.js",
-      "sha256": "4020d4e87daa68dd9c58f8a8b37ab1900c629694df0a71884a946fb262acaf66",
-      "bytes": 828618,
+      "sha256": "c34f636a7184ffc470b93e3946ed5e2166bc842645c17bc6e28a765b90a3222b",
+      "bytes": 828859,
       "versionEvidence": [
         "Swiper 14.4.0",
         "International Telephone Input v25.3.0"

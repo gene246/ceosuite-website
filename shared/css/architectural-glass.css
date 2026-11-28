@@ -387,7 +387,7 @@ html[data-site] main .office-service-tabs:is(:hover,:focus-visible) {box-shadow:
 }
 /* Client marks remain beside the section heading, on one optical glass ribbon. */
 .client-glass-ribbon {position:relative;overflow:hidden;min-width:0;width:100%;border-block:1px solid transparent;border-radius:18px;background:var(--paper,#fff);box-shadow:none;backdrop-filter:blur(18px);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.client-logo-track {display:flex;width:max-content;animation:client-logo-drift 32s linear infinite}
+.client-logo-track {display:flex;width:max-content;animation:client-logo-drift 28s linear infinite}
 .client-logo-group {display:flex;flex:none;align-items:center}
 .client-logo-cell {display:flex;align-items:center;justify-content:center;width:140px;height:104px;padding:12px 20px}
 html[data-site] main .client-logo-cell img {width:100%;height:100%;object-fit:contain;aspect-ratio:auto}
@@ -395,7 +395,7 @@ html[data-site] main .client-logo-cell img {width:100%;height:100%;object-fit:co
 @keyframes client-logo-drift {to{transform:translateX(-33.333333%)}}
 /* Inverted perspective: one readable front card and two receding neighbours. */
 html[data-site] main .perspective-stories .stagger-track {display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;perspective:1400px;padding:24px 0 40px;gap:0;overflow:visible}
-html[data-site] main .perspective-stories figure {width:44%;max-width:510px;grid-column:1;grid-row:1;transform-origin:center;backface-visibility:hidden;transition:transform .8s cubic-bezier(.22,.75,.2,1),opacity .65s,visibility .65s;transform:translateX(0) scale(.78);opacity:0;z-index:0;min-height:420px;background:var(--paper,#fff)}
+html[data-site] main .perspective-stories figure {width:44%;max-width:510px;grid-column:1;grid-row:1;transform-origin:center;backface-visibility:hidden;transition:transform .7s cubic-bezier(.22,.75,.2,1),opacity .55s,visibility .55s;transform:translateX(0) scale(.78);opacity:0;z-index:0;min-height:420px;background:var(--paper,#fff)}
 html[data-site] main .perspective-stories figure[data-side="0"] {transform:translateX(0) rotateY(0);opacity:1;z-index:3;box-shadow:0 22px 48px #23302c1c}
 html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-83%) rotateY(-20deg) scale(.84);opacity:1;z-index:1;cursor:pointer}
 html[data-site] main .perspective-stories figure[data-side="1"] {transform:translateX(83%) rotateY(20deg) scale(.84);opacity:1;z-index:1;cursor:pointer}
@@ -405,10 +405,15 @@ html[data-site] main .stagger-controls button:is(button,:hover,:focus-visible,:a
 html[data-site] main .stagger-controls button .flow-arrow {--foreground:#202623;color:#202623!important;-webkit-text-fill-color:#202623!important;opacity:1!important}
 @media(max-width:699px) {
  html[data-site] main .perspective-stories .stagger-track {padding:8px 0 20px;overflow:clip}
- html[data-site] main .perspective-stories figure {width:100%;max-width:none;min-height:0;padding:clamp(18px,5vw,28px)}
- html[data-site] main .perspective-stories figure:not([data-side="0"]) {display:none}
+ html[data-site] main .perspective-stories figure {width:79%;max-width:none;min-height:0;padding:clamp(16px,4.6vw,26px)}
+ html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-78%) rotateY(10deg) scale(.9)}
+ html[data-site] main .perspective-stories figure[data-side="1"] {transform:translateX(78%) rotateY(-10deg) scale(.9)}
+ @media(prefers-reduced-motion:no-preference) {
+  html[data-site] main .perspective-stories figure[data-side="0"] {animation:mobile-review-in .5s ease-out}
+ }
  .client-logo-cell {width:110px;height:88px;padding:12px 16px}
 }
+@keyframes mobile-review-in {from{opacity:0;translate:12px 0}}
 @media(prefers-reduced-motion:reduce) {
  .client-logo-track {animation:none}
  .client-glass-ribbon {overflow-x:auto;mask-image:none}
