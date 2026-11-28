@@ -18,7 +18,7 @@ export function mountTestimonials(section) {
   if (!cards.length) return;
   const controls = document.createElement('div');
   controls.className = 'stagger-controls';
-  controls.innerHTML = '<button type="button" aria-label="Previous testimonial"><span class="flow-arrow" aria-hidden="true">←</span></button><span role="status"></span><button type="button" aria-label="Next testimonial"><span class="flow-arrow" aria-hidden="true">→</span></button>';
+  controls.innerHTML = '<button type="button" aria-label="Previous testimonial"><span class="flow-arrow" aria-hidden="true">←</span></button><span role="status"></span><button type="button" aria-label="Next testimonial" data-carousel-next><span class="flow-arrow" aria-hidden="true">→</span></button>';
   section.append(controls);
   section.classList.add('stagger-ready','glass-stories','perspective-stories');
   section.setAttribute('aria-roledescription','carousel');

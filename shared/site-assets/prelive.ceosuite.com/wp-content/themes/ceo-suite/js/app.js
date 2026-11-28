@@ -15163,33 +15163,29 @@ document.addEventListener('DOMContentLoaded', function () {
 /***/ (() => {
 
 document.addEventListener('DOMContentLoaded', function () {
-  if (document.querySelector('.ceo-premium-workspace .swiper')) {
-    var swiper = new Swiper(".ceo-premium-workspace .swiper", {
-      loop: false,
-      slidesPerView: 1.22,
+  const rail = document.querySelector('.ceo-premium-workspace .swiper');
+  if (!rail) return;
+  const mobile = matchMedia('(width < 767px)');
+  function mount() {
+    if (!rail.isConnected) return;
+    const index = rail.swiper?.realIndex || 0;
+    // Loop rearranges the real slides. Destroy it before changing the desktop layout
+    // so the desktop grid restores its original order and the editor keeps its bindings.
+    rail.swiper?.destroy(true,true);
+    new Swiper(rail, {
+      loop: mobile.matches,
+      centeredSlides: mobile.matches,
+      initialSlide: mobile.matches ? index : 0,
+      slidesPerView: mobile.matches ? 1.18 : 3,
       spaceBetween: 12,
-      breakpoints: {
-        0: { centeredSlides: true },
-        570: {
-          centeredSlides: true,
-          slidesPerView: 1.2
-        },
-        767: {
-          centeredSlides: false,
-          slidesPerView: 3
-        },
-        1024: {
-          centeredSlides: false,
-          slidesPerView: 4
-        },
-        1280: {
-          centeredSlides: false,
-          spaceBetween: 25,
-          slidesPerView: 4
-        }
+      breakpoints: mobile.matches ? {} : {
+        1024: { slidesPerView: 4, spaceBetween: 12 },
+        1280: { slidesPerView: 4, spaceBetween: 25 }
       }
     });
   }
+  mount();
+  mobile.addEventListener('change', mount);
 });
 
 /***/ }),

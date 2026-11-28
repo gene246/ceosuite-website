@@ -12,10 +12,9 @@ function mount() {
   orbit.setAttribute('aria-label','CEO SUITE office photographs');
   const controls = document.createElement('div');
   controls.className = 'orbit-controls';
-  controls.innerHTML = '<button type="button" aria-label="Previous office photo">←</button><span class="orbit-counter" aria-hidden="true"></span><button type="button" aria-label="Next office photo">→</button>';
+  controls.innerHTML = '<button type="button" aria-label="Previous office photo">←</button><span class="orbit-counter" aria-hidden="true"></span><button type="button" aria-label="Next office photo" data-carousel-next>→</button>';
   orbit.append(controls);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, timer, visible = false;
+  let current = 0;
   function select(index) {
     current = (index+photos.length)%photos.length;
     photos.forEach((photo,i)=>{
@@ -24,35 +23,10 @@ function mount() {
     });
     controls.querySelector('.orbit-counter').textContent = `${current+1} / ${photos.length}`;
   }
-  function sync() {
-    clearInterval(timer);
-    if (visible && !motion.matches && !document.hidden && orbit.isConnected && !window.frameElement?.inert)
-      timer = setInterval(()=>select(current+1),5000);
-  }
-  controls.firstElementChild.onclick = ()=>{select(current-1);sync()};
-  controls.children[2].onclick = ()=>{select(current+1);sync()};
-  const enter = sync;
-  const leave = sync;
-  orbit.addEventListener('mouseenter',enter);
-  orbit.addEventListener('mouseleave',leave);
-  orbit.addEventListener('focusin',enter);
-  const blur = e=>{if(!orbit.contains(e.relatedTarget)) leave()};
-  orbit.addEventListener('focusout',blur);
-  const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.15});
-  observer.observe(orbit);
-  document.addEventListener('visibilitychange',sync);
-  window.addEventListener('brand:visibility',sync);
-  motion.addEventListener('change',sync);
+  controls.firstElementChild.onclick = ()=>select(current-1);
+  controls.lastElementChild.onclick = ()=>select(current+1);
   select(0);
-  sync();
-  dispose = ()=>{
-    clearInterval(timer);observer.disconnect();controls.remove();
-    document.removeEventListener('visibilitychange',sync);
-    window.removeEventListener('brand:visibility',sync);
-    motion.removeEventListener('change',sync);
-    orbit.removeEventListener('mouseenter',enter);orbit.removeEventListener('mouseleave',leave);
-    orbit.removeEventListener('focusin',enter);orbit.removeEventListener('focusout',blur);
-  };
+  dispose = ()=>controls.remove();
 }
 mount();
 window.addEventListener('brand:visit',mount);

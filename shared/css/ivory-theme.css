@@ -455,6 +455,14 @@ html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .ceo-text-and
 html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure:is([data-side="-1"],[data-side="1"]) {
   background:var(--section-tint);color:var(--ink);box-shadow:var(--surface-depth);
 }
+@media(max-width:699px) {
+  html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure:is([data-side="-1"],[data-side="1"]) {
+    background:#ecdedb;border-color:#bf9290;color:#4e3438;backdrop-filter:none;
+  }
+  html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .perspective-stories figure[data-side="0"] {
+    background:#f4eae7;border-color:#a97575;backdrop-filter:none;
+  }
+}
 html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .concept-hero .concept-kicker {color:#e7d4b5}
 html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .concept-kicker::before {background:var(--brass)}
 html[data-site="ceosuite"][data-theme="ivory"] main:is(#main,main) .concept-deck {color:#f5f5f5}

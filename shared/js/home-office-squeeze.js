@@ -9,6 +9,7 @@ export function mountHomeSqueeze(source,base,entries){
  section.innerHTML='<header class="squeeze-heading"><h2>Featured Offices</h2><div class="squeeze-nav"><span class="squeeze-count" aria-hidden="true"></span><button type="button" aria-label="Previous office">←</button><button type="button" aria-label="Next office">→</button></div></header><div class="home-squeeze-window"><div class="home-squeeze-strip"></div></div><span class="sr-only" role="status"></span>';
  const track=section.querySelector('.home-squeeze-strip'),viewport=track.parentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const wrap=n=>(n+entries.length)%entries.length;
+ const deckSize=entries.length===1?1:entries.length+1;
  let cards=[],index=0,column=0,hover=-1,timer=0,raf=0,busy=false,queued=0,disposed=false;
  function card(slide){
   const place=entries[slide],panel=document.createElement('div');panel.className='squeeze-panel';panel.dataset.slide=slide;
@@ -26,27 +27,31 @@ export function mountHomeSqueeze(source,base,entries){
  }
  function layout(){
   if(disposed)return;
-  const w=viewport.clientWidth,phone=matchMedia('(max-width: 700px)').matches,h=Math.min(320,Math.max(260,w*.27)),gap=w<600?8:12,slat=8;
-  const hero=phone?w:Math.min(h*16/9,w*.78),room=Math.max(0,w-hero-8-3*gap-slat);
+  const w=viewport.clientWidth,phone=matchMedia('(max-width: 700px)').matches,h=Math.min(320,Math.max(260,w*.27));
+  const gap=phone?w*.015:w<600?8:12,slat=phone?w*.018:8;
+  const hero=deckSize===1?w:phone?w*.76:Math.min(h*16/9,w*.78);
+  const room=Math.max(0,w-hero-(phone?(deckSize-1)*gap:8+3*gap)-slat);
   section.style.setProperty('--sq-height',h+'px');section.style.setProperty('--sq-image',hero+'px');
-  const shares=[-.06,.61,.3,.15],stretched=[0,.71,.4,.25],squeezed=[-.12,.59,.28,.13];
+  const shares=[-.06,.61,.3,.15],stretched=[0,.71,.4,.25],squeezed=[-.12,.59,.28,.13],mobileShares=[0,.57,.29,.14];
+  const mobileTotal=mobileShares.slice(0,entries.length).reduce((a,b)=>a+b,0)||1;
   cards.forEach((panel,i)=>{
-   const col=i+column,share=hover<0?shares[col]:hover===i?stretched[col]:squeezed[col];
-   const width=phone?w:col<0||col>3?slat:(col===0?hero:0)+room*share;
+   const col=i+column,share=phone?mobileShares[col]/mobileTotal:hover<0?shares[col]:hover===i?stretched[col]:squeezed[col];
+   const width=col<0||col>=entries.length?slat:(col===0?hero:0)+room*share;
    panel.style.width=Math.max(slat,width)+'px';panel.style.marginLeft=i===0?'0px':(phone||col<4?gap:8)+'px';
    panel.classList.toggle('expanded',col===0);
    const opener=panel.querySelector('.squeeze-strip'),caption=panel.querySelector('.squeeze-caption');
-   opener.setAttribute('aria-pressed',String(col===0));opener.tabIndex=(phone?col===0:col>=0&&col<5)?0:-1;
+   opener.setAttribute('aria-pressed',String(col===0));opener.tabIndex=col>=0&&col<entries.length?0:-1;
+   opener.disabled=col<0||col>=entries.length;
    caption.inert=col!==0;caption.setAttribute('aria-hidden',String(col!==0));
    reflectPhotoGlass(caption,(col-1)/3);
   });
-  track.style.transform=`translateX(${column*((phone?w:slat)+gap)}px)`;
+  track.style.transform=`translateX(${column*(slat+gap)}px)`;
  }
  function announce(){section.querySelector('.squeeze-count').textContent=String(index+1).padStart(2,'0')+' / '+entries.length;section.querySelector('[role=status]').textContent=entries[index].name+', '+entries[index].city;}
  function settle(){
   if(disposed)return;
   track.classList.add('is-still');
-  const removed=column<0?cards.splice(0,-column):cards.splice(5);
+  const removed=column<0?cards.splice(0,-column):cards.splice(deckSize);
   removed.forEach(panel=>panel.remove());column=0;hover=-1;layout();
   raf=requestAnimationFrame(()=>{track.classList.remove('is-still');busy=false;if(queued){const by=queued;queued=0;step(by);}});
  }
@@ -62,7 +67,8 @@ export function mountHomeSqueeze(source,base,entries){
   }
   timer=setTimeout(settle,reduced.matches?0:1020);
  }
- for(let n=0;n<5;n++){const panel=card(wrap(n));cards.push(panel);track.append(panel);}
+ for(let n=0;n<deckSize;n++){const panel=card(wrap(n));cards.push(panel);track.append(panel);}
+ section.querySelector('.squeeze-nav').hidden=entries.length===1;
  const [prev,next]=section.querySelectorAll('.squeeze-nav button');prev.onclick=()=>step(-1);next.onclick=()=>step(1);
  section.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();step(e.key==='Home'?-index:e.key==='End'?entries.length-1-index:e.key==='ArrowRight'?1:-1);};
  let startX=0,startY=0;viewport.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY;},{passive:true});

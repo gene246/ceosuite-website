@@ -13,13 +13,13 @@ export function mountGlobe(after,brand,base,options={}) {
   const offices=directory.filter(o=>(!wise||o.href.includes('/workwise/'))&&(!options.cityNames||options.cityNames.includes(o.city)));
   const places=countryGroups(offices).flatMap(g=>g.states.map(state=>({...cities.find(c=>c.name===state.name),...state,country:g.country,browseHref:wise?new URL('../../workwise/locations.html',import.meta.url).href:stateUrl(state.name)})));
   const section=document.createElement('section');section.className='office-atlas';section.setAttribute('aria-label','Office Locations');
-  section.innerHTML='<div class="atlas-top"><div class="atlas-copy"><h2></h2><div class="atlas-field-label">Choose A Country</div><details class="atlas-filter"><summary aria-label="Choose A Country"><span class="atlas-value">All States</span></summary><div class="atlas-choices"></div></details></div><div class="atlas-stage"><div class="atlas-map"><canvas aria-hidden="true"></canvas></div><div class="atlas-plan"></div><button class="atlas-back" type="button">← Back To Globe</button></div></div>';
+  section.innerHTML='<div class="atlas-top"><div class="atlas-copy"><h2></h2><div class="atlas-field-label">Choose A Country</div><details class="atlas-filter"><summary aria-label="Choose A Country"><span class="atlas-value">Country</span></summary><div class="atlas-choices"></div></details></div><div class="atlas-stage"><div class="atlas-map"><canvas aria-hidden="true"></canvas></div><div class="atlas-plan"></div><button class="atlas-back" type="button">← Back To Globe</button></div></div>';
   after.after(section);
   section.querySelector('h2').textContent=options.title||(wise?'Our Hong Kong Offices':'Our Offices Across Asia');
   const stage=section.querySelector('.atlas-stage'),map=section.querySelector('.atlas-map'),plan=section.querySelector('.atlas-plan'),filter=section.querySelector('.atlas-filter'),choices=section.querySelector('.atlas-choices'),back=section.querySelector('.atlas-back');
   const stars=el('canvas',stage,'','atlas-stars');stars.setAttribute('aria-hidden','true');stage.prepend(stars);
   const stopStars=mountPricingStars(stars),renderSphere=sphereRenderer(map.querySelector('canvas'));
-  const motion=matchMedia('(prefers-reduced-motion: reduce)'),events=new AbortController();
+  const motion=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:700px), (hover:none) and (pointer:coarse)'),events=new AbortController();
   let filterAnimation;
   function closeFilter(){
     if(!filter.open)return;
@@ -37,19 +37,29 @@ export function mountGlobe(after,brand,base,options={}) {
   // Keep the southern offices inside the cropped opening view.
   let yaw=(wise?114:108)*rad,pitch=(wise?20:6)*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
   const pins=[],buttons=[];
-  let preview=null, cursor=-1, nextPreview=0;
+  let preview=null, touchPreview=null, pointerType='', cursor=-1, nextPreview=0;
   function clearPreview(){
-    if(preview!==null)pins[preview].classList.remove('atlas-preview');
+    if(preview!==null)pins[preview].classList.remove('atlas-pin-preview');
     preview=null;
   }
   function cyclePreview(time){
-    if(preview!==null && (pins[preview].hidden || time>=nextPreview-650))clearPreview();
+    const bounds=mobile.matches?tooltipBounds():null;
+    const canPreview=pin=>{
+      if(pin.hidden)return false;
+      if(!bounds)return true;
+      const {top,bottom}=pin.getBoundingClientRect();
+      return top>=bounds.top && bottom<=bounds.bottom;
+    };
+    if(preview!==null && (!canPreview(pins[preview]) || time>=nextPreview-650))clearPreview();
     if(time<nextPreview)return;
-    nextPreview=time+3600;
     for(let offset=1;offset<=pins.length;offset++){
       const i=(cursor+offset)%pins.length;
-      if(pins[i].hidden)continue;
-      preview=cursor=i;pins[i].classList.add('atlas-preview');placeTooltip();break;
+      if(!canPreview(pins[i]))continue;
+      preview=cursor=i;
+      nextPreview=time+3600;
+      pins[i].classList.add('atlas-pin-preview');
+      placeTooltip();
+      break;
     }
   }
   const all=el('button',choices,'All States');all.type='button';all.onclick=overview;
@@ -64,7 +74,16 @@ export function mountGlobe(after,brand,base,options={}) {
     const tip=el('span',pin,'','atlas-tooltip'),photo=el('img',tip);photo.alt=state.offices[0].name+' Exterior';photo.src=state.offices[0].image;photo.loading='lazy';
     el('strong',tip,state.displayName||state.name);el('small',tip,state.offices.length+' '+(state.offices.length===1?'Office':'Offices'));el('b',tip,state.offices[0].name);
     pin.onpointerenter=e=>{if(e.pointerType==='mouse')inspect(i);};pin.onpointerleave=e=>{if(e.pointerType==='mouse')inspect(null);};
-    pin.onfocus=()=>inspect(i);pin.onblur=()=>inspect(null);pin.onclick=()=>{if(!suppressClick)explore(i);};
+    pin.onfocus=()=>{if(pin.matches(':focus-visible'))inspect(i);};
+    pin.onblur=()=>{if(touchPreview!==i)inspect(null);};
+    pin.onclick=e=>{
+      if(suppressClick&&e.detail)return;
+      if(e.detail && (e.pointerType||pointerType)==='touch' && touchPreview!==i){
+        inspect(i,true);
+        return;
+      }
+      explore(i);
+    };
     pins.push(pin);
   }
   function project(lon,lat) {
@@ -72,20 +91,34 @@ export function mountGlobe(after,brand,base,options={}) {
     const forward=x*Math.cos(yaw)+z*Math.sin(yaw);
     return [.5+.47*(z*Math.cos(yaw)-x*Math.sin(yaw)),.5-.47*(y*Math.cos(pitch)-forward*Math.sin(pitch)),forward*Math.cos(pitch)+y*Math.sin(pitch)];
   }
+  function tooltipBounds() {
+    const {left,right,top,bottom}=section.getBoundingClientRect();
+    const viewport=window.visualViewport;
+    const viewTop=viewport?.offsetTop??0;
+    return {
+      left:left+8,right:right-8,
+      top:(mobile.matches?Math.max(top,viewTop):top)+8,
+      bottom:(mobile.matches?Math.min(bottom,viewTop+(viewport?.height??innerHeight)):bottom)-8
+    };
+  }
   function placeTooltip() {
     const index=inspected??preview;
     if(index===null)return;
-    const pin=pins[index],tip=pin.firstElementChild,point=pin.getBoundingClientRect(),bounds=section.getBoundingClientRect();
+    const pin=pins[index],tip=pin.firstElementChild,point=pin.getBoundingClientRect(),bounds=tooltipBounds();
     const placement=mapPopupPosition({
       x:point.left+point.width/2,y:point.top+point.height/2,
       width:tip.offsetWidth,height:tip.offsetHeight,gap:18,
-      bounds:{left:bounds.left+8,right:bounds.right-8,top:bounds.top+8,bottom:bounds.bottom-8}
+      bounds
     });
+    // Keep the full callout readable when neither side of the phone pin has room.
+    const top=mobile.matches&&bounds.bottom-bounds.top>=tip.offsetHeight
+      ? Math.max(bounds.top,Math.min(placement.top,bounds.bottom-tip.offsetHeight))
+      : placement.top;
     tip.dataset.side=placement.side;
     tip.style.setProperty('--popup-tip-x',placement.tipX+'px');
-    tip.style.setProperty('--popup-tip-y',placement.tipY+'px');
+    tip.style.setProperty('--popup-tip-y',(placement.tipY+placement.top-top)+'px');
     pin.style.setProperty('--tip-offset',(placement.left-point.left-pin.clientLeft)+'px');
-    pin.style.setProperty('--tip-top',(placement.top-point.top-pin.clientTop)+'px');
+    pin.style.setProperty('--tip-top',(top-point.top-pin.clientTop)+'px');
   }
   function draw() {
     if(disposed||!map.clientWidth)return;
@@ -99,10 +132,13 @@ export function mountGlobe(after,brand,base,options={}) {
     });
     map.dataset.yaw=yaw.toFixed(4);map.dataset.pitch=pitch.toFixed(4);placeTooltip();
   }
-  function inspect(i) {
+  function inspect(i,onTouch=false) {
     clearPreview();nextPreview=performance.now()+2500;
     clearInterval(carousel);carousel=0;
     if(section.dataset.phase||drag)i=null;
+    if(touchPreview!==null)pins[touchPreview].classList.remove('atlas-touch-preview');
+    touchPreview=onTouch?i:null;
+    if(touchPreview!==null)pins[touchPreview].classList.add('atlas-touch-preview');
     inspected=i;pins.forEach((pin,j)=>pin.classList.toggle('inspected',i===j));
     if(i!==null) {
       const photos=[...new Map(places[i].offices.flatMap(o=>o.exteriorPhotos.map(src=>[src,{src,name:o.name}]))).values()],tip=pins[i].firstElementChild;
@@ -175,15 +211,30 @@ export function mountGlobe(after,brand,base,options={}) {
   }
   function overview() {
     sequence++;removeMap?.();removeMap=null;plan.replaceChildren();plan.inert=true;plan.removeAttribute('aria-busy');delete section.dataset.phase;
-    section.querySelector('.atlas-value').textContent='All States';all.setAttribute('aria-pressed','true');buttons.forEach(b=>b.setAttribute('aria-pressed','false'));closeFilter();
+    section.querySelector('.atlas-value').textContent='Country';all.setAttribute('aria-pressed','true');buttons.forEach(b=>b.setAttribute('aria-pressed','false'));closeFilter();
     inspect(null);draw();sync();
   }
   back.onclick=()=>{overview();filter.querySelector('summary').focus({preventScroll:true});};
-  function active(){return !disposed&&!drag&&!section.dataset.phase&&visible&&!document.hidden&&!window.frameElement?.inert&&!motion.matches&&inspected===null;}
-  function tick(time){frame=0;if(!active()){clearPreview();return;}if(time-last>40){yaw+=Math.min(time-last,100)*.000045;last=time;draw();cyclePreview(time);}frame=requestAnimationFrame(tick);}
+  function active(){return !disposed&&!drag&&!section.dataset.phase&&visible&&!document.hidden&&!window.frameElement?.inert&&!motion.matches&&!filter.open&&inspected===null;}
+  function tick(time){
+    frame=0;
+    if(!active()){clearPreview();return;}
+    if(time-last>40){
+      // Keep the markers still under touch callouts. Dragging still rotates the globe.
+      if(mobile.matches)placeTooltip();
+      else {
+        yaw+=Math.min(time-last,100)*.000045;
+        draw();
+      }
+      last=time;
+      cyclePreview(time);
+    }
+    frame=requestAnimationFrame(tick);
+  }
   function sync(){cancelAnimationFrame(frame);if(active()){last=performance.now();frame=requestAnimationFrame(tick);}else clearPreview();}
   map.addEventListener('pointerdown',e=>{
     if(section.dataset.phase||e.button!==0)return;
+    pointerType=e.pointerType;
     suppressClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};sync();
   },{signal:events.signal});
   map.addEventListener('pointermove',e=>{
@@ -195,10 +246,14 @@ export function mountGlobe(after,brand,base,options={}) {
   },{signal:events.signal});
   function endDrag(e){if(!drag||e.pointerId!==drag.id)return;suppressClick=drag.moved;drag=null;map.classList.remove('is-dragging');if(map.hasPointerCapture(e.pointerId))map.releasePointerCapture(e.pointerId);sync();}
   for(const type of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(type,endDrag,{signal:events.signal});
-  document.addEventListener('pointerdown',e=>{if(!filter.contains(e.target))closeFilter();},{signal:events.signal});
+  document.addEventListener('pointerdown',e=>{
+    if(!filter.contains(e.target))closeFilter();
+    if(touchPreview!==null&&!e.target.closest('.atlas-pin'))inspect(null);
+  },{signal:events.signal});
   section.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFilter();if(section.dataset.phase)back.click();else inspect(null);}},{signal:events.signal});
-  for(const [target,type] of [[motion,'change'],[document,'visibilitychange'],[window,'brand:visibility']])target.addEventListener(type,()=>{if(inspected!==null)inspect(inspected);sync();},{signal:events.signal});
-  const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});viewport.observe(stage);
+  for(const [target,type] of [[motion,'change'],[document,'visibilitychange'],[window,'brand:visibility']])target.addEventListener(type,()=>{if(inspected!==null)inspect(inspected,touchPreview!==null);sync();},{signal:events.signal});
+  filter.addEventListener('toggle',sync,{signal:events.signal});
+  const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});viewport.observe(map);
   const resize=new ResizeObserver(draw);resize.observe(map);overview();
   return ()=>{disposed=true;sequence++;filterAnimation?.cancel();events.abort();stopStars?.();removeMap?.();renderSphere.dispose?.();clearInterval(carousel);cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
 }

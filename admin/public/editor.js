@@ -412,6 +412,10 @@ async function pages() {
   make('p',editable?'Select highlighted text to type on the page. Select a photo to replace it.':'Browse the current page and its settings.',selection);
   const frame=make('iframe',null,visual);frame.title='Edit website text';
   frame.setAttribute('sandbox','allow-same-origin allow-scripts');
+  inspector.addEventListener('focusin',()=>frame.setAttribute('data-cms-editing',''));
+  inspector.addEventListener('focusout',event=>{
+    if(!inspector.contains(event.relatedTarget)) frame.removeAttribute('data-cms-editing');
+  });
   const form=beginForm();
   const switchView=(fields)=>{
     form.querySelectorAll('details').forEach(section=>section.hidden=!fields);

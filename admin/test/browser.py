@@ -108,6 +108,18 @@ with sync_playwright() as pw:
     for device, width in [("Laptop", 1366), ("Tablet", 768), ("Mobile", 390)]:
         preview.get_by_role("button", name=device, exact=True).click()
         assert preview.locator("iframe").evaluate("el => el.getBoundingClientRect().width") == width
+    mobile = preview.frame_locator("iframe")
+    rail = mobile.locator(".ceo-premium-workspace .swiper")
+    expect(rail.locator(".swiper-slide-active")).to_have_attribute("data-swiper-slide-index", re.compile(r"[0-3]"))
+    assert rail.evaluate("el => el.swiper.params.loop && el.swiper.params.centeredSlides")
+    featured = mobile.locator(".home-office-squeeze")
+    expect(featured.locator(".squeeze-panel")).to_have_count(5)
+    assert featured.locator(".expanded").evaluate("el => Math.abs(el.offsetWidth / el.closest('.home-squeeze-window').clientWidth - .76) < .015")
+    expect(mobile.locator('.perspective-stories figure[data-side="-1"]')).to_be_visible()
+    expect(mobile.locator('.perspective-stories figure[data-side="1"]')).to_be_visible()
+    assert mobile.locator("header.workspace-header").evaluate(
+        "el => Math.abs(el.getBoundingClientRect().right - document.documentElement.clientWidth) < 1"
+    )
     assert not writes
     editor.get_by_role("button", name="View changes").click()
     expect(dialog).to_contain_text(new_copy)
