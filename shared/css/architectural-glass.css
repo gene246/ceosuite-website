@@ -404,9 +404,9 @@ html[data-site] main .perspective-stories figure[data-side="2"] {visibility:hidd
 html[data-site] main .stagger-controls button:is(button,:hover,:focus-visible,:active),
 html[data-site] main .stagger-controls button .flow-arrow {--foreground:#202623;color:#202623!important;-webkit-text-fill-color:#202623!important;opacity:1!important}
 @media(max-width:699px) {
- html[data-site] main .perspective-stories figure {width:86%;max-width:none;min-height:390px;padding:24px}
- html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-94%) rotateY(-16deg) scale(.86)}
- html[data-site] main .perspective-stories figure[data-side="1"] {transform:translateX(94%) rotateY(16deg) scale(.86)}
+ html[data-site] main .perspective-stories .stagger-track {padding:8px 0 20px;overflow:clip}
+ html[data-site] main .perspective-stories figure {width:100%;max-width:none;min-height:0;padding:clamp(18px,5vw,28px)}
+ html[data-site] main .perspective-stories figure:not([data-side="0"]) {display:none}
  .client-logo-cell {width:110px;height:88px;padding:12px 16px}
 }
 @media(prefers-reduced-motion:reduce) {

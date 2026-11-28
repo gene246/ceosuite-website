@@ -11,7 +11,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
  section.innerHTML='<div class="arc-heading"><h2></h2><div class="arc-controls"><button type="button" aria-label="Previous office">←</button><span class="arc-count"></span><button type="button" aria-label="Next office">→</button></div></div><div class="arc-stage" tabindex="0" aria-label="Office photos. Drag horizontally or use arrow keys."></div><span class="sr-only" role="status"></span>';
  section.querySelector('h2').textContent=home?'':heading||'Find an Office Location';
  const stage=section.querySelector('.arc-stage'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let entries=initial,panels=[],position=0,target=0,velocity=0,frame=0,last=0,drag=null,resumeAt=0,inView=false,disposed=false,moved=false;
+ let entries=initial,panels=[],position=0,target=0,velocity=0,frame=0,last=0,drag=null,resumeAt=performance.now()+4500,inView=false,disposed=false,moved=false;
  const counter=section.querySelector('.arc-count'),status=section.querySelector('[role=status]');let announced=-1;
  function geometry(){
   const width=stage.clientWidth;
@@ -54,7 +54,10 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
  function tick(now){frame=0;if(disposed)return;const dt=Math.min((now-(last||now))/1000,.04);last=now;
   if(!drag){
    if(reduced.matches){position=target;velocity=0}
-   else {if(inView&&now>=resumeAt&&!window.frameElement?.inert&&!document.hidden&&panels.length>1)target+=dt*.045;
+   else {if(inView&&now>=resumeAt&&!window.frameElement?.inert&&!document.hidden&&panels.length>1){
+     if(matchMedia('(max-width: 700px)').matches){target=Math.round(target)+1;resumeAt=now+4500}
+     else target+=dt*.045;
+    }
     const force=(target-position)*85-velocity*18;velocity+=force*dt;position+=velocity*dt;}
   }
   draw();if(inView&&!document.hidden&&!reduced.matches)wake();
@@ -103,7 +106,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
  if(dense&&source.parentElement?.matches('main')){section.classList.add('service-chapter');section.dataset.chapterTone='stone'}
  source.querySelector('.swiper')?.swiper?.destroy();source.replaceWith(section);render(initial);
  if(dense)window.dispatchEvent(new Event('service:design-ready'));
- const observer=new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView){last=0;wake()}});observer.observe(section);
+ const observer=new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView){last=0;resumeAt=performance.now()+4500;wake()}});observer.observe(section);
  const resize=new ResizeObserver(fitViewport);resize.observe(document.documentElement);resize.observe(section);fitViewport();
  function visibility(){last=0;if(!document.hidden)wake()}
  document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',visibility);

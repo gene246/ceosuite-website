@@ -21,7 +21,7 @@
   screen.innerHTML = '<div class="ww-intro-ball" aria-hidden="true"></div>' +
     '<div class="ww-intro-layer"><p class="ww-intro-brand">work wise</p><p>A little space.<br>A lot of possibility.</p></div>' +
     '<div class="ww-intro-layer ww-intro-inverse" aria-hidden="true"><p class="ww-intro-brand">work wise</p><p>A little space.<br>A lot of possibility.</p></div>' +
-    '<button type="button" class="ww-intro-skip">Skip intro <span aria-hidden="true">↗</span></button>';
+    '<button type="button" class="ww-intro-skip">Skip intro <span class="ui-diagonal-arrow" aria-hidden="true"></span></button>';
   document.body.prepend(screen);
   root.dataset.wiseIntro = '';
   const oldOverflow = root.style.overflow;

@@ -27,5 +27,19 @@ html[data-site] .leaflet-container,
 html[data-site] .leaflet-container :is(.leaflet-control,.leaflet-control a,.leaflet-control span,.leaflet-popup-content,.leaflet-tooltip){font-family:var(--ui)!important}
 
 /* Monochrome UI symbols prevent platform emoji fallback. */
-@font-face{font-family:"Workspace Arrows";src:url("../fonts/Workspace-Arrows.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+2190-2199}
+@font-face{font-family:"Workspace Arrows";src:url("../fonts/Workspace-Arrows.woff2") format("woff2");font-weight:100 900;font-display:block;unicode-range:U+2190-2199}
 html[data-site]{font-variant-emoji:text}
+html[data-site] :is(.ww-arrow,.oc-view-arrow,.ef-purpose>b,.ui-diagonal-arrow){
+  font-size:0!important;
+}
+html[data-site] :is(.ww-arrow,.oc-view-arrow,.ef-purpose>b,.ui-diagonal-arrow)::before{
+  content:"";
+  display:inline-block;
+  width:18px;
+  height:18px;
+  vertical-align:middle;
+  background:currentColor;
+  --arrow-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E");
+  -webkit-mask:var(--arrow-mask) center/contain no-repeat;
+  mask:var(--arrow-mask) center/contain no-repeat;
+}

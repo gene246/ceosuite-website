@@ -13861,16 +13861,21 @@ document.addEventListener('DOMContentLoaded', function () {
       slidesPerView: 1.22,
       spaceBetween: 12,
       breakpoints: {
+        0: { centeredSlides: true },
         570: {
+          centeredSlides: true,
           slidesPerView: 1.2
         },
         767: {
+          centeredSlides: false,
           slidesPerView: 3
         },
         1024: {
+          centeredSlides: false,
           slidesPerView: 4
         },
         1280: {
+          centeredSlides: false,
           spaceBetween: 25,
           slidesPerView: 4
         }
@@ -13894,16 +13899,21 @@ document.addEventListener('DOMContentLoaded', function () {
       slidesPerView: 1.22,
       spaceBetween: 12,
       breakpoints: {
+        0: { centeredSlides: true },
         570: {
+          centeredSlides: true,
           slidesPerView: 1.2
         },
         767: {
+          centeredSlides: false,
           slidesPerView: 3
         },
         1024: {
+          centeredSlides: false,
           slidesPerView: 4
         },
         1280: {
+          centeredSlides: false,
           spaceBetween: 25,
           slidesPerView: 4
         }
@@ -13927,16 +13937,21 @@ document.addEventListener('DOMContentLoaded', function () {
       slidesPerView: 1.22,
       spaceBetween: 12,
       breakpoints: {
+        0: { centeredSlides: true },
         570: {
+          centeredSlides: true,
           slidesPerView: 1.2
         },
         767: {
+          centeredSlides: false,
           slidesPerView: 3
         },
         1024: {
+          centeredSlides: false,
           slidesPerView: 4
         },
         1280: {
+          centeredSlides: false,
           spaceBetween: 25,
           slidesPerView: 4
         }

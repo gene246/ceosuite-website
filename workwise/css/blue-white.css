@@ -50,7 +50,7 @@ html[data-site="workwise"] main ul.products li.product img{border-radius:12px}
 html[data-site="workwise"] main ul.products :is(.price,.woocommerce-Price-amount){color:var(--blue)!important}
 html[data-site="workwise"] main :is(h1,h2,h3,h4,h5,h6){font-family:var(--display);font-weight:650;letter-spacing:-.045em;text-wrap:balance}
 .ww-wrap{width:min(1280px,calc(100% - 96px));margin-inline:auto}
-.ww-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ww-sr-only,.office-squeeze > .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .ww-skip{position:fixed;top:-100px;left:20px;z-index:99999;background:#fff;color:var(--blue);padding:12px 20px;border:2px solid var(--blue)}
 .ww-skip:focus{top:15px}
 header.ww-header{position:sticky;top:0;z-index:1000;background:var(--blue);border-bottom:2px solid var(--deep-blue);box-shadow:none;color:#fff}
@@ -231,7 +231,7 @@ html[data-site="workwise"] main .wise-ready-to-work a{display:inline-flex;align-
 html[data-site="workwise"] main:not(.ww-home) .wise-ready-to-work a.bg-turquoise{background:var(--blue);color:#fff}
 html[data-site="workwise"] main .wise-ready-to-work a>span{color:inherit!important;opacity:1}
 html[data-site="workwise"] main .wise-ready-to-work a>img{display:none}
-html[data-site="workwise"] main .wise-ready-to-work a::after{content:'↗';font-size:22px;color:inherit;transition:transform .25s}
+html[data-site="workwise"] main .wise-ready-to-work a::after{content:'↗';font:400 22px/1 "Workspace Arrows";color:inherit;transition:transform .25s}
 html[data-site="workwise"] main .wise-ready-to-work a:hover::after{transform:translate(2px,-2px)}
 html[data-site="workwise"] main .wise-ready-to-work a:hover{box-shadow:0 8px 22px #172b4d20}
 @media(max-width:1000px){html[data-site="workwise"] .wise-ready-to-work .container-sm{flex-direction:column;align-items:flex-start;gap:28px}}
@@ -311,9 +311,9 @@ html[data-site="workwise"] main .office-squeeze .squeeze-caption h3{transition:m
  html[data-site="workwise"] main .office-squeeze .squeeze-panel.expanded:hover .squeeze-caption h3{min-height:1.12em}
 }
 @media(max-width:700px){
- html[data-site="workwise"] main .office-squeeze .squeeze-track{overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;height:460px}
+ html[data-site="workwise"] main .office-squeeze .squeeze-track{flex-direction:row;overflow-x:auto;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:x mandatory;gap:12px;height:clamp(340px,110vw,440px)}
  html[data-site="workwise"] main .office-squeeze .squeeze-panel,
- html[data-site="workwise"] main .office-squeeze .squeeze-panel:is(.expanded,:not(.expanded):hover){flex:0 0 88%;scroll-snap-align:center;transition:none}
+ html[data-site="workwise"] main .office-squeeze .squeeze-panel:is(.expanded,:not(.expanded):hover){flex:0 0 100%;min-width:0;scroll-snap-align:center;transition:none}
  html[data-site="workwise"] main .office-squeeze .squeeze-caption{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){html[data-site="workwise"] main .office-squeeze :is(.squeeze-panel,.squeeze-caption,.squeeze-caption h3){transition:none}}
@@ -596,3 +596,12 @@ html[data-site="workwise"] main .wise-common-banner .display2 code {margin-inlin
 /* Keep directory actions clear of the floating contact controls on phones. */
 @media(max-width:600px){.ww-directory-actions{justify-content:flex-start;gap:12px}}
 @media(max-width:360px){.ww-directory-actions{flex-direction:column;align-items:flex-start}}
+
+@media(max-width:500px){
+ html[data-site="workwise"] main .office-squeeze .squeeze-caption :is(h3,p) {min-height:0}
+ .ww-benefits {grid-template-columns:minmax(0,1fr);gap:24px}
+ .ww-benefits p {max-width:none}
+ .ww-location-meta {flex-wrap:wrap}
+ .ww-directory-bottom {align-items:flex-start;flex-direction:column}
+ .ww-directory-actions {width:100%;flex-wrap:wrap}
+}

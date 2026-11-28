@@ -12,5 +12,8 @@ html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption h3{font-si
 html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption>span:not(.photo-glass-light){font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption a{margin-top:auto}
 html[data-site="ceosuite"] main .home-office-squeeze .is-still,html[data-site="ceosuite"] main .home-office-squeeze .is-still .squeeze-panel{transition:none}
-@media(max-width:600px){html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption{height:156px;padding:10px!important}html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption h3{font-size:18px;min-height:62px}}
+@media(max-width:700px){
+ html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption {width:calc(100% - 20px);height:auto;padding:12px!important}
+ html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption h3 {min-height:0;font-size:20px;overflow-wrap:anywhere}
+}
 @media(prefers-reduced-motion:reduce){.home-squeeze-strip,html[data-site="ceosuite"] main .home-office-squeeze .squeeze-panel,html[data-site="ceosuite"] main .home-office-squeeze .squeeze-caption{transition:none}}

@@ -374,5 +374,7 @@ html[data-site][data-theme] #guided-enquiry.enquiry-flow .ef-schedule-card butto
 @media(prefers-reduced-motion:reduce){html[data-site] #guided-enquiry .ef-schedule-card button,html[data-site] #guided-enquiry .ef-schedule-card button>* {animation:none!important;transition:none!important;scale:1!important}}
 @media(max-width:700px){
  html[data-site]:has(main.has-enquiry-flow) .regional-contact-dock {position:static!important;inset:auto!important;display:flex!important;flex-direction:row!important;width:fit-content!important;max-width:100%;margin:24px auto!important;gap:12px}
+ html[data-site]:has(main.has-enquiry-flow) .regional-contact-dock .regional-dock-toggle{display:none!important}
+ html[data-site]:has(main.has-enquiry-flow) .regional-contact-dock .regional-dock-options{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center}
  html[data-site]:has(main.has-enquiry-flow) .regional-contact-dock :is(.workspace-call,.workspace-whatsapp,.workspace-chat) {position:static!important;inset:auto!important;margin:0!important;width:44px!important;height:44px!important}
 }

@@ -30,6 +30,32 @@
   let page = (root.dataset.routePage || location.pathname).split('/').pop();
   const visit = url => {const destination=window.SiteLocale?.resolve(url)||url;return window.BrandNavigation?.visit(destination)||location.assign(destination);};
   const local = path => new URL(path, base).href;
+  const menuButton = site === 'ceosuite' ? document.querySelector('header .header-menu-btn') : null;
+  const drawer = menuButton?.closest('header')?.querySelector('.mobile-menu');
+  const closeMenu = drawer?.querySelector('.header-close-btn');
+  if (closeMenu) {
+    drawer.id ||= 'ceosuite-mobile-menu';
+    menuButton.setAttribute('aria-controls', drawer.id);
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    closeMenu.setAttribute('aria-label', 'Close navigation');
+
+    const syncDrawer = () => {
+      const open = drawer.classList.contains('active');
+      const wasOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      drawer.inert = !open;
+      menuButton.setAttribute('aria-expanded', String(open));
+      if (open && !wasOpen) closeMenu.focus({preventScroll:true});
+      if (!open && wasOpen) menuButton.focus({preventScroll:true});
+    };
+    new MutationObserver(syncDrawer).observe(drawer, {attributes:true, attributeFilter:['class']});
+    drawer.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      closeMenu.click();
+    });
+    syncDrawer();
+  }
+
   // Country headings contain only states with available offices.
   if (site === 'ceosuite' || site === 'workwise') {
     for (const menu of document.querySelectorAll('header.workspace-header .nav-menu,header.workspace-header .primary-menu > .menu')) {

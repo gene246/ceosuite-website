@@ -298,7 +298,7 @@ function mount() {
       const grid=node('div',body,'','ef-purpose-grid');
       for(const [key,schema] of sources) {
         const b=button(grid,'',()=>{purpose=key;index=0;render();},'ef-purpose');b.dataset.purpose=key;
-        node('span',b,schema.title);node('small',b,purposeHints[key]);node('b',b,'↗');
+        node('span',b,schema.title);node('small',b,purposeHints[key]);node('b',b).setAttribute('aria-hidden','true');
       }
     } else {
       if(step.review) {

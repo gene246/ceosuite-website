@@ -30,10 +30,17 @@ header .regional-trigger:active{background:var(--regional-pressed);transform:sca
  .regional-option:hover>.regional-option-label{transform:translateX(2px)}
 }
 .regional-contact-dock{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px}
-html[data-site] .regional-contact-dock>.regional-contact{position:relative!important;inset:auto!important;display:grid!important;place-items:center;flex:none;margin:0!important;padding:0!important;width:50px;height:50px;border:0;border-radius:50%;background:#772b35;color:white;box-shadow:0 4px 14px #302b2726;cursor:pointer;transition:background .18s ease,transform .18s ease;overflow:visible}
-html[data-site] .regional-contact-dock>.workspace-call{background:#55514d}html[data-site] .regional-contact-dock>.workspace-chat{background:#403b36}
-html[data-site] .regional-contact-dock>.regional-contact:is(:hover,:focus-visible){transform:translateY(-2px);filter:none}
-html[data-site] .regional-contact-dock>.regional-contact:active{transform:scale(.96)}
+html[data-site] .regional-contact-dock .regional-contact{position:relative!important;inset:auto!important;display:grid!important;place-items:center;flex:none;margin:0!important;padding:0!important;width:50px;height:50px;border:0;border-radius:50%;background:#772b35;color:white;box-shadow:0 4px 14px #302b2726;cursor:pointer;transition:background .18s ease,transform .18s ease;overflow:visible}
+html[data-site] .regional-contact-dock .workspace-call{background:#55514d}html[data-site] .regional-contact-dock .workspace-chat{background:#403b36}
+html[data-site] .regional-contact-dock .regional-contact:is(:hover,:focus-visible){transform:translateY(-2px);filter:none}
+html[data-site] .regional-contact-dock .regional-contact:active{transform:scale(.96)}
+.regional-dock-options{display:flex;flex-direction:column;align-items:center;gap:inherit}
+html[data-site] .regional-contact-dock .regional-dock-toggle{display:none!important}
+@media(max-width:600px){
+  html[data-site] .regional-contact-dock{right:max(12px,env(safe-area-inset-right));gap:8px}
+  html[data-site] .regional-contact-dock .regional-dock-toggle{display:grid!important;order:1}
+  .regional-dock-toggle[aria-expanded="false"]+.regional-dock-options{display:none}
+}
 .regional-contact>svg{width:25px;height:25px}.regional-contact>img{width:28px;height:28px;object-fit:contain;filter:none}
 html[data-site] .regional-contact-dock .regional-tooltip{position:absolute;right:calc(100% + 12px);top:50%;padding:10px 14px;border:0;border-radius:11px;background:#fffcf7;color:#302b27;box-shadow:0 6px 22px #302b2726;white-space:nowrap;font:500 13px/1.3 var(--ui,Arial,sans-serif);opacity:0;visibility:hidden;transform:translate(5px,-50%);transition:opacity .18s ease,transform .18s ease,visibility .18s}
 html[data-site] .regional-contact-dock .regional-contact:is(:hover,:focus-visible)>.regional-tooltip{opacity:1;visibility:visible;transform:translate(0,-50%)}
@@ -44,8 +51,8 @@ html[data-site="workwise"] .regional-panel,html[data-site="workwise"] .regional-
 html[data-site="workwise"] .regional-panel{--regional-accent:#29246a;--regional-hover:#eeedf6;--regional-pressed:#e2e0f0;--regional-selected-hover:#211d57}
 .ww-header .regional-controls{margin-left:auto;order:2}.ww-header .ww-nav{order:1}.ww-header .ww-menu-toggle{order:3}
 .ww-header .regional-trigger{color:white}.ww-header .regional-controls{--regional-accent:#fff;--regional-hover:#ffffff18;--regional-pressed:#ffffff28}
-html[data-site="workwise"] .regional-contact-dock>.regional-contact{background:#29246a}
-html[data-site="workwise"] .regional-contact-dock>.workspace-call{background:#575766}
+html[data-site="workwise"] .regional-contact-dock .regional-contact{background:#29246a}
+html[data-site="workwise"] .regional-contact-dock .workspace-call{background:#575766}
 html[data-site="workwise"] .ceo-chat{background:#fff;backdrop-filter:none;color:#24244a}
 html[data-site="workwise"] .ceo-chat .chat-header{background:#29246a}
 html[lang^="zh"] .ww-hero h1{font-size:clamp(2rem,5.5vw,5rem);line-height:1.2;text-wrap:balance}
@@ -58,8 +65,8 @@ html[lang^="ko"] #home-title{word-break:keep-all}
  html[data-site="ceosuite"][data-locale] header.workspace-header .mobile-menu{display:block!important;overflow-y:auto}
 }
 @media(max-width:1200px){.ww-header .regional-controls{margin-left:auto}.ww-header-inner{gap:12px}.ww-header .ww-nav{order:4}}
-@media(max-width:600px){header .regional-trigger{min-width:34px;height:40px;padding:4px}.regional-controls{gap:0}.regional-contact-dock{right:12px;gap:8px}html[data-site] .regional-contact-dock>.regional-contact{width:44px;height:44px}.regional-contact>svg{width:22px;height:22px}.regional-panel{padding:14px}.regional-option{font-size:13px;padding:11px 6px}.regional-option>img{width:22px;height:16px}}
-@media(prefers-reduced-motion:reduce){.regional-panel,.regional-qr[open]{animation:none}html[data-site] .regional-contact-dock>.regional-contact,html[data-site] .regional-contact-dock .regional-tooltip,.regional-trigger,.regional-option,.regional-option-label,.regional-chevron{transition:none!important;transform:none!important}.regional-panel,.regional-panel.is-open{transition:none;transform:none;clip-path:none}}
+@media(max-width:600px){header .regional-trigger{min-width:34px;height:40px;padding:4px}.regional-controls{gap:0}.regional-contact-dock{right:12px;gap:8px}html[data-site] .regional-contact-dock .regional-contact{width:44px;height:44px}.regional-contact>svg{width:22px;height:22px}.regional-panel{padding:14px}.regional-option{font-size:13px;padding:11px 6px}.regional-option>img{width:22px;height:16px}}
+@media(prefers-reduced-motion:reduce){.regional-panel,.regional-qr[open]{animation:none}html[data-site] .regional-contact-dock .regional-contact,html[data-site] .regional-contact-dock .regional-tooltip,.regional-trigger,.regional-option,.regional-option-label,.regional-chevron{transition:none!important;transform:none!important}.regional-panel,.regional-panel.is-open{transition:none;transform:none;clip-path:none}}
 
 @media(max-width:600px){html[data-site="workwise"] .ww-header-inner{gap:8px}html[data-site="workwise"] .ww-menu-toggle{flex-shrink:0}}
 /* Keep the brand/language cluster at its intrinsic width beside search. */

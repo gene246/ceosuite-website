@@ -218,13 +218,37 @@ async function start(){
 
   const dock=node('aside','regional-contact-dock');dock.setAttribute('aria-label','Contact options');dock.dataset.noLocalize='';
   document.querySelectorAll('.workspace-call,.workspace-whatsapp').forEach(el=>el.remove());
-  const call=node('a','regional-contact workspace-call');call.href=current.phone;call.innerHTML=phoneIcon;call.append(node('span','regional-tooltip','Phone'));call.setAttribute('aria-label',`Phone ${current.phoneLabel}`);dock.append(call);
-  if(emailAddress){const email=node('a','regional-contact','@');email.href='mailto:'+emailAddress;email.setAttribute('aria-label',labels[2]);email.append(node('span','regional-tooltip',labels[2]));dock.append(email);}
+  const dockToggle=node('button','regional-contact regional-dock-toggle');
+  dockToggle.type='button';
+  dockToggle.innerHTML=phoneIcon;
+  dockToggle.setAttribute('aria-label',selectedLanguage==='th'?'ติดต่อเรา':selectedLanguage==='zh-Hans'?'联系我们':selectedLanguage==='zh-Hant'?'聯絡我們':'Contact options');
+  const options=node('div','regional-dock-options');options.id='regional-dock-options';
+  dockToggle.setAttribute('aria-controls',options.id);
+  function setDockOpen(open,restoreFocus=false){
+    dockToggle.setAttribute('aria-expanded',String(open));
+    if(restoreFocus) dockToggle.focus({preventScroll:true});
+  }
+  setDockOpen(false);
+  dockToggle.onclick=()=>setDockOpen(dockToggle.getAttribute('aria-expanded')!=='true');
+  dock.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&dockToggle.getAttribute('aria-expanded')==='true') {
+      event.preventDefault();
+      setDockOpen(false,true);
+    }
+  });
+  document.addEventListener('pointerdown',event=>{
+    if(!dock.contains(event.target)) setDockOpen(false);
+  });
+  const mobileDock=matchMedia('(max-width:600px)');
+  mobileDock.addEventListener('change',()=>setDockOpen(false));
+  dock.append(dockToggle,options);
+  const call=node('a','regional-contact workspace-call');call.href=current.phone;call.innerHTML=phoneIcon;call.append(node('span','regional-tooltip','Phone'));call.setAttribute('aria-label',`Phone ${current.phoneLabel}`);options.append(call);
+  if(emailAddress){const email=node('a','regional-contact','@');email.href='mailto:'+emailAddress;email.setAttribute('aria-label',labels[2]);email.append(node('span','regional-tooltip',labels[2]));options.append(email);}
   for(const channel of channels){
     const control=node(channel.href?'a':'button','regional-contact'+(channel.icon==='whatsapp'?' workspace-whatsapp':''));
     if(channel.href){control.href=channel.href;control.target='_blank';control.rel='noopener noreferrer';}else{control.type='button';control.setAttribute('aria-haspopup','dialog');}
     control.append(image(channel.icon==='whatsapp'?whatsappIcon:channel.icon));
-    control.append(node('span','regional-tooltip',channel.label));control.setAttribute('aria-label',channel.label);dock.append(control);
+    control.append(node('span','regional-tooltip',channel.label));control.setAttribute('aria-label',channel.label);options.append(control);
     if(channel.qr){
       const dialog=node('dialog','regional-qr');dialog.setAttribute('aria-label',channel.label);
       const close=node('button','regional-qr-close','×');close.type='button';close.setAttribute('aria-label','Close');close.onclick=()=>dialog.close();
@@ -235,11 +259,11 @@ async function start(){
       dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
     }
   }
-  const existingChat=document.querySelector('.workspace-chat');if(existingChat)dock.append(existingChat);
+  const existingChat=document.querySelector('.workspace-chat');if(existingChat)options.append(existingChat);
   document.body.append(dock);
   document.querySelectorAll('header a[href^="tel:"]').forEach(a=>{a.href=current.phone;if(!a.querySelector('svg,img'))a.textContent=current.phoneLabel;});
   await import('./chat-preview.js');
-  const chat=document.querySelector('.workspace-chat');if(chat){dock.append(chat);chat.classList.add('regional-contact');chat.querySelector('span')?.classList.add('regional-tooltip');}
+  const chat=document.querySelector('.workspace-chat');if(chat){options.append(chat);chat.classList.add('regional-contact');chat.querySelector('span')?.classList.add('regional-tooltip');}
 
   // Locale changes use document navigation; compatible same-locale pages may
   // retain the shell and dispatch brand:visit after replacing the main content.

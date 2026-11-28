@@ -72,6 +72,10 @@ export function renderLocalePage({brand,locale,internal,slug},context={}){
   preparedPages.set(key,{modified,source});
   while(preparedPages.size>preparedPageLimit)preparedPages.delete(preparedPages.keys().next().value);
   }
+  if(brand==='workwise'&&internal==='booking.html'){
+    const booking=prefix(brand,locale)+routeSlug(brand,'get-in-touch.html',locale,context)+'/';
+    source=source.replace('href="/workwise/get-in-touch.html?', 'href="'+booking+'?');
+  }
   if(context.transform)source=context.transform(source,brand,internal,requested);
   source=source.replace(/(<html\b[^>]*\blang=)["'][^"']*["']/i,`$1"${locale}"`);
   source=source.replace(/data-site-root=["'][^"']*["']/i,`data-site-root="/${brand}/"`);
