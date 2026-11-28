@@ -103,5 +103,24 @@ with sync_playwright() as p:
             document.documentElement.scrollWidth <= innerWidth &&
             boxes.every(([cell, image]) => Math.abs(cell.width - image.width) < 1);
     }""")
+    page.emulate_media(reduced_motion='no-preference')
+    page.goto(BASE + '/workwise/en-hk/', wait_until='domcontentloaded')
+    spaces = page.locator('#find-your-space')
+    expect(page.locator('html')).to_have_attribute('data-locale-ready','true')
+    spaces.locator('.ww-tabs').evaluate("tabs => tabs.scrollIntoView({block:'center',behavior:'instant'})")
+    for name in ('Private offices', 'Meeting rooms', 'Virtual offices', 'Coworking'):
+        expect(spaces.get_by_role('tab', name=name)).to_have_attribute('aria-selected', 'true', timeout=9000)
+        expect(spaces.locator('.ww-space-panel:visible')).to_have_count(1)
+    locations = page.locator('.ww-locations')
+    locations.evaluate("rail => rail.scrollIntoView({block:'center',behavior:'instant'})")
+    for name in ('Chinachem Tower', 'Nan Fung Tower'):
+        active_office = locations.locator('.ww-location-active')
+        expect(active_office.locator('h3')).to_have_text(name, timeout=9000)
+        assert active_office.evaluate("card => Math.abs(card.offsetWidth / card.parentElement.clientWidth - .76) < .015")
+    ribbon = page.locator('.ww-ribbon-loop')
+    expect(ribbon).to_have_css('animation-iteration-count', 'infinite')
+    page.emulate_media(reduced_motion='reduce')
+    expect(ribbon).to_have_css('animation-name', 'none')
+
     browser.close()
     print(f'PASS {engine} phone carousel loops, globe previews, tap-through and comparison width')

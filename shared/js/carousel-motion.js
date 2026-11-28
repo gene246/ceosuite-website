@@ -1,5 +1,5 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const selector = '.swiper,.office-squeeze,.perspective-stories,.company-photo-orbit,[data-slider],.client-glass-ribbon';
+const selector = '.swiper,.office-squeeze,.perspective-stories,.company-photo-orbit,[data-slider],[data-phone-carousel],.client-glass-ribbon';
 const cooldown = 4000;
 const transition = 1450;
 const states = new WeakMap();
@@ -58,7 +58,7 @@ setInterval(() => {
     }
     // A preview can be edited on the same nodes the carousel moves between slides.
     if (held === element || now < state.next ||
-      (document.activeElement?.isContentEditable && element.contains(document.activeElement))) continue;
+      ((document.activeElement?.isContentEditable || (element.hasAttribute('data-phone-carousel') && document.activeElement?.matches(':focus-visible'))) && element.contains(document.activeElement))) continue;
     element.classList.remove('motion-paused');
     advance(element);
     state.next = now + cooldown;

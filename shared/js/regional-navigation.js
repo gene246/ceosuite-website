@@ -2,6 +2,7 @@
    Editable configuration lives in shared/data/localization. */
 const root=document.documentElement;
 import './carousel-motion.js';
+import {mountNavbarWaves} from './logo-wave.js';
 const brand=root.dataset.site;
 const dataRoot=new URL('../data/localization/',import.meta.url);
 const json=async name=>{const response=await fetch(new URL(name,dataRoot),{cache:'no-cache'});if(!response.ok)throw new Error(`Cannot load ${name}`);return response.json();};
@@ -210,7 +211,9 @@ async function start(){
   if(ceoSlot)ceoSlot.append(controls);
   else if(wiseSlot)wiseSlot.insertBefore(controls,wiseSlot.querySelector('.ww-menu-toggle'));
   else document.querySelector('header')?.append(controls);
-  controls.before(sisterLink);
+  if (wiseSlot) wiseSlot.append(sisterLink);
+  else controls.before(sisterLink);
+  mountNavbarWaves(sisterLink);
   document.addEventListener('pointerdown',event=>{if(openPanel&&!openPanel.contains(event.target)&&!controls.contains(event.target))closePanel();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape')closePanel(true);});
   document.addEventListener('focusin',event=>{if(openPanel&&!openPanel.contains(event.target)&&!controls.contains(event.target))closePanel();});

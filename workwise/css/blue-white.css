@@ -265,11 +265,14 @@ html[data-site="workwise"] .ww-home .ww-section{content-visibility:auto;contain-
   .ww-hero{padding:55px 0 70px}.ww-hero-grid{gap:24px;min-height:500px}.ww-photo-playground{min-height:470px}.ww-photo-main{height:340px}.ww-photo-small{height:175px}.ww-sticker{width:110px;height:110px;right:-4px;font-size:14px}.ww-sticker strong{font-size:30px}.ww-doodle{left:3%;bottom:10px}
   .ww-space-copy{padding:32px}.ww-good-grid,.ww-faq-grid{gap:50px}.ww-community-copy{padding:36px}.ww-footer-grid{gap:25px}
 }
-@media(max-width:850px){
-  html[data-site="workwise"] main ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .ww-wrap{width:calc(100% - 40px)}.ww-header-inner{min-height:76px}.ww-logo,.ww-logo img{width:80px}.ww-logo img{height:50px}.ww-menu-toggle{display:block}
+@media(max-width:960px){
+  .ww-header-inner{min-height:76px}.ww-logo,.ww-logo img{width:80px}.ww-logo img{height:50px}.ww-menu-toggle{display:block}
   .ww-nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;background:white;padding:18px 24px 28px;border-bottom:1px solid var(--line);align-items:stretch;gap:6px;box-shadow:0 15px 25px #201c5212}
   .ww-nav[data-open]{display:flex;flex-direction:column}.ww-nav>a:not(.ww-button){padding:12px 0}.ww-nav .ww-button{margin-top:12px}.ww-nav-panel{position:static;box-shadow:none;border:0;border-radius:12px;background:var(--sky);margin:0 0 10px;padding:8px;min-width:0}.ww-nav a,.ww-nav summary{font-size:17px}.ww-nav summary{justify-content:space-between}
+}
+@media(max-width:850px){
+  html[data-site="workwise"] main ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ww-wrap{width:calc(100% - 40px)}
   .ww-hero-grid{grid-template-columns:1fr;gap:24px}.ww-hero{padding:40px 0 55px}.ww-hero-copy>p:not(.ww-kicker){max-width:440px}html[data-site="workwise"] .ww-hero h1{font-size:clamp(62px,11vw,86px);max-width:620px}.ww-photo-playground{width:min(550px,96%);margin:auto;min-height:480px}.ww-photo-main{height:340px}.ww-photo-small{height:190px;right:0}.ww-sticker{right:0}.ww-asterisk{left:-8px}
   .ww-ribbon-track{font-size:17px;gap:18px;flex-wrap:wrap;padding:0 20px;white-space:normal}.ww-ribbon-track b:nth-of-type(2){display:none}.ww-ribbon-track span{white-space:nowrap}
   .ww-section{padding:68px 0}.ww-section-heading{align-items:start}.ww-section-heading>p{max-width:230px;font-size:16px}.ww-space-panel{grid-template-columns:1fr}.ww-space-photo{min-height:330px}.ww-space-copy{padding:32px}.ww-space-copy>p{max-width:none}.ww-good-grid{grid-template-columns:1fr;gap:35px}.ww-good-intro p{max-width:500px}.ww-benefits{gap:30px}.ww-community h2{font-size:42px!important}.ww-community-copy{padding:30px}.ww-community-photo{min-height:390px}.ww-faq-grid{grid-template-columns:1fr;gap:25px}.ww-faq-intro p{max-width:500px}.ww-location-meta{display:block}.ww-location-tag{display:inline-block;margin-top:14px}
@@ -442,11 +445,7 @@ html[data-site="workwise"] .ww-kiln-letter[role="button"]:focus{outline:none!imp
 .ww-kiln :is(.ww-footer-grid,.ww-footer-bottom) a:not(.ww-logo):is(:hover,:focus-visible)::before{transform:scaleX(1);transform-origin:left}
 .ww-ribbon-track{transform:translateX(var(--ribbon-shift,0px))}
 /* Opaque brand navigation: strong separation on white and pale-blue pages. */
-.ww-header .ww-logo img,.ww-header .ww-logo-wave{filter:brightness(0) invert(1)}
-.ww-header .ww-logo-wave{display:block;width:100%;height:58px;overflow:visible}
-.ww-header .ww-logo-wave>g{clip-path:none}
-.ww-header .ww-logo-wave path{transform-box:fill-box;transform-origin:center}
-@media(max-width:850px){.ww-header .ww-logo-wave{height:50px}}
+.ww-header .ww-logo img{filter:brightness(0) invert(1)}
 .ww-header .ww-nav{gap:12px}
 .ww-header .ww-nav>details>summary,.ww-header .ww-nav>a:not(.ww-button){color:#fff;border-radius:10px;padding:12px 14px;transition:background .2s}
 .ww-header .ww-nav>details[open]>summary,.ww-header .ww-nav>details>summary:hover,.ww-header .ww-nav>a:not(.ww-button):hover{background:var(--deep-blue)}
@@ -473,12 +472,12 @@ html[data-site="workwise"] .ww-hero-branded h1{font-size:clamp(42px,4.5vw,66px);
 .ww-hero-branded .ww-photo-small{height:155px;width:36%}
 .ww-hero-branded .ww-doodle{bottom:0}
 .ww-hero-branded .ww-asterisk{font-size:72px;top:-5px}
-@media(max-width:1100px) and (min-width:851px){
+@media(max-width:1100px) and (min-width:961px){
   .ww-header .ww-nav{gap:3px}
   .ww-header .ww-nav>details>summary,.ww-header .ww-nav>a:not(.ww-button){padding:12px 8px}
   html[data-site="workwise"] .ww-header .ww-nav>.ww-button{margin-left:4px;padding:12px 16px}
 }
-@media(max-width:850px){
+@media(max-width:960px){
   .ww-header .ww-nav{background:var(--blue);border-bottom:2px solid var(--deep-blue);box-shadow:0 5px 0 var(--sky);gap:6px}
   .ww-header .ww-nav-panel{background:#fff;box-shadow:none;border:0;margin-top:8px}
   html[data-site="workwise"] .ww-header .ww-nav>.ww-button{margin:12px 0 0}
@@ -604,4 +603,26 @@ html[data-site="workwise"] main .wise-common-banner .display2 code {margin-inlin
  .ww-location-meta {flex-wrap:wrap}
  .ww-directory-bottom {align-items:flex-start;flex-direction:column}
  .ww-directory-actions {width:100%;flex-wrap:wrap}
+}
+
+.ww-space-panel[hidden],.ww-phone-carousel-controls,.ww-ribbon-loop>.ww-ribbon-track[aria-hidden]{display:none}
+.ww-ribbon-loop{display:contents}
+@media(max-width:700px){
+  html[data-site="workwise"] .ww-phone-carousel-controls{display:flex;justify-content:flex-end;margin:0 0 12px}
+  .ww-phone-carousel-controls button{color:var(--blue);background:#fff;border-color:var(--line)}
+  .ww-space-panel,.ww-locations{touch-action:pan-y pinch-zoom}
+  .ww-locations{display:flex;gap:2%;align-items:stretch}
+  .ww-locations>.ww-location{flex:1 1 0;min-width:0;overflow:hidden;border-radius:18px;background:var(--sky)}
+  .ww-locations>.ww-location-active{flex:0 0 76%;order:-1}
+  .ww-locations .ww-location-photo{height:clamp(185px,53vw,260px);aspect-ratio:auto;border-radius:0}
+  .ww-locations .ww-location-meta{padding:14px}
+  .ww-locations>.ww-location:not(.ww-location-active) :is(.ww-location-meta,.ww-arrow){display:none}
+  .ww-locations .ww-location-tag{white-space:normal}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  .ww-ribbon-loop{display:flex;width:max-content;animation:ww-ribbon-loop 18s linear infinite}
+  .ww-ribbon-loop>.ww-ribbon-track,.ww-ribbon-loop>.ww-ribbon-track[aria-hidden]{display:flex;flex:none;width:max-content;margin:0;padding:0 24px;gap:24px;white-space:nowrap;transform:none}
+  .ww-ribbon-loop>.ww-ribbon-track b:nth-of-type(2){display:block}
+  .ww-ribbon:focus-within .ww-ribbon-loop{animation-play-state:paused}
+  @keyframes ww-ribbon-loop{to{transform:translateX(-50%)}}
 }

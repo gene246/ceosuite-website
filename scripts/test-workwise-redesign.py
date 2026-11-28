@@ -133,7 +133,7 @@ with sync_playwright() as pw:
     page.locator('.ww-photo-playground').hover()
     assert page.locator('.ww-photo-playground').evaluate("e=>e.style.getPropertyValue('--tilt-y')")
     page.locator('[data-space-tab="meeting-room"]').click()
-    assert page.locator('#ww-space-panel').evaluate('e=>e.getAnimations().length > 0')
+    assert page.locator('.ww-space-panel:visible').evaluate('e=>e.getAnimations().length > 0')
     page.emulate_media(reduced_motion='reduce')
     assert page.locator('.ww-photo-playground').evaluate("e=>e.style.getPropertyValue('--tilt-y')") == '0deg'
     for route in ('spaces.html','coworking.html','locations.html','why-choose-us.html'):
