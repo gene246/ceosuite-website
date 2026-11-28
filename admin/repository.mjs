@@ -17,10 +17,12 @@ const checkedOid=value=>{
 const ownedCommit='CMS draft: ';
 export const versionPattern=/^[a-f0-9]{40}(?::[a-f0-9]{40})?$/;
 
-export function applyRecord(draft,{category,id,value}) {
+export function applyRecords(draft,records) {
   const next=structuredClone(draft);
-  if(value===null) delete next[category][id];
-  else next[category][id]=value;
+  for(const {category,id,value} of records) {
+    if(value===null) delete next[category][id];
+    else next[category][id]=value;
+  }
   return next;
 }
 
@@ -100,11 +102,18 @@ export function createRepository({base,owner,repo,request},staged) {
     return entries;
   }
 
-  async function save(brand,version,{category,id,value,auditId}) {
+  async function saveBatch(brand,version,records,auditId,{publish=false}={}) {
     const state=await readState(brand);
     if(state.version!==version) throw stale();
     await checkBase(brand,state);
-    return writeDraft(brand,state,applyRecord(state.draft,{category,id,value}),state.hiddenVersions,category+' '+id,auditId);
+    const next=applyRecords(state.draft,records);
+    if(publish) prepareSnapshot(snapshotFor({...state.published,[brand]:next}));
+    const label=records.length===1?records[0].category+' '+records[0].id:records.length+' edits';
+    return writeDraft(brand,state,next,state.hiddenVersions,label,auditId);
+  }
+
+  function save(brand,version,record) {
+    return saveBatch(brand,version,[record],record.auditId);
   }
 
   function draftResult(state) {
@@ -262,5 +271,5 @@ export function createRepository({base,owner,repo,request},staged) {
     return (allowStaged&&staged.get(key)) || await readDraftMedia(brand,key,await readState(brand));
   }
 
-  return {readState,save,submit,status,readMedia,readDraftMedia,history,changeVersion,versionMedia};
+  return {readState,save,saveBatch,submit,status,readMedia,readDraftMedia,history,changeVersion,versionMedia};
 }

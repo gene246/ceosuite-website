@@ -151,7 +151,7 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
     await promisify(execFile)('python',[fileURLToPath(new URL('./disk-browser.py',import.meta.url))],{
       timeout:60000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password}});
     assert.equal(disk.publication(),null);
-    t.diagnostic('Disk browser passed: same-domain preview navigation and canceled publication.');
+    t.diagnostic('Disk browser passed: same-domain preview navigation and direct-save affordance.');
   }
   let resume;
   pause=new Promise(resolve=>{resume=resolve;});
@@ -185,6 +185,41 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   await disk.waitForPublish();
   assert.equal((await superUser.expect(wise+'/publication')).state,'failed');
   assert.equal(await pointer(),activated);
+
+  fail=false;
+  const fields=await seo.expect(ceo+'/fields?page=index.html&locale=en-sg');
+  const photoField=Object.keys(fields).find(id=>fields[id].kind==='photo');
+  const heading=Object.keys(fields).find(id=>fields[id].label==='Heading');
+  assert(photoField&&heading);
+  const markets=[['aa','Fixture Country A'],['ab','Fixture Country B']].map(([id,name],order)=>({
+    category:'markets',id,value:{name,order:20+order,currency:'USD',languages:['en'],defaultLanguage:'en'}
+  }));
+  const editors=await seo.expect(ceo+'/editor');
+  const editions=[...editors.supportedLocales,'en-aa','en-ab'];
+  const offices=[['batch-city-a','aa','First fixture city'],['batch-city-b','ab','Second fixture city']].map(([id,market,city])=>{
+    const copy={name:city+' office',city,address:'1 Example Street',headline:city+' workspace',description:'A fixture office.'};
+    return {category:'offices',id,value:{...copy,market,lat:1,lon:1,photo:upload.key,
+      translations:Object.fromEntries(editions.map(edition=>[edition,copy]))}};
+  });
+  const batch={version:editors.draft.version,changes:[...markets,...offices,{category:'pages',id:'index.html',
+    value:{'en-sg':{[photoField]:upload.key,[heading]:'A page updated with the country batch'}}}]};
+  await post(viewer,ceo,'/apply',batch,403);
+  await post(seo,ceo,'/apply',{...batch,changes:[...batch.changes,batch.changes[0]]},422);
+  await post(seo,ceo,'/apply',{...batch,version:'0'.repeat(40)},409);
+  assert.equal((await pointer()),activated);
+  const batchPreview=await post(seo,ceo,'/preview',{...batch,page:'index.html',locale:'en-sg',review:true});
+  const page=String(await seo.expect(batchPreview.url));
+  assert.match(page,/A page updated with the country batch/);
+  assert(page.includes('/shared/cms-media/'+upload.key));
+  const result=await post(seo,ceo,'/apply',batch,202);
+  assert.equal(result.publication.state,'building');
+  await disk.waitForPublish();
+  const published=(await disk.readState('ceosuite')).published.ceosuite;
+  assert.equal(published.markets.aa.name,'Fixture Country A');
+  assert.equal(published.markets.ab.name,'Fixture Country B');
+  assert.equal(published.offices['batch-city-a'].city,'First fixture city');
+  assert.equal(published.offices['batch-city-b'].city,'Second fixture city');
+  assert.equal(published.pages['index.html']['en-sg'][photoField],upload.key);
 });
 
 function client(origin,{publicOrigin=origin,forwardHeaders={}}={}) {

@@ -3,7 +3,7 @@ import path from 'node:path';
 import {ROOT,regionalSettings,routeCatalog,routeSlug,prefix} from '../locale-routes.mjs';
 import {createHash} from 'node:crypto';
 import {brands,escapeHtml,exteriorSlot,keysOf,maxImageBytes,syntheticLanguages} from './snapshot.mjs';
-import {fieldsIn,marketCodes,officeFile,regionBaseline,repoCities,repoOffices,repoSites,runtimeFields,siteContacts,symbols} from './baseline.mjs';
+import {fieldBase,fieldsIn,marketCodes,officeFile,regionBaseline,repoCities,repoOffices,repoSites,runtimeFields,siteContacts,symbols} from './baseline.mjs';
 import {effectiveMarkets,validateSnapshot} from './validate.mjs';
 import {renderOfficialContent} from '../official-content.mjs';
 import {withoutWithdrawnLinks} from './archive.mjs';
@@ -232,10 +232,11 @@ export function prepareSnapshot(snapshot) {
   const context={routes,settings,offices,publicData,retired,retiredMarkets,world,snapshot,transform(source,brand,file,locale) {
     const data=snapshot.brands[brand];
     const visual=context.visualEditing?.brand===brand&&context.visualEditing.file===file&&context.visualEditing.locale===locale;
-    if (!publicData[brand]) return visual?fieldsIn(source,{},true):source;
+    const base=fieldBase(brand,routes[brand][file]?.template||file);
+    if (!publicData[brand]) return visual?fieldsIn(source,{},true,base):source;
     const office=Object.values(offices[brand]).find(row=>row.file===file && routes[brand][file]?.template);
     const edits=data.pages[file]?.[locale||settings[brand].defaultLocale];
-    if (edits || visual) source=fieldsIn(source,edits||{},visual);
+    if (edits || visual) source=fieldsIn(source,edits||{},visual,base);
     source=withoutWithdrawnLinks(source,brand,file,withdrawn[brand]);
     if (publicData[brand].interactiveCopy[file]?.[locale||settings[brand].defaultLocale]) {
       source=source.replace(/<html\b/i,tag=>tag+' data-cms-locale="'+(locale||settings[brand].defaultLocale)+'"');

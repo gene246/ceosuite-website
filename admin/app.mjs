@@ -11,7 +11,7 @@ import {isIP} from 'node:net';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {brands,categories,exteriorSlot,keyPattern,localEndpoint,maxImageBytes} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor} from '../scripts/cms/content.mjs';
-import {fieldsIn,mediaSlots,pageFields,pageList,regionBaseline,repoOffices,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
+import {fieldBase,fieldsIn,mediaSlots,pageFields,pageList,regionBaseline,repoOffices,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
 import {regionalSettings,routeCatalog,prefix,routeSlug,resolveLocaleRoute,renderLocalePage} from '../scripts/locale-routes.mjs';
 import {writeEnvFile} from '../scripts/env.mjs';
 import {effectiveMarkets,ContentError} from '../scripts/cms/validate.mjs';
@@ -19,7 +19,7 @@ import {prepareSnapshot,draftIdentity,writeManaged,renderManagedSource} from '..
 import {StaffSessions} from './session-store.mjs';
 import {staffEmail} from './staff-file.mjs';
 import {stagePhotos,validateImage} from './storage.mjs';
-import {createRepository,versionPattern,applyRecord} from './repository.mjs';
+import {createRepository,versionPattern,applyRecords} from './repository.mjs';
 import {oid} from './github.mjs';
 
 const publicDir=fileURLToPath(new URL('./public/',import.meta.url));
@@ -41,6 +41,16 @@ function draftRecord(brand,input) {
      id.split('/').some(part=>['__proto__','constructor','prototype','.','..'].includes(part))||
      !['object','string'].includes(typeof value)||(brand==='workwise'&&category==='markets')) throw clientError(422,'Invalid draft record.');
   return {version,category,id,value};
+}
+
+function draftBatch(brand,input) {
+  const {version,changes}=input||{};
+  if(typeof version!=='string'||!versionPattern.test(version)||!Array.isArray(changes)||changes.length>100)
+    throw clientError(422,'Submit up to 100 changes at a time.');
+  const records=changes.map(change=>draftRecord(brand,{...change,version}));
+  if(new Set(records.map(({category,id})=>category+':'+id)).size!==records.length)
+    throw clientError(422,'Each item can appear once per batch.');
+  return {version,records};
 }
 
 function trustedProxy(env) {
@@ -136,6 +146,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     res.json({mode:disk?'disk':'github',draft:{content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions},published:state.published[brand],
       publishedHiddenVersions:state.publishedFile.hiddenVersions,pages:pageList(brand),locales,
       defaultLocale:regionalSettings[brand].defaultLocale,
+      localeRegions:Object.fromEntries(Object.entries(regionalSettings[brand].locales).map(([code,value])=>[code,value.region])),
       supportedLocales:regionalSettings[brand].regions.flatMap(region=>region.locales),
       offices:baseOffices,officeRoutes:Object.fromEntries(Object.keys(baseOffices).map(id=>[id,officeFile(brand,id)])),
       markets,media:mediaSlots[brand],contacts:contactBaseline(brand),status:await repository.status(brand,state)});
@@ -150,6 +161,20 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const {brand}=req.params;
     const record=draftRecord(brand,req.body);
     res.json(await repository.save(brand,record.version,{...record,auditId:req.staff.auditId}));
+  });
+  editor.post('/apply',writeAccess,async(req,res)=>{
+    const {brand}=req.params;
+    const {version,records}=draftBatch(brand,req.body);
+    const draft=await repository.saveBatch(brand,version,records,req.staff.auditId,{publish:true});
+    if(!draft.changed) return res.json({draft});
+    try {
+      if(disk) return res.status(202).json({draft,publication:await disk.publish(brand,draft.version)});
+      return res.json({draft,review:await repository.submit(brand,draft.version)});
+    } catch(error) {
+      if(!(error instanceof ContentError)&&!(error.status>=400&&error.status<500))
+        console.error('[cms] Publication request failed:',error.code||error.name);
+      res.json({draft,publicationError:'Your changes were saved. Publishing could not start. Try Save changes again.'});
+    }
   });
   if(disk) {
     editor.post('/publish',writeAccess,async(req,res)=>{
@@ -229,8 +254,9 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   editor.post('/preview',async(req,res)=>{
     const {brand}=req.params;
     const unsaved=req.body?.change;
-    if(unsaved && req.staff.role==='viewer') throw clientError(403,'This account can preview saved drafts only.');
-    const change=unsaved?draftRecord(brand,unsaved):null;
+    const batch=req.body?.changes;
+    if((unsaved||batch) && req.staff.role==='viewer') throw clientError(403,'This account can preview saved drafts only.');
+    const change=batch?draftBatch(brand,req.body):unsaved?{version:unsaved.version,records:[draftRecord(brand,unsaved)]}:null;
     const sessionId=req.sessionID;
     const review=req.body?.review===true;
     const id=review?randomBytes(16).toString('hex'):sessionId;
@@ -245,7 +271,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     try {
       const state=await repository.readState(brand);
       if(change&&change.version!==state.version) throw clientError(409,'The draft changed. Reload the editor and review the latest values.');
-      const snapshot=snapshotFor({...state.published,[brand]:change?applyRecord(state.draft,change):state.draft});
+      const snapshot=snapshotFor({...state.published,[brand]:change?applyRecords(state.draft,change.records):state.draft});
       const visual=req.body?.visual===true;
       const context=prepareSnapshot(snapshot);
       const locales=(context.settings||regionalSettings)[brand];
@@ -253,7 +279,8 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       const page=typeof req.body?.page==='string'?req.body.page:'index.html';
       const file=Object.hasOwn(context.routes?.[brand]||routeCatalog[brand],page)?page:'index.html';
       context.visualEditing=visual?{brand,file,locale}:null;
-      if(visual) context.transform ||= (source,site,path,edition)=>site===brand&&path===file&&edition===locale?fieldsIn(source,{},true):source;
+      if(visual) context.transform ||= (source,site,path,edition)=>site===brand&&path===file&&edition===locale?
+        fieldsIn(source,{},true,fieldBase(site,path)):source;
       const identity=draftIdentity(snapshot)+(visual?':visual:'+brand+':'+file+':'+locale:'');
       const slug=routeSlug(brand,file,locale,context);
       const destination=base+prefix(brand,locale)+(slug?slug+'/':'');

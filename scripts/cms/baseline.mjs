@@ -67,6 +67,13 @@ const textTags = new Set('title h1 h2 h3 h4 h5 h6 p a button li label span stron
 const excluded = new Set(['nav','footer','header','svg','noscript','script','style','template','textarea','select']);
 const entities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',ndash:'–',mdash:'—',hellip:'…',copy:'©',reg:'®'};
 const fingerprint=value=>createHash('sha256').update(value.replace(/\s+/g,' ')).digest('hex').slice(0,12);
+const attribute=(tag,name)=>tag.match(new RegExp('\\s'+name+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i'))?.slice(1).find(value=>value!==undefined);
+const stripAttributes=(tag,names)=>tag.replace(new RegExp('\\s(?:'+names+')\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s>]+)','gi'),'');
+const appendAttributes=(tag,attributes)=>tag.replace(/(\s*\/?>)$/,' '+attributes+'$1');
+const normalizedSource=(src,base)=>{
+  if(!base) return src;
+  try {return new URL(src,base).href;} catch {return src;}
+};
 export function decode(text) {
   return text.replace(/&(#x[a-f\d]+|#\d+|\w+);/gi,(full,name) => {
     if (!name.startsWith('#')) return entities[name] ?? full;
@@ -85,12 +92,13 @@ export function pageList(brand) {
   return Object.entries(routeCatalog[brand]).filter(([,row]) => !row.contentAlias && !row.query).map(([file]) => file);
 }
 
-export function fieldsIn(html, changes, annotate=false) {
+export function fieldsIn(html, changes, annotate=false, base) {
   const stack = [];
   const fields = {};
   const tokens = html.match(htmlTokens) || [];
   let section = 'Page title';
   let position = 0;
+  let description=false,headEnd=-1;
   for (let index=0; index<tokens.length; index++) {
     const token = tokens[index];
     if (token.startsWith('<') && token.length > 1) {
@@ -98,6 +106,35 @@ export function fieldsIn(html, changes, annotate=false) {
       if (!match) continue;
       const [,close,rawTag] = match;
       const tag = rawTag.toLowerCase();
+      if(close&&tag==='head') headEnd=index;
+      if(!close&&tag==='meta'&&attribute(token,'name')?.toLowerCase()==='description') {
+        description=true;
+        const value=decode(attribute(token,'content')||'');
+        const id='meta-description-'+fingerprint(value);
+        fields[id]={section:'Search settings',label:'Search description',value};
+        if(Object.hasOwn(changes||{},id)) tokens[index]=appendAttributes(stripAttributes(token,'content'),'content="'+escapeHtml(changes[id])+'"');
+      }
+      if(!close&&tag==='img'&&stack.some(entry=>entry.tag==='main')&&!stack.some(entry=>entry.excluded)) {
+        const src=attribute(token,'src');
+        if(src&&!/^(?:data:|blob:)|\.svg(?:[?#]|$)/i.test(src)) {
+          const id='photo-'+index+'-'+fingerprint(normalizedSource(src,base));
+          const altId=id.replace(/^photo-/,'alt-');
+          const alt=decode(attribute(token,'alt')||'');
+          fields[id]={section,label:alt||'Page photo',value:'',kind:'photo',altId};
+          fields[altId]={section,label:'Photo alternative text',value:alt,kind:'alt'};
+          if(!annotate&&Object.hasOwn(changes||{},id)) {
+            const picture=stack.findLast(entry=>entry.tag==='picture');
+            if(picture) for(let i=picture.index+1;i<index;i++) {
+              if(/^<source\b/i.test(tokens[i])) tokens[i]=stripAttributes(tokens[i],'srcset|data-srcset');
+            }
+            tokens[index]=appendAttributes(stripAttributes(token,'src|srcset|data-src|data-srcset|data-lazy-src|data-deferred-src|sizes|data-sizes'),
+              'src="/shared/cms-media/'+escapeHtml(changes[id])+'"');
+          }
+          if(Object.hasOwn(changes||{},altId))
+            tokens[index]=appendAttributes(stripAttributes(tokens[index],'alt'),'alt="'+escapeHtml(changes[altId])+'"');
+          if(annotate) tokens[index]=appendAttributes(tokens[index],'data-cms-photo="'+id+'"');
+        }
+      }
       if (close) {
         const found = stack.findLastIndex(entry => entry.tag === tag);
         if (found >= 0) stack.length = found;
@@ -128,6 +165,11 @@ export function fieldsIn(html, changes, annotate=false) {
       }
     }
   }
+  if(!description&&headEnd>=0) {
+    const id='meta-description-new';
+    fields[id]={section:'Search settings',label:'Search description',value:''};
+    if(Object.hasOwn(changes||{},id)) tokens[headEnd]='<meta name="description" content="'+escapeHtml(changes[id])+'">'+tokens[headEnd];
+  }
   return changes ? tokens.join('') : fields;
 }
 
@@ -148,5 +190,6 @@ export function runtimeFields(brand,file,locale) {
 }
 
 export function pageFields(brand,file,locale) {
-  return {...fieldsIn(pageSource(brand,file,locale)),...runtimeFields(brand,file,locale)};
+  return {...fieldsIn(pageSource(brand,file,locale),undefined,false,fieldBase(brand,file)),...runtimeFields(brand,file,locale)};
 }
+export const fieldBase=(brand,file)=>'https://content.invalid/'+brand+'/'+file;

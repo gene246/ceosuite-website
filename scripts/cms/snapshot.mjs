@@ -23,7 +23,9 @@ export function keysOf(snapshot) {
   return [...new Set(brands.flatMap(brand => {
     const content = snapshot.brands[brand];
     const slots=Object.entries(content.media).filter(([slot])=>slot!==exteriorSlot||!content.offices['centennial-tower']?.archived).map(([,key])=>key);
-    return [...slots, ...Object.values(content.offices).filter(office => !office.archived).map(office => office.photo)];
+    const pagePhotos=Object.values(content.pages).flatMap(page=>Object.values(page).flatMap(fields=>
+      Object.entries(fields).filter(([id])=>id.startsWith('photo-')).map(([,key])=>key)));
+    return [...slots, ...pagePhotos, ...Object.values(content.offices).filter(office => !office.archived).map(office => office.photo)];
   }).filter(Boolean))];
 }
 

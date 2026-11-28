@@ -98,7 +98,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
     if (row.services) requireThat(row.services.split('\n').filter(line=>line.trim()).every(line=>{
       const parts=line.split('|').map(part=>part.trim());
       return parts.length===2 && parts.every(Boolean);
-    }),'Write each service as a name and its approved details separated by |.');
+    }),'Enter a name and approved details for each service.');
     requireThat(!own(baseline,id)||(!row.amenities&&!row.services),'Edit the existing showcase sections from Pages.');
     if (row.translations!==undefined) {
       requireThat(object(row.translations),'Enter office text for a supported language.');
@@ -109,7 +109,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
         if(copy.services) requireThat(copy.services.split('\n').filter(line=>line.trim()).every(line=>{
           const parts=line.split('|').map(part=>part.trim());
           return parts.length===2 && parts.every(Boolean);
-        }),'Write each '+locale+' service as a name and its approved details separated by |.');
+        }),'Enter a name and approved details for each service in '+locale+'.');
       }
     }
     if (row.archived!==undefined) requireThat(typeof row.archived==='boolean','Archive must be a checkbox.');
@@ -159,6 +159,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
       const catalog=pageFields(brand,file,locale);
       for (const [key,value] of Object.entries(fields)) {
         requireThat(own(catalog,key) && validText(value,9000),'A page field changed in the repository. Reopen the page and review the field before publishing.');
+        if(catalog[key].kind==='photo') requireThat(keyPattern.test(value)&&value.startsWith(brand+'/'),'Choose an uploaded photo for this site.');
       }
     }
   }
