@@ -222,3 +222,9 @@ body[data-view=login] { background: #f3f4f6; }
 .review-window #review-frame { display: block; width: 1366px; height: calc(100dvh - 10rem); min-height: 400px; margin: auto; border: 1px solid var(--border); background: white; }
 #review-message { padding: 0 1rem; color: var(--muted); font-size: .875rem; }
 .review-window nav { display: flex; gap: .5rem; }
+
+[aria-invalid=true] { outline: 2px solid #a8222c; outline-offset: 2px; }
+.field-error { display: block; color: #97222d; font-weight: 600; text-transform: none; }
+#delivery { flex: 1 1 100%; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+#delivery[hidden] { display: none; }
+#delivery progress { accent-color: var(--accent); max-width: 100%; }

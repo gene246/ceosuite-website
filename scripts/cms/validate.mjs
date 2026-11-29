@@ -17,9 +17,10 @@ const officeKeys = ['archived','redirect','name','market','city','address','lat'
 const marketKeys = ['archived','redirect','name','order','currency','languages','defaultLanguage'];
 const contactKeys = ['phone','email','address','whatsapp','facebook','linkedin','instagram'];
 
-function verifyContact(contact,fields=contactKeys) {
+function verifyContact(contact,fields,location) {
   plain(contact,fields);
   for (const [key,value] of Object.entries(contact)) {
+    const requireThat=(ok,message)=>{if(!ok) throw Object.assign(new ContentError(message),{location:{...location,field:key}});};
     requireThat(validText(value,600), 'Invalid '+key+'.');
     if (!value) continue;
     if (key==='email') requireThat(/^[\w.!#$%&'*+/=?^_{}|~-]+@[\w-]+(?:\.[\w-]+)+$/u.test(value),'Enter a valid email address.');
@@ -27,7 +28,7 @@ function verifyContact(contact,fields=contactKeys) {
     if (key==='whatsapp') requireThat(/^[1-9]\d{7,14}$/.test(value),'Enter a WhatsApp number with its country code and digits only.');
     if (['facebook','linkedin','instagram'].includes(key)) {
       let url;
-      try {url=new URL(value);} catch {fail('Enter an HTTPS link for '+key+'.');}
+      try {url=new URL(value);} catch {requireThat(false,'Enter an HTTPS link for '+key+'.');}
       requireThat(url.protocol==='https:' && !url.username && !url.password &&
         (url.hostname===key+'.com' || url.hostname.endsWith('.'+key+'.com')), 'Enter an HTTPS '+key+' link.');
     }
@@ -65,12 +66,15 @@ export function validateBrand(brand,data,{draft=false}={}) {
     requireThat(/^[a-z]{2}$/.test(id),'Use a two-letter market slug, such as sg.');
     requireThat(row.archived===undefined||typeof row.archived==='boolean','Archive must be a checkbox.');
     const market=markets[id];
-    requireThat(nonempty(market.name) && validText(market.name,100) && Number.isInteger(market.order) && market.order>=0 &&
-      market.order<=999 && /^[A-Z]{3}$/.test(market.currency),'Enter a market name, order and three-letter currency.');
-    requireThat(Array.isArray(market.languages) && market.languages.length && new Set(market.languages).size===market.languages.length &&
-      market.languages.length<=8 && market.languages.every(lang=>typeof lang==='string'&&languagePattern.test(lang)) &&
-      market.languages.includes(market.defaultLanguage),'Enter language codes and one default from that list.');
-    if (row.redirect) requireThat(row.archived && row.redirect!==id && own(markets,row.redirect) && !markets[row.redirect].archived,'Choose an active redirect market.');
+    const at=(ok,field,message)=>{if(!ok) throw Object.assign(new ContentError(message),{location:{brand,category:'markets',id,field}});};
+    at(nonempty(market.name)&&validText(market.name,100),'name','Enter a country name of up to 100 characters.');
+    at(Number.isInteger(market.order)&&market.order>=0&&market.order<=999,'order','Choose a display order between 0 and 999.');
+    at(/^[A-Z]{3}$/.test(market.currency),'currency','Enter a three-letter currency code.');
+    at(Array.isArray(market.languages) && market.languages.length && new Set(market.languages).size===market.languages.length &&
+      market.languages.length<=8 && market.languages.every(lang=>typeof lang==='string'&&languagePattern.test(lang)),
+      'include-en','Choose between one and eight languages.');
+    at(market.languages.includes(market.defaultLanguage),'defaultLanguage','Choose a default from the selected languages.');
+    if (row.redirect) at(row.archived && row.redirect!==id && own(markets,row.redirect) && !markets[row.redirect].archived,'redirect','Choose an active redirect market.');
   }
   requireThat(Object.values(markets).some(market=>!market.archived),'Keep at least one active CEO SUITE market.');
   const activeNames=Object.values(markets).filter(market=>!market.archived).map(market=>market.name.toLowerCase());
@@ -85,6 +89,9 @@ export function validateBrand(brand,data,{draft=false}={}) {
     Object.keys(routeCatalog[brand]).flatMap(file=>[routeCatalog[brand][file].slug,routeSlug(brand,file,locale)])));
   requireThat(Object.keys(data.offices).length<=300,'Too many office records.');
   for (const [id,row] of Object.entries(data.offices)) {
+    function at(condition,field,message,edition) {
+      if(!condition) throw Object.assign(new ContentError(message),{location:{brand,category:'offices',id,field,edition}});
+    }
     plain(row,officeKeys);
     requireThat(id.length<=90 && slugPattern.test(id),'Use a unique lowercase office URL slug.');
     if (!own(baseline,id)) requireThat(!routeIds.has(officeFile(brand,id)) && !reservedSlugs.has(officeFile(brand,id).slice(0,-5)) &&
@@ -93,23 +100,23 @@ export function validateBrand(brand,data,{draft=false}={}) {
     if (brand==='workwise') requireThat(office.market==='hk' && office.city==='Hong Kong','Work Wise offices must be in Hong Kong.');
     for (const [key,value] of Object.entries(row)) {
       if (['lat','lon','archived','translations'].includes(key)) continue;
-      requireThat(validText(value,key==='description'||key==='info'?16000:700), 'Invalid office '+key+'.');
+      at(validText(value,key==='description'||key==='info'?16000:700),key, 'Invalid office '+key+'.');
     }
-    if (row.services) requireThat(row.services.split('\n').filter(line=>line.trim()).every(line=>{
+    if (row.services) at(row.services.split('\n').filter(line=>line.trim()).every(line=>{
       const parts=line.split('|').map(part=>part.trim());
       return parts.length===2 && parts.every(Boolean);
-    }),'Enter a name and approved details for each service.');
+    }),'services','Enter a name and approved details for each service.');
     requireThat(!own(baseline,id)||(!row.amenities&&!row.services),'Edit the existing showcase sections from Pages.');
     if (row.translations!==undefined) {
       requireThat(object(row.translations),'Enter office text for a supported language.');
       for (const [locale,copy] of Object.entries(row.translations)) {
         requireThat(officeLocales.includes(locale),'Unknown office language.');
         plain(copy,['name','city','address','headline','description','info','hours','amenities','services']);
-        for(const [key,value] of Object.entries(copy)) requireThat(validText(value,['description','info','amenities','services'].includes(key)?16000:700),'Invalid office '+locale+' '+key+'.');
-        if(copy.services) requireThat(copy.services.split('\n').filter(line=>line.trim()).every(line=>{
+        for(const [key,value] of Object.entries(copy)) at(validText(value,['description','info','amenities','services'].includes(key)?16000:700),'language-'+key,'Check '+key+' in '+locale+' for '+id+'.',locale);
+        if(copy.services) at(copy.services.split('\n').filter(line=>line.trim()).every(line=>{
           const parts=line.split('|').map(part=>part.trim());
           return parts.length===2 && parts.every(Boolean);
-        }),'Enter a name and approved details for each service in '+locale+'.');
+        }),'language-services','Enter a name and approved details for each service in '+locale+'.',locale);
       }
     }
     if (row.archived!==undefined) requireThat(typeof row.archived==='boolean','Archive must be a checkbox.');
@@ -119,25 +126,28 @@ export function validateBrand(brand,data,{draft=false}={}) {
       requireThat(row.archived && row.redirect!==id && (own(baseline,row.redirect)||own(data.offices,row.redirect)) && !next?.archived &&
         !markets[next?.market||baseline[row.redirect]?.office.market]?.archived, 'The redirect must point to an active office in the same brand.');
     }
-    verifyContact(Object.fromEntries(['phone','email'].filter(key=>own(row,key)).map(key=>[key,row[key]])),['phone','email']);
+    verifyContact(Object.fromEntries(['phone','email'].filter(key=>own(row,key)).map(key=>[key,row[key]])),['phone','email'],{brand,category:'offices',id});
     for (const [key,max] of [['lat',90],['lon',180]]) {
-      if (own(row,key)) requireThat(Number.isFinite(row[key]) && Math.abs(row[key])<=max,'Enter valid map coordinates.');
+      if (own(row,key)) at(Number.isFinite(row[key]) && Math.abs(row[key])<=max,key,'Enter valid map coordinates for '+id+'.');
     }
     requireThat(own(markets,office.market),'Choose a market for the office.');
     if (!office.archived && !draft) {
-      for (const key of ['name','city','address']) requireThat(nonempty(office[key]),'Enter '+key+' for '+id+'.');
+      for (const key of ['name','city','address']) at(nonempty(office[key]),key,'Enter '+key+' for '+id+'.');
       if (!own(baseline,id) || nonempty(baseline[id].office.description) || own(row,'description'))
-        requireThat(nonempty(office.description),'Enter description for '+id+'.');
+        at(nonempty(office.description),'description','Enter description for '+id+'.');
       if (!own(baseline,id)) {
-        requireThat((brand==='workwise'||nonempty(office.headline)) && office.photo && Number.isFinite(office.lat) && Number.isFinite(office.lon),
-          'Add the showcase fields, photo and verified map pin for '+id+'.');
+        at(brand==='workwise'||nonempty(office.headline),'headline','Enter the showcase headline for '+id+'.');
+        at(office.photo,'upload','Choose an office photo for '+id+'.');
+        for(const key of ['lat','lon']) at(Number.isFinite(office[key]),key,'Find the map pin or enter coordinates for '+id+'.');
         const required=brand==='ceosuite'?['name','city','address','headline','description']:['name','city','address','description'];
         for(const key of ['info','hours','amenities','services']) if(nonempty(office[key])) required.push(key);
-        for(const locale of activeOfficeLocales) requireThat(required.every(key=>nonempty(office.translations?.[locale]?.[key])),
-          'Enter the '+locale+' showcase content for '+id+' before publishing.');
+        for(const locale of activeOfficeLocales) for(const key of required) {
+          at(nonempty(office.translations?.[locale]?.[key]),'language-'+key,
+            'Fill '+key+' for '+id+' in '+locale+', or choose Auto translate all editions.',locale);
+        }
       }
       if (!own(baseline,id) || ['lat','lon','address','city','market'].some(key=>own(row,key))) {
-        requireThat(Number.isFinite(office.lat) && Number.isFinite(office.lon),'Verify the map pin for '+id+'.');
+        at(Number.isFinite(office.lat) && Number.isFinite(office.lon),Number.isFinite(office.lat)?'lon':'lat','Verify the map pin for '+id+'.');
       }
     }
   }
@@ -151,7 +161,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
   }
   for (const [id,row] of Object.entries(data.contact)) {
     requireThat(id==='main'||(brand==='ceosuite'&&own(markets,id)),'Invalid contact scope.');
-    verifyContact(row);
+    verifyContact(row,contactKeys,{brand,category:'contact',id});
   }
   const pages=new Set(pageList(brand));
   for (const [file,locales] of Object.entries(data.pages)) {
@@ -160,6 +170,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
       requireThat(validLocale(locale) && object(fields),'Unknown page language.');
       const catalog=pageFields(brand,file,locale);
       for (const [key,value] of Object.entries(fields)) {
+        const requireThat=(ok,message)=>{if(!ok) throw Object.assign(new ContentError(message),{location:{brand,category:'pages',id:file,field:key,edition:locale}});};
         requireThat(own(catalog,key) && validText(value,9000),'A page field changed in the repository. Reopen the page and review the field before publishing.');
         if(catalog[key].kind==='photo') requireThat(keyPattern.test(value)&&value.startsWith(brand+'/'),'Choose an uploaded photo for this site.');
       }

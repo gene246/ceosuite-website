@@ -154,7 +154,7 @@ export function createRepository({base,owner,repo,request},staged) {
     if(await getRef(reviewRef(brand),true)!==state.head) throw stale();
     const result=await request(refEndpoint(base),{method:'PATCH',body:{sha,force:false},allow:[409,422]});
     if(result.status>=400) throw stale();
-    return {...draftResult(state),version:sha+':'+state.head,changed:false};
+    return {...draftResult(state),version:sha+':'+state.head,changed:false,checksUrl:repoUrl+'/commit/'+sha+'/checks'};
   }
 
   async function writeDraft(brand,state,next,hiddenVersions,message,auditId,source) {
@@ -290,7 +290,7 @@ export function createRepository({base,owner,repo,request},staged) {
   async function status(brand,state) {
     const pull=state.head&&conditionsChanged(state)?await openReview(brand):null;
     return {review:pull?reviewInfo(pull):null,changed:conditionsChanged(state),
-      historyUrl:historyUrl(brand,state.baseCommit)};
+      historyUrl:historyUrl(brand,state.baseCommit),checksUrl:repoUrl+'/commit/'+state.baseCommit+'/checks'};
   }
 
   async function readMedia(brand,key,{allowStaged=false}={}) {

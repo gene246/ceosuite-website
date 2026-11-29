@@ -93,11 +93,34 @@ async function api(url, {method='GET',json,bytes,quiet=false}={}) {
   try {
     const response=await fetch(url,{method,headers,body:bytes||(json===undefined?undefined:JSON.stringify(json)),cache:'no-store'});
     const body=response.status===204?{}:await response.json().catch(()=>({}));
-    if(!response.ok) throw Error(body.error||'Request failed. Try again.');
+    if(!response.ok) throw Object.assign(new Error(body.error||'Request failed. Try again.'),{location:body.location});
     return body;
   } finally {
     if(!quiet) trackActivity(id);
   }
+}
+function fieldProblem(input,message) {
+  return Object.assign(new Error(message),{input});
+}
+function highlight(input,message) {
+  if(!input) return;
+  if(input.type==='hidden') input=input.closest('fieldset')?.querySelector('input:not([type=hidden]),button');
+  if(!input) return;
+  for(let node=input.parentElement;node;node=node.parentElement) if(node.tagName==='DETAILS') node.open=true;
+  input.setAttribute('aria-invalid','true');
+  let note=document.getElementById(input.dataset.errorNote);
+  if(!note) {
+    note=make('span');note.className='field-error';note.id='field-error-'+(++hintId);
+    input.after(note);input.dataset.errorNote=note.id;
+    const previous=input.getAttribute('aria-describedby')||'';
+    input.setAttribute('aria-describedby',(previous+' '+note.id).trim());
+    input.addEventListener('input',()=>{
+      input.removeAttribute('aria-invalid');input.setAttribute('aria-describedby',previous);note.remove();
+      delete input.dataset.errorNote;
+    },{once:true});
+  }
+  note.textContent=message;
+  return input;
 }
 function task(fn) {
   return async event=>{
@@ -110,14 +133,26 @@ function task(fn) {
     editor.inert=true;
     editor.setAttribute('aria-busy','true');
     syncActions();
-    try {await fn(event);} catch(error) {show(error.message,true);}
+    let target;
+    try {await fn(event);} catch(error) {
+      if(['offices','markets','pages','contact','media'].includes(error.location?.category)&&error.location.brand===brandSelect.value) {
+        category=error.location.category;selected=error.location.id;locale=error.location.edition||'';
+        await render();
+        error.input=activeForm?.elements.namedItem(error.location.field);
+        if(category==='pages') activeForm?.showField?.(error.location.field);
+      }
+      target=highlight(error.input,error.message);
+      show(error.message,true);
+    }
     finally {
       busy=false;
       editor.inert=false;
       editor.removeAttribute('aria-busy');
       if(button?.tagName==='BUTTON') button.disabled=false;
       syncActions();
-      if(button===get('login-submit')&&!login.hidden) (login.elements.password.disabled?login.elements.email:login.elements.password).focus();
+      target??=activeForm?.querySelector('[aria-invalid=true]:invalid');
+      if(target) {target.focus({preventScroll:true});target.scrollIntoView({block:'center'});}
+      else if(button===get('login-submit')&&!login.hidden) (login.elements.password.disabled?login.elements.email:login.elements.password).focus();
       else if(button?.isConnected&&button.tagName==='BUTTON'&&!button.disabled&&!button.hidden) button.focus();
     }
   };
@@ -170,6 +205,7 @@ function beginForm() {
   activeForm=form;
   form.oninput=event=>{if(editable&&event.target.type!=='file') markDirty(true);};
   form.addEventListener('invalid',event=>{
+    highlight(event.target,event.target.validationMessage);
     const section=event.target.closest('details');
     if(section) section.open=true;
   },true);
@@ -235,7 +271,10 @@ async function keepEdits() {
   }
   editor.inert=false;
   activeForm?.reportValidity();
-  show('Complete the highlighted fields before continuing.',true);
+  const first=activeForm?.querySelector(':invalid');
+  const label=first?.labels?.[0]?.querySelector('.field-label')?.textContent||'the highlighted field';
+  show('Check '+label+' before continuing.',true);
+  first?.scrollIntoView({block:'center'});
   return false;
 }
 async function mayDiscard() {
@@ -363,7 +402,7 @@ function photoPanel(parent,original,existing,afterUpload) {
       img.alt='Draft photo';
       img.src=uploadUrl(key);
       await afterUpload(key);
-    } finally {
+    } catch(error) {throw Object.assign(error,{input});} finally {
       input.value='';
     }
   }));
@@ -423,6 +462,7 @@ async function pages() {
     visual.hidden=fields;
     visualButton.setAttribute('aria-pressed',String(!fields));fieldsButton.setAttribute('aria-pressed',String(fields));
   };
+  form.showField=id=>{if(form.elements.namedItem(id)?.type==='hidden') {switchView(false);selectField(id);} else switchView(true);};
   const visualButton=action(views,'Edit page visually',()=>switchView(false));
   const fieldsButton=action(views,'Search settings and text list',()=>switchView(true));
   const groups=new Map();
@@ -613,6 +653,8 @@ async function offices() {
       {choices,type:['lat','lon'].includes(key)?'number':key==='archived'?'checkbox':['description','info'].includes(key)?'textarea':'text',
         required:['name','city','address'].includes(key),readOnly:key==='city'&&brandSelect.value==='workwise'});
   }
+  form.elements.lat.min=-90;form.elements.lat.max=90;
+  form.elements.lon.min=-180;form.elements.lon.max=180;
   if(isNew) {
     let automatic=true;
     const {name,slug}=form.elements;
@@ -628,9 +670,29 @@ async function offices() {
     listField(grids.basics,'amenities','Amenities',current.amenities);
     listField(grids.basics,'services','Available services',current.services,{paired:serviceDetail});
   }
+  if(editable) {
+    const matches=make('div',null,grids.location);
+    const {address,market,lat,lon}=form.elements;
+    action(grids.location,'Find coordinates from address',async()=>{
+      matches.replaceChildren();
+      if(address.value.trim().length<3) throw fieldProblem(address,'Enter the street address before searching for the map pin.');
+      const result=await api(endpoint('/map-matches'),{method:'POST',json:{address:address.value,market:market.value}});
+      if(!result.matches.length) throw fieldProblem(address,'No map match in this country. Try a building name or street address, or enter coordinates manually.');
+      make('p','Choose the matching address to fill latitude and longitude.',matches);
+      for(const place of result.matches) action(matches,place.label,()=>{
+        lat.value=place.lat;lon.value=place.lon;
+        for(const input of [lat,lon]) input.dispatchEvent(new Event('input',{bubbles:true}));
+        matches.replaceChildren();
+        show('Map pin filled for '+place.label+'. Check it using Open pin in Maps.');
+      });
+    });
+    for(const input of [address,market]) input.addEventListener('input',()=>matches.replaceChildren());
+    const credit=make('p','Address search uses ',grids.location);credit.className='hint';
+    const attribution=make('a','© OpenStreetMap contributors',credit);attribution.href='https://www.openstreetmap.org/copyright';attribution.target='_blank';attribution.rel='noopener';
+  }
   action(grids.location,'Open pin in Maps',async()=>{
     const lat=form.elements.lat.value,lon=form.elements.lon.value;
-    if(!lat||!lon||!form.elements.lat.checkValidity()||!form.elements.lon.checkValidity()) throw Error('Enter valid latitude and longitude.');
+    if(!lat||!lon||!form.elements.lat.checkValidity()||!form.elements.lon.checkValidity()) throw fieldProblem(!lat?form.elements.lat:form.elements.lon,'Enter coordinates or use Find coordinates from address.');
     window.open(mapUrl(lat,lon),'_blank','noopener');
   });
   redirectWhenArchived(form);
@@ -655,23 +717,31 @@ async function offices() {
   if(customShowcase&&editable) {
     translated.open=true;
     const source=()=>Object.fromEntries(localizedKeys.map(key=>[key,form.elements[key]?.value.trim()||'']));
+    make('p',state.cloudTranslation?'Azure translates missing office text.':'Available browser language packs translate locally. MyMemory translates the remaining office text.',translated).className='hint';
     action(tools,'Auto translate all editions',async()=>{
       const main=source();
-      if(!main.name&&!main.description) throw Error('Enter the English office name or description under Basics first.');
-      show('Translating office details. The first translation may take longer while language packs download.');
+      if(!main.name&&!main.description) throw fieldProblem(form.elements.name,'Enter the English office name or description under Basics first.');
+      show('Translating missing office details for each edition…');
       const {filled,failed}=await fillOfficeEditions({editions:languages,translations,source:main,
         keepPrices:brandSelect.value==='ceosuite',translate:async(language,texts)=>{
-          if(state.cloudTranslation) return (await api(endpoint('/translate'),{method:'POST',json:{language,texts},quiet:true})).texts;
-          const model=await window.Translator.create({sourceLanguage:'en',targetLanguage:language==='zh-Hans'?'zh':language});
-          try {
-            const results=[];
-            for(const text of texts) results.push(await model.translate(text));
-            return results;
-          } finally {model.destroy();}
+          if(!state.cloudTranslation&&window.Translator) {
+            let model;
+            try {
+              const pair={sourceLanguage:'en',targetLanguage:language==='zh-Hans'?'zh':language};
+              if(!window.Translator.availability||await window.Translator.availability(pair)==='available') {
+                model=await window.Translator.create(pair);
+                const results=[];
+                for(const text of texts) results.push(await model.translate(text));
+                return results;
+              }
+            } catch { /* Use the server when a local pack cannot translate this language. */ }
+            finally {model?.destroy();}
+          }
+          return (await api(endpoint('/translate'),{method:'POST',json:{language,texts},quiet:true})).texts;
         }});
       if(filled) markDirty(true);
       renderLanguageContent();
-      show(failed.length?'Translation unavailable for '+failed.join(', ')+'. Retry, or use English for the remaining fields.':
+      show(failed.length?'Translation unavailable for '+failed.join(', ')+'. Press Auto translate again to retry the missing fields.':
         'Review the edition text below, then save when ready.',Boolean(failed.length));
     });
     action(tools,'Use English for remaining fields',()=>{
@@ -753,7 +823,7 @@ async function offices() {
   });
   submit(form,()=>{
     const id=isNew?form.elements.slug.value.trim():selected;
-    if(isNew&&Object.hasOwn(all,id)) throw Error('This office URL is already in use.');
+    if(isNew&&Object.hasOwn(all,id)) throw fieldProblem(form.elements.slug,'This office URL is already in use.');
     const values={};
     for(const [key] of officeFields) {
       const input=form.elements[key];
@@ -828,12 +898,12 @@ async function markets() {
   }
   submit(form,()=>{
     const id=selected==='new'?form.elements.slug.value.trim().toLowerCase():selected;
-    if(selected==='new'&&Object.hasOwn(all,id)) throw Error('This country is already listed.');
+    if(selected==='new'&&Object.hasOwn(all,id)) throw fieldProblem(form.elements.slug,'This country is already listed.');
     const values=Object.fromEntries(['name','currency','defaultLanguage','redirect'].map(key=>[key,form.elements[key].value.trim()]));
     if(!form.elements.archived.checked) delete values.redirect;
     values.currency=values.currency.toUpperCase();
     values.defaultLanguage=values.defaultLanguage.toLowerCase();
-    if(!listed.includes(values.defaultLanguage)) throw Error('Choose at least one language for this country.');
+    if(!listed.includes(values.defaultLanguage)) throw fieldProblem(form.elements['include-en'],'Choose at least one language for this country.');
     Object.assign(values,{order:Number(form.elements.order.value),archived:form.elements.archived.checked,
       languages:listed});
     if(!values.redirect) delete values.redirect;
@@ -993,6 +1063,7 @@ function status(info) {
 async function loadBrand() {
   if(!queue()) queues.set(brandSelect.value,new Map());
   document.documentElement.dataset.brand=brandSelect.value;
+  stopDelivery();
   state=null;
   panel.replaceChildren();
   get('categories').replaceChildren();
@@ -1015,9 +1086,57 @@ async function loadBrand() {
     button.dataset.category=key;
   }
   status(state.status);
+  if(state.mode==='github'&&state.liveRevision) {
+    const stored=readDelivery(brandSelect.value);
+    if(stored?.revision===state.liveRevision||Object.values(state.published).some(rows=>Object.keys(rows).length))
+      watchDelivery(brandSelect.value,stored?.revision===state.liveRevision?stored:{revision:state.liveRevision,started:Date.now()});
+  }
   if(state.mode==='disk'&&state.status.publication?.state==='building') watchPublication(brandSelect.value,state.status.publication);
   if(state.mode==='disk'&&state.status.publication?.state==='failed') show(state.status.publication.message,true);
   await render();
+}
+
+let deliveryRun=0;
+let deliveryTimer;
+function stopDelivery() {
+  deliveryRun++;
+  clearTimeout(deliveryTimer);
+  get('delivery').hidden=true;
+}
+function deliveryStep(step,text) {
+  const box=get('delivery');
+  box.hidden=false;
+  box.querySelector('progress').value=step;
+  box.querySelector('span').textContent=text;
+  const link=box.querySelector('a');
+  link.hidden=step!==2||!state?.status?.checksUrl;
+  if(!link.hidden) link.href=state.status.checksUrl;
+}
+function readDelivery(brand) {
+  try {return JSON.parse(localStorage.getItem('cms-delivery-'+brand));} catch {return null;}
+}
+function watchDelivery(brand,entry) {
+  stopDelivery();
+  const run=deliveryRun;
+  try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
+  deliveryStep(2,'Changes saved. Waiting for website checks and deployment.');
+  const poll=async()=>{
+    if(run!==deliveryRun)return;
+    try {
+      const response=await fetch('/cms-revision.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+      const marker=response.ok?await response.json():null;
+      if(run!==deliveryRun)return;
+      if(marker?.brands?.[brand]===entry.revision) {
+        deliveryStep(3,'Live on the website');
+        return;
+      }
+    } catch { /* A restarting frontend can briefly be unreachable. */ }
+    if(run!==deliveryRun)return;
+    const delayed=Date.now()-entry.started>15*60000;
+    if(delayed) deliveryStep(2,'Saved. The website has not confirmed this update yet. Check the deployment status.');
+    deliveryTimer=setTimeout(poll,delayed?30000:8000);
+  };
+  poll();
 }
 
 const watched=new Set();
@@ -1059,20 +1178,27 @@ async function saveChanges() {
   const rows=pendingDiff();
   if(rows.some(row=>row.after===true&&/Archive/.test(row.label))&&
     !await confirmDiff('Save these changes?',rows,'Archived locations will be removed from public listings.','Save changes','On the website','After saving')) return;
-  const result=await api(endpoint('/apply'),{method:'POST',json:{version:queue().size?queueVersions.get(brandSelect.value):state.draft.version,changes:[...queue().values()]}});
+  if(state.mode==='github') {stopDelivery();deliveryStep(1,'Saving your edits…');}
+  let result;
+  try {result=await api(endpoint('/apply'),{method:'POST',json:{version:queue().size?queueVersions.get(brandSelect.value):state.draft.version,changes:[...queue().values()]}});}
+  catch(error) {stopDelivery();throw error;}
   queue().clear();
   queueVersions.delete(brandSelect.value);
+  if(result.checksUrl) state.status.checksUrl=result.checksUrl;
+  if(result.published&&result.liveRevision) watchDelivery(brandSelect.value,{revision:result.liveRevision,started:Date.now()});
+  else if(state.mode==='github') stopDelivery();
   if(result.published) {
     state.published=structuredClone(result.draft.content);
     state.publishedHiddenVersions=[...result.draft.hiddenVersions];
   }
   applyDraft(result.draft);
+  if(result.published&&result.liveRevision) state.liveRevision=result.liveRevision;
   status({...state.status,review:result.review,publication:result.publication});
   if(result.publication) watchPublication(brandSelect.value,result.publication);
   await render();
   if(result.publicationError) show(result.publicationError,true);
   else show(result.publication?'Changes saved. The website is being updated.':
-    result.published?'Changes published. The website will update after deployment.':'Everything is up to date.');
+    result.published?'Changes saved. The progress bar confirms when they are live.':'Everything is up to date.');
 }
 async function signInView() {
   const session=await api('/api/session');

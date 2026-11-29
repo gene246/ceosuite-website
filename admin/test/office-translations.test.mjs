@@ -20,3 +20,23 @@ test('office editions preserve hand edits, prices and list rows while sharing la
   assert.equal(translations['zh-sg'].address,'zh-Hans Street\n12345');
   assert.equal(translations['ms-my'],undefined);
 });
+import {translateOfficeTexts} from '../office-translation.mjs';
+
+test('remote translation maps the language codes and keeps requests within the provider segment limit',async()=>{
+  const languages=['fil','id','ja','ko','ms','th','vi','zh-Hans','zh-Hant'];
+  const targets=['tl','id','ja','ko','ms','th','vi','zh-CN','zh-TW'];
+  for(const [index,language] of languages.entries()) {
+    const chunks=[];
+    const result=await translateOfficeTexts(language,['Office '.repeat(120).trim()],async url=>{
+      assert.equal(url.searchParams.get('langpair'),'en|'+targets[index]);
+      const chunk=url.searchParams.get('q');
+      assert(Buffer.byteLength(chunk)<=500);
+      chunks.push(chunk);
+      return Response.json({responseStatus:200,responseData:{translatedText:'translation'}});
+    });
+    assert.equal(chunks.join(' '),'Office '.repeat(120).trim());
+    assert.equal(result.length,1);
+    assert(result[0].startsWith('translation'));
+  }
+  await assert.rejects(translateOfficeTexts('vi',['Office'],async()=>Response.json({quotaFinished:true,responseStatus:429})));
+});

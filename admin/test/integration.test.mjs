@@ -289,7 +289,10 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   await once(server,'listening');
   const origin='http://127.0.0.1:'+server.address().port;
   const app=createApp({accounts,github,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex'),CMS_TRANSLATOR_KEY:'fixture-only'},
-    translatorFetch:async(url,options)=>{
+    mapFetch:async url=>{
+      assert.equal(url.searchParams.get('countrycodes'),'sg');
+      return Response.json([{display_name:'Test Street',lat:'1.3',lon:'103.9'}]);
+    },translatorFetch:async(url,options)=>{
       assert.equal(url.hostname,'api.cognitive.microsofttranslator.com');
       assert.equal(url.searchParams.get('to'),'zh-Hant');
       assert.deepEqual(JSON.parse(options.body),[{Text:'Meeting room'}]);
@@ -335,6 +338,9 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   await staff.expect(ceo+'/translate',403,{...translation,forged:true});
   await staff.expect(ceo+'/translate',422,{method:'POST',body:{language:'zh',texts:[]}});
   assert.deepEqual(await staff.expect(ceo+'/translate',200,translation),{texts:['會議室']});
+  const search={method:'POST',body:{market:'sg',address:'Test Street'}};
+  await viewer.expect(ceo+'/map-matches',403,search);
+  assert.deepEqual(await staff.expect(ceo+'/map-matches',200,search),{matches:[{label:'Test Street',lat:1.3,lon:103.9}]});
   const beforeViewerWrites=git.writes.length;
   assert.equal((await save(viewer,ceo,version,'contact','main',null)).status,403);
   await submit(viewer,ceo,version,403);

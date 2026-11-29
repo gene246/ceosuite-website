@@ -1,3 +1,4 @@
+import {translateOfficeTexts} from './office-translation.mjs';
 import express from 'express';
 import session from 'express-session';
 import helmet from 'helmet';
@@ -69,7 +70,7 @@ function trustedProxy(env) {
   return addresses;
 }
 
-export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch}) {
+export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch,mapFetch=fetch}) {
   const production=env.NODE_ENV==='production'||Boolean(env.RENDER);
   if(production&&!env.CMS_ORIGIN) throw new Error('Set CMS_ORIGIN to the public HTTPS address of the editor.');
   const origin=localEndpoint(env.CMS_ORIGIN||'http://localhost:3080','CMS_ORIGIN',production).origin;
@@ -144,6 +145,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const locales=Object.keys(regionalSettings[brand].locales);
     const markets=brand==='ceosuite'?regionBaseline():{};
     res.json({mode:disk?'disk':'github',cloudTranslation:Boolean(env.CMS_TRANSLATOR_KEY),draft:{content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions},published:state.published[brand],
+      liveRevision:disk?undefined:draftIdentity(state.published[brand]),
       publishedHiddenVersions:state.publishedFile.hiddenVersions,pages:pageList(brand),locales,
       defaultLocale:regionalSettings[brand].defaultLocale,
       localeRegions:Object.fromEntries(Object.entries(regionalSettings[brand].locales).map(([code,value])=>[code,value.region])),
@@ -154,10 +156,13 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   editor.post('/translate',writeAccess,rateLimit({windowMs:60000,limit:60,
     keyGenerator:req=>req.staff.auditId,standardHeaders:'draft-8',legacyHeaders:false}),async(req,res)=>{
     const {language,texts}=req.body||{};
-    if(!env.CMS_TRANSLATOR_KEY) throw clientError(503,'Cloud translation is unavailable.');
     if(typeof language!=='string'||!/^(?:[a-z]{2,3}|zh-Hans|zh-Hant)$/.test(language)||
       !Array.isArray(texts)||!texts.length||texts.length>1000||texts.some(t=>typeof t!=='string'||!t.trim())||
       texts.reduce((sum,t)=>sum+t.length,0)>50000) throw clientError(422,'Choose a language and a shorter set of office details.');
+    if(!env.CMS_TRANSLATOR_KEY) {
+      try {return res.json({texts:await translateOfficeTexts(language,texts,translatorFetch)});}
+      catch {throw clientError(503,'The translation service is busy. Retry the missing editions.');}
+    }
     const url=new URL('https://api.cognitive.microsofttranslator.com/translate');
     url.search=new URLSearchParams({'api-version':'3.0',from:'en',to:language});
     const headers={'Content-Type':'application/json','Ocp-Apim-Subscription-Key':env.CMS_TRANSLATOR_KEY};
@@ -169,6 +174,34 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const result=Array.isArray(rows)?rows.map(row=>row?.translations?.[0]?.text):[];
     if(result.length!==texts.length||result.some(t=>typeof t!=='string'||!t.trim())) throw clientError(502,'Translation was incomplete. Try again.');
     res.json({texts:result});
+  });
+  const mapCache=new Map();
+  let nextMapLookup=0;
+  editor.post('/map-matches',writeAccess,rateLimit({windowMs:60000,limit:15,keyGenerator:req=>req.staff.auditId,
+    standardHeaders:'draft-8',legacyHeaders:false}),async(req,res)=>{
+    const {address,market}=req.body||{};
+    if(typeof address!=='string'||address.trim().length<3||address.length>700||typeof market!=='string'||!/^[a-z]{2}$/.test(market))
+      throw clientError(422,'Enter the office address and select its country first.');
+    const key=market+' '+address.trim().toLowerCase();
+    if(mapCache.has(key)) return res.json({matches:mapCache.get(key)});
+    if(Date.now()<nextMapLookup) throw clientError(429,'Another address lookup is running. Try again in a moment.');
+    nextMapLookup=Date.now()+1100;
+    const url=new URL('https://nominatim.openstreetmap.org/search');
+    url.search=new URLSearchParams({q:address.trim(),limit:'6',format:'jsonv2',countrycodes:market});
+    if(market==='hk') {
+      // OpenStreetMap classifies Hong Kong as CN-HK within China.
+      for(const [param,value] of Object.entries({countrycodes:'cn,hk',viewbox:'113.83,22.57,114.46,22.14',bounded:'1',addressdetails:'1'})) url.searchParams.set(param,value);
+    }
+    try {
+      const response=await mapFetch(url,{headers:{'User-Agent':'CEO-SUITE-Staff-Office-Editor/1.0'},signal:AbortSignal.timeout(10000),redirect:'error'});
+      if(!response.ok) throw Error();
+      const rows=await response.json();
+      const matches=rows.filter(row=>market!=='hk'||row.address?.country_code==='hk'||Object.values(row.address||{}).includes('CN-HK')).map(row=>({label:row.display_name,lat:Number(row.lat),lon:Number(row.lon)}))
+        .filter(place=>place.label&&Number.isFinite(place.lat)&&Number.isFinite(place.lon)&&Math.abs(place.lat)<=90&&Math.abs(place.lon)<=180);
+      if(mapCache.size>=300) mapCache.delete(mapCache.keys().next().value);
+      mapCache.set(key,matches);
+      res.json({matches});
+    } catch {throw clientError(503,'Map search is unavailable. Try again or enter coordinates manually.');}
   });
   editor.get('/fields',(req,res)=>{
     const {brand}=req.params;
@@ -188,7 +221,8 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(!draft.changed) return res.json({draft});
     try {
       if(disk) return res.status(202).json({draft,publication:await disk.publish(brand,draft.version)});
-      return res.json({draft:await repository.publish(brand,draft.version,req.staff.auditId),published:true});
+      const published=await repository.publish(brand,draft.version,req.staff.auditId);
+      return res.json({draft:published,published:true,checksUrl:published.checksUrl,liveRevision:draftIdentity(published.content)});
     } catch(error) {
       if(!(error instanceof ContentError)&&!(error.status>=400&&error.status<500))
         console.error('[cms] Publication request failed:',error.code||error.name);
@@ -353,7 +387,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const status=error instanceof ContentError?422:(error.status||500);
     if(status===500) console.error('[cms] Request failed:',error.code||error.name);
     const message=status===413?'Upload or draft is too large.':status>=500&&status!==503?'Request failed. Check the service logs.':error.message;
-    res.status(status).json({error:message});
+    res.status(status).json({error:message,...(error instanceof ContentError&&error.location?{location:error.location}:{})});
   });
   app.locals.close=async()=>{
     clearInterval(cleanup);

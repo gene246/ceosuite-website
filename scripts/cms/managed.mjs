@@ -353,7 +353,7 @@ export async function writeManaged(destination, snapshot, context, readMedia,{on
     }
   }
   if (!mediaCopied) await copyPublishedMedia(destination,snapshot,readMedia);
-  await write(marker,JSON.stringify({schema:1,revision:snapshot.revision,release:snapshot.release}));
+  await write(marker,JSON.stringify({schema:1,revision:snapshot.revision,release:snapshot.release,brands:Object.fromEntries(brands.map(brand=>[brand,draftIdentity(snapshot.brands[brand])]))}));
 }
 
 export function draftIdentity(data) {

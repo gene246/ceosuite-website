@@ -127,8 +127,11 @@ with sync_playwright() as pw:
     editor.get_by_role("button", name="View changes").click()
     expect(dialog).to_contain_text(new_copy)
     dialog.get_by_role("button", name="Close").click()
+    editor.route("**/cms-revision.json", lambda route: route.fulfill(json={"brands":{"ceosuite":
+        editor.request.get(origin + "/api/brands/ceosuite/editor").json()["liveRevision"]}}))
     editor.get_by_role("button", name="Save changes").click()
-    expect(editor.get_by_text("Changes published. The website will update after deployment.")).to_be_visible()
+    expect(editor.locator("#delivery")).to_contain_text("Live on the website")
+    expect(editor.get_by_text("Changes saved. The progress bar confirms when they are live.")).to_be_visible()
     assert len(writes) == 1
     expect(heading).to_have_value(new_copy)
     editor.get_by_role("button", name="Version history").click()
@@ -188,7 +191,7 @@ with sync_playwright() as pw:
     batches = []
     def intercept_save(route):
         batches.append(route.request.post_data_json["changes"])
-        route.fulfill(status=422, json={"error": "Regression test intercepted the write."})
+        route.fulfill(status=422, json={"error": "Regression test intercepted the write.", "location": {"brand":"ceosuite","category":"offices","id":"fixture-office","edition":"zh-sg","field":"language-description"}})
     controls.route("**/api/brands/ceosuite/apply", intercept_save)
     controls.get_by_role("button", name="Countries", exact=True).click()
     controls.locator("select[name=record]").select_option("nz")
@@ -200,6 +203,8 @@ with sync_playwright() as pw:
     controls.get_by_label("Language visitors see first").select_option("fr")
     controls.get_by_role("button", name="Save changes", exact=True).click()
     expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
+    expect(controls.get_by_label("Showcase body in this edition")).to_be_focused()
+    expect(controls.get_by_label("Showcase body in this edition")).to_have_attribute("aria-invalid", "true")
     for width in [360, 1366]:
         controls.set_viewport_size({"width": width, "height": 800})
         controls.evaluate("window.scrollTo(0, document.body.scrollHeight)")
@@ -276,11 +281,10 @@ with sync_playwright() as pw:
     expect(wise_editor.get_by_label("Office title in this edition")).to_have_value("香港測試辦公室")
     wise_editor.get_by_label("Showcase body in this edition").fill("")
     wise_editor.evaluate("window.Translator = undefined")
+    wise_editor.route("**/api/brands/workwise/translate", lambda route: route.fulfill(json={
+        "texts": ["會議室"] * len(route.request.post_data_json["texts"])}))
     wise_editor.get_by_role("button", name="Auto translate all editions").click()
-    expect(wise_editor.locator("#message")).to_contain_text("Translation unavailable for zh-hk")
-    wise_editor.get_by_role("button", name="Use English for remaining fields").click()
-    expect(wise_editor.get_by_label("Showcase body in this edition")).to_have_value(
-        wise_editor.locator("textarea[name=description]").input_value())
+    expect(wise_editor.get_by_label("Showcase body in this edition")).to_have_value("會議室")
     no_overflow(wise_editor)
     viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
