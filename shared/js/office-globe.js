@@ -96,7 +96,8 @@ export function mountGlobe(after,brand,base,options={}) {
     const viewport=window.visualViewport;
     const viewTop=viewport?.offsetTop??0;
     return {
-      left:left+8,right:right-8,
+      left:Math.max(left,viewport?.offsetLeft??0)+8,
+      right:Math.min(right,document.documentElement.clientWidth,(viewport?.offsetLeft??0)+(viewport?.width??innerWidth))-8,
       top:(mobile.matches?Math.max(top,viewTop):top)+8,
       bottom:(mobile.matches?Math.min(bottom,viewTop+(viewport?.height??innerHeight)):bottom)-8
     };

@@ -1,6 +1,6 @@
 # CEO SUITE and Work Wise project guide
 
-One Render Static Site serves both brands and their locale routes. An optional Render Web Service hosts the staff editor. It commits content and photos to GitHub for review, and the public site rebuilds from merged content. See [README.md](README.md) for the quick start.
+One Render Static Site serves both brands and their locale routes. An optional Render Web Service hosts the staff editor. Save changes publishes the selected brand's edits to GitHub, and Render rebuilds the public site. See [README.md](README.md) for the quick start.
 
 - [Set up the staff editor](#set-up-the-staff-editor)
 - [Preview and edit the website](#preview)
@@ -22,14 +22,9 @@ Test locally on `development`. For deployment, see [Two Render Web Services](#tw
 
 [GitHub App registration](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app) · [Generate a private key](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps) · [Install your app](https://docs.github.com/en/apps/using-github-apps/installing-your-own-github-app)
 
-### 2. Protect `main`
+### 2. Configure the publishing branch
 
-1. Open the repository's **Settings → Branches**. Edit the existing rule for `main`, or choose **Add classic branch protection rule** and enter `main` as the branch name pattern. For a private repository, GitHub requires a plan that supports branch protection, such as Pro for a personal repository or Team for an organization.
-2. Enable **Require a pull request before merging** and **Require approvals**. Choose at least **1** and enable **Dismiss stale pull request approvals when new commits are pushed**. Assign a reviewer with repository write access who can check another staff member's edit. Staff can use the editor with their CMS login alone.
-3. Enable **Require status checks to pass before merging** and select the `validate` job from **Validate static website**. If the check is missing from the list, use a test pull request to get a successful run first. GitHub lists checks that have succeeded in the repository within the past seven days.
-4. Enable **Do not allow bypassing the above settings** and leave force pushes and deletions disabled. Keep the editor app out of any bypass list. Apply this rule to `main` and allow the app to write `cms-review/ceosuite` and `cms-review/workwise`.
-
-[Managing a branch protection rule](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule) · [Required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+The GitHub App needs Contents write access to the two CMS draft branches and the configured deployment branch (normally `main`). Save changes makes a regular fast-forward update containing only the selected brand's content and referenced uploads. Rules that require a pull request or approval for every update to this branch will reject the publish. The editor retains the saved batch and reports a publishing failure. Keep force pushes and branch deletions disabled.
 
 If `validate` fails at the secret scan, check its GitHub Actions log. The workflow references Gitleaks `v2`, which uses Node 20. Gitleaks recommends `v3` for current GitHub-hosted runners. For an organization-owned repository, store the license as a GitHub Actions secret named `GITLEAKS_LICENSE` and pass it to the scan step. [Gitleaks Action setup](https://github.com/gitleaks/gitleaks-action#migrating-from-v2-to-v3)
 
@@ -70,7 +65,7 @@ The command hides the password as you type and prints a salted bcrypt cost-12 ha
 ]
 ```
 
-Super and SEO can edit and request review. Viewer can inspect saved and published content, changes, previews and history. The `brands` list controls which brands an account can access. Use a unique, non-personal `auditId` made of lowercase letters, numbers and hyphens. It appears in Git commit history. Keep both the JSON and PEM outside Git.
+Super and SEO can edit and publish their assigned brands. Viewer can inspect saved and published content, changes, previews and history. The `brands` list controls which brands an account can access. Use a unique, non-personal `auditId` made of lowercase letters, numbers and hyphens. It appears in Git commit history. Keep both the JSON and PEM outside Git.
 
 ### 4. Create the Render service and add the two files
 
@@ -98,8 +93,8 @@ Super and SEO can edit and request review. Viewer can inspect saved and publishe
 ### 5. Verify the setup
 
 1. Open `/healthz` on the editor's URL and check for `ok`. Open `/admin/` and sign in with your email and original password. Check that you see only the brands listed for your account.
-2. Change a field and click **Preview** before saving. Confirm the edit appears in the private preview. Close it, click **Review changes**, check the before and after values, then confirm **Push draft**. Select **Request GitHub review** and verify the PR targets `main` and runs `validate`. Keep public PR previews disabled.
-3. After approval and passing checks, merge the PR and verify the deployed page and locale. Keep `cms-review/*` branches so the editor can show individual saved drafts, especially when squash merging. Use a staging repository for a dry run with throwaway content.
+2. On staging, edit text, replace a photo and update an office. Open **Preview site**, then click **Save changes** once. Verify one deployment-branch update contains the entire batch.
+3. After deployment, open the affected public page and office in their edited locales. Keep the CMS draft branches for version history.
 
 To rotate a password, generate a new hash and replace it in `cms-staff.json`. To revoke access, remove the account. Redeploy the editor to apply either change. A restart signs staff out and discards unsaved photo uploads.
 
@@ -119,7 +114,7 @@ Create the CMS backend first. Use `render.cms.yaml` or set it up manually with t
 
 Create the frontend with `render.frontend.yaml` or the table above. Set `CMS_BACKEND_URL` to the backend’s HTTPS service origin and `SITE_URL` to the public HTTPS origin. Set the public enquiry variables as needed. On both services use Node 22.23.5, `NODE_ENV=production`, and turn service previews off.
 
-Open `/admin/` through the frontend URL. Sign in and test a preview. The frontend forwards `/admin/`, `/api/`, and `/cms-preview/`. Public pages come from the frontend build. The backend handles editor requests, so opening public pages does not call it. GitHub review PRs target `main`, and Render rebuilds the frontend after the merge.
+Open `/admin/` through the frontend URL. Sign in and test a preview. The frontend forwards `/admin/`, `/api/`, and `/cms-preview/`. Public pages come from the frontend build. The backend handles editor requests, so opening public pages does not call it. The CMS publishes to `main`, and Render rebuilds the frontend after checks pass.
 
 Free Web Services can sleep independently and share the workspace’s free instance hours. The first CMS request after idle may take longer. [Render Free limits](https://render.com/docs/free)
 

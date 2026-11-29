@@ -120,16 +120,48 @@ export function createRepository({base,owner,repo,request},staged) {
     return {content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions,changed:conditionsChanged(state)};
   }
 
-  async function writeDraft(brand,state,next,hiddenVersions,message,auditId,source) {
-    const snapshot=snapshotFor({...state.published,[brand]:next});
-    validateSnapshot(snapshot,{draft:true});
-    if(equal(next,state.draft)&&equal(hiddenVersions,state.hiddenVersions)) return draftResult(state);
+  async function contentTree(brand,state,next,hiddenVersions,snapshot,source) {
     const file=hiddenVersions.length?{...next,hiddenVersions}:next;
     const tree=[{path:contentFile(brand),mode:'100644',type:'blob',content:JSON.stringify(file,null,2)+'\n'},
       ...await newPhotoEntries(brand,state,snapshot,source)];
     if(Buffer.byteLength(tree[0].content)>maxSnapshotBytes) throw new ContentError('Content file is too large.');
     const {value:createdTree}=await request('/git/trees',{method:'POST',
       body:{base_tree:checkedOid((await commit(state.baseCommit)).tree?.sha),tree}});
+    return {tree,createdTree};
+  }
+
+  async function publishableSnapshot(brand,state) {
+    const snapshot=snapshotFor({...state.published,[brand]:state.draft});
+    prepareSnapshot(snapshot);
+    for(const key of keysOf(snapshot)) {
+      const ownerBrand=key.split('/')[0];
+      await readDraftMedia(ownerBrand,key,ownerBrand===brand?state:{baseCommit:state.baseCommit});
+    }
+    return snapshot;
+  }
+
+  async function publish(brand,version,auditId) {
+    const state=await readState(brand);
+    if(state.version!==version) throw stale();
+    await checkBase(brand,state);
+    const snapshot=await publishableSnapshot(brand,state);
+    // Rebuild from the current base so an older draft cannot replace unrelated files.
+    const {createdTree}=await contentTree(brand,state,state.draft,state.hiddenVersions,snapshot,state.head);
+    const {value}=await request('/git/commits',{method:'POST',body:{
+      message:'CMS publish: '+brand+' changes\n\nCMS-Editor: '+auditId,
+      tree:checkedOid(createdTree.sha),parents:[state.baseCommit]}});
+    const sha=checkedOid(value.sha);
+    if(await getRef(reviewRef(brand),true)!==state.head) throw stale();
+    const result=await request(refEndpoint(base),{method:'PATCH',body:{sha,force:false},allow:[409,422]});
+    if(result.status>=400) throw stale();
+    return {...draftResult(state),version:sha+':'+state.head,changed:false};
+  }
+
+  async function writeDraft(brand,state,next,hiddenVersions,message,auditId,source) {
+    const snapshot=snapshotFor({...state.published,[brand]:next});
+    validateSnapshot(snapshot,{draft:true});
+    if(equal(next,state.draft)&&equal(hiddenVersions,state.hiddenVersions)) return draftResult(state);
+    const {tree,createdTree}=await contentTree(brand,state,next,hiddenVersions,snapshot,source);
     const parents=[state.baseCommit];
     if(state.head && state.head!==state.baseCommit) parents.push(state.head);
     const {value:created}=await request('/git/commits',{method:'POST',body:{
@@ -241,12 +273,7 @@ export function createRepository({base,owner,repo,request},staged) {
     if(state.version!==version) throw stale();
     if(!state.head||!conditionsChanged(state)) throw conflict('Save a change before requesting review.');
     await checkBase(brand,state);
-    const snapshot=snapshotFor({...state.published,[brand]:state.draft});
-    prepareSnapshot(snapshot);
-    for(const key of keysOf(snapshot)) {
-      const ownerBrand=key.split('/')[0];
-      await readDraftMedia(ownerBrand,key,ownerBrand===brand?state:{baseCommit:state.baseCommit});
-    }
+    await publishableSnapshot(brand,state);
     if(await getRef(reviewRef(brand),true)!==state.head || await getRef(base)!==state.baseCommit) throw stale();
     const current=await openReview(brand);
     if(current) return reviewInfo(current);
@@ -261,7 +288,7 @@ export function createRepository({base,owner,repo,request},staged) {
   }
 
   async function status(brand,state) {
-    const pull=state.head?await openReview(brand):null;
+    const pull=state.head&&conditionsChanged(state)?await openReview(brand):null;
     return {review:pull?reviewInfo(pull):null,changed:conditionsChanged(state),
       historyUrl:historyUrl(brand,state.baseCommit)};
   }
@@ -271,5 +298,5 @@ export function createRepository({base,owner,repo,request},staged) {
     return (allowStaged&&staged.get(key)) || await readDraftMedia(brand,key,await readState(brand));
   }
 
-  return {readState,save,saveBatch,submit,status,readMedia,readDraftMedia,history,changeVersion,versionMedia};
+  return {readState,save,saveBatch,publish,submit,status,readMedia,readDraftMedia,history,changeVersion,versionMedia};
 }

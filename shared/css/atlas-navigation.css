@@ -72,6 +72,8 @@ html[data-site] .office-atlas .atlas-tooltip {overflow:visible!important}
 
 /* Keep the callout visible above the short phone globe while cropping its canvas. */
 @media(max-width:700px), (hover:none) and (pointer:coarse){
+ /* Keep moving pins and composited callouts inside the page width on iOS. */
+ html[data-site] main .office-atlas {overflow-x:clip;overflow-y:visible}
  .office-atlas:not([data-phase]) .atlas-stage {overflow:visible;z-index:3}
  .office-atlas .atlas-copy:has(.atlas-filter[open]) {z-index:4}
  .office-atlas:not([data-phase]) .atlas-map canvas {clip-path:inset(0 0 38%)}

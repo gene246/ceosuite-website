@@ -125,7 +125,9 @@ export function validateBrand(brand,data,{draft=false}={}) {
     }
     requireThat(own(markets,office.market),'Choose a market for the office.');
     if (!office.archived && !draft) {
-      for (const key of ['name','city','address','description']) requireThat(nonempty(office[key]),'Enter '+key+' for '+id+'.');
+      for (const key of ['name','city','address']) requireThat(nonempty(office[key]),'Enter '+key+' for '+id+'.');
+      if (!own(baseline,id) || nonempty(baseline[id].office.description) || own(row,'description'))
+        requireThat(nonempty(office.description),'Enter description for '+id+'.');
       if (!own(baseline,id)) {
         requireThat((brand==='workwise'||nonempty(office.headline)) && office.photo && Number.isFinite(office.lat) && Number.isFinite(office.lon),
           'Add the showcase fields, photo and verified map pin for '+id+'.');

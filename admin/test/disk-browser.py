@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     review = review_tab.value
     expect(review.locator("#review-frame")).to_be_visible(timeout=30000)
     preview = review.frame_locator("iframe")
-    expect(preview.locator("#regional-language")).to_be_attached()
+    expect(preview.locator("#regional-language")).to_be_attached(timeout=30000)
     region = preview.locator("#regional-language a[data-locale='zh-sg']").first
     region.evaluate("link => link.click()")
     expect(preview.locator("html")).to_have_attribute("data-locale", "zh-sg")

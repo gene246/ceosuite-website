@@ -169,11 +169,13 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(!draft.changed) return res.json({draft});
     try {
       if(disk) return res.status(202).json({draft,publication:await disk.publish(brand,draft.version)});
-      return res.json({draft,review:await repository.submit(brand,draft.version)});
+      return res.json({draft:await repository.publish(brand,draft.version,req.staff.auditId),published:true});
     } catch(error) {
       if(!(error instanceof ContentError)&&!(error.status>=400&&error.status<500))
         console.error('[cms] Publication request failed:',error.code||error.name);
-      res.json({draft,publicationError:'Your changes were saved. Publishing could not start. Try Save changes again.'});
+      res.json({draft,publicationError:error.status===409
+        ? 'Your edits were saved. Reload the editor to check the latest website changes before publishing.'
+        : 'Your edits were saved, but publication could not be confirmed. Reload to check their status.'});
     }
   });
   if(disk) {

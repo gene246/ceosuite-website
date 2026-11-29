@@ -268,7 +268,7 @@ test('Staff file accepts only scoped cost-12 hashes and the CLI helper uses a fr
   await assert.rejects(readStaff(file),/valid role/);
 });
 
-test('Editor saves Git drafts, previews privately and requests a review without publishing',async t=>{
+test('Editor previews drafts privately, supports legacy reviews and publishes batches for both brands',async t=>{
   const working=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-git-fixture-'));
   t.after(()=>fs.rm(working,{recursive:true,force:true}));
   const pair=generateKeyPairSync('rsa',{modulusLength:2048});
@@ -462,8 +462,39 @@ test('Editor saves Git drafts, previews privately and requests a review without 
   await alterVersion(earlierPhotoVersion,'hide');
   git.merge('ceosuite');
   assert.deepEqual(JSON.parse(git.read('content/ceosuite.json')).hiddenVersions,[earlierPhotoVersion]);
+  const contentPhotos=[firstPhoto,secondPhoto,wisePhoto];
+  // A single Save publishes each brand's text, image and location together.
+  for(const [brand,user,route,locale,officeId] of [
+    ['ceosuite',staff,ceo,'en-sg','fixture-office'],
+    ['workwise',workwise,wise,'en-hk','only-hong-kong'],
+  ]) {
+    const data=await user.expect(route+'/editor');
+    const fields=await user.expect(route+'/fields?page=index.html&locale='+locale);
+    const heading=Object.keys(fields).find(id=>fields[id].label==='Heading');
+    const picture=Object.keys(fields).find(id=>fields[id].kind==='photo');
+    assert(heading&&picture,'Both brands expose a home heading and photo');
+    const photo=await upload(user,route,'#117744');
+    const pages=structuredClone(data.draft.content.pages['index.html']||{});
+    pages[locale]={...pages[locale],[heading]:brand+' published together',[picture]:photo};
+    const office=structuredClone(data.draft.content.offices[officeId]);
+    office.photo=photo;
+    const batch={version:data.draft.version,changes:[
+      {category:'pages',id:'index.html',value:pages},{category:'offices',id:officeId,value:office},
+      ...(brand==='workwise'?[{category:'offices',id:'nan-fung-tower',value:{photo}}]:[])]};
+    const writes=git.writes.length;
+    const result=await user.expect(route+'/apply',200,{method:'POST',body:batch});
+    assert.equal(result.published,true,result.publicationError);
+    assert.equal(result.draft.changed,false);
+    assert.equal(git.writes.slice(writes).filter(row=>row.endpoint==='/git/refs/heads/main').length,1);
+    assert(!git.writes.slice(writes).some(row=>row.endpoint==='/pulls'));
+    const live=JSON.parse(git.read('content/'+brand+'.json'));
+    assert.deepEqual(live.pages['index.html'],pages);
+    assert.deepEqual(live.offices[officeId],office);
+    assert(git.read(photoFile(photo)));
+    contentPhotos.push(photo);
+  }
   const checkout=path.join(working,'checkout');
-  const contentFiles=['content/ceosuite.json','content/workwise.json',...[firstPhoto,secondPhoto,wisePhoto].map(photoFile)];
+  const contentFiles=['content/ceosuite.json','content/workwise.json',...contentPhotos.map(photoFile)];
   for(const file of contentFiles) {
     const dest=path.join(checkout,file);
     await fs.mkdir(path.dirname(dest),{recursive:true});
@@ -471,7 +502,7 @@ test('Editor saves Git drafts, previews privately and requests a review without 
   }
   const {snapshot,readMedia}=await loadRepositoryContent(checkout);
   assert(!Object.hasOwn(snapshot.brands.ceosuite,'hiddenVersions'));
-  assert.deepEqual(keysOf(snapshot).sort(),[firstPhoto,secondPhoto,wisePhoto].sort());
+  assert.deepEqual(keysOf(snapshot).sort(),[secondPhoto,...contentPhotos.slice(3)].sort());
   const prepared=prepareSnapshot(snapshot);
   assert.match(renderLocalePage({brand:'ceosuite',internal:'index.html',locale:'zh-sg'},prepared),/测试办公室标题/);
   const exported=path.join(working,'exported');
@@ -481,6 +512,12 @@ test('Editor saves Git drafts, previews privately and requests a review without 
   if(process.env.CMS_TEST_BUILD==='1') {
     const {buildSite}=await import('../../scripts/build.mjs');
     await buildSite(exported,snapshot,readMedia);
+    for(const [brand,home,photo] of [['ceosuite','en-sg',contentPhotos[3]],['workwise','workwise/en-hk',contentPhotos[4]]]) {
+      const rendered=await fs.readFile(path.join(exported,home,'index.html'),'utf8');
+      assert(rendered.includes(brand+' published together'));
+      assert(rendered.includes('/shared/cms-media/'+photo));
+      assert.deepEqual(await fs.readFile(path.join(exported,'shared/cms-media',photo)),git.read(photoFile(photo)));
+    }
     const homepage=await fs.readFile(path.join(exported,'zh-sg/index.html'),'utf8');
     assert.match(homepage,/测试办公室标题/);
     assert.match(await fs.readFile(path.join(exported,'en-nz/location/fixture-office/index.html'),'utf8'),/Auckland workspace/);
@@ -494,7 +531,7 @@ test('Editor saves Git drafts, previews privately and requests a review without 
   await staff.expect('/api/logout',204,{method:'POST'});
   await staff.expect(ceo+'/editor',401);
   assert.equal(git.tokens,2,'one installation token per client');
-  assert(!git.writes.some(r=>r.endpoint==='/git/refs/heads/main'||r.endpoint.endsWith('/merge')));
+  assert(!git.writes.some(r=>r.endpoint.endsWith('/merge')));
   for(const {input} of git.writes.filter(r=>r.endpoint==='/git/trees')) {
     assert(input.tree.every(entry=>/^content\/(?:ceosuite\.json|workwise\.json|photos\/)/.test(entry.path)));
   }
@@ -524,7 +561,7 @@ test('Editor saves Git drafts, previews privately and requests a review without 
   assert.equal((await routed.expect(ceo+'/editor')).mode,'github');
   const routedPreview=await routed.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg'}});
   assert.equal(routedPreview.url,'/cms-preview/en-sg/');
-  assert.match((await routed.expect(routedPreview.url)).toString(),/Test Workspace Heading/);
+  assert.match((await routed.expect(routedPreview.url)).toString(),/ceosuite published together/);
   assert.equal((await routed.expect('/')).toString(),'Published frontend');
 });
 

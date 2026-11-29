@@ -56,7 +56,6 @@ with sync_playwright() as pw:
     assert editor.locator("#content").evaluate("el => getComputedStyle(el).overflowY") == "visible"
     assert editor.locator("body").evaluate("el => getComputedStyle(el).overflowY") != "hidden"
     dialog = editor.get_by_role("dialog")
-    editor.get_by_role("button", name="Save changes").click()
     expect(editor.get_by_role("link", name="View approval")).to_have_attribute("href", "https://github.com/example/site/pull/1")
     expect(editor.locator("#editor")).to_have_js_property("inert", False)
     expect(editor.get_by_label("Language edition")).to_have_value("en-sg")
@@ -125,7 +124,7 @@ with sync_playwright() as pw:
     expect(dialog).to_contain_text(new_copy)
     dialog.get_by_role("button", name="Close").click()
     editor.get_by_role("button", name="Save changes").click()
-    expect(editor.get_by_text("Changes saved and sent for approval.")).to_be_visible()
+    expect(editor.get_by_text("Changes published. The website will update after deployment.")).to_be_visible()
     assert len(writes) == 1
     expect(heading).to_have_value(new_copy)
     editor.get_by_role("button", name="Version history").click()
