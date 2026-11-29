@@ -77,7 +77,7 @@
     const copy=row.translations?.[root.dataset.cmsEdition||root.dataset.locale||root.lang]||{};
     if(changed('name')) protectedText(main.querySelector('h1,#workwise-location-detail-banner-slider h2'),row.name);
     if(changed('address')) {
-      const addresses=main.querySelectorAll('#ceo-location-detail img[src*="location-black.svg"] + h2, #ceo-location-detail-map img[src*="location"] + span, #workwise-location-map img[alt="location"] ~ span p');
+      const addresses=main.querySelectorAll('#ceo-location-detail img[src*="location-black.svg"] + h2, #ceo-location-detail-map img[src*="location"] + :is(span,div), #workwise-location-map img[alt="location"] ~ span p');
       for(const address of addresses) {
         const first=address.firstChild;
         if(address.querySelector('br')&&first?.nodeType===3&&!address.closest(locked)) {
@@ -123,7 +123,7 @@
     if(row.map && ['lat','lon','address','city','market'].some(changed)) {
       for(const frame of main.querySelectorAll('iframe[src*="google.com/maps"]')) frame.src=row.map;
     }
-    if(row.photo) for(const image of main.querySelectorAll('.concept-contact-banner img,.location-detail-images .swiper-slide:first-child img,.loc-hero > img')) {
+    if(row.photo) for(const image of main.querySelectorAll('.concept-contact-banner img,.location-detail-images .swiper-slide:first-child img,#workwise-location-detail-banner-slider .swiper-slide:first-child img,.loc-hero > img')) {
       image.src=row.photo;
       image.removeAttribute('srcset');
     }
