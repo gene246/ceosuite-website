@@ -52,12 +52,34 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
   const env={...(fs.existsSync(file)?parseEnv(fs.readFileSync(file,'utf8')):{}),...process.env};
   const input=await loadRepositoryContent(ROOT);
   const stage=fs.mkdtempSync(path.join(ROOT,'.cms-build-'));
+  const next=path.join(stage,'next');
+  const previous=path.join(stage,'previous');
+  let preserveStage=false;
   try {
-    await buildSite(stage,input?.snapshot,input?.readMedia);
-    fs.rmSync(DIST,{recursive:true,force:true});
-    fs.renameSync(stage,DIST);
+    await buildSite(next,input?.snapshot,input?.readMedia);
+    const hadDist=fs.existsSync(DIST);
+    if (hadDist) fs.renameSync(DIST,previous);
+    try {
+      fs.renameSync(next,DIST);
+    } catch (error) {
+      if (hadDist) {
+        try {
+          fs.renameSync(previous,DIST);
+        } catch (restoreError) {
+          preserveStage=true;
+          throw new AggregateError([error,restoreError],`[build] Could not restore dist/. Previous output is at ${previous}`);
+        }
+      }
+      throw error;
+    }
     console.log('[build] done → dist/');
   } finally {
-    fs.rmSync(stage,{recursive:true,force:true});
+    if (!preserveStage) {
+      try {
+        fs.rmSync(stage,{recursive:true,force:true,maxRetries:3});
+      } catch (error) {
+        console.warn(`[build] Could not remove temporary output at ${stage}: ${error.message}`);
+      }
+    }
   }
 }
