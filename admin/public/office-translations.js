@@ -5,7 +5,7 @@ export function editionLanguage(edition) {
 }
 
 // Translate list items separately so the office renderer keeps its row and column boundaries.
-export async function fillOfficeEditions({editions,translations,source,keepPrices,translate}) {
+export async function fillOfficeEditions({editions,translations,source,keepPrices,translate,onError}) {
   const groups=new Map();
   for(const edition of editions) {
     const missing=Object.keys(source).filter(key=>source[key]&&!translations[edition]?.[key]?.trim());
@@ -16,7 +16,7 @@ export async function fillOfficeEditions({editions,translations,source,keepPrice
   }
   const failed=[];
   let filled=0;
-  await Promise.all([...groups].map(async ([language,entries])=>{
+  async function fillLanguage([language,entries]) {
     const parts=new Map();
     const pieces=value=>value.split(/(\r?\n|[ \t]*\|[ \t]*)/);
     function needsTranslation(part,index,array,key) {
@@ -35,7 +35,7 @@ export async function fillOfficeEditions({editions,translations,source,keepPrice
       const texts=[...parts.keys()];
       if(language!=='en'&&texts.length) {
         const results=await translate(language,texts);
-        if(results.length!==texts.length||results.some(text=>typeof text!=='string'||!text.trim()||/[\r\n|]/.test(text))) throw Error();
+        if(results.length!==texts.length||results.some(text=>typeof text!=='string'||!text.trim()||/[\r\n|]/.test(text))) throw Error('The translator returned incomplete edition text.');
         texts.forEach((text,i)=>parts.set(text,results[i].trim()));
       }
       for(const {edition,missing} of entries) {
@@ -43,9 +43,13 @@ export async function fillOfficeEditions({editions,translations,source,keepPrice
         for(const key of missing) copy[key]=visit(key,false);
         filled++;
       }
-    } catch {
+    } catch(error) {
+      onError?.(error);
       failed.push(...entries.map(entry=>entry.edition));
     }
-  }));
+  }
+  const remaining=groups.entries();
+  async function worker() {for(const group of remaining) await fillLanguage(group);}
+  await Promise.all(Array.from({length:Math.min(3,groups.size)},worker));
   return {filled,failed:failed.sort()};
 }

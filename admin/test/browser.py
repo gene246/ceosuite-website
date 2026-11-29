@@ -281,8 +281,8 @@ with sync_playwright() as pw:
     expect(wise_editor.get_by_label("Office title in this edition")).to_have_value("香港測試辦公室")
     wise_editor.get_by_label("Showcase body in this edition").fill("")
     wise_editor.evaluate("window.Translator = undefined")
-    wise_editor.route("**/api/brands/workwise/translate", lambda route: route.fulfill(json={
-        "texts": ["會議室"] * len(route.request.post_data_json["texts"])}))
+    wise_editor.route("https://api.mymemory.translated.net/get?**", lambda route: route.fulfill(
+        headers={"Access-Control-Allow-Origin":"*"}, json={"responseStatus":200,"responseData":{"translatedText":"會議室"}}))
     wise_editor.get_by_role("button", name="Auto translate all editions").click()
     expect(wise_editor.get_by_label("Showcase body in this edition")).to_have_value("會議室")
     no_overflow(wise_editor)

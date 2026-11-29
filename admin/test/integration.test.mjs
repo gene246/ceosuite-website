@@ -288,7 +288,8 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   const server=createServer().listen(0,'127.0.0.1');
   await once(server,'listening');
   const origin='http://127.0.0.1:'+server.address().port;
-  const app=createApp({accounts,github,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex'),CMS_TRANSLATOR_KEY:'fixture-only'},
+  const cmsEnv={CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')};
+  const app=createApp({accounts,github,env:cmsEnv,
     mapFetch:async url=>{
       assert.equal(url.searchParams.get('countrycodes'),'sg');
       return Response.json([{display_name:'Test Street',lat:'1.3',lon:'103.9'}]);
@@ -337,7 +338,9 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   await staff.expect(wise+'/translate',403,translation);
   await staff.expect(ceo+'/translate',403,{...translation,forged:true});
   await staff.expect(ceo+'/translate',422,{method:'POST',body:{language:'zh',texts:[]}});
+  cmsEnv.CMS_TRANSLATOR_KEY='fixture-only';
   assert.deepEqual(await staff.expect(ceo+'/translate',200,translation),{texts:['會議室']});
+  delete cmsEnv.CMS_TRANSLATOR_KEY;
   const search={method:'POST',body:{market:'sg',address:'Test Street'}};
   await viewer.expect(ceo+'/map-matches',403,search);
   assert.deepEqual(await staff.expect(ceo+'/map-matches',200,search),{matches:[{label:'Test Street',lat:1.3,lon:103.9}]});

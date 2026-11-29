@@ -1,4 +1,4 @@
-import {translateOfficeTexts} from './office-translation.mjs';
+import {translateOfficeTexts} from './public/mymemory.js';
 import express from 'express';
 import session from 'express-session';
 import helmet from 'helmet';
@@ -80,7 +80,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   app.disable('x-powered-by');
   app.set('trust proxy',trustedProxy(env));
   const protect=helmet({strictTransportSecurity:production?undefined:false,contentSecurityPolicy:{
-    directives:{defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","blob:"],frameSrc:["'self'"],
+    directives:{connectSrc:env.CMS_TRANSLATOR_KEY?["'self'"]:["'self'",'https://api.mymemory.translated.net/get'],defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","blob:"],frameSrc:["'self'"],
       formAction:["'self'"],frameAncestors:["'self'"],objectSrc:["'none'"],upgradeInsecureRequests:production?[]:null},
   }});
   const store=new StaffSessions();

@@ -20,7 +20,7 @@ test('office editions preserve hand edits, prices and list rows while sharing la
   assert.equal(translations['zh-sg'].address,'zh-Hans Street\n12345');
   assert.equal(translations['ms-my'],undefined);
 });
-import {translateOfficeTexts} from '../office-translation.mjs';
+import {translateOfficeTexts} from '../public/mymemory.js';
 
 test('remote translation maps the language codes and keeps requests within the provider segment limit',async()=>{
   const languages=['fil','id','ja','ko','ms','th','vi','zh-Hans','zh-Hant'];

@@ -10,7 +10,7 @@ Move to another page, country or office to keep adding changes. **View changes**
 
 In **Offices & cities**, a new city appears in the directory when an office in that city is published. Choose a country, enter the city and the office details, and attach a photo. Add services and facilities with rows. For an office created in the CMS, enter the main details in English and choose **Auto translate all editions** under **Content for each language**. This also works when reopening a draft. Review the editions, then select **Save changes**. Existing edition fields and approved service prices are preserved. If a language is unavailable, retry or choose **Use English for remaining fields**.
 
-Auto translate uses installed browser language packs where available and sends the remaining office text to MyMemory. The public service has a daily quota. For a dedicated translation allowance configure Azure Translator on the CMS service using `CMS_TRANSLATOR_KEY` and optionally `CMS_TRANSLATOR_REGION`. A retry fills only the missing fields.
+Auto translate uses installed browser language packs where available and sends the remaining office text directly from the editor’s browser to MyMemory. Requests omit CMS credentials and the page URL. The public service has a daily quota. For a dedicated translation allowance configure Azure Translator on the CMS service using `CMS_TRANSLATOR_KEY` and optionally `CMS_TRANSLATOR_REGION`. A retry fills only the missing fields.
 
 Select **Find coordinates from address** and choose the matching OpenStreetMap address to fill both coordinates. Check the pin before saving. After a GitHub save, the progress bar waits for the public website to serve the saved brand revision before showing **Live on the website**.
 

@@ -1,3 +1,4 @@
+import {translateOfficeTexts} from './mymemory.js';
 import {fillOfficeEditions} from './office-translations.js';
 import {bindVisualPage} from './visual-page.js';
 const get=id=>document.getElementById(id);
@@ -722,6 +723,7 @@ async function offices() {
       const main=source();
       if(!main.name&&!main.description) throw fieldProblem(form.elements.name,'Enter the English office name or description under Basics first.');
       show('Translating missing office details for each edition…');
+      const failures=new Set();
       const {filled,failed}=await fillOfficeEditions({editions:languages,translations,source:main,
         keepPrices:brandSelect.value==='ceosuite',translate:async(language,texts)=>{
           if(!state.cloudTranslation&&window.Translator) {
@@ -737,11 +739,12 @@ async function offices() {
             } catch { /* Use the server when a local pack cannot translate this language. */ }
             finally {model?.destroy();}
           }
+          if(!state.cloudTranslation) return translateOfficeTexts(language,texts);
           return (await api(endpoint('/translate'),{method:'POST',json:{language,texts},quiet:true})).texts;
-        }});
+        },onError:error=>failures.add(error.message)});
       if(filled) markDirty(true);
       renderLanguageContent();
-      show(failed.length?'Translation unavailable for '+failed.join(', ')+'. Press Auto translate again to retry the missing fields.':
+      show(failed.length?'Translation unavailable for '+failed.join(', ')+'. '+[...failures].join(' '):
         'Review the edition text below, then save when ready.',Boolean(failed.length));
     });
     action(tools,'Use English for remaining fields',()=>{
