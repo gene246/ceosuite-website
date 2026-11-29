@@ -1,0 +1,35 @@
+{
+  "pages": {},
+  "offices": {
+    "aaa": {
+      "name": "bob",
+      "market": "sg",
+      "city": "aaa",
+      "address": "520114",
+      "headline": "new building",
+      "description": "desc",
+      "info": "bobb",
+      "hours": "0500-1700",
+      "phone": "82000793",
+      "email": "bob@gmail.com",
+      "translations": {
+        "en-sg": {
+          "name": "bobb",
+          "city": "bobb",
+          "address": "520114",
+          "headline": "bob",
+          "description": "bobbbbb",
+          "info": "bobbbbb"
+        }
+      },
+      "amenities": "bobb\nbob\nbbob",
+      "services": "bob | bswredtfyghuij\nbbob | wsredxtyfguhi"
+    }
+  },
+  "markets": {},
+  "media": {},
+  "contact": {},
+  "hiddenVersions": [
+    "da1d3eac9f6778850315939be6c4142e157ff904"
+  ]
+}
