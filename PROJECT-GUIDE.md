@@ -65,7 +65,7 @@ The command hides the password as you type and prints a salted bcrypt cost-12 ha
 ]
 ```
 
-Super and SEO can edit and request review. Viewer can inspect saved and published content, changes, previews and history. The `brands` list controls which brands an account can access. Use a unique, non-personal `auditId` made of lowercase letters, numbers and hyphens. It appears in Git commit history. Keep both the JSON and PEM outside Git.
+Super and SEO can edit and publish their assigned brands. Viewer can inspect saved and published content, changes, previews and history. The `brands` list controls which brands an account can access. Use a unique, non-personal `auditId` made of lowercase letters, numbers and hyphens. It appears in Git commit history. Keep both the JSON and PEM outside Git.
 
 ### 4. Create the Render service and add the two files
 
