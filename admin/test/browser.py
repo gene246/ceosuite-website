@@ -329,7 +329,10 @@ with sync_playwright() as pw:
     expect(page.locator(".js-location-results h6").get_by_text("Fixture Office")).to_be_visible()
     expect(page.locator(".js-location-results")).to_contain_text("1 Test Street, Auckland")
     open_path("/workwise/en-hk/location-work-wise/")
-    expect(page.locator("[data-directory-row]").get_by_text("Hong Kong Fixture")).to_be_visible()
+    directory = page.locator("#office-locations")
+    office_link = directory.get_by_role("link", name="View office at Hong Kong Fixture")
+    expect(office_link).to_be_visible()
+    expect(office_link).to_have_attribute("href", re.compile(r"/workwise/en-hk/location/only-hong-kong/$"))
 
     open_path("/en-sg/contact-us/")
     expect(page.locator("#guided-enquiry")).to_be_attached()
