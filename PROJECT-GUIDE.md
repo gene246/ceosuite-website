@@ -1,6 +1,6 @@
 # CEO SUITE and Work Wise project guide
 
-One Render Static Site serves both brands and their locale routes. An optional Render Web Service hosts the staff editor. Save changes publishes the selected brand’s edits to GitHub, and Render rebuilds the public site. See [README.md](README.md) for the quick start.
+One Render Static Site serves both brands and their locale routes. An optional Render Web Service hosts the staff editor. Save changes publishes the selected brand's edits to GitHub, and Render rebuilds the public site. See [README.md](README.md) for the quick start.
 
 - [Set up the staff editor](#set-up-the-staff-editor)
 - [Preview and edit the website](#preview)
@@ -24,7 +24,7 @@ Test locally on `development`. For deployment, see [Two Render Web Services](#tw
 
 ### 2. Configure the publishing branch
 
-The GitHub App needs Contents write access to the two CMS draft branches and the configured deployment branch (normally `main`). Save changes makes a regular fast-forward update containing only the selected brand’s content and referenced uploads. Rules that require a pull request or approval for every update to this branch will reject the publish. The editor retains the saved batch and reports a publishing failure. Keep force pushes and branch deletions disabled.
+The GitHub App needs Contents write access to the two CMS draft branches and the configured deployment branch (normally `main`). Save changes makes a regular fast-forward update containing only the selected brand's content and referenced uploads. Rules that require a pull request or approval for every update to this branch will reject the publish. The editor retains the saved batch and reports a publishing failure. Keep force pushes and branch deletions disabled.
 
 If `validate` fails at the secret scan, check its GitHub Actions log. The workflow references Gitleaks `v2`, which uses Node 20. Gitleaks recommends `v3` for current GitHub-hosted runners. For an organization-owned repository, store the license as a GitHub Actions secret named `GITLEAKS_LICENSE` and pass it to the scan step. [Gitleaks Action setup](https://github.com/gitleaks/gitleaks-action#migrating-from-v2-to-v3)
 
