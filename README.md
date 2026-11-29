@@ -46,4 +46,4 @@ Country settings include language checkboxes and a link to that country's contac
 
 **Preview** opens a separate review tab with Laptop, Tablet and Mobile widths. It shows the draft at the time you selected Preview, even if you keep editing in the CMS. Select Preview again to refresh it. Private previews are available only in the same staff session and expire after ten minutes.
 
-In GitHub mode, **Push draft** saves to the draft branch. **Submit for approval** opens or updates a pull request. Approval and merge to `main`, followed by passing CI, trigger Render deployment. In VPS disk mode, **Publish** builds and switches the live release.
+In GitHub mode, **Save changes** publishes the selected brand’s batch to the deployment branch. Render updates the website after checks and deployment finish. In VPS disk mode the same button builds and switches the live release.

@@ -56,7 +56,7 @@ function syncActions() {
   get('unsaved').textContent=count?count+(count===1?' item ready to save':' items ready to save'):'Unsaved changes';
   const disk=state?.mode==='disk';
   const reason=!editable||!state||busy?'':building?'The website is being updated.':
-    disk?'Save changes updates the website after the build finishes.':'Save changes sends everything for approval. The website updates after approval and deployment.';
+    disk?'Save changes updates the website after the build finishes.':'Save changes publishes this brand’s edits together. The website updates after deployment.';
   const hint=get('action-hint');
   hint.textContent=reason;
   hint.hidden=!reason;
@@ -1030,13 +1030,17 @@ async function saveChanges() {
   const result=await api(endpoint('/apply'),{method:'POST',json:{version:queue().size?queueVersions.get(brandSelect.value):state.draft.version,changes:[...queue().values()]}});
   queue().clear();
   queueVersions.delete(brandSelect.value);
+  if(result.published) {
+    state.published=structuredClone(result.draft.content);
+    state.publishedHiddenVersions=[...result.draft.hiddenVersions];
+  }
   applyDraft(result.draft);
   status({...state.status,review:result.review,publication:result.publication});
   if(result.publication) watchPublication(brandSelect.value,result.publication);
   await render();
   if(result.publicationError) show(result.publicationError,true);
   else show(result.publication?'Changes saved. The website is being updated.':
-    result.review?'Changes saved and sent for approval.':'Everything is up to date.');
+    result.published?'Changes published. The website will update after deployment.':'Everything is up to date.');
 }
 async function signInView() {
   const session=await api('/api/session');
@@ -1138,7 +1142,7 @@ const policies={
   terms:{title:'Terms & Conditions',paragraphs:[
     'Use this CMS only with an account issued to you and within your assigned permissions. Keep your credentials private and report suspected misuse to your administrator.',
     'You are responsible for checking the accuracy of your edits and having permission to use submitted text and images. Review previews and changes before saving or requesting publication.',
-    'Save changes starts the configured publishing process. The website updates after the build and any required approvals.',
+    'Save changes starts the configured publishing process. The website updates after deployment.',
     'Do not upload malicious content, attempt to bypass access controls or interfere with the service. Administrators may suspend access to protect the system. Contact your administrator for support or clarification.'
   ]}
 };

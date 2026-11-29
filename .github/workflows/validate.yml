@@ -75,6 +75,7 @@ jobs:
           curl --fail --silent "$TEST_BASE_URL/ceosuite/" > /dev/null
           python scripts/test-globe-pin-stability.py
           python scripts/test-globe-interactions.py
+          python scripts/test-globe-mobile-viewport.py
       - name: Scan tracked source and history for secrets
         uses: gitleaks/gitleaks-action@v2
         env:

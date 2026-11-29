@@ -3,7 +3,7 @@
 Both Claude Code and OpenAI Codex work in this repo. `CLAUDE.md` imports this file, so this is their single source of project instructions. This is an agent reference, not client documentation or website content. Keep it out of public assets and deployment output; do not duplicate these rules in tool-specific files.
 
 ## What this is
-The live **client** website is a Render Static Site with plain HTML/CSS/JS and no public npm dependencies. The optional Express staff CMS in `admin/` saves content to GitHub review branches and uses private staff credentials. Its Render Web Service is defined in `render.cms.yaml`. The static build reads merged `content/` files from the checkout. See `docs/cms.md`.
+The live **client** website is a Render Static Site with plain HTML/CSS/JS and no public npm dependencies. The optional Express staff CMS in `admin/` retains GitHub draft history and publishes validated brand batches to the deployment branch and uses private staff credentials. Its Render Web Service is defined in `render.cms.yaml`. The static build reads merged `content/` files from the checkout. See `docs/cms.md`.
 - **CEO SUITE** (`ceosuite/`): serviced offices, meeting rooms, co-working, virtual office; office space for rent/sale. Ivory + burgundy theme.
 - **Work Wise** (`workwise/`): office/workspace renting for individual parties. Bright blue-and-white theme.
 - `shared/`: CSS, JS, fonts, data and images used by both brands.
