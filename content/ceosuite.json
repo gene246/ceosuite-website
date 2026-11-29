@@ -1,5 +1,11 @@
 {
-  "pages": {},
+  "pages": {
+    "index.html": {
+      "en-sg": {
+        "text-8-15-26c90546d31b": "Flexible Office Space, Serviced Offices and Virtual Offices in Asia | CEO SUITE"
+      }
+    }
+  },
   "offices": {
     "aaa": {
       "name": "bob",
@@ -239,6 +245,10 @@
       "amenities": "bobb\nbob\nbbob",
       "services": "bob | bswredtfyghuij\nbbob | wsredxtyfguhi",
       "photo": "ceosuite/2b1583f3-8177-496f-83f0-ec281938250e.jpg"
+    },
+    "centennial-tower": {
+      "address": "Centennial Tower, Level 21, 3 Temasek Avenue, Singapore",
+      "photo": "ceosuite/616af04f-b4ca-46ae-b4d6-ac7de1a36a98.jpg"
     }
   },
   "markets": {},
