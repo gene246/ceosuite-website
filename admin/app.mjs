@@ -69,7 +69,7 @@ function trustedProxy(env) {
   return addresses;
 }
 
-export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk}) {
+export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch}) {
   const production=env.NODE_ENV==='production'||Boolean(env.RENDER);
   if(production&&!env.CMS_ORIGIN) throw new Error('Set CMS_ORIGIN to the public HTTPS address of the editor.');
   const origin=localEndpoint(env.CMS_ORIGIN||'http://localhost:3080','CMS_ORIGIN',production).origin;
@@ -143,13 +143,32 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     }]));
     const locales=Object.keys(regionalSettings[brand].locales);
     const markets=brand==='ceosuite'?regionBaseline():{};
-    res.json({mode:disk?'disk':'github',draft:{content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions},published:state.published[brand],
+    res.json({mode:disk?'disk':'github',cloudTranslation:Boolean(env.CMS_TRANSLATOR_KEY),draft:{content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions},published:state.published[brand],
       publishedHiddenVersions:state.publishedFile.hiddenVersions,pages:pageList(brand),locales,
       defaultLocale:regionalSettings[brand].defaultLocale,
       localeRegions:Object.fromEntries(Object.entries(regionalSettings[brand].locales).map(([code,value])=>[code,value.region])),
       supportedLocales:regionalSettings[brand].regions.flatMap(region=>region.locales),
       offices:baseOffices,officeRoutes:Object.fromEntries(Object.keys(baseOffices).map(id=>[id,officeFile(brand,id)])),
       markets,media:mediaSlots[brand],contacts:contactBaseline(brand),status:await repository.status(brand,state)});
+  });
+  editor.post('/translate',writeAccess,rateLimit({windowMs:60000,limit:60,
+    keyGenerator:req=>req.staff.auditId,standardHeaders:'draft-8',legacyHeaders:false}),async(req,res)=>{
+    const {language,texts}=req.body||{};
+    if(!env.CMS_TRANSLATOR_KEY) throw clientError(503,'Cloud translation is unavailable.');
+    if(typeof language!=='string'||!/^(?:[a-z]{2,3}|zh-Hans|zh-Hant)$/.test(language)||
+      !Array.isArray(texts)||!texts.length||texts.length>1000||texts.some(t=>typeof t!=='string'||!t.trim())||
+      texts.reduce((sum,t)=>sum+t.length,0)>50000) throw clientError(422,'Choose a language and a shorter set of office details.');
+    const url=new URL('https://api.cognitive.microsofttranslator.com/translate');
+    url.search=new URLSearchParams({'api-version':'3.0',from:'en',to:language});
+    const headers={'Content-Type':'application/json','Ocp-Apim-Subscription-Key':env.CMS_TRANSLATOR_KEY};
+    if(env.CMS_TRANSLATOR_REGION) headers['Ocp-Apim-Subscription-Region']=env.CMS_TRANSLATOR_REGION;
+    const response=await translatorFetch(url,{method:'POST',headers,body:JSON.stringify(texts.map(Text=>({Text}))),
+      signal:AbortSignal.timeout(30000),redirect:'error'});
+    if(!response.ok) throw clientError(502,'Translation is unavailable. Try again.');
+    const rows=await response.json();
+    const result=Array.isArray(rows)?rows.map(row=>row?.translations?.[0]?.text):[];
+    if(result.length!==texts.length||result.some(t=>typeof t!=='string'||!t.trim())) throw clientError(502,'Translation was incomplete. Try again.');
+    res.json({texts:result});
   });
   editor.get('/fields',(req,res)=>{
     const {brand}=req.params;

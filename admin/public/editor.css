@@ -134,7 +134,7 @@ button.quiet:hover:not(:disabled) { background: var(--tint); border-color: var(-
 button[aria-pressed=true] { background: var(--tint); border-color: var(--accent); }
 
 /* Status */
-#message { background: #e7f1eb; border: 1px solid #638370; padding: .65rem .9rem; border-radius: .35rem; overflow-wrap: anywhere; position: sticky; top: .5rem; z-index: 4; }
+#message { background: #e7f1eb; border: 1px solid #638370; padding: .65rem .9rem; border-radius: .35rem; overflow-wrap: anywhere; }
 #message.error { background: #fae9e8; border-color: #a45050; }
 #activity { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; margin: 0; padding: .6rem .9rem .6rem 2.2rem; border-radius: .4rem; background: #20252b; color: #fff; font-size: .875rem; box-shadow: 0 6px 20px #20252b33; }
 #activity::before { content: ""; position: absolute; left: .85rem; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem; border: 2px solid #ffffff55; border-top-color: #fff; border-radius: 50%; animation: cms-spin 800ms linear infinite; }
@@ -185,9 +185,7 @@ button, input, select, textarea { transition: background-color 150ms ease, borde
   #categories button { flex: 0 0 auto; white-space: nowrap; padding: .65rem .85rem; }
   .toolbar, .workflow { padding: 1rem; }
 }
-@media (max-width: 43rem) {
-  #message { position: static; }
-}
+.workflow #message { flex: 1 1 100%; min-width: 0; margin: 0; max-height: 24vh; overflow-y: auto; }
 @media (max-width: 30rem) {
   .publication, .publication button, .toolbar>label { width: 100%; }
   .toolbar select { min-width: 0; }

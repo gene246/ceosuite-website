@@ -288,7 +288,13 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   const server=createServer().listen(0,'127.0.0.1');
   await once(server,'listening');
   const origin='http://127.0.0.1:'+server.address().port;
-  const app=createApp({accounts,github,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
+  const app=createApp({accounts,github,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex'),CMS_TRANSLATOR_KEY:'fixture-only'},
+    translatorFetch:async(url,options)=>{
+      assert.equal(url.hostname,'api.cognitive.microsofttranslator.com');
+      assert.equal(url.searchParams.get('to'),'zh-Hant');
+      assert.deepEqual(JSON.parse(options.body),[{Text:'Meeting room'}]);
+      return Response.json([{translations:[{to:'zh-Hant',text:'會議室'}]}]);
+    }});
   server.on('request',app);
   t.after(async()=>{await new Promise(resolve=>server.close(resolve));await app.locals.close();});
   const staff=client(origin),workwise=client(origin),outside=client(origin),viewer=client(origin);
@@ -323,6 +329,12 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   assert.equal((await viewer.expect('/api/me')).role,'viewer');
   await viewer.expect(wise+'/editor');
   let version=(await staff.expect(ceo+'/editor')).draft.version;
+  const translation={method:'POST',body:{language:'zh-Hant',texts:['Meeting room']}};
+  await viewer.expect(ceo+'/translate',403,translation);
+  await staff.expect(wise+'/translate',403,translation);
+  await staff.expect(ceo+'/translate',403,{...translation,forged:true});
+  await staff.expect(ceo+'/translate',422,{method:'POST',body:{language:'zh',texts:[]}});
+  assert.deepEqual(await staff.expect(ceo+'/translate',200,translation),{texts:['會議室']});
   const beforeViewerWrites=git.writes.length;
   assert.equal((await save(viewer,ceo,version,'contact','main',null)).status,403);
   await submit(viewer,ceo,version,403);
@@ -440,7 +452,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
 
   if(process.env.CMS_TEST_BROWSER==='1') {
     const {stdout}=await promisify(execFile)('python',[fileURLToPath(new URL('./browser.py',import.meta.url))],{
-      timeout:120000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password,
+      timeout:240000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password,
         CMS_BROWSER_COOKIE:staff.getCookie(),CMS_BROWSER_EXPECTED:JSON.stringify({...editedCopy,heading:Object.keys(pageFields['en-sg'])[0],photo:'/shared/cms-media/'+secondPhoto})},
     });
     t.diagnostic(stdout.trim());

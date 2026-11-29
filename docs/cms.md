@@ -8,7 +8,9 @@ Choose the page, country and language. Select outlined text to edit on the page,
 
 Move to another page, country or office to keep adding changes. **View changes** shows the batch and **Preview site** opens the batch in a separate tab. Choose **Save changes** when the batch is ready. Keep the editor tab open while working. In disk mode the status shows when the new site is live. In GitHub mode the confirmation means the content has reached the deployment branch. It appears online when Render finishes the deployment.
 
-In **Offices & cities**, a new city appears in the directory when an office in that city is published. Choose a country, enter the city and the office details, and attach a photo. Add services and facilities with rows. You can enter copy for each edition or choose to fill empty editions with the main copy.
+In **Offices & cities**, a new city appears in the directory when an office in that city is published. Choose a country, enter the city and the office details, and attach a photo. Add services and facilities with rows. For an office created in the CMS, enter the main details in English and choose **Auto translate all editions** under **Content for each language**. This also works when reopening a draft. Review the editions, then select **Save changes**. Existing edition fields and approved service prices are preserved. If a language is unavailable, retry or choose **Use English for remaining fields**.
+
+Auto translation uses desktop Chrome's installed or downloadable language packs by default. For mobile and languages outside the browser's coverage, configure Azure Translator on the CMS service with the server-only `CMS_TRANSLATOR_KEY` and, for a regional resource, `CMS_TRANSLATOR_REGION`. When configured, pressing Auto translate sends the office text to Azure.
 
 For the GitHub App, branch protection and Render Secret Files, follow [Set up the staff editor](../PROJECT-GUIDE.md#set-up-the-staff-editor).
 

@@ -1,3 +1,4 @@
+import {fillOfficeEditions} from './office-translations.js';
 import {bindVisualPage} from './visual-page.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
@@ -633,14 +634,16 @@ async function offices() {
     window.open(mapUrl(lat,lon),'_blank','noopener');
   });
   redirectWhenArchived(form);
-  const languages=brandSelect.value==='workwise'?state.supportedLocales:state.locales.filter(lang=>
-    markets[lang.split('-').at(-1)]&&!markets[lang.split('-').at(-1)].archived);
+  const languages=brandSelect.value==='workwise'?state.supportedLocales:Object.entries(markets)
+    .filter(([,market])=>!market.archived).flatMap(([id,market])=>market.languages.map(lang=>lang+'-'+id));
   const translations=structuredClone(current.translations||{});
   const translated=make('details',null,form);
   make('summary','Content for each language',translated);
   const translationStatus=make('p',null,translated);
   const preferredLocale=languages.find(edition=>edition.endsWith('-'+current.market));
   const language=field(translated,'translationLocale','Language edition',locale&&languages.includes(locale)?locale:preferredLocale||languages[0],{choices:languages});
+  const tools=make('div',null,translated);
+  tools.className='actions';
   const words=make('div',null,translated);
   const localizedKeys=['name','city','address','headline','description','info','hours','amenities','services'];
   const editionNames={name:'Office title in this edition',city:'Locality in this edition',
@@ -649,25 +652,54 @@ async function offices() {
     hours:'Opening times in this edition'};
   const translatedFields=[...officeFields.filter(([key])=>localizedKeys.includes(key)),
     ['amenities','Facilities in this edition'],['services','Services in this edition']];
-  if(isNew&&editable) action(translated,'Use main copy in empty language editions',()=>{
-    for(const edition of languages) {
-      const values=translations[edition]||={};
-      for(const key of localizedKeys) {
-        const value=form.elements[key]?.value.trim();
-        if(value&&!values[key]) values[key]=value;
+  if(customShowcase&&editable) {
+    translated.open=true;
+    const source=()=>Object.fromEntries(localizedKeys.map(key=>[key,form.elements[key]?.value.trim()||'']));
+    action(tools,'Auto translate all editions',async()=>{
+      const main=source();
+      if(!main.name&&!main.description) throw Error('Enter the English office name or description under Basics first.');
+      show('Translating office details. The first translation may take longer while language packs download.');
+      const {filled,failed}=await fillOfficeEditions({editions:languages,translations,source:main,
+        keepPrices:brandSelect.value==='ceosuite',translate:async(language,texts)=>{
+          if(state.cloudTranslation) return (await api(endpoint('/translate'),{method:'POST',json:{language,texts},quiet:true})).texts;
+          const model=await window.Translator.create({sourceLanguage:'en',targetLanguage:language==='zh-Hans'?'zh':language});
+          try {
+            const results=[];
+            for(const text of texts) results.push(await model.translate(text));
+            return results;
+          } finally {model.destroy();}
+        }});
+      if(filled) markDirty(true);
+      renderLanguageContent();
+      show(failed.length?'Translation unavailable for '+failed.join(', ')+'. Retry, or use English for the remaining fields.':
+        'Review the edition text below, then save when ready.',Boolean(failed.length));
+    });
+    action(tools,'Use English for remaining fields',()=>{
+      const main=source();
+      let changed=false;
+      for(const edition of languages) {
+        for(const [key,value] of Object.entries(main)) {
+          if(!value||translations[edition]?.[key]?.trim()) continue;
+          (translations[edition]||={})[key]=value;
+          changed=true;
+        }
       }
-    }
-    markDirty(true);
-    renderLanguageContent();
-  });
-  function renderLanguageContent() {
-    locale=language.value;
+      if(changed) markDirty(true);
+      renderLanguageContent();
+    });
+  }
+  function updateTranslationStatus() {
     const required=brandSelect.value==='ceosuite'?['name','city','address','headline','description']:['name','city','address','description'];
     for(const key of ['info','hours','amenities','services']) if(form.elements[key]?.value.trim()) required.push(key);
     const incomplete=languages.filter(lang=>required.some(key=>!translations[lang]?.[key]?.trim()));
-    translationStatus.textContent=isNew?(incomplete.length?'Enter content manually for these language editions before publishing: '+incomplete.join(', ')+'.':
-      'All language editions have the required showcase content.'):
-      'Existing site content remains in place until you enter content for this language. Each edition is edited separately.';
+    translationStatus.textContent=customShowcase?(incomplete.length?
+      'Enter the main office details in English, then auto translate to fill missing fields. '+incomplete.length+' of '+languages.length+' editions still need content.':
+      'All editions have the required text. Review any edition below before saving.'):'Select an edition to edit its office details.';
+  }
+  form.addEventListener('input',updateTranslationStatus);
+  function renderLanguageContent() {
+    locale=language.value;
+    updateTranslationStatus();
     words.replaceChildren();
     for(const [key,name] of translatedFields) {
       const base=state.offices[selected]?.[key]||'';
@@ -1061,6 +1093,7 @@ async function signInView() {
     brandSelect.dataset.last=brandSelect.value;
     login.hidden=true;
     document.body.dataset.view='editor';
+    get('action-hint').after(get('message'));
     editor.hidden=false;
     get('logout').hidden=false;
     await loadBrand();

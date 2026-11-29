@@ -103,7 +103,11 @@ with sync_playwright() as pw:
         editor.get_by_role("button", name="Preview site", exact=True).click()
     preview = review_tab.value
     expect(preview.locator("#review-frame")).to_be_visible()
-    expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
+    try:
+        expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy, timeout=12000)
+    except AssertionError as error:
+        frame = preview.frames[-1]
+        raise AssertionError(f"{frame.url} {frame.locator('body').inner_text()[:350]} headings: {frame.locator('h1').all_text_contents()}") from error
     for device, width in [("Laptop", 1366), ("Tablet", 768), ("Mobile", 390)]:
         preview.get_by_role("button", name=device, exact=True).click()
         assert preview.locator("iframe").evaluate("el => el.getBoundingClientRect().width") == width
@@ -157,6 +161,8 @@ with sync_playwright() as pw:
     controls = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
     data = controls.request.get(origin + "/api/brands/ceosuite/editor").json()
     office_patch = data["draft"]["content"]["offices"]["fixture-office"]
+    office_patch["translations"]["zh-sg"].pop("description", None)
+    data["cloudTranslation"] = True
     office_patch["archived"] = True
     office_patch["redirect"] = "centennial-tower"
     data["draft"]["content"]["markets"]["nz"]["archived"] = True
@@ -166,6 +172,13 @@ with sync_playwright() as pw:
     controls.get_by_role("button", name="Offices & cities", exact=True).click()
     expect(controls.locator("#editor")).to_have_js_property("inert", False)
     controls.locator("select[name=record]").select_option("fixture-office")
+    controls.route("**/api/brands/ceosuite/translate", lambda route: route.fulfill(json={
+        "texts": ["译文" for _ in route.request.post_data_json["texts"]]
+    }))
+    controls.get_by_role("button", name="Auto translate all editions").click()
+    controls.get_by_label("Language edition").select_option("zh-sg")
+    expect(controls.get_by_label("Showcase body in this edition")).to_have_value("译文")
+    expect(controls.get_by_label("Office title in this edition")).to_have_value(office_patch["translations"]["zh-sg"]["name"])
     archive = controls.locator("input[name=archived]")
     expect(archive).to_be_checked()
     expect(controls.locator("select[name=redirect]")).to_have_value("centennial-tower")
@@ -187,6 +200,14 @@ with sync_playwright() as pw:
     controls.get_by_label("Language visitors see first").select_option("fr")
     controls.get_by_role("button", name="Save changes", exact=True).click()
     expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
+    for width in [360, 1366]:
+        controls.set_viewport_size({"width": width, "height": 800})
+        controls.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        assert controls.locator("#message").evaluate("""el => {
+            const r=el.getBoundingClientRect(), y=r.top+r.height/2;
+            return r.left>=0 && r.right<=innerWidth && y>0 && y<innerHeight &&
+                document.elementFromPoint(r.left+r.width/2,y)===el;
+        }""")
     assert len(batches[-1]) == 2
     assert all("redirect" not in change["value"] for change in batches[-1])
     country = next(change["value"] for change in batches[-1] if change["category"] == "markets")
@@ -236,12 +257,30 @@ with sync_playwright() as pw:
     expect(locations.locator(".ww-location-active")).to_be_visible()
     assert locations.locator(".ww-location-active").evaluate("card => Math.abs(card.offsetWidth / card.parentElement.clientWidth - .76) < .015")
     wise_preview.close()
+    wise_state = wise_editor.request.get(origin + "/api/brands/workwise/editor").json()
+    wise_state["cloudTranslation"] = False
+    wise_editor.route("**/api/brands/workwise/editor", lambda route: route.fulfill(json=wise_state))
+    wise_editor.reload()
     wise_editor.get_by_role("button", name="Offices & cities").click()
     wise_editor.locator("#content select[name=record]").select_option("only-hong-kong")
     expect(wise_editor.get_by_label("Complete address")).to_have_value("1 Test Street, Hong Kong")
-    wise_editor.get_by_text("Content for each language").click()
+    expect(wise_editor.get_by_role("button", name="Auto translate all editions")).to_be_visible()
     wise_editor.get_by_label("Language edition").select_option("zh-hk")
     expect(wise_editor.get_by_label("Office title in this edition")).to_have_value("香港測試辦公室")
+    wise_editor.get_by_label("Showcase body in this edition").fill("")
+    wise_editor.evaluate("""window.Translator = {create: async () => ({
+        translate: async text => "辦公室", destroy() {}
+    })}""")
+    wise_editor.get_by_role("button", name="Auto translate all editions").click()
+    expect(wise_editor.get_by_label("Showcase body in this edition")).to_have_value("辦公室")
+    expect(wise_editor.get_by_label("Office title in this edition")).to_have_value("香港測試辦公室")
+    wise_editor.get_by_label("Showcase body in this edition").fill("")
+    wise_editor.evaluate("window.Translator = undefined")
+    wise_editor.get_by_role("button", name="Auto translate all editions").click()
+    expect(wise_editor.locator("#message")).to_contain_text("Translation unavailable for zh-hk")
+    wise_editor.get_by_role("button", name="Use English for remaining fields").click()
+    expect(wise_editor.get_by_label("Showcase body in this edition")).to_have_value(
+        wise_editor.locator("textarea[name=description]").input_value())
     no_overflow(wise_editor)
     viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
