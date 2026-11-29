@@ -298,7 +298,20 @@ with sync_playwright() as pw:
     viewer.get_by_role("button", name="Version history").click()
     expect(viewer.get_by_role("button", name="Compare").first).to_be_visible()
     expect(viewer.get_by_role("button", name="Restore", exact=True)).to_have_count(0)
-    viewer.get_by_label("Brand").select_option("workwise")
+    loading = []
+    viewer.route("**/api/brands/ceosuite/editor", lambda route: loading.append(route))
+    with viewer.expect_request("**/api/brands/ceosuite/editor"):
+        viewer.reload()
+    expect(viewer.locator("#brand")).to_be_disabled()
+    expect(viewer.locator("#review-status")).to_have_text("Loading…")
+    assert len(loading) == 1
+    loading.pop().continue_()
+    expect(viewer.locator("#brand")).to_be_enabled(timeout=20000)
+    wise_revision = viewer.request.get(origin + "/api/brands/workwise/editor").json()["liveRevision"]
+    viewer.route("**/cms-revision.json", lambda route: route.fulfill(json={"brands":{"workwise":wise_revision}}))
+    viewer.locator("#brand").select_option("workwise")
+    expect(viewer.locator("#delivery")).to_contain_text("Live on the website")
+    assert viewer.evaluate("localStorage.getItem('cms-delivery-workwise')") is None
     expect(viewer.locator("html")).to_have_attribute("data-brand", "workwise")
     assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#175cd3"
     expect(viewer.get_by_role("button", name="Offices & cities")).to_be_visible()

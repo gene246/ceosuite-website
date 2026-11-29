@@ -1091,8 +1091,8 @@ async function loadBrand() {
   status(state.status);
   if(state.mode==='github'&&state.liveRevision) {
     const stored=readDelivery(brandSelect.value);
-    if(stored?.revision===state.liveRevision||Object.values(state.published).some(rows=>Object.keys(rows).length))
-      watchDelivery(brandSelect.value,stored?.revision===state.liveRevision?stored:{revision:state.liveRevision,started:Date.now()});
+    const pending=stored?.revision===state.liveRevision;
+    watchDelivery(brandSelect.value,pending?stored:{revision:state.liveRevision},pending);
   }
   if(state.mode==='disk'&&state.status.publication?.state==='building') watchPublication(brandSelect.value,state.status.publication);
   if(state.mode==='disk'&&state.status.publication?.state==='failed') show(state.status.publication.message,true);
@@ -1118,11 +1118,13 @@ function deliveryStep(step,text) {
 function readDelivery(brand) {
   try {return JSON.parse(localStorage.getItem('cms-delivery-'+brand));} catch {return null;}
 }
-function watchDelivery(brand,entry) {
+function watchDelivery(brand,entry,pending=true) {
   stopDelivery();
   const run=deliveryRun;
-  try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
-  deliveryStep(2,'Changes saved. Waiting for website checks and deployment.');
+  if(pending) {
+    try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
+    deliveryStep(2,'Changes saved. Waiting for website checks and deployment.');
+  }
   const poll=async()=>{
     if(run!==deliveryRun)return;
     try {
@@ -1131,10 +1133,18 @@ function watchDelivery(brand,entry) {
       if(run!==deliveryRun)return;
       if(marker?.brands?.[brand]===entry.revision) {
         deliveryStep(3,'Live on the website');
+        if(readDelivery(brand)?.revision===entry.revision) {
+          try {localStorage.removeItem('cms-delivery-'+brand);} catch {}
+        }
         return;
       }
     } catch { /* A restarting frontend can briefly be unreachable. */ }
     if(run!==deliveryRun)return;
+    if(!pending) {
+      deliveryStep(2,'Checking which version is live on the website…');
+      deliveryTimer=setTimeout(poll,30000);
+      return;
+    }
     const delayed=Date.now()-entry.started>15*60000;
     if(delayed) deliveryStep(2,'Saved. The website has not confirmed this update yet. Check the deployment status.');
     deliveryTimer=setTimeout(poll,delayed?30000:8000);
@@ -1223,9 +1233,10 @@ async function signInView() {
     login.hidden=true;
     document.body.dataset.view='editor';
     get('action-hint').after(get('message'));
+    brandSelect.disabled=true;
     editor.hidden=false;
     get('logout').hidden=false;
-    await loadBrand();
+    try {await loadBrand();} finally {brandSelect.disabled=false;}
   } catch(error) {
     show(error.message,true);
   }
