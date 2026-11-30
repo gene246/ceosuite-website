@@ -111,11 +111,11 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
       version:digest(published[brand])+':'+digest(draft)};
   }
 
-  async function saveBatch(brand,version,records,_auditId,{publish=false}={}) {
+  async function saveBatch(brand,version,records,_auditId,{publish=false,prepare=content=>content}={}) {
     return queue(async()=>{
       const state=await readState(brand);
       sameVersion(version,state.version);
-      const content=applyRecords(state.draft,records);
+      const content=prepare(applyRecords(state.draft,records));
       const snapshot=snapshotFor({...state.draftSnapshot.brands,[brand]:content});
       validateSnapshot(snapshot,{draft:true});
       if(publish) prepareSnapshot(snapshotFor({...state.published,[brand]:content}));

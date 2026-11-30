@@ -25,7 +25,8 @@ export function keysOf(snapshot) {
     const slots=Object.entries(content.media).filter(([slot])=>slot!==exteriorSlot||!content.offices['centennial-tower']?.archived).map(([,key])=>key);
     const pagePhotos=Object.values(content.pages).flatMap(page=>Object.values(page).flatMap(fields=>
       Object.entries(fields).filter(([id])=>id.startsWith('photo-')).map(([,key])=>key)));
-    return [...slots, ...pagePhotos, ...Object.values(content.offices).filter(office => !office.archived).map(office => office.photo)];
+    return [...slots, ...pagePhotos, ...Object.values(content.offices).filter(office => !office.archived)
+      .flatMap(office => [office.photo, ...(office.exterior || []), ...(office.interior || [])])];
   }).filter(Boolean))];
 }
 

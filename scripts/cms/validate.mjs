@@ -1,6 +1,7 @@
 import {brands,categories,exteriorSlot,keyPattern,languagePattern,maxSnapshotBytes,revisionPattern,slugPattern} from './snapshot.mjs';
 import {officeFile,pageFields,pageList,regionBaseline,repoOffices} from './baseline.mjs';
 import {regionalSettings,routeCatalog,routeSlug} from '../locale-routes.mjs';
+import {priceModes} from './pricing.mjs';
 
 export class ContentError extends Error {
   status = 422;
@@ -13,7 +14,7 @@ const own = (value,key) => Object.hasOwn(value,key);
 const validText = (value,max=1500) => typeof value==='string' && value.length<=max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
 const nonempty = value => typeof value==='string' && Boolean(value.trim());
 const plain = (row,keys) => requireThat(object(row) && Object.keys(row).every(key=>keys.includes(key)), 'Unsupported fields were submitted.');
-const officeKeys = ['archived','redirect','name','market','city','address','lat','lon','headline','description','hours','phone','email','info','photo','translations','amenities','services'];
+const officeKeys = ['archived','redirect','name','market','city','address','lat','lon','headline','description','hours','phone','email','info','photo','translations','amenities','services','exterior','interior','pricing'];
 const marketKeys = ['archived','redirect','name','order','currency','languages','defaultLanguage'];
 const contactKeys = ['phone','email','address','whatsapp','facebook','linkedin','instagram'];
 
@@ -99,14 +100,28 @@ export function validateBrand(brand,data,{draft=false}={}) {
     const office={...baseline[id]?.office,...row};
     if (brand==='workwise') requireThat(office.market==='hk' && office.city==='Hong Kong','Work Wise offices must be in Hong Kong.');
     for (const [key,value] of Object.entries(row)) {
-      if (['lat','lon','archived','translations'].includes(key)) continue;
+      if (['lat','lon','archived','translations','exterior','interior','pricing'].includes(key)) continue;
       at(validText(value,key==='description'||key==='info'?16000:700),key, 'Invalid office '+key+'.');
     }
     if (row.services) at(row.services.split('\n').filter(line=>line.trim()).every(line=>{
       const parts=line.split('|').map(part=>part.trim());
       return parts.length===2 && parts.every(Boolean);
     }),'services','Enter a name and approved details for each service.');
-    requireThat(!own(baseline,id)||(!row.amenities&&!row.services),'Edit the existing showcase sections from Pages.');
+    requireThat(!own(baseline,id)||(!row.amenities&&!row.services&&!row.pricing),'Edit the existing showcase sections from Pages.');
+    for (const [key,max] of [['exterior',8],['interior',12]]) {
+      if (row[key]===undefined) continue;
+      at(Array.isArray(row[key]) && row[key].length<=max && new Set(row[key]).size===row[key].length &&
+        row[key].every(photo=>typeof photo==='string'&&keyPattern.test(photo)&&photo.startsWith(brand+'/')),key,
+        'Choose up to '+max+' '+key+' photos from this brand.');
+    }
+    if (row.exterior) at(row.exterior.length>0 && row.photo===row.exterior[0],'exterior','Add at least one exterior photo.');
+    if (row.pricing!==undefined) {
+      const {currency,mode,amounts}=row.pricing||{};
+      const lines=String(row.services||'').split(/\n/).filter(line=>line.trim());
+      at(object(row.pricing) && Object.keys(row.pricing).every(key=>['currency','mode','amounts'].includes(key)) &&
+        /^[A-Z]{3}$/.test(currency) && priceModes.includes(mode) && Array.isArray(amounts) && amounts.length===lines.length &&
+        amounts.every(amount=>Number.isFinite(amount)&&amount>0&&amount<1e13),'pricing','Enter a price above zero for each service.');
+    }
     if (row.translations!==undefined) {
       requireThat(object(row.translations),'Enter office text for a supported language.');
       for (const [locale,copy] of Object.entries(row.translations)) {

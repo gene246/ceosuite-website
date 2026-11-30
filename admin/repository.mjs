@@ -102,11 +102,11 @@ export function createRepository({base,owner,repo,request},staged) {
     return entries;
   }
 
-  async function saveBatch(brand,version,records,auditId,{publish=false}={}) {
+  async function saveBatch(brand,version,records,auditId,{publish=false,prepare=content=>content}={}) {
     const state=await readState(brand);
     if(state.version!==version) throw stale();
     await checkBase(brand,state);
-    const next=applyRecords(state.draft,records);
+    const next=prepare(applyRecords(state.draft,records));
     if(publish) prepareSnapshot(snapshotFor({...state.published,[brand]:next}));
     const label=records.length===1?records[0].category+' '+records[0].id:records.length+' edits';
     return writeDraft(brand,state,next,state.hiddenVersions,label,auditId);

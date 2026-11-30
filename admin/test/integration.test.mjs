@@ -24,6 +24,9 @@ import {copyPublishedMedia,prepareSnapshot} from '../../scripts/cms/managed.mjs'
 import {loadRepositoryContent,photoFile} from '../../scripts/cms/content.mjs';
 import {exteriorSlot,keysOf} from '../../scripts/cms/snapshot.mjs';
 
+// Fixed exchange rates keep publication tests offline and predictable.
+const ratesFetch=async()=>Response.json({result:'success',rates:{USD:1,SGD:1.35,HKD:7.8}});
+
 const password='Fixture passphrase for tests only';
 const ceo='/api/brands/ceosuite',wise='/api/brands/workwise';
 const editions=(locales,base)=>Object.fromEntries(locales.map(locale=>[locale,
@@ -111,7 +114,7 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   const passwordHash=await hashPassword(password);
   const accounts=new Map(['super','seo','viewer'].map(role=>[role+'@test.invalid',
     {email:role+'@test.invalid',role,brands:['ceosuite','workwise'],passwordHash}]));
-  const app=createApp({accounts,disk,photos,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
+  const app=createApp({accounts,disk,photos,ratesFetch,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
   server.on('request',app);
   t.after(async()=>{
     await Promise.all([front,server].map(service=>new Promise(resolve=>service.close(resolve))));
@@ -198,8 +201,10 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   const editions=[...editors.supportedLocales,'en-aa','en-ab'];
   const offices=[['batch-city-a','aa','First fixture city'],['batch-city-b','ab','Second fixture city']].map(([id,market,city])=>{
     const copy={name:city+' office',city,address:'1 Example Street',headline:city+' workspace',description:'A fixture office.'};
-    return {category:'offices',id,value:{...copy,market,lat:1,lon:1,photo:upload.key,
-      translations:Object.fromEntries(editions.map(edition=>[edition,copy]))}};
+    const priced=market==='aa'?{services:'Hot desk | USD 1,000',pricing:{currency:'USD',mode:'auto',amounts:[1000]},
+      exterior:[upload.key],interior:[upload.key]}:{};
+    return {category:'offices',id,value:{...copy,market,lat:1,lon:1,photo:upload.key,...priced,
+      translations:Object.fromEntries(editions.map(edition=>[edition,market==='aa'?{...copy,services:'Hot desk | USD 1,000'}:copy]))}};
   });
   const batch={version:editors.draft.version,changes:[...markets,...offices,{category:'pages',id:'index.html',
     value:{'en-sg':{[photoField]:upload.key,[heading]:'A page updated with the country batch'}}}]};
@@ -219,6 +224,10 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   assert.equal(published.markets.ab.name,'Fixture Country B');
   assert.equal(published.offices['batch-city-a'].city,'First fixture city');
   assert.equal(published.offices['batch-city-b'].city,'Second fixture city');
+  // Auto prices follow each edition's country currency at the publish-time rate.
+  assert.equal(published.offices['batch-city-a'].translations['en-sg'].services,'Hot desk | SGD 1,350');
+  assert.equal(published.offices['batch-city-a'].translations['en-aa'].services,'Hot desk | USD 1,000');
+  assert.deepEqual(published.offices['batch-city-a'].interior,[upload.key]);
   assert.equal(published.pages['index.html']['en-sg'][photoField],upload.key);
 });
 
@@ -289,7 +298,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   await once(server,'listening');
   const origin='http://127.0.0.1:'+server.address().port;
   const cmsEnv={CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')};
-  const app=createApp({accounts,github,env:cmsEnv,
+  const app=createApp({accounts,github,env:cmsEnv,ratesFetch,
     mapFetch:async url=>{
       assert.equal(url.searchParams.get('countrycodes'),'sg');
       return Response.json([{display_name:'Test Street',lat:'1.3',lon:'103.9'}]);
@@ -570,7 +579,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
     .listen(0,'127.0.0.1');
   await once(splitFrontend,'listening');
   const splitOrigin='http://127.0.0.1:'+splitFrontend.address().port;
-  const splitApp=createApp({accounts,github,env:{CMS_ORIGIN:splitOrigin,CMS_PATH_ROUTING:'1',CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
+  const splitApp=createApp({accounts,github,ratesFetch,env:{CMS_ORIGIN:splitOrigin,CMS_PATH_ROUTING:'1',CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
   splitBackend.on('request',splitApp);
   t.after(async()=>{
     await Promise.all([splitFrontend,splitBackend].map(service=>new Promise(resolve=>service.close(resolve))));
@@ -597,7 +606,7 @@ test('A custom HTTPS origin signs in behind a configured non-Render proxy',async
   const github={base:'main',repo:'example/site'};
   assert.throws(()=>createApp({accounts,github,env:{...env,CMS_ORIGIN:''}}),/CMS_ORIGIN/);
   assert.throws(()=>createApp({accounts,github,env:{...env,CMS_TRUST_PROXY:'true'}}),/CMS_TRUST_PROXY/);
-  const app=createApp({accounts,github,env});
+  const app=createApp({accounts,github,env,ratesFetch});
   server.on('request',app);
   t.after(async()=>{await new Promise(resolve=>server.close(resolve));await app.locals.close();});
   const remote=client(url,{publicOrigin,forwardHeaders:{'X-Forwarded-Proto':'https','X-Forwarded-For':'198.51.100.10'}});

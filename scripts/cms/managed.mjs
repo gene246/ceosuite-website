@@ -26,6 +26,8 @@ function actualOffices(brand, changes, markets) {
     const market=markets[office.market];
     const country=market.name;
     const photo=office.photo ? photoPath(office.photo) : '';
+    // Exterior photos front the globe and cards; interior photos join them on the office page.
+    const exterior=(office.exterior||[]).map(photoPath), interior=(office.interior||[]).map(photoPath);
     const map=patch && Number.isFinite(office.lat) && Number.isFinite(office.lon) ?
       'https://maps.google.com/maps?q='+office.lat+','+office.lon+'&z=16&output=embed' : original?.record.map;
     const record={...original?.record};
@@ -52,7 +54,8 @@ function actualOffices(brand, changes, markets) {
         map,detailAddress:office.address,locationLine:office.address,
         description:brand==='ceosuite'?lines(office.description,/\n\s*\n/):office.description,
         buildingInfo:lines(office.info,/\n/),access:lines(office.info,/\n/),
-        cover:photo||record.cover,gallery:photo?[photo,...(record.gallery||[]).slice(1)]:record.gallery||[],
+        cover:photo||record.cover,gallery:exterior.length||interior.length?[...(exterior.length?exterior:[photo||record.cover].filter(Boolean)),
+          ...(interior.length?interior:(record.gallery||[]).slice(1))]:photo?[photo,...(record.gallery||[]).slice(1)]:record.gallery||[],
         heroImage:photo||record.heroImage,cardImage:photo||record.cardImage,
         prices:record.prices||services.map(([service,price])=>({service,price})),
         highlights:record.highlights||amenities,perks:record.perks||amenities,
@@ -61,7 +64,7 @@ function actualOffices(brand, changes, markets) {
     } else if (market.name!==regionBaseline()[office.market]?.name) {
       record.country=country;
     }
-    return [id,{id,file,office,original,patch,record,photo,country}];
+    return [id,{id,file,office,original,patch,record,photo,exterior,country}];
   }));
 }
 
@@ -119,12 +122,12 @@ function globeFor(brand,offices,media,world) {
     });
   }
   for (const row of Object.values(offices)) {
-    const {office,original,country,photo,file,patch}=row;
+    const {office,original,country,photo,exterior,file,patch}=row;
     if ((!patch && !world[office.market]?.customName) || office.archived) continue;
     const pin={...original?.pin,name:office.name,address:office.address,country,href:'/'+brand+'/'+file,lat:office.lat,lon:office.lon,
       translations:Object.fromEntries(Object.entries(office.translations||{}).map(([locale,copy])=>[locale,
         {name:copy.name,address:copy.address,city:copy.city}]))};
-    if (photo) Object.assign(pin,{image:photo,exteriorPhotos:[photo]});
+    if (photo) Object.assign(pin,{image:photo,exteriorPhotos:exterior.length?exterior:[photo]});
     let city=groups.find(group=>group.name===office.city && (!group.country||group.country===country));
     if (!city) {city={name:office.city,country,lat:office.lat,lon:office.lon,offices:[]};groups.push(city);}
     city.offices.push(pin);

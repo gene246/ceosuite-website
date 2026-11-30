@@ -1,9 +1,9 @@
 import {translateOfficeTexts} from './mymemory.js';
-import {fillOfficeEditions} from './office-translations.js';
+import {mountListingFlow,openListingAt} from './listing-flow.js';
 import {bindVisualPage} from './visual-page.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
-const categories={pages:'Website pages',offices:'Offices & cities',markets:'Countries',media:'Other photos',contact:'Contact & social',history:'Version history'};
+const categories={pages:'Website pages',offices:'Building listings',markets:'Countries',media:'Other photos',contact:'Contact & social',history:'Version history'};
 const brands={ceosuite:'CEO SUITE',workwise:'Work Wise'};
 const officeNames={name:'Building name',market:'Country',city:'City',address:'Complete address',headline:'Showcase headline',
   description:'Description',info:'Building details',hours:'Opening hours',phone:'Phone',
@@ -12,7 +12,6 @@ const contactNames={phone:'Main phone',email:'Email',address:'Address',whatsapp:
   linkedin:'LinkedIn URL',instagram:'Instagram URL'};
 const mediaNames={'centennial-tower-exterior':'Centennial Tower globe exterior'};
 const recordLabels={pages:'Page',offices:'Office',markets:'Market',media:'Photo slot',contact:'Contact set'};
-const slugHint='Lowercase letters, numbers and single hyphens. This becomes part of the public web address and cannot be changed later.';
 const maxPhotoBytes=8*1024*1024;
 let csrf='', state, category='pages', selected='', locale='', busy=false, dirty=false, editable=false, hintId=0;
 let activeForm, collectEdit, visiblePageFields={};
@@ -138,8 +137,10 @@ function task(fn) {
     try {await fn(event);} catch(error) {
       if(['offices','markets','pages','contact','media'].includes(error.location?.category)&&error.location.brand===brandSelect.value) {
         category=error.location.category;selected=error.location.id;locale=error.location.edition||'';
+        if(category==='offices') openListingAt(error.location);
         await render();
-        error.input=activeForm?.elements.namedItem(error.location.field);
+        error.input=category==='offices'?panel.querySelector('[data-field="'+CSS.escape(error.location.field||'')+'"]'):
+          activeForm?.elements.namedItem(error.location.field);
         if(category==='pages') activeForm?.showField?.(error.location.field);
       }
       target=highlight(error.input,error.message);
@@ -255,17 +256,22 @@ function ask({title,description='',content,accept,cancel='Cancel'}) {
   });
 }
 
+function queueChange(change) {
+  const key=change.category+':'+change.id;
+  if(equal(state.draft.content[change.category][change.id],change.value??undefined)) queue().delete(key);
+  else {
+    if(!queue().has(key)&&queue().size>=100) throw Error('Save these changes before adding more items.');
+    if(!queue().size) queueVersions.set(brandSelect.value,state.draft.version);
+    queue().set(key,change);
+  }
+  if(change.category==='markets') updateLocales();
+  syncActions();
+}
 async function keepEdits() {
   if(!dirty||!collectEdit) return true;
   if(activeForm?.checkValidity()) {
     const change=collectEdit();
-    const key=change.category+':'+change.id;
-    if(equal(state.draft.content[change.category][change.id],change.value??undefined)) queue().delete(key);
-    else {
-      if(!queue().has(key)&&queue().size>=100) throw Error('Save these changes before adding more items.');
-      if(!queue().size) queueVersions.set(brandSelect.value,state.draft.version);
-      queue().set(key,change);
-    }
+    queueChange(change);
     markDirty(false);
     afterQueue?.(change);
     return true;
@@ -377,7 +383,6 @@ async function confirmDiff(title,rows,description,accept,before,after,revision) 
 function selectionLabel(type,id,label) {
   return label+(difference(type,id)?' · Changed':Object.hasOwn(state.published[type],id)?' · Published':'');
 }
-function mapUrl(lat,lon) {return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lon);}
 const photoTypes=['image/jpeg','image/png','image/webp'];
 async function uploadPhoto(file) {
   if(!photoTypes.includes(file.type)) throw Error('Choose a JPEG, PNG or WebP photo.');
@@ -575,276 +580,33 @@ function titleCounter(input) {
   input.addEventListener('input',update);
   update();
 }
-function listField(parent,name,label,value,{paired}={}) {
-  const set=make('fieldset',null,parent);
-  make('legend',label,set);
-  const hidden=make('input',null,set);hidden.type='hidden';hidden.name=name;
-  const rows=make('div',null,set);
-  const update=()=>{
-    hidden.value=[...rows.children].map(row=>{
-      const [first,second]=[...row.querySelectorAll('input')].map(input=>input.value.trim());
-      return first?(paired&&second?first+' | '+second:first):'';
-    }).filter(Boolean).join('\n');
-    hidden.dispatchEvent(new Event('input',{bubbles:true}));
-  };
-  function add(line='') {
-    const row=make('div',null,rows);row.className='list-row';
-    const separator=paired?line.indexOf('|'):-1;
-    const first=field(row,'',paired?'Name':'Item',separator<0?line:line.slice(0,separator).trim(),{readOnly:!editable});
-    const second=paired?field(row,'',paired,separator<0?'':line.slice(separator+1).trim(),{readOnly:!editable,required:editable&&Boolean(first.value)}):null;
-    row.oninput=()=>{
-      if(second) {
-        first.required=Boolean(second.value.trim());
-        first.setCustomValidity(first.value.includes('|')?'Enter the name and details in separate fields.':'');
-        second.required=Boolean(first.value.trim());
-        second.setCustomValidity(second.value.includes('|')?'Enter this service’s details in plain text.':'');
-      }
-      update();
-    };
-    if(editable) {
-      const remove=make('button','Remove',row);remove.type='button';remove.className='quiet';
-      remove.onclick=()=>{row.remove();update();};
-    }
-    return first;
-  }
-  for(const line of (value||'').split(/\r?\n/).filter(line=>line.trim())) add(line);
-  hidden.value=value||'';
-  if(editable) {
-    const button=make('button','Add item',set);button.type='button';button.className='quiet';
-    button.onclick=()=>add().focus();
-  }
-  return hidden;
-}
 function effective(type) {
   const queued=[...queue()?.values()||[]].filter(row=>row.category===type).map(row=>row.id);
   return Object.fromEntries([...new Set([...Object.keys(state[type]),...Object.keys(state.draft.content[type]),...queued])]
     .filter(id=>state[type][id]||record(type,id)).map(id=>[id,{...state[type][id],...record(type,id)}]));
 }
-async function offices() {
-  const all=effective('offices');
-  selectRecord([...Object.entries(all).map(([id,row])=>[id,selectionLabel('offices',id,row.name+(row.archived?' · Archived':''))]),
-    ...(editable?[['new','Add an office or city']]:[])]);
-  const current=all[selected]||{};
-  const form=beginForm();
-  const isNew=selected==='new';
-  // Grouped so related fields sit together at every width.
-  const groupOf={name:'basics',market:'basics',city:'basics',headline:'basics',description:'basics',info:'basics',
-    address:'location',lat:'location',lon:'location',hours:'contact',phone:'contact',email:'contact',archived:'status',redirect:'status'};
-  const grids={};
-  for(const [key,legend] of [['basics','Basics'],['location','Location'],['contact','Opening hours and contact'],['status','Status']]) {
-    const set=make('fieldset',null,form);
-    make('legend',legend,set);
-    grids[key]=make('div',null,set);
-    grids[key].className='fields';
-  }
-  if(isNew) field(grids.basics,'slug','Website address name','',{required:true,pattern:'[a-z0-9]+(-[a-z0-9]+)*',hint:slugHint});
-  else make('p','Permanent URL slug: '+selected,grids.basics);
-  const markets=brandSelect.value==='workwise'?{hk:{name:'Hong Kong'}}:effective('markets');
-  const officeFields=Object.entries(officeNames).filter(([key])=>brandSelect.value!=='workwise'||key!=='headline');
-  for(const [key,name] of officeFields) {
-    let choices;
-    if(key==='market') choices=Object.entries(markets).filter(([id,row])=>!row.archived||id===current.market).map(([id,row])=>[id,row.name]);
-    if(key==='redirect') choices=[['','Show the site 404 page'],...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])];
-    const value=current[key]??(key==='market'?Object.keys(markets)[0]:key==='city'&&brandSelect.value==='workwise'?'Hong Kong':'');
-    if(key==='info') {
-      listField(grids.basics,key,'Building details',value);
-      continue;
-    }
-    field(grids[groupOf[key]],key,key==='market'?'Country':name,value,
-      {choices,type:['lat','lon'].includes(key)?'number':key==='archived'?'checkbox':['description','info'].includes(key)?'textarea':'text',
-        required:['name','city','address'].includes(key),readOnly:key==='city'&&brandSelect.value==='workwise'});
-  }
-  form.elements.lat.min=-90;form.elements.lat.max=90;
-  form.elements.lon.min=-180;form.elements.lon.max=180;
-  if(isNew) {
-    let automatic=true;
-    const {name,slug}=form.elements;
-    slug.oninput=()=>{automatic=!slug.value;};
-    name.oninput=()=>{
-      if(automatic) slug.value=name.value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-        .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,90).replace(/-$/,'');
-    };
-  }
-  const customShowcase=!Object.hasOwn(state.offices,selected);
-  const serviceDetail=brandSelect.value==='ceosuite'?'Approved price':'Description';
-  if(customShowcase) {
-    listField(grids.basics,'amenities','Amenities',current.amenities);
-    listField(grids.basics,'services','Available services',current.services,{paired:serviceDetail});
-  }
-  if(editable) {
-    const matches=make('div',null,grids.location);
-    const {address,market,lat,lon}=form.elements;
-    action(grids.location,'Find coordinates from address',async()=>{
-      matches.replaceChildren();
-      if(address.value.trim().length<3) throw fieldProblem(address,'Enter the street address before searching for the map pin.');
-      const result=await api(endpoint('/map-matches'),{method:'POST',json:{address:address.value,market:market.value}});
-      if(!result.matches.length) throw fieldProblem(address,'No map match in this country. Try a building name or street address, or enter coordinates manually.');
-      make('p','Choose the matching address to fill latitude and longitude.',matches);
-      for(const place of result.matches) action(matches,place.label,()=>{
-        lat.value=place.lat;lon.value=place.lon;
-        for(const input of [lat,lon]) input.dispatchEvent(new Event('input',{bubbles:true}));
-        matches.replaceChildren();
-        show('Map pin filled for '+place.label+'. Check it using Open pin in Maps.');
-      });
-    });
-    for(const input of [address,market]) input.addEventListener('input',()=>matches.replaceChildren());
-    const credit=make('p','Address search uses ',grids.location);credit.className='hint';
-    const attribution=make('a','© OpenStreetMap contributors',credit);attribution.href='https://www.openstreetmap.org/copyright';attribution.target='_blank';attribution.rel='noopener';
-  }
-  action(grids.location,'Open pin in Maps',async()=>{
-    const lat=form.elements.lat.value,lon=form.elements.lon.value;
-    if(!lat||!lon||!form.elements.lat.checkValidity()||!form.elements.lon.checkValidity()) throw fieldProblem(!lat?form.elements.lat:form.elements.lon,'Enter coordinates or use Find coordinates from address.');
-    window.open(mapUrl(lat,lon),'_blank','noopener');
-  });
-  redirectWhenArchived(form);
-  const languages=brandSelect.value==='workwise'?state.supportedLocales:Object.entries(markets)
-    .filter(([,market])=>!market.archived).flatMap(([id,market])=>market.languages.map(lang=>lang+'-'+id));
-  const translations=structuredClone(current.translations||{});
-  const translated=make('details',null,form);
-  make('summary','Content for each language',translated);
-  const translationStatus=make('p',null,translated);
-  const preferredLocale=languages.find(edition=>edition.endsWith('-'+current.market));
-  const language=field(translated,'translationLocale','Language edition',locale&&languages.includes(locale)?locale:preferredLocale||languages[0],{choices:languages});
-  const tools=make('div',null,translated);
-  tools.className='actions';
-  const words=make('div',null,translated);
-  const localizedKeys=['name','city','address','headline','description','info','hours','amenities','services'];
-  const editionNames={name:'Office title in this edition',city:'Locality in this edition',
-    address:'Postal location in this edition',headline:'Showcase heading in this edition',
-    description:'Showcase body in this edition',info:'Building details in this edition',
-    hours:'Opening times in this edition'};
-  const translatedFields=[...officeFields.filter(([key])=>localizedKeys.includes(key)),
-    ['amenities','Facilities in this edition'],['services','Services in this edition']];
-  if(customShowcase&&editable) {
-    translated.open=true;
-    const source=()=>Object.fromEntries(localizedKeys.map(key=>[key,form.elements[key]?.value.trim()||'']));
-    make('p',state.cloudTranslation?'Azure translates missing office text.':'Available browser language packs translate locally. MyMemory translates the remaining office text.',translated).className='hint';
-    action(tools,'Auto translate all editions',async()=>{
-      const main=source();
-      if(!main.name&&!main.description) throw fieldProblem(form.elements.name,'Enter the English office name or description under Basics first.');
-      show('Translating missing office details for each edition…');
-      const failures=new Set();
-      const {filled,failed}=await fillOfficeEditions({editions:languages,translations,source:main,
-        keepPrices:brandSelect.value==='ceosuite',translate:async(language,texts)=>{
-          if(!state.cloudTranslation&&window.Translator) {
-            let model;
-            try {
-              const pair={sourceLanguage:'en',targetLanguage:language==='zh-Hans'?'zh':language};
-              if(!window.Translator.availability||await window.Translator.availability(pair)==='available') {
-                model=await window.Translator.create(pair);
-                const results=[];
-                for(const text of texts) results.push(await model.translate(text));
-                return results;
-              }
-            } catch { /* Use the server when a local pack cannot translate this language. */ }
-            finally {model?.destroy();}
-          }
-          if(!state.cloudTranslation) return translateOfficeTexts(language,texts);
-          return (await api(endpoint('/translate'),{method:'POST',json:{language,texts},quiet:true})).texts;
-        },onError:error=>failures.add(error.message)});
-      if(filled) markDirty(true);
-      renderLanguageContent();
-      show(failed.length?'Translation unavailable for '+failed.join(', ')+'. '+[...failures].join(' '):
-        'Review the edition text below, then save when ready.',Boolean(failed.length));
-    });
-    action(tools,'Use English for remaining fields',()=>{
-      const main=source();
-      let changed=false;
-      for(const edition of languages) {
-        for(const [key,value] of Object.entries(main)) {
-          if(!value||translations[edition]?.[key]?.trim()) continue;
-          (translations[edition]||={})[key]=value;
-          changed=true;
-        }
+async function translateTexts(language,texts) {
+  if(!state.cloudTranslation&&window.Translator) {
+    let model;
+    try {
+      const pair={sourceLanguage:'en',targetLanguage:language==='zh-Hans'?'zh':language};
+      if(!window.Translator.availability||await window.Translator.availability(pair)==='available') {
+        model=await window.Translator.create(pair);
+        const results=[];
+        for(const text of texts) results.push(await model.translate(text));
+        return results;
       }
-      if(changed) markDirty(true);
-      renderLanguageContent();
-    });
+    } catch { /* Use the server when a local pack cannot translate this language. */ }
+    finally {model?.destroy();}
   }
-  function updateTranslationStatus() {
-    const required=brandSelect.value==='ceosuite'?['name','city','address','headline','description']:['name','city','address','description'];
-    for(const key of ['info','hours','amenities','services']) if(form.elements[key]?.value.trim()) required.push(key);
-    const incomplete=languages.filter(lang=>required.some(key=>!translations[lang]?.[key]?.trim()));
-    translationStatus.textContent=customShowcase?(incomplete.length?
-      'Enter the main office details in English, then auto translate to fill missing fields. '+incomplete.length+' of '+languages.length+' editions still need content.':
-      'All editions have the required text. Review any edition below before saving.'):'Select an edition to edit its office details.';
-  }
-  form.addEventListener('input',updateTranslationStatus);
-  function renderLanguageContent() {
-    locale=language.value;
-    updateTranslationStatus();
-    words.replaceChildren();
-    for(const [key,name] of translatedFields) {
-      const base=state.offices[selected]?.[key]||'';
-      const value=translations[language.value]?.[key]??base;
-      const input=['info','amenities','services'].includes(key)?
-        listField(words,'language-'+key,editionNames[key]||name,value,{paired:key==='services'?serviceDetail:undefined}):
-        field(words,'language-'+key,editionNames[key]||name,value,{type:key==='description'?'textarea':'text'});
-      input.oninput=()=>{
-        const copy=translations[language.value]||={};
-        if(input.value.trim()) copy[key]=input.value.trim();
-        else delete copy[key];
-        if(!Object.keys(copy).length) delete translations[language.value];
-      };
-    }
-  }
-  language.oninput=event=>event.stopPropagation();
-  language.onchange=()=>{locale=language.value;renderLanguageContent();};
-  renderLanguageContent();
-  let photo=current.photo;
-  const original=current.originalPhoto?endpoint('/office-photo/'+selected):null;
-  const officePreview=make('section',null);
-  officePreview.className='office-preview';
-  form.prepend(officePreview);
-  make('h3','Office preview · main copy',officePreview);
-  const preview=photoPanel(officePreview,original,photo,async key=>{photo=key;markDirty(true);show('Photo ready. Save changes to apply it.');});
-  const copy=make('div',null,officePreview);copy.className='office-preview-copy';
-  for(const [key,tag,label] of [['name','h3','Building name'],['headline','h4','Showcase headline'],['address','p','Address'],['description','p','Description']]) {
-    const input=form.elements[key];
-    if(!input) continue;
-    const node=make(tag,input.value||label,copy);
-    if(editable) {
-      node.contentEditable='plaintext-only';
-      node.role='textbox';
-      node.setAttribute('aria-label','Edit '+label+' on the preview');
-      node.onfocus=()=>{if(!input.value) node.textContent='';};
-      node.onblur=()=>{if(!input.value) node.textContent=label;};
-      node.oninput=()=>{
-        input.value=node.innerText;
-        input.dispatchEvent(new Event('input',{bubbles:true}));
-      };
-    }
-    input.addEventListener('input',()=>{if(document.activeElement!==node) node.textContent=input.value||label;});
-  }
-  if(original&&editable) action(officePreview,'Use original photo',async()=>{
-    if(!photo) {show('The original photo is already selected.');return;}
-    if(!await ask({title:'Use the original photo?',description:'Select Save changes to apply it.',accept:'Use original'})) return;
-    photo=null;
-    preview.src=original;
-    preview.alt='Original photo';
-    markDirty(true);
-  });
-  submit(form,()=>{
-    const id=isNew?form.elements.slug.value.trim():selected;
-    if(isNew&&Object.hasOwn(all,id)) throw fieldProblem(form.elements.slug,'This office URL is already in use.');
-    const values={};
-    for(const [key] of officeFields) {
-      const input=form.elements[key];
-      if(key==='archived') {if(input.checked||current.archived) values[key]=input.checked;continue;}
-      if(key==='redirect'&&!form.elements.archived.checked) continue;
-      const value=input.value.trim();
-      if(['lat','lon'].includes(key)) {
-        if(value!==''&&Number(value)!==state.offices[id]?.[key]) values[key]=Number(value);
-      } else if((value||Object.hasOwn(state.offices[id]||{},key))&&value!==(state.offices[id]?.[key]??'')) values[key]=value;
-    }
-    if(Object.keys(translations).length) values.translations=translations;
-    if(customShowcase) for(const key of ['amenities','services']) {
-      const value=form.elements[key].value.trim();
-      if(value) values[key]=value;
-    }
-    if(photo) values.photo=photo;
-    return edit('offices',id,Object.keys(values).length?values:null);
-  },change=>{selected=change.id;});
+  if(!state.cloudTranslation) return translateOfficeTexts(language,texts);
+  return (await api(endpoint('/translate'),{method:'POST',json:{language,texts},quiet:true})).texts;
+}
+async function offices() {
+  mountListingFlow({make,panel,show,ask,api,endpoint,uploadPhoto,uploadUrl,task,queueChange,saveChanges,effective,record,
+    state:()=>state,brand:()=>brandSelect.value,editable:()=>editable,translate:translateTexts,
+    queued:()=>[...queue().values()],rerender:render,
+    unqueue:change=>{queue().delete(change.category+':'+change.id);if(!queue().size) queueVersions.delete(brandSelect.value);if(change.category==='markets') updateLocales();syncActions();}});
 }
 async function markets() {
   const all=effective('markets');
@@ -1016,7 +778,7 @@ async function history() {
       if(editable&&!item.hidden) action(actions,'Restore',()=>compareVersion(item,true));
       if(editable&&(!item.current||item.hidden)) action(actions,item.hidden?'Show':'Hide',async()=>{
         const title=item.hidden?'Show this version in history?':'Hide this version from the list?';
-        const description=item.hidden?'The version will return to active history.':'Nothing is deleted: the commit stays in Git. You can show it again from Hidden versions.';
+        const description=item.hidden?'The version will return to active history.':'The commit stays in Git. You can show it again from Hidden versions.';
         if(!await ask({title,description,accept:item.hidden?'Show version':'Hide version'})) return;
         await updateVersion(item.id,version,item.hidden?'show':'hide',item.hidden?'Version is visible again.':'Version hidden from the list.');
       });
@@ -1210,6 +972,7 @@ async function saveChanges() {
   if(result.publication) watchPublication(brandSelect.value,result.publication);
   await render();
   if(result.publicationError) show(result.publicationError,true);
+  else if(result.priceNote) show(result.priceNote,true);
   else show(result.publication?'Changes saved. The website is being updated.':
     result.published?'Changes saved. The progress bar confirms when they are live.':'Everything is up to date.');
 }
@@ -1315,7 +1078,7 @@ const policies={
   terms:{title:'Terms & Conditions',paragraphs:[
     'Use this CMS only with an account issued to you and within your assigned permissions. Keep your credentials private and report suspected misuse to your administrator.',
     'You are responsible for checking the accuracy of your edits and having permission to use submitted text and images. Review previews and changes before saving or requesting publication.',
-    'Save changes starts the configured publishing process. The website updates after deployment.',
+    'Save changes publishes your edits. The website updates after deployment.',
     'Do not upload malicious content, attempt to bypass access controls or interfere with the service. Administrators may suspend access to protect the system. Contact your administrator for support or clarification.'
   ]}
 };

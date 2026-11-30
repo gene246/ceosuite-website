@@ -7,6 +7,12 @@ from playwright.sync_api import sync_playwright, expect
 origin = os.environ["CMS_BROWSER_ORIGIN"]
 cookie_name, cookie_value = os.environ["CMS_BROWSER_COOKIE"].split("=", 1)
 inputs = json.loads(os.environ["CMS_BROWSER_EXPECTED"])
+shots = os.environ.get("CMS_SCREENSHOTS")
+
+def shot(page, name):
+    """Save a full-page screenshot when CMS_SCREENSHOTS names a folder."""
+    if shots:
+        page.screenshot(path=os.path.join(shots, name + ".png"), full_page=True)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
@@ -157,9 +163,14 @@ with sync_playwright() as pw:
     preview.reload()
     expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
     preview.close()
-    editor.get_by_role("button", name="Offices & cities").click()
-    editor.locator("#content select[name=record]").select_option("fixture-office")
-    expect(editor.get_by_label("Complete address")).to_have_value("1 Test Street, Auckland")
+    editor.get_by_role("button", name="Building listings").click()
+    expect(editor.get_by_role("heading", name="What do you want to do?")).to_be_visible()
+    editor.get_by_role("button", name=re.compile("^Edit a building")).click()
+    editor.get_by_role("button", name=re.compile("^Fixture Office")).click()
+    expect(editor.get_by_label("Full address")).to_have_value("1 Test Street, Auckland")
+    expect(editor.locator(".lf-map iframe")).to_have_attribute("src", re.compile(r"q=-36\.85,174\.76"))
+    editor.get_by_role("button", name="← Home").click()
+    editor.get_by_role("dialog").get_by_role("button", name="Leave").click()
     # Exercise the new controls without changing shared fixture drafts.
     controls = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
     data = controls.request.get(origin + "/api/brands/ceosuite/editor").json()
@@ -172,22 +183,29 @@ with sync_playwright() as pw:
     data["draft"]["content"]["markets"]["nz"]["redirect"] = "sg"
     controls.route("**/api/brands/ceosuite/editor", lambda route: route.fulfill(json=data))
     controls.reload()
-    controls.get_by_role("button", name="Offices & cities", exact=True).click()
+    controls.get_by_role("button", name="Building listings", exact=True).click()
     expect(controls.locator("#editor")).to_have_js_property("inert", False)
-    controls.locator("select[name=record]").select_option("fixture-office")
+    # A removed building is listed separately and can be brought back.
+    controls.get_by_role("button", name=re.compile("^Edit a building")).click()
+    expect(controls.get_by_role("heading", name="Removed buildings")).to_be_visible()
+    controls.get_by_role("button", name=re.compile("^Fixture Office")).click()
+    controls.get_by_role("dialog").get_by_role("button", name="Bring back").click()
+    expect(controls.locator(".lf-queued")).to_contain_text("Fixture Office")
+    controls.locator(".lf-queued").get_by_role("button", name="Edit again").click()
     controls.route("**/api/brands/ceosuite/translate", lambda route: route.fulfill(json={
         "texts": ["译文" for _ in route.request.post_data_json["texts"]]
     }))
-    controls.get_by_role("button", name="Auto translate all editions").click()
+    controls.get_by_role("button", name=re.compile("Languages$")).click()
+    controls.get_by_label("Select all languages").check()
+    controls.get_by_role("button", name="Auto translate everything").click()
+    expect(controls.locator("#message")).to_contain_text("editions are translated")
+    controls.get_by_text("Review or edit the text of each language").click()
     controls.get_by_label("Language edition").select_option("zh-sg")
-    expect(controls.get_by_label("Showcase body in this edition")).to_have_value("译文")
-    expect(controls.get_by_label("Office title in this edition")).to_have_value(office_patch["translations"]["zh-sg"]["name"])
-    archive = controls.locator("input[name=archived]")
-    expect(archive).to_be_checked()
-    expect(controls.locator("select[name=redirect]")).to_have_value("centennial-tower")
-    archive.uncheck()
-    expect(controls.locator("select[name=redirect]")).to_be_hidden()
-    expect(controls.locator("select[name=redirect]")).to_have_value("")
+    expect(controls.locator('[data-field="language-description"]')).to_have_value("译文")
+    controls.get_by_role("button", name="Preview", exact=True).click()
+    expect(controls.locator(".lf-preview")).to_contain_text("Fixture Office")
+    controls.get_by_role("button", name="Add to changes").click()
+    expect(controls.locator(".lf-queued")).to_contain_text("Fixture Office")
     batches = []
     def intercept_save(route):
         batches.append(route.request.post_data_json["changes"])
@@ -203,8 +221,10 @@ with sync_playwright() as pw:
     controls.get_by_label("Language visitors see first").select_option("fr")
     controls.get_by_role("button", name="Save changes", exact=True).click()
     expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
-    expect(controls.get_by_label("Showcase body in this edition")).to_be_focused()
-    expect(controls.get_by_label("Showcase body in this edition")).to_have_attribute("aria-invalid", "true")
+    failed_field = controls.locator('[data-field="language-description"]')
+    expect(failed_field).to_be_focused()
+    expect(failed_field).to_have_attribute("aria-invalid", "true")
+    expect(controls.get_by_label("Language edition")).to_have_value("zh-sg")
     for width in [360, 1366]:
         controls.set_viewport_size({"width": width, "height": 800})
         controls.evaluate("window.scrollTo(0, document.body.scrollHeight)")
@@ -217,6 +237,83 @@ with sync_playwright() as pw:
     assert all("redirect" not in change["value"] for change in batches[-1])
     country = next(change["value"] for change in batches[-1] if change["category"] == "markets")
     assert country["defaultLanguage"] == "fr" and "fr" in country["languages"]
+    # Add a building in a new country through every step, then publish.
+    adder = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    keys = iter(f"ceosuite/00000000-0000-4000-8000-00000000001{n}.png" for n in range(10))
+    adder.route("**/api/brands/ceosuite/media", lambda route: route.fulfill(json={"key": next(keys)}))
+    adder.route("**/api/brands/ceosuite/media/*", lambda route: route.fulfill(content_type="image/png", body=b"png"))
+    adder.route("**/api/brands/ceosuite/map-matches", lambda route: route.fulfill(json={"matches": [
+        {"label": "1 Collins Street, Melbourne", "lat": -37.8136, "lon": 144.9631},
+        {"label": "1 Collins Street, Geelong", "lat": -38.1499, "lon": 144.3617}]}))
+    added = []
+    def intercept_add(route):
+        added.append(route.request.post_data_json["changes"])
+        route.fulfill(status=422, json={"error": "Add flow intercepted."})
+    adder.route("**/api/brands/ceosuite/apply", intercept_add)
+    adder.get_by_role("button", name="Building listings", exact=True).click()
+    shot(adder, "1-home")
+    adder.get_by_role("button", name=re.compile("^Add a new building")).click()
+    adder.get_by_role("button", name=re.compile("^New country")).click()
+    adder.get_by_label("Country name").fill("Australia")
+    adder.get_by_label(re.compile("^Two-letter country code")).fill("au")
+    adder.get_by_label(re.compile("^Currency code")).fill("aud")
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    expect(adder.get_by_role("heading", name="Basic details")).to_be_visible()
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    expect(adder.locator("#message")).to_have_text("Enter the building name.")
+    adder.get_by_label("Building name").fill("Collins Tower")
+    adder.get_by_label("City or area").fill("Melbourne")
+    adder.get_by_label("Short headline").fill("Offices on Collins Street")
+    adder.get_by_label("Description", exact=True).fill("A test building in Melbourne.")
+    adder.get_by_label("Full address").fill("1 Collins Street")
+    adder.get_by_label("Full address").blur()
+    expect(adder.locator(".lf-map iframe")).to_have_attribute("src", re.compile(r"q=-37\.8136,144\.9631"))
+    shot(adder, "2-basics")
+    adder.get_by_role("button", name="1 Collins Street, Geelong").click()
+    expect(adder.locator(".lf-map iframe")).to_have_attribute("src", re.compile(r"q=-38\.1499,144\.3617"))
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    expect(adder.locator("#message")).to_have_text("Add at least one exterior photo.")
+    adder.get_by_label("Add exterior photos").set_input_files([
+        {"name": "front.png", "mimeType": "image/png", "buffer": b"front"},
+        {"name": "side.png", "mimeType": "image/png", "buffer": b"side"}])
+    expect(adder.locator(".lf-photo")).to_have_count(2)
+    adder.get_by_label("Add interior photos").set_input_files({"name": "lounge.png", "mimeType": "image/png", "buffer": b"lounge"})
+    shot(adder, "3-photos")
+    adder.get_by_role("button", name="Make main").click()
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    adder.get_by_role("button", name="+ Add service").click()
+    adder.get_by_label("Service").fill("Hot desk")
+    adder.get_by_role("button", name="+ Add facilitie").click()
+    adder.get_by_label("Facility").fill("Lounge")
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    expect(adder.get_by_label("Currency of these prices")).to_have_value("AUD")
+    adder.get_by_label("Price in AUD").fill("450")
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    adder.get_by_label("Phone").fill("+61 3 9000 0000")
+    adder.get_by_role("button", name="Continue", exact=True).click()
+    expect(adder.locator("fieldset").filter(has_text="Australia").get_by_label("English", exact=True)).to_be_checked()
+    shot(adder, "4-languages")
+    adder.get_by_role("button", name="Preview", exact=True).click()
+    expect(adder.locator(".lf-preview")).to_contain_text("AUD 450")
+    shot(adder, "5-preview")
+    adder.locator(".lf-preview-section").filter(has_text="Contact").get_by_role("button", name="Edit").click()
+    adder.get_by_label("Email", exact=True).fill("collins@test.invalid")
+    adder.get_by_role("button", name=re.compile("Preview$")).click()
+    expect(adder.locator(".lf-preview")).to_contain_text("collins@test.invalid")
+    adder.get_by_role("button", name="Save and publish now").click()
+    expect(adder.locator("#message")).to_have_text("Add flow intercepted.")
+    batch = {change["category"]: change for change in added[-1]}
+    assert batch["markets"]["id"] == "au" and batch["markets"]["value"]["currency"] == "AUD"
+    office = batch["offices"]["value"]
+    assert batch["offices"]["id"] == "collins-tower" and office["market"] == "au"
+    assert (office["lat"], office["lon"]) == (-38.1499, 144.3617)
+    assert office["exterior"] == ["ceosuite/00000000-0000-4000-8000-000000000011.png", "ceosuite/00000000-0000-4000-8000-000000000010.png"]
+    assert office["photo"] == office["exterior"][0] and office["interior"] == ["ceosuite/00000000-0000-4000-8000-000000000012.png"]
+    assert office["services"] == "Hot desk | AUD 450" and office["pricing"] == {"currency": "AUD", "mode": "auto", "amounts": [450]}
+    assert office["amenities"] == "Lounge" and office["email"] == "collins@test.invalid"
+    no_overflow(adder)
+    adder.close()
     controls.get_by_role("button", name="Other photos", exact=True).click()
     expect(controls.locator("#editor")).to_have_js_property("inert", False)
     uploads = []
@@ -239,7 +336,7 @@ with sync_playwright() as pw:
     controls.close()
     wise_editor = sign_in("workwise@test.invalid", {"width": 390, "height": 844})
     expect(wise_editor.locator("#staff-role")).to_have_text("SEO")
-    expect(wise_editor.get_by_role("button", name="Offices & cities")).to_be_visible()
+    expect(wise_editor.get_by_role("button", name="Building listings")).to_be_visible()
     expect(wise_editor.get_by_role("button", name="Countries")).to_have_count(0)
     with wise_editor.expect_popup() as wise_review:
         wise_editor.get_by_role("button", name="Preview site", exact=True).click()
@@ -266,25 +363,26 @@ with sync_playwright() as pw:
     wise_state["cloudTranslation"] = False
     wise_editor.route("**/api/brands/workwise/editor", lambda route: route.fulfill(json=wise_state))
     wise_editor.reload()
-    wise_editor.get_by_role("button", name="Offices & cities").click()
-    wise_editor.locator("#content select[name=record]").select_option("only-hong-kong")
-    expect(wise_editor.get_by_label("Complete address")).to_have_value("1 Test Street, Hong Kong")
-    expect(wise_editor.get_by_role("button", name="Auto translate all editions")).to_be_visible()
+    wise_editor.get_by_role("button", name="Building listings").click()
+    wise_editor.get_by_role("button", name=re.compile("^Edit a building")).click()
+    wise_editor.get_by_role("button", name=re.compile("^Hong Kong Fixture")).click()
+    expect(wise_editor.get_by_label("Full address")).to_have_value("1 Test Street, Hong Kong")
+    expect(wise_editor.get_by_label("City or area")).to_have_js_property("readOnly", True)
+    wise_editor.get_by_role("button", name=re.compile("Languages$")).click()
+    wise_editor.get_by_text("Review or edit the text of each language").click()
     wise_editor.get_by_label("Language edition").select_option("zh-hk")
-    expect(wise_editor.get_by_label("Office title in this edition")).to_have_value("香港測試辦公室")
-    wise_editor.get_by_label("Showcase body in this edition").fill("")
+    expect(wise_editor.locator('[data-field="language-name"]')).to_have_value("香港測試辦公室")
+    # Local language packs translate first; MyMemory covers what they cannot.
     wise_editor.evaluate("""window.Translator = {create: async () => ({
         translate: async text => "辦公室", destroy() {}
     })}""")
-    wise_editor.get_by_role("button", name="Auto translate all editions").click()
-    expect(wise_editor.get_by_label("Showcase body in this edition")).to_have_value("辦公室")
-    expect(wise_editor.get_by_label("Office title in this edition")).to_have_value("香港測試辦公室")
-    wise_editor.get_by_label("Showcase body in this edition").fill("")
+    wise_editor.get_by_role("button", name="Auto translate everything").click()
+    expect(wise_editor.locator('[data-field="language-description"]')).to_have_value("辦公室")
     wise_editor.evaluate("window.Translator = undefined")
     wise_editor.route("https://api.mymemory.translated.net/get?**", lambda route: route.fulfill(
         headers={"Access-Control-Allow-Origin":"*"}, json={"responseStatus":200,"responseData":{"translatedText":"會議室"}}))
-    wise_editor.get_by_role("button", name="Auto translate all editions").click()
-    expect(wise_editor.get_by_label("Showcase body in this edition")).to_have_value("會議室")
+    wise_editor.get_by_role("button", name="Auto translate everything").click()
+    expect(wise_editor.locator('[data-field="language-description"]')).to_have_value("會議室")
     no_overflow(wise_editor)
     viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
@@ -314,7 +412,7 @@ with sync_playwright() as pw:
     assert viewer.evaluate("localStorage.getItem('cms-delivery-workwise')") is None
     expect(viewer.locator("html")).to_have_attribute("data-brand", "workwise")
     assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#175cd3"
-    expect(viewer.get_by_role("button", name="Offices & cities")).to_be_visible()
+    expect(viewer.get_by_role("button", name="Building listings")).to_be_visible()
     no_overflow(viewer)
 
     context = browser.new_context(reduced_motion="reduce")

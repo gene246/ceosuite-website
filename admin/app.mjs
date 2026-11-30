@@ -22,6 +22,7 @@ import {staffEmail} from './staff-file.mjs';
 import {stagePhotos,validateImage} from './storage.mjs';
 import {createRepository,versionPattern,applyRecords} from './repository.mjs';
 import {oid} from './github.mjs';
+import {convertOfficePrices} from '../scripts/cms/pricing.mjs';
 
 const publicDir=fileURLToPath(new URL('./public/',import.meta.url));
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -70,7 +71,7 @@ function trustedProxy(env) {
   return addresses;
 }
 
-export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch,mapFetch=fetch}) {
+export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch,mapFetch=fetch,ratesFetch=fetch}) {
   const production=env.NODE_ENV==='production'||Boolean(env.RENDER);
   if(production&&!env.CMS_ORIGIN) throw new Error('Set CMS_ORIGIN to the public HTTPS address of the editor.');
   const origin=localEndpoint(env.CMS_ORIGIN||'http://localhost:3080','CMS_ORIGIN',production).origin;
@@ -80,7 +81,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   app.disable('x-powered-by');
   app.set('trust proxy',trustedProxy(env));
   const protect=helmet({strictTransportSecurity:production?undefined:false,contentSecurityPolicy:{
-    directives:{connectSrc:env.CMS_TRANSLATOR_KEY?["'self'"]:["'self'",'https://api.mymemory.translated.net/get'],defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","blob:"],frameSrc:["'self'"],
+    directives:{connectSrc:env.CMS_TRANSLATOR_KEY?["'self'"]:["'self'",'https://api.mymemory.translated.net/get'],defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","blob:"],frameSrc:["'self'",'https://www.google.com','https://maps.google.com'],
       formAction:["'self'"],frameAncestors:["'self'"],objectSrc:["'none'"],upgradeInsecureRequests:production?[]:null},
   }});
   const store=new StaffSessions();
@@ -214,15 +215,35 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const record=draftRecord(brand,req.body);
     res.json(await repository.save(brand,record.version,{...record,auditId:req.staff.auditId}));
   });
+  // Auto-priced buildings are re-converted with the day's rates on every publish.
+  // Rates are units per US dollar, so one request covers every currency pair.
+  let rateCache=null;
+  async function exchangeRates() {
+    if(rateCache&&Date.now()-rateCache.at<3600000) return rateCache.rates;
+    try {
+      const response=await ratesFetch('https://open.er-api.com/v6/latest/USD',{signal:AbortSignal.timeout(8000),redirect:'error'});
+      const body=response.ok?await response.json():null;
+      if(body?.result!=='success'||!body.rates||typeof body.rates.USD!=='number') throw Error();
+      rateCache={at:Date.now(),rates:body.rates};
+      return body.rates;
+    } catch {return null;}
+  }
   editor.post('/apply',writeAccess,async(req,res)=>{
     const {brand}=req.params;
     const {version,records}=draftBatch(brand,req.body);
-    const draft=await repository.saveBatch(brand,version,records,req.staff.auditId,{publish:true});
+    const rates=await exchangeRates();
+    const prepare=content=>{
+      const markets=effectiveMarkets(content.markets||{});
+      const currencyOf=locale=>brand==='workwise'?'HKD':markets[locale.split('-').at(-1)]?.currency;
+      return convertOfficePrices(content,currencyOf,rates);
+    };
+    const draft=await repository.saveBatch(brand,version,records,req.staff.auditId,{publish:true,prepare});
     if(!draft.changed) return res.json({draft});
+    const priceNote=rates?undefined:'Exchange rates were unavailable, so converted prices keep their previous values.';
     try {
-      if(disk) return res.status(202).json({draft,publication:await disk.publish(brand,draft.version)});
+      if(disk) return res.status(202).json({draft,priceNote,publication:await disk.publish(brand,draft.version)});
       const published=await repository.publish(brand,draft.version,req.staff.auditId);
-      return res.json({draft:published,published:true,checksUrl:published.checksUrl,liveRevision:draftIdentity(published.content)});
+      return res.json({draft:published,published:true,priceNote,checksUrl:published.checksUrl,liveRevision:draftIdentity(published.content)});
     } catch(error) {
       if(!(error instanceof ContentError)&&!(error.status>=400&&error.status<500))
         console.error('[cms] Publication request failed:',error.code||error.name);
