@@ -42,9 +42,9 @@ with sync_playwright() as p:
             expect(page.locator('.office-tour iframe')).to_have_attribute('src', value)
             expect(page.locator('[data-tour-location]')).to_have_attribute('href',option.get_attribute('data-office-href'))
         page.get_by_role('button',name='Next testimonial',exact=True).click()
-        expect(page.locator('.stagger-controls [role="status"]')).to_have_text('2 / 6')
+        expect(page.locator('.stagger-controls [role="status"]')).to_have_text('02 / 06')
         page.get_by_role('button',name='Next office photo',exact=True).click()
-        expect(page.locator('.orbit-counter')).to_have_text('2 / 3')
+        expect(page.locator('.orbit-counter')).to_have_text('02 / 03')
         # Every chapter fits horizontally, including narrow phones.
         for section in page.locator('main>section,main>div').all():
             section.scroll_into_view_if_needed()

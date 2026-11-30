@@ -21,7 +21,7 @@ function mount() {
       photo.dataset.position = ['front','right','left'][(i-current+3)%3];
       photo.setAttribute('aria-hidden',String(i!==current));
     });
-    controls.querySelector('.orbit-counter').textContent = `${current+1} / ${photos.length}`;
+    controls.querySelector('.orbit-counter').textContent = String(current+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
   }
   controls.firstElementChild.onclick = ()=>select(current-1);
   controls.lastElementChild.onclick = ()=>select(current+1);

@@ -24,7 +24,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
   draw();
  }
  function draw(){
-  const n=panels.length;if(!n){counter.textContent='0 / 0';return;}
+  const n=panels.length;if(!n){counter.textContent='00 / 00';return;}
   const {step,cardWidth}=geometry();
   const active=((Math.round(position)%n)+n)%n;
   panels.forEach((card,i)=>{
@@ -48,7 +48,7 @@ export function mountArcCarousel(source,base,initial,home,dense=false) {
    card.querySelector('button').tabIndex=(dense?i===active:visible)?0:-1;
    card.querySelector('button').setAttribute('aria-pressed',String(i===active));
   });
-  counter.textContent=(active%entries.length+1)+' / '+entries.length;
+  counter.textContent=String(active%entries.length+1).padStart(2,'0')+' / '+String(entries.length).padStart(2,'0');
  }
  function wake(){if(!frame&&!disposed)frame=requestAnimationFrame(tick)}
  function tick(now){frame=0;if(disposed)return;const dt=Math.min((now-(last||now))/1000,.04);last=now;

@@ -41,7 +41,7 @@ export function mountTestimonials(section) {
       card.inert = !visible;
     });
     controls.hidden = cards.length < 2;
-    controls.querySelector('[role="status"]').textContent = (current+1)+' / '+cards.length;
+    controls.querySelector('[role="status"]').textContent = String(current+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
   }
   controls.firstElementChild.onclick = ()=>select(current-1);
   controls.lastElementChild.onclick = ()=>select(current+1);

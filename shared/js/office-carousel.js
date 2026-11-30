@@ -137,7 +137,7 @@ function renderCarousel(source,base,entries) {
       caption.inert=false;
       caption.removeAttribute('aria-hidden');
     });
-    section.querySelector('.squeeze-count').textContent=String(active+1).padStart(2,'0')+' / '+panels.length;
+    section.querySelector('.squeeze-count').textContent=String(active+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
     section.querySelector('[role=status]').textContent=entries[active].name+', '+entries[active].city;
     const current=panels[active], bounds=track.getBoundingClientRect(), cardBounds=current.getBoundingClientRect();
     if(reveal && (cardBounds.left<bounds.left-1 || cardBounds.right>bounds.right+1)) {

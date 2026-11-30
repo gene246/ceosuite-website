@@ -70,7 +70,7 @@ def history_restore(page):
     page.set_viewport_size({'width':390,'height':844})
     expect(page.locator('.glass-stories figure[data-side="0"]')).to_have_count(1)
     page.get_by_role('button',name='Next testimonial').click()
-    expect(page.locator('.stagger-controls [role=status]')).to_have_text('2 / 6')
+    expect(page.locator('.stagger-controls [role=status]')).to_have_text('02 / 06')
     expect(page.locator('.glass-stories')).to_have_attribute('data-glass-in-view','')
     assert page.locator('#architectural-logo-ink').count()==1
     print('PASS history restoration resumes responsive stories and decorative layers',flush=True)

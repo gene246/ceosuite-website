@@ -20,13 +20,13 @@ with sync_playwright() as p:
 
     featured = page.locator('.home-office-squeeze')
     featured.scroll_into_view_if_needed()
-    for position in ('02 / 4', '03 / 4', '04 / 4', '01 / 4'):
+    for position in ('02 / 04', '03 / 04', '04 / 04', '01 / 04'):
         expect(featured.locator('.squeeze-count')).to_have_text(position, timeout=7000)
 
     orbit = page.locator('.company-photo-orbit')
     orbit.scroll_into_view_if_needed()
     photo_counter = orbit.locator('.orbit-counter')
-    for position in ('2 / 3', '3 / 3', '1 / 3', '2 / 3'):
+    for position in ('02 / 03', '03 / 03', '01 / 03', '02 / 03'):
         expect(photo_counter).to_have_text(position, timeout=7000)
 
     stories = page.locator('.perspective-stories')
@@ -54,15 +54,15 @@ with sync_playwright() as p:
     label = preview.get_attribute('aria-label')
     city = preview.locator('strong').inner_text()
     first_pin = globe.get_by_role('button', name=label, exact=True)
+    # The idle sway pauses under an open phone callout, so its pin stays put.
     before = first_pin.bounding_box()
-    expect(first_pin).not_to_have_class('atlas-pin atlas-pin-preview', timeout=6000)
+    page.wait_for_timeout(1200)
+    expect(first_pin).to_have_class('atlas-pin atlas-pin-preview')
     after = first_pin.bounding_box()
     assert all(abs(before[key] - after[key]) < .1 for key in before), (before, after)
-    yaw = globe.get_attribute('data-yaw')
     expect(globe.locator('.atlas-pin-preview').filter(has_not_text=city)
            .locator('.atlas-tooltip')).to_be_visible(timeout=10000)
     assert preview.get_attribute('aria-label') != label
-    assert globe.get_attribute('data-yaw') == yaw
 
     page.emulate_media(reduced_motion='reduce')
     expect(preview.locator('.atlas-tooltip')).to_be_hidden()

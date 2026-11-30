@@ -47,7 +47,7 @@ export function mountHomeSqueeze(source,base,entries){
   });
   track.style.transform=`translateX(${column*(slat+gap)}px)`;
  }
- function announce(){section.querySelector('.squeeze-count').textContent=String(index+1).padStart(2,'0')+' / '+entries.length;section.querySelector('[role=status]').textContent=entries[index].name+', '+entries[index].city;}
+ function announce(){section.querySelector('.squeeze-count').textContent=String(index+1).padStart(2,'0')+' / '+String(entries.length).padStart(2,'0');section.querySelector('[role=status]').textContent=entries[index].name+', '+entries[index].city;}
  function settle(){
   if(disposed)return;
   track.classList.add('is-still');

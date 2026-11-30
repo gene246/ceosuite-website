@@ -56,7 +56,7 @@ with sync_playwright() as p:
     picker = page.locator('.ceo-location-near-you .custom-dropdown')
     picker.click()
     picker.locator('li[data-value="singapore"]').click()
-    expect(page.locator('.arc-count')).to_have_text('1 / 1')
+    expect(page.locator('.arc-count')).to_have_text('01 / 01')
     assert page.locator('.arc-card').count() >= 9
     assert len(set(page.locator('.arc-card h3').all_text_contents())) == 1
     # The hero's enquiry action reaches the existing form without a new document.

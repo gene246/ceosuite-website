@@ -1345,7 +1345,7 @@
           for (const [step,label] of [[-1,'Previous photo'],[1,'Next photo']]) {
             const button=document.createElement('button');button.type='button';button.textContent=step<0?'‹':'›';
             button.setAttribute('aria-label',label+' of '+title);
-            button.onclick=()=>{photoIndex=(photoIndex+step+photos.length)%photos.length;img.src=photos[photoIndex];img.alt=title+(photoIndex===0?' exterior':' office photo');count.textContent=(photoIndex+1)+' / '+photos.length;};
+            button.onclick=()=>{photoIndex=(photoIndex+step+photos.length)%photos.length;img.src=photos[photoIndex];img.alt=title+(photoIndex===0?' exterior':' office photo');count.textContent=String(photoIndex+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');};
             controls.append(button);
           }
           controls.insertBefore(count,controls.lastChild);photo.append(controls);
