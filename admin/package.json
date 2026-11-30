@@ -9,6 +9,7 @@
     "start": "node --env-file-if-exists=.env server.mjs",
     "build:live": "node --env-file-if-exists=.env server.mjs --build-live",
     "hash-password": "node hash-password.mjs",
+    "check-staff": "node staff-file.mjs",
     "test": "node --test"
   },
   "dependencies": {

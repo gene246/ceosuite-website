@@ -60,7 +60,7 @@ test('Disk mode starts without GitHub credentials',async t=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-offline-'));
   t.after(()=>fs.rm(dir,{recursive:true,force:true}));
   const staff=path.join(dir,'staff.json');
-  await fs.writeFile(staff,JSON.stringify([{email:'seo@test.invalid',auditId:'test-seo',role:'seo',
+  await fs.writeFile(staff,JSON.stringify([{username:'SEO-User01',auditId:'test-seo',role:'seo',
     passwordHash:await hashPassword(password),brands:['ceosuite','workwise']}]));
   // The child uses the OS environment and a disposable directory instead of the local .env.
   const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('CMS_')&&key!=='RENDER'));
@@ -112,8 +112,9 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   await once(front,'listening');
   const origin='http://127.0.0.1:'+front.address().port;
   const passwordHash=await hashPassword(password);
-  const accounts=new Map(['super','seo','viewer'].map(role=>[role+'@test.invalid',
-    {email:role+'@test.invalid',role,auditId:role,brands:['ceosuite','workwise'],passwordHash}]));
+  const usernames={super:'S-SuperAdmin01',seo:'SEO-User01',viewer:'V-Viewer01'};
+  const accounts=new Map(Object.entries(usernames).map(([role,username])=>[username.toLowerCase(),
+    {username,role,auditId:role,brands:['ceosuite','workwise'],passwordHash}]));
   const app=createApp({accounts,disk,photos,ratesFetch,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')}});
   server.on('request',app);
   t.after(async()=>{
@@ -123,7 +124,7 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   const seo=client(origin),superUser=client(origin),viewer=client(origin);
   for(const [role,staff] of [['seo',seo],['super',superUser],['viewer',viewer]]) {
     await staff.expect('/api/session');
-    await staff.expect('/api/login',200,{method:'POST',body:{email:role+'@test.invalid',password}});
+    await staff.expect('/api/login',200,{method:'POST',body:{username:usernames[role],password}});
   }
   assert.match((await seo.expect('/admin/')).toString(),/Content Management System/);
   assert.equal((await seo.expect('/')).toString(),'Public frontend');
@@ -310,11 +311,23 @@ test('Staff file accepts only scoped cost-12 hashes and the CLI helper uses a fr
   const file=path.join(working,'cms-staff.json');
   const entry={email:'CEO@test.invalid',auditId:'ceo-editor',passwordHash:hash,brands:['ceosuite']};
   await fs.writeFile(file,JSON.stringify([entry]));
-  const legacy=(await readStaff(file)).get('ceo@test.invalid');
+  const legacyAccounts=await readStaff(file);
+  assert(!legacyAccounts.has('ceo@test.invalid'));
+  const legacy=legacyAccounts.get('ceo-editor');
+  assert.equal(legacy.username,'ceo-editor');
   assert.deepEqual(legacy.brands,['ceosuite']);
   assert.equal(legacy.role,'seo');
   await fs.writeFile(file,JSON.stringify([entry,{...entry,email:'ceo@test.invalid'}]));
-  await assert.rejects(readStaff(file),/unique email/);
+  await assert.rejects(readStaff(file),/unique username/);
+  const account={username:'O-Owner01',auditId:'owner-01',role:'owner',passwordHash:hash,brands:['workwise']};
+  await fs.writeFile(file,JSON.stringify([account]));
+  assert.deepEqual((await readStaff(file)).get('o-owner01'),account);
+  const checkStaff=fileURLToPath(new URL('../staff-file.mjs',import.meta.url));
+  assert.match((await promisify(execFile)(process.execPath,[checkStaff,file])).stdout,/Accounts: 1/);
+  await fs.writeFile(file,JSON.stringify([account,{...account,username:'o-owner01',auditId:'owner-02'}]));
+  await assert.rejects(readStaff(file),/unique username/);
+  await fs.writeFile(file,JSON.stringify([{...account,role:undefined}]));
+  await assert.rejects(readStaff(file),/valid role/);
   await fs.writeFile(file,JSON.stringify([{...entry,passwordHash:password}]));
   await assert.rejects(readStaff(file),/bcrypt/);
   await fs.writeFile(file,JSON.stringify([{...entry,role:'unknown'}]));
@@ -337,10 +350,10 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   const github=await createGitHub(env,git.fetcher);
   const staffFile=path.join(working,'cms-staff.json');
   const passwordHash=await hashPassword(password);
-  await fs.writeFile(staffFile,JSON.stringify([{email:'ceosuite@test.invalid',auditId:'ceo-editor',role:'super',passwordHash,brands:['ceosuite']},
-    {email:'workwise@test.invalid',auditId:'wise-editor',role:'seo',passwordHash,brands:['workwise']},
-    {email:'both@test.invalid',auditId:'dual-editor',role:'seo',passwordHash,brands:['ceosuite','workwise']},
-    {email:'viewer@test.invalid',auditId:'boss-viewer',role:'viewer',passwordHash,brands:['ceosuite','workwise']}]));
+  await fs.writeFile(staffFile,JSON.stringify([{username:'S-SuperAdmin01',auditId:'ceo-editor',role:'super',passwordHash,brands:['ceosuite']},
+    {username:'SEO-User01',auditId:'wise-editor',role:'seo',passwordHash,brands:['workwise']},
+    {username:'Content_Team-27',auditId:'dual-editor',role:'owner',passwordHash,brands:['ceosuite','workwise']},
+    {username:'V-Viewer01',auditId:'boss-viewer',role:'viewer',passwordHash,brands:['ceosuite','workwise']}]));
   const accounts=await readStaff(staffFile);
   const server=createServer().listen(0,'127.0.0.1');
   await once(server,'listening');
@@ -361,7 +374,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   server.on('request',app);
   t.after(async()=>{await new Promise(resolve=>server.close(resolve));await app.locals.close();});
   const staff=client(origin),workwise=client(origin),outside=client(origin),viewer=client(origin);
-  const login=(user,email,expected=200,options={})=>user.expect('/api/login',expected,{method:'POST',body:{email,password},...options});
+  const login=(user,username,expected=200,options={})=>user.expect('/api/login',expected,{method:'POST',body:{username,password},...options});
   const save=(user,base,version,category,id,value)=>user(base+'/draft',{method:'PUT',body:{version,category,id,value}});
   const draft=async (...args)=>{
     const result=await save(...args);
@@ -375,23 +388,28 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   await outside.expect('/api/build/snapshot',404);
   await staff.expect('/api/session');
   const beforeLogin=staff.getCookie();
-  await login(staff,'ceosuite@test.invalid',403,{forged:true});
+  await login(staff,'S-SuperAdmin01',403,{forged:true});
   await login(staff,'unknown@test.invalid',401);
+  const unknownUser=await login(staff,'Unknown-Account',401);
+  const wrongPassword=await login(staff,'S-SuperAdmin01',401,{body:{username:'S-SuperAdmin01',password:'incorrect passphrase'}});
+  assert.deepEqual(unknownUser,wrongPassword);
+  for(let attempt=1;attempt<12;attempt++) await login(staff,'unknown-account',401);
+  await login(staff,'UNKNOWN-ACCOUNT',429);
   await login(staff,"' OR 1=1 --",401);
-  await staff.expect('/api/login',401,{method:'POST',body:{email:{$ne:null},password:{$ne:null}}});
-  await login(staff,'CEOSUITE@test.invalid');
+  await staff.expect('/api/login',401,{method:'POST',body:{username:{$ne:null},password:{$ne:null}}});
+  await login(staff,'s-superadmin01');
   assert.notEqual(staff.getCookie(),beforeLogin);
   await workwise.expect('/api/session');
-  await login(workwise,'workwise@test.invalid');
+  await login(workwise,'SEO-User01');
   await viewer.expect('/api/session');
-  await login(viewer,'viewer@test.invalid');
+  await login(viewer,'V-Viewer01');
   await staff.expect(wise+'/editor',403);
   await staff.expect(ceo+'/ci-status/invalid',422);
   await staff.expect(wise+'/ci-status/'+git.base(),403);
   assert.deepEqual(await staff.expect(ceo+'/ci-status/'+git.base()),{state:'passed'});
   assert.deepEqual(await staff.expect(ceo+'/ci-status/'+'f'.repeat(40)),{state:'testing'});
   await outside.expect('/admin/cms-staff.json',404);
-  assert.deepEqual(await staff.expect('/api/me'),{email:'ceosuite@test.invalid',brands:['ceosuite'],role:'super'});
+  assert.deepEqual(await staff.expect('/api/me'),{username:'S-SuperAdmin01',brands:['ceosuite'],role:'super'});
   assert.equal((await workwise.expect('/api/me')).role,'seo');
   assert.equal((await viewer.expect('/api/me')).role,'viewer');
   await viewer.expect(wise+'/editor');
@@ -493,7 +511,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
 
   const unsavedClient=client(origin);
   await unsavedClient.expect('/api/session');
-  await login(unsavedClient,'ceosuite@test.invalid');
+  await login(unsavedClient,'S-SuperAdmin01');
   const change={version:(await unsavedClient.expect(ceo+'/editor')).draft.version,category:'pages',id:'index.html',value:structuredClone(pageFields)};
   Object.assign(change.value['en-sg'],{[Object.keys(pageFields['en-sg'])[0]]:'Unsaved preview test'});
   const previewBody={page:'index.html',locale:'en-sg',change};
@@ -573,7 +591,9 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   // Both brands' versions refer to the same base. Publish them in one GitHub update.
   const dual=client(origin);
   await dual.expect('/api/session');
-  await login(dual,'both@test.invalid');
+  await login(dual,'content_team-27');
+  assert.deepEqual(await dual.expect('/api/me'),{username:'Content_Team-27',brands:['ceosuite','workwise'],role:'owner'});
+  await dual.expect(wise+'/deployments?all=1',403);
   const preparedVersions={};
   const expected={};
   for(const [brand,user,route,locale,officeId] of [
@@ -720,7 +740,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   });
   const routed=client(splitOrigin);
   await routed.expect('/api/session');
-  await login(routed,'ceosuite@test.invalid');
+  await login(routed,'S-SuperAdmin01');
   assert.equal((await routed.expect(ceo+'/editor')).mode,'github');
   const routedPreview=await routed.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg'}});
   assert.equal(routedPreview.url,'/cms-preview/en-sg/');
@@ -734,8 +754,8 @@ test('A custom HTTPS origin signs in behind a configured non-Render proxy',async
   const url='http://127.0.0.1:'+server.address().port;
   const publicOrigin='https://staff.example.test';
   const env={NODE_ENV:'production',CMS_ORIGIN:publicOrigin,CMS_TRUST_PROXY:'loopback',CMS_SESSION_SECRET:randomBytes(32).toString('hex')};
-  const email='viewer@example.test';
-  const accounts=new Map([[email,{email,role:'viewer',brands:['ceosuite','workwise'],passwordHash:await hashPassword(password)}]]);
+  const username='V-Viewer01';
+  const accounts=new Map([[username.toLowerCase(),{username,role:'viewer',brands:['ceosuite','workwise'],passwordHash:await hashPassword(password)}]]);
   const github={base:'main',repo:'example/site'};
   assert.throws(()=>createApp({accounts,github,env:{...env,CMS_ORIGIN:''}}),/CMS_ORIGIN/);
   assert.throws(()=>createApp({accounts,github,env:{...env,CMS_TRUST_PROXY:'true'}}),/CMS_TRUST_PROXY/);
@@ -745,8 +765,8 @@ test('A custom HTTPS origin signs in behind a configured non-Render proxy',async
   const remote=client(url,{publicOrigin,forwardHeaders:{'X-Forwarded-Proto':'https','X-Forwarded-For':'198.51.100.10'}});
   const session=await remote('/api/session');
   assert.match(session.headers.get('set-cookie'),/^__Host-ceosuite_staff=.*; Path=\/; .*HttpOnly; Secure; SameSite=Strict$/);
-  await remote.expect('/api/login',403,{method:'POST',body:{email,password},requestOrigin:'https://another.example.test'});
-  await remote.expect('/api/login',200,{method:'POST',body:{email,password}});
-  assert.equal((await remote.expect('/api/me')).email,email);
+  await remote.expect('/api/login',403,{method:'POST',body:{username,password},requestOrigin:'https://another.example.test'});
+  await remote.expect('/api/login',200,{method:'POST',body:{username,password}});
+  assert.equal((await remote.expect('/api/me')).username,username);
   assert.equal((await client(url)('/api/session')).headers.get('set-cookie'),null);
 });

@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 origin = os.environ["CMS_BROWSER_ORIGIN"]
@@ -26,8 +27,12 @@ with sync_playwright() as pw:
         breadcrumb = page.locator(".lf-trail").get_by_role("button", name="Action", exact=True)
         if breadcrumb.count():
             breadcrumb.click()
-            if page.get_by_role("dialog").is_visible():
-                page.get_by_role("dialog").get_by_role("button", name="Leave", exact=True).click()
+            leave = page.get_by_role("dialog").get_by_role("button", name="Leave", exact=True)
+            actions = page.locator(".primary-actions")
+            expect(leave.or_(actions).first).to_be_visible()
+            if leave.is_visible():
+                leave.click()
+            expect(actions).to_be_visible()
             return
         back = page.get_by_role("button", name="Back to Lists", exact=True)
         if back.count():
@@ -61,7 +66,7 @@ with sync_playwright() as pw:
         page.get_by_role("dialog").get_by_role("button", name="No, review changes").click()
         expect(page.locator("[data-tab=changes]")).to_have_attribute("aria-current", "page")
 
-    def sign_in(email, viewport, screen=None):
+    def sign_in(username, viewport, screen=None):
         page = browser.new_page(viewport=viewport, screen=screen or viewport, reduced_motion="reduce")
         page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
         page.context.route("https://**/*", lambda route: route.abort())
@@ -77,18 +82,19 @@ with sync_playwright() as pw:
         page.get_by_role("button", name="Terms & Conditions", exact=True).click()
         expect(page.get_by_role("dialog")).to_contain_text("assigned permissions")
         page.get_by_role("dialog").get_by_role("button", name="Close", exact=True).click()
-        page.get_by_label("Email").fill(email)
+        page.get_by_label("Username").fill(username)
         page.get_by_role("button", name="Continue", exact=True).click()
         page.get_by_role("button", name="Back", exact=True).click()
-        expect(page.get_by_label("Email")).to_have_value(email)
+        expect(page.get_by_label("Username")).to_have_value(username)
         page.get_by_role("button", name="Continue", exact=True).click()
         page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
         page.get_by_role("button", name="Sign in").click()
         expect(page.get_by_role("navigation", name="CMS workspace").get_by_role("button")).to_have_count(3)
+        expect(page.locator("#staff-name")).to_have_text(username)
         expect(page.locator("[data-tab=home]")).to_have_attribute("aria-current", "page")
         expect(page.frame_locator("iframe[title='Current website preview']").locator("html")).to_be_attached(timeout=15000)
         edit_section(page, "Website pages")
-        settings = page.get_by_role("button", name="Search settings and text list", exact=True)
+        settings = page.get_by_role("button", name=re.compile(r"^(Search settings and text list|Page fields and photos)$"))
         try:
             expect(settings).to_be_visible(timeout=10000)
             settings.evaluate("el => el.scrollIntoView({block:'center'})")
@@ -118,7 +124,7 @@ with sync_playwright() as pw:
     no_overflow(compact)
     compact.close()
 
-    editor = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    editor = sign_in("S-SuperAdmin01", {"width": 1366, "height": 900})
     expect(editor.locator("#staff-role")).to_have_text("Super")
     expect(editor.locator("html")).to_have_attribute("data-brand", "ceosuite")
     assert editor.locator("#content label .field-label").first.evaluate("el => getComputedStyle(el).textTransform") == "uppercase"
@@ -156,7 +162,7 @@ with sync_playwright() as pw:
     editor.get_by_role("button", name="Restore original photo").click()
     expect(picture).to_have_attribute("src", original)
     editor.unroute(photo_url)
-    editor.get_by_role("button", name="Search settings and text list", exact=True).click()
+    editor.get_by_role("button", name=re.compile(r"^(Search settings and text list|Page fields and photos)$")).click()
     heading.evaluate("el => { el.closest('details').open = true; }")
     new_copy = "Preview before saving in Chromium"
     heading.fill(new_copy)
@@ -270,7 +276,7 @@ with sync_playwright() as pw:
     editor.locator(".lf-trail").get_by_role("button", name="Action").click()
     editor.get_by_role("dialog").get_by_role("button", name="Leave").click()
     # Exercise the new controls without changing shared fixture drafts.
-    controls = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    controls = sign_in("S-SuperAdmin01", {"width": 1366, "height": 900})
     data = controls.request.get(origin + "/api/brands/ceosuite/editor").json()
     office_patch = data["draft"]["content"]["offices"]["fixture-office"]
     office_patch["translations"]["zh-sg"].pop("description", None)
@@ -334,13 +340,13 @@ with sync_playwright() as pw:
     assert next(change["value"] for change in batches[-1] if change["category"] == "offices")["archived"] is False
     country = next(change["value"] for change in batches[-1] if change["category"] == "markets")
     assert country["defaultLanguage"] == "fr" and "fr" in country["languages"]
-    markets = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    markets = sign_in("S-SuperAdmin01", {"width": 1366, "height": 900})
     listed_section(markets, "Add", "Countries")
     markets.get_by_label("Choose a Country").select_option("gb")
     expect(markets.locator("select[name=currency]")).to_have_value("GBP")
     markets.close()
     # Add a building in a new country and state, stage it, then publish.
-    adder = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    adder = sign_in("S-SuperAdmin01", {"width": 1366, "height": 900})
     keys = iter(f"ceosuite/00000000-0000-4000-8000-00000000001{n}.png" for n in range(10))
     adder.route("**/api/brands/ceosuite/media", lambda route: route.fulfill(json={"key": next(keys)}))
     adder.route("**/api/brands/ceosuite/media/*", lambda route: route.fulfill(content_type="image/png", body=b"png"))
@@ -512,7 +518,7 @@ with sync_playwright() as pw:
     assert upload.input_value() == ""
     controls.close()
 
-    content_editor = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    content_editor = sign_in("S-SuperAdmin01", {"width": 1366, "height": 900})
     listed_section(content_editor, "Add", "FAQs")
     content_editor.get_by_label("Question", exact=True).fill("Where can I see the workspace?")
     content_editor.get_by_label("Answer", exact=True).fill("Choose a building to see available workspaces.")
@@ -529,7 +535,7 @@ with sync_playwright() as pw:
     expect(content_editor.locator(".listed-photo img")).not_to_have_js_property("naturalWidth", 0)
     content_editor.close()
 
-    wise_editor = sign_in("workwise@test.invalid", {"width": 390, "height": 844}, {"width": 1366, "height": 900})
+    wise_editor = sign_in("SEO-User01", {"width": 390, "height": 844}, {"width": 1366, "height": 900})
     expect(wise_editor.locator("#staff-role")).to_have_text("SEO")
     wise_editor.locator("[data-tab=home]").click()
     expect(wise_editor.locator(".landing-settings")).to_have_count(0)
@@ -548,6 +554,36 @@ with sync_playwright() as pw:
     expect(original_panel).to_be_hidden()
     workspace.get_by_role("button", name="Previous workspace").click()
     expect(original_panel.locator("[data-space-title]")).to_have_text(original_title)
+    edit_section(wise_editor, "Website pages")
+    wise_editor.get_by_role("button", name="Page fields and photos", exact=True).click()
+    private_offices = wise_editor.locator("details").filter(has_text="Home · Private Offices")
+    private_offices.locator("summary").click()
+    thumbnail = private_offices.locator("img")
+    expect(thumbnail).not_to_have_js_property("naturalWidth", 0)
+    photo_input = private_offices.get_by_label("Workspace Photo", exact=True)
+    new_photo = Path(__file__).resolve().parents[2] / "workwise/img/blue-white/meeting-room.webp"
+    photo_input.set_input_files(new_photo)
+    expect(thumbnail).to_have_attribute("src", re.compile(r"/media/"))
+    private_offices.get_by_role("button", name="Restore original photo").click()
+    expect(thumbnail).to_have_attribute("src", re.compile(r"/workspace-photo/"))
+    photo_input.set_input_files(new_photo)
+    expect(thumbnail).to_have_attribute("src", re.compile(r"/media/"))
+    private_offices.get_by_label("Photo Alternative Text", exact=True).fill("A meeting table and chairs")
+    private_offices.get_by_label("Highlight 1", exact=True).fill("Furnished and ready")
+    wise_editor.get_by_role("button", name="Stage Changes", exact=True).click()
+    review_staged(wise_editor)
+    draft_home = wise_editor.frame_locator("iframe[title='Website preview with staged changes']")
+    draft_home.get_by_role("button", name="Next workspace").click()
+    private_photo = draft_home.locator('[role="tabpanel"]:visible [data-space-image]')
+    expect(private_photo).to_have_attribute("src", re.compile(r"/shared/cms-media/workwise/"))
+    expect(private_photo).to_have_attribute("alt", "A meeting table and chairs")
+    expect(private_photo).not_to_have_js_property("naturalWidth", 0)
+    expect(draft_home.locator('[role="tabpanel"]:visible [data-space-perks]')).to_contain_text("Furnished and ready")
+    draft_home.get_by_role("button", name="Next workspace").click()
+    expect(private_photo).to_have_attribute("src", re.compile(r"/meeting-room\.webp$"))
+    draft_home.get_by_role("button", name="Previous workspace").click()
+    expect(private_photo).to_have_attribute("alt", "A meeting table and chairs")
+    wise_editor.locator("[data-tab=home]").click()
     locations = wise_mobile.locator(".ww-locations")
     expect(locations.locator(".ww-location-active")).to_be_visible()
     assert locations.locator(".ww-location-active").evaluate("card => Math.abs(card.offsetWidth / card.parentElement.clientWidth - .76) < .015")
@@ -611,7 +647,7 @@ with sync_playwright() as pw:
     expect(wise_editor.locator("#message")).to_contain_text("Translation unavailable")
     expect(wise_editor.locator('[data-field="language-description"]')).to_have_value("會議室")
     no_overflow(wise_editor)
-    viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800}, {"width": 1366, "height": 900})
+    viewer = sign_in("V-Viewer01", {"width": 360, "height": 800}, {"width": 1366, "height": 900})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
     expect(viewer.get_by_role("button", name="Publish To Website")).to_have_count(0)
     expect(viewer.locator(f'#content [name="{inputs["heading"]}"]')).to_have_js_property("readOnly", True)

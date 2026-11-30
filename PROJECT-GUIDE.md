@@ -30,42 +30,7 @@ If `validate` fails at the secret scan, check its GitHub Actions log. The workfl
 
 ### 3. Generate the staff password hashes
 
-From the project root, in a regular terminal, run:
-
-```sh
-npm ci --prefix admin
-npm --prefix admin run hash-password
-```
-
-The command hides the password as you type and prints a salted bcrypt cost-12 hash. Use a unique password of at least 14 characters and at most 72 UTF-8 bytes. Run it once per account, then replace the example emails and hashes in `cms-staff.json`.
-
-```json
-[
-  {
-    "email": "developer@example.test",
-    "auditId": "dev",
-    "role": "super",
-    "passwordHash": "paste-the-developer-hash",
-    "brands": ["ceosuite", "workwise"]
-  },
-  {
-    "email": "seo@example.test",
-    "auditId": "seo",
-    "role": "seo",
-    "passwordHash": "paste-the-seo-hash",
-    "brands": ["ceosuite", "workwise"]
-  },
-  {
-    "email": "viewer@example.test",
-    "auditId": "viewer",
-    "role": "viewer",
-    "passwordHash": "paste-the-viewer-hash",
-    "brands": ["ceosuite", "workwise"]
-  }
-]
-```
-
-Super and SEO can edit and publish their assigned brands. Viewer can inspect saved and published content, changes, previews and history. The `brands` list controls which brands an account can access. Use a unique, non-personal `auditId` made of lowercase letters, numbers and hyphens. It appears in Git commit history. Keep both the JSON and PEM outside Git.
+Use the staff account guide to choose usernames and roles, generate a private password hash for each account, and validate `cms-staff.json`. Keep the staff file and the GitHub App key outside Git. [CMS Staff Accounts](docs/cms-staff-accounts.md)
 
 ### 4. Create the Render service and add the two files
 
@@ -92,7 +57,7 @@ Super and SEO can edit and publish their assigned brands. Viewer can inspect sav
 
 ### 5. Verify the setup
 
-1. Open `/healthz` on the editor's URL and check for `ok`. Open `/admin/` and sign in with your email and original password. Check that you see only the brands listed for your account.
+1. Open `/healthz` on the editor's URL and check for `ok`. Open `/admin/` and sign in with your username and password. Check that you see only the brands listed for your account.
 2. On staging, edit text, replace a photo and update an office. Open **Preview site**, then click **Save changes** once. Verify one deployment-branch update contains the entire batch.
 3. After deployment, open the affected public page and office in their edited locales. Keep the CMS draft branches for version history.
 

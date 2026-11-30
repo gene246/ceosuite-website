@@ -216,7 +216,7 @@ export function prepareSnapshot(snapshot) {
       const entries=[];
       for(const [key,text] of Object.entries(edits)) {
         const item=runtime[key];
-        if(item?.space) ((homeSpaceCopy[locale]||={})[item.space]||={})[item.slot]=text;
+        if(item?.space) ((homeSpaceCopy[locale]||={})[item.space]||={})[item.slot]=item.kind==='photo'?photoPath(text):text;
         else if(item) entries.push({target:item.target,when:item.when,text});
       }
       if(entries.length) (interactiveCopy[file]||={})[locale]=entries;

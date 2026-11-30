@@ -145,7 +145,7 @@ function task(fn) {
       syncActions();
       target??=activeForm?.querySelector('[aria-invalid=true]:invalid');
       if(target) {target.focus({preventScroll:true});target.scrollIntoView({block:'center'});}
-      else if(button===get('login-submit')&&!login.hidden) (login.elements.password.disabled?login.elements.email:login.elements.password).focus();
+      else if(button===get('login-submit')&&!login.hidden) (login.elements.password.disabled?login.elements.username:login.elements.password).focus();
       else if(button?.isConnected&&button.tagName==='BUTTON'&&!button.disabled&&!button.hidden) button.focus();
     }
   };
@@ -464,6 +464,7 @@ function photoPanel(parent,original,existing,afterUpload,label='Replacement phot
   if(!editable) return img;
   const input=field(parent,'upload',label,null,{type:'file',
     hint:'JPEG, PNG or WebP, up to 8 MB.'});
+  input.removeAttribute('name');
   input.accept=photoTypes.join(',');
   // Upload on choice: no separate button to miss.
   input.addEventListener('change',task(async()=>{
@@ -536,12 +537,12 @@ async function pages() {
     visual.hidden=fields;
     visualButton.setAttribute('aria-pressed',String(!fields));fieldsButton.setAttribute('aria-pressed',String(fields));
   };
-  form.showField=id=>{if(form.elements.namedItem(id)?.type==='hidden') {switchView(false);selectField(id);} else switchView(true);};
+  form.showField=id=>{if(form.elements.namedItem(id)?.type==='hidden'&&!fields[id]?.space) {switchView(false);selectField(id);} else switchView(true);};
   const visualButton=action(views,'Edit page visually',()=>switchView(false));
-  const fieldsButton=action(views,'Search settings and text list',()=>switchView(true));
+  const fieldsButton=action(views,selectedBrand==='workwise'&&selected==='index.html'?'Page fields and photos':'Search settings and text list',()=>switchView(true));
   const groups=new Map();
   for(const [id,item] of Object.entries(fields)) {
-    if(item.kind==='photo'||item.kind==='alt') {
+    if((item.kind==='photo'&&!item.space)||item.kind==='alt') {
       const input=make('input',null,form);input.type='hidden';input.name=id;input.value=changes[id]||'';
       if(item.kind==='alt') input.value=changes[id]??item.value;
       continue;
@@ -557,6 +558,28 @@ async function pages() {
     }
     const group=groups.get(sectionName);
     const value=changes[id]??item.value;
+    if(item.kind==='photo') {
+      const input=make('input',null,group.section);input.type='hidden';input.name=id;input.value=value;
+      const original=endpoint('/workspace-photo/'+id);
+      let reset;
+      const apply=key=>{
+        input.value=key;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        reset.hidden=!key;
+      };
+      const image=photoPanel(group.section,original,value,apply,item.label);
+      image.classList.add('workspace-photo');
+      if(editable) {
+        reset=action(group.section,'Restore original photo',()=>{
+          image.src=original;
+          image.alt='Current photo';
+          apply('');
+        });
+        reset.hidden=!value;
+      }
+      group.inputs.push(input);
+      continue;
+    }
     const input=field(group.section,id,item.label,value,{type:item.value.length>65||value.includes('\n')?'textarea':'text',
       hint:item.label==='Search description'?'A short summary that can appear below the title in search results.':undefined});
     if(item.label!=='Browser title'&&item.label!=='Search description'&&item.value)
@@ -1493,9 +1516,11 @@ async function signInView() {
   try {
     const staff=await api('/api/me');
     if(!staff.brands.length) throw Error('No brands assigned. Ask your administrator for access.');
-    editable=staff.role!=='viewer';
+    editable=['super','seo','owner'].includes(staff.role);
     superUser=staff.role==='super';
-    get('staff-role').textContent={super:'Super',seo:'SEO',viewer:'Viewer · Read only'}[staff.role];
+    get('staff-name').textContent=staff.username;
+    get('staff-name').hidden=false;
+    get('staff-role').textContent={super:'Super',seo:'SEO',owner:'Owner',viewer:'Viewer · Read only'}[staff.role];
     get('staff-role').hidden=false;
     selectedBrand=staff.brands.includes('ceosuite')?'ceosuite':staff.brands[0];
     syncBrand();
@@ -1517,13 +1542,13 @@ async function signInView() {
 function loginStep(password) {
   get('account-step').hidden=password;
   get('password-step').hidden=!password;
-  login.elements.email.readOnly=password;
+  login.elements.username.readOnly=password;
   login.elements.password.disabled=!password;
   get('login-back').hidden=!password;
   get('login-submit').textContent=password?'Sign in':'Continue';
   get('login-step').textContent=password?'Step 2 of 2':'Step 1 of 2';
-  get('login-account').textContent=password?login.elements.email.value:'';
-  (password?login.elements.password:login.elements.email).focus();
+  get('login-account').textContent=password?login.elements.username.value:'';
+  (password?login.elements.password:login.elements.username).focus();
 }
 get('login-back').onclick=()=>{login.elements.password.value='';show('');loginStep(false);};
 login.onsubmit=task(async()=>{
@@ -1652,7 +1677,7 @@ openOnComputer(()=>{signInView().catch(error=>show(error.message,true));});
 const policies={
   privacy:{title:'Privacy Statement',paragraphs:[
     'This Content Management System is for authorised staff managing CEO SUITE and Work Wise website content.',
-    'The system processes your account email, role, sign-in session and content changes. Draft history can include your account identifier and action timestamps. Passwords are checked against private password hashes.',
+    'The system processes your username, role, sign-in session and content changes. Draft history can include your account identifier and action timestamps. Passwords are checked against private password hashes.',
     'A necessary session cookie keeps you signed in. Hosting and repository services process data used to operate the CMS and store drafts. Access is limited by staff permissions.',
     'Avoid entering personal or confidential information in website content unless it is approved for publication. Contact your CMS administrator about account access, corrections, removal requests or retention arrangements. Sign out when using a shared device.'
   ]},

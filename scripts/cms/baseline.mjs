@@ -206,12 +206,18 @@ function wiseWorkspaceFields() {
   for(const [space,card] of Object.entries(window.WW_HOME_SPACE_COPY)) {
     if(space==='coworking') continue;
     const product=window.WW_SPACES[space];
+    const section='Home · '+product.title;
     for(const [slot,label,value] of [
       ['title','Heading',card.title],['copy','Description',card.copy],['label','Photo Caption',card.label],['price','Price',product.prices[0].value],
+      ['alt','Photo Alternative Text',product.title+' at Work Wise'],
+      ...card.perks.map((perk,index)=>['perk'+index,'Highlight '+(index+1),perk]),
     ]) {
       const binding='interactive-'+fingerprint(space+'-'+slot);
-      workwiseHomeFields[binding+'-'+fingerprint(value)]={binding,section:'Home · '+product.title,label,value,space,slot};
+      workwiseHomeFields[binding+'-'+fingerprint(value)]={binding,section,label,value,space,slot};
     }
+    const binding='photo-interactive-'+fingerprint(space+'-image');
+    workwiseHomeFields[binding+'-'+fingerprint(card.image)]={binding,section,label:'Workspace Photo',value:'',kind:'photo',space,
+      slot:'image',original:'workwise/img/blue-white/'+card.image};
   }
   return workwiseHomeFields;
 }
@@ -223,7 +229,14 @@ export function runtimeFields(brand,file,locale) {
     return [binding+'-'+fingerprint(rule.text),{binding,section:'Interactive sections',label:runtimeTargets[rule.target],
       value:rule.text,target:rule.target,when:rule.when}];
   }));
-  return brand==='workwise'&&file==='index.html'?{...fields,...wiseWorkspaceFields()}:fields;
+  if(brand==='workwise'&&file==='index.html') for(const [key,item] of Object.entries(wiseWorkspaceFields())) {
+    const {space,slot}=item;
+    const target=slot.startsWith('perk')?'[data-space-perks] li:nth-child('+(Number(slot.slice(4))+1)+')':'[data-space-'+slot+']';
+    const when='[data-space-tab="'+space+'"][aria-selected="true"]';
+    const published=variant?.rules?.find(rule=>rule.target===target&&rule.when===when);
+    fields[key]=published?{...item,value:published.text}:item;
+  }
+  return fields;
 }
 
 export function pageFields(brand,file,locale,fixed=false) {

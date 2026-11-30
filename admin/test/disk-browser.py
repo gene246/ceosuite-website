@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     page.context.route("https://**/*", lambda route: route.abort())
     origin = os.environ["CMS_BROWSER_ORIGIN"]
     page.goto(origin + "/admin/")
-    page.get_by_label("Email").fill("seo@test.invalid")
+    page.get_by_label("Username").fill("SEO-User01")
     page.get_by_role("button", name="Continue", exact=True).click()
     page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
     page.get_by_role("button", name="Sign in").click()

@@ -117,12 +117,20 @@ test('fixed home fields include showcase prices and use a language edition for W
   assert(ceo.some(field=>field.section==='Premium Workspace'&&field.label==='Price'));
   assert(!ceo.some(field=>field.kind==='photo'&&field.label==='Centennial Tower Singapore'));
   const brand='workwise', page='index.html', locale='en-hk';
-  const [price]=Object.entries(pageFields(brand,page,locale,true))
-    .find(([,field])=>field.space==='virtual-office'&&field.slot==='price');
+  const fields=Object.entries(pageFields(brand,page,locale,true));
+  const fieldId=slot=>fields.find(([,field])=>field.space==='virtual-office'&&field.slot===slot)[0];
+  for(const space of ['private-offices','meeting-room','virtual-office']) {
+    assert(fields.some(([key,item])=>key.startsWith('photo-')&&item.space===space&&item.kind==='photo'));
+  }
+  const newPhoto=photo.replace('ceosuite/','workwise/');
   const snapshot=emptySnapshot();
-  snapshot.brands[brand].pages[page]={[locale]:{[price]:'HKD 1,000 / Month'}};
+  snapshot.brands[brand].pages[page]={[locale]:{[fieldId('price')]:'HKD 1,000 / Month',
+    [fieldId('image')]:newPhoto,[fieldId('alt')]:'Office reception',[fieldId('perk0')]:'Reception support'}};
   const context=prepareSnapshot(snapshot);
-  assert.equal(context.publicData[brand].homeSpaceCopy[locale]['virtual-office'].price,'HKD 1,000 / Month');
+  assert.deepEqual(context.publicData[brand].homeSpaceCopy[locale]['virtual-office'],{
+    price:'HKD 1,000 / Month',image:'/shared/cms-media/'+newPhoto,alt:'Office reception',perk0:'Reception support',
+  });
+  assert(keysOf(snapshot).includes(newPhoto));
   assert.match(renderLocalePage({brand,locale,internal:page},context),/data-cms-locale="en-hk"/);
   assert.equal(context.publicData[brand].homeSpaceCopy['zh-hk'],undefined);
 });

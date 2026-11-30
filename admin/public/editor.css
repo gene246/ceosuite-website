@@ -50,6 +50,8 @@ header {
 main { max-width: var(--workspace-width); margin: 0 auto; padding: 1.25rem var(--shell-gutter) 2rem; }
 .account, .toolbar, .publication, .actions { display: flex; gap: .5rem .7rem; align-items: center; flex-wrap: wrap; }
 .account span, .publication strong { font-size: .875rem; }
+#staff-name { overflow-wrap: anywhere; }
+.workspace-photo { display: block; max-width: min(100%, 20rem); height: auto; border-radius: .5rem; }
 
 /* The display notice is the only screen on unsupported devices. */
 body[data-access]:not([data-access=ready]) > :not(#desktop-notice) { display: none !important; }

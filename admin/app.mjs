@@ -12,14 +12,14 @@ import {isIP} from 'node:net';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {brands,categories,exteriorSlot,keyPattern,localEndpoint,maxImageBytes} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor} from '../scripts/cms/content.mjs';
-import {fieldBase,fieldsIn,mediaSlots,pageFields,pageList,regionBaseline,repoOffices,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
+import {fieldBase,fieldsIn,mediaSlots,pageFields,pageList,regionBaseline,repoOffices,runtimeFields,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
 import {regionalSettings,routeCatalog,prefix,routeSlug,resolveLocaleRoute,renderLocalePage} from '../scripts/locale-routes.mjs';
 import {writeEnvFile} from '../scripts/env.mjs';
 import {effectiveMarkets,landingLocale,ContentError} from '../scripts/cms/validate.mjs';
 import {resolveSiteUrl} from '../scripts/seo.mjs';
 import {prepareSnapshot,draftIdentity,writeManaged,renderManagedSource} from '../scripts/cms/managed.mjs';
 import {StaffSessions} from './session-store.mjs';
-import {staffEmail} from './staff-file.mjs';
+import {canWriteStaff,staffKey} from './staff-file.mjs';
 import {stagePhotos,validateImage} from './storage.mjs';
 import {createRepository,versionPattern,applyRecords} from './repository.mjs';
 import {oid} from './github.mjs';
@@ -107,7 +107,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     next();
   }
   function writeAccess(req,_res,next) {
-    if(req.staff.role==='viewer') throw clientError(403,'This account has view-only access.');
+    if(!canWriteStaff(req.staff.role)) throw clientError(403,'This account has view-only access.');
     next();
   }
   app.get('/healthz',(_req,res)=>res.type('text').send('ok'));
@@ -121,16 +121,19 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     req.session.csrf ||= randomBytes(32).toString('base64url');
     res.json({csrf:req.session.csrf,signedIn:accounts.has(req.session.staff),origin});
   });
-  app.post('/api/login',origins,rateLimit({windowMs:15*60000,limit:35,skipSuccessfulRequests:true,standardHeaders:'draft-8',legacyHeaders:false,
-    handler:(_req,res)=>res.status(429).json({error:'Too many sign-in attempts. Try again in 15 minutes.'})}),async(req,res)=>{
-    const {email,password}=req.body||{};
-    if(typeof email!=='string'||email.length>254||typeof password!=='string'||Buffer.byteLength(password)>72) throw clientError(401,'Email or password is incorrect.');
-    const staff=accounts.get(staffEmail(email));
-    if(!(await bcrypt.compare(password,staff?.passwordHash||dummyHash))||!staff) throw clientError(401,'Email or password is incorrect.');
+  const signInLimit={windowMs:15*60000,skipSuccessfulRequests:true,standardHeaders:'draft-8',legacyHeaders:false,
+    handler:(_req,res)=>res.status(429).json({error:'Too many sign-in attempts. Try again in 15 minutes.'})};
+  const loginKey=req=>staffKey(req.body?.username);
+  app.post('/api/login',origins,rateLimit({...signInLimit,limit:35,identifier:'sign-in-ip'}),
+    rateLimit({...signInLimit,limit:12,identifier:'sign-in-username',skip:req=>!loginKey(req),keyGenerator:loginKey}),async(req,res)=>{
+    const key=loginKey(req), {password}=req.body||{};
+    if(!key||typeof password!=='string'||Buffer.byteLength(password)>72) throw clientError(401,'Username or password is incorrect.');
+    const staff=accounts.get(key);
+    if(!(await bcrypt.compare(password,staff?.passwordHash||dummyHash))||!staff) throw clientError(401,'Username or password is incorrect.');
     const old=req.sessionID;
     await sessionCall(req.session,'regenerate');
     await removeSessionPreviews(old);
-    Object.assign(req.session,{staff:staff.email,csrf:randomBytes(32).toString('base64url')});
+    Object.assign(req.session,{staff:key,csrf:randomBytes(32).toString('base64url')});
     await sessionCall(req.session,'save');
     res.json({csrf:req.session.csrf});
   });
@@ -139,7 +142,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     await sessionCall(req.session,'destroy');
     res.clearCookie(production?'__Host-ceosuite_staff':'ceosuite_staff',{path:'/',secure:production,sameSite:'strict',httpOnly:true}).sendStatus(204);
   });
-  app.get('/api/me',actor,(req,res)=>res.json({email:req.staff.email,brands:req.staff.brands,role:req.staff.role??'seo'}));
+  app.get('/api/me',actor,(req,res)=>res.json({username:req.staff.username,brands:req.staff.brands,role:req.staff.role}));
   const editor=express.Router({mergeParams:true});
   app.use('/api/brands/:brand',actor,scope,editor);
   editor.use((req,res,next)=>['GET','HEAD'].includes(req.method)?next():origins(req,res,next));
@@ -220,6 +223,13 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const {page,locale}=req.query;
     if(!pageList(brand).includes(page)||typeof locale!=='string'||!/^[a-z]{2,3}(?:-[a-z]{2,4}){1,2}$/.test(locale)) throw clientError(404,'Unknown page or locale.');
     res.json(pageFields(brand,page,locale,req.query.fixed==='1'));
+  });
+  editor.get('/workspace-photo/:id',(req,res)=>{
+    const {brand,id}=req.params;
+    const fields=runtimeFields(brand,'index.html',regionalSettings[brand].defaultLocale);
+    const item=Object.hasOwn(fields,id)?fields[id]:null;
+    if(!item?.space||item.kind!=='photo') throw clientError(404,'Photo not found.');
+    res.sendFile(path.join(root,item.original));
   });
   editor.put('/draft',writeAccess,async (req,res)=>{
     const {brand}=req.params;
@@ -354,7 +364,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   editor.get('/media/:file',async(req,res)=>{
     const key=req.params.brand+'/'+req.params.file;
     if(!keyPattern.test(key)) throw clientError(404,'Photo not found.');
-    const media=await repository.readMedia(req.params.brand,key,{allowStaged:req.staff.role!=='viewer'});
+    const media=await repository.readMedia(req.params.brand,key,{allowStaged:canWriteStaff(req.staff.role)});
     res.type(media.type).send(media.bytes);
   });
   editor.get('/original-media/:slot',(req,res)=>{
@@ -394,7 +404,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const {brand}=req.params;
     const unsaved=req.body?.change;
     const batch=req.body?.changes;
-    if((unsaved||batch) && req.staff.role==='viewer') throw clientError(403,'This account can preview saved drafts only.');
+    if((unsaved||batch) && !canWriteStaff(req.staff.role)) throw clientError(403,'This account can preview saved drafts only.');
     const change=batch?draftBatch(brand,req.body):unsaved?{version:unsaved.version,records:[draftRecord(brand,unsaved)]}:null;
     const sessionId=req.sessionID;
     const review=req.body?.review===true;

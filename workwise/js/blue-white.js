@@ -311,11 +311,11 @@
     selectedPanel.setAttribute('aria-labelledby',tab.id);
     if (!first || !firstRendered) {
       const photo = selectedPanel.querySelector('[data-space-image]');
-      if (!first) {
-        photo.src = local('img/blue-white/' + copy.image);
-        photo.alt = data.title + ' at Work Wise';
-      }
       const edits=window.CMS_PUBLISHED?.homeSpaceCopy?.[root.dataset.cmsLocale||root.dataset.locale]?.[key]||{};
+      if (!first) {
+        photo.src = edits.image || local('img/blue-white/' + copy.image);
+        photo.alt = edits.alt ?? (data.title + ' at Work Wise');
+      }
       for (const [field,value] of [['title',copy.title],['copy',copy.copy],['label',copy.label],['price',data.prices[0].value]]) {
         const element = selectedPanel.querySelector('[data-space-'+field+']');
         if(first&&element.hasAttribute('data-cms-copy')) continue;
@@ -323,7 +323,12 @@
         element.toggleAttribute('data-cms-copy',Object.hasOwn(edits,field));
       }
       const perks = selectedPanel.querySelector('[data-space-perks]');
-      if (!perks.querySelector('[data-cms-copy]')) perks.innerHTML = copy.perks.map(perk => `<li>${escape(perk)}</li>`).join('');
+      if (!first || !perks.querySelector('[data-cms-copy]')) {
+        perks.innerHTML = copy.perks.map((perk,index) => {
+          const edit=edits['perk'+index];
+          return `<li${edit===undefined?'':' data-cms-copy'}>${escape(edit??perk)}</li>`;
+        }).join('');
+      }
       const cta = selectedPanel.querySelector('[data-space-link]');
       cta.href = local(key + '.html');
       cta.setAttribute('aria-label','Explore '+data.title.toLowerCase());
