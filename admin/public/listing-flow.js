@@ -1,301 +1,383 @@
-// Building listings as a guided flow: a home screen with three tasks, then one
-// short step at a time. The finished listing joins the editor's existing change
-// queue, so Save changes, version history and restore work as before.
+// Building listings. Every change (add a country, state or building, edit or
+// delete a building) is one short path ending in a preview, then joins the
+// staged changes. Nothing reaches the website until Publish To Website.
 import {fillOfficeEditions} from './office-translations.js';
 
-const STEP_NAMES={basics:'Basic details',photos:'Photos',services:'Services',prices:'Prices',contact:'Contact',languages:'Languages',preview:'Preview'};
-const LANGUAGES={en:'English',zh:'Chinese (Simplified)','zh-hant':'Chinese (Traditional)',ms:'Malay',id:'Indonesian',fil:'Filipino',th:'Thai',vi:'Vietnamese',ko:'Korean',ja:'Japanese'};
-const EXTRA_CURRENCIES=['USD','EUR','GBP','AUD'];
-const MAX_EXTERIOR=8, MAX_INTERIOR=12;
-let flow=null, pendingOpen=null;
+const MAX_EXTERIOR=8, MAX_INTERIOR=12, EXTRA_CURRENCIES=['USD','EUR','GBP','AUD'];
+const TASKS={
+  'add-country':['Add a country','A new country with its first building.'],
+  'add-state':['Add a state','A new state or city in a country already on the website, with its first building.'],
+  'add-building':['Add a building','Another building in a state already on the website.'],
+  edit:['Edit a building','Change any detail of a building on one page.'],
+  delete:['Delete a building','Take a building off the website.'],
+};
+let world=null, views=new Map(), pendingOpen=null;
 
 const lines=text=>String(text||'').split('\n').map(line=>line.trim()).filter(Boolean);
 const pairs=text=>lines(text).map(line=>{const [name,...rest]=line.split('|');return {name:name.trim(),detail:rest.join('|').trim()};});
 const priceText=(currency,amount)=>currency+' '+new Intl.NumberFormat('en',{maximumFractionDigits:amount<100?2:0}).format(amount);
 const mapEmbed=(lat,lon)=>'https://maps.google.com/maps?q='+lat+','+lon+'&z=16&output=embed';
+const languageName=new Intl.DisplayNames(['en'],{type:'language'});
+const fold=text=>String(text).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
-export function mountListingFlow(ctx) {
+export function openListingAt(location) {pendingOpen=location;}
+
+// Describes one staged change in a few words for the Changes list.
+export function summarize(change) {
+  if(change.summary) return change.summary;
+  const name=change.value?.name||change.id;
+  if(change.category==='offices') return {label:name,action:change.value?.archived?'deleted':'edited',kind:'Building'};
+  if(change.category==='markets') return {label:name,action:'edited',kind:'Country'};
+  if(change.category==='pages') return {label:change.id.replace(/\.html$/,'').replace(/[-/]/g,' '),action:'edited',kind:'Page text'};
+  if(change.category==='media') return {label:'Website photo',action:'replaced',kind:'Photo'};
+  return {label:'Contact details',action:'edited',kind:'Contact'};
+}
+
+export async function mountListingFlow(ctx) {
   const {make,panel,show,ask,api,endpoint,uploadPhoto,uploadUrl,queueChange,task}=ctx;
   const state=ctx.state(), brand=ctx.brand(), wise=brand==='workwise', editable=ctx.editable();
   const offices=ctx.effective('offices');
   const markets=wise?{hk:{name:'Hong Kong',currency:'HKD',languages:[]}}:ctx.effective('markets');
-  if(flow?.brand!==brand) flow={brand,step:'home'};
+  if(!views.has(brand)) views.set(brand,{tab:'make',screen:'home'});
+  let view=views.get(brand);
+  const set=next=>{view=next;views.set(brand,view);};
+  const go=(screen,changes={})=>{Object.assign(view,changes,{screen});ctx.rerender();};
+
   const el=(tag,parent,text,cls)=>{const node=make(tag,text,parent);if(cls)node.className=cls;return node;};
   const button=(parent,text,fn,cls='lf-button')=>{
     const node=el('button',parent,text,cls);node.type='button';
     node.addEventListener('click',task(async()=>{await fn();}));
     return node;
   };
-  const go=step=>{flow.step=step;flow.visited=new Set([...(flow.visited||[]),step]);ctx.rerender();};
-  const marketOf=id=>markets[id]||flow?.newMarket&&flow.newMarket.code===id&&flow.newMarket;
-  const countryName=id=>marketOf(id)?.name||id.toUpperCase();
+  const activeMarkets=()=>Object.entries(markets).filter(([,market])=>!market.archived);
+  // Edit also lists states whose only buildings were deleted, so they can be brought back.
+  const statesOn=(code,withDeleted=false)=>[...new Set(Object.values(offices).filter(row=>row.market===code&&(withDeleted||!row.archived)).map(row=>row.city))].sort((a,b)=>a.localeCompare(b));
+  const buildingsIn=(code,city)=>Object.entries(offices).filter(([,row])=>row.market===code&&row.city===city).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  const countryName=code=>view.pick?.country?.code===code?view.pick.country.name:markets[code]?.name||code.toUpperCase();
   const isBaseline=id=>Object.hasOwn(state.offices,id);
-  const steps=()=>['basics','photos',...(flow.baseline?[]:['services',...(wise?[]:['prices'])]),'contact','languages','preview'];
 
-  // A rejected save opens the building at the field the server named.
+  // A rejected publish reopens the building on the field the server named.
   if(pendingOpen) {
     const at=pendingOpen;pendingOpen=null;
-    if(offices[at.id]) {
-      prepareEdit(at.id);
-      const field=String(at.field||'');
-      flow.step=field.startsWith('language-')?'languages':['exterior','interior','upload','photo'].includes(field)?'photos':
-        field==='services'||field==='amenities'?'services':field==='pricing'?'prices':['phone','email','hours'].includes(field)?'contact':'basics';
-      if(!steps().includes(flow.step)) flow.step='basics';
-      if(at.edition) {flow.data.reviewLocale=at.edition;flow.reviewOpen=true;}
-    }
+    if(offices[at.id]) {startEdit(at.id,false);if(at.edition) {view.data.reviewLocale=at.edition;view.reviewOpen=true;}}
   }
+  if(['world-country','state'].includes(view.screen)||view.pick?.country?.isNew) await loadWorld();
 
   const root=el('div',panel,'','lf');
-  // Home stays one click away from every step.
-  const bar=el('div',root,'','lf-bar');
-  if(flow.step!=='home') button(bar,'← Home',async()=>{
-    if(flow.data&&!await ask({title:'Leave this listing?',description:'What you entered here is discarded. Changes already added stay ready to save.',accept:'Leave',cancel:'Keep editing'})) return;
-    flow={brand,step:'home'};ctx.rerender();
-  },'lf-home');
-  if(flow.data&&steps().includes(flow.step)) stepper(bar);
-
-  const body=el('section',root,'','lf-body');
-  ({home,pick:pickBuilding,country:countryKind,countryPick,countryNew,basics,photos,services,prices,contact,languages,preview,remove:removeConfirm})[flow.step]?.(body);
-
-  function stepper(parent) {
-    const list=el('ol',parent,'','lf-steps');
-    steps().forEach((step,i)=>{
-      const item=el('li',list);
-      const reachable=flow.mode==='edit'||flow.visited?.has(step);
-      const node=el('button',item,(i+1)+'. '+STEP_NAMES[step],'lf-step');
-      node.type='button';node.disabled=!reachable;
-      if(step===flow.step) node.setAttribute('aria-current','step');
-      node.addEventListener('click',task(async()=>{if(step===flow.step) return;await leaveStep(step);}));
-    });
+  if(view.screen==='home') home(root);
+  else {
+    trail(root);
+    const body=el('section',root,'','lf-body');
+    ({'world-country':worldCountry,country:pickCountry,state:pickState,building:pickBuilding,form,preview,delete:confirmDelete})[view.screen]?.(body);
   }
-  async function leaveStep(target) {
-    const index=steps().indexOf(flow.step), next=steps().indexOf(target);
-    if(next>index) {
-      for(const step of steps().slice(index,next)) {
-        const problem=check(step);
-        if(problem) {if(step!==flow.step) go(step);throw Error(problem);}
+
+  // ---------- Home: make a change / staged changes ----------
+  function home(parent) {
+    const count=ctx.allChanges().length;
+    const tabs=el('div',parent,'','lf-tabs');tabs.setAttribute('role','tablist');
+    for(const [key,label] of [['make','Make a change'],['changes','Staged changes'+(count?' ('+count+')':'')]]) {
+      const tab=button(tabs,label,()=>go('home',{tab:key}),'lf-tab');
+      tab.setAttribute('role','tab');tab.setAttribute('aria-selected',String(view.tab===key));
+    }
+    const body=el('section',parent,'','lf-body');body.setAttribute('role','tabpanel');
+    if(view.tab==='changes') return changes(body);
+    el('h3',body,'What do you want to change?','lf-title');
+    el('p',body,'Each change gets a preview, then waits in Staged changes until you publish everything together.','lf-lead');
+    const grid=el('div',body,'','lf-choices');
+    for(const [key,[label,detail]] of Object.entries(TASKS)) {
+      if(wise&&['add-country','add-state'].includes(key)) continue;
+      const card=button(grid,'',()=>start(key),'lf-choice');
+      el('strong',card,label);el('span',card,wise&&key==='add-building'?'A new Work Wise building in Hong Kong.':detail);
+      card.disabled=!editable&&key!=='edit';
+    }
+  }
+  function start(key) {
+    set({tab:'make',screen:'home',task:key,pick:{}});
+    if(wise) {
+      view.pick.country={code:'hk',name:'Hong Kong'};view.pick.state={name:'Hong Kong'};
+      return key==='add-building'?openForm():go('building');
+    }
+    go(key==='add-country'?'world-country':'country');
+  }
+
+  function changes(parent) {
+    const rows=ctx.allChanges();
+    el('h3',parent,rows.length?'Staged changes':'No staged changes','lf-title');
+    el('p',parent,rows.length?'These go to the website together when you select Publish To Website.':'Changes you stage appear here until you publish them.','lf-lead');
+    if(rows.length) {
+      const list=el('ul',parent,'','lf-changes');
+      for(const {brand:owner,change} of rows) {
+        const info=summarize(change);
+        const item=el('li',list,'','lf-change');
+        el('span',item,info.action,'lf-badge '+info.action);
+        const text=el('span',item,'','lf-change-text');
+        el('strong',text,info.label);el('small',text,info.kind+' · '+(owner==='workwise'?'Work Wise':'CEO SUITE'));
+        if(owner===brand&&change.category==='offices'&&!change.value?.archived&&offices[change.id]&&editable) button(item,'Edit',()=>startEdit(change.id),'lf-link');
+        if(editable) button(item,'Discard',async()=>{
+          if(!await ask({title:'Discard this change?',description:info.label+' '+info.action+'. This cannot be undone.',accept:'Discard',cancel:'Keep it'})) return;
+          ctx.discard(owner,change);
+          ctx.rerender();
+        },'lf-link danger');
       }
     }
-    go(target);
+    sitePreview(parent);
   }
-  function nav(parent,{back=true,next='Continue'}={}) {
-    const row=el('div',parent,'','lf-nav');
-    const order=steps(), index=order.indexOf(flow.step);
-    if(back&&index>0) button(row,'Back',()=>go(order[index-1]),'lf-button quiet');
-    if(next&&index<order.length-1) button(row,next,()=>leaveStep(order[index+1]));
-    return row;
+  // Every staged change of this brand applied to a private copy of the website.
+  function sitePreview(parent) {
+    const box=el('section',parent,'','lf-site');
+    el('h4',box,'Website with staged changes','lf-subtitle');
+    const pages=[['index.html','Home page']];
+    for(const {brand:owner,change} of ctx.allChanges()) if(owner===brand&&change.category==='offices'&&!change.value?.archived)
+      pages.push([state.officeRoutes?.[change.id]||'location/'+change.id+'.html',summarize(change).label]);
+    const tools=el('div',box,'','lf-tools');
+    const page=field(tools,'Page',view.previewPage&&pages.some(([id])=>id===view.previewPage)?view.previewPage:pages[0][0],value=>{view.previewPage=value;task(load)();},{choices:pages,always:true});
+    const frame=el('iframe',box,'','lf-site-frame');frame.title='Website preview with staged changes';
+    const status=el('p',box,'','lf-note');status.setAttribute('aria-live','polite');
+    button(tools,'Refresh',()=>load(),'lf-button quiet');
+    async function load() {
+      status.textContent='Building the preview…';
+      const result=await ctx.preview(page.value);
+      frame.src=result.url;status.textContent='Private preview. It expires after ten minutes.';
+    }
+    load().catch(error=>{status.textContent=error.message;});
+  }
+
+  // ---------- Breadcrumb trail ----------
+  function trail(parent) {
+    const nav=el('nav',parent,'','lf-trail');nav.setAttribute('aria-label','Change progress');
+    const crumbs=[['Home',()=>leave()],[TASKS[view.task][0],null]];
+    const {country,state:place}=view.pick||{};
+    if(country&&!wise) crumbs.push([country.name,()=>go(country.isNew?'world-country':'country')]);
+    if(place&&!wise) crumbs.push([place.name,()=>go('state')]);
+    if(view.id&&['form','preview','delete'].includes(view.screen)) crumbs.push([offices[view.id]?.name||'Building',()=>go(view.task==='delete'?'delete':'form')]);
+    else if(view.screen==='form'||view.screen==='preview') crumbs.push(['New building',view.screen==='preview'?()=>go('form'):null]);
+    if(view.screen==='preview') crumbs.push(['Preview',null]);
+    crumbs.forEach(([label,fn],i)=>{
+      if(i) el('span',nav,'›','lf-sep');
+      if(fn&&i<crumbs.length-1) button(nav,label,fn,'lf-crumb');
+      else el('span',nav,label,'lf-crumb current');
+    });
+  }
+  async function leave() {
+    if(view.data&&!await ask({title:'Leave this change?',description:'What you entered here is discarded. Staged changes stay.',accept:'Leave',cancel:'Keep editing'})) return;
+    set({tab:'make',screen:'home'});ctx.rerender();
   }
   function heading(parent,title,text) {
     el('h3',parent,title,'lf-title');
     if(text) el('p',parent,text,'lf-lead');
   }
-  function choice(parent,label,detail,fn,{disabled=false}={}) {
-    const node=button(parent,'',fn,'lf-choice');
-    el('strong',node,label);if(detail) el('span',node,detail);
-    node.disabled=disabled;
-    return node;
-  }
 
-  // ---------- Home ----------
-  function home(parent) {
-    heading(parent,'What do you want to do?',wise?'Work Wise buildings are in Hong Kong.':'Buildings appear on the globe, the location menus and the directory once published.');
-    const grid=el('div',parent,'','lf-choices');
-    choice(grid,'Add a new building','Create a listing with photos, services, prices and contacts.',()=>{
-      flow={brand,mode:'add',step:wise?'basics':'country',visited:new Set(),data:blank()};
-      if(wise) flow.data.market='hk';
-      go(flow.step);
-    },{disabled:!editable});
-    choice(grid,'Edit a building','Change details, photos, prices or languages of a listing.',()=>{flow={brand,mode:'edit',step:'pick'};go('pick');});
-    choice(grid,'Remove a building','Take a listing off the website and send its visitors elsewhere.',()=>{flow={brand,mode:'remove',step:'pick'};go('pick');},{disabled:!editable});
-    const queued=ctx.queued().filter(change=>change.category==='offices');
-    if(queued.length) {
-      el('h4',parent,'Ready to save','lf-subtitle');
-      const list=el('ul',parent,'','lf-queued');
-      for(const change of queued) {
-        const item=el('li',list);
-        el('span',item,(change.value?.name||offices[change.id]?.name||change.id)+(change.value?.archived?' · removal':''));
-        if(editable&&!change.value?.archived) button(item,'Edit again',()=>startEdit(change.id),'lf-link');
-        button(item,'Undo',()=>{ctx.unqueue(change);ctx.rerender();},'lf-link');
-      }
-      el('p',parent,'Select Save changes at the top to publish everything ready to save.','lf-note');
-    }
-  }
-  function blank() {
-    return {name:'',city:wise?'Hong Kong':'',address:'',headline:'',description:'',info:'',lat:'',lon:'',hours:'',phone:'',email:'',
-      exterior:[],interior:[],services:[],amenities:[],currency:'',priceMode:'auto',translations:{},locales:null,market:''};
-  }
-
-  // ---------- Pick a building (edit / remove) ----------
-  function pickBuilding(parent) {
-    const removing=flow.mode==='remove';
-    heading(parent,removing?'Which building do you want to remove?':'Which building do you want to edit?');
-    const search=el('input',el('label',parent,'','lf-search'));
-    search.type='search';search.placeholder='Search by building or city';search.setAttribute('aria-label','Search buildings');
-    const results=el('div',parent);
-    const byCountry=new Map();
-    for(const [id,row] of Object.entries(offices)) {
-      if(removing&&row.archived) continue;
-      const key=row.archived?'Removed buildings':countryName(row.market);
-      if(!byCountry.has(key)) byCountry.set(key,[]);
-      byCountry.get(key).push([id,row]);
-    }
+  // ---------- Selection screens ----------
+  function searchList(parent,placeholder,items,choose,{empty='Nothing matches that search.',other}={}) {
+    const label=el('label',parent,'','lf-search');
+    const search=el('input',label);search.type='search';search.placeholder=placeholder;search.setAttribute('aria-label',placeholder);
+    const list=el('div',parent,'','lf-list');
     function paint() {
-      results.replaceChildren();
-      const term=search.value.trim().toLowerCase();
-      for(const [country,rows] of [...byCountry].sort(([a],[b])=>(a==='Removed buildings')-(b==='Removed buildings')||a.localeCompare(b))) {
-        const shown=rows.filter(([,row])=>!term||(row.name+' '+row.city).toLowerCase().includes(term));
-        if(!shown.length) continue;
-        el('h4',results,country,'lf-subtitle');
-        const grid=el('div',results,'','lf-choices compact');
-        for(const [id,row] of shown.sort((a,b)=>a[1].name.localeCompare(b[1].name))) {
-          choice(grid,row.name,row.city,()=>row.archived?restore(id,row):removing?(flow.id=id,go('remove')):startEdit(id));
-        }
+      list.replaceChildren();
+      const term=fold(search.value.trim());
+      const shown=items.filter(item=>!term||fold(item.label).includes(term));
+      for(const item of shown.slice(0,80)) {
+        const row=button(list,'',()=>choose(item),'lf-option');
+        if(item.icon) el('span',row,item.icon,'lf-flag');
+        el('strong',row,item.label);if(item.detail) el('small',row,item.detail);
       }
-      if(!results.children.length) el('p',results,'No building matches that search.','lf-note');
+      if(!shown.length) el('p',list,empty,'lf-note');
+      if(shown.length>80) el('p',list,'Showing 80 of '+shown.length+'. Type to narrow the list.','lf-note');
+      if(other&&term&&!shown.some(item=>fold(item.label)===term)) button(list,'Use “'+search.value.trim()+'”',()=>other(search.value.trim()),'lf-option add');
     }
     search.oninput=paint;paint();
+    requestAnimationFrame(()=>search.focus({preventScroll:true}));
   }
-  async function restore(id,row) {
-    if(!editable) return;
-    if(!await ask({title:'Bring this building back?',description:row.name+' returns to the website after you save.',accept:'Bring back'})) return;
-    const {redirect,...rest}=ctx.record('offices',id)||{};
-    queueChange({category:'offices',id,value:{...rest,archived:false}});
-    flow={brand,step:'home'};ctx.rerender();show(row.name+' is ready to save.');
+  function worldCountry(parent) {
+    heading(parent,'Which country?','Countries already on the website are left out.');
+    const taken=new Set(activeMarkets().map(([code])=>code.toUpperCase()));
+    const items=Object.entries(world.countries).filter(([code])=>!taken.has(code)).map(([code,row])=>({code,label:row.name,detail:row.currency,row}));
+    searchList(parent,'Search countries',items,item=>{
+      view.pick={country:{code:item.code.toLowerCase(),name:item.row.name,isNew:true,currency:item.row.currency,
+        languages:[...item.row.languages],defaultLanguage:item.row.languages[0]}};
+      go('state');
+    });
   }
-  function startEdit(id) {prepareEdit(id);go('basics');}
-  function prepareEdit(id) {
+  function pickCountry(parent) {
+    heading(parent,'Which country?');
+    const items=activeMarkets().map(([code,market])=>({code,label:market.name,
+      detail:statesOn(code).length+(statesOn(code).length===1?' state':' states')}));
+    searchList(parent,'Search countries',items.sort((a,b)=>a.label.localeCompare(b.label)),item=>{
+      view.pick={country:{code:item.code,name:item.label}};
+      go('state');
+    });
+  }
+  function pickState(parent) {
+    const {country}=view.pick;
+    const existing=statesOn(country.code,view.task==='edit');
+    if(['add-country','add-state'].includes(view.task)) {
+      heading(parent,'Which state in '+country.name+'?',view.task==='add-state'?'States already on the website are left out.':'');
+      const known=world?.countries[country.code.toUpperCase()]?.states||[];
+      const items=known.filter(name=>!existing.includes(name)).map(name=>({label:name}));
+      searchList(parent,'Search states',items,item=>pickPlace(item.label),{other:name=>pickPlace(name),empty:'No state matches. Use the typed name instead.'});
+      return;
+    }
+    heading(parent,'Which state in '+country.name+'?');
+    const items=existing.map(name=>({label:name,detail:buildingsIn(country.code,name).filter(([,row])=>!row.archived).length+' buildings'}));
+    searchList(parent,'Search states',items,item=>pickPlace(item.label));
+  }
+  function pickPlace(name) {
+    view.pick.state={name,isNew:['add-country','add-state'].includes(view.task)};
+    if(['edit','delete'].includes(view.task)) return go('building');
+    openForm();
+  }
+  function pickBuilding(parent) {
+    const {country,state:place}=view.pick;
+    heading(parent,view.task==='delete'?'Which building do you want to delete?':'Which building do you want to edit?');
+    const rows=buildingsIn(country.code,place.name).filter(([,row])=>view.task==='edit'||!row.archived);
+    const items=rows.map(([id,row])=>({id,label:row.name,detail:row.archived?'Deleted · select to bring back':row.address}));
+    searchList(parent,'Search buildings',items,item=>{
+      if(offices[item.id].archived) return restore(item.id);
+      if(view.task==='delete') {view.id=item.id;return go('delete');}
+      startEdit(item.id);
+    });
+  }
+  async function restore(id) {
     const row=offices[id];
-    const baseline=isBaseline(id);
+    if(!await ask({title:'Bring '+row.name+' back?',description:'It is staged and returns to the website when you publish.',accept:'Bring back'})) return;
+    const {redirect,...rest}=ctx.record('offices',id)||{};
+    queueChange({category:'offices',id,value:{...rest,archived:false},summary:{label:row.name,action:'restored',kind:'Building'}});
+    finish(row.name+' is staged to come back.');
+  }
+
+  // ---------- One-page building form ----------
+  function blank() {
+    return {name:'',address:'',headline:'',description:'',info:'',lat:'',lon:'',hours:'',phone:'',email:'',
+      exterior:[],interior:[],services:[],amenities:[],currency:'',priceMode:'auto',translations:{},locales:null};
+  }
+  function openForm() {
+    view.id=null;view.baseline=false;view.data=blank();
+    view.data.currency=view.pick.country.currency||markets[view.pick.country.code]?.currency||'';
+    go('form');
+  }
+  function startEdit(id,render=true) {
+    const row=offices[id];
     const services=pairs(row.services);
-    flow={brand,mode:'edit',id,baseline,step:'basics',visited:new Set(),
-      data:{...blank(),...Object.fromEntries(['name','city','address','headline','description','info','hours','phone','email','market'].map(key=>[key,row[key]??''])),
+    set({tab:'make',task:'edit',screen:'form',id,baseline:isBaseline(id),
+      pick:{country:{code:row.market,name:markets[row.market]?.name||row.market},state:{name:row.city}},
+      data:{...blank(),...Object.fromEntries(['name','address','headline','description','info','hours','phone','email'].map(key=>[key,row[key]??''])),
         lat:row.lat??'',lon:row.lon??'',exterior:[...(row.exterior||(row.photo?[row.photo]:[]))],interior:[...(row.interior||[])],
         services:services.map((service,i)=>({name:service.name,detail:service.detail,amount:row.pricing?.amounts?.[i]??''})),
-        amenities:lines(row.amenities),currency:row.pricing?.currency||'',priceMode:row.pricing?.mode||'auto',
+        amenities:lines(row.amenities),currency:row.pricing?.currency||markets[row.market]?.currency||'',priceMode:row.pricing?.mode||'auto',
         translations:structuredClone(row.translations||{}),locales:row.translations?Object.keys(row.translations):null,
-        original:baseline&&row.originalPhoto?endpoint('/office-photo/'+id):null}};
+        original:isBaseline(id)&&row.originalPhoto?endpoint('/office-photo/'+id):null}});
+    if(render) ctx.rerender();
   }
-
-  // ---------- Country ----------
-  function countryKind(parent) {
-    heading(parent,'Is the building in a country already on the website?');
-    const grid=el('div',parent,'','lf-choices');
-    choice(grid,'Existing country','Choose from the countries on the website.',()=>go('countryPick'));
-    choice(grid,'New country','Add the country, its currency and languages first.',()=>{flow.newMarket??={name:'',code:'',currency:'',languages:['en'],defaultLanguage:'en'};go('countryNew');});
-  }
-  function countryPick(parent) {
-    heading(parent,'Which country is the building in?');
-    const grid=el('div',parent,'','lf-choices compact');
-    for(const [id,market] of Object.entries(markets).filter(([,market])=>!market.archived).sort((a,b)=>a[1].name.localeCompare(b[1].name))) {
-      choice(grid,market.name,market.currency,()=>{flow.data.market=id;flow.newMarket=null;flow.data.currency||=market.currency;go('basics');});
-    }
-    button(el('div',parent,'','lf-nav'),'Back',()=>go('country'),'lf-button quiet');
-  }
-  function countryNew(parent) {
-    const market=flow.newMarket;
-    heading(parent,'Add the new country','It is published together with the building.');
-    const form=el('div',parent,'','lf-fields');
-    const name=input(form,'Country name',market.name,value=>market.name=value,{required:true});
-    const code=input(form,'Two-letter country code (e.g. au for Australia)',market.code,value=>market.code=value.toLowerCase(),{maxLength:2});
-    const currency=input(form,'Currency code (e.g. AUD)',market.currency,value=>market.currency=value.toUpperCase(),{maxLength:3});
-    const set=el('fieldset',parent,'','lf-fieldset');el('legend',set,'Languages for this country');
-    const boxes=el('div',set,'','lf-checks');
-    for(const [lang,label] of Object.entries(LANGUAGES)) tick(boxes,label,market.languages.includes(lang),on=>{
-      market.languages=on?[...new Set([...market.languages,lang])]:market.languages.filter(value=>value!==lang);
-      if(!market.languages.includes(market.defaultLanguage)) market.defaultLanguage=market.languages[0]||'';
-    });
-    const row=el('div',parent,'','lf-nav');
-    button(row,'Back',()=>go('country'),'lf-button quiet');
-    button(row,'Continue',()=>{
-      if(!market.name.trim()) throw problem(name,'Enter the country name.');
-      if(!/^[a-z]{2}$/.test(market.code)) throw problem(code,'Enter a two-letter code.');
-      if(markets[market.code]) throw problem(code,'This country is already listed. Choose Existing country instead.');
-      if(Object.values(markets).some(row=>!row.archived&&row.name.toLowerCase()===market.name.trim().toLowerCase())) throw problem(name,'This country is already listed.');
-      if(!/^[A-Z]{3}$/.test(market.currency)) throw problem(currency,'Enter a three-letter currency code.');
-      if(!market.languages.length) throw Error('Choose at least one language for this country.');
-      flow.data.market=market.code;flow.data.currency||=market.currency;
-      go('basics');
-    });
-  }
-
-  // ---------- Step 1: basics and map pin ----------
-  function basics(parent) {
-    const d=flow.data;
-    heading(parent,'Basic details',(wise?'':countryName(d.market)+' · ')+'The map pin is placed from the address.');
-    const form=el('div',parent,'','lf-fields');
-    input(form,'Building name',d.name,value=>d.name=value,{required:true,field:'name'});
-    const city=input(form,'City or area',d.city,value=>d.city=value,{required:true,readOnly:wise,field:'city'});
-    const cities=[...new Set(Object.values(offices).filter(row=>row.market===d.market&&!row.archived).map(row=>row.city))];
-    if(cities.length) {const list=el('datalist',form);list.id='lf-cities';cities.forEach(name=>list.append(new Option(name)));city.setAttribute('list',list.id);}
-    const address=input(form,'Full address',d.address,value=>d.address=value,{required:true,wide:true,field:'address'});
-    if(!wise) input(form,'Short headline',d.headline,value=>d.headline=value,{wide:true,field:'headline',hint:'One line shown above the description, e.g. Grade A offices in the CBD.'});
-    input(form,'Description',d.description,value=>d.description=value,{type:'textarea',wide:true,field:'description'});
-    input(form,'Building details (one per line)',d.info,value=>d.info=value,{type:'textarea',wide:true,field:'info',hint:'Floors, access, parking and similar facts.'});
-
-    const pin=el('div',parent,'','lf-pin');
-    const status=el('p',pin,'','lf-note');
-    const matches=el('div',pin,'','lf-matches');
-    const frame=el('div',pin,'','lf-map');
-    const coords=el('details',pin);el('summary',coords,'Adjust coordinates by hand');
-    const grid=el('div',coords,'','lf-fields');
-    const lat=input(grid,'Latitude',d.lat,value=>{d.lat=value;paintMap();},{type:'number',field:'lat'});
-    const lon=input(grid,'Longitude',d.lon,value=>{d.lon=value;paintMap();},{type:'number',field:'lon'});
-    lat.step=lon.step='any';
-    function paintMap() {
-      frame.replaceChildren();
-      const ok=d.lat!==''&&d.lon!==''&&Math.abs(d.lat)<=90&&Math.abs(d.lon)<=180;
-      if(!ok) {status.textContent=d.address?'No pin yet. Select Find the map pin.':'Enter the address to place the map pin.';return;}
-      const map=el('iframe',frame);
-      map.src=mapEmbed(d.lat,d.lon);map.title='Map pin for '+(d.name||'the building');map.loading='lazy';map.referrerPolicy='no-referrer-when-downgrade';
-      status.textContent='Pin at '+Number(d.lat).toFixed(5)+', '+Number(d.lon).toFixed(5)+'. Check it is on the building.';
-    }
-    async function locate() {
-      matches.replaceChildren();
-      if(d.address.trim().length<3) throw problem(address,'Enter the street address first.');
-      status.textContent='Finding the address on the map…';
-      const result=await api(endpoint('/map-matches'),{method:'POST',json:{address:d.address,market:marketOf(d.market)?.code||d.market},quiet:true});
-      if(!result.matches.length) {status.textContent='No match for that address. Try the building name and street, or adjust the coordinates by hand.';return;}
-      const choose=place=>{d.lat=place.lat;d.lon=place.lon;lat.value=place.lat;lon.value=place.lon;paintMap();};
-      choose(result.matches[0]);
-      if(result.matches.length>1) {
-        el('p',matches,'Wrong place? Choose another match:','lf-note');
-        for(const place of result.matches.slice(1)) button(matches,place.label,()=>{choose(place);matches.replaceChildren();},'lf-link');
+  function form(parent) {
+    const d=view.data, {country,state:place}=view.pick, adding=!view.id;
+    heading(parent,adding?'New building in '+place.name:'Edit '+(offices[view.id]?.name||'building'),
+      adding?'Everything about the building is on this page.':'Change anything on this page, then preview.');
+    if(country.isNew) countrySettings(parent);
+    section(parent,'Location',box=>{
+      const grid=el('div',box,'','lf-fields');
+      const fixed=el('p',grid,'','lf-fixed wide');fixed.textContent=(wise?'':country.name+' · ')+place.name;
+      const address=field(grid,'Full address',d.address,value=>d.address=value,{wide:true,key:'address'});
+      const pin=el('div',box,'','lf-pin');
+      const status=el('p',pin,'','lf-note');status.setAttribute('aria-live','polite');
+      const matches=el('div',pin,'','lf-matches');
+      const frame=el('div',pin,'','lf-map');
+      const adjust=el('details',pin);el('summary',adjust,'Adjust the pin by hand');
+      const coords=el('div',adjust,'','lf-fields');
+      const lat=field(coords,'Latitude',d.lat,value=>{d.lat=value===''?'':Number(value);paint();},{type:'number',key:'lat'});
+      const lon=field(coords,'Longitude',d.lon,value=>{d.lon=value===''?'':Number(value);paint();},{type:'number',key:'lon'});
+      lat.step=lon.step='any';
+      function paint() {
+        frame.replaceChildren();
+        if(d.lat===''||d.lon==='') {status.textContent=d.address?'The pin appears once the address is found.':'Type the address. The pin is placed automatically.';return;}
+        const map=el('iframe',frame);map.src=mapEmbed(d.lat,d.lon);map.title='Map pin for '+(d.name||'the building');map.loading='lazy';
+        status.textContent='Pin placed. Check it sits on the building.';
       }
-    }
-    if(editable) {
-      const find=button(pin,'Find the map pin',locate,'lf-button quiet');
-      pin.prepend(find);
-      // Place the pin as soon as a new address is entered.
-      address.addEventListener('change',()=>find.click());
-    }
-    paintMap();
-    nav(parent);
+      let lookup=0;
+      async function locate() {
+        const query=d.address.trim();
+        if(query.length<3) return;
+        const id=++lookup;
+        status.textContent='Finding the address on the map…';matches.replaceChildren();
+        try {
+          const result=await api(endpoint('/map-matches'),{method:'POST',json:{address:query.toLowerCase().includes(place.name.toLowerCase())?query:query+', '+place.name,market:country.code},quiet:true});
+          if(id!==lookup) return;
+          if(!result.matches.length) {status.textContent='That address was not found. Add the street or building name, or adjust the pin by hand.';return;}
+          const choose=spot=>{d.lat=spot.lat;d.lon=spot.lon;lat.value=spot.lat;lon.value=spot.lon;paint();};
+          choose(result.matches[0]);
+          if(result.matches.length>1) {
+            el('span',matches,'Not this one?','lf-note');
+            for(const spot of result.matches.slice(1,4)) button(matches,spot.label,()=>{choose(spot);matches.replaceChildren();},'lf-link');
+          }
+        } catch(error) {if(id===lookup) status.textContent=error.message;}
+      }
+      if(editable) {
+        let timer;
+        address.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>locate(),1200);});
+        address.addEventListener('change',()=>{clearTimeout(timer);locate();});
+      }
+      paint();
+      if(editable&&d.address&&d.lat==='') locate();
+    });
+    section(parent,'Building',box=>{
+      const grid=el('div',box,'','lf-fields');
+      field(grid,'Building name',d.name,value=>d.name=value,{key:'name'});
+      if(!wise) field(grid,'Short headline',d.headline,value=>d.headline=value,{key:'headline',placeholder:'e.g. Grade A offices in the CBD'});
+      field(grid,'Description',d.description,value=>d.description=value,{type:'textarea',wide:true,key:'description'});
+      field(grid,'Building details, one per line',d.info,value=>d.info=value,{type:'textarea',wide:true,key:'info',placeholder:'Floors, access, parking…'});
+    });
+    section(parent,'Photos',box=>{
+      gallery(box,'Exterior','exterior',MAX_EXTERIOR,'Shown on the globe, cards and menus. The first is the main photo.');
+      gallery(box,'Interior','interior',MAX_INTERIOR,'Shown on the building’s own page.');
+    });
+    if(!view.baseline) section(parent,wise?'Services':'Services and prices',box=>services(box));
+    else section(parent,'Services and prices',box=>el('p',box,'This building’s services are part of its page design. Change them in Website pages.','lf-note'));
+    section(parent,'Contact',box=>{
+      const grid=el('div',box,'','lf-fields');
+      field(grid,'Phone',d.phone,value=>d.phone=value,{type:'tel',key:'phone',placeholder:'+65 6123 4567'});
+      field(grid,'Email',d.email,value=>d.email=value,{type:'email',key:'email'});
+      field(grid,'Opening hours',d.hours,value=>d.hours=value,{key:'hours',placeholder:'Mon–Fri 9:00–18:00'});
+    });
+    section(parent,'Languages',box=>languages(box));
+    const actions=el('div',parent,'','lf-nav');
+    button(actions,'Cancel',()=>leave(),'lf-button quiet');
+    button(actions,'Preview change',()=>{
+      const problem=check();
+      if(problem) throw Object.assign(Error(problem.message),{input:parent.querySelector('[data-field="'+problem.key+'"]')});
+      go('preview');
+    });
   }
-
-  // ---------- Step 2: photos ----------
-  function photos(parent) {
-    const d=flow.data;
-    heading(parent,'Photos','Exterior photos show on the globe, cards and menus. Interior photos appear on the building’s own page.');
-    gallery(parent,'Exterior photos','exterior',MAX_EXTERIOR,'The first exterior photo is the main photo.');
-    gallery(parent,'Interior photos','interior',MAX_INTERIOR,'Optional. Offices, lounges, meeting rooms.');
-    if(flow.baseline&&!d.exterior.length&&d.original) {
-      const keep=el('div',parent,'','lf-note');
-      keep.textContent='No new exterior photo yet: the current photo stays.';
-    }
-    nav(parent);
+  function section(parent,title,fill) {
+    const box=el('section',parent,'','lf-section');
+    el('h4',box,title);
+    fill(box);
+  }
+  function countrySettings(parent) {
+    const country=view.pick.country;
+    section(parent,'New country settings',box=>{
+      const grid=el('div',box,'','lf-fields');
+      field(grid,'Currency',country.currency,value=>country.currency=value.toUpperCase().slice(0,3),{key:'currency',maxLength:3});
+      const langs=el('div',box,'','lf-chips');
+      el('span',langs,'Languages of the '+country.name+' website','field-label');
+      const known=[...new Set([...country.languages,'en','zh','ms','id','th','vi','ko','ja','fil','fr','de','es','ar','hi'])];
+      for(const lang of known) chip(langs,languageName.of(lang)||lang,country.languages.includes(lang),on=>{
+        country.languages=on?[...new Set([...country.languages,lang])]:country.languages.filter(value=>value!==lang);
+        if(!country.languages.includes(country.defaultLanguage)) country.defaultLanguage=country.languages[0]||'';
+        view.data.locales=null;
+      });
+      el('p',box,'Filled in from the country’s official languages and currency.','lf-note');
+    });
   }
   function gallery(parent,title,key,max,hint) {
-    const d=flow.data, section=el('fieldset',parent,'','lf-fieldset');
-    el('legend',section,title);
-    el('p',section,hint+' JPEG, PNG or WebP up to 8 MB each, '+max+' at most.','lf-note');
-    const grid=el('div',section,'','lf-photos');
+    const d=view.data, box=el('div',parent,'','lf-gallery');
+    el('h5',box,title);el('p',box,hint,'lf-note');
+    const grid=el('div',box,'','lf-photos');grid.dataset.field=key;grid.tabIndex=-1;
     if(key==='exterior'&&!d.exterior.length&&d.original) {
       const figure=el('figure',grid,'','lf-photo');const img=el('img',figure);img.src=d.original;img.alt='Current photo';
       el('figcaption',figure,'Current photo');
     }
     d[key].forEach((photo,i)=>{
       const figure=el('figure',grid,'','lf-photo');
-      const img=el('img',figure);img.src=uploadUrl(photo);img.alt=title+' '+(i+1);
+      const img=el('img',figure);img.src=uploadUrl(photo);img.alt=title+' photo '+(i+1);
       if(key==='exterior'&&i===0) el('figcaption',figure,'Main photo');
       if(!editable) return;
       const tools=el('div',figure,'','lf-photo-tools');
@@ -303,8 +385,8 @@ export function mountListingFlow(ctx) {
       button(tools,'Remove',()=>{d[key].splice(i,1);ctx.rerender();},'lf-link');
     });
     if(!editable||d[key].length>=max) return;
-    const label=el('label',section,'','lf-upload');
-    el('span',label,'Add '+title.toLowerCase());
+    const label=el('label',grid,'','lf-upload');
+    el('span',label,'+ Add '+title.toLowerCase()+' photos');
     const file=el('input',label);file.type='file';file.multiple=true;file.accept='image/jpeg,image/png,image/webp';
     file.addEventListener('change',task(async()=>{
       const chosen=[...file.files].slice(0,max-d[key].length);
@@ -312,320 +394,270 @@ export function mountListingFlow(ctx) {
         show('Uploading photo '+(i+1)+' of '+chosen.length+'…');
         d[key].push(await uploadPhoto(photo));
       }
-      show(chosen.length+(chosen.length===1?' photo':' photos')+' added.');
+      show('');
       ctx.rerender();
     }));
   }
-
-  // ---------- Step 3: services and facilities ----------
-  function services(parent) {
-    const d=flow.data;
-    heading(parent,'Services and facilities',wise?'Add each service with a short description.':'Add each service you offer here. Prices come next.');
-    rows(parent,'Services',d.services,()=>({name:'',detail:'',amount:''}),(row,item)=>{
-      input(row,'Service',item.name,value=>item.name=value,{required:true});
-      if(wise) input(row,'Description',item.detail,value=>item.detail=value,{required:true});
-    });
-    rows(parent,'Facilities',d.amenities,()=> '',(row,item,i)=>{
-      input(row,'Facility',item,value=>d.amenities[i]=value);
-    });
-    nav(parent);
-  }
-  function rows(parent,title,list,create,paint) {
-    const section=el('fieldset',parent,'','lf-fieldset');
-    el('legend',section,title);
-    const holder=el('div',section,'','lf-rows');
-    list.forEach((item,i)=>{
-      const row=el('div',holder,'','lf-row');
-      paint(row,item,i);
-      if(editable) button(row,'Remove',()=>{list.splice(i,1);ctx.rerender();},'lf-link');
-    });
-    if(editable) button(section,'+ Add '+title.toLowerCase().replace(/s$/,''),()=>{list.push(create());ctx.rerender();},'lf-button quiet');
-  }
-
-  // ---------- Step 4: prices (CEO SUITE) ----------
-  function prices(parent) {
-    const d=flow.data;
-    heading(parent,'Prices','Enter each price once. Choose whether other countries see it converted.');
-    if(!d.services.length) el('p',parent,'No services yet. Go back to add services, or continue without prices.','lf-note');
-    const currencies=[...new Set([...Object.values(markets).map(market=>market.currency),flow.newMarket?.currency,...EXTRA_CURRENCIES].filter(Boolean))].sort();
-    d.currency||=marketOf(d.market)?.currency||currencies[0];
-    const form=el('div',parent,'','lf-fields');
-    const currency=input(form,'Currency of these prices',d.currency,value=>d.currency=value,{choices:currencies,field:'pricing'});
-    currency.addEventListener('change',()=>ctx.rerender());
-    const list=el('div',parent,'','lf-rows');
-    for(const item of d.services) {
-      const row=el('div',list,'','lf-row');
-      el('span',row,item.name||'Unnamed service','lf-row-name');
-      const amount=input(row,'Price in '+d.currency,item.amount,value=>item.amount=value===''?'':Number(value),{type:'number'});
-      amount.min='0';amount.step='any';
+  function services(box) {
+    const d=view.data;
+    if(!wise) {
+      const currencies=[...new Set([...Object.values(markets).map(market=>market.currency),view.pick.country.currency,...EXTRA_CURRENCIES].filter(Boolean))].sort();
+      d.currency||=currencies[0];
+      const tools=el('div',box,'','lf-fields');
+      field(tools,'Prices are in',d.currency,value=>{d.currency=value;ctx.rerender();},{choices:currencies,key:'pricing'});
     }
-    const set=el('fieldset',parent,'','lf-fieldset');el('legend',set,'Other countries');
-    radio(set,'price-mode','Convert automatically','Each language edition shows the price in its country’s currency, re-converted with that day’s rate every time you publish.',d.priceMode==='auto',()=>d.priceMode='auto');
-    radio(set,'price-mode','Enter each country’s price myself','You type the price for every language edition in the Languages step.',d.priceMode==='manual',()=>d.priceMode='manual');
-    nav(parent);
+    const holder=el('div',box,'','lf-rows');
+    d.services.forEach((item,i)=>{
+      const row=el('div',holder,'','lf-row');
+      field(row,'Service',item.name,value=>item.name=value,{key:'service-'+i});
+      if(wise) field(row,'Description',item.detail,value=>item.detail=value,{key:'detail-'+i});
+      else {const amount=field(row,'Price ('+d.currency+')',item.amount,value=>item.amount=value===''?'':Number(value),{type:'number',key:'amount-'+i});amount.min='0';amount.step='any';}
+      if(editable) button(row,'Remove',()=>{d.services.splice(i,1);ctx.rerender();},'lf-link');
+    });
+    if(editable) button(box,'+ Add service',()=>{d.services.push({name:'',detail:'',amount:''});ctx.rerender();},'lf-button quiet');
+    if(!wise&&d.services.length) {
+      const modes=el('div',box,'','lf-modes');
+      radio(modes,'price-mode','Convert for each country','Other language editions show this price in their own currency, updated every time you publish.',d.priceMode==='auto',()=>d.priceMode='auto');
+      radio(modes,'price-mode','Type each country’s price','Enter the price for each language under Languages.',d.priceMode==='manual',()=>d.priceMode='manual');
+    }
+    const facilities=el('div',box,'','lf-gallery');
+    field(facilities,'Facilities, one per line',d.amenities.join('\n'),value=>d.amenities=lines(value),{type:'textarea',key:'amenities',placeholder:'Lounge\nPantry\nMeeting rooms'});
   }
 
-  // ---------- Step 5: contact ----------
-  function contact(parent) {
-    const d=flow.data;
-    heading(parent,'Contact for this building','Visitors use these to reach the building directly.');
-    const form=el('div',parent,'','lf-fields');
-    input(form,'Phone',d.phone,value=>d.phone=value,{type:'tel',field:'phone',hint:'Include the country code, e.g. +65 6123 4567.'});
-    input(form,'Email',d.email,value=>d.email=value,{type:'email',field:'email'});
-    input(form,'Opening hours',d.hours,value=>d.hours=value,{field:'hours',hint:'e.g. Mon–Fri 9:00–18:00'});
-    nav(parent);
-  }
-
-  // ---------- Step 6: languages and translation ----------
+  // ---------- Languages and translation ----------
   function editions() {
-    if(wise) return state.supportedLocales.map(locale=>({locale,country:'Hong Kong',label:localeLabel(locale)}));
-    const all=Object.entries(markets).filter(([,market])=>!market.archived).map(([code,market])=>[code,market]);
-    if(flow.newMarket) all.push([flow.newMarket.code,flow.newMarket]);
+    if(wise) return state.supportedLocales.map(locale=>({locale,country:'Hong Kong',label:wiseLabel(locale)}));
+    const all=activeMarkets();
+    const country=view.pick?.country;
+    if(country?.isNew) all.push([country.code,country]);
     return all.flatMap(([code,market])=>market.languages.map(lang=>({locale:lang+'-'+code,country:market.name,
-      label:lang==='zh'&&['hk','mo','tw'].includes(code)?LANGUAGES['zh-hant']:LANGUAGES[lang]||lang})));
+      label:lang==='zh'&&['hk','mo','tw'].includes(code)?'Chinese (Traditional)':lang==='zh'?'Chinese (Simplified)':languageName.of(lang)||lang})));
   }
-  function localeLabel(locale) {
-    const edition=wise?null:editions().find(row=>row.locale===locale);
-    if(edition) return edition.label+' ('+edition.country+')';
+  function wiseLabel(locale) {
     const [lang,region]=locale.split('-');
     if(lang==='zh') return region==='hans'?'Chinese (Simplified)':'Chinese (Traditional)';
-    return LANGUAGES[lang]||locale;
+    return languageName.of(lang)||locale;
   }
-  function languages(parent) {
-    const d=flow.data, all=editions();
-    d.locales??=all.filter(edition=>edition.locale.endsWith('-'+d.market)||wise).map(edition=>edition.locale);
-    heading(parent,'Languages','Every building shows on all country websites. Choose the language editions that get this building’s text; the others show the English text.');
-    const tools=el('div',parent,'','lf-tools');
-    const selectAll=tick(tools,'Select all languages',d.locales.length===all.length,on=>{d.locales=on?all.map(edition=>edition.locale):[];ctx.rerender();});
-    selectAll.closest('label').classList.add('lf-strong');
-    const groups=Map.groupBy?Map.groupBy(all,edition=>edition.country):all.reduce((map,edition)=>map.set(edition.country,[...(map.get(edition.country)||[]),edition]),new Map());
-    const grid=el('div',parent,'','lf-language-grid');
+  function localeLabel(locale) {
+    const edition=editions().find(row=>row.locale===locale);
+    return edition?edition.label+(wise?'':' ('+edition.country+')'):locale;
+  }
+  function languages(box) {
+    const d=view.data, all=editions(), code=view.pick.country.code;
+    d.locales??=all.filter(edition=>wise||edition.locale.endsWith('-'+code)).map(edition=>edition.locale);
+    el('p',box,'The building shows on every country website. Ticked languages get its text; the rest show English.','lf-note');
+    const tools=el('div',box,'','lf-tools');
+    const selectAll=chip(tools,'Select all',d.locales.length===all.length,on=>{d.locales=on?all.map(edition=>edition.locale):[];ctx.rerender();});
+    selectAll.closest('label').classList.add('strong');
+    if(editable) button(tools,'Auto translate everything',()=>translateAll(),'lf-button');
+    const groups=new Map();
+    for(const edition of all) groups.set(edition.country,[...(groups.get(edition.country)||[]),edition]);
+    const grid=el('div',box,'','lf-language-grid');
     for(const [country,list] of groups) {
-      const box=el('fieldset',grid,'','lf-fieldset');el('legend',box,country);
-      for(const edition of list) tick(box,edition.label,d.locales.includes(edition.locale),on=>{
+      const group=el('fieldset',grid,'','lf-language');el('legend',group,country);
+      for(const edition of list) chip(group,edition.label,d.locales.includes(edition.locale),on=>{
         d.locales=on?[...new Set([...d.locales,edition.locale])]:d.locales.filter(locale=>locale!==edition.locale);
         selectAll.checked=d.locales.length===all.length;
       });
     }
-    const actions=el('div',parent,'','lf-tools');
-    if(editable) button(actions,'Auto translate everything',()=>translateAll(),'lf-button');
-    el('p',actions,(state.cloudTranslation?'Azure':'Browser language packs and MyMemory')+' translate the text. '+
-      (!wise&&d.priceMode==='auto'?'Prices convert to each country’s currency when you publish.':''),'lf-note');
-    reviewEditions(parent);
-    nav(parent,{next:'Preview'});
+    reviewEditions(box);
   }
   function source() {
-    const d=flow.data;
-    return {name:d.name,city:d.city,address:d.address,headline:wise?'':d.headline,description:d.description,info:d.info,hours:d.hours,
-      amenities:d.amenities.filter(Boolean).join('\n'),services:serviceLines()};
+    const d=view.data;
+    return {name:d.name,city:view.pick.state.name,address:d.address,headline:wise?'':d.headline,description:d.description,info:d.info,hours:d.hours,
+      amenities:d.amenities.join('\n'),services:serviceLines()};
   }
-  function serviceLines(currency=flow.data.currency) {
-    const d=flow.data;
+  function serviceLines() {
+    const d=view.data;
     return d.services.filter(item=>item.name.trim()).map(item=>item.name.trim()+' | '+
-      (wise?item.detail.trim():Number(item.amount)>0?priceText(currency,Number(item.amount)):'')).join('\n');
+      (wise?item.detail.trim():Number(item.amount)>0?priceText(d.currency,Number(item.amount)):'')).join('\n');
   }
   async function translateAll() {
-    const d=flow.data;
-    if(!d.locales.length) throw Error('Choose at least one language first.');
-    if(!d.name.trim()) throw Error('Enter the building name in Basic details first.');
-    // Re-translate everything so edits made since the last run reach every edition.
+    const d=view.data;
+    if(!d.locales.length) throw Error('Tick at least one language first.');
+    if(!d.name.trim()) throw Error('Enter the building name first.');
     for(const locale of d.locales) delete d.translations[locale];
-    show('Translating every field for '+d.locales.length+' language editions…');
+    show('Translating every field into '+d.locales.length+' languages…');
     const failures=new Set();
     const {failed}=await fillOfficeEditions({editions:d.locales,translations:d.translations,source:source(),
       keepPrices:!wise,translate:ctx.translate,onError:error=>failures.add(error.message)});
+    view.reviewOpen=true;
     ctx.rerender();
-    show(failed.length?'Translation unavailable for '+failed.join(', ')+'. '+[...failures].join(' ')+' Retry, or type those editions yourself.':
-      'All '+d.locales.length+' editions are translated. Review them below, then open the preview.',Boolean(failed.length));
+    show(failed.length?'Translation unavailable for '+failed.join(', ')+'. '+[...failures].join(' ')+' Retry, or type those languages yourself.':
+      'Translated into '+d.locales.length+' languages. Check them below.',Boolean(failed.length));
   }
-  function reviewEditions(parent) {
-    const d=flow.data;
+  function reviewEditions(box) {
+    const d=view.data;
     if(!d.locales.length) return;
-    const details=el('details',parent,'','lf-review');
-    details.open=Boolean(flow.reviewOpen);details.ontoggle=()=>{flow.reviewOpen=details.open;};
-    el('summary',details,'Review or edit the text of each language');
-    const pick=input(details,'Language edition',d.reviewLocale&&d.locales.includes(d.reviewLocale)?d.reviewLocale:d.locales[0],
-      value=>{d.reviewLocale=value;paint();},{choices:d.locales.map(locale=>[locale,localeLabel(locale)])});
+    const details=el('details',box,'','lf-review');
+    details.open=Boolean(view.reviewOpen);details.ontoggle=()=>{view.reviewOpen=details.open;};
+    el('summary',details,'Check or edit each language');
+    const pick=field(details,'Language',d.reviewLocale&&d.locales.includes(d.reviewLocale)?d.reviewLocale:d.locales[0],
+      value=>{d.reviewLocale=value;paint();},{choices:d.locales.map(locale=>[locale,localeLabel(locale)]),always:true,key:'review-locale'});
     const fields=el('div',details,'','lf-fields');
-    const keys=[['name','Building name'],['city','City or area'],['address','Full address'],...(wise?[]:[['headline','Short headline']]),
-      ['description','Description'],['info','Building details'],['hours','Opening hours'],['amenities','Facilities (one per line)'],
-      ['services',wise||d.priceMode==='manual'?'Services (name | price per line)':'Services (prices convert when you publish)']];
+    const keys=[['name','Translated name'],['city','Translated state or city'],['address','Translated address'],...(wise?[]:[['headline','Translated headline']]),
+      ['description','Translated description'],['info','Translated building details'],['hours','Translated opening hours'],['amenities','Translated facilities'],
+      ['services',wise||d.priceMode==='manual'?'Translated services (name | price)':'Translated services (prices convert when you publish)']];
     function paint() {
       fields.replaceChildren();
       const copy=d.translations[pick.value]||={};
-      for(const [key,label] of keys) input(fields,label,copy[key]??'',value=>{if(value.trim()) copy[key]=value;else delete copy[key];},
-        {field:'language-'+key,type:['description','info','amenities','services'].includes(key)?'textarea':'text',wide:['description','info','amenities','services','address'].includes(key)});
+      for(const [key,label] of keys) field(fields,label,copy[key]??'',value=>{if(value.trim()) copy[key]=value;else delete copy[key];},
+        {key:'language-'+key,type:['description','info','amenities','services'].includes(key)?'textarea':'text',wide:['description','info','amenities','services','address'].includes(key)});
     }
     paint();
   }
 
-  // ---------- Step 7: preview ----------
+  // ---------- Preview of one change ----------
   function preview(parent) {
-    const d=flow.data;
-    heading(parent,'Preview','Check every part. Select Edit on a section to change it; nothing is published until you save.');
-    const options=[['','Main text ('+(wise?'English':'English')+')'],...(d.locales||[]).filter(locale=>d.translations[locale]).map(locale=>[locale,localeLabel(locale)])];
-    const pick=input(el('div',parent,'','lf-tools'),'Preview language',d.previewLocale||'',value=>{d.previewLocale=value;paint();},{choices:options});
-    const card=el('article',parent,'','lf-preview');
-    function section(title,step,fill) {
-      const box=el('section',card,'','lf-preview-section');
-      const head=el('header',box);el('h4',head,title);
-      if(editable) button(head,'Edit',()=>go(step),'lf-link');
-      fill(box);
-    }
+    const d=view.data, copyOf=locale=>({...source(),...(locale?d.translations[locale]:{})});
+    heading(parent,'Preview this change','This is how the building reads on the website. Stage it when it looks right.');
+    const choices=[['','English'],...(d.locales||[]).filter(locale=>d.translations[locale]).map(locale=>[locale,localeLabel(locale)])];
+    const pick=field(el('div',parent,'','lf-tools'),'Language',view.previewLocale||'',value=>{view.previewLocale=value;paint();},{choices,always:true});
+    const card=el('article',parent,'','lf-card');
     function paint() {
       card.replaceChildren();
-      const copy={...source(),...(pick.value?d.translations[pick.value]:{})};
-      section('Photos','photos',box=>{
-        const grid=el('div',box,'','lf-photos');
-        const all=[...d.exterior.map(key=>[key,'Exterior']),...d.interior.map(key=>[key,'Interior'])];
-        if(!all.length&&d.original) {const img=el('img',el('figure',grid,'','lf-photo'));img.src=d.original;img.alt='Current photo';}
-        for(const [key,kind] of all) {const figure=el('figure',grid,'','lf-photo');const img=el('img',figure);img.src=uploadUrl(key);img.alt=kind+' photo';el('figcaption',figure,kind);}
-      });
-      section('Basic details','basics',box=>{
-        el('h3',box,copy.name||'Building name missing');
-        el('p',box,[copy.city,countryName(d.market)].filter(Boolean).join(', '),'lf-note');
-        el('p',box,copy.address);
-        if(copy.headline) el('strong',box,copy.headline);
-        for(const text of String(copy.description||'').split(/\n\s*\n/).filter(Boolean)) el('p',box,text);
-        const info=lines(copy.info);if(info.length) {const list=el('ul',box);info.forEach(text=>el('li',list,text));}
-        if(d.lat!==''&&d.lon!=='') {const map=el('iframe',el('div',box,'','lf-map'));map.src=mapEmbed(d.lat,d.lon);map.title='Map pin';map.loading='lazy';}
-      });
-      if(!flow.baseline) section(wise?'Services':'Services and prices',wise?'services':'prices',box=>{
-        const list=el('ul',box,'','lf-price-list');
-        for(const item of pairs(copy.services)) {const li=el('li',list);el('span',li,item.name);el('strong',li,item.detail);}
-        if(!wise&&d.priceMode==='auto'&&pick.value) el('p',box,'Converted to this country’s currency when you publish.','lf-note');
-        const facilities=lines(copy.amenities);
-        if(facilities.length) {el('h5',box,'Facilities');const ul=el('ul',box);facilities.forEach(text=>el('li',ul,text));}
-      });
-      section('Contact','contact',box=>{
-        for(const [label,value] of [['Phone',d.phone],['Email',d.email],['Opening hours',copy.hours]]) if(value) el('p',box,label+': '+value);
-        if(!d.phone&&!d.email) el('p',box,'No building contact. Visitors use the country contact details.','lf-note');
-      });
-      section('Languages','languages',box=>{
-        el('p',box,d.locales?.length?d.locales.map(localeLabel).join(', '):'English text on every country website.');
-      });
+      const copy=copyOf(pick.value);
+      const photos=[...d.exterior.map(key=>uploadUrl(key)),...(d.exterior.length||!d.original?[]:[d.original])];
+      const hero=el('div',card,'','lf-card-hero');
+      if(photos[0]) {const img=el('img',hero);img.src=photos[0];img.alt=copy.name+' exterior';}
+      const strip=el('div',card,'','lf-card-strip');
+      for(const src of [...photos.slice(1),...d.interior.map(key=>uploadUrl(key))]) {const img=el('img',strip);img.src=src;img.alt='Building photo';}
+      const body=el('div',card,'','lf-card-body');
+      el('small',body,[copy.city,countryName(view.pick.country.code)].filter(Boolean).join(' · ').toUpperCase(),'lf-eyebrow');
+      el('h3',body,copy.name);
+      if(copy.headline) el('p',body,copy.headline,'lf-card-headline');
+      el('p',body,copy.address,'lf-note');
+      for(const text of String(copy.description||'').split(/\n\s*\n/).filter(Boolean)) el('p',body,text);
+      const info=lines(copy.info);if(info.length) {const ul=el('ul',body);info.forEach(text=>el('li',ul,text));}
+      const prices=pairs(copy.services);
+      if(prices.length) {
+        const list=el('ul',body,'','lf-price-list');
+        for(const item of prices) {const li=el('li',list);el('span',li,item.name);el('strong',li,item.detail);}
+        if(!wise&&d.priceMode==='auto'&&pick.value) el('p',body,'Shown in this country’s currency after publishing.','lf-note');
+      }
+      const facilities=lines(copy.amenities);
+      if(facilities.length) {const ul=el('ul',body,'','lf-facilities');facilities.forEach(text=>el('li',ul,text));}
+      const contact=[d.phone,d.email,copy.hours].filter(Boolean);
+      if(contact.length) el('p',body,contact.join(' · '),'lf-note');
+      if(d.lat!==''&&d.lon!=='') {const map=el('iframe',el('div',body,'','lf-map'));map.src=mapEmbed(d.lat,d.lon);map.title='Map pin';map.loading='lazy';}
     }
     paint();
-    const row=el('div',parent,'','lf-nav');
-    button(row,'Back',()=>go(steps().at(-2)),'lf-button quiet');
-    if(editable) {
-      button(row,'Add to changes',()=>finish(false),'lf-button quiet');
-      button(row,'Save and publish now',()=>finish(true));
-    }
-  }
-
-  // ---------- Remove ----------
-  function removeConfirm(parent) {
-    const row=offices[flow.id];
-    heading(parent,'Remove '+row.name+'?','It disappears from the globe, menus and directory. You can bring it back later from Edit a building.');
-    const targets=Object.entries(offices).filter(([id,other])=>id!==flow.id&&!other.archived);
-    const form=el('div',parent,'','lf-fields');
-    const redirect=input(form,'Send visitors of the old page to',targets.find(([,other])=>other.city===row.city)?.[0]||'',()=>{},
-      {choices:[['','Show the “page not found” page'],...targets.map(([id,other])=>[id,other.name+' · '+other.city])],wide:true});
     const actions=el('div',parent,'','lf-nav');
-    button(actions,'Back',()=>go('pick'),'lf-button quiet');
-    button(actions,'Remove building',()=>{
-      const current=ctx.record('offices',flow.id)||{};
-      queueChange({category:'offices',id:flow.id,value:{...current,archived:true,...(redirect.value?{redirect:redirect.value}:{})}});
-      flow={brand,step:'home'};ctx.rerender();
-      show(row.name+' will be removed when you select Save changes.');
-    },'lf-button danger');
+    button(actions,'Back to editing',()=>go('form'),'lf-button quiet');
+    if(editable) button(actions,'Stage this change',()=>stage());
   }
-
-  // ---------- Validation and saving ----------
-  function check(step) {
-    const d=flow.data;
-    if(step==='basics') {
-      if(!d.name.trim()) return 'Enter the building name.';
-      if(!d.city.trim()) return 'Enter the city or area.';
-      if(!d.address.trim()) return 'Enter the full address.';
-      if(!flow.baseline&&!wise&&!d.headline.trim()) return 'Enter a short headline.';
-      if(!flow.baseline&&!d.description.trim()) return 'Enter a description.';
-      if(flow.mode==='add'&&(d.lat===''||d.lon==='')) return 'Place the map pin: select Find the map pin.';
+  function check() {
+    const d=view.data;
+    if(view.pick.country.isNew) {
+      if(!/^[A-Z]{3}$/.test(view.pick.country.currency)) return {key:'currency',message:'Enter the country’s three-letter currency code.'};
+      if(!view.pick.country.languages.length) return {key:'currency',message:'Choose at least one language for the new country.'};
     }
-    if(step==='photos'&&!flow.baseline&&!d.exterior.length) return 'Add at least one exterior photo.';
-    if(step==='services') {
-      if(d.services.some(item=>!item.name.trim())) return 'Name every service, or remove the empty row.';
-      if(wise&&d.services.some(item=>!item.detail.trim())) return 'Describe every service.';
-    }
-    if(step==='prices'&&d.services.some(item=>!(Number(item.amount)>0))) return 'Enter a price above zero for every service.';
-    if(step==='contact'&&d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return 'Enter a valid email address.';
-    return '';
+    if(!d.address.trim()) return {key:'address',message:'Enter the full address.'};
+    if(d.lat===''||d.lon==='') return {key:'address',message:'The map pin is missing. Check the address or adjust the pin by hand.'};
+    if(!d.name.trim()) return {key:'name',message:'Enter the building name.'};
+    if(!view.baseline&&!wise&&!d.headline.trim()) return {key:'headline',message:'Enter a short headline.'};
+    if(!view.baseline&&!d.description.trim()) return {key:'description',message:'Enter a description.'};
+    if(!view.baseline&&!d.exterior.length) return {key:'exterior',message:'Add at least one exterior photo.'};
+    const unnamed=d.services.findIndex(item=>!item.name.trim());
+    if(unnamed>=0) return {key:'service-'+unnamed,message:'Name every service, or remove the empty row.'};
+    if(wise) {const missing=d.services.findIndex(item=>!item.detail.trim());if(missing>=0) return {key:'detail-'+missing,message:'Describe every service.'};}
+    else {const missing=d.services.findIndex(item=>!(Number(item.amount)>0));if(missing>=0) return {key:'amount-'+missing,message:'Enter a price above zero for every service.'};}
+    if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return {key:'email',message:'Enter a valid email address.'};
+    return null;
   }
-  function buildRecord() {
-    const d=flow.data, base=flow.baseline?state.offices[flow.id]:{}, current=flow.mode==='edit'?ctx.record('offices',flow.id)||{}:{};
+  function record() {
+    const d=view.data, base=view.baseline?state.offices[view.id]:{}, current=view.id?ctx.record('offices',view.id)||{}:{};
     const value={...current};
-    for(const key of ['name','city','address','description','info','hours','phone','email',...(wise?[]:['headline'])]) {
-      const text=String(d[key]??'').trim();
-      if(flow.baseline&&text===(base[key]??'')) delete value[key]; else if(text||Object.hasOwn(base,key)) value[key]=text; else delete value[key];
+    const text={name:d.name,city:view.pick.state.name,address:d.address,description:d.description,info:d.info,hours:d.hours,phone:d.phone,email:d.email,...(wise?{}:{headline:d.headline})};
+    for(const [key,raw] of Object.entries(text)) {
+      const clean=String(raw??'').trim();
+      if(view.baseline&&clean===(base[key]??'')) delete value[key]; else if(clean||Object.hasOwn(base,key)) value[key]=clean; else delete value[key];
     }
-    value.market=d.market;
-    if(flow.baseline&&d.market===base.market) delete value.market;
+    value.market=view.pick.country.code;
+    if(view.baseline&&value.market===base.market) delete value.market;
     for(const key of ['lat','lon']) {
-      if(d[key]==='') continue;
       const number=Number(d[key]);
-      if(flow.baseline&&number===base[key]) delete value[key]; else value[key]=number;
+      if(view.baseline&&number===base[key]) delete value[key]; else value[key]=number;
     }
-    if(d.exterior.length) {value.exterior=[...d.exterior];value.photo=d.exterior[0];}
-    else {delete value.exterior;}
+    if(d.exterior.length) {value.exterior=[...d.exterior];value.photo=d.exterior[0];} else delete value.exterior;
     if(d.interior.length) value.interior=[...d.interior]; else delete value.interior;
-    if(!flow.baseline) {
-      value.services=serviceLines();
-      if(!value.services) delete value.services;
-      const amenities=d.amenities.map(text=>text.trim()).filter(Boolean).join('\n');
-      if(amenities) value.amenities=amenities; else delete value.amenities;
+    if(!view.baseline) {
+      value.services=serviceLines();if(!value.services) delete value.services;
+      const amenities=d.amenities.join('\n');if(amenities) value.amenities=amenities; else delete value.amenities;
       if(!wise&&d.services.length) value.pricing={currency:d.currency,mode:d.priceMode,amounts:d.services.filter(item=>item.name.trim()).map(item=>Number(item.amount))};
       else delete value.pricing;
     }
     const translations=Object.fromEntries((d.locales||[]).filter(locale=>d.translations[locale]&&Object.keys(d.translations[locale]).length)
-      .map(locale=>[locale,Object.fromEntries(Object.entries(d.translations[locale]).filter(([,text])=>String(text).trim()))]));
+      .map(locale=>[locale,Object.fromEntries(Object.entries(d.translations[locale]).filter(([,content])=>String(content).trim()))]));
     if(Object.keys(translations).length) value.translations=translations; else delete value.translations;
-    delete value.archived;delete value.redirect;
-    if(current.archived) value.archived=false;
+    delete value.redirect;
+    // A building deleted in the saved draft stays restored once it is edited.
+    if(current.archived||state.draft.content.offices[view.id]?.archived||current.archived===false) value.archived=false; else delete value.archived;
     return value;
   }
   function slugFor(name) {
-    const base=name.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'')||'building';
+    const base=fold(name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'')||'building';
     let slug=base, n=2;
     while(Object.hasOwn(offices,slug)||Object.hasOwn(state.offices,slug)) slug=base+'-'+n++;
     return slug;
   }
-  async function finish(publish) {
-    for(const step of steps().slice(0,-1)) {
-      const problem=check(step);
-      if(problem) {go(step);throw Error(problem);}
-    }
-    const id=flow.mode==='add'?slugFor(flow.data.name):flow.id;
-    if(flow.newMarket&&flow.data.market===flow.newMarket.code) {
-      const market=flow.newMarket;
-      queueChange({category:'markets',id:market.code,value:{name:market.name.trim(),order:Object.keys(markets).length,
-        currency:market.currency,languages:market.languages,defaultLanguage:market.defaultLanguage}});
-    }
-    queueChange({category:'offices',id,value:buildRecord()});
-    const name=flow.data.name;
-    flow={brand,step:'home'};
-    if(publish) await ctx.saveChanges();
-    else {ctx.rerender();show(name+' is ready to save. Select Save changes to publish.');}
+  function stage() {
+    const problem=check();
+    if(problem) {go('form');throw Error(problem.message);}
+    const {country,state:place}=view.pick, name=view.data.name.trim();
+    if(country.isNew) queueChange({category:'markets',id:country.code,value:{name:country.name,order:Object.keys(markets).length,
+      currency:country.currency,languages:country.languages,defaultLanguage:country.defaultLanguage||country.languages[0]},
+      summary:{label:country.name,action:'added',kind:'Country'}});
+    const id=view.id||slugFor(name);
+    const kind=place.isNew?'Building · new state '+place.name:'Building';
+    queueChange({category:'offices',id,value:record(),summary:{label:name,action:view.id?'edited':'added',kind}});
+    finish(name+' is staged. Publish To Website sends every staged change.');
   }
 
-  // ---------- Small form helpers ----------
-  function input(parent,label,value,onChange,{type='text',choices,required,readOnly,hint,wide,maxLength,field}={}) {
+  // ---------- Delete ----------
+  function confirmDelete(parent) {
+    const row=offices[view.id];
+    heading(parent,'Delete '+row.name+'?','It leaves the globe, menus and directory after you publish. You can bring it back later from Edit a building.');
+    const card=el('div',parent,'','lf-card compact');
+    if(row.photo||row.originalPhoto) {const img=el('img',card);img.src=row.photo?uploadUrl(row.photo):endpoint('/office-photo/'+view.id);img.alt=row.name;}
+    const text=el('div',card,'','lf-card-body');el('h3',text,row.name);el('p',text,row.address,'lf-note');
+    const others=Object.entries(offices).filter(([id,other])=>id!==view.id&&!other.archived);
+    const nearby=others.find(([,other])=>other.city===row.city)?.[0]||'';
+    const redirect=field(el('div',parent,'','lf-fields'),'Send visitors of its page to',nearby,()=>{},
+      {choices:[['','The “page not found” page'],...others.map(([id,other])=>[id,other.name+' · '+other.city])],wide:true});
+    const actions=el('div',parent,'','lf-nav');
+    button(actions,'Cancel',()=>leave(),'lf-button quiet');
+    button(actions,'Stage deletion',()=>{
+      const current=ctx.record('offices',view.id)||{};
+      queueChange({category:'offices',id:view.id,value:{...current,archived:true,...(redirect.value?{redirect:redirect.value}:{})},
+        summary:{label:row.name,action:'deleted',kind:'Building'}});
+      finish(row.name+' is staged for deletion.');
+    },'lf-button danger');
+  }
+  function finish(message) {
+    set({tab:'make',screen:'home'});
+    ctx.rerender();
+    show(message);
+  }
+
+  // ---------- Small controls ----------
+  function field(parent,label,value,onChange,{type='text',choices,hint,wide,maxLength,key,placeholder,always}={}) {
     const wrapper=el('label',parent,'','lf-field'+(wide?' wide':''));
     el('span',wrapper,label,'field-label');
     const node=el(choices?'select':type==='textarea'?'textarea':'input',wrapper);
     if(choices) node.append(...choices.map(choice=>Array.isArray(choice)?new Option(choice[1],choice[0]):new Option(choice)));
     else if(type!=='textarea') node.type=type;
     node.value=value??'';
-    node.required=Boolean(required);node.readOnly=Boolean(readOnly)||!editable;
-    if(choices&&!editable&&label!=='Preview language'&&label!=='Language edition') node.disabled=true;
+    if(!editable&&!always) {if(choices) node.disabled=true; else node.readOnly=true;}
     if(maxLength) node.maxLength=maxLength;
-    if(field) node.dataset.field=field;
+    if(placeholder) node.placeholder=placeholder;
+    if(key) node.dataset.field=key;
     if(hint) el('span',wrapper,hint,'hint');
     node.addEventListener(choices?'change':'input',()=>onChange(node.value));
     return node;
   }
-  function tick(parent,label,checked,onChange) {
-    const wrapper=el('label',parent,'','lf-check');
+  function chip(parent,label,checked,onChange) {
+    const wrapper=el('label',parent,'','lf-chip');
     const box=el('input',wrapper);box.type='checkbox';box.checked=checked;box.disabled=!editable;
     el('span',wrapper,label);
     box.addEventListener('change',()=>onChange(box.checked));
@@ -637,7 +669,9 @@ export function mountListingFlow(ctx) {
     const text=el('span',wrapper);el('strong',text,label);el('small',text,detail);
     box.addEventListener('change',()=>{if(box.checked) onChange();});
   }
-  function problem(node,message) {return Object.assign(Error(message),{input:node});}
 }
 
-export function openListingAt(location) {pendingOpen=location;}
+async function loadWorld() {
+  world??=await fetch('/admin/world-data.json',{cache:'force-cache'}).then(response=>response.json());
+  return world;
+}

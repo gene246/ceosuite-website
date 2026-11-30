@@ -14,6 +14,7 @@ Local asset paths retain their recovered names for compatibility. A `prelive.ceo
 | Vanilla LazyLoad | 17.8.3, recovered plugin assets | MIT; https://github.com/verlok/vanilla-lazyload |
 | Paper Shaders | recovered subset under `shared/js/vendor/paper-shaders` | Preserve its adjacent upstream license; exact package release not established |
 | Liquid logo reveal | local adaptation of zanwei/glass-icon-reveal | MIT; adjacent `liquid-logo-reveal.LICENSE` |
+| Unicode CLDR country, currency, language and state data (staff editor only) | 49.0.0, generated into `admin/public/world-data.json` by `scripts/cms/world-data.mjs` | Unicode License v3; https://www.unicode.org/license.txt; source and license named inside the JSON file |
 
 ## Swiper upstream upgrade
 

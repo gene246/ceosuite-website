@@ -204,7 +204,8 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
     const priced=market==='aa'?{services:'Hot desk | USD 1,000',pricing:{currency:'USD',mode:'auto',amounts:[1000]},
       exterior:[upload.key],interior:[upload.key]}:{};
     return {category:'offices',id,value:{...copy,market,lat:1,lon:1,photo:upload.key,...priced,
-      translations:Object.fromEntries(editions.map(edition=>[edition,market==='aa'?{...copy,services:'Hot desk | USD 1,000'}:copy]))}};
+      // Country B's building has only its own edition; the others show the English text.
+      translations:market==='aa'?Object.fromEntries(editions.map(edition=>[edition,{...copy,services:'Hot desk | USD 1,000'}])):{'en-ab':copy}}};
   });
   const batch={version:editors.draft.version,changes:[...markets,...offices,{category:'pages',id:'index.html',
     value:{'en-sg':{[photoField]:upload.key,[heading]:'A page updated with the country batch'}}}]};
@@ -228,6 +229,7 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   assert.equal(published.offices['batch-city-a'].translations['en-sg'].services,'Hot desk | SGD 1,350');
   assert.equal(published.offices['batch-city-a'].translations['en-aa'].services,'Hot desk | USD 1,000');
   assert.deepEqual(published.offices['batch-city-a'].interior,[upload.key]);
+  assert.deepEqual(Object.keys(published.offices['batch-city-b'].translations),['en-ab']);
   assert.equal(published.pages['index.html']['en-sg'][photoField],upload.key);
 });
 
@@ -396,7 +398,8 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   version=await draft(staff,ceo,version,'markets','nz',{name:'New Zealand',order:10,currency:'NZD',languages:['en'],defaultLanguage:'en'});
   const office={name:'Fixture Office',market:'nz',city:'Auckland',address:'1 Test Street, Auckland',
     headline:'Auckland workspace',description:'A test building.',lat:-36.85,lon:174.76,photo:firstPhoto};
-  version=await draft(staff,ceo,version,'offices','fixture-office',office);
+  // An included edition must be complete; missing editions fall back to English.
+  version=await draft(staff,ceo,version,'offices','fixture-office',{...office,translations:{'zh-sg':{name:'测试'}}});
   await submit(staff,ceo,version,422);
   office.translations=editions([...regionalSettings.ceosuite.regions.flatMap(region=>region.locales),'en-nz'],office);
   version=await draft(staff,ceo,version,'offices','fixture-office',office);

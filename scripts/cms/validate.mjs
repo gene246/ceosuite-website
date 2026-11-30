@@ -156,9 +156,10 @@ export function validateBrand(brand,data,{draft=false}={}) {
         for(const key of ['lat','lon']) at(Number.isFinite(office[key]),key,'Find the map pin or enter coordinates for '+id+'.');
         const required=brand==='ceosuite'?['name','city','address','headline','description']:['name','city','address','description'];
         for(const key of ['info','hours','amenities','services']) if(nonempty(office[key])) required.push(key);
-        for(const locale of activeOfficeLocales) for(const key of required) {
-          at(nonempty(office.translations?.[locale]?.[key]),'language-'+key,
-            'Fill '+key+' for '+id+' in '+locale+', or choose Auto translate all editions.',locale);
+        // Editions left out show the English text; an edition that is included must be complete.
+        for(const locale of activeOfficeLocales.filter(locale=>own(office.translations||{},locale))) for(const key of required) {
+          at(nonempty(office.translations[locale][key]),'language-'+key,
+            'Fill '+key+' for '+id+' in '+locale+', or choose Auto translate everything.',locale);
         }
       }
       if (!own(baseline,id) || ['lat','lon','address','city','market'].some(key=>own(row,key))) {
