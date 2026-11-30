@@ -1,13 +1,13 @@
 /* Text-only menus on both brands; mobile keeps its touch disclosures. */
 @media(min-width:1024px) {
- html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.regional-menu-options {display:block!important;columns:2;column-gap:32px;padding:20px 24px!important}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li {break-inside:avoid;padding-bottom:10px;margin:0 0 16px!important}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul a {min-height:32px!important;padding-block:6px!important}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li {display:grid;grid-template-rows:20px auto;gap:6px;align-self:start}
+ html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.location-menu-columns {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 32px!important;align-items:start;padding:20px 24px!important}
+ html[data-site][data-theme="ivory"] header.workspace-header .desktop-menu .animated-dropdown>.location-menu-columns:has(>.location-menu-column:only-child) {grid-template-columns:minmax(0,1fr)!important}
+ html[data-site] header.workspace-header .desktop-menu .location-menu-column>ul {margin:0;padding:0}
+ html[data-site] header.workspace-header .desktop-menu .regional-menu-options .location-menu-country {display:grid;gap:6px;padding-bottom:10px;margin:0 0 16px!important}
  html[data-site] header.workspace-header .desktop-menu .regional-menu-options .location-country-label {margin:0;padding:0 8px;font:600 11px/20px var(--ui);letter-spacing:.06em}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul {display:flex!important;flex-direction:column;gap:0;margin:0;padding:0}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul>li {width:100%!important;flex:0 0 auto}
- html[data-site] header.workspace-header .desktop-menu .regional-menu-options>li>ul a {padding:8px!important;min-height:38px;font-size:13px;white-space:nowrap}
+ html[data-site] header.workspace-header .desktop-menu .location-menu-country>ul {display:flex!important;flex-direction:column;gap:0;margin:0;padding:0}
+ html[data-site] header.workspace-header .desktop-menu .location-menu-country>ul>li {width:100%!important;flex:0 0 auto}
+ html[data-site] header.workspace-header .desktop-menu .location-menu-country>ul a {padding:8px!important;min-height:38px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
 }
 html[data-site] header.workspace-header .about-links-panel .sub-menu {
  position:static!important;display:block!important;visibility:visible!important;opacity:1!important;
@@ -94,10 +94,10 @@ html[data-site][data-theme="ivory"] main .atlas-filter .atlas-choices {top:calc(
 /* Countries label the groups; only the indented state links are actions. */
 html[data-site] header.workspace-header .regional-menu-options .location-country-label {
  display:block;text-align:left!important;padding:0!important;margin:0 0 6px!important;
- font:600 11px/1.5 var(--ui)!important;letter-spacing:.06em;color:#772b35!important;cursor:default;
+ font:600 11px/1.5 var(--ui)!important;letter-spacing:.06em;color:#772b35!important;cursor:default;overflow-wrap:anywhere;
 }
-html[data-site] header.workspace-header .regional-menu-options>li>ul {padding-left:12px!important}
-html[data-site] header.workspace-header .regional-menu-options>li>ul a {text-align:left!important;justify-content:flex-start!important}
+html[data-site] header.workspace-header .regional-menu-options .location-menu-country>ul {padding-left:12px!important}
+html[data-site] header.workspace-header .regional-menu-options .location-menu-country>ul a {text-align:left!important;justify-content:flex-start!important}
 
 /* Service labels inherit the same option typography as plain-text links. */
 html[data-site="ceosuite"][data-theme] header.workspace-header .header-office-and-services-menu .sub-menu a>span {

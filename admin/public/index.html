@@ -8,15 +8,25 @@
   <link rel="stylesheet" href="/admin/editor.css">
   <script type="module" src="/admin/editor.js"></script>
 </head>
-<body data-view="login">
+<body data-view="login" data-access="pending">
+  <main id="desktop-notice" aria-labelledby="desktop-title" tabindex="-1" hidden>
+    <div>
+      <h1 id="desktop-title">Laptop or Desktop Required</h1>
+      <p>Open the CMS on a computer to sign in.</p>
+    </div>
+  </main>
   <header><h1>Content Management System</h1><div class="account"><span id="staff-role" hidden></span><button id="logout" type="button" class="quiet" hidden>Sign Out</button></div></header>
   <main>
     <p id="message" role="status" aria-live="polite" hidden></p>
     <form id="login" hidden>
-      <img class="login-logo" src="/admin/ceosuite-logo.svg" alt="CEO SUITE">
-      <h2>Staff sign in</h2>
-      <p class="login-description">Manage website content for CEO SUITE and Work Wise.</p>
-      <p id="login-step" class="note" aria-live="polite">Step 1 of 2 - Your Account</p>
+      <div class="login-brands">
+        <div><img src="/admin/ceosuite-logo.svg" alt="CEO SUITE"></div>
+        <div><img src="/admin/workwise-logo.svg" alt="Work Wise"></div>
+      </div>
+      <div class="login-heading">
+        <h2>Staff Sign In</h2>
+        <p id="login-step" class="note" aria-live="polite">Step 1 of 2</p>
+      </div>
       <div id="account-step">
         <label>Account Email <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
       </div>
@@ -72,7 +82,7 @@
             </div>
           </section>
         </div>
-          <section id="content" aria-label="Content fields"></section>
+        <section id="content" aria-label="Content fields"></section>
       </div>
     </section>
   </main>

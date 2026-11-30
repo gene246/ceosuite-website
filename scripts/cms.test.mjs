@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {emptySnapshot,exteriorSlot,keysOf} from './cms/snapshot.mjs';
-import {fieldBase,fieldsIn,pageSource,repoOffices} from './cms/baseline.mjs';
+import {fieldBase,fieldsIn,pageFields,pageSource,repoOffices} from './cms/baseline.mjs';
 import {prepareSnapshot} from './cms/managed.mjs';
 import {regionalSettings,renderLocalePage,routeSlug} from './locale-routes.mjs';
 import {buildSitemap} from './seo.mjs';
+import {listedBaseline} from './cms/listed.mjs';
+import {decodeBrand} from './cms/content.mjs';
 
 const photo='ceosuite/3aebcc27-2af1-44eb-a11b-16c8d0c39a5e.png';
 const edition=locale=>({name:'Test Office '+locale,city:'Auckland '+locale,address:'1 Test Street '+locale,
@@ -14,6 +16,116 @@ const office={name:'Test Office',market:'nz',city:'Auckland',address:'1 Test Str
   translations:Object.fromEntries([...regionalSettings.ceosuite.regions.flatMap(region=>region.locales),'en-nz']
     .map(locale=>[locale,edition(locale)]))};
 const market={name:'New Zealand',order:10,currency:'NZD',languages:['en'],defaultLanguage:'en'};
+
+test('list edits render for both brands and keep article routes and photo ownership in sync',()=>{
+  const snapshot=emptySnapshot();
+  for(const [brand,locale] of [['ceosuite','en-sg'],['workwise','en-hk']]) {
+    const original=listedBaseline(brand);
+    const article=Object.keys(original).find(id=>id.startsWith('blog/'));
+    const faq=Object.keys(original).find(id=>id.startsWith('faq/'));
+    const home=original['showcase/original-1'];
+    const key=photo.replace('ceosuite/',brand+'/');
+    const lists=snapshot.brands[brand].lists;
+    lists[article]={archived:true};
+    lists[faq]={title:'Question <one>?',body:'Answer & details.'};
+    lists['faq/new-question']={title:'Where to start?',body:'Ask about the workspace.',topic:original[faq].topic};
+    lists['news/local-update']={title:'A <local> update',summary:'News summary',body:'An update.\n\nNext steps.',date:'2026-12-01',photo:key};
+    lists['showcase/featured']={title:'Another View',office:home.office,photo:key,position:50};
+    lists['clients/new-client']={title:'Added Client',photo:key,position:50};
+    lists['testimonials/new-client']={title:'Added Testimonial',body:'The office met our needs.',position:50};
+    const context=prepareSnapshot(snapshot);
+    const html=internal=>renderLocalePage({brand,locale,internal},context);
+    assert.equal(context.routes[brand][article+'.html'],undefined);
+    const list=html('news.html');
+    assert.match(list,/data-cms-article-sample/);
+    assert.match(list,/A &lt;local&gt; update/);
+    const detail=html('news/local-update.html');
+    assert.match(detail,/<h1 data-cms-copy>A &lt;local&gt; update<\/h1>/);
+    assert.match(detail,/<p>An update\.<\/p><p>Next steps\.<\/p>/);
+    assert.match(detail,/\/shared\/cms-media\//);
+    const faqPage=html(brand==='workwise'?'faqs.html':'frequently-asked-questions.html');
+    assert.match(faqPage,/Question &lt;one&gt;\?/);
+    assert.match(faqPage,/Ask about the workspace/);
+    const index=html('index.html');
+    assert.match(index,/Added Client/);
+    assert.match(index,/Added Testimonial/);
+    assert.match(index,/Another View/);
+    if(brand==='ceosuite') assert.ok(index.indexOf('Another View')<index.indexOf('Lujiazui Finance Plaza China'));
+    else assert.match(index,/data-hero-step="1"/);
+    assert.ok(keysOf(snapshot).includes(key));
+    lists['clients/bad']={title:'Bad',photo:'otherbrand/'+key.split('/')[1],position:0};
+    assert.throws(()=>prepareSnapshot(snapshot),/photo for this website/);
+    delete lists['clients/bad'];
+  }
+});
+
+test('older content files load with no list edits or landing page override',()=>{
+  const raw={pages:{},offices:{},markets:{},media:{},contact:{}};
+  assert.deepEqual(decodeBrand(Buffer.from(JSON.stringify(raw))),{...raw,lists:{},landing:{}});
+});
+
+test('landing settings select only active CEO SUITE editions and preserve regional defaults',()=>{
+  const snapshot=emptySnapshot();
+  const ceo=snapshot.brands.ceosuite;
+  ceo.landing.root={locale:'zh-hk'};
+  const context=prepareSnapshot(snapshot);
+  assert.equal(context.landingLocale,'zh-hk');
+  assert.equal(context.settings.ceosuite.defaultLocale,'en-sg');
+  assert.equal(context.settings.workwise.defaultLocale,'en-hk');
+  ceo.markets.hk={languages:['en'],defaultLanguage:'en'};
+  assert.throws(()=>prepareSnapshot(snapshot),/active country and language/);
+  ceo.markets.nz=market;
+  ceo.landing.root={locale:'en-nz'};
+  assert.equal(prepareSnapshot(snapshot).landingLocale,'en-nz');
+  ceo.landing.root={locale:'https://example.invalid/'};
+  assert.throws(()=>prepareSnapshot(snapshot),/active country and language/);
+  delete ceo.landing.root;
+  ceo.markets.sg={languages:['zh'],defaultLanguage:'zh'};
+  assert.equal(prepareSnapshot(snapshot).landingLocale,'zh-sg');
+  snapshot.brands.workwise.landing.root={locale:'en-hk'};
+  assert.throws(()=>prepareSnapshot(snapshot),/for CEO SUITE/);
+});
+
+test('article edits and removals follow legacy regional variants',()=>{
+  const snapshot=emptySnapshot();
+  const {lists}=snapshot.brands.ceosuite;
+  lists['news/instant-office-2']={title:'Instant Office Updated'};
+  const context=prepareSnapshot(snapshot);
+  const html=renderLocalePage({brand:'ceosuite',locale:'en-sg',internal:'news/instant-office.html'},context);
+  assert.match(html,/Instant Office Updated/);
+  lists['news/instant-office-2']={archived:true};
+  const archived=prepareSnapshot(snapshot);
+  assert(!Object.hasOwn(archived.routes.ceosuite,'news/instant-office.html'));
+  assert(!Object.hasOwn(archived.routes.ceosuite,'news/instant-office-2.html'));
+});
+
+test('CEO SUITE testimonial edits follow the reused carousel on About Us',()=>{
+  const snapshot=emptySnapshot();
+  const {lists}=snapshot.brands.ceosuite;
+  lists['testimonials/original-1']={archived:true};
+  lists['testimonials/original-2']={body:'Updated approved testimonial.'};
+  const context=prepareSnapshot(snapshot);
+  for(const internal of ['index.html','about-us.html']) {
+    const html=renderLocalePage({brand:'ceosuite',locale:'en-sg',internal},context);
+    assert.match(html,/Updated approved testimonial\./);
+    assert.doesNotMatch(html,/<strong>Percy Chin<\/strong>/);
+  }
+});
+
+test('fixed home fields include showcase prices and use a language edition for Work Wise workspace tabs',()=>{
+  const ceo=Object.values(pageFields('ceosuite','index.html','en-sg',true));
+  assert(ceo.some(field=>field.section==='Premium Workspace'&&field.label==='Price'));
+  assert(!ceo.some(field=>field.kind==='photo'&&field.label==='Centennial Tower Singapore'));
+  const brand='workwise', page='index.html', locale='en-hk';
+  const [price]=Object.entries(pageFields(brand,page,locale,true))
+    .find(([,field])=>field.space==='virtual-office'&&field.slot==='price');
+  const snapshot=emptySnapshot();
+  snapshot.brands[brand].pages[page]={[locale]:{[price]:'HKD 1,000 / Month'}};
+  const context=prepareSnapshot(snapshot);
+  assert.equal(context.publicData[brand].homeSpaceCopy[locale]['virtual-office'].price,'HKD 1,000 / Month');
+  assert.match(renderLocalePage({brand,locale,internal:page},context),/data-cms-locale="en-hk"/);
+  assert.equal(context.publicData[brand].homeSpaceCopy['zh-hk'],undefined);
+});
 
 test('an empty snapshot leaves all site route and locale renderers in default mode',()=>{
   assert.deepEqual(prepareSnapshot(emptySnapshot()),{});
@@ -74,6 +186,8 @@ test('office, media and URL collisions are rejected at publication',()=>{
   snapshot.brands.ceosuite.offices['centennial-tower']={archived:true};
   const archived=prepareSnapshot(snapshot);
   assert.equal(archived.routes.ceosuite['location/centennial-tower.html'],undefined);
+  assert.doesNotMatch(renderLocalePage({brand:'ceosuite',locale:'en-sg',internal:'index.html'},archived),
+    /data-destination="[^"]*\/centennial-tower\.html"/);
   assert.doesNotMatch(renderLocalePage({brand:'ceosuite',locale:'en-sg',internal:'locations.html'},archived),
     /(?:href|data-product-permalink)="[^"]*\/location\/centennial-tower\.html"/);
   assert.deepEqual(keysOf(snapshot),[]);

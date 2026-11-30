@@ -29,17 +29,26 @@ with sync_playwright() as pw:
             if page.get_by_role("dialog").is_visible():
                 page.get_by_role("dialog").get_by_role("button", name="Leave", exact=True).click()
             return
-        back = page.get_by_role("button", name="Edit options", exact=True)
+        back = page.get_by_role("button", name="Back to Lists", exact=True)
         if back.count():
             back.click()
-        all_actions = page.get_by_role("button", name="All actions", exact=True)
+        all_actions = page.get_by_role("button", name="All Actions", exact=True)
         if all_actions.count():
             all_actions.click()
 
-    def edit_section(page, label):
+    def listed_section(page, verb, label):
         action_home(page)
-        page.locator(".action-choices").get_by_role("button", name=re.compile("^Edit ")).click()
+        page.locator(".primary-actions").get_by_role("button", name=verb, exact=True).click()
         page.get_by_role("button", name=label, exact=True).click()
+
+    def edit_section(page, label):
+        if label in ("Website pages", "Other photos"):
+            action_home(page)
+            page.get_by_role("button", name="Edit Page Content", exact=True).click()
+            if label == "Other photos":
+                page.get_by_role("button", name="Website Photos", exact=True).click()
+        else:
+            listed_section(page, "Edit", "Building Listings" if label == "Building listings" else label)
 
     def changes(page):
         page.locator("[data-tab=changes]").click()
@@ -52,12 +61,14 @@ with sync_playwright() as pw:
         page.get_by_role("dialog").get_by_role("button", name="No, review changes").click()
         expect(page.locator("[data-tab=changes]")).to_have_attribute("aria-current", "page")
 
-    def sign_in(email, viewport):
-        page = browser.new_page(viewport=viewport, reduced_motion="reduce")
+    def sign_in(email, viewport, screen=None):
+        page = browser.new_page(viewport=viewport, screen=screen or viewport, reduced_motion="reduce")
         page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
         page.context.route("https://**/*", lambda route: route.abort())
         page.goto(origin + "/admin/")
         expect(page.get_by_role("heading", name="Staff sign in")).to_be_visible()
+        for brand in ("CEO SUITE", "Work Wise"):
+            expect(page.get_by_role("img", name=brand, exact=True)).not_to_have_js_property("naturalWidth", 0)
         assert page.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#772b35"
         expect(page.get_by_label("Password")).not_to_be_visible()
         page.get_by_role("button", name="Privacy Statement", exact=True).click()
@@ -88,6 +99,24 @@ with sync_playwright() as pw:
 
     def no_overflow(page):
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+
+    for viewport in ({"width": 375, "height": 667}, {"width": 1024, "height": 768}, {"width": 1366, "height": 1024}):
+        blocked = browser.new_page(viewport=viewport, has_touch=True, is_mobile=True)
+        session_requests = []
+        blocked.on("request", lambda request: session_requests.append(request.url) if "/api/session" in request.url else None)
+        for path in ("/admin/", "/admin/review.html"):
+            blocked.goto(origin + path)
+            expect(blocked.get_by_role("heading", name="Laptop or Desktop Required")).to_be_visible()
+            expect(blocked.get_by_role("button")).to_have_count(0)
+            expect(blocked.get_by_role("textbox")).to_have_count(0)
+            no_overflow(blocked)
+        assert not session_requests
+        blocked.close()
+    compact = browser.new_page(viewport={"width": 800, "height": 480})
+    compact.goto(origin + "/admin/")
+    expect(compact.get_by_role("heading", name="Staff Sign In")).to_be_visible()
+    no_overflow(compact)
+    compact.close()
 
     editor = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
     expect(editor.locator("#staff-role")).to_have_text("Super")
@@ -137,7 +166,7 @@ with sync_playwright() as pw:
     record.select_option(another)
     expect(record).to_have_value(another)
     expect(editor.locator("#unsaved")).to_contain_text(re.compile(r"\d+ staged changes?"))
-    expect(editor.locator("#editor")).to_have_js_property("inert", False)
+    expect(editor.locator("#editor")).to_have_js_property("inert", False, timeout=15000)
     record.select_option("index.html")
     expect(heading).to_have_value(new_copy)
     writes = []
@@ -306,8 +335,7 @@ with sync_playwright() as pw:
     country = next(change["value"] for change in batches[-1] if change["category"] == "markets")
     assert country["defaultLanguage"] == "fr" and "fr" in country["languages"]
     markets = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
-    edit_section(markets, "Countries")
-    markets.locator("select[name=record]").select_option("new")
+    listed_section(markets, "Add", "Countries")
     markets.get_by_label("Choose a Country").select_option("gb")
     expect(markets.locator("select[name=currency]")).to_have_value("GBP")
     markets.close()
@@ -353,8 +381,20 @@ with sync_playwright() as pw:
     expect(current.locator(".regional-sister-brand:visible img").first).not_to_have_js_property("naturalWidth", 0)
     expect(current.locator("button[aria-controls=regional-region]:visible img").first).not_to_have_js_property("naturalWidth", 0)
     shot(adder, "1-home")
-    action_home(adder)
-    adder.locator(".action-choices").get_by_role("button", name=re.compile("^Add ")).click()
+    landing = adder.locator(".landing-settings")
+    landing.locator("summary").click()
+    expect(landing.get_by_role("link", name="https://workspace.test.invalid/en-sg/").first).to_be_visible()
+    landing.get_by_label("Landing Country").select_option("hk")
+    landing.get_by_label("Landing Language").select_option("zh-hk")
+    expect(landing.get_by_role("link", name="https://workspace.test.invalid/zh-hk/")).to_have_attribute("href", "https://workspace.test.invalid/zh-hk/")
+    landing.get_by_role("button", name="Stage Landing Page").click()
+    landing_change = change_row(adder, "Default Landing Page")
+    expect(landing_change).to_contain_text("/zh-hk/")
+    expect(adder.frame_locator("iframe[title='Website preview with staged changes']").locator("html")).to_have_attribute("data-locale", "zh-hk")
+    landing_change.get_by_role("button", name="Delete", exact=True).click()
+    adder.get_by_role("dialog").get_by_role("button", name="Delete", exact=True).click()
+    expect(landing_change).to_have_count(0)
+    listed_section(adder, "Add", "Building Listings")
     adder.get_by_label("Search countries").fill("austral")
     expect(adder.get_by_role("button", name=re.compile("Singapore"))).to_have_count(0)
     adder.locator(".lf-option").filter(has_text="Australia").click()
@@ -437,8 +477,7 @@ with sync_playwright() as pw:
     assert office["services"] == "Hot desk | AUD 450" and office["pricing"] == {"currency": "AUD", "mode": "auto", "amounts": [450]}
     assert office["amenities"] == "Lounge" and office["email"] == "collins@test.invalid"
     assert office["info"] == "Access: 24-hour access\nParking: On-site parking"
-    action_home(adder)
-    adder.locator(".action-choices").get_by_role("button", name=re.compile("^Delete ")).click()
+    listed_section(adder, "Delete", "Building Listings")
     adder.locator(".lf-option").filter(has_text="Singapore").click()
     adder.locator(".lf-option").filter(has_text="Singapore").click()
     adder.locator(".lf-option").filter(has_text="Centennial Tower").click()
@@ -472,9 +511,28 @@ with sync_playwright() as pw:
     assert uploads == ["POST"]
     assert upload.input_value() == ""
     controls.close()
-    wise_editor = sign_in("workwise@test.invalid", {"width": 390, "height": 844})
+
+    content_editor = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
+    listed_section(content_editor, "Add", "FAQs")
+    content_editor.get_by_label("Question", exact=True).fill("Where can I see the workspace?")
+    content_editor.get_by_label("Answer", exact=True).fill("Choose a building to see available workspaces.")
+    expect(content_editor.locator(".form-actions")).to_have_css("position", "static")
+    content_editor.get_by_role("button", name="Preview Change", exact=True).click()
+    listed_preview = content_editor.frame_locator("iframe[title='Preview Change']")
+    expect(listed_preview.locator(".faq-question").get_by_text("Where can I see the workspace?")).to_be_attached()
+    content_editor.get_by_role("button", name="Stage Changes", exact=True).click()
+    review_staged(content_editor)
+    expect(change_row(content_editor, "Where can I see the workspace?")).to_contain_text("FAQs")
+    listed_section(content_editor, "Edit", "Home Showcase")
+    expect(content_editor.get_by_label("Building", exact=True)).to_be_visible()
+    expect(content_editor.get_by_label("Position", exact=True)).to_be_visible()
+    expect(content_editor.locator(".listed-photo img")).not_to_have_js_property("naturalWidth", 0)
+    content_editor.close()
+
+    wise_editor = sign_in("workwise@test.invalid", {"width": 390, "height": 844}, {"width": 1366, "height": 900})
     expect(wise_editor.locator("#staff-role")).to_have_text("SEO")
     wise_editor.locator("[data-tab=home]").click()
+    expect(wise_editor.locator(".landing-settings")).to_have_count(0)
     expect(wise_editor.get_by_label("Country", exact=True)).to_have_value("hk")
     expect(wise_editor.get_by_label("Language", exact=True)).to_have_value("en-hk")
     expect(wise_editor.get_by_label("Language", exact=True).locator("option")).to_have_count(3)
@@ -493,12 +551,28 @@ with sync_playwright() as pw:
     locations = wise_mobile.locator(".ww-locations")
     expect(locations.locator(".ww-location-active")).to_be_visible()
     assert locations.locator(".ww-location-active").evaluate("card => Math.abs(card.offsetWidth / card.parentElement.clientWidth - .76) < .015")
-    action_home(wise_editor)
-    wise_editor.locator(".primary-actions").get_by_role("button", name=re.compile("^Add ")).click()
+    listed_section(wise_editor, "Add", "News Articles")
+    wise_editor.get_by_label("Title", exact=True).fill("A Work Wise News Update")
+    wise_editor.get_by_label("Publish Date", exact=True).fill("2026-12-01")
+    wise_editor.get_by_label("Article", exact=True).fill("Here is the latest Work Wise news.")
+    wise_editor.get_by_role("button", name="Preview Change", exact=True).click()
+    news_preview = wise_editor.frame_locator("iframe[title='Preview Change']")
+    expect(news_preview.get_by_role("heading", name="A Work Wise News Update")).to_be_visible(timeout=15000)
+    news_preview.locator("main a[data-article-back]").click()
+    expect(news_preview.locator("main a.group").get_by_text("A Work Wise News Update")).to_be_visible(timeout=15000)
+    wise_editor.get_by_role("button", name="Stage Changes", exact=True).click()
+    review_staged(wise_editor)
+    expect(change_row(wise_editor, "A Work Wise News Update")).to_contain_text("News Articles")
+    listed_section(wise_editor, "Delete", "News Articles")
+    wise_editor.get_by_role("button", name="Stage Removal", exact=True).click()
+    wise_editor.get_by_role("dialog").get_by_role("button", name="Stage Removal", exact=True).click()
+    review_staged(wise_editor)
+    expect(change_row(wise_editor, "A Work Wise News Update")).to_have_count(0)
+    listed_section(wise_editor, "Add", "Building Listings")
     expect(wise_editor.get_by_role("heading", name="New building in Hong Kong")).to_be_visible()
     expect(wise_editor.get_by_label("Search countries")).to_have_count(0)
     action_home(wise_editor)
-    wise_editor.locator(".primary-actions").get_by_role("button", name=re.compile("^Delete ")).click()
+    listed_section(wise_editor, "Delete", "Building Listings")
     expect(wise_editor.get_by_role("heading", name="Which building do you want to delete?")).to_be_visible()
     expect(wise_editor.get_by_label("Search countries")).to_have_count(0)
     wise_editor.locator(".lf-option").filter(has_text="Hong Kong Fixture").click()
@@ -537,7 +611,7 @@ with sync_playwright() as pw:
     expect(wise_editor.locator("#message")).to_contain_text("Translation unavailable")
     expect(wise_editor.locator('[data-field="language-description"]')).to_have_value("會議室")
     no_overflow(wise_editor)
-    viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800})
+    viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800}, {"width": 1366, "height": 900})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
     expect(viewer.get_by_role("button", name="Publish To Website")).to_have_count(0)
     expect(viewer.locator(f'#content [name="{inputs["heading"]}"]')).to_have_js_property("readOnly", True)
@@ -635,6 +709,17 @@ with sync_playwright() as pw:
         expect(state_link).to_have_count(1)
         expect(state_link).to_have_attribute("href", re.compile(rf"/{locale}/[^?]+\?.*ceo_state=Jurong\+East&ceo_market=sg$"))
         expect(page.locator("footer").get_by_role("link", name="Auckland", exact=True)).to_have_count(1)
+        expect(page.locator("html")).to_have_attribute("data-locale-ready", "true")
+        assert page.locator("footer .footer-our-locations-menu > ul").first.evaluate("""list => {
+          const labels = [...list.children].map(row => row.textContent.trim());
+          const collator = new Intl.Collator(document.documentElement.lang, {sensitivity:'base', numeric:true});
+          return labels.every((label,index) => !index || collator.compare(labels[index-1],label)<=0);
+        }""")
+        expect(page.locator('#region-options-desktop a[href*="ceo_state=Jurong"]')).to_have_count(1)
+        desktop_menu = page.locator('#region-options-desktop')
+        expect(desktop_menu.locator('[data-column="left"] .location-menu-country').last).to_contain_text("Auckland")
+        expect(desktop_menu.locator('[data-column="right"]')).not_to_contain_text("Auckland")
+        expect(page.locator('#region-options-mobile .location-menu-country').last).to_contain_text("Auckland")
         globe = page.locator(".office-atlas").first
         pin = globe.get_by_role("button", name="Singapore Offices")
         expect(pin.locator("img")).to_have_attribute("src", origin + inputs["photo"])

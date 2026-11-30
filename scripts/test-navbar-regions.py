@@ -27,18 +27,31 @@ def verify_ceosuite(page, path, locale):
     assert set(by_code) == {region['code'] for region in COUNTRIES}, (path, by_code)
 
     expected_codes = ['sg', 'hk', 'kr', 'my', 'id', 'ph', 'th', 'vn', 'cn']
-    if locale.startswith('zh-'):
+    if locale.endswith('-cn'):
         expected_codes.remove('hk')
     expected = [by_code[code] for code in expected_codes]
     for viewport in ('desktop', 'mobile'):
         menu = page.locator(f'#region-options-{viewport}')
         actual = menu.locator(LOCATIONS).all_text_contents()
         assert actual == expected, (path, viewport, actual, expected)
+        if viewport == 'desktop':
+            left_codes = ['sg', 'kr', 'my', 'id', 'ph'] if locale.endswith('-cn') else ['sg', 'hk', 'kr', 'my', 'id']
+            left = menu.locator('[data-column=left]').locator(LOCATIONS).all_text_contents()
+            right = menu.locator('[data-column=right]').locator(LOCATIONS).all_text_contents()
+            assert left == [by_code[code] for code in left_codes], (path, left)
+            assert right == [by_code[code] for code in expected_codes if code not in left_codes], (path, right)
+        else:
+            assert menu.locator('[data-column]').count() == 0, path
         cities = menu.locator('a').evaluate_all(
             'links => links.map(link => [link.href, link.textContent.trim()])'
         )
         destinations = [parse_qs(urlsplit(url).query)['ceo_loc'][0] for url, _ in cities]
         assert len(destinations) == len(set(destinations)) == 12, (path, viewport, destinations)
+        hong_kong_group = menu.locator('li:has(> .location-country-label)').filter(
+            has=page.locator('a[href*="ceo_loc=hong-kong"]')
+        ).locator(':scope > .location-country-label')
+        expected_group = by_code['cn' if locale.endswith('-cn') else 'hk']
+        assert hong_kong_group.text_content() == expected_group, (path, viewport, hong_kong_group.text_content(), expected_group)
         if locale.startswith('en-'):
             assert dict(zip(destinations, [name for _, name in cities]))['singapore'] == 'Singapore', path
 

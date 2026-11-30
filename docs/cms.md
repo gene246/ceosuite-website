@@ -4,19 +4,25 @@ The editor keeps the existing CEO SUITE and Work Wise templates. Staff stage cha
 
 ## Staff workspace
 
+Open the staff portal on a laptop or desktop. Compact screens from 800 × 480 pixels are supported. Phones and touch-only tablets see a notice before sign-in.
+
 - **Home** opens a navigable preview of the published website. Choose a country and one of its published languages. The CEO SUITE preview opens in Singapore English, and the Work Wise preview opens in Hong Kong English.
-- **Action** starts with **Edit**, **Add** or **Delete**. **Edit** opens building listings, website pages, country settings, photos and contact details.
+- On CEO SUITE **Home**, **Default Landing Page** sets where visitors to the site root go. Choose a country and language, check the destination, then select **Stage Landing Page**. Publish it from **Changes**. Set `SITE_URL` on the CMS service to display a full public link. The destination path is shown when that domain is blank.
+- **Action** puts **Edit**, **Add** and **Delete** under **Listed Components**. Choose a list such as buildings, blog posts, news, FAQs, the home showcase, client logos or testimonials. CEO SUITE also has country settings here.
+- Under **Individual Components**, **Edit Page Content** opens the visual editor. Use it for fixed headings, descriptions, prices and photos. The same screen links to website photos and contact details.
 - **Changes** lists staged edits and deployment history. Expand an edit to see its fields or use **Delete** to remove that row. Use the brand switch to preview either website. **Publish To Website** saves the drafts and sends the batch through one GitHub branch update or one VPS build.
 
 The deployment clock starts when you confirm **Publish To Website**. **Running Automated Testing** follows the GitHub Actions workflow, and **Deploying** begins when it passes. The clock stops when the CMS sees the expected commit on the public website, or when a VPS release activates. The confirmation and duration are remembered in the browser. Grant the GitHub App **Actions: Read-only** and approve the installation update to display the automated testing stage accurately. Existing installations still confirm successful deployments through the public revision marker if testing status is unavailable.
 
 For website pages, select outlined text or a photo in the visual editor. Open **Search settings and text list** for titles, search descriptions and fields that are hard to reach in the preview.
 
+Listed items use their own short forms. Use **Position** to move a home showcase slide, client logo or testimonial. Showcase slides can use an uploaded photo or the building’s photo. **Preview Change** opens the affected public page with the current edit and other staged edits. Work Wise shows its News link, client logos and testimonials when those lists have content.
+
 ### Building locations and translations
 
 **Add** uses the country and territory catalogue from Unicode CLDR 49, with updates from the Hong Kong, Philippine and Vietnamese government registers. Existing listings keep their city or state names. Search for a state or enter a place that is missing from the list. In Work Wise, **Add** opens the Hong Kong building form, and **Delete** opens the list of existing buildings. The [country and state reference](countries-and-states.txt) and the editor list come from `scripts/cms/world-data.mjs`.
 
-When a CEO SUITE state or city gets its first active listing, **Our Locations** in the footer links to that location’s filtered directory. The link remains while at least one listing is active.
+When a CEO SUITE state or city gets its first active listing, **Our Locations** in the footer links to that location’s filtered directory. The footer sorts locations by the edition’s displayed names. The Locations menu groups Hong Kong with China only in China editions. Existing countries keep their desktop columns. New countries appear below them and alternate sides when the columns are similar in height. Longer state lists send new groups to the shorter column. The globe fits its sweep to the active pins and pauses before reversing.
 
 Enter the building’s address and select **Find on map**. The pin uses the first result. Check its location, choose a different match, or enter latitude and longitude manually. Changing the address clears the previous pin. The optional `CMS_GEOCODER_URL` accepts an HTTPS Nominatim-compatible search endpoint. The public default is subject to the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/), including user-triggered searches and a one-request-per-second service limit.
 
@@ -30,7 +36,7 @@ For the GitHub App, branch protection and Render Secret Files, follow [Set up th
 
 ## Content and publishing
 
-- `content/ceosuite.json` and `content/workwise.json` store overrides for pages, offices, markets, media and contacts. The CMS creates the files on the first relevant save. A checkout without overrides renders the source site.
+- `content/ceosuite.json` and `content/workwise.json` store overrides for pages, offices, markets, media, contacts and individual list items. Each list edit has its own staged row. The CMS creates the files on the first relevant save. A checkout without overrides renders the source site.
 - `content/photos/<brand>/` holds editor uploads that have been attached to a saved draft. The CMS accepts JPEG, PNG or WebP up to 8 MiB and 30 megapixels and re-encodes uploads before committing them. Save the form within 30 minutes to attach an uploaded photo. The static build copies only referenced photos.
 - `cms-review/ceosuite` and `cms-review/workwise` are shared draft branches. Every save checks the loaded version. A changed head or conflicting base edit requires a reload or GitHub conflict resolution. The editor records a draft before publishing so a failed publication can be retried.
 - **Deployment History** lists CMS publications with the publishing account’s audit ID. **View Changes** opens the version’s content changes and preview. **Revert to This Version** replaces the selected website’s draft. Staff can review it in **Changes** before publishing. In GitHub mode, super accounts can switch to **All Git Commits** to browse the deployment branch. The history preview renders the selected CMS content with the current templates. Changes to site source files stay in Git.

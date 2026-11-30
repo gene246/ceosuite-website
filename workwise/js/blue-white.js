@@ -11,6 +11,7 @@
   const local = path => new URL(path, base).href;
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link = (path, label, className = '') => `<a href="${local(path)}"${className ? ` class="${className}"` : ''}>${label}</a>`;
+  const newsLink = window.CMS_PUBLISHED?.news?.length ? link('news.html','News') : '';
   const logo = `<img src="${local('img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg')}" alt="Work Wise by CEO SUITE" width="96" height="58">`;
   const header = document.querySelector('header') || document.getElementById('ww-header');
   if (header) {
@@ -20,7 +21,7 @@
       <nav class="ww-nav" id="ww-navigation" aria-label="Main navigation">
         <details><summary>Our spaces</summary><div class="ww-nav-panel">${link('spaces.html','Explore all spaces')}${link('coworking.html','Coworking')}${link('private-offices.html','Private offices')}${link('meeting-room.html','Meeting rooms')}${link('virtual-office.html','Virtual offices')}</div></details>
         <details><summary>Locations</summary><div class="ww-nav-panel">${link('locations.html','Explore Hong Kong')}${link('location/nan-fung-tower.html','Nan Fung Tower')}${link('location/work-wise-hong-kong-2.html','Chinachem Tower')}</div></details>
-        <details><summary>Good to know</summary><div class="ww-nav-panel">${link('why-choose-us.html','Why Work Wise?')}${link('blogs.html','Stories & ideas')}${link('faqs.html','FAQs')}${link('property-owner.html','Partner with us')}</div></details>
+        <details><summary>Good to know</summary><div class="ww-nav-panel">${link('why-choose-us.html','Why Work Wise?')}${link('blogs.html','Stories & ideas')}${newsLink}${link('faqs.html','FAQs')}${link('property-owner.html','Partner with us')}</div></details>
         ${link('get-in-touch.html','Get in touch')}${link('book-a-tour.html','Come take a look <span class="ww-arrow" aria-hidden="true">↗</span>','ww-button')}
       </nav></div></header>`;
   }
@@ -34,7 +35,7 @@
     footer.outerHTML = `<footer class="ww-footer"><div class="ww-wrap">
       <div class="ww-footer-grid">
       <div><h2>Find your space</h2><nav aria-label="Workspace links">${link('coworking.html','Coworking')}${link('private-offices.html','Private offices')}${link('meeting-room.html','Meeting rooms')}${link('virtual-office.html','Virtual offices')}${link('booking.html','Book a workspace')}</nav></div>
-      <div><h2>Get to know us</h2><nav aria-label="About Work Wise">${link('why-choose-us.html','Why Work Wise?')}${link('locations.html','Our locations')}${link('blogs.html','Stories & ideas')}${link('faqs.html','FAQs')}${link('property-owner.html','Partner with us')}</nav></div>
+      <div><h2>Get to know us</h2><nav aria-label="About Work Wise">${link('why-choose-us.html','Why Work Wise?')}${link('locations.html','Our locations')}${link('blogs.html','Stories & ideas')}${newsLink}${link('faqs.html','FAQs')}${link('property-owner.html','Partner with us')}</nav></div>
       <div><h2>Come say hello</h2><nav aria-label="Contact Work Wise">${link('book-a-tour.html','Book a tour')}${link('get-in-touch.html','Get in touch')}<a href="tel:+85267953268">+852 6795 3268</a><a href="https://www.instagram.com/ceosuite/" target="_blank" rel="noopener noreferrer">Instagram <span class="ui-diagonal-arrow" aria-hidden="true"></span></a><a href="https://www.linkedin.com/company/ceo-suite" target="_blank" rel="noopener noreferrer">LinkedIn <span class="ui-diagonal-arrow" aria-hidden="true"></span></a></nav></div></div>
       <div class="ww-footer-bottom"><span>© ${new Date().getFullYear()} Work Wise by CEO SUITE</span><div>${link('privacy-policy.html','Privacy policy')}${link('terms-of-use.html','Terms of use')}</div></div>
     </div></footer>`;
@@ -179,6 +180,7 @@
     const path = (root.dataset.routePage || location.pathname).split('/').pop();
     const introductions = {
       'blogs.html': ['Blogs', 'Ideas and perspectives on work, business and the spaces we share.'],
+      'news.html': [root.lang.startsWith('zh')?'新聞':'News', ''],
       'faqs.html': ['FAQs', 'Practical answers to help you choose your workspace and plan your next move.'],
       'why-choose-us.html': ['Why Work Wise?', ''],
       'property-owner.html': ['Partner with us', '']
@@ -252,12 +254,6 @@
   document.querySelectorAll('.ww-location-photo,.ww-community-photo').forEach(photo => photoObserver.observe(photo));
   const tabs = [...document.querySelectorAll('[data-space-tab]')];
   const panel = document.querySelector('#ww-space-panel');
-  const descriptions = {
-    coworking: { title:'Your desk. Your kind of day.', copy:'A change of scene, a proper desk, and room to get into your flow. Drop in for an hour or make yourself a regular.', label:'For solo days & fresh starts', perks:['Business-grade Wi-Fi','Coffee included','Flexible booking'], image:'coworking.webp' },
-    'private-offices': { title:'Big ideas need a little room.', copy:'A furnished, lockable space for you and your team. Settle in, close the door, and make it your own.', label:'For teams finding their rhythm', perks:['Move-in ready','Your own space','24/7 access'], image:'private-office.webp' },
-    'meeting-room': { title:'Get everyone on the same page.', copy:'Pitch, plan, or put your heads together. A proper meeting room with the equipment and support to keep things moving.', label:'For your next great conversation', perks:['Book by the hour','Video conferencing','On-site support'], image:'meeting-room.webp' },
-    'virtual-office': { title:'Work anywhere. Be here.', copy:'A Hong Kong business address and a team to handle your mail. A professional presence without a full-time office.', label:'For business beyond four walls', perks:['Business address','Mail handling','Dedicated phone number'], image:'virtual-office.webp' }
-  };
   let panelAnimation, firstRendered = false;
   const phone = matchMedia('(max-width: 700px)');
   const spaceSection = panel?.closest('section');
@@ -305,7 +301,7 @@
   function selectSpace(tab, focus = false) {
     const key = tab.dataset.spaceTab;
     const data = window.WW_SPACES?.[key];
-    const copy = descriptions[key];
+    const copy = window.WW_HOME_SPACE_COPY?.[key];
     if (!panel || !data || !copy) return;
     const first = tab===tabs[0];
     const selectedPanel = first ? panel : alternate;
@@ -319,9 +315,12 @@
         photo.src = local('img/blue-white/' + copy.image);
         photo.alt = data.title + ' at Work Wise';
       }
+      const edits=window.CMS_PUBLISHED?.homeSpaceCopy?.[root.dataset.cmsLocale||root.dataset.locale]?.[key]||{};
       for (const [field,value] of [['title',copy.title],['copy',copy.copy],['label',copy.label],['price',data.prices[0].value]]) {
         const element = selectedPanel.querySelector('[data-space-'+field+']');
-        if (!element.hasAttribute('data-cms-copy')) element.textContent = value;
+        if(first&&element.hasAttribute('data-cms-copy')) continue;
+        element.textContent=edits[field]??value;
+        element.toggleAttribute('data-cms-copy',Object.hasOwn(edits,field));
       }
       const perks = selectedPanel.querySelector('[data-space-perks]');
       if (!perks.querySelector('[data-cms-copy]')) perks.innerHTML = copy.perks.map(perk => `<li>${escape(perk)}</li>`).join('');
@@ -331,7 +330,7 @@
       if (first) firstRendered = true;
     }
     const status = document.querySelector('[data-space-status]');
-    if (status) status.textContent = `${data.title}. Starting from ${data.prices[0].value}.`;
+    if (status) status.textContent = `${data.title}. Starting from ${selectedPanel.querySelector('[data-space-price]').textContent}.`;
     panelAnimation?.cancel();
     if (!motion.matches) panelAnimation = selectedPanel.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
     if (focus) tab.focus();
@@ -365,6 +364,15 @@
     setupPhoneCarousel(locations.parentElement,locations,showOffice,'office');
     showOffice(0);
   }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-hero-step]');
+    const gallery=button?.closest('.ww-hero-visual');
+    if(!gallery) return;
+    const slides=[...gallery.querySelectorAll('.ww-hero-feature')];
+    const current=slides.findIndex(slide=>!slide.hidden);
+    const next=(current+Number(button.dataset.heroStep)+slides.length)%slides.length;
+    slides.forEach((slide,index)=>{slide.hidden=index!==next;});
+  });
   function loopRibbon() {
     const ribbon = document.querySelector('.ww-ribbon');
     const track = ribbon?.querySelector('.ww-ribbon-track');

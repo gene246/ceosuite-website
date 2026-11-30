@@ -91,9 +91,10 @@
       button.textContent = anchor.textContent.trim() || 'Locations';
       const menu = document.createElement('ul');
       menu.className = 'regional-menu-options';
-      menu.id = 'region-options-' + (item.closest('.mobile-menu') ? 'mobile' : 'desktop');
+      const mobileMenu=Boolean(item.closest('.mobile-menu'));
+      menu.id = 'region-options-' + (mobileMenu ? 'mobile' : 'desktop');
       button.setAttribute('aria-controls',menu.id);
-      Promise.all([import('./location-directory.js'),regionalNavigation.then(({regionalContext})=>regionalContext)]).then(([{countryGroups,stateUrl,directory},{settings,locale,selectedLanguage,countryName}])=>{
+      Promise.all([import('./location-directory.js'),regionalNavigation.then(({regionalContext})=>regionalContext)]).then(([{countryGroups,stateUrl,directory,locationMenuLayout},{settings,locale,current,selectedLanguage,countryName}])=>{
         const groups=countryGroups(site==='workwise'?directory.filter(o=>o.href.includes('/workwise/')):directory,locale);
         const regionsByName=new Map(settings.ceosuite.regions.map(region=>[region.name,region]));
         for(const market of window.CMS_PUBLISHED?.markets||[]) {
@@ -101,9 +102,12 @@
             groups.push({country:market.name,states:[],homepage:'/'+market.defaultLocale+'/'});
           }
         }
-        for(const group of groups) {
+        const order=new Map(settings.ceosuite.regions.map(({code},index)=>[code,index]));
+        const grouped=groups.map(group=>({...group,region:regionsByName.get(group.country)}));
+        function renderCountry(list,group) {
           const row=document.createElement('li');
-          const region=regionsByName.get(group.country);
+          row.className='location-menu-country';
+          const {region}=group;
           const label=document.createElement('span');
           label.className='location-country-label';
           // Page snapshots can substitute a different market for the same source text.
@@ -113,7 +117,7 @@
           if(selectedLanguage==='en')states.translate=false;
           for(const state of group.states) {
             const li=document.createElement('li'),link=document.createElement('a');
-            link.href=site==='workwise'?local('locations.html'):stateUrl(state.name);link.textContent=state.displayName||state.name;
+            link.href=site==='workwise'?local('locations.html'):stateUrl(state.name,state.offices[0].market);link.textContent=state.displayName||state.name;
             if(location.pathname===new URL(link.href).pathname)link.setAttribute('aria-current','page');
             li.append(link);states.append(li);
           }
@@ -121,7 +125,28 @@
             const li=document.createElement('li'),link=document.createElement('a');
             link.href=group.homepage;link.translate=false;link.textContent=label.textContent;li.append(link);states.append(li);
           }
-          row.append(label,states);menu.append(row);
+          row.append(label,states);list.append(row);
+        }
+        if(site!=='ceosuite') {
+          for(const group of grouped)renderCountry(menu,group);
+          return;
+        }
+        grouped.sort((a,b)=>(order.get(a.region?.code)??order.size)-(order.get(b.region?.code)??order.size));
+        const {columns,stacked}=locationMenuLayout(grouped,current.region);
+        if(mobileMenu) {
+          for(const group of stacked)renderCountry(menu,group);
+        } else {
+          menu.classList.add('location-menu-columns');
+          columns.forEach((columnGroups,index)=>{
+            if(!columnGroups.length)return;
+            const column=document.createElement('li'),list=document.createElement('ul');
+            column.className='location-menu-column';
+            column.dataset.column=index===0?'left':'right';
+            column.setAttribute('role','presentation');
+            list.setAttribute('role','presentation');
+            for(const group of columnGroups)renderCountry(list,group);
+            column.append(list);menu.append(column);
+          });
         }
       });
       item.replaceChildren(button,menu);
@@ -697,6 +722,10 @@
       window.addEventListener('brand:visit',syncMotion);
       reducedMotion.addEventListener('change',syncMotion);
       syncMotion();
+      gallery.querySelector('.gallery-navigation')?.addEventListener('click',event=>{
+        const step=event.target.closest('button[data-gallery-step]');
+        if(step) {syncMotion();selectPhoto(Number(step.dataset.galleryStep));}
+      });
       if (manual) {
         gallery.addEventListener('click',event=>{
           const button = event.target.closest('button[data-shift]');
@@ -1436,11 +1465,13 @@
   function articleList() {
     const form = document.querySelector('main form:has(input[name="blog_search"],input[name="news_search"])');
     if (!form || form.hasAttribute('data-article-ready')) return;
-    const kind = form.querySelector('[name="news_search"]') ? 'news' : 'blog';
-    const data = site === 'workwise' ? window.WW_BLOGS : kind === 'news' ? window.CEO_NEWS : window.CEO_BLOG;
-    const card = document.querySelector('main a.group:has(h6)');
+    const wiseNews=site==='workwise'&&root.hasAttribute('data-cms-news');
+    const kind = wiseNews||form.querySelector('[name="news_search"]') ? 'news' : 'blog';
+    const data = site === 'workwise' ? wiseNews?window.CMS_PUBLISHED?.news:window.WW_BLOGS : kind === 'news' ? window.CEO_NEWS : window.CEO_BLOG;
+    const template=document.querySelector('main template[data-cms-article-sample]');
+    const card = template?.content.firstElementChild || document.querySelector('main a.group:has(h6)');
     if (!card || !data) return;
-    const grid = card.parentElement, sample = card.cloneNode(true);
+    const grid = template?.parentElement || card.parentElement, sample = card.cloneNode(true);
     const oldPager = document.querySelector('main .custom-pagination');
     const pager = document.createElement('nav'); pager.className = 'brand-pagination';
     pager.setAttribute('aria-label','Article pages');
@@ -1476,7 +1507,7 @@
         wrap.append(caption,select);return wrap;
       };
       const categories=[['all','All Categories'],...categoryOptions.filter(i=>i.value!=='all'&&!i.closest('label')?.hidden).map(i=>[i.value,i.closest('label').textContent.trim()])];
-      const sorts=[...form.querySelectorAll('input[name="'+kind+'_sorting"]')].map(i=>[i.value,i.closest('label').textContent.trim()]);
+      const sorts=[...form.querySelectorAll('input[name="'+(wiseNews?'blog':kind)+'_sorting"]')].map(i=>[i.value,i.closest('label').textContent.trim()]);
       const searchWrap=document.createElement('label');searchWrap.className='article-search';
       const caption=document.createElement('span');caption.textContent='Search Articles';
       const field=document.createElement('input');field.type='search';field.name=kind+'_search';field.placeholder='Search by keyword';field.setAttribute('aria-label','Search articles');
@@ -1510,18 +1541,20 @@
       const count = Math.ceil(list.length/9);
       current = Math.max(1,Math.min(current,count));
       const cards = list.slice((current-1)*9,current*9).map(post => {
-        if (sourceCards.has(post.slug)) return sourceCards.get(post.slug).cloneNode(true);
+        if (!post.managed&&sourceCards.has(post.slug)) return sourceCards.get(post.slug).cloneNode(true);
         const copy = sample.cloneNode(true);
-        copy.href = local(detailPath(kind,post.slug) || (site==='workwise'?'blog-post.html?slug=':'post.html?type='+kind+'&slug=')+encodeURIComponent(post.slug));
+        copy.href = local(detailPath(kind,post.slug) || (post.managed?kind+'/'+post.slug+'.html':
+          (site==='workwise'?'blog-post.html?slug=':'post.html?type='+kind+'&slug=')+encodeURIComponent(post.slug)));
         const img = copy.querySelector('img'); img.removeAttribute('data-lazy-srcset'); img.removeAttribute('srcset');
         img.removeAttribute('data-lazy-src');
         img.src = post.image ? local(post.image) : local(site==='workwise' ? 'img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg' : '../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/Group-11.svg');
-        img.alt = publishedText(post.title);
+        const title=post.managedFields?.includes('title')?post.title:publishedText(post.title);
+        img.alt = title;
         if(!post.image){img.style.objectFit='contain';img.style.padding='40px';img.style.background='#f6f1e9';img.style.boxSizing='border-box';}
-        copy.querySelector('h6').textContent = publishedText(post.title);
+        copy.querySelector('h6').textContent = title;
         copy.querySelector('p').textContent = post.date.split('-').reverse().join('/');
         const description = copy.querySelector('h6 + div');
-        if (description) description.textContent = publishedText(post.excerpt);
+        if (description) description.textContent = post.managedFields?.includes('summary')?post.excerpt:publishedText(post.excerpt);
         return copy;
       });
       if (site === 'ceosuite') styleArticleCards(cards);

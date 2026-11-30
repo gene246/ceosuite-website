@@ -255,12 +255,11 @@
         if ([...list.querySelectorAll('a')].some(a=>a.getAttribute('href')===marketHref(market))) continue;
         append(marketHref(market),market.name,true);
       }
-      for(const {city,market,labels} of data.footerStates||[]) {
+      for(const {city,market,labels,query} of data.footerStates||[]) {
         if([...list.querySelectorAll('a[href]')].some(anchor=>{
           const params=locOf(anchor)?.searchParams;
           return params?.get('ceo_state')===city&&params.get('ceo_market')===market;
         })) continue;
-        const query=new URLSearchParams({ceo_loc:city.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'-'),ceo_state:city,ceo_market:market});
         append(hrefOf('locations.html')+'?'+query,labels[pageLocale]||city);
       }
     }

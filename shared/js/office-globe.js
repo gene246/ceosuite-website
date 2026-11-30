@@ -3,6 +3,7 @@ import {mountPricingStars} from './pricing-stars.js';
 import {sphereRenderer} from './atlas-sphere.js';
 import {mountStateMap} from './atlas-state-map.js';
 import {mapPopupPosition} from './map-popup-position.js';
+import {projectAtlasPoint,atlasPinVisible,fitAtlasSweep,atlasSweepYaw} from './atlas-motion.js';
 
 const rad=Math.PI/180;
 const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;};
@@ -10,7 +11,7 @@ const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text)e.t
 export function mountGlobe(after,brand,base,options={}) {
   const wise=brand==='workwise';
   const offices=directory.filter(o=>(!wise||o.href.includes('/workwise/'))&&(!options.cityNames||options.cityNames.includes(o.city)));
-  const places=countryGroups(offices).flatMap(g=>g.states.map(state=>({...state,lat:state.offices[0].stateLat,lon:state.offices[0].stateLon,country:g.country,browseHref:wise?new URL('../../workwise/locations.html',import.meta.url).href:stateUrl(state.name)})));
+  const places=countryGroups(offices).flatMap(g=>g.states.map(state=>({...state,lat:state.offices[0].stateLat,lon:state.offices[0].stateLon,country:g.country,browseHref:wise?new URL('../../workwise/locations.html',import.meta.url).href:stateUrl(state.name,state.offices[0].market)})));
   const section=document.createElement('section');section.className='office-atlas';section.setAttribute('aria-label','Office Locations');
   section.innerHTML='<div class="atlas-top"><div class="atlas-copy"><h2></h2><div class="atlas-field-label">Choose A Country</div><details class="atlas-filter"><summary aria-label="Choose A Country"><span class="atlas-value">Country</span></summary><div class="atlas-choices"></div></details></div><div class="atlas-stage"><div class="atlas-map"><canvas aria-hidden="true"></canvas></div><div class="atlas-plan"></div><button class="atlas-back" type="button">← Back To Globe</button></div></div>';
   after.after(section);
@@ -36,9 +37,8 @@ export function mountGlobe(after,brand,base,options={}) {
   // The opening and idle view is fitted to the pins (see fitHome); these are only fallbacks.
   let yaw=(wise?114:108)*rad,pitch=(wise?20:6)*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
   const pins=[],buttons=[];
-  // Idle motion sways gently around a home pose that frames every pin, and any
-  // interruption (drag, hover, filter, details) glides back to it before resuming.
-  let home={yaw,pitch,sway:0},idle=false,settle=null,swayClock=0,swaySpeed=1,interacted=false;
+  // Idle motion stays in the fitted view. Interactions return the globe to that view before resuming.
+  let home={yaw,pitch,minYaw:yaw,maxYaw:yaw},idle=false,settle=null,swayClock=0,swaySpeed=1,interacted=false;
   let preview=null, touchPreview=null, pointerType='', cursor=-1, nextPreview=0;
   function clearPreview(){
     if(preview!==null)pins[preview].classList.remove('atlas-pin-preview');
@@ -68,7 +68,7 @@ export function mountGlobe(after,brand,base,options={}) {
   for(const group of countryGroups(offices)) {
     el('span',choices,group.country,'atlas-country-label');
     for(const state of group.states) {
-      const i=places.findIndex(c=>c.name===state.name),button=el('button',choices,state.displayName||state.name);button.type='button';button.onclick=()=>explore(i);buttons[i]=button;
+      const i=places.findIndex(c=>c.name===state.name && c.country===group.country),button=el('button',choices,state.displayName||state.name);button.type='button';button.onclick=()=>explore(i);buttons[i]=button;
     }
   }
   for(const [i,state] of places.entries()) {
@@ -88,51 +88,13 @@ export function mountGlobe(after,brand,base,options={}) {
     };
     pins.push(pin);
   }
-  function project(lon,lat,turn=yaw,tilt=pitch) {
-    const cl=Math.cos(lat*rad),x=cl*Math.cos(lon*rad),y=Math.sin(lat*rad),z=cl*Math.sin(lon*rad);
-    const forward=x*Math.cos(turn)+z*Math.sin(turn);
-    return [.5+.47*(z*Math.cos(turn)-x*Math.sin(turn)),.5-.47*(y*Math.cos(tilt)-forward*Math.sin(tilt)),forward*Math.cos(tilt)+y*Math.sin(tilt)];
-  }
   const wrap=angle=>Math.atan2(Math.sin(angle),Math.cos(angle));
-  // Pixel clearance between the pins and the visible crop (and the globe's limb).
-  // `worst` is the tightest pin; `score` also rewards balanced space on both axes
-  // so the group is centred even when one axis is the limiting one.
-  function fit(turn,tilt) {
-    const size=map.clientWidth,height=map.clientHeight;
-    let across=Infinity,down=Infinity,limb=Infinity;
-    for(const place of places) {
-      const [u,v,depth]=project(place.lon,place.lat,turn,tilt);
-      across=Math.min(across,u*size,(1-u)*size);
-      down=Math.min(down,v*size,height-12-v*size);
-      limb=Math.min(limb,(depth-.25)*size);
-    }
-    const worst=Math.min(across,down,limb);
-    return {worst,score:worst+.15*(across+down)};
-  }
   function fitHome() {
-    if(!map.clientWidth||!places.length)return;
-    let sx=0,sy=0,sz=0;
-    for(const {lon,lat} of places){const cl=Math.cos(lat*rad);sx+=cl*Math.cos(lon*rad);sy+=Math.sin(lat*rad);sz+=cl*Math.sin(lon*rad);}
-    const centre=Math.atan2(sz,sx);
-    let best={yaw:centre,pitch:0,worst:-Infinity,score:-Infinity};
-    const search=(yaws,pitches,step)=>{
-      for(let y=yaws[0];y<=yaws[1];y+=step)for(let p=pitches[0];p<=pitches[1];p+=step){
-        const result=fit(y,p);
-        if(result.score>best.score)best={yaw:y,pitch:p,...result};
-      }
-    };
-    search([centre-50*rad,centre+50*rad],[-45*rad,45*rad],2*rad);
-    search([best.yaw-2*rad,best.yaw+2*rad],[best.pitch-2*rad,best.pitch+2*rad],.25*rad);
-    // Sway only as far as every pin keeps a comfortable share of its margin.
-    let sway=0;
-    if(best.worst>0)for(let a=.5*rad;a<=9*rad;a+=.5*rad){
-      if(Math.min(fit(best.yaw-a,best.pitch).worst,fit(best.yaw+a,best.pitch).worst)<best.worst*.45)break;
-      sway=a;
-    }
-    home={yaw:best.yaw,pitch:best.pitch,sway};
+    const fitted=fitAtlasSweep(places,map.clientWidth,map.clientHeight);
+    if(!fitted)return;
+    home=fitted;
     if(!interacted){yaw=home.yaw;pitch=home.pitch;}
   }
-  function idlePose(){return [home.yaw+home.sway*Math.sin(swayClock/14000*2*Math.PI),home.pitch];}
   function tooltipBounds() {
     const {left,right,top,bottom}=section.getBoundingClientRect();
     const viewport=window.visualViewport;
@@ -166,12 +128,18 @@ export function mountGlobe(after,brand,base,options={}) {
     pin.style.setProperty('--tip-offset',(placement.left-point.left-pin.clientLeft)+'px');
     pin.style.setProperty('--tip-top',(top-point.top-pin.clientTop)+'px');
   }
-  function draw() {
+  function draw(keepPin=false) {
     if(disposed||!map.clientWidth)return;
+    const size=map.clientWidth,height=map.clientHeight;
+    const markerPositions=()=>places.map(place=>projectAtlasPoint(place.lon,place.lat,yaw,pitch));
+    let positions=markerPositions();
+    if(keepPin&&positions.length&&!positions.some(point=>atlasPinVisible(point,size,height))) {
+      yaw=home.yaw;pitch=home.pitch;settle=null;swayClock=0;
+      positions=markerPositions();
+    }
     renderSphere(yaw,pitch);
-    const size=map.clientWidth;
     pins.forEach((pin,i)=>{
-      const [u,v,depth]=project(places[i].lon,places[i].lat);pin.hidden=depth<=.03||v*size>map.clientHeight-12;pin.tabIndex=pin.hidden?-1:0;
+      const [u,v]=positions[i];pin.hidden=!atlasPinVisible(positions[i],size,height);pin.tabIndex=pin.hidden?-1:0;
       // Keep each marker anchored to its coordinates. Per-frame collision
       // displacement snapped neighbouring markers as the globe rotated.
       pin.style.left=u*100+'%';pin.style.top=v*size+'px';
@@ -252,7 +220,7 @@ export function mountGlobe(after,brand,base,options={}) {
       if(disposed||token!==sequence)return;
       section.dataset.phase='details';plan.inert=false;plan.removeAttribute('aria-busy');plan.replaceChildren();
       el('p',plan,'The map could not be loaded.','atlas-map-status');
-      const link=el('a',plan,'View '+(state.displayName||state.name)+' Offices');link.href=stateUrl(state.name);
+      const link=el('a',plan,'View '+(state.displayName||state.name)+' Offices');link.href=state.browseHref;
     }
   }
   function overview() {
@@ -265,21 +233,22 @@ export function mountGlobe(after,brand,base,options={}) {
   function tick(time){
     frame=0;
     if(!active()){idle=false;clearPreview();return;}
-    // Glide every frame while re-aligning; the slow sway is drawn at ~25 fps.
+    // Glide every frame while re-aligning; the slow sweep is drawn at ~25 fps.
     if(settle||time-last>40){
-      // Phones hold the pins still under an open callout, easing the sway out and back in.
+      // Phones hold the pins still under an open callout, easing the sweep out and back in.
       const elapsed=Math.min(time-last,100),hold=mobile.matches&&preview!==null;
       swaySpeed=Math.max(0,Math.min(1,swaySpeed+(hold?-1:1)*elapsed/200));
-      swayClock+=elapsed*swaySpeed;
-      const [targetYaw,targetPitch]=idlePose();
       if(settle){
         const progress=Math.min(1,(time-settle.start)/settle.duration);
         const eased=progress<.5?4*progress**3:1-(-2*progress+2)**3/2;
-        yaw=settle.yaw+wrap(targetYaw-settle.yaw)*eased;
-        pitch=settle.pitch+(targetPitch-settle.pitch)*eased;
+        yaw=settle.yaw+wrap(home.yaw-settle.yaw)*eased;
+        pitch=settle.pitch+(home.pitch-settle.pitch)*eased;
         if(progress>=1)settle=null;
-      } else {yaw=targetYaw;pitch=targetPitch;}
-      draw();
+      } else {
+        swayClock+=elapsed*swaySpeed;
+        yaw=atlasSweepYaw(home,swayClock);pitch=home.pitch;
+      }
+      draw(true);
       last=time;
       if(!settle)cyclePreview(time);
     }
@@ -293,7 +262,8 @@ export function mountGlobe(after,brand,base,options={}) {
       // Resume from wherever the interruption left the globe, back to the framed view.
       idle=true;swayClock=0;swaySpeed=1;clearPreview();
       const distance=Math.hypot(wrap(home.yaw-yaw),home.pitch-pitch);
-      settle={yaw,pitch,start:now,duration:600+900*Math.min(1,distance/(Math.PI/2))};
+      settle=distance>.001?{yaw,pitch,start:now,duration:600+900*Math.min(1,distance/(Math.PI/2))}:null;
+      draw(true);
     }
     last=now;frame=requestAnimationFrame(tick);
   }
@@ -319,7 +289,7 @@ export function mountGlobe(after,brand,base,options={}) {
   for(const [target,type] of [[motion,'change'],[document,'visibilitychange'],[window,'brand:visibility']])target.addEventListener(type,()=>{if(inspected!==null)inspect(inspected,touchPreview!==null);sync();},{signal:events.signal});
   filter.addEventListener('toggle',sync,{signal:events.signal});
   const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});viewport.observe(map);
-  const resize=new ResizeObserver(()=>{fitHome();draw();});resize.observe(map);fitHome();overview();
+  const resize=new ResizeObserver(()=>{fitHome();draw(idle&&!drag);});resize.observe(map);fitHome();overview();
   return ()=>{disposed=true;sequence++;filterAnimation?.cancel();events.abort();stopStars?.();removeMap?.();renderSphere.dispose?.();clearInterval(carousel);cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
 }
 

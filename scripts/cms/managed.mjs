@@ -2,11 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {ROOT,regionalSettings,routeCatalog,routeSlug,prefix} from '../locale-routes.mjs';
 import {createHash} from 'node:crypto';
-import {brands,escapeHtml,exteriorSlot,keysOf,maxImageBytes,syntheticLanguages} from './snapshot.mjs';
+import {brands,escapeHtml,exteriorSlot,keysOf,maxImageBytes,stableContent,syntheticLanguages} from './snapshot.mjs';
 import {fieldBase,fieldsIn,marketCodes,officeFile,regionBaseline,repoCities,repoOffices,repoSites,runtimeFields,siteContacts,symbols} from './baseline.mjs';
-import {effectiveMarkets,validateSnapshot} from './validate.mjs';
+import {effectiveMarkets,landingLocale,validateSnapshot} from './validate.mjs';
 import {renderOfficialContent} from '../official-content.mjs';
 import {withoutWithdrawnLinks} from './archive.mjs';
+import {articleDataOutputs,prepareLists,renderLists} from './listed.mjs';
 
 const asJson = value => JSON.stringify(value).replaceAll('<','\\u003c');
 const marker = '/cms-revision.json';
@@ -127,7 +128,7 @@ function globeFor(brand,offices,media,world) {
   for (const row of Object.values(offices)) {
     const {office,original,country,photo,exterior,file,patch}=row;
     if ((!patch && !world[office.market]?.customName) || office.archived) continue;
-    const pin={...original?.pin,name:office.name,address:office.address,country,href:'/'+brand+'/'+file,lat:office.lat,lon:office.lon,
+    const pin={...original?.pin,name:office.name,address:office.address,country,market:office.market,href:'/'+brand+'/'+file,lat:office.lat,lon:office.lon,
       translations:Object.fromEntries(Object.entries(office.translations||{}).map(([locale,copy])=>[locale,
         {name:copy.name,address:copy.address,city:copy.city}]))};
     if (photo) Object.assign(pin,{image:photo,exteriorPhotos:exterior.length?exterior:[photo]});
@@ -176,7 +177,7 @@ export function prepareSnapshot(snapshot) {
   if (Object.keys(snapshot.brands.ceosuite.markets).length || brands.some(brand=>Object.keys(snapshot.brands[brand].contact).length)) {
     changeRegions(settings,world,snapshot.brands.ceosuite.markets,snapshot.brands.ceosuite.contact,snapshot.brands.workwise.contact);
   }
-  const offices={}, publicData={}, retired=[], retiredMarkets=[];
+  const offices={}, publicData={}, lists={}, retired=[], retiredMarkets=[];
   for (const [id,market] of Object.entries(world)) if(market.archived) {
     const locales=new Set([...Object.entries(regionalSettings.ceosuite.locales).filter(([,row])=>row.region===id).map(([locale])=>locale),
       ...market.languages.map(language=>language+'-'+id)]);
@@ -184,6 +185,7 @@ export function prepareSnapshot(snapshot) {
   }
   for (const brand of brands) {
     const data=snapshot.brands[brand];
+    lists[brand]=prepareLists(brand,data.lists||{},routes[brand]);
     offices[brand]=actualOffices(brand,data.offices,brand==='ceosuite'?world:{hk:{name:'Hong Kong'}});
     const localeConfig=settings[brand];
     const markets=brand==='ceosuite'?localeConfig.regions.map(region=>({...region,currency:world[region.code].currency,
@@ -208,11 +210,16 @@ export function prepareSnapshot(snapshot) {
       }
     }
     if (!activeData(data)) continue;
-    const interactiveCopy={};
+    const interactiveCopy={}, homeSpaceCopy={};
     for(const [file,editions] of Object.entries(data.pages)) for(const [locale,edits] of Object.entries(editions)) {
       const runtime=runtimeFields(brand,file,locale);
-      const entries=Object.entries(edits).filter(([key])=>Object.hasOwn(runtime,key));
-      if(entries.length) (interactiveCopy[file]||={})[locale]=entries.map(([key,text])=>({target:runtime[key].target,when:runtime[key].when,text}));
+      const entries=[];
+      for(const [key,text] of Object.entries(edits)) {
+        const item=runtime[key];
+        if(item?.space) ((homeSpaceCopy[locale]||={})[item.space]||={})[item.slot]=text;
+        else if(item) entries.push({target:item.target,when:item.when,text});
+      }
+      if(entries.length) (interactiveCopy[file]||={})[locale]=entries;
     }
     const footerStates=new Map();
     if(brand==='ceosuite') {
@@ -222,10 +229,12 @@ export function prepareSnapshot(snapshot) {
         const key=stateKey(office);
         if(originalStates.has(key)||footerStates.has(key)) continue;
         const labels=Object.fromEntries(Object.entries(office.translations||{}).filter(([,copy])=>copy.city).map(([locale,copy])=>[locale,copy.city]));
-        footerStates.set(key,{city:office.city,market:office.market,labels});
+        const city=office.city, market=office.market;
+        const query=new URLSearchParams({ceo_loc:city.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'-'),ceo_state:city,ceo_market:market});
+        footerStates.set(key,{city,market,labels,query:query.toString()});
       }
     }
-    publicData[brand]={markets,interactiveCopy,footerStates:[...footerStates.values()],marketListsChanged:Object.keys(data.markets).length>0, officeChanges:changed.map(({id,file,office,original,photo,country,record})=>office.archived?{id,file,archived:true}:({
+    publicData[brand]={markets,interactiveCopy,homeSpaceCopy,footerStates:[...footerStates.values()],marketListsChanged:Object.keys(data.markets).length>0, officeChanges:changed.map(({id,file,office,original,photo,country,record})=>office.archived?{id,file,archived:true}:({
       id,file,oldFile:original?file:null,oldName:original?.office.name,oldAddress:original?.office.address,
       oldDetailAddress:original?.record.detailAddress,oldLocationLine:original?.record.locationLine,
       oldPhone:original?.office.phone,oldEmail:original?.office.email,oldMap:original?.record.map,
@@ -236,6 +245,7 @@ export function prepareSnapshot(snapshot) {
       archived:!!office.archived,redirect:office.redirect,photo:photo||null,phone:office.phone,email:office.email,hours:office.hours,
       headline:office.headline,description:office.description,info:office.info,translations:office.translations,map:record.map,
     })),contact:data.contact,defaults:siteContacts[brand],
+    ...(brand==='workwise'&&lists[brand]?.articles.news?.length?{news:lists[brand].articles.news.map(({body,...row})=>row)}:{}),
     archivedMarkets:brand==='ceosuite'?Object.keys(world).filter(key=>world[key].archived):[],
     withdrawnCities:brand==='ceosuite'?Object.values(routeCatalog[brand]).filter(row=>row.query&&!Object.values(routes[brand]).includes(row)).flatMap(row=>{
       const city=new URLSearchParams(row.query).get('ceo_loc');
@@ -245,6 +255,14 @@ export function prepareSnapshot(snapshot) {
   const withdrawn=Object.fromEntries(brands.map(brand=>{
     const closed=retired.filter(row=>row.brand===brand);
     const files=new Set(closed.flatMap(({row,aliases})=>[row.file,...aliases.map(([file])=>file)]).map(file=>'/'+brand+'/'+file));
+    for(const [file] of lists[brand]?.withdrawals||[]) {
+      files.add('/'+brand+'/'+file);
+      for(const locale of Object.keys(settings[brand].locales)) for(const slug of new Set([routeCatalog[brand][file].slug,routeSlug(brand,file,locale)])) {
+        const pathname=prefix(brand,locale)+slug;
+        files.add(pathname);
+        files.add(pathname+'/');
+      }
+    }
     for(const {aliases} of closed) for(const [,entry] of aliases) for(const locale of Object.keys(settings[brand].locales)) {
       for(const slug of new Set([entry.slug,entry.localeSlugs?.[locale]].filter(Boolean))) {
         const pathname=prefix(brand,locale)+slug;
@@ -255,16 +273,19 @@ export function prepareSnapshot(snapshot) {
     return [brand,{files,ids:new Set(closed.map(({row})=>row.id)),cities:new Set(publicData[brand]?.withdrawnCities||[]),
       locales:new Set(brand==='ceosuite'?retiredMarkets.map(market=>market.locale):[])}];
   }));
-  const context={routes,settings,offices,publicData,retired,retiredMarkets,world,snapshot,transform(source,brand,file,locale) {
+  const context={routes,settings,offices,publicData,retired,retiredMarkets,world,snapshot,lists,
+    landingLocale:landingLocale(snapshot.brands.ceosuite),transform(source,brand,file,locale) {
     const data=snapshot.brands[brand];
     const visual=context.visualEditing?.brand===brand&&context.visualEditing.file===file&&context.visualEditing.locale===locale;
     const base=fieldBase(brand,routes[brand][file]?.template||file);
-    if (!publicData[brand]) return visual?fieldsIn(source,{},true,base):source;
+    if (!publicData[brand]) return visual?fieldsIn(source,{},true,base,true):source;
     const office=Object.values(offices[brand]).find(row=>row.file===file && routes[brand][file]?.template);
     const edits=data.pages[file]?.[locale||settings[brand].defaultLocale];
-    if (edits || visual) source=fieldsIn(source,edits||{},visual,base);
+    if (edits || visual) source=fieldsIn(source,edits||{},visual,base,visual);
+    source=renderLists(source,brand,file,locale||settings[brand].defaultLocale,lists[brand],offices[brand]);
     source=withoutWithdrawnLinks(source,brand,file,withdrawn[brand]);
-    if (publicData[brand].interactiveCopy[file]?.[locale||settings[brand].defaultLocale]) {
+    if (publicData[brand].interactiveCopy[file]?.[locale||settings[brand].defaultLocale]||
+        file==='index.html'&&publicData[brand].homeSpaceCopy[locale||settings[brand].defaultLocale]) {
       source=source.replace(/<html\b/i,tag=>tag+' data-cms-locale="'+(locale||settings[brand].defaultLocale)+'"');
     }
     if (office) source=officeTemplate(source,brand,office,locale||settings[brand].defaultLocale);
@@ -273,7 +294,8 @@ export function prepareSnapshot(snapshot) {
       '<script src="/'+brand+'/data/locations.js"></script>';
     return source.replace(/<head\b[^>]*>/i,head=>head+
       '<script src="/'+brand+'/data/cms-published.js"></script>').replace(/<\/body>/i,
-      officeData+'<script src="'+pageScript+'"></script></body>');
+      officeData+'<script src="'+pageScript+'"></script></body>')
+      .replace(/<html\b/i,tag=>brand==='workwise'&&file==='news.html'?tag+' data-cms-news':tag);
   }};
   for (const brand of brands) {
     for (const locale of Object.keys(settings[brand].locales)) {
@@ -297,7 +319,10 @@ export async function renderManagedSource(brand,file,context) {
   const fallback=context.settings[brand].defaultLocale;
   if (context.snapshot.brands[brand].pages[file]?.[fallback]) source=renderOfficialContent(source,brand,file,fallback);
   const html=context.transform(source,brand,file,null);
-  return row.template?html.replace(/<head>/i,'<head><base href="/'+brand+'/">'):html;
+  if(!row.template) return html;
+  const directory=path.posix.dirname(row.template);
+  const base='/'+brand+'/'+(directory==='.'?'':directory+'/');
+  return html.replace(/<head(?:\s[^>]*)?>/i,head=>head+'<base href="'+base+'">');
 }
 
 export async function copyPublishedMedia(destination,snapshot,readMedia) {
@@ -337,10 +362,16 @@ export async function writeManaged(destination, snapshot, context, readMedia,{on
         country:market.name,cities:[...new Set(available.filter(row=>row.office.market===market.code).map(row=>row.office.city))],locale:market.defaultLocale,
       }));
       await write(brand+'/data/cms-published.js','window.CMS_PUBLISHED='+asJson(data)+';\n');
+      for(const [file,global,rows] of articleDataOutputs(brand,context.lists[brand])) {
+        await write(file,'window.'+global+'='+asJson(rows)+';\n');
+      }
       await write(brand+'/data/locations.js','window.'+symbols[brand].offices+' = '+asJson(available.map(row=>row.record))+';\n');
       await write(brand+'/data/site.js','window.'+symbols[brand].site+' = '+asJson(site)+';\n');
       if(!onDemand) for (const file of Object.keys(context.routes[brand])) {
         await write(brand+'/'+file,await renderManagedSource(brand,file,context));
+      }
+      if(!onDemand) for(const [file] of context.lists[brand]?.withdrawals||[]) {
+        await fs.rm(path.join(destination,brand,file),{force:true});
       }
     }
     if (brands.some(brand=>Object.keys(snapshot.brands[brand].offices).length||Object.keys(snapshot.brands[brand].media).length) ||
@@ -372,13 +403,10 @@ export async function writeManaged(destination, snapshot, context, readMedia,{on
     for (const [file,row] of Object.entries(routeCatalog.ceosuite)) {
       if (row.query && !context.routes.ceosuite[file]) await fs.rm(path.join(destination,'ceosuite',file),{force:true});
     }
-    if (!context.settings.ceosuite.locales[regionalSettings.ceosuite.defaultLocale]) {
+    if (!onDemand&&context.landingLocale!==regionalSettings.ceosuite.defaultLocale) {
       const root=await fs.readFile(path.join(ROOT,'index.html'),'utf8');
       const oldLocale=regionalSettings.ceosuite.defaultLocale;
-      const nextLocale=context.settings.ceosuite.defaultLocale;
-      await write('index.html',root.replaceAll(oldLocale+'/',nextLocale+'/'));
-      const entry='shared/js/recovered-inline/326e497a2c976b842cc607d7.js';
-      await write(entry,(await fs.readFile(path.join(ROOT,entry),'utf8')).replace(oldLocale+'/',nextLocale+'/'));
+      await write('index.html',root.replaceAll(oldLocale+'/',context.landingLocale+'/'));
     }
   }
   if (!mediaCopied) await copyPublishedMedia(destination,snapshot,readMedia);
@@ -386,5 +414,5 @@ export async function writeManaged(destination, snapshot, context, readMedia,{on
 }
 
 export function draftIdentity(data) {
-  return createHash('sha256').update(JSON.stringify(data)).digest('hex');
+  return createHash('sha256').update(JSON.stringify(data.offices?stableContent(data):data)).digest('hex');
 }

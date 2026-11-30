@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {brands,emptyBrand,emptySnapshot,keyPattern,maxImageBytes,maxSnapshotBytes} from './snapshot.mjs';
+import {brands,emptyBrand,emptySnapshot,keyPattern,maxImageBytes,maxSnapshotBytes,stableContent,withOptionalCategories} from './snapshot.mjs';
 import {ContentError} from './validate.mjs';
 
 export function contentFile(brand) {
@@ -29,7 +29,7 @@ export function decodeBrandFile(bytes) {
   if(!Array.isArray(hiddenVersions)||hiddenVersions.length>500||hiddenVersions.some(sha=>typeof sha!=='string'||!/^[a-f0-9]{40}$/.test(sha))) {
     throw new ContentError('Content file contains invalid version history.');
   }
-  return {content,hiddenVersions};
+  return {content:withOptionalCategories(content),hiddenVersions};
 }
 
 export function photoType(key,bytes) {
@@ -45,7 +45,7 @@ export function photoType(key,bytes) {
 export function snapshotFor(contents) {
   const snapshot=emptySnapshot();
   snapshot.brands=contents;
-  snapshot.revision=createHash('sha256').update(JSON.stringify(contents)).digest('hex');
+  snapshot.revision=createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.entries(contents).map(([brand,content])=>[brand,stableContent(content)])))).digest('hex');
   return snapshot;
 }
 

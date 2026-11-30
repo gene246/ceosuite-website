@@ -1,18 +1,49 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {locationOrder,compareLocations,displayCountry,currencies,formatPrice,formatPriceText,messaging} from '../shared/js/regional-settings.js';
+import {locationOrder,compareLocations,displayCountry,locationMenuLayout,currencies,formatPrice,formatPriceText,messaging} from '../shared/js/regional-settings.js';
 import {regionalSettings} from './locale-routes.mjs';
 test('operating regions retain the specified order and currency',()=>{
  assert.deepEqual([...locationOrder].reverse().sort(compareLocations),locationOrder);
  for(const country of locationOrder){assert.ok(currencies[country]);assert.ok(formatPrice(1000,country));}
- assert.equal(displayCountry('Hong Kong','zh-Hant'),'China');
- assert.equal(displayCountry('Hong Kong','en-hk'),'Hong Kong');
+ for(const locale of ['zh-cn','en-CN','zh-Hans-CN']) assert.equal(displayCountry('Hong Kong',locale),'China');
+ for(const locale of ['zh-hk','zh-sg','en-hk','zh-Hant']) assert.equal(displayCountry('Hong Kong',locale),'Hong Kong');
+ assert.equal(displayCountry('Hong Kong Market','zh-cn','hk'),'China');
 });
 test('price formatting retains the quoted currency and amount',()=>{
  assert.equal(formatPriceText('From MYR 1,000 / Month','en-my'),'From '+formatPrice(1000,'Malaysia','en-my')+' / Month');
  assert.equal(formatPriceText('2026-11-20, 30 minutes','en-sg'),'2026-11-20, 30 minutes');
  assert.equal(formatPriceText('RMB 300','zh-Hans-CN'),formatPrice(300,'China','zh-Hans-CN'));
+});
+const menuGroup=(code,count=1)=>({region:{code},states:Array(count).fill(null)});
+const menuCodes=groups=>groups.map(group=>group.region.code);
+const currentMenu=['sg','hk','kr','my','id','ph','th','vn','cn'].map(code=>menuGroup(code,code==='cn'?3:code==='vn'?2:1));
+test('Locations preserves each edition’s columns and appends evenly sized new markets in turn',()=>{
+ const additions=['nz','gb','ca','au'].map(code=>menuGroup(code));
+ const {columns,stacked}=locationMenuLayout([...additions,...currentMenu],'sg');
+ assert.deepEqual(columns.map(menuCodes),[
+   ['sg','hk','kr','my','id','nz','ca'],['ph','th','vn','cn','gb','au']
+ ]);
+ assert.deepEqual(menuCodes(stacked),[...menuCodes(currentMenu),...menuCodes(additions)]);
+ const china=locationMenuLayout(currentMenu.filter(group=>group.region.code!=='hk'),'cn');
+ assert.deepEqual(china.columns.map(menuCodes),[
+   ['sg','kr','my','id','ph'],['th','vn','cn']
+ ]);
+});
+test('Locations accounts for removed countries and changes in the number of states',()=>{
+ const remaining=currentMenu.filter(group=>group.region.code!=='cn');
+ const additions=[menuGroup('nz',6),menuGroup('gb',0),menuGroup('ca'),menuGroup('au')];
+ const {columns,stacked}=locationMenuLayout([...remaining,...additions],'sg');
+ assert.deepEqual(columns.map(menuCodes),[
+   ['sg','hk','kr','my','id','gb','au'],['ph','th','vn','nz','ca']
+ ]);
+ assert.equal(new Set(stacked).size,remaining.length+additions.length);
+ const expanded=currentMenu.map(group=>group.region.code==='sg'?menuGroup('sg',8):group);
+ const updated=locationMenuLayout([...expanded,menuGroup('nz')],'sg');
+ assert.deepEqual(updated.columns.map(menuCodes),[
+   ['sg','hk','kr','my','id'],['ph','th','vn','cn','nz']
+ ]);
+ assert.deepEqual(locationMenuLayout([],'sg'),{columns:[[],[]],stacked:[]});
 });
 test('advertised regional language choices and Work Wise footprint',()=>{
  const wise=regionalSettings.workwise;

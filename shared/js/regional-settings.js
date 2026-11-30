@@ -11,8 +11,32 @@ export function compareLocations(a,b){
   const rank=name=>locationOrder.includes(name)?locationOrder.indexOf(name):locationOrder.length;
   return rank(a)-rank(b)||a.localeCompare(b,'en');
 }
-export function displayCountry(country,locale='en'){
-  return country==='Hong Kong'&&locale.startsWith('zh')?'China':country;
+export function displayCountry(country,locale='en',market){
+  const hongKong=market?market==='hk':country==='Hong Kong';
+  return hongKong&&/-cn$/i.test(locale)?managedMarkets?.find(row=>row.code==='cn')?.name||'China':country;
+}
+
+export function locationMenuLayout(groups,region) {
+  const pinned=region==='cn'
+    ?[['sg','kr','my','id','ph'],['th','vn','cn']]
+    :[['sg','hk','kr','my','id'],['ph','th','vn','cn']];
+  const byCode=new Map(groups.map(group=>[group.region?.code,group]));
+  const columns=pinned.map(codes=>codes.map(code=>byCode.get(code)).filter(Boolean));
+  const fixed=new Set(columns.flat());
+  const added=groups.filter(group=>!fixed.has(group));
+  const stacked=[...fixed,...added];
+  // A heading and group spacing take about two link rows. An empty market has one homepage link.
+  const rows=group=>2+(group.states.length||1);
+  const heights=columns.map(column=>column.reduce((height,group)=>height+rows(group),0));
+  let next=0;
+  for(const group of added) {
+    const gap=heights[0]-heights[1];
+    const side=Math.abs(gap)<=2?next:gap>0?1:0;
+    columns[side].push(group);
+    heights[side]+=rows(group);
+    next=1-side;
+  }
+  return {columns,stacked};
 }
 export function formatPrice(amount,country,locale='en'){
   const currency=currencies[country];

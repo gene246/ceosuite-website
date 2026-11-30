@@ -15,7 +15,8 @@ import {snapshotFor} from '../scripts/cms/content.mjs';
 import {fieldBase,fieldsIn,mediaSlots,pageFields,pageList,regionBaseline,repoOffices,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
 import {regionalSettings,routeCatalog,prefix,routeSlug,resolveLocaleRoute,renderLocalePage} from '../scripts/locale-routes.mjs';
 import {writeEnvFile} from '../scripts/env.mjs';
-import {effectiveMarkets,ContentError} from '../scripts/cms/validate.mjs';
+import {effectiveMarkets,landingLocale,ContentError} from '../scripts/cms/validate.mjs';
+import {resolveSiteUrl} from '../scripts/seo.mjs';
 import {prepareSnapshot,draftIdentity,writeManaged,renderManagedSource} from '../scripts/cms/managed.mjs';
 import {StaffSessions} from './session-store.mjs';
 import {staffEmail} from './staff-file.mjs';
@@ -23,6 +24,7 @@ import {stagePhotos,validateImage} from './storage.mjs';
 import {createRepository,versionPattern,applyRecords} from './repository.mjs';
 import {oid} from './github.mjs';
 import {convertOfficePrices} from '../scripts/cms/pricing.mjs';
+import {listedBaseline,listedTopics} from '../scripts/cms/listed.mjs';
 
 const publicDir=fileURLToPath(new URL('./public/',import.meta.url));
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -41,7 +43,7 @@ function draftRecord(brand,input) {
   const {version,category,id,value}=input||{};
   if(typeof version!=='string'||!versionPattern.test(version)||!categories.includes(category)||typeof id!=='string'||!safeKey.test(id)||
      id.split('/').some(part=>['__proto__','constructor','prototype','.','..'].includes(part))||
-     !['object','string'].includes(typeof value)||(brand==='workwise'&&category==='markets')) throw clientError(422,'Invalid draft record.');
+     !['object','string'].includes(typeof value)||(brand==='workwise'&&['markets','landing'].includes(category))) throw clientError(422,'Invalid draft record.');
   return {version,category,id,value};
 }
 
@@ -75,6 +77,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   const production=env.NODE_ENV==='production'||Boolean(env.RENDER);
   if(production&&!env.CMS_ORIGIN) throw new Error('Set CMS_ORIGIN to the public HTTPS address of the editor.');
   const origin=localEndpoint(env.CMS_ORIGIN||'http://localhost:3080','CMS_ORIGIN',production).origin;
+  const siteOrigin=resolveSiteUrl({...env,RENDER_EXTERNAL_URL:''})||(disk?origin:'');
   const secret=env.CMS_SESSION_SECRET;
   if (!secret||secret.length<32) throw new Error('Set a random session secret of at least 32 characters.');
   const app=express();
@@ -109,6 +112,9 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   }
   app.get('/healthz',(_req,res)=>res.type('text').send('ok'));
 
+  app.get('/admin/workwise-logo.svg',protect,noStore,(_req,res)=>{
+    res.sendFile(path.join(root,'workwise/img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg'));
+  });
   app.use('/admin',protect,noStore,express.static(publicDir,{index:'index.html'}));
   app.use('/api',protect,noStore,sessions,express.json({limit:'512kb'}));
   app.get('/api/session',(req,res)=>{
@@ -152,7 +158,9 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       localeRegions:Object.fromEntries(Object.entries(regionalSettings[brand].locales).map(([code,value])=>[code,value.region])),
       supportedLocales:regionalSettings[brand].regions.flatMap(region=>region.locales),
       offices:baseOffices,officeRoutes:Object.fromEntries(Object.keys(baseOffices).map(id=>[id,officeFile(brand,id)])),
-      markets,media:mediaSlots[brand],contacts:contactBaseline(brand),status:await repository.status(brand,state)});
+      markets,media:mediaSlots[brand],contacts:contactBaseline(brand),lists:listedBaseline(brand),faqTopics:listedTopics(brand),
+      ...(brand==='ceosuite'?{siteOrigin,publishedLanding:landingLocale(state.published[brand])}:{}),
+      status:await repository.status(brand,state)});
   });
   editor.post('/translate',writeAccess,rateLimit({windowMs:60000,limit:60,
     keyGenerator:req=>req.staff.auditId,standardHeaders:'draft-8',legacyHeaders:false}),async(req,res)=>{
@@ -211,7 +219,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const {brand}=req.params;
     const {page,locale}=req.query;
     if(!pageList(brand).includes(page)||typeof locale!=='string'||!/^[a-z]{2,3}(?:-[a-z]{2,4}){1,2}$/.test(locale)) throw clientError(404,'Unknown page or locale.');
-    res.json(pageFields(brand,page,locale));
+    res.json(pageFields(brand,page,locale,req.query.fixed==='1'));
   });
   editor.put('/draft',writeAccess,async (req,res)=>{
     const {brand}=req.params;
@@ -360,6 +368,13 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(!filename) throw clientError(404,'Original photo unavailable.');
     res.sendFile(path.resolve(root,brand,filename));
   });
+  editor.get('/list-photo',(req,res)=>{
+    const catalog=listedBaseline(req.params.brand);
+    const id=req.query.id;
+    const photo=typeof id==='string'&&Object.hasOwn(catalog,id)&&catalog[id].originalPhoto;
+    if(!photo) throw clientError(404,'Original photo unavailable.');
+    res.sendFile(path.join(root,photo));
+  });
 
   const previews=new Map(), previewing=new Map();
   async function removePreview(id) {
@@ -383,7 +398,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const change=batch?draftBatch(brand,req.body):unsaved?{version:unsaved.version,records:[draftRecord(brand,unsaved)]}:null;
     const sessionId=req.sessionID;
     const review=req.body?.review===true;
-    const workspace=review&&['home','changes','history'].includes(req.body?.workspace)?req.body.workspace:null;
+    const workspace=review&&['home','changes','history','item'].includes(req.body?.workspace)?req.body.workspace:null;
     if(workspace==='home'&&(change||req.body?.visual)) throw clientError(422,'The current website preview uses published content.');
     const historical=req.body?.historical;
     if((workspace==='history'||historical)&&(workspace!=='history'||typeof historical?.id!=='string'||
@@ -413,13 +428,14 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
         editions:region.locales.map(id=>[id,locales.locales[id].label]),
       })):null;
       const hasLocale=id=>regions?regions.some(region=>region.editions.some(([code])=>code===id)):Object.hasOwn(locales.locales,id);
-      const defaultLocale=published&&hasLocale('en-sg')?'en-sg':locales.defaultLocale;
+      const defaultLocale=published&&hasLocale('en-sg')?'en-sg':
+        brand==='ceosuite'&&['changes','history'].includes(workspace)&&context.landingLocale?context.landingLocale:locales.defaultLocale;
       const locale=hasLocale(req.body?.locale||'')?req.body.locale:defaultLocale;
       const page=typeof req.body?.page==='string'?req.body.page:'index.html';
       const file=Object.hasOwn(context.routes?.[brand]||routeCatalog[brand],page)?page:'index.html';
       context.visualEditing=visual?{brand,file,locale}:null;
       if(visual) context.transform ||= (source,site,path,edition)=>site===brand&&path===file&&edition===locale?
-        fieldsIn(source,{},true,fieldBase(site,path)):source;
+        fieldsIn(source,{},true,fieldBase(site,path),true):source;
       const identity=draftIdentity(snapshot)+(historical?':history:'+historical.id:visual?':visual:'+brand+':'+file+':'+locale:'');
       const slug=routeSlug(brand,file,locale,context);
       const url=base+prefix(brand,locale)+(slug?slug+'/':'');
@@ -494,7 +510,8 @@ function previewHtml(html,base) {
 
 async function servePreviewSource(req,res,context,base) {
   if(base&&req.path==='/') {
-    res.redirect(base+prefix('ceosuite',(context.settings||regionalSettings).ceosuite.defaultLocale));
+    const locale=context.landingLocale||regionalSettings.ceosuite.defaultLocale;
+    res.redirect(base+prefix('ceosuite',locale)+new URL(req.url,'http://local').search);
     return true;
   }
   const localized=resolveLocaleRoute(req.url,context);

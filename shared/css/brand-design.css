@@ -293,6 +293,7 @@ main [data-disclosure] .disclosure-clip > .available-service-button-collpase-con
 .concept-gallery .gallery-count {font:600 .68rem/1 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.06em;color:var(--brand);margin-left:4px;padding-right:12px;border-right:1px solid var(--line)}
 .concept-gallery [aria-live] {flex:1;min-width:0;font:500 .77rem/1.4 var(--ui)}
 .concept-gallery button {order:-1;width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--ink);border-radius:50%;font:400 1.2rem var(--ui)}
+.concept-gallery .gallery-navigation {display:flex;flex:none;gap:2px}
 .concept-gallery button:is(:hover,:focus-visible) {background:var(--wash);color:var(--brand)}
 .concept-finder {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr) minmax(0,1.05fr) auto;

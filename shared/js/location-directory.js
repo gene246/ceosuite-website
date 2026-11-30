@@ -1,5 +1,6 @@
 import {cities} from './office-globe-data.js';
 import {compareLocations,displayCountry} from './regional-settings.js';
+export {locationMenuLayout} from './regional-settings.js';
 
 const countries={Singapore:'Singapore',Beijing:'China',Hangzhou:'China',Shanghai:'China','Hong Kong':'Hong Kong',Jakarta:'Indonesia','Kuala Lumpur':'Malaysia',Manila:'Philippines',Seoul:'South Korea',Bangkok:'Thailand',Hanoi:'Vietnam','Ho Chi Minh City':'Vietnam'};
 export const slug=value=>value.toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -21,7 +22,7 @@ export const directory=cities.flatMap(state=>state.offices.map(office=>{
 })).sort((a,b)=>countryOrder(a.country,b.country)||a.city.localeCompare(b.city,'en')||a.name.localeCompare(b.name,'en'));
 
 export function countryGroups(offices=directory,locale=document.documentElement.lang) {
-  offices=offices.map(o=>({...o,country:displayCountry(o.country,locale)}));
+  offices=offices.map(o=>({...o,country:displayCountry(o.country,locale,o.market)}));
   const groups=[];
   for(const country of [...new Set(offices.map(o=>o.country))].sort(countryOrder)) {
     const states=[...new Set(offices.filter(o=>o.country===country).map(o=>o.city))].sort((a,b)=>a.localeCompare(b,'en')).map(name=>({
@@ -32,7 +33,9 @@ export function countryGroups(offices=directory,locale=document.documentElement.
   return groups;
 }
 
-export function stateUrl(name) {
+export function stateUrl(name,market) {
+  const added=market&&window.CMS_PUBLISHED?.footerStates?.find(place=>place.city===name&&place.market===market);
+  if(added?.query)return new URL('locations.html?'+added.query,ceoRoot).href;
   const page=(window.BRAND_PAGES||[]).find(p=>p.city===slug(name));
   const managed=window.CMS_PUBLISHED?.officeChanges.length;
   const query=managed?'ceo_loc='+encodeURIComponent(slug(name)):'city='+encodeURIComponent(name);

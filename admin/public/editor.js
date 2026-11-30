@@ -1,9 +1,11 @@
 import {translateOfficeTexts} from './mymemory.js';
 import {mountListingFlow,openListingAt,resetListing,hasListingForm,summarize,countryCatalog} from './listing-flow.js';
 import {bindVisualPage} from './visual-page.js';
+import {listItemLabel,listNames,listPreviewPage,showListed} from './listed-components.js';
+import {openOnComputer} from './workspace-access.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
-const categories={pages:'Website pages',offices:'Building listings',markets:'Countries',media:'Other photos',contact:'Contact & social'};
+const categories={pages:'Website Pages',offices:'Building Listings',markets:'Countries',media:'Website Photos',contact:'Contact Details',lists:'Listed Components',landing:'Landing Page'};
 const brands={ceosuite:'CEO SUITE',workwise:'Work Wise'};
 const officeNames={name:'Building name',market:'Country',city:'City',address:'Complete address',headline:'Showcase headline',
   description:'Description',info:'Building details',hours:'Opening hours',phone:'Phone',
@@ -64,7 +66,7 @@ const running=new Set();
 loading.oncancel=event=>event.preventDefault();
 function trackActivity(id,start=false) {
   if(start) running.add(id); else running.delete(id);
-  if(running.size&&!loading.open) loading.showModal();
+  if(running.size&&!loading.open&&document.body.dataset.access==='ready') loading.showModal();
   else if(!running.size&&loading.open) loading.close();
 }
 async function loadingWhile(run) {
@@ -157,8 +159,11 @@ function action(parent,text,fn) {
 }
 function field(parent,name,label,value,{type='text',choices,required=false,readOnly=false,hint,pattern,maxLength}={}) {
   const wrapper=make('label',null,parent);
-  make('span',label,wrapper).className='field-label';
+  const caption=make('span',label,wrapper);
+  caption.className='field-label';
+  caption.id='field-label-'+(++hintId);
   const input=make(choices?'select':type==='textarea'?'textarea':'input',null,wrapper);
+  input.setAttribute('aria-labelledby',caption.id);
   input.name=name;
   input.required=required;
   if(pattern) input.pattern=pattern;
@@ -190,6 +195,7 @@ function selectRecord(items, defaultId, parent=panel) {
     selected=select.value;
     await render();
   });
+  return selected;
 }
 function beginForm() {
   const form=make('form',null,panel);
@@ -272,7 +278,10 @@ function changesForTable() {
       const market=change.category==='offices'&&!change.value?.archived?newCountries.get(change.value?.market):null;
       const record=snapshot[change.category]?.[change.id];
       const described={...change,value:change.value||snapshot.published[change.category][change.id]};
-      const info={...summarize(described)};
+      const info=change.category==='lists'?{label:listItemLabel(described,record),kind:listNames[change.id.split('/')[0]],
+        action:described.value?.archived?'deleted':!record&&!snapshot.published.lists[change.id]?'added':'edited',...change.summary}:
+        change.category==='landing'?{label:'Default Landing Page',kind:change.value?'/'+change.value.locale+'/':'Landing Page',action:'edited'}:
+        {...summarize(described)};
       if(!change.summary) {
         if(change.category==='offices'&&record?.name&&!described.value?.name) info.label=record.name;
         if(change.value===null) info.action='reset';
@@ -376,6 +385,7 @@ function formBaseline(type,id,path) {
   if(type==='pages'&&category==='pages'&&id===selected&&path[0]===locale) return visiblePageFields[path.at(-1)]?.value;
   if(type==='media') return endpoint('/original-media/'+id);
   if(type==='offices'&&path[0]==='photo'&&state.offices[id]?.originalPhoto) return endpoint('/office-photo/'+id);
+  if(type==='lists'&&path[0]==='photo') return state.lists[id]?.originalPhoto?endpoint('/list-photo?'+new URLSearchParams({id})):undefined;
   return path.reduce((value,key)=>value?.[key],state[type==='contact'?'contacts':type]?.[id]);
 }
 
@@ -391,7 +401,8 @@ function recordDiff(type,id,before,after) {
     const fallback=formBaseline(type,id,path);
     const photo=type==='media'||path.at(-1)==='photo'||type==='pages'&&path.at(-1)?.startsWith('photo-');
     const before=left??fallback,after=right??fallback;
-    const title=type==='pages'&&id==='index.html'?'Home':readable(id.replace(/\.html$/,''));
+    const title=type==='landing'?'Default Landing Page':type==='lists'?listItemLabel({id,value:after||before},state.lists[id]):
+      type==='pages'&&id==='index.html'?'Home':readable(id.replace(/\.html$/,''));
     if(!equal(before,after)) rows.push({group:categories[type]+' · '+title,label:fieldLabel(type,path,id),before,after,photo});
   }
   walk(before,after,[]);
@@ -421,7 +432,7 @@ function diffView(rows,before='Before',after='After',revision) {
       if(row.photo&&typeof value==='string') {
         const image=make('img',null,column);
         image.alt=heading+' photo';
-        image.src=value.startsWith('/api/')?value:uploadUrl(value,side==='after'?revision:undefined);
+        image.src=value.startsWith('/')?value:uploadUrl(value,side==='after'?revision:undefined);
       } else {
         const text=Array.isArray(value)?value.join(', ')||'None':value===true?'Yes':value===false?'No':value??'Site default';
         make('p',String(text)||'Empty',column);
@@ -445,13 +456,13 @@ async function uploadPhoto(file) {
   if(file.size>maxPhotoBytes) throw Error('Choose a photo up to 8 MB.');
   return (await api(endpoint('/media'),{method:'POST',bytes:file})).key;
 }
-function photoPanel(parent,original,existing,afterUpload) {
+function photoPanel(parent,original,existing,afterUpload,label='Replacement photo') {
   const img=make('img',null,parent);
   img.alt=existing?'Draft photo':'Current photo';
   img.hidden=!existing&&!original;
   if(existing||original) img.src=existing?uploadUrl(existing):original;
   if(!editable) return img;
-  const input=field(parent,'upload','Replacement photo',null,{type:'file',
+  const input=field(parent,'upload',label,null,{type:'file',
     hint:'JPEG, PNG or WebP, up to 8 MB.'});
   input.accept=photoTypes.join(',');
   // Upload on choice: no separate button to miss.
@@ -472,7 +483,8 @@ function photoPanel(parent,original,existing,afterUpload) {
 }
 async function pages() {
   const controls=make('div',null,panel);controls.className='page-controls';
-  selectRecord(state.pages.map(id=>[id,selectionLabel('pages',id,id==='index.html'?'Home':readable(id.replace(/\.html$/,'').replaceAll('/',' · ')))]),'index.html',controls);
+  selectRecord(state.pages.filter(id=>! /^(?:blog|news)\//.test(id)).map(id=>
+    [id,selectionLabel('pages',id,id==='index.html'?'Home':readable(id.replace(/\.html$/,'').replaceAll('/',' · ')))]),'index.html',controls);
   const regionOf=code=>state.localeRegions?.[code]||code.split('-').at(-1);
   const countries=[...new Set(state.locales.map(regionOf))];
   const marketNames=effective('markets');
@@ -503,7 +515,7 @@ async function pages() {
   const missing=state.locales.filter(lang=>lang!==locale&&Object.keys(changes).some(key=>
     !Object.keys(locales[lang]||{}).some(existing=>binding(existing)===binding(key))));
   if(missing.length) make('p',missing.length+' other editions use site copy for these fields.',panel).className='note';
-  const fields=await api(endpoint('/fields')+'?'+new URLSearchParams({page:selected,locale}));
+  const fields=await api(endpoint('/fields')+'?'+new URLSearchParams({page:selected,locale,fixed:'1'}));
   visiblePageFields=fields;
   pageCatalogs.set([selectedBrand,selected,locale].join(':'),fields);
   const views=make('div',null,panel);views.className='actions';
@@ -511,7 +523,7 @@ async function pages() {
   const inspector=make('aside',null,visual);inspector.className='page-inspector';
   make('h3','Edit this page',inspector);
   const selection=make('div',null,inspector);
-  make('p',editable?'Select highlighted text to type on the page. Select a photo to replace it.':'Browse the current page and its settings.',selection);
+  make('p',editable?'Select text or a photo to edit.':'Browse the page and its settings.',selection);
   const frame=make('iframe',null,visual);frame.title='Edit website text';
   frame.setAttribute('sandbox','allow-same-origin allow-scripts');
   inspector.addEventListener('focusin',()=>frame.setAttribute('data-cms-editing',''));
@@ -568,7 +580,8 @@ async function pages() {
   const first=groups.get('Search settings')?.section||form.querySelector('details');
   if(first&&!withEdits.length) first.open=true;
   submit(form,()=>{
-    const patch=Object.fromEntries([...new FormData(form)].filter(([key,value])=>value!==fields[key].value));
+    const patch={...Object.fromEntries(Object.entries(changes).filter(([key])=>!Object.hasOwn(fields,key))),
+      ...Object.fromEntries([...new FormData(form)].filter(([key,value])=>value!==fields[key].value))};
     const next={...locales,[locale]:patch};
     if(!Object.keys(patch).length) delete next[locale];
     return edit('pages',selected,Object.keys(next).length?next:null);
@@ -665,10 +678,22 @@ async function offices() {
 }
 async function markets() {
   const all=effective('markets');
-  selectRecord([...Object.entries(all).map(([id,row])=>[id,selectionLabel('markets',id,row.name+(row.archived?' · Archived':''))]),
-    ...(editable?[['new','Add market']]:[])]);
+  if(operation==='add') selected='new';
+  else selectRecord(Object.entries(all).filter(([,row])=>operation!=='delete'||!row.archived)
+    .map(([id,row])=>[id,selectionLabel('markets',id,row.name+(row.archived?' · Archived':''))]));
   const current=all[selected]||{};
   const affected=Object.values(effective('offices')).filter(office=>office.market===selected&&!office.archived);
+  if(operation==='delete') {
+    if(!selected) make('p','There are no countries to remove.',panel);
+    else if(affected.length) make('p','Remove the buildings in '+current.name+' before removing the country.',panel);
+    else action(panel,'Stage Removal',async()=>{
+      if(!await ask({title:'Remove '+current.name+'?',accept:'Stage Removal'})) return;
+      const value=state.markets[selected]||state.published.markets[selected]?{...record('markets',selected),archived:true}:null;
+      queueChange(edit('markets',selected,value));
+      await staged('Removal staged.');
+    }).className='danger';
+    return;
+  }
   if(affected.length) {
     const listings=make('details',null,panel);
     make('summary',affected.length+' active '+(affected.length===1?'office':'offices'),listings);
@@ -681,8 +706,10 @@ async function markets() {
   const regions=catalog?Object.entries(catalog).filter(([code])=>!Object.hasOwn(all,code.toLowerCase()))
     .map(([code,row])=>[code.toLowerCase(),row.name]):[];
   const country=catalog?field(grid,'slug','Choose a Country','',{required:true,choices:[['','Select a Country'],...regions]}):null;
-  const countryActions=make('div',null,panel);countryActions.className='actions';
-  action(countryActions,'Country contact details',async()=>{if(!await mayDiscard())return;category='contact';await render();});
+  if(operation==='edit') {
+    const countryActions=make('div',null,panel);countryActions.className='actions';
+    action(countryActions,'Country Contact Details',async()=>{if(!await mayDiscard())return;await openAction('individual','contact');});
+  }
   field(grid,'name','Name shown on the website',current.name,{required:true});
   field(grid,'order','Display order',current.order??Object.keys(all).length,{type:'number',required:true});
   const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
@@ -699,8 +726,8 @@ async function markets() {
   let listed=[...(current.languages||['en'])];
   const defaultLanguage=field(grid,'defaultLanguage','Language visitors see first',current.defaultLanguage||'en',
     {required:true,choices:listed.map(code=>[code,displayLanguages.of(code)])});
-  field(grid,'archived','Archive this market',current.archived,{type:'checkbox'});
-  field(grid,'redirect','Redirect old market homepage',[current.redirect].filter(Boolean)[0]||'',{choices:[['','Show the site 404 page'],
+  field(grid,'archived','Hide This Country',current.archived,{type:'checkbox'});
+  field(grid,'redirect','Send Visitors To',[current.redirect].filter(Boolean)[0]||'',{choices:[['','No Redirect'],
     ...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])]});
   redirectWhenArchived(form);
   const languageChoices=make('fieldset',null,form);
@@ -868,7 +895,7 @@ async function versionScreen() {
   if(!rows.length&&!files.length) make('p','This commit did not change CMS content for this website.',panel).className='note';
   make('h3','Version Preview',panel);
   if(!entry.cms) make('p','The preview shows this version’s CMS content using the current website design.',panel).className='note';
-  await workspacePreview(panel,'history',{id:entry.id,...query});
+  await workspacePreview(panel,'history',{id:entry.id,...query},content);
   if(editable) {
     const buttons=make('div',null,panel);
     buttons.className='actions version-actions';
@@ -909,7 +936,68 @@ async function staged(message) {
   show(message);
 }
 
-function workspacePreview(parent,kind,historical) {
+function landingPage() {
+  const section=make('details',null,panel);
+  section.className='landing-settings';
+  const summary=make('summary','Default Landing Page',section);
+  make('span','/'+state.publishedLanding+'/',summary).className='landing-current';
+  const current=make('p','Current destination ',section);
+  const urlFor=locale=>(state.siteOrigin||'')+'/'+locale+'/';
+  function destination(parent,value) {
+    const node=make(state.siteOrigin?'a':'code',value,parent);
+    if(state.siteOrigin) {
+      node.href=value;node.target='_blank';node.rel='noopener noreferrer';
+    }
+    return node;
+  }
+  destination(current,urlFor(state.publishedLanding));
+  if(!editable) return;
+
+  const markets=Object.entries(effective('markets')).filter(([,market])=>!market.archived)
+    .sort((a,b)=>a[1].order-b[1].order||a[0].localeCompare(b[0]));
+  if(!markets.length) return;
+  const defaultMarket=markets.find(([code,market])=>market.languages.some(lang=>lang+'-'+code===state.defaultLocale));
+  const automatic=defaultMarket?state.defaultLocale:markets[0][1].defaultLanguage+'-'+markets[0][0];
+  const saved=record('landing','root')?.locale||automatic;
+  const active=markets.find(([code])=>saved.endsWith('-'+code));
+  const form=make('form',null,section);
+  const fields=make('div',null,form);fields.className='fields';
+  const country=field(fields,'landing-country','Landing Country',active?.[0]||markets[0][0],
+    {choices:markets.map(([code,market])=>[code,market.name])});
+  const language=field(fields,'landing-language','Landing Language','',{choices:[]});
+  const actions=make('div',null,form);actions.className='actions landing-actions';
+  const target=make('p','Destination ',actions);
+  const link=destination(target,'');
+  const stageButton=make('button','Stage Landing Page',actions);
+  stageButton.type='submit';
+  const languageName=new Intl.DisplayNames(['en'],{type:'language'});
+  function updateLink() {
+    const value=urlFor(language.value);
+    link.textContent=value;
+    if(state.siteOrigin) link.href=value;
+    target.hidden=language.value===state.publishedLanding;
+    stageButton.disabled=language.value===saved;
+  }
+  function setLanguages(preferred) {
+    const [code,market]=markets.find(([code])=>code===country.value);
+    const choices=market.languages.map(lang=>[lang+'-'+code,languageName.of(lang)]);
+    language.replaceChildren(...choices.map(choice=>option(...choice)));
+    language.value=choices.some(([id])=>id===preferred)?preferred:market.defaultLanguage+'-'+code;
+    updateLink();
+  }
+  country.onchange=()=>setLanguages();
+  language.onchange=updateLink;
+  setLanguages(saved);
+  form.onsubmit=task(async()=>{
+    if(language.value===saved) return;
+    queueChange(edit('landing','root',language.value===automatic?null:{locale:language.value}));
+    screen='changes';
+    await render();
+    show('Landing page change staged.');
+  });
+}
+
+function workspacePreview(parent,kind,historical,versionContent) {
   const stagedPreview=kind==='changes';
   const home=kind==='home';
   const box=make('section',null,parent);
@@ -922,7 +1010,13 @@ function workspacePreview(parent,kind,historical) {
     const pages=[...new Map([
       ...state.pages.map(id=>[id,id==='index.html'?'Home page':readable(id.replace(/\.html$/,''))]),
       ...(stagedPreview?[...queue().values()]:[]).filter(change=>change.category==='offices'&&!change.value?.archived)
-        .map(change=>[state.officeRoutes[change.id]||'location/'+change.id+'.html',summarize(change).label])
+        .map(change=>[state.officeRoutes[change.id]||'location/'+change.id+'.html',summarize(change).label]),
+      ...Object.entries(versionContent?.lists||effective('lists')).flatMap(([id,item])=>{
+        const kind=id.split('/')[0];
+        if(!['blog','news'].includes(kind)||item.archived||state.lists[id]) return [];
+        return [[listPreviewPage(selectedBrand,kind,id),item.title],
+          [listPreviewPage(selectedBrand,kind),listNames[kind]]];
+      })
     ])];
     page=field(tools,'preview-page','Page','index.html',{choices:pages});
     page.onchange=load;
@@ -1008,41 +1102,71 @@ function workspacePreview(parent,kind,historical) {
 
 async function actionScreen() {
   if(!operation) {
-    make('h2','Action',panel);
-    const grid=make('div',null,panel);
+    const listed=make('section',null,panel);
+    listed.className='action-section';
+    make('h2','Listed Components',listed);
+    const grid=make('div',null,listed);
     grid.className='lf-choices action-choices primary-actions';
-    const wise=selectedBrand==='workwise';
-    for(const [key,label,icon,description] of [
-      ['edit','Edit','✎','Update a building or website content.'],
-      ['add','Add','+',wise?'Add a building in Hong Kong.':'Add a building in a new or existing location.'],
-      ['delete','Delete','−',wise?'Remove an existing Hong Kong building.':'Remove a building from the website.']
+    for(const [key,label,icon] of [
+      ['edit','Edit','✎'],['add','Add','+'],['delete','Delete','−']
     ]) {
-      const button=action(grid,'',()=>key==='edit'?openAction(key):openAction(key,'offices'));
+      const button=action(grid,'',()=>openAction(key));
       button.className='lf-choice';
       const symbol=make('span',icon,button);
       symbol.className='action-symbol';
       symbol.setAttribute('aria-hidden','true');
       make('strong',label,button);
-      make('span',description,button);
       button.disabled=!editable&&key!=='edit';
     }
+    const fixed=make('section',null,panel);
+    fixed.className='action-section';
+    make('h2','Individual Components',fixed);
+    const editContent=action(fixed,'Edit Page Content',()=>openAction('individual','pages'));
+    editContent.className='lf-choice fixed-content-action';
     return;
   }
   if(!category) {
-    make('h2','Edit',panel);
-    action(panel,'All actions',()=>openAction()).className='quiet';
+    make('h2',{edit:'What Do You Want To Edit?',add:'What Do You Want To Add?',delete:'What Do You Want To Delete?'}[operation],panel);
+    action(panel,'All Actions',()=>openAction()).className='quiet';
     const grid=make('div',null,panel);
     grid.className='lf-choices action-choices';
-    for(const [key,name] of Object.entries(categories)) {
-      if(key==='markets'&&selectedBrand==='workwise') continue;
-      action(grid,name,()=>openAction('edit',key)).className='lf-choice';
+    const options={offices:categories.offices,...(selectedBrand==='ceosuite'?{markets:categories.markets}:{}),...listNames};
+    for(const [key,name] of Object.entries(options)) {
+      action(grid,name,()=>openAction(operation,key)).className='lf-choice';
     }
     return;
   }
   if(category==='offices') return offices();
-  action(panel,'Edit options',async()=>{if(await mayDiscard()) await openAction('edit');}).className='quiet back-to-actions';
-  make('h2',categories[category],panel);
-  await ({pages,markets,media,contact})[category]();
+  const fixed=['pages','media','contact'].includes(category);
+  action(panel,fixed?'All Actions':'Back to Lists',async()=>{if(await mayDiscard()) await openAction(fixed?'':operation);}).className='quiet back-to-actions';
+  if(fixed) {
+    const tabs=make('div',null,panel);tabs.className='actions fixed-content-tabs';
+    for(const key of ['pages','media','contact']) {
+      const button=action(tabs,categories[key],async()=>{if(await mayDiscard()) await openAction('individual',key);});
+      if(key===category) {button.disabled=true;button.setAttribute('aria-current','page');}
+    }
+  }
+  make('h2',categories[category]||listNames[category],panel);
+  if(fixed||category==='markets') return ({pages,markets,media,contact})[category]();
+  return showListed({kind:category,operation,state,brand:selectedBrand,panel,make,editable,field,selectRecord,effective,beginForm,
+    photoPanel,markDirty,action,ask,staged,queueChange,submit,fieldProblem,
+    originalPhoto:id=>endpoint('/list-photo?'+new URLSearchParams({id})),setSelected:id=>{selected=id;},
+    preview:async(page,change)=>{
+      const changes=new Map(queue());
+      changes.set('lists:'+change.id,change);
+      const result=await api(endpoint('/preview'),{method:'POST',json:{
+        review:true,workspace:'item',page,changes:[...changes.values()],version:queueVersions.get(selectedBrand)||state.draft.version,
+      }});
+      let frame=activeForm.querySelector('.listed-preview');
+      if(!frame) {
+        frame=make('iframe',null,activeForm);
+        frame.className='listed-preview';
+        frame.title='Preview Change';
+        frame.setAttribute('sandbox','allow-same-origin allow-scripts');
+      }
+      frame.src=result.url;
+      frame.scrollIntoView({block:'nearest'});
+    }});
 }
 
 async function changesScreen() {
@@ -1122,6 +1246,7 @@ async function render() {
     [{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],
     {duration:180,easing:'cubic-bezier(0.23, 1, 0.32, 1)'});
   if(screen==='home') {
+    if(selectedBrand==='ceosuite') landingPage();
     make('h2','Current website',panel);
     await workspacePreview(panel,'home');
   } else if(screen==='changes') await changesScreen();
@@ -1396,7 +1521,7 @@ function loginStep(password) {
   login.elements.password.disabled=!password;
   get('login-back').hidden=!password;
   get('login-submit').textContent=password?'Sign in':'Continue';
-  get('login-step').textContent=password?'Step 2 of 2 - Your Password':'Step 1 of 2 - Your Account';
+  get('login-step').textContent=password?'Step 2 of 2':'Step 1 of 2';
   get('login-account').textContent=password?login.elements.email.value:'';
   (password?login.elements.password:login.elements.email).focus();
 }
@@ -1522,7 +1647,7 @@ async function publishAll() {
   }
 }
 window.addEventListener('beforeunload',event=>{if(dirty||(screen==='action'&&category==='offices'&&hasListingForm(selectedBrand))||[...queues.values()].some(items=>items.size)) event.preventDefault();});
-signInView().catch(error=>show(error.message,true));
+openOnComputer(()=>{signInView().catch(error=>show(error.message,true));});
 
 const policies={
   privacy:{title:'Privacy Statement',paragraphs:[

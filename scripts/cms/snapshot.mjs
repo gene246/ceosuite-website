@@ -1,5 +1,6 @@
 export const brands = ['ceosuite', 'workwise'];
-export const categories = ['pages', 'offices', 'markets', 'media', 'contact'];
+const optionalCategories = ['lists', 'landing'];
+export const categories = ['pages', 'offices', 'markets', 'media', 'contact', ...optionalCategories];
 export const exteriorSlot = 'centennial-tower-exterior';
 export const maxImageBytes = 8 * 1024 * 1024;
 export const maxSnapshotBytes = 12 * 1024 * 1024;
@@ -9,6 +10,14 @@ export const revisionPattern = /^(?:0|[1-9][0-9]{0,19}|[a-f0-9]{64})$/;
 export const syntheticLanguages = {en:'English', zh:'中文', ja:'日本語', ko:'한국어', ms:'Bahasa Melayu', id:'Bahasa Indonesia', th:'ไทย', vi:'Tiếng Việt', fil:'Filipino'};
 export const languagePattern = /^[a-z]{2,3}(?:-ha(?:ns|nt))?$/;
 export const emptyBrand = () => Object.fromEntries(categories.map(category => [category, {}]));
+export function withOptionalCategories(content) {
+  const missing=optionalCategories.filter(category=>!Object.hasOwn(content,category));
+  return missing.length?{...content,...Object.fromEntries(missing.map(category=>[category,{}]))}:content;
+}
+export function stableContent(content) {
+  return Object.fromEntries(Object.entries(content).filter(([key,value])=>
+    !optionalCategories.includes(key)||!value||Array.isArray(value)||typeof value!=='object'||Object.keys(value).length));
+}
 export const emptySnapshot = () => ({schema:1, revision:'0', release:null, brands:Object.fromEntries(brands.map(brand => [brand, emptyBrand()]))});
 
 /**
@@ -25,7 +34,8 @@ export function keysOf(snapshot) {
     const slots=Object.entries(content.media).filter(([slot])=>slot!==exteriorSlot||!content.offices['centennial-tower']?.archived).map(([,key])=>key);
     const pagePhotos=Object.values(content.pages).flatMap(page=>Object.values(page).flatMap(fields=>
       Object.entries(fields).filter(([id])=>id.startsWith('photo-')).map(([,key])=>key)));
-    return [...slots, ...pagePhotos, ...Object.values(content.offices).filter(office => !office.archived)
+    const listPhotos=Object.values(content.lists||{}).filter(item=>!item.archived).map(item=>item.photo);
+    return [...slots, ...pagePhotos, ...listPhotos, ...Object.values(content.offices).filter(office => !office.archived)
       .flatMap(office => [office.photo, ...(office.exterior || []), ...(office.interior || [])])];
   }).filter(Boolean))];
 }

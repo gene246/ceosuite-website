@@ -123,3 +123,10 @@
     },
   };
 })();
+
+window.WW_HOME_SPACE_COPY = {
+  coworking: { title:'Your desk. Your kind of day.', copy:'A change of scene, a proper desk, and room to get into your flow. Drop in for an hour or make yourself a regular.', label:'For solo days & fresh starts', perks:['Business-grade Wi-Fi','Coffee included','Flexible booking'], image:'coworking.webp' },
+  'private-offices': { title:'Big ideas need a little room.', copy:'A furnished, lockable space for you and your team. Settle in, close the door, and make it your own.', label:'For teams finding their rhythm', perks:['Move-in ready','Your own space','24/7 access'], image:'private-office.webp' },
+  'meeting-room': { title:'Get everyone on the same page.', copy:'Pitch, plan, or put your heads together. A proper meeting room with the equipment and support to keep things moving.', label:'For your next great conversation', perks:['Book by the hour','Video conferencing','On-site support'], image:'meeting-room.webp' },
+  'virtual-office': { title:'Work anywhere. Be here.', copy:'A Hong Kong business address and a team to handle your mail. A professional presence without a full-time office.', label:'For business beyond four walls', perks:['Business address','Mail handling','Dedicated phone number'], image:'virtual-office.webp' }
+};

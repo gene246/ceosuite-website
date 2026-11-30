@@ -4,7 +4,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
-import {brands,emptySnapshot,keyPattern,keysOf,maxImageBytes,maxSnapshotBytes} from '../scripts/cms/snapshot.mjs';
+import {brands,emptySnapshot,keyPattern,keysOf,maxImageBytes,maxSnapshotBytes,withOptionalCategories} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor,photoType} from '../scripts/cms/content.mjs';
 import {ContentError,validateSnapshot} from '../scripts/cms/validate.mjs';
 import {applyRecords,historyPageSize,missingVersion} from './repository.mjs';
@@ -54,6 +54,7 @@ async function readSnapshot(file,{optional=false,draft=false}={}) {
     throw error;
   }
   validateSnapshot(value,{draft});
+  for(const brand of brands) value.brands[brand]=withOptionalCategories(value.brands[brand]);
   return value;
 }
 

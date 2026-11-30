@@ -345,7 +345,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   const server=createServer().listen(0,'127.0.0.1');
   await once(server,'listening');
   const origin='http://127.0.0.1:'+server.address().port;
-  const cmsEnv={CMS_ORIGIN:origin,CMS_SESSION_SECRET:randomBytes(32).toString('hex')};
+  const cmsEnv={CMS_ORIGIN:origin,SITE_URL:'https://workspace.test.invalid',CMS_SESSION_SECRET:randomBytes(32).toString('hex')};
   const app=createApp({accounts,github,env:cmsEnv,ratesFetch,
     mapFetch:async url=>{
       assert.equal(url.searchParams.get('countrycodes'),'sg');
@@ -590,13 +590,16 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
     pages[locale]={...pages[locale],[heading]:brand+' published together',[picture]:photo};
     const office=structuredClone(data.draft.content.offices[officeId]);
     office.photo=photo;
+    const news={title:brand+' listed update',date:'2026-12-01',summary:'News fixture',body:'Listed news body.',photo};
     const batch={version:data.draft.version,changes:[
       {category:'pages',id:'index.html',value:pages},{category:'offices',id:officeId,value:office},
+      {category:'lists',id:'news/listed-update',value:news},
+      ...(brand==='ceosuite'?[{category:'landing',id:'root',value:{locale:'zh-hk'}}]:[]),
       ...(brand==='workwise'?[{category:'offices',id:'nan-fung-tower',value:{photo}}]:[])]};
     const result=await user.expect(route+'/prepare-publish',200,{method:'POST',body:batch});
     assert.equal(result.draft.changed,true);
     preparedVersions[brand]=result.draft.version;
-    expected[brand]={pages,officeId,office,photo};
+    expected[brand]={pages,officeId,office,photo,news};
     contentPhotos.push(photo);
   }
   await staff.expect('/api/publish',403,{method:'POST',body:{versions:preparedVersions}});
@@ -617,10 +620,21 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   }});
   assert.match((await dual.expect(historyPreview.url)).toString(),/ceosuite published together/);
   await viewer.expect(historyPreview.url,404);
-  for(const [brand,{pages,officeId,office,photo}] of Object.entries(expected)) {
+  const publicLanding=await dual.expect(ceo+'/editor');
+  assert.equal(publicLanding.publishedLanding,'zh-hk');
+  const rootPath=historyPreview.url.split('/').slice(0,3).join('/')+'/';
+  const response=await fetch(origin+rootPath+'?source=example',{headers:{cookie:dual.getCookie()},redirect:'manual'});
+  assert.equal(response.status,302);
+  assert.equal(response.headers.get('location'),rootPath+'zh-hk/?source=example');
+  assert.deepEqual(JSON.parse(git.read('content/ceosuite.json')).landing.root,{locale:'zh-hk'});
+  await workwise.expect(wise+'/draft',422,{method:'PUT',body:{
+    version:(await workwise.expect(wise+'/editor')).draft.version,category:'landing',id:'root',value:{locale:'en-hk'},
+  }});
+  for(const [brand,{pages,officeId,office,photo,news}] of Object.entries(expected)) {
     const live=JSON.parse(git.read('content/'+brand+'.json'));
     assert.deepEqual(live.pages['index.html'],pages);
     assert.deepEqual(live.offices[officeId],office);
+    assert.deepEqual(live.lists['news/listed-update'],news);
     assert(git.read(photoFile(photo)));
   }
   const checkout=path.join(working,'checkout');
@@ -653,9 +667,18 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
       assert.deepEqual(await fs.readFile(path.join(exported,'shared/cms-media',photo)),git.read(photoFile(photo)));
     }
     const homepage=await fs.readFile(path.join(exported,'zh-sg/index.html'),'utf8');
+    const entrance=await fs.readFile(path.join(exported,'index.html'),'utf8');
+    assert.match(entrance,/data-site-entry href="zh-hk\/"/);
+    assert.match(entrance,/http-equiv="refresh" content="0;url=zh-hk\/"/);
     assert.match(homepage,/测试办公室标题/);
     assert.match(await fs.readFile(path.join(exported,'en-nz/location/fixture-office/index.html'),'utf8'),/Auckland workspace/);
     assert.match(await fs.readFile(path.join(exported,'workwise/zh-hk/location/only-hong-kong/index.html'),'utf8'),/香港測試辦公室/);
+    for(const [brand,home] of [['ceosuite','en-sg'],['workwise','workwise/en-hk']]) {
+      assert.match(await fs.readFile(path.join(exported,home,'news','index.html'),'utf8'),/listed update/);
+      const article=await fs.readFile(path.join(exported,home,'news','listed-update','index.html'),'utf8');
+      assert.match(article,/Listed news body\./);
+      assert(article.includes('/shared/cms-media/'+expected[brand].photo));
+    }
     assert.equal(JSON.parse(await fs.readFile(path.join(exported,'cms-revision.json'),'utf8')).revision,snapshot.revision);
     const publicEntries=await fs.readdir(exported);
     assert(!publicEntries.includes('admin')&&!publicEntries.includes('content'));

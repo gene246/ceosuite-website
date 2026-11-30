@@ -66,6 +66,7 @@ export const voidElements = new Set('area base br col embed hr img input link me
 const textTags = new Set('title h1 h2 h3 h4 h5 h6 p a button li label span strong em small dt dd figcaption td th blockquote div'.split(' '));
 const excluded = new Set(['nav','footer','header','svg','noscript','script','style','template','textarea','select']);
 const entities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',ndash:'–',mdash:'—',hellip:'…',copy:'©',reg:'®'};
+const fixedSections = {'ceo-premium-workspace':'Premium Workspace', 'ceo-client':'Our Clients and Testimonials', 'find-your-space':'Workspaces and Prices'};
 const fingerprint=value=>createHash('sha256').update(value.replace(/\s+/g,' ')).digest('hex').slice(0,12);
 const attribute=(tag,name)=>tag.match(new RegExp('\\s'+name+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i'))?.slice(1).find(value=>value!==undefined);
 const stripAttributes=(tag,names)=>tag.replace(new RegExp('\\s(?:'+names+')\\s*=\\s*(?:"[^"]*"|\'[^\']*\'|[^\\s>]+)','gi'),'');
@@ -92,7 +93,7 @@ export function pageList(brand) {
   return Object.entries(routeCatalog[brand]).filter(([,row]) => !row.contentAlias && !row.query).map(([file]) => file);
 }
 
-export function fieldsIn(html, changes, annotate=false, base) {
+export function fieldsIn(html, changes, annotate=false, base, fixed=false) {
   const stack = [];
   const fields = {};
   const tokens = html.match(htmlTokens) || [];
@@ -106,6 +107,7 @@ export function fieldsIn(html, changes, annotate=false, base) {
       if (!match) continue;
       const [,close,rawTag] = match;
       const tag = rawTag.toLowerCase();
+      const listed=stack.some(entry=>entry.listed);
       if(close&&tag==='head') headEnd=index;
       if(!close&&tag==='meta'&&attribute(token,'name')?.toLowerCase()==='description') {
         description=true;
@@ -120,9 +122,11 @@ export function fieldsIn(html, changes, annotate=false, base) {
           const id='photo-'+index+'-'+fingerprint(normalizedSource(src,base));
           const altId=id.replace(/^photo-/,'alt-');
           const alt=decode(attribute(token,'alt')||'');
-          fields[id]={section,label:alt||'Page photo',value:'',kind:'photo',altId};
-          fields[altId]={section,label:'Photo alternative text',value:alt,kind:'alt'};
-          if(!annotate&&Object.hasOwn(changes||{},id)) {
+          if(!listed) {
+            fields[id]={section,label:alt||'Page photo',value:'',kind:'photo',altId};
+            fields[altId]={section,label:'Photo alternative text',value:alt,kind:'alt'};
+          }
+          if((!annotate||listed)&&Object.hasOwn(changes||{},id)) {
             const picture=stack.findLast(entry=>entry.tag==='picture');
             if(picture) for(let i=picture.index+1;i<index;i++) {
               if(/^<source\b/i.test(tokens[i])) tokens[i]=stripAttributes(tokens[i],'srcset|data-srcset');
@@ -132,14 +136,25 @@ export function fieldsIn(html, changes, annotate=false, base) {
           }
           if(Object.hasOwn(changes||{},altId))
             tokens[index]=appendAttributes(stripAttributes(tokens[index],'alt'),'alt="'+escapeHtml(changes[altId])+'"');
-          if(annotate) tokens[index]=appendAttributes(tokens[index],'data-cms-photo="'+id+'"');
+          if(annotate&&!listed) tokens[index]=appendAttributes(tokens[index],'data-cms-photo="'+id+'"');
         }
       }
       if (close) {
         const found = stack.findLastIndex(entry => entry.tag === tag);
         if (found >= 0) stack.length = found;
       } else if (!voidElements.has(tag) && !['script','style'].includes(tag) && !token.endsWith('/>')) {
-        stack.push({tag,index, excluded:excluded.has(tag) || /\b(?:id|class)=["'][^"']*(?:site-header|site-footer|header-root|footer-root|elementor-location-header|elementor-location-footer|mobile-menu)/i.test(token)});
+        const classes=fixed?(attribute(token,'class')||'').split(/\s+/):[];
+        const home=base?.endsWith('/index.html');
+        const archive=/\/(?:blogs?|news)\.html$/.test(base||'');
+        const listed=classes.includes('faq-tab-content')||base?.endsWith('/ceosuite/about-us.html')&&classes.includes('stagger-track')||
+          home&&classes.some(name=>
+          ['workspace-gallery','ww-hero-visual','stagger-track','ww-faqs'].includes(name)||
+          name==='swiper-wrapper'&&stack.some(entry=>entry.clientSection))||
+          archive&&tag==='a'&&classes.includes('group')&&stack.some(entry=>entry.tag==='main');
+        const fixedSection=fixed&&fixedSections[attribute(token,'block-name')||attribute(token,'id')];
+        const price=fixed&&(classes.includes('workspace-price')||/\sdata-space-price(?:\s|=|>)/.test(token));
+        stack.push({tag,index,listed,price,fixedSection,clientSection:classes.includes('ceo-client'),
+          excluded:excluded.has(tag) || /\b(?:id|class)=["'][^"']*(?:site-header|site-footer|header-root|footer-root|elementor-location-header|elementor-location-footer|mobile-menu)/i.test(token)});
       }
       position++;
       continue;
@@ -150,16 +165,18 @@ export function fieldsIn(html, changes, annotate=false, base) {
         !stack.some(entry => ['main','body','title'].includes(entry.tag)) || !/[\p{L}\p{N}]/u.test(value)) continue;
     const binding='text-'+position+'-'+index;
     const id = binding+'-'+fingerprint(value);
-    if (/^h[1-3]$/.test(parent.tag)) section = value.slice(0,100);
-    fields[id] = {section,binding,label:parent.tag === 'title' ? 'Browser title' :
+    const listed=stack.some(entry=>entry.listed);
+    if (!listed&&/^h[1-3]$/.test(parent.tag)) section = value.slice(0,100);
+    const fixedSection=stack.findLast(entry=>entry.fixedSection)?.fixedSection;
+    if(!listed) fields[id] = {section:fixedSection||section,binding,label:parent.price?'Price':parent.tag === 'title' ? 'Browser title' :
       /^h[1-6]$/.test(parent.tag) ? 'Heading' : parent.tag==='a' ? 'Link label' : 'Text',value};
-    if(annotate && parent.tag!=='title') {
+    if(annotate && !listed && parent.tag!=='title') {
       const copy=changes?.[id]??value;
       if(!tokens[parent.index].includes('data-cms-copy')) tokens[parent.index]=tokens[parent.index].replace(/>$/,' data-cms-copy="">');
       tokens[index]=token.match(/^\s*/)[0]+'<span data-cms-field="'+id+'">'+escapeHtml(copy)+'</span>'+token.match(/\s*$/)[0];
     }
     if (changes && Object.hasOwn(changes,id)) {
-      if(!annotate || parent.tag==='title') tokens[index] = token.match(/^\s*/)[0]+escapeHtml(changes[id])+token.match(/\s*$/)[0];
+      if(!annotate || listed || parent.tag==='title') tokens[index] = token.match(/^\s*/)[0]+escapeHtml(changes[id])+token.match(/\s*$/)[0];
       if (!tokens[parent.index].includes('data-cms-copy')) {
         tokens[parent.index] = tokens[parent.index].replace(/>$/,' data-cms-copy="">');
       }
@@ -179,17 +196,37 @@ const runtimeTargets = {
   '.office-atlas h2':'Office globe heading',
   '.office-carousel h2':'Office carousel heading',
 };
+let workwiseHomeFields;
+function wiseWorkspaceFields() {
+  if(workwiseHomeFields) return workwiseHomeFields;
+  const window={};
+  runInNewContext(fs.readFileSync(path.join(ROOT,'workwise/data/spaces.js'),'utf8'),{window},
+    {timeout:1000,contextCodeGeneration:{strings:false,wasm:false}});
+  workwiseHomeFields={};
+  for(const [space,card] of Object.entries(window.WW_HOME_SPACE_COPY)) {
+    if(space==='coworking') continue;
+    const product=window.WW_SPACES[space];
+    for(const [slot,label,value] of [
+      ['title','Heading',card.title],['copy','Description',card.copy],['label','Photo Caption',card.label],['price','Price',product.prices[0].value],
+    ]) {
+      const binding='interactive-'+fingerprint(space+'-'+slot);
+      workwiseHomeFields[binding+'-'+fingerprint(value)]={binding,section:'Home · '+product.title,label,value,space,slot};
+    }
+  }
+  return workwiseHomeFields;
+}
 
 export function runtimeFields(brand,file,locale) {
   const variant=selectOfficialVariant(officialContent(brand,file),regionalSettings[brand].locales[locale]?.contentLocale||locale);
-  return Object.fromEntries((variant?.rules||[]).filter(rule=>Object.hasOwn(runtimeTargets,rule.target)).map(rule=>{
+  const fields=Object.fromEntries((variant?.rules||[]).filter(rule=>Object.hasOwn(runtimeTargets,rule.target)).map(rule=>{
     const binding='interactive-'+fingerprint(rule.target+(rule.when||''));
     return [binding+'-'+fingerprint(rule.text),{binding,section:'Interactive sections',label:runtimeTargets[rule.target],
       value:rule.text,target:rule.target,when:rule.when}];
   }));
+  return brand==='workwise'&&file==='index.html'?{...fields,...wiseWorkspaceFields()}:fields;
 }
 
-export function pageFields(brand,file,locale) {
-  return {...fieldsIn(pageSource(brand,file,locale),undefined,false,fieldBase(brand,file)),...runtimeFields(brand,file,locale)};
+export function pageFields(brand,file,locale,fixed=false) {
+  return {...fieldsIn(pageSource(brand,file,locale),undefined,false,fieldBase(brand,file),fixed),...runtimeFields(brand,file,locale)};
 }
 export const fieldBase=(brand,file)=>'https://content.invalid/'+brand+'/'+file;

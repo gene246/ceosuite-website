@@ -2,6 +2,7 @@ import {brands,categories,exteriorSlot,keyPattern,languagePattern,maxSnapshotByt
 import {officeFile,pageFields,pageList,regionBaseline,repoOffices} from './baseline.mjs';
 import {regionalSettings,routeCatalog,routeSlug} from '../locale-routes.mjs';
 import {priceModes} from './pricing.mjs';
+import {validateLists} from './listed.mjs';
 
 export class ContentError extends Error {
   status = 422;
@@ -42,6 +43,22 @@ export function effectiveMarkets(data) {
   return catalog;
 }
 
+function availableLandingLocale(locale,markets) {
+  if(typeof locale!=='string') return false;
+  const code=locale.split('-').at(-1);
+  if(!own(markets,code)||markets[code].archived) return false;
+  return markets[code].languages.includes(locale.slice(0,-code.length-1));
+}
+
+export function landingLocale(data) {
+  const markets=effectiveMarkets(data.markets);
+  const preferred=data.landing?.root?.locale||regionalSettings.ceosuite.defaultLocale;
+  if(availableLandingLocale(preferred,markets)) return preferred;
+  const [code,market]=Object.entries(markets).filter(([,row])=>!row.archived)
+    .sort((a,b)=>a[1].order-b[1].order||a[0].localeCompare(b[0]))[0];
+  return market.defaultLanguage+'-'+code;
+}
+
 export function validateSnapshot(snapshot,{draft=false}={}) {
   requireThat(object(snapshot) && snapshot.schema===1 && typeof snapshot.revision==='string' && revisionPattern.test(snapshot.revision),'Unsupported CMS snapshot.');
   plain(snapshot.brands,brands);
@@ -53,7 +70,11 @@ export function validateSnapshot(snapshot,{draft=false}={}) {
 export function validateBrand(brand,data,{draft=false}={}) {
   requireThat(brands.includes(brand),'Unknown brand.');
   plain(data,categories);
-  for (const category of categories) requireThat(object(data[category]), 'Missing '+category+' records.');
+  for (const category of categories) {
+    if((category==='lists'||category==='landing')&&!own(data,category)) continue;
+    requireThat(object(data[category]), 'Missing '+category+' records.');
+  }
+  validateLists(brand,data,requireThat);
   const markets = effectiveMarkets(data.markets);
   function validLocale(locale) {
     const market=markets[locale.split('-').at(-1)];
@@ -78,6 +99,13 @@ export function validateBrand(brand,data,{draft=false}={}) {
     if (row.redirect) at(row.archived && row.redirect!==id && own(markets,row.redirect) && !markets[row.redirect].archived,'redirect','Choose an active redirect market.');
   }
   requireThat(Object.values(markets).some(market=>!market.archived),'Keep at least one active CEO SUITE market.');
+  const landing=data.landing||{};
+  plain(landing,['root']);
+  if(own(landing,'root')) {
+    requireThat(brand==='ceosuite','The landing page setting is for CEO SUITE.');
+    plain(landing.root,['locale']);
+    requireThat(availableLandingLocale(landing.root.locale,markets),'Choose an active country and language for the landing page on Home.');
+  }
   const activeNames=Object.values(markets).filter(market=>!market.archived).map(market=>market.name.toLowerCase());
   requireThat(new Set(activeNames).size===activeNames.length,'Market names must be unique.');
   const officeLocales=brand==='workwise'?regionalSettings.workwise.regions[0].locales:

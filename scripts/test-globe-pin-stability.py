@@ -11,12 +11,14 @@ with sync_playwright() as p:
       const {cities} = await import('/shared/js/office-globe-data.js');
       const map = document.querySelector('.atlas-map');
       const rad = Math.PI / 180;
-      let samples = 0, previews = new Set(), maxError = 0;
+      let samples = 0, previews = new Set(), maxError = 0, minVisible = Infinity;
       const started = performance.now();
       while (performance.now() - started < 9000) {
         await new Promise(requestAnimationFrame);
         const yaw = Number(map.dataset.yaw), pitch = Number(map.dataset.pitch);
-        for (const pin of map.querySelectorAll('.atlas-pin:not([hidden])')) {
+        const pins = map.querySelectorAll('.atlas-pin:not([hidden])');
+        minVisible = Math.min(minVisible,pins.length);
+        for (const pin of pins) {
           const city = cities.find(c => pin.getAttribute('aria-label') === c.name + ' Offices');
           if (!city) continue;
           const cl = Math.cos(city.lat * rad), x = cl * Math.cos(city.lon * rad);
@@ -29,10 +31,10 @@ with sync_playwright() as p:
           samples++;
         }
       }
-      return {samples, previews: previews.size, maxError};
+      return {samples, previews: previews.size, maxError, minVisible};
     }''')
     assert result['samples'] > 100 and result['previews'] >= 2, result
-    assert result['maxError'] < .1, result
+    assert result['maxError'] < .1 and result['minVisible'] > 0, result
     page.emulate_media(reduced_motion='reduce')
     result = page.evaluate('''async () => {
       const {directory} = await import('/shared/js/location-directory.js');

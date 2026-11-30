@@ -27,9 +27,9 @@ async function readRegionalContext(){
   const current=config.locales[locale];
   const selectedLanguage=current.language||(locale==='zh-hk'?'zh-Hant':locale.startsWith('zh-')?'zh-Hans':'en');
   const regionNames=new Intl.DisplayNames([selectedLanguage],{type:'region'});
-  const countryName=r=>r.code==='hk'&&selectedLanguage.startsWith('zh')
-    ?(selectedLanguage==='zh-Hant'?'中國 · 香港':'中国 · 香港')
-    :r.customName||regionNames.of(r.code.toUpperCase());
+  const countryName=r=>r.customName||(r.code==='hk'&&selectedLanguage.startsWith('zh')
+    ?(current.region==='cn'?(selectedLanguage==='zh-Hant'?'中國 · 香港':'中国 · 香港'):'香港')
+    :regionNames.of(r.code.toUpperCase()));
   return {settings,config,locale,current,selectedLanguage,countryName};
 }
 
@@ -276,19 +276,24 @@ async function start(){
   // retain the shell and dispatch brand:visit after replacing the main content.
   // Rewrite only page links, leaving assets, external services and enquiry actions intact.
   rewriteLinks(document);
-  const footerLocations=[...document.querySelectorAll('footer a[href*="ceo_loc="]')];
-  const slots=footerLocations.map(a=>a.parentElement);
-  const sorted=[...footerLocations].sort((a,b)=>a.textContent.trim().localeCompare(b.textContent.trim(),'en'));
-  slots.forEach((slot,i)=>slot.replaceChildren(sorted[i]));
+  const collator=new Intl.Collator(selectedLanguage,{sensitivity:'base',numeric:true});
+  function sortFooterLocations(){
+    for(const list of document.querySelectorAll('footer .footer-our-locations-menu > ul, footer .footer__cities')){
+      const rows=[...list.querySelectorAll(':scope > li')];
+      const sorted=[...rows].sort((a,b)=>collator.compare(a.textContent.trim(),b.textContent.trim()));
+      if(sorted.some((row,index)=>row!==rows[index]))list.append(...sorted);
+    }
+  }
   new MutationObserver(changes=>{for(const change of changes){if(change.type==='attributes')localizeLink(change.target);else change.addedNodes.forEach(n=>{if(n.nodeType===1)rewriteLinks(n);});}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
 
   const {mountOfficialContent}=await import('./official-content.js');
   window.addEventListener('brand:visit',()=>{
     delete root.dataset.localeReady;
     mountOfficialContent({brand,page:internal(),locale:current.contentLocale||locale})
-      .then(()=>{root.dataset.localeReady='true';}).catch(console.error);
+      .then(()=>{sortFooterLocations();root.dataset.localeReady='true';}).catch(console.error);
   });
   const official=await mountOfficialContent({brand,page:internal(),locale:current.contentLocale||locale});
+  sortFooterLocations();
   root.dataset.localeReady='true';
   const formatPrices=scope=>{
     const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);

@@ -34,6 +34,8 @@ services:
         value: "1"
       - key: CMS_ORIGIN
         sync: false
+      - key: SITE_URL
+        sync: false
       - key: CMS_SESSION_SECRET
         generateValue: true
       - key: CMS_STAFF_FILE
