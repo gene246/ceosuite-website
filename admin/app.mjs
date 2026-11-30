@@ -176,6 +176,9 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(result.length!==texts.length||result.some(t=>typeof t!=='string'||!t.trim())) throw clientError(502,'Translation was incomplete. Try again.');
     res.json({texts:result});
   });
+  const mapEndpoint=new URL(env.CMS_GEOCODER_URL||'https://nominatim.openstreetmap.org/search');
+  if(mapEndpoint.protocol!=='https:'||mapEndpoint.username||mapEndpoint.password)
+    throw Error('CMS_GEOCODER_URL must be an HTTPS search endpoint.');
   const mapCache=new Map();
   let nextMapLookup=0;
   editor.post('/map-matches',writeAccess,rateLimit({windowMs:60000,limit:15,keyGenerator:req=>req.staff.auditId,
@@ -187,7 +190,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(mapCache.has(key)) return res.json({matches:mapCache.get(key)});
     if(Date.now()<nextMapLookup) throw clientError(429,'Another address lookup is running. Try again in a moment.');
     nextMapLookup=Date.now()+1100;
-    const url=new URL('https://nominatim.openstreetmap.org/search');
+    const url=new URL(mapEndpoint);
     url.search=new URLSearchParams({q:address.trim(),limit:'6',format:'jsonv2',countrycodes:market});
     if(market==='hk') {
       // OpenStreetMap classifies Hong Kong as CN-HK within China.
@@ -197,10 +200,10 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       const response=await mapFetch(url,{headers:{'User-Agent':'CEO-SUITE-Staff-Office-Editor/1.0'},signal:AbortSignal.timeout(10000),redirect:'error'});
       if(!response.ok) throw Error();
       const rows=await response.json();
-      const matches=rows.filter(row=>market!=='hk'||row.address?.country_code==='hk'||Object.values(row.address||{}).includes('CN-HK')).map(row=>({label:row.display_name,lat:Number(row.lat),lon:Number(row.lon)}))
+      const matches=rows.filter(row=>row&&typeof row.lat==='string'&&row.lat.trim()&&typeof row.lon==='string'&&row.lon.trim()).filter(row=>market!=='hk'||row.address?.country_code==='hk'||Object.values(row.address||{}).includes('CN-HK')).map(row=>({label:row.display_name,lat:Number(row.lat),lon:Number(row.lon)}))
         .filter(place=>place.label&&Number.isFinite(place.lat)&&Number.isFinite(place.lon)&&Math.abs(place.lat)<=90&&Math.abs(place.lon)<=180);
       if(mapCache.size>=300) mapCache.delete(mapCache.keys().next().value);
-      mapCache.set(key,matches);
+      if(matches.length) mapCache.set(key,matches);
       res.json({matches});
     } catch {throw clientError(503,'Map search is unavailable. Try again or enter coordinates manually.');}
   });
@@ -228,18 +231,35 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       return body.rates;
     } catch {return null;}
   }
-  editor.post('/apply',writeAccess,async(req,res)=>{
-    const {brand}=req.params;
-    const {version,records}=draftBatch(brand,req.body);
+  async function savePublishDraft(brand,input,auditId) {
+    const {version,records}=draftBatch(brand,input);
     const rates=await exchangeRates();
     const prepare=content=>{
       const markets=effectiveMarkets(content.markets||{});
       const currencyOf=locale=>brand==='workwise'?'HKD':markets[locale.split('-').at(-1)]?.currency;
       return convertOfficePrices(content,currencyOf,rates);
     };
-    const draft=await repository.saveBatch(brand,version,records,req.staff.auditId,{publish:true,prepare});
-    if(!draft.changed) return res.json({draft});
+    const draft=await repository.saveBatch(brand,version,records,auditId,{publish:true,prepare});
     const priceNote=rates?undefined:'Exchange rates were unavailable, so converted prices keep their previous values.';
+    return {draft,priceNote};
+  }
+  editor.post('/prepare-publish',writeAccess,async(req,res)=>{
+    res.json(await savePublishDraft(req.params.brand,req.body,req.staff.auditId));
+  });
+  app.post('/api/publish',actor,origins,writeAccess,async(req,res)=>{
+    const versions=req.body?.versions;
+    if(!versions||typeof versions!=='object'||Array.isArray(versions)||!Object.keys(versions).length||
+       Object.entries(versions).some(([brand,version])=>!brands.includes(brand)||typeof version!=='string'||!versionPattern.test(version)))
+      throw clientError(422,'Choose the saved changes to publish.');
+    if(Object.keys(versions).some(brand=>!req.staff.brands.includes(brand))) throw clientError(403,'You do not have access to this brand.');
+    if(disk) return res.status(202).json({publication:await disk.publishMany(versions)});
+    const {checksUrl,drafts}=await repository.publishMany(versions,req.staff.auditId);
+    res.json({checksUrl,drafts,liveRevisions:Object.fromEntries(Object.entries(drafts).map(([brand,draft])=>[brand,draftIdentity(draft.content)]))});
+  });
+  editor.post('/apply',writeAccess,async(req,res)=>{
+    const {brand}=req.params;
+    const {draft,priceNote}=await savePublishDraft(brand,req.body,req.staff.auditId);
+    if(!draft.changed) return res.json({draft});
     try {
       if(disk) return res.status(202).json({draft,priceNote,publication:await disk.publish(brand,draft.version)});
       const published=await repository.publish(brand,draft.version,req.staff.auditId);
@@ -260,7 +280,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     });
     editor.get('/publication',(req,res)=>{
       const result=disk.publication();
-      res.json(result?.brand===req.params.brand?result:null);
+      res.json(result?.brand===req.params.brand||result?.brands?.includes(req.params.brand)?result:null);
     });
   } else {
     editor.post('/review',writeAccess,async(req,res)=>{
@@ -335,19 +355,24 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const change=batch?draftBatch(brand,req.body):unsaved?{version:unsaved.version,records:[draftRecord(brand,unsaved)]}:null;
     const sessionId=req.sessionID;
     const review=req.body?.review===true;
-    const id=review?randomBytes(16).toString('hex'):sessionId;
+    const workspace=review&&['home','changes'].includes(req.body?.workspace)?req.body.workspace:null;
+    if(workspace==='home'&&(change||req.body?.visual)) throw clientError(422,'The current website preview uses published content.');
+    const slot=workspace&&[...previews].find(([,preview])=>preview.sessionId===sessionId&&preview.workspace===workspace)?.[0];
+    const id=review?(slot||randomBytes(16).toString('hex')):sessionId;
     const base=review?'/cms-preview/'+id:previewBase;
     if(previewing.has(sessionId)||previewing.size>=2) throw clientError(409,'A preview is being generated. Try again shortly.');
     // Keep the existing editor slots available even when review tabs fill their quota.
-    const active=[...previews.values()].filter(preview=>preview.review===review&&preview.expires>Date.now()).length;
+    const active=[...previews.values()].filter(preview=>preview.review===review&&Boolean(preview.workspace)===Boolean(workspace)&&preview.expires>Date.now()).length;
     const pending=[...previewing].filter(([session,buildingReview])=>buildingReview===review&&(review||!previews.has(session))).length;
-    if(active+pending>=(review?8:4)&&!previews.has(id)) throw clientError(503,'Preview capacity is busy. Try again in ten minutes.');
+    if(active+pending>=(workspace?24:review?8:4)&&!previews.has(id)) throw clientError(503,'Preview capacity is busy. Try again in ten minutes.');
     previewing.set(sessionId,review);
     let dir;
     try {
       const state=await repository.readState(brand);
       if(change&&change.version!==state.version) throw clientError(409,'The draft changed. Reload the editor and review the latest values.');
-      const snapshot=snapshotFor({...state.published,[brand]:change?applyRecords(state.draft,change.records):state.draft});
+      const published=workspace==='home';
+      const snapshot=snapshotFor(published?state.published:
+        {...state.published,[brand]:change?applyRecords(state.draft,change.records):state.draft});
       const visual=req.body?.visual===true;
       const context=prepareSnapshot(snapshot);
       const locales=(context.settings||regionalSettings)[brand];
@@ -367,10 +392,10 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       await writeManaged(dir,snapshot,context,async key=>{
         const site=key.split('/')[0];
         const upload=change&&site===brand?photos.get(key):null;
-        return (upload||await repository.readDraftMedia(site,key,site===brand?state:{baseCommit:state.baseCommit})).bytes;
+        return (upload||await repository.readDraftMedia(site,key,site===brand&&!published?state:{baseCommit:state.baseCommit})).bytes;
       },{onDemand:true,previewBase:base});
       await removePreview(id);
-      previews.set(id,{dir,identity,context,sessionId,review,expires:Date.now()+10*60000});
+      previews.set(id,{dir,identity,context,sessionId,review,workspace,expires:Date.now()+10*60000});
       dir=null;
       res.json({url:destination});
     } finally {

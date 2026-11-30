@@ -1,0 +1,4963 @@
+CMS country and state reference
+Unicode CLDR 49.0.0 (Unicode License v3, https://www.unicode.org/license.txt)
+Hong Kong districts: https://www.had.gov.hk/en/18_districts/my_map.htm
+Philippine regions and provinces: https://psa.gov.ph/classification/psgc
+Vietnam province-level units: https://vanban.chinhphu.vn/?docid=214409&pageid=27160
+Includes CLDR countries and territories and their main subdivisions. Country names also appear where the CMS uses a whole-territory listing.
+
+Afghanistan (AF)
+  Badakhshan
+  Badghis
+  Baghlan
+  Balkh
+  Bamyan
+  Daykundi
+  Farah
+  Faryab
+  Ghazni
+  Ghōr
+  Helmand
+  Herat
+  Jowzjan
+  Kabul
+  Kandahar
+  Kapisa
+  Khost
+  Kunar
+  Kunduz
+  Laghman
+  Logar
+  Maidan Wardak
+  Nangarhar
+  Nimruz
+  Nuristan
+  Paktia
+  Paktika
+  Panjshir
+  Parwan
+  Samangan
+  Sar-e Pol
+  Takhar
+  Urozgan
+  Zabul
+
+Åland Islands (AX)
+  Åland Islands
+
+Albania (AL)
+  Berat County
+  Dibër County
+  Durrës County
+  Elbasan County
+  Fier County
+  Gjirokastër County
+  Korçë County
+  Kukës County
+  Lezhë County
+  Shkodër County
+  Tirana County
+  Vlorë County
+
+Algeria (DZ)
+  Adrar
+  Aïn Defla
+  Aïn Témouchent
+  Algiers
+  Annaba
+  Batna
+  Béchar
+  Béjaïa
+  Béni Abbès
+  Biskra
+  Blida
+  Bordj Badji Mokhtar
+  Bordj Bou Arréridj
+  Bouira
+  Boumerdès
+  Chlef
+  Constantine
+  Djanet
+  Djelfa
+  El Bayadh
+  El Meghaier
+  El Meniaa
+  El Oued
+  El Tarf
+  Ghardaïa
+  Guelma
+  Illizi
+  In Guezzam
+  In Salah
+  Jijel
+  Khenchela
+  Laghouat
+  M’Sila
+  Mascara
+  Médéa
+  Mila
+  Mostaganem
+  Naama
+  Oran
+  Ouargla
+  Ouled Djellal
+  Oum El Bouaghi
+  Relizane
+  Saïda
+  Sétif
+  Sidi Bel Abbès
+  Skikda
+  Souk Ahras
+  Tamanghasset
+  Tébessa
+  Tiaret
+  Timimoun
+  Tindouf
+  Tipasa
+  Tissemsilt
+  Tizi Ouzou
+  Tlemcen
+  Touggourt
+
+American Samoa (AS)
+  American Samoa
+
+Andorra (AD)
+  Andorra la Vella
+  Canillo
+  Encamp
+  Escaldes-Engordany
+  La Massana
+  Ordino
+  Sant Julià de Lòria
+
+Angola (AO)
+  Bengo
+  Benguela
+  Bié
+  Cabinda
+  Cuando Cubango
+  Cuanza Norte
+  Cuanza Sul
+  Cunene
+  Huambo
+  Huíla
+  Luanda
+  Lunda Norte
+  Lunda Sul
+  Malanje
+  Moxico
+  Namibe
+  Uíge
+  Zaire
+
+Anguilla (AI)
+  Anguilla
+
+Antarctica (AQ)
+  Antarctica
+
+Antigua & Barbuda (AG)
+  Barbuda
+  Redonda
+  Saint George
+  Saint John
+  Saint Mary
+  Saint Paul
+  Saint Peter
+  Saint Philip
+
+Argentina (AR)
+  Buenos Aires
+  Buenos Aires Province
+  Catamarca
+  Chaco
+  Chubut
+  Córdoba
+  Corrientes
+  Entre Ríos
+  Formosa
+  Jujuy
+  La Pampa
+  La Rioja
+  Mendoza
+  Misiones
+  Neuquén
+  Río Negro
+  Salta
+  San Juan
+  San Luis
+  Santa Cruz
+  Santa Fe
+  Santiago del Estero
+  Tierra del Fuego
+  Tucumán
+
+Armenia (AM)
+  Aragatsotn
+  Ararat
+  Armavir
+  Gegharkunik
+  Kotayk
+  Lori
+  Shirak
+  Syunik
+  Tavush
+  Vayots Dzor
+  Yerevan
+
+Aruba (AW)
+  Aruba
+
+Ascension Island (AC)
+  Ascension Island
+
+Australia (AU)
+  Australian Capital Territory
+  New South Wales
+  Northern Territory
+  Queensland
+  South Australia
+  Tasmania
+  Victoria
+  Western Australia
+
+Austria (AT)
+  Burgenland
+  Carinthia
+  Lower Austria
+  Salzburg
+  Styria
+  Tyrol
+  Upper Austria
+  Vienna
+  Vorarlberg
+
+Azerbaijan (AZ)
+  Absheron
+  Agdam
+  Agdash
+  Aghjabadi
+  Agstafa
+  Agsu
+  Astara
+  Baku
+  Balakan
+  Barda
+  Beylagan
+  Bilasuvar
+  Dashkasan
+  Fizuli
+  Gadabay
+  Ganja
+  Gobustan
+  Goranboy
+  Goychay
+  Goygol
+  Hajigabul
+  Imishli
+  Ismailli
+  Jabrayil
+  Jalilabad
+  Kalbajar
+  Khachmaz
+  Khizi
+  Khojali
+  Khojavend
+  Kurdamir
+  Lachin
+  Lankaran
+  Lankaran District
+  Lerik
+  Masally
+  Mingachevir
+  Naftalan
+  Nakhchivan AR
+  Neftchala
+  Oghuz
+  Qabala
+  Qakh
+  Qazakh
+  Quba
+  Qubadli
+  Qusar
+  Saatly
+  Sabirabad
+  Salyan
+  Samukh
+  Shabran
+  Shaki
+  Shaki District
+  Shamakhi
+  Shamkir
+  Shirvan
+  Shusha
+  Siazan
+  Stepanakert
+  Sumqayit
+  Tartar
+  Tovuz
+  Ujar
+  Yardymli
+  Yevlakh
+  Yevlakh District
+  Zangilan
+  Zaqatala
+  Zardab
+
+Bahamas (BS)
+  Acklins
+  Berry Islands
+  Bimini
+  Black Point
+  Cat Island
+  Central Abaco
+  Central Andros
+  Central Eleuthera
+  Crooked Island
+  East Grand Bahama
+  Exuma
+  Freeport
+  Grand Cay
+  Harbour Island
+  Hope Town
+  Inagua
+  Long Island
+  Mangrove Cay
+  Mayaguana
+  Moore’s Island
+  New Providence
+  North Abaco
+  North Andros
+  North Eleuthera
+  Ragged Island
+  Rum Cay
+  San Salvador
+  South Abaco
+  South Andros
+  South Eleuthera
+  Spanish Wells
+  West Grand Bahama
+
+Bahrain (BH)
+  Capital
+  Muharraq
+  Northern
+  Southern
+
+Bangladesh (BD)
+  Bagerhat
+  Bandarban
+  Barguna
+  Barisal
+  Barisal Division
+  Bhola
+  Bogra
+  Brahmanbaria
+  Chandpur
+  Chittagong
+  Chittagong Division
+  Chuadanga
+  Comilla
+  Cox’s Bazar
+  Dhaka
+  Dhaka Division
+  Dinajpur
+  Faridpur
+  Feni
+  Gaibandha
+  Gazipur
+  Gopalganj
+  Habiganj
+  Jamalpur
+  Jessore
+  Jhalokati
+  Jhenaidah
+  Joypurhat
+  Khagrachari
+  Khulna
+  Khulna Division
+  Kishoreganj
+  Kurigram
+  Kushtia
+  Lakshmipur
+  Lalmonirhat
+  Madaripur
+  Magura
+  Manikganj
+  Maulvi Bazar
+  Meherpur
+  Munshiganj
+  Mymensingh
+  Mymensingh Division
+  Naogaon
+  Narail
+  Narayanganj
+  Narsingdi
+  Natore
+  Nawabganj
+  Netrokona
+  Nilphamari
+  Noakhali
+  Pabna
+  Panchagarh
+  Patuakhali
+  Pirojpur
+  Rajbari
+  Rajshahi
+  Rajshahi Division
+  Rangamati Hill
+  Rangpur
+  Rangpur Division
+  Satkhira
+  Shariatpur
+  Sherpur
+  Sirajganj
+  Sunamganj
+  Sylhet
+  Sylhet Division
+  Tangail
+  Thakurgaon
+
+Barbados (BB)
+  Christ Church
+  Saint Andrew
+  Saint George
+  Saint James
+  Saint John
+  Saint Joseph
+  Saint Lucy
+  Saint Michael
+  Saint Peter
+  Saint Philip
+  Saint Thomas
+
+Belarus (BY)
+  Brest
+  Homel
+  Hrodna
+  Magileu
+  Minsk
+  Minsk Region
+  Vitebsk
+
+Belgium (BE)
+  Antwerp
+  Brussels
+  East Flanders
+  Flanders
+  Flemish Brabant
+  Hainaut
+  Liège
+  Limburg
+  Luxembourg
+  Namur
+  Wallonia
+  Walloon Brabant
+  West Flanders
+
+Belize (BZ)
+  Belize
+  Cayo
+  Corozal
+  Orange Walk
+  Stann Creek
+  Toledo
+
+Benin (BJ)
+  Alibori
+  Atakora
+  Atlantique
+  Borgou
+  Collines
+  Donga
+  Kouffo
+  Littoral
+  Mono
+  Ouémé
+  Plateau
+  Zou
+
+Bermuda (BM)
+  Bermuda
+
+Bhutan (BT)
+  Bumthang
+  Chukha
+  Dagana
+  Gasa
+  Haa
+  Lhuntse
+  Mongar
+  Paro
+  Pemagatshel
+  Punakha
+  Samdrup Jongkhar
+  Samtse
+  Sarpang
+  Thimphu
+  Trashigang
+  Trashiyangtse
+  Trongsa
+  Tsirang
+  Wangdue Phodrang
+  Zhemgang
+
+Bolivia (BO)
+  Beni
+  Chuquisaca
+  Cochabamba
+  La Paz
+  Oruro
+  Pando
+  Potosí
+  Santa Cruz
+  Tarija
+
+Bosnia & Herzegovina (BA)
+  Brčko District
+  Federation of Bosnia and Herzegovina
+  Republika Srpska
+
+Botswana (BW)
+  Central
+  Chobe
+  Francistown
+  Gaborone
+  Ghanzi
+  Jwaneng
+  Kgalagadi
+  Kgatleng
+  Kweneng
+  Lobatse
+  North East
+  North West
+  Selibe Phikwe
+  South East
+  Southern
+  Sowa Town
+
+Bouvet Island (BV)
+  Bouvet Island
+
+Brazil (BR)
+  Acre
+  Alagoas
+  Amapá
+  Amazonas
+  Bahia
+  Ceará
+  Espírito Santo
+  Federal District
+  Goiás
+  Maranhão
+  Mato Grosso
+  Mato Grosso do Sul
+  Minas Gerais
+  Pará
+  Paraíba
+  Paraná
+  Pernambuco
+  Piauí
+  Rio de Janeiro
+  Rio Grande do Norte
+  Rio Grande do Sul
+  Rondônia
+  Roraima
+  Santa Catarina
+  São Paulo
+  Sergipe
+  Tocantins
+
+British Indian Ocean Territory (IO)
+  British Indian Ocean Territory
+
+British Virgin Islands (VG)
+  British Virgin Islands
+
+Brunei (BN)
+  Belait
+  Brunei-Muara
+  Temburong
+  Tutong
+
+Bulgaria (BG)
+  Blagoevgrad
+  Burgas
+  Dobrich
+  Gabrovo
+  Haskovo
+  Kardzhali
+  Kyustendil
+  Lovech
+  Montana
+  Pazardzhik
+  Pernik
+  Pleven
+  Plovdiv
+  Razgrad
+  Ruse
+  Shumen
+  Silistra
+  Sliven
+  Smolyan
+  Sofia
+  Sofia District
+  Stara Zagora
+  Targovishte
+  Varna
+  Veliko Tarnovo
+  Vidin
+  Vratsa
+  Yambol
+
+Burkina Faso (BF)
+  Boucle du Mouhoun
+  Cascades
+  Centre
+  Centre-Est
+  Centre-Nord
+  Centre-Ouest
+  Centre-Sud
+  Est
+  Hauts-Bassins
+  Nord
+  Plateau-Central
+  Sahel
+  Sud-Ouest
+
+Burundi (BI)
+  Bubanza
+  Bujumbura
+  Bujumbura Rural
+  Bururi
+  Cankuzo
+  Cibitoke
+  Gitega
+  Karuzi
+  Kayanza
+  Kirundo
+  Makamba
+  Muramvya
+  Muyinga
+  Mwaro
+  Ngozi
+  Rumonge
+  Rutana
+  Ruyigi
+
+Cambodia (KH)
+  Banteay Meanchey
+  Battambang
+  Kampong Cham
+  Kampong Chhnang
+  Kampong Speu
+  Kampong Thom
+  Kampot
+  Kandal
+  Kep
+  Koh Kong
+  Kratié
+  Mondulkiri
+  Oddar Meanchey
+  Pailin
+  Phnom Penh
+  Preah Vihear
+  Prey Veng
+  Pursat
+  Ratanakiri
+  Siem Reap
+  Sihanoukville
+  Stung Treng
+  Svay Rieng
+  Takéo
+  Tbong Khmum
+
+Cameroon (CM)
+  Adamawa
+  Centre
+  East
+  Far North
+  Littoral
+  North
+  Northwest
+  South
+  Southwest
+  West
+
+Canada (CA)
+  Alberta
+  British Columbia
+  Manitoba
+  New Brunswick
+  Newfoundland and Labrador
+  Northwest Territories
+  Nova Scotia
+  Nunavut
+  Ontario
+  Prince Edward Island
+  Quebec
+  Saskatchewan
+  Yukon
+
+Canary Islands (IC)
+  Canary Islands
+
+Cape Verde (CV)
+  Barlavento Islands
+  Boa Vista
+  Brava
+  Maio
+  Mosteiros
+  Paul
+  Porto Novo
+  Praia
+  Ribeira Brava
+  Ribeira Grande
+  Ribeira Grande de Santiago
+  Sal
+  Santa Catarina
+  Santa Catarina do Fogo
+  Santa Cruz
+  São Domingos
+  São Filipe
+  São Lourenço dos Órgãos
+  São Miguel
+  São Salvador do Mundo
+  São Vicente
+  Sotavento Islands
+  Tarrafal
+  Tarrafal de São Nicolau
+
+Caribbean Netherlands (BQ)
+  Bonaire
+  Saba
+  Sint Eustatius
+
+Cayman Islands (KY)
+  Cayman Islands
+
+Central African Republic (CF)
+  Bamingui-Bangoran
+  Bangui
+  Basse-Kotto
+  Haut-Mbomou
+  Haute-Kotto
+  Kémo
+  Lobaye
+  Mambéré-Kadéï
+  Mbomou
+  Nana-Grébizi
+  Nana-Mambéré
+  Ombella-M’Poko
+  Ouaka
+  Ouham
+  Ouham-Pendé
+  Sangha-Mbaéré
+  Vakaga
+
+Ceuta & Melilla (EA)
+  Ceuta & Melilla
+
+Chad (TD)
+  Bahr el Gazel
+  Batha
+  Borkou
+  Chari-Baguirmi
+  Ennedi-Est
+  Ennedi-Ouest
+  Guéra
+  Hadjer-Lamis
+  Kanem
+  Lac
+  Logone Occidental
+  Logone Oriental
+  Mandoul
+  Mayo-Kebbi Est
+  Mayo-Kebbi Ouest
+  Moyen-Chari
+  N’Djamena
+  Ouaddaï
+  Salamat
+  Sila
+  Tandjilé
+  Tibesti
+  Wadi Fira
+
+Chile (CL)
+  Antofagasta
+  Araucanía
+  Arica y Parinacota
+  Atacama
+  Aysén
+  Bío Bío
+  Coquimbo
+  Libertador General Bernardo O’Higgins
+  Los Lagos
+  Los Ríos
+  Magallanes Region
+  Maule
+  Ñuble
+  Santiago Metropolitan
+  Tarapacá
+  Valparaíso
+
+China (CN)
+  Anhui
+  Beijing
+  Chongqing
+  Fujian
+  Gansu
+  Guangdong
+  Guangxi
+  Guizhou
+  Hainan
+  Hebei
+  Heilongjiang
+  Henan
+  Hong Kong
+  Hubei
+  Hunan
+  Inner Mongolia
+  Jiangsu
+  Jiangxi
+  Jilin
+  Liaoning
+  Macao
+  Ningxia
+  Qinghai
+  Shaanxi
+  Shandong
+  Shanghai
+  Shanxi
+  Sichuan
+  Taiwan
+  Tianjin
+  Tibet
+  Xinjiang
+  Yunnan
+  Zhejiang
+
+Christmas Island (CX)
+  Christmas Island
+
+Clipperton Island (CP)
+  Clipperton Island
+
+Cocos (Keeling) Islands (CC)
+  Cocos (Keeling) Islands
+
+Colombia (CO)
+  Amazonas
+  Antioquia
+  Arauca
+  Atlántico
+  Bolívar
+  Boyacá
+  Caldas
+  Capital District
+  Caquetá
+  Casanare
+  Cauca
+  Cesar
+  Chocó
+  Córdoba
+  Cundinamarca
+  Guainía
+  Guaviare
+  Huila
+  La Guajira
+  Magdalena
+  Meta
+  Nariño
+  Norte de Santander
+  Putumayo
+  Quindío
+  Risaralda
+  San Andrés & Providencia
+  Santander
+  Sucre
+  Tolima
+  Valle del Cauca
+  Vaupés
+  Vichada
+
+Comoros (KM)
+  Anjouan
+  Grande Comore
+  Mohéli
+
+Congo - Brazzaville (CG)
+  Bouenza
+  Brazzaville
+  Cuvette
+  Cuvette-Ouest
+  Kouilou
+  Lékoumou
+  Likouala
+  Niari
+  Plateaux
+  Pointe-Noire
+  Pool
+  Sangha
+
+Congo - Kinshasa (CD)
+  Bas-Congo
+  Bas-Uélé
+  Équateur
+  Haut-Katanga
+  Haut-Lomami
+  Haut-Uélé
+  Ituri
+  Kasaï
+  Kasaï Central
+  Kasaï-Oriental
+  Kinshasa
+  Kwango
+  Kwilu
+  Lomami
+  Lualaba
+  Mai-Ndombe
+  Maniema
+  Mongala
+  Nord-Ubangi
+  North Kivu
+  Sankuru
+  South Kivu
+  Sud-Ubangi
+  Tanganyika
+  Tshopo
+  Tshuapa
+
+Cook Islands (CK)
+  Cook Islands
+
+Costa Rica (CR)
+  Alajuela
+  Cartago
+  Guanacaste
+  Heredia
+  Limón
+  Puntarenas
+  San José
+
+Côte d’Ivoire (CI)
+  Abidjan
+  Bas-Sassandra²
+  Comoé
+  Denguélé²
+  Gôh-Djiboua
+  Lacs²
+  Lagunes²
+  Montagnes
+  Sassandra-Marahoué
+  Savanes
+  Vallée du Bandama²
+  Woroba
+  Yamoussoukro
+  Zanzan²
+
+Croatia (HR)
+  Bjelovar-Bilogora
+  Brod-Posavina
+  Dubrovnik-Neretva
+  Istria
+  Karlovac
+  Koprivnica-Križevci
+  Krapina-Zagorje
+  Lika-Senj
+  Međimurje
+  Osijek-Baranja
+  Požega-Slavonia
+  Primorje-Gorski Kotar
+  Šibenik-Knin
+  Sisak-Moslavina
+  Split-Dalmatia
+  Varaždin
+  Virovitica-Podravina
+  Vukovar-Syrmia
+  Zadar
+  Zagreb
+  Zagreb County
+
+Cuba (CU)
+  Artemisa
+  Camagüey
+  Ciego de Ávila
+  Cienfuegos
+  Granma
+  Guantánamo
+  Havana
+  Holguín
+  Isla de la Juventud
+  Las Tunas
+  Matanzas
+  Mayabeque
+  Pinar del Río
+  Sancti Spíritus
+  Santiago de Cuba
+  Villa Clara
+
+Curaçao (CW)
+  Curaçao
+
+Cyprus (CY)
+  Famagusta
+  Kyrenia
+  Larnaca
+  Limassol
+  Nicosia
+  Paphos
+
+Czechia (CZ)
+  Jihočeský
+  Jihomoravský
+  Karlovarský
+  Královéhradecký
+  Liberecký
+  Moravskoslezský
+  Olomoucký
+  Pardubický
+  Plzeňský
+  Prague, Hlavní mešto
+  Středočeský
+  Ústecký
+  Vysočina
+  Zlínský
+
+Denmark (DK)
+  Capital Region
+  Central Denmark
+  Northern Denmark
+  Southern Denmark
+  Zealand
+
+Diego Garcia (DG)
+  Diego Garcia
+
+Djibouti (DJ)
+  Ali Sabieh
+  Arta
+  Dikhil
+  Djibouti
+  Obock
+  Tadjourah
+
+Dominica (DM)
+  Saint Andrew
+  Saint David
+  Saint George
+  Saint John
+  Saint Joseph
+  Saint Luke
+  Saint Mark
+  Saint Patrick
+  Saint Paul
+  Saint Peter
+
+Dominican Republic (DO)
+  Cibao Nordeste
+  Cibao Noroeste
+  Cibao Norte
+  Cibao Sur
+  El Valle
+  Enriquillo
+  Higüamo
+  Ozama
+  Valdesia
+  Yuma
+
+Ecuador (EC)
+  Azuay
+  Bolívar
+  Cañar
+  Carchi
+  Chimborazo
+  Cotopaxi
+  El Oro
+  Esmeraldas
+  Galápagos
+  Guayas
+  Imbabura
+  Loja
+  Los Ríos
+  Manabí
+  Morona-Santiago
+  Napo
+  Orellana
+  Pastaza
+  Pichincha
+  Santa Elena
+  Santo Domingo de los Tsáchilas
+  Sucumbíos
+  Tungurahua
+  Zamora-Chinchipe
+
+Egypt (EG)
+  Al Sharqia
+  Alexandria
+  Aswan
+  Asyut
+  Beheira
+  Beni Suef
+  Cairo
+  Dakahlia
+  Damietta
+  Faiyum
+  Gharbia
+  Giza
+  Ismailia
+  Kafr el-Sheikh
+  Luxor
+  Matrouh
+  Minya
+  Monufia
+  New Valley
+  North Sinai
+  Port Said
+  Qalyubia
+  Qena
+  Red Sea
+  Sohag
+  South Sinai
+  Suez
+
+El Salvador (SV)
+  Ahuachapán
+  Cabañas
+  Chalatenango
+  Cuscatlán
+  La Libertad
+  La Paz
+  La Unión
+  Morazán
+  San Miguel
+  San Salvador
+  San Vicente
+  Santa Ana
+  Sonsonate
+  Usulután
+
+Equatorial Guinea (GQ)
+  Annobón
+  Bioko Norte
+  Bioko Sur
+  Centro Sur
+  Djibloho
+  Insular
+  Kié-Ntem
+  Litoral
+  Río Muni
+  Wele-Nzas
+
+Eritrea (ER)
+  Anseba
+  Debub
+  Gash-Barka
+  Maekel
+  Northern Red Sea
+  Southern Red Sea
+
+Estonia (EE)
+  Harju
+  Hiiu
+  Ida-Virumaa
+  Järvamaa
+  Jõgevamaa
+  Lääne-Virumaa
+  Läänemaa
+  Pärnumaa
+  Põlvamaa
+  Raplamaa
+  Saare
+  Tartumaa
+  Valgamaa
+  Viljandi
+  Võrumaa
+
+Eswatini (SZ)
+  Hhohho
+  Lubombo
+  Manzini
+  Shiselweni
+
+Ethiopia (ET)
+  Addis Ababa
+  Afar
+  Amhara
+  Benishangul-Gumuz
+  Dire Dawa
+  Gambela
+  Harari
+  Oromia
+  Sidama
+  Somali
+  Southern Nations, Nationalities, and Peoples
+  Southwest Ethiopia Peoples
+  Tigray
+
+Falkland Islands (FK)
+  Falkland Islands
+
+Faroe Islands (FO)
+  Faroe Islands
+
+Fiji (FJ)
+  Ba
+  Bua
+  Cakaudrove
+  Central
+  Eastern
+  Kadavu
+  Lau
+  Lomaiviti
+  Macuata
+  Nadroga-Navosa
+  Naitasiri
+  Namosi
+  Northern
+  Ra
+  Rewa
+  Rotuma
+  Serua
+  Tailevu
+  Western
+
+Finland (FI)
+  Åland Islands
+  Central Finland
+  Central Ostrobothnia
+  Kainuu
+  Kymenlaakso
+  Lapland
+  North Karelia
+  Northern Ostrobothnia
+  Northern Savonia
+  Ostrobothnia
+  Päijänne Tavastia
+  Pirkanmaa
+  Satakunta
+  South Karelia
+  Southern Ostrobothnia
+  Southern Savonia
+  Southwest Finland
+  Tavastia Proper
+  Uusimaa
+
+France (FR)
+  Auvergne-Rhône-Alpes
+  Brittany
+  Burgundy-Franche-Comté
+  Centre-Val de Loire
+  Clipperton Island
+  Corse
+  French Polynesia
+  French Southern and Antarctic Lands
+  Grand-Est
+  Guadeloupe
+  Guyane (française)
+  Hauts-de-France
+  Île-de-France²
+  La Réunion
+  Martinique
+  Mayotte
+  New Caledonia
+  Normandie
+  Nouvelle-Aquitaine
+  Occitanie
+  Pays-de-la-Loire
+  Provence-Alpes-Côte-d’Azur
+  St. Barthélemy
+  St. Martin
+  St. Pierre & Miquelon
+  Wallis & Futuna
+
+French Guiana (GF)
+  French Guiana
+
+French Polynesia (PF)
+  French Polynesia
+
+French Southern and Antarctic Lands (TF)
+  French Southern and Antarctic Lands
+
+Gabon (GA)
+  Estuaire
+  Haut-Ogooué
+  Moyen-Ogooué
+  Ngounié
+  Nyanga
+  Ogooué-Ivindo
+  Ogooué-Lolo
+  Ogooué-Maritime
+  Woleu-Ntem
+
+Gambia (GM)
+  Banjul
+  Central River Division
+  Lower River Division
+  North Bank Division
+  Upper River Division
+  West Coast Division
+
+Georgia (GE)
+  Abkhazia
+  Adjara
+  Guria
+  Imereti
+  Kakheti
+  Kvemo Kartli
+  Mtskheta-Mtianeti
+  Racha-Lechkhumi and Kvemo Svaneti
+  Samegrelo-Zemo Svaneti
+  Samtskhe-Javakheti
+  Shida Kartli
+  Tbilisi
+
+Germany (DE)
+  Baden-Württemberg
+  Bavaria
+  Berlin
+  Brandenburg
+  Bremen
+  Hamburg
+  Hesse
+  Lower Saxony
+  Mecklenburg-Vorpommern
+  North Rhine-Westphalia
+  Rhineland-Palatinate
+  Saarland
+  Saxony
+  Saxony-Anhalt
+  Schleswig-Holstein
+  Thuringia
+
+Ghana (GH)
+  Ahafo
+  Ashanti
+  Bono
+  Bono East
+  Central
+  Eastern
+  Greater Accra
+  North East
+  Northern
+  Oti
+  Savannah
+  Upper East
+  Upper West
+  Volta
+  Western
+  Western North
+
+Gibraltar (GI)
+  Gibraltar
+
+Greece (GR)
+  Attica
+  Central Greece
+  Central Macedonia
+  Crete
+  East Macedonia and Thrace
+  Epirus
+  Ionian Islands
+  Mount Athos
+  North Aegean
+  Peloponnese
+  South Aegean
+  Thessaly
+  West Greece
+  West Macedonia
+
+Greenland (GL)
+  Avannaata Kommunia
+  Kommune Qeqertalik
+  Kujalleq
+  Qeqqata
+  Sermersooq
+
+Grenada (GD)
+  Carriacou and Petite Martinique
+  Saint Andrew
+  Saint David
+  Saint George
+  Saint John
+  Saint Mark
+  Saint Patrick
+
+Guadeloupe (GP)
+  Guadeloupe
+
+Guam (GU)
+  Guam
+
+Guatemala (GT)
+  Alta Verapaz
+  Baja Verapaz
+  Chimaltenango
+  Chiquimula
+  El Progreso
+  Escuintla
+  Guatemala
+  Huehuetenango
+  Izabal
+  Jalapa
+  Jutiapa
+  Petén
+  Quetzaltenango
+  Quiché
+  Retalhuleu
+  Sacatepéquez
+  San Marcos
+  Santa Rosa
+  Sololá
+  Suchitepéquez
+  Totonicapán
+  Zacapa
+
+Guernsey (GG)
+  Guernsey
+
+Guinea (GN)
+  Beyla
+  Boffa
+  Boké
+  Boké Region
+  Conakry
+  Coyah
+  Dabola
+  Dalaba
+  Dinguiraye
+  Dubréka
+  Faranah
+  Faranah Region
+  Forécariah
+  Fria
+  Gaoual
+  Guéckédou
+  Kankan
+  Kankan Region
+  Kérouané
+  Kindia
+  Kindia Region
+  Kissidougou
+  Koubia
+  Koundara
+  Kouroussa
+  Labé
+  Labé Region
+  Lélouma
+  Lola
+  Macenta
+  Mali
+  Mamou
+  Mamou Region
+  Mandiana
+  Nzérékoré
+  Nzérékoré Region
+  Pita
+  Siguiri
+  Télimélé
+  Tougué
+  Yomou
+
+Guinea-Bissau (GW)
+  Bafatá
+  Biombo
+  Bissau
+  Bolama
+  Cacheu
+  Gabú
+  Leste
+  Norte
+  Oio
+  Quinara
+  Sul
+  Tombali
+
+Guyana (GY)
+  Barima-Waini
+  Cuyuni-Mazaruni
+  Demerara-Mahaica
+  East Berbice-Corentyne
+  Essequibo Islands-West Demerara
+  Mahaica-Berbice
+  Pomeroon-Supenaam
+  Potaro-Siparuni
+  Upper Demerara-Berbice
+  Upper Takutu-Upper Essequibo
+
+Haiti (HT)
+  Artibonite
+  Centre
+  Grand’Anse
+  Nippes
+  Nord
+  Nord-Est
+  Nord-Ouest
+  Ouest
+  Sud
+  Sud-Est
+
+Heard Island & McDonald Islands (HM)
+  Heard Island & McDonald Islands
+
+Honduras (HN)
+  Atlántida
+  Bay Islands
+  Choluteca
+  Colón
+  Comayagua
+  Copán
+  Cortés
+  El Paraíso
+  Francisco Morazán
+  Gracias a Dios
+  Intibucá
+  La Paz
+  Lempira
+  Ocotepeque
+  Olancho
+  Santa Bárbara
+  Valle
+  Yoro
+
+Hong Kong (HK)
+  Central and Western
+  Eastern
+  Hong Kong
+  Islands
+  Kowloon City
+  Kwai Tsing
+  Kwun Tong
+  North
+  Sai Kung
+  Sha Tin
+  Sham Shui Po
+  Southern
+  Tai Po
+  Tsuen Wan
+  Tuen Mun
+  Wan Chai
+  Wong Tai Sin
+  Yau Tsim Mong
+  Yuen Long
+
+Hungary (HU)
+  Bács-Kiskun
+  Baranya
+  Békés
+  Békéscsaba
+  Borsod-Abaúj-Zemplén
+  Budapest
+  Csongrád
+  Debrecen
+  Dunaújváros
+  Eger
+  Érd
+  Fejér
+  Győr
+  Győr-Moson-Sopron
+  Hajdú-Bihar
+  Heves
+  Hódmezővásárhely
+  Jász-Nagykun-Szolnok
+  Kaposvár
+  Kecskemét
+  Komárom-Esztergom
+  Miskolc
+  Nagykanizsa
+  Nógrád
+  Nyíregyháza
+  Pécs
+  Pest
+  Salgótarján
+  Somogy
+  Sopron
+  Szabolcs-Szatmár-Bereg
+  Szeged
+  Székesfehérvár
+  Szekszárd
+  Szolnok
+  Szombathely
+  Tatabánya
+  Tolna
+  Vas
+  Veszprém
+  Veszprém County
+  Zala
+  Zalaegerszeg
+
+Iceland (IS)
+  Akraneskaupstaður
+  Akureyrarbær
+  Árneshreppur
+  Ásahreppur
+  Bláskógabyggð
+  Bolungarvíkurkaupstaður
+  Borgarbyggð
+  Capital
+  Dalabyggð
+  Dalvíkurbyggð
+  Eastern
+  Eyja- og Miklaholtshreppur
+  Eyjafjarðarsveit
+  Fjallabyggð
+  Fjarðabyggð
+  Fljótsdalshreppur
+  Flóahreppur
+  Garðabær
+  Grímsnes- og Grafningshreppur
+  Grindavíkurbær
+  Grundarfjarðarbær
+  Grýtubakkahreppur
+  Hafnarfjarðarkaupstaður
+  Hörgársveit
+  Hrunamannahreppur
+  Húnabyggð
+  Húnaþing vestra
+  Hvalfjarðarsveit
+  Hveragerðisbær
+  Ísafjarðarbær
+  Kaldrananeshreppur
+  Kjósarhreppur
+  Kópavogsbær
+  Langanesbyggð
+  Mosfellsbær
+  Múlaþing
+  Mýrdalshreppur
+  Norðurþing
+  Northeastern
+  Northwestern
+  Rangárþing eystra
+  Rangárþing ytra
+  Reykhólahreppur
+  Reykjanesbær
+  Reykjavíkurborg
+  Seltjarnarnesbær
+  Skaftárhreppur
+  Skagabyggð
+  Skagafjörður
+  Skeiða- og Gnúpverjahreppur
+  Skorradalshreppur
+  Snæfellsbær
+  Southern
+  Southern Peninsula
+  Strandabyggð
+  Stykkishólmsbær
+  Súðavíkurhreppur
+  Suðurnesjabær
+  Svalbarðsstrandarhreppur
+  Sveitarfélagið Árborg
+  Sveitarfélagið Hornafjörður
+  Sveitarfélagið Ölfus
+  Sveitarfélagið Skagaströnd
+  Sveitarfélagið Vogar
+  Tálknafjarðarhreppur
+  Tjörneshreppur
+  Vestmannaeyjabær
+  Vesturbyggð
+  Vopnafjarðarhreppur
+  Western
+  Westfjords
+  Þingeyjarsveit
+
+India (IN)
+  Andaman and Nicobar Islands
+  Andhra Pradesh
+  Arunachal Pradesh
+  Assam
+  Bihar
+  Chandigarh
+  Chhattīsgarh
+  Dādra and Nagar Haveli and Damān and Diu
+  Delhi
+  Goa
+  Gujarat
+  Haryana
+  Himachal Pradesh
+  Jammu and Kashmir
+  Jharkhand
+  Karnataka
+  Kerala
+  Ladakh
+  Lakshadweep
+  Madhya Pradesh
+  Maharashtra
+  Manipur
+  Meghalaya
+  Mizoram
+  Nagaland
+  Odisha
+  Puducherry
+  Punjab
+  Rajasthan
+  Sikkim
+  Tamil Nadu
+  Telangāna
+  Tripura
+  Uttar Pradesh
+  Uttarākhand
+  West Bengal
+
+Indonesia (ID)
+  Aceh
+  Bali
+  Bangka–Belitung Islands
+  Banten
+  Bengkulu
+  Central Java
+  Central Kalimantan
+  Central Sulawesi
+  East Java
+  East Kalimantan
+  East Nusa Tenggara
+  Gorontalo
+  Jakarta
+  Jambi
+  Lampung
+  Maluku
+  North Kalimantan
+  North Maluku
+  North Sulawesi
+  North Sumatra
+  Papua
+  Papua Barat Daya
+  Papua Pegunungan
+  Papua Selatan
+  Papua Tengah
+  Riau
+  Riau Islands
+  South Kalimantan
+  South Sulawesi
+  South Sumatra
+  Southeast Sulawesi
+  West Java
+  West Kalimantan
+  West Nusa Tenggara
+  West Papua
+  West Sulawesi
+  West Sumatra
+  Yogyakarta
+
+Iran (IR)
+  Ardabil
+  Bushehr
+  Chaharmahal and Bakhtiari
+  East Azerbaijan
+  Fars
+  Gilan
+  Golestan
+  Hamadan
+  Hormozgan
+  Ilam
+  Isfahan
+  Kerman
+  Kermanshah
+  Khorāsān-e Raẕavī
+  Khuzestan
+  Kohgiluyeh and Boyer-Ahmad
+  Kurdistan
+  Lorestan
+  Markazi
+  Markazī
+  Mazandaran
+  Qazvin
+  Qom
+  Razavi Khorasan
+  Semnan
+  Sistan and Baluchestan
+  South Khorasan
+  Tehran
+  West Azarbaijan
+  Yazd
+  Zanjan
+
+Iraq (IQ)
+  Al Anbar
+  Al Muthanna
+  Al-Qādisiyyah
+  Babylon
+  Baghdad
+  Basra
+  Dhi Qar
+  Diyala
+  Karbala
+  Kirkuk
+  Kurdistan
+  Maysan
+  Najaf
+  Nineveh
+  Saladin
+  Wasit
+
+Ireland (IE)
+  Carlow
+  Cavan
+  Clare
+  Connacht
+  Cork
+  Donegal
+  Dublin
+  Galway
+  Kerry
+  Kildare
+  Kilkenny
+  Laois
+  Leinster
+  Leitrim
+  Limerick
+  Longford
+  Louth
+  Mayo
+  Meath
+  Monaghan
+  Munster
+  Offaly
+  Roscommon
+  Sligo
+  Tipperary
+  Ulster
+  Waterford
+  Westmeath
+  Wexford
+  Wicklow
+
+Isle of Man (IM)
+  Isle of Man
+
+Israel (IL)
+  Central District
+  Haifa District
+  Jerusalem
+  Northern District
+  Southern District
+  Tel Aviv District
+
+Italy (IT)
+  Abruzzo
+  Aosta Valley
+  Apulia
+  Basilicata
+  Calabria
+  Campania
+  Emilia-Romagna
+  Friuli–Venezia Giulia
+  Lazio
+  Liguria
+  Lombardy
+  Marche
+  Molise
+  Piedmont
+  Sardinia
+  Sicily
+  Trentino-South Tyrol
+  Tuscany
+  Umbria
+  Veneto
+
+Jamaica (JM)
+  Clarendon
+  Hanover
+  Kingston
+  Manchester
+  Portland
+  Saint Andrew
+  Saint Ann
+  Saint Catherine
+  Saint Elizabeth
+  Saint James
+  Saint Mary
+  Saint Thomas
+  Trelawny
+  Westmoreland
+
+Japan (JP)
+  Aichi
+  Akita
+  Aomori
+  Chiba
+  Ehime
+  Fukui
+  Fukuoka
+  Fukushima
+  Gifu
+  Gunma
+  Hiroshima
+  Hokkaidō
+  Hyōgo
+  Ibaraki
+  Ishikawa
+  Iwate
+  Kagawa
+  Kagoshima
+  Kanagawa
+  Kōchi
+  Kumamoto
+  Kyōto
+  Mie
+  Miyagi
+  Miyazaki
+  Nagano
+  Nagasaki
+  Nara
+  Niigata
+  Ōita
+  Okayama
+  Okinawa
+  Ōsaka
+  Saga
+  Saitama
+  Shiga
+  Shimane
+  Shizuoka
+  Tochigi
+  Tokushima
+  Tokyo
+  Tottori
+  Toyama
+  Wakayama
+  Yamagata
+  Yamaguchi
+  Yamanashi
+
+Jersey (JE)
+  Jersey
+
+Jordan (JO)
+  Ajloun
+  Amman
+  Aqaba
+  Balqa
+  Irbid
+  Jerash
+  Karak
+  Ma’an
+  Madaba
+  Mafraq
+  Tafilah
+  Zarqa
+
+Kazakhstan (KZ)
+  Abay oblysy
+  Almaty
+  Almaty oblysy
+  Aqmola oblysy
+  Aqtöbe oblysy
+  Astana
+  Atyraū oblysy
+  Batys Qazaqstan oblysy
+  Mangghystaū oblysy
+  Pavlodar oblysy
+  Qaraghandy oblysy
+  Qostanay oblysy
+  Qyzylorda oblysy
+  Shyghys Qazaqstan oblysy
+  Shymkent
+  Soltüstik Qazaqstan oblysy
+  Türkistan oblysy
+  Ulytaū oblysy
+  Zhambyl oblysy
+  Zhetisū oblysy
+
+Kenya (KE)
+  Baringo
+  Bomet
+  Bungoma
+  Busia
+  Elgeyo-Marakwet
+  Embu
+  Garissa
+  Homa Bay
+  Isiolo
+  Kajiado
+  Kakamega
+  Kericho
+  Kiambu
+  Kilifi
+  Kirinyaga
+  Kisii
+  Kisumu
+  Kitui
+  Kwale
+  Laikipia
+  Lamu
+  Machakos
+  Makueni
+  Mandera
+  Marsabit
+  Meru
+  Migori
+  Mombasa
+  Murang’a
+  Nairobi County
+  Nakuru
+  Nandi
+  Narok
+  Nyamira
+  Nyandarua
+  Nyeri
+  Samburu
+  Siaya
+  Taita-Taveta
+  Tana River
+  Tharaka-Nithi
+  Trans Nzoia
+  Turkana
+  Uasin Gishu
+  Vihiga
+  Wajir
+  West Pokot
+
+Kiribati (KI)
+  Gilbert Islands
+  Line Islands
+  Phoenix Islands
+
+Kosovo (XK)
+  Kosovo
+
+Kuwait (KW)
+  Al Ahmadi
+  Al Asimah
+  Al Farwaniyah
+  Al Jahra
+  Hawalli
+  Mubarak Al-Kabeer
+
+Kyrgyzstan (KG)
+  Batken
+  Bishkek
+  Chuy
+  Issyk-Kul
+  Jalal-Abad
+  Naryn
+  Osh
+  Osh Region
+  Talas
+
+Laos (LA)
+  Attapeu
+  Bokeo
+  Bolikhamsai
+  Champasak
+  Houaphanh
+  Khammouane
+  Luang Namtha
+  Luang Prabang
+  Oudomxay
+  Phongsaly
+  Sainyabuli
+  Salavan
+  Savannakhet
+  Sekong
+  Vientiane
+  Vientiane Province
+  Xaisomboun
+  Xiangkhouang
+
+Latvia (LV)
+  Ādaži
+  Aizkraukle
+  Alūksne
+  Augšdaugavas novads
+  Balvi
+  Bauska
+  Cēsis
+  Daugavpils
+  Dienvidkurzemes Novads
+  Dobele
+  Gulbene
+  Jēkabpils Municipality
+  Jelgava
+  Jelgava Municipality
+  Jūrmala
+  Ķekava
+  Krāslava
+  Kuldīga
+  Liepāja
+  Limbaži
+  Līvāni
+  Ludza
+  Madona
+  Mārupe
+  Ogre
+  Olaine
+  Preiļi
+  Rēzekne
+  Rēzekne Municipality
+  Riga
+  Ropaži
+  Salaspils
+  Saldus
+  Saulkrasti
+  Sigulda
+  Smiltene
+  Talsi
+  Tukums
+  Valka
+  Valmieras Novads
+  Varakļāni
+  Ventspils
+  Ventspils Municipality
+
+Lebanon (LB)
+  Akkar
+  Baalbek-Hermel
+  Beirut
+  Beqaa
+  Mount Lebanon
+  Nabatieh
+  North
+  South
+
+Lesotho (LS)
+  Berea
+  Butha-Buthe
+  Leribe
+  Mafeteng
+  Maseru
+  Mohale’s Hoek
+  Mokhotlong
+  Qacha’s Nek
+  Quthing
+  Thaba-Tseka
+
+Liberia (LR)
+  Bomi
+  Bong
+  Gbarpolu
+  Grand Bassa
+  Grand Cape Mount
+  Grand Gedeh
+  Grand Kru
+  Lofa
+  Margibi
+  Maryland
+  Montserrado
+  Nimba
+  River Gee
+  Rivercess
+  Sinoe
+
+Libya (LY)
+  Al Wahat
+  Benghazi
+  Butnan
+  Derna
+  Ghat
+  Jabal al Akhdar
+  Jabal al Gharbi
+  Jafara
+  Jufra
+  Kufra
+  Marj
+  Misrata
+  Murqub
+  Murzuq
+  Nalut
+  Nuqat al Khams
+  Sabha
+  Sirte
+  Tripoli
+  Wadi al Hayaa
+  Wadi al Shatii
+  Zawiya
+
+Liechtenstein (LI)
+  Balzers
+  Eschen
+  Gamprin
+  Mauren
+  Planken
+  Ruggell
+  Schaan
+  Schellenberg
+  Triesen
+  Triesenberg
+  Vaduz
+
+Lithuania (LT)
+  Alytus County
+  Kaunas County
+  Klaipėda County
+  Marijampolė County
+  Panevėžys County
+  Šiauliai County
+  Tauragė County
+  Telšiai County
+  Utena County
+  Vilnius County
+
+Luxembourg (LU)
+  Capellen
+  Clervaux
+  Diekirch
+  Echternach
+  Esch-sur-Alzette
+  Grevenmacher
+  Luxembourg
+  Mersch
+  Redange
+  Remich
+  Vianden
+  Wiltz
+
+Macao (MO)
+  Macao
+
+Madagascar (MG)
+  Antananarivo
+  Antsiranana
+  Fianarantsoa
+  Mahajanga
+  Toamasina
+  Toliara
+
+Malawi (MW)
+  Balaka
+  Blantyre
+  Central
+  Chikwawa
+  Chiradzulu
+  Chitipa
+  Dedza
+  Dowa
+  Karonga
+  Kasungu
+  Likoma
+  Lilongwe
+  Machinga
+  Mangochi
+  Mchinji
+  Mulanje
+  Mwanza
+  Mzimba
+  Neno
+  Nkhata Bay
+  Nkhotakota
+  Northern
+  Nsanje
+  Ntcheu
+  Ntchisi
+  Phalombe
+  Rumphi
+  Salima
+  Southern
+  Thyolo
+  Zomba
+
+Malaysia (MY)
+  Johor
+  Kedah
+  Kelantan
+  Kuala Lumpur
+  Labuan
+  Malacca
+  Negeri Sembilan
+  Pahang
+  Penang
+  Perak
+  Perlis
+  Putrajaya
+  Sabah
+  Sarawak
+  Selangor
+  Terengganu
+
+Maldives (MV)
+  Addu
+  Alif Alif
+  Alif Dhaal
+  Baa
+  Dhaalu
+  Faafu
+  Gaafu Alif
+  Gaafu Dhaalu
+  Gnaviyani
+  Haa Alif
+  Haa Dhaalu
+  Kaafu
+  Laamu
+  Lhaviyani
+  Malé
+  Meemu
+  Noonu
+  Raa
+  Shaviyani
+  Thaa
+  Vaavu
+
+Mali (ML)
+  Bamako
+  Gao
+  Kayes
+  Kidal
+  Koulikoro
+  Ménaka
+  Mopti
+  Ségou
+  Sikasso
+  Taoudénit
+  Tombouctou
+
+Malta (MT)
+  Attard
+  Balzan
+  Birgu
+  Birkirkara
+  Birżebbuġa
+  Cospicua
+  Dingli
+  Fgura
+  Floriana
+  Fontana
+  Għajnsielem
+  Għarb
+  Għargħur
+  Għasri
+  Għaxaq
+  Gudja
+  Gżira
+  Ħamrun
+  Iklin
+  Imtarfa
+  Kalkara
+  Kerċem
+  Kirkop
+  Lija
+  Luqa
+  Marsa
+  Marsaskala
+  Marsaxlokk
+  Mdina
+  Mellieħa
+  Mġarr
+  Mosta
+  Mqabba
+  Msida
+  Munxar
+  Nadur
+  Naxxar
+  Paola
+  Pembroke
+  Pietà
+  Qala
+  Qormi
+  Qrendi
+  Rabat
+  Safi
+  Saint Lawrence
+  San Ġwann
+  Sannat
+  Santa Luċija
+  Santa Venera
+  Senglea
+  Siġġiewi
+  Sliema
+  St. Julian’s
+  St. Paul’s Bay
+  Swieqi
+  Ta’ Xbiex
+  Tarxien
+  Valletta
+  Victoria
+  Xagħra
+  Xewkija
+  Xgħajra
+  Żabbar
+  Żebbuġ
+  Żebbuġ Gozo
+  Żejtun
+  Żurrieq
+
+Marshall Islands (MH)
+  Ailinglaplap Atoll
+  Ailuk Atoll
+  Arno
+  Aur Atoll
+  Ebon Atoll
+  Enewetak Atoll
+  Jabat Island
+  Jaluit Atoll
+  Kili Island
+  Kwajalein
+  Lae Atoll
+  Lib Island
+  Likiep Atoll
+  Majuro
+  Maloelap Atoll
+  Mejit Island
+  Mili Atoll
+  Namdrik Atoll
+  Namu Atoll
+  Ralik Chain
+  Ratak Chain
+  Rongelap Atoll
+  Ujae Atoll
+  Utirik Atoll
+  Wotho Atoll
+  Wotje Atoll
+
+Martinique (MQ)
+  Martinique
+
+Mauritania (MR)
+  Adrar
+  Assaba
+  Brakna
+  Dakhlet Nouadhibou
+  Gorgol
+  Guidimaka
+  Hodh Ech Chargui
+  Hodh El Gharbi
+  Inchiri
+  Nouakchott Nord
+  Nouakchott Ouest
+  Nouakchott Sud
+  Tagant
+  Tiris Zemmour
+  Trarza
+
+Mauritius (MU)
+  Agaléga
+  Cargados Carajos
+  Flacq
+  Grand Port
+  Moka
+  Pamplemousses
+  Plaines Wilhems
+  Port Louis District
+  Rivière du Rempart
+  Rivière Noire
+  Rodrigues
+  Savanne
+
+Mayotte (YT)
+  Mayotte
+
+Mexico (MX)
+  Aguascalientes
+  Baja California
+  Baja California Sur
+  Campeche
+  Chiapas
+  Chihuahua
+  Ciudad de Mexico
+  Coahuila
+  Colima
+  Durango
+  Guanajuato
+  Guerrero
+  Hidalgo
+  Jalisco
+  Mexico State
+  Michoacán
+  Morelos
+  Nayarit
+  Nuevo León
+  Oaxaca
+  Puebla
+  Querétaro
+  Quintana Roo
+  San Luis Potosí
+  Sinaloa
+  Sonora
+  Tabasco
+  Tamaulipas
+  Tlaxcala
+  Veracruz
+  Yucatán
+  Zacatecas
+
+Micronesia (FM)
+  Chuuk
+  Kosrae
+  Pohnpei
+  Yap
+
+Moldova (MD)
+  Anenii Noi
+  Bălţi
+  Basarabeasca
+  Bender
+  Briceni
+  Cahul
+  Călărași
+  Cantemir
+  Căușeni
+  Chișinău
+  Cimișlia
+  Criuleni
+  Dondușeni
+  Drochia
+  Dubăsari
+  Edineț
+  Fălești
+  Florești
+  Gagauzia
+  Glodeni
+  Hîncești
+  Ialoveni
+  Leova
+  Nisporeni
+  Ocniţa
+  Orhei
+  Rezina
+  Rîșcani
+  Sîngerei
+  Șoldănești
+  Soroca
+  Ştefan Vodă
+  Strășeni
+  Taraclia
+  Telenești
+  Transnistria
+  Ungheni
+
+Monaco (MC)
+  Fontvieille
+  Jardin Exotique de Monaco
+  La Colle
+  La Condamine
+  La Gare
+  La Source
+  Larvotto
+  Malbousquet
+  Monaco-Ville
+  Moneghetti
+  Monte Carlo
+  Moulins
+  Port Hercules
+  Saint Roman
+  Sainte-Dévote Chapel
+  Spélugues
+  Vallon de la Rousse
+
+Mongolia (MN)
+  Arkhangai
+  Bayan-Ölgii
+  Bayankhongor
+  Bulgan
+  Darkhan-Uul
+  Dornod
+  Dornogovi
+  Dundgovi
+  Govi-Altai
+  Govisümber
+  Khentii
+  Khovd
+  Khövsgöl
+  Ömnögovi
+  Orkhon
+  Övörkhangai
+  Selenge
+  Sükhbaatar
+  Töv
+  Ulaanbaatar
+  Uvs
+  Zavkhan
+
+Montenegro (ME)
+  Andrijevica
+  Bar
+  Berane
+  Bijelo Polje
+  Budva
+  Cetinje
+  Danilovgrad
+  Gusinje
+  Herceg Novi
+  Kolašin
+  Kotor
+  Mojkovac
+  Nikšić
+  Petnjica
+  Plav
+  Pljevlja
+  Plužine
+  Podgorica
+  Rožaje
+  Šavnik
+  Tivat
+  Tuzi
+  Ulcinj
+  Žabljak
+  Zeta
+
+Montserrat (MS)
+  Montserrat
+
+Morocco (MA)
+  Chaouia-Ouardigha
+  Doukkala-Abda
+  Fès-Boulemane
+  Gharb-Chrarda-Béni Hssen
+  Grand Casablanca
+  Marrakesh-Tensift-El Haouz
+  Meknès-Tafilalet
+  Oriental
+  Rabat-Salé-Zemmour-Zaer
+  Tadla-Azilal
+  Tangier-Tétouan
+  Taza-Al Hoceima-Taounate
+
+Mozambique (MZ)
+  Cabo Delgado
+  Gaza
+  Inhambane
+  Manica
+  Maputo
+  Maputo Province
+  Nampula
+  Niassa
+  Sofala
+  Tete
+  Zambezia
+
+Myanmar (Burma) (MM)
+  Ayeyarwady
+  Bago
+  Chin
+  Kachin
+  Kayah
+  Kayin
+  Magway
+  Mandalay
+  Mon
+  Naypyidaw
+  Rakhine
+  Sagaing
+  Shan
+  Tanintharyi
+  Yangon
+
+Namibia (NA)
+  Erongo
+  Hardap
+  Karas
+  Kavango East
+  Kavango West
+  Khomas
+  Kunene
+  Ohangwena
+  Omaheke
+  Omusati
+  Oshana
+  Oshikoto
+  Otjozondjupa
+  Zambezi
+
+Nauru (NR)
+  Aiwo
+  Anabar
+  Anetan
+  Anibare
+  Baiti
+  Boe
+  Buada
+  Denigomodu
+  Ewa
+  Ijuw
+  Meneng
+  Nibok
+  Uaboe
+  Yaren
+
+Nepal (NP)
+  Gandaki²
+  Karnali²
+  Province 1
+  Province 2
+  Province 3
+  Province 5
+  Province 7
+
+Netherlands (NL)
+  Aruba
+  Bonaire
+  Curaçao
+  Drenthe
+  Flevoland
+  Friesland
+  Gelderland
+  Groningen
+  Limburg
+  North Brabant
+  North Holland
+  Overijssel
+  Saba
+  Sint Eustatius
+  Sint Maarten
+  South Holland
+  Utrecht
+  Zeeland
+
+New Caledonia (NC)
+  New Caledonia
+
+New Zealand (NZ)
+  Auckland
+  Bay of Plenty
+  Canterbury
+  Chatham Islands
+  Gisborne
+  Hawke’s Bay
+  Manawatu-Wanganui
+  Marl
+  Nelson
+  Northland
+  Otago
+  Southland
+  Taranaki
+  Tasman
+  Waikato
+  Wellington
+  West Coast
+
+Nicaragua (NI)
+  Atlántico Norte
+  Atlántico Sur
+  Boaco
+  Carazo
+  Chinandega
+  Chontales
+  Estelí
+  Granada
+  Jinotega
+  León
+  Madriz
+  Managua
+  Masaya
+  Matagalpa
+  Nueva Segovia
+  Río San Juan
+  Rivas
+
+Niger (NE)
+  Agadez
+  Diffa
+  Dosso
+  Maradi
+  Niamey
+  Tahoua
+  Tillabéri
+  Zinder
+
+Nigeria (NG)
+  Abia
+  Adamawa
+  Akwa Ibom
+  Anambra
+  Bauchi
+  Bayelsa
+  Benue
+  Borno
+  Cross River
+  Delta
+  Ebonyi
+  Edo
+  Ekiti
+  Enugu
+  Federal Capital Territory
+  Gombe
+  Imo
+  Jigawa
+  Kaduna
+  Kano
+  Katsina
+  Kebbi
+  Kogi
+  Kwara
+  Lagos
+  Nasarawa
+  Niger
+  Ogun
+  Ondo
+  Osun
+  Oyo
+  Plateau
+  Rivers
+  Sokoto
+  Taraba
+  Yobe
+  Zamfara
+
+Niue (NU)
+  Niue
+
+Norfolk Island (NF)
+  Norfolk Island
+
+North Korea (KP)
+  Chagang
+  Kaeseong
+  Kangwon
+  Nampho
+  North Hamgyong
+  North Hwanghae
+  North Pyongan
+  Pyongyang
+  Rason
+  Ryanggang
+  South Hamgyong
+  South Hwanghae
+  South Pyongan
+
+North Macedonia (MK)
+  Aerodrom †
+  Aračinovo
+  Berovo
+  Bitola
+  Bogdanci
+  Bogovinje
+  Bosilovo
+  Brvenica
+  Butel †
+  Čair †
+  Čaška
+  Centar †
+  Centar Župa
+  Češinovo-Obleševo
+  Čučer-Sandevo
+  Debar
+  Debrca
+  Delčevo
+  Demir Hisar
+  Demir Kapija
+  Dojran
+  Dolneni
+  Gazi Baba †
+  Gevgelija
+  Gjorče Petrov †
+  Gostivar
+  Gradsko
+  Ilinden
+  Jegunovce
+  Karbinci
+  Karpoš †
+  Kavadarci
+  Kičevo
+  Kisela Voda †
+  Kočani
+  Konče
+  Kratovo
+  Kriva Palanka
+  Krivogaštani
+  Kruševo
+  Kumanovo
+  Lipkovo
+  Lozovo
+  Makedonska Kamenica
+  Makedonski Brod
+  Mavrovo i Rostuše
+  Mogila
+  Negotino
+  Novaci
+  Novo Selo
+  Ohrid
+  Pehčevo
+  Petrovec
+  Plasnica
+  Prilep
+  Probištip
+  Radoviš
+  Rankovce
+  Resen
+  Rosoman
+  Saraj †
+  Sopište
+  Staro Nagoričane
+  Štip
+  Struga
+  Strumica
+  Studeničani
+  Šuto Orizari †
+  Sveti Nikole
+  Tearce
+  Tetovo
+  Valandovo
+  Vasilevo
+  Veles
+  Vevčani
+  Vinica
+  Vrapčište
+  Zelenikovo
+  Želino
+  Zrnovci
+
+Northern Mariana Islands (MP)
+  Northern Mariana Islands
+
+Norway (NO)
+  Agder
+  Innlandet
+  Jan Mayen
+  Møre og Romsdal
+  Nordland
+  Oslo
+  Rogaland
+  Svalbard
+  Tromssan ja Finmarkun
+  Trøndelag
+  Vestfold og Telemark
+  Vestland
+  Viken
+
+Oman (OM)
+  Ad Dakhiliyah
+  Ad Dhahirah
+  Al Buraimi
+  Al Wusta
+  Dhofar
+  Janub al Batinah
+  Janub ash Sharqiyah
+  Musandam
+  Muscat
+  Shamal al Batinah
+  Shamal ash Sharqiyah
+
+Pakistan (PK)
+  Azad Kashmir
+  Balochistan
+  Gilgit-Baltistan
+  Islamabad
+  Khyber Pakhtunkhwa
+  Punjab
+  Sindh
+
+Palau (PW)
+  Aimeliik
+  Airai
+  Angaur
+  Hatohobei
+  Kayangel
+  Koror
+  Melekeok
+  Ngaraard
+  Ngarchelong
+  Ngardmau
+  Ngatpang
+  Ngchesar
+  Ngeremlengui
+  Ngiwal
+  Peleliu
+  Sonsorol
+
+Palestine (PS)
+  Bethlehem
+  Deir al-Balah
+  Gaza
+  Hebron
+  Jenin
+  Jericho
+  Jerusalem
+  Khan Yunis
+  Nablus
+  North Gaza
+  Qalqilya
+  Rafah
+  Ramallah and al-Bireh
+  Salfit
+  Tubas
+  Tulkarm
+
+Panama (PA)
+  Bocas del Toro
+  Chiriquí
+  Coclé
+  Colón
+  Darién
+  Emberá
+  Guna Yala
+  Herrera
+  Los Santos
+  Naso Tjër Di
+  Ngöbe-Buglé
+  Panamá
+  Veraguas
+  West Panamá
+
+Papua New Guinea (PG)
+  Bougainville
+  Central
+  Chimbu
+  East New Britain
+  East Sepik
+  Eastern Highlands
+  Enga
+  Gulf
+  Hela
+  Jiwaka
+  Madang
+  Manus
+  Milne Bay
+  Morobe
+  New Ireland
+  Oro
+  Port Moresby
+  Sandaun
+  Southern Highlands
+  West New Britain
+  Western
+  Western Highlands
+
+Paraguay (PY)
+  Alto Paraguay
+  Alto Paraná
+  Amambay
+  Asunción
+  Boquerón
+  Caaguazú
+  Caazapá
+  Canindeyú
+  Central
+  Concepción
+  Cordillera
+  Guairá
+  Itapúa
+  Misiones
+  Ñeembucú
+  Paraguarí
+  Presidente Hayes
+  San Pedro
+
+Peru (PE)
+  Amazonas
+  Ancash
+  Apurímac
+  Arequipa
+  Ayacucho
+  Cajamarca
+  Cusco
+  El Callao
+  Huancavelica
+  Huánuco
+  Ica
+  Junín
+  La Libertad
+  Lambayeque
+  Lima
+  Lima Region
+  Loreto
+  Madre de Dios
+  Moquegua
+  Pasco
+  Piura
+  Puno
+  San Martín
+  Tacna
+  Tumbes
+  Ucayali
+
+Philippines (PH)
+  Abra
+  Agusan del Norte
+  Agusan del Sur
+  Aklan
+  Albay
+  Antique
+  Apayao
+  Aurora
+  Basilan
+  Bataan
+  Batanes
+  Batangas
+  Benguet
+  Bicol
+  Biliran
+  Bohol
+  Bukidnon
+  Bulacan
+  Cagayan
+  Cagayan Valley
+  Calabarzon
+  Camarines Norte
+  Camarines Sur
+  Camiguin
+  Capiz
+  Caraga
+  Catanduanes
+  Cavite
+  Cebu
+  Central Luzon
+  Central Visayas
+  Cordillera Administrative
+  Cotabato
+  Davao
+  Davao de Oro
+  Davao del Norte
+  Davao del Sur
+  Davao Occidental
+  Davao Oriental
+  Dinagat Islands
+  Eastern Samar
+  Eastern Visayas
+  Guimaras
+  Ifugao
+  Ilocos
+  Ilocos Norte
+  Ilocos Sur
+  Iloilo
+  Isabela
+  Kalinga
+  La Union
+  Laguna
+  Lanao del Norte
+  Lanao del Sur
+  Leyte
+  Maguindanao del Norte
+  Maguindanao del Sur
+  Marinduque
+  Masbate
+  Metro Manila
+  Mimaropa
+  Misamis Occidental
+  Misamis Oriental
+  Mountain Province
+  Muslim Mindanao
+  Negros Island Region
+  Negros Occidental
+  Negros Oriental
+  Northern Mindanao
+  Northern Samar
+  Nueva Ecija
+  Nueva Vizcaya
+  Occidental Mindoro
+  Oriental Mindoro
+  Palawan
+  Pampanga
+  Pangasinan
+  Quezon
+  Quirino
+  Rizal
+  Romblon
+  Samar
+  Sarangani
+  Siquijor
+  Soccsksargen
+  Sorsogon
+  South Cotabato
+  Southern Leyte
+  Sultan Kudarat
+  Sulu
+  Surigao del Norte
+  Surigao del Sur
+  Tarlac
+  Tawi-Tawi
+  Western Visayas
+  Zambales
+  Zamboanga del Norte
+  Zamboanga del Sur
+  Zamboanga Peninsula
+  Zamboanga Sibugay
+
+Pitcairn Islands (PN)
+  Pitcairn Islands
+
+Poland (PL)
+  Greater Poland
+  Holy Cross
+  Kuyavia-Pomerania
+  Lesser Poland
+  Łódź
+  Lower Silesia
+  Lublin
+  Lubusz
+  Mazovia
+  Opole
+  Podlachia
+  Pomerania
+  Silesia
+  Subcarpathia
+  Warmia-Masuria
+  West Pomerania
+
+Portugal (PT)
+  Aveiro
+  Azores
+  Beja
+  Braga
+  Bragança
+  Castelo Branco
+  Coimbra
+  Évora
+  Faro
+  Guarda
+  Leiria
+  Lisbon
+  Madeira
+  Portalegre
+  Porto
+  Santarém
+  Setúbal
+  Viana do Castelo
+  Vila Real
+  Viseu
+
+Puerto Rico (PR)
+  Puerto Rico
+
+Qatar (QA)
+  Al Daayen
+  Al Khor
+  Al Rayyan
+  Al Wakrah
+  Ash Shīḩānīyah
+  Doha
+  Madinat ash Shamal
+  Umm Salal
+
+Réunion (RE)
+  Réunion
+
+Romania (RO)
+  Alba
+  Arad
+  Argeș
+  Bacău
+  Bihor
+  Bistriţa-Năsăud
+  Botoşani
+  Brăila
+  Braşov
+  Bucharest
+  Buzău
+  Călărași
+  Caraș-Severin
+  Cluj
+  Constanța
+  Covasna
+  Dâmbovița
+  Dolj
+  Galați
+  Giurgiu
+  Gorj
+  Harghita
+  Hunedoara
+  Ialomița
+  Iași
+  Ilfov
+  Maramureş
+  Mehedinți
+  Mureş
+  Neamţ
+  Olt
+  Prahova
+  Sălaj
+  Satu Mare
+  Sibiu
+  Suceava
+  Teleorman
+  Timiș
+  Tulcea
+  Vâlcea
+  Vaslui
+  Vrancea
+
+Russia (RU)
+  Adygea
+  Altai
+  Altai Krai
+  Amur
+  Arkhangelsk
+  Astrakhan
+  Bashkortostan
+  Belgorod
+  Bryansk
+  Buryat
+  Chechen
+  Chelyabinsk
+  Chukotka Okrug
+  Chuvash
+  Dagestan
+  Ingushetia
+  Irkutsk
+  Ivanovo
+  Jewish
+  Kabardino-Balkar
+  Kaliningrad
+  Kalmykia
+  Kaluga
+  Kamchatka Krai
+  Karachay-Cherkess
+  Karelia
+  Kemerovo
+  Khabarovsk Krai
+  Khakassia
+  Khanty-Mansi
+  Kirov
+  Komi
+  Kostroma
+  Krasnodar Krai
+  Krasnoyarsk Krai
+  Kurgan
+  Kursk
+  Leningrad
+  Lipetsk
+  Magadan
+  Mari El
+  Mordovia
+  Moscow
+  Moscow Province
+  Murmansk
+  Nenets
+  Nizhny Novgorod
+  North Ossetia-Alania
+  Novgorod
+  Novosibirsk
+  Omsk
+  Orenburg
+  Oryol
+  Penza
+  Perm Krai
+  Primorsky Krai
+  Pskov
+  Rostov
+  Ryazan
+  Saint Petersburg
+  Sakha
+  Sakhalin
+  Samara
+  Saratov
+  Smolensk
+  Stavropol Krai
+  Sverdlovsk
+  Tambov
+  Tatarstan
+  Tomsk
+  Tula
+  Tuva
+  Tver
+  Tyumen
+  Udmurt
+  Ulyanovsk
+  Vladimir
+  Volgograd
+  Vologda
+  Voronezh
+  Yamalo-Nenets Okrug
+  Yaroslavl
+  Zabaykalsky Krai
+
+Rwanda (RW)
+  Eastern
+  Kigali
+  Northern
+  Southern
+  Western
+
+Samoa (WS)
+  A’ana
+  Aiga-i-le-Tai
+  Atua
+  Fa’asaleleaga
+  Gaga’emauga
+  Gaga’ifomauga
+  Palauli
+  Satupa’itea
+  Tuamasaga
+  Va’a-o-Fonoti
+  Vaisigano
+
+San Marino (SM)
+  Acquaviva
+  Borgo Maggiore
+  Chiesanuova
+  Domagnano
+  Faetano
+  Fiorentino
+  Montegiardino
+  San Marino
+  Serravalle
+
+São Tomé & Príncipe (ST)
+  Água Grande
+  Cantagalo
+  Caué
+  Lembá
+  Lobata
+  Mé-Zóchi
+  Príncipe
+
+Sark (CQ)
+  Sark
+
+Saudi Arabia (SA)
+  Al Bahah
+  Al Jawf
+  Al Madinah
+  Al-Qassim
+  Asir
+  Eastern
+  Ha’il
+  Jizan
+  Makkah
+  Najran
+  Northern Borders
+  Riyadh
+  Tabuk
+
+Senegal (SN)
+  Dakar
+  Diourbel
+  Fatick
+  Kaffrine
+  Kaolack
+  Kédougou
+  Kolda
+  Louga
+  Matam
+  Saint-Louis
+  Sédhiou
+  Tambacounda
+  Thiès
+  Ziguinchor
+
+Serbia (RS)
+  Beograd
+  Bor
+  Braničevo
+  Jablanica
+  Kolubara
+  Kosovo-Metohija
+  Mačva
+  Moravica
+  Nišava
+  Pčinja
+  Pirot
+  Podunavlje
+  Pomoravlje
+  Rasina
+  Raška
+  Šumadija
+  Toplica
+  Vojvodina
+  Zaječar
+  Zlatibor
+
+Seychelles (SC)
+  Anse aux Pins
+  Anse Boileau
+  Anse Etoile
+  Anse Royale
+  Au Cap
+  Baie Lazare
+  Baie Sainte Anne
+  Beau Vallon
+  Bel Air
+  Bel Ombre
+  Cascade
+  Glacis
+  Grand’Anse Mahé
+  Grand’Anse Praslin
+  Ile Perseverance I
+  Ile Perseverance II
+  La Digue
+  La Rivière Anglaise
+  Les Mamelles
+  Mont Buxton
+  Mont Fleuri
+  Plaisance
+  Pointe La Rue
+  Port Glaud
+  Roche Caiman
+  Saint Louis
+  Takamaka
+
+Sierra Leone (SL)
+  Eastern
+  North Western
+  Northern
+  Southern
+  Western Area
+
+Singapore (SG)
+  Central Singapore
+  North East
+  North West
+  Singapore
+  South East
+  South West
+
+Sint Maarten (SX)
+  Sint Maarten
+
+Slovakia (SK)
+  Banská Bystrica
+  Bratislava
+  Košice
+  Nitra
+  Prešov
+  Trenčín
+  Trnava
+  Žilina
+
+Slovenia (SI)
+  Ajdovščina
+  Ankaran
+  Apače
+  Beltinci
+  Benedikt
+  Bistrica ob Sotli
+  Bled
+  Bloke
+  Bohinj
+  Borovnica
+  Bovec
+  Braslovče
+  Brda
+  Brežice
+  Brezovica
+  Cankova
+  Celje
+  Cerklje na Gorenjskem
+  Cerknica
+  Cerkno
+  Cerkvenjak
+  Cirkulane
+  Črenšovci
+  Črna na Koroškem
+  Črnomelj
+  Destrnik
+  Divača
+  Dobje
+  Dobrepolje
+  Dobrna
+  Dobrova–Polhov Gradec
+  Dobrovnik
+  Dol pri Ljubljani
+  Dolenjske Toplice
+  Domžale
+  Dornava
+  Dravograd
+  Duplek
+  Gorenja Vas–Poljane
+  Gorišnica
+  Gorje
+  Gornja Radgona
+  Gornji Grad
+  Gornji Petrovci
+  Grad
+  Grosuplje
+  Hajdina
+  Hoče–Slivnica
+  Hodoš
+  Horjul
+  Hrastnik
+  Hrpelje–Kozina
+  Idrija
+  Ig
+  Ilirska Bistrica
+  Ivančna Gorica
+  Izola
+  Jesenice
+  Jezersko
+  Juršinci
+  Kamnik
+  Kanal
+  Kidričevo
+  Kobarid
+  Kobilje
+  Kočevje
+  Komen
+  Komenda
+  Koper
+  Kostanjevica na Krki
+  Kostel
+  Kozje
+  Kranj
+  Kranjska Gora
+  Križevci
+  Krško
+  Kungota
+  Kuzma
+  Laško
+  Lenart
+  Lendava
+  Litija
+  Ljubljana
+  Ljubno
+  Ljutomer
+  Log–Dragomer
+  Logatec
+  Loška Dolina
+  Loški Potok
+  Lovrenc na Pohorju
+  Luče
+  Lukovica
+  Majšperk
+  Makole
+  Maribor
+  Markovci
+  Medvode
+  Mengeš
+  Metlika
+  Mežica
+  Miklavž na Dravskem Polju
+  Miren–Kostanjevica
+  Mirna
+  Mirna Peč
+  Mislinja
+  Mokronog–Trebelno
+  Moravče
+  Moravske Toplice
+  Mozirje
+  Murska Sobota
+  Muta
+  Naklo
+  Nazarje
+  Nova Gorica
+  Novo Mesto
+  Odranci
+  Oplotnica
+  Ormož
+  Osilnica
+  Pesnica
+  Piran
+  Pivka
+  Podčetrtek
+  Podlehnik
+  Podvelka
+  Poljčane
+  Polzela
+  Postojna
+  Prebold
+  Preddvor
+  Prevalje
+  Ptuj
+  Puconci
+  Rače–Fram
+  Radeče
+  Radenci
+  Radlje ob Dravi
+  Radovljica
+  Ravne na Koroškem
+  Razkrižje
+  Rečica ob Savinji
+  Renče–Vogrsko
+  Ribnica
+  Ribnica na Pohorju
+  Rogaška Slatina
+  Rogašovci
+  Rogatec
+  Ruše
+  Šalovci
+  Selnica ob Dravi
+  Semič
+  Šempeter–Vrtojba
+  Šenčur
+  Šentilj
+  Šentjernej
+  Šentjur
+  Šentrupert
+  Sevnica
+  Sežana
+  Škocjan
+  Škofja Loka
+  Škofljica
+  Slovenj Gradec
+  Slovenska Bistrica
+  Slovenske Konjice
+  Šmarje pri Jelšah
+  Šmarješke Toplice
+  Šmartno ob Paki
+  Šmartno pri Litiji
+  Sodražica
+  Solčava
+  Šoštanj
+  Središče ob Dravi
+  Starše
+  Štore
+  Straža
+  Sveta Ana
+  Sveta Trojica v Slovenskih Goricah
+  Sveti Andraž v Slovenskih Goricah
+  Sveti Jurij
+  Sveti Jurij v Slovenskih Goricah
+  Sveti Tomaž
+  Tabor
+  Tišina
+  Tolmin
+  Trbovlje
+  Trebnje
+  Trnovska Vas
+  Tržič
+  Trzin
+  Turnišče
+  Velenje
+  Velika Polana
+  Velike Lašče
+  Veržej
+  Videm
+  Vipava
+  Vitanje
+  Vodice
+  Vojnik
+  Vransko
+  Vrhnika
+  Vuzenica
+  Zagorje ob Savi
+  Žalec
+  Zavrč
+  Železniki
+  Žetale
+  Žiri
+  Žirovnica
+  Zreče
+  Žužemberk
+
+Solomon Islands (SB)
+  Central
+  Choiseul
+  Guadalcanal
+  Honiara
+  Isabel
+  Makira-Ulawa
+  Malaita
+  Rennell and Bellona
+  Temotu
+  Western
+
+Somalia (SO)
+  Awdal
+  Bakool
+  Banaadir
+  Bari
+  Bay, Somalia
+  Galguduud
+  Gedo
+  Hiran
+  Lower Juba
+  Lower Shebelle
+  Middle Juba
+  Middle Shebelle
+  Mudug
+  Nugal
+  Sanaag
+  Sool
+  Togdheer
+  Woqooyi Galbeed
+
+South Africa (ZA)
+  Eastern Cape
+  Free State
+  Gauteng
+  KwaZulu-Natal
+  Limpopo
+  Mpumalanga
+  North West
+  Northern Cape
+  Western Cape
+
+South Georgia & South Sandwich Islands (GS)
+  South Georgia & South Sandwich Islands
+
+South Korea (KR)
+  Busan
+  Daegu
+  Daejeon
+  Gangwon
+  Gwangju City
+  Gyeonggi
+  Incheon
+  Jeju
+  North Chungcheong
+  North Gyeongsang
+  North Jeolla
+  Sejong
+  Seoul
+  South Chungcheong
+  South Gyeongsang
+  South Jeolla
+  Ulsan
+
+South Sudan (SS)
+  Central Equatoria
+  Eastern Equatoria
+  Jonglei
+  Lakes
+  Northern Bahr el Ghazal
+  Unity
+  Upper Nile
+  Warrap
+  Western Bahr el Ghazal
+  Western Equatoria
+
+Spain (ES)
+  Andalusia
+  Aragon
+  Asturias
+  Balearic Islands
+  Basque Country
+  Canary Islands
+  Cantabria
+  Castile and León
+  Castile-La Mancha
+  Catalonia
+  Ceuta
+  Extremadura
+  Galicia
+  La Rioja
+  Madrid Autonomous Community
+  Melilla
+  Murcia Region
+  Navarra Chartered Community
+  Valencian Community
+
+Sri Lanka (LK)
+  Ampara
+  Anuradhapura
+  Badulla
+  Batticaloa
+  Central
+  Colombo
+  Eastern
+  Galle
+  Gampaha
+  Hambantota
+  Jaffna
+  Kalutara
+  Kandy
+  Kegalle
+  Kilinochchi
+  Kurunegala
+  Mannar
+  Matale
+  Matara
+  Moneragala
+  Mullaitivu
+  North Central
+  North Western
+  Northern
+  Nuwara Eliya
+  Polonnaruwa
+  Puttalam
+  Ratnapura
+  Sabaragamuwa
+  Southern
+  Trincomalee
+  Uva
+  Vavuniya
+  Western
+
+St. Barthélemy (BL)
+  St. Barthélemy
+
+St. Helena, Ascension & Tristan da Cunha (SH)
+  Ascension Island
+  Saint Helena
+  Tristan da Cunha
+
+St. Kitts & Nevis (KN)
+  Christ Church Nichola Town
+  Nevis
+  Saint Anne Sandy Point
+  Saint George Basseterre
+  Saint George Gingerland
+  Saint James Windward
+  Saint John Capisterre
+  Saint John Figtree
+  Saint Kitts
+  Saint Mary Cayon
+  Saint Paul Capisterre
+  Saint Paul Charlestown
+  Saint Peter Basseterre
+  Saint Thomas Lowland
+  Saint Thomas Middle Island
+  Trinity Palmetto Point
+
+St. Lucia (LC)
+  Anse la Raye
+  Canaries
+  Castries
+  Choiseul
+  Dennery
+  Gros Islet
+  Laborie
+  Micoud
+  Soufrière
+  Vieux Fort
+
+St. Martin (MF)
+  St. Martin
+
+St. Pierre & Miquelon (PM)
+  St. Pierre & Miquelon
+
+St. Vincent & Grenadines (VC)
+  Charlotte
+  Grenadines
+  Saint Andrew
+  Saint David
+  Saint George
+  Saint Patrick
+
+Sudan (SD)
+  Al Jazirah
+  Al Qadarif
+  Blue Nile
+  Central Darfur
+  East Darfur
+  Kassala
+  Khartoum
+  North Darfur
+  North Kurdufan
+  Northern
+  Red Sea
+  River Nile
+  Sennar
+  South Darfur
+  South Kurdufan
+  West Darfur
+  West Kurdufan
+  White Nile
+
+Suriname (SR)
+  Brokopondo
+  Commewijne
+  Coronie
+  Marowijne
+  Nickerie
+  Para
+  Paramaribo
+  Saramacca
+  Sipaliwini
+  Wanica
+
+Svalbard & Jan Mayen (SJ)
+  Svalbard & Jan Mayen
+
+Sweden (SE)
+  Blekinge
+  Dalarna
+  Gävleborg
+  Gotland
+  Halland
+  Jämtland
+  Jönköping
+  Kalmar
+  Kronoberg
+  Norrbotten
+  Örebro
+  Östergötland
+  Skåne
+  Södermanland
+  Stockholm
+  Uppsala
+  Värmland
+  Västerbotten
+  Västernorrland
+  Västmanland
+  Västra Götaland
+
+Switzerland (CH)
+  Aargau
+  Appenzell Ausserrhoden
+  Appenzell Innerrhoden
+  Basel-Landschaft
+  Basel-Stadt
+  Bern
+  Fribourg
+  Geneva
+  Glarus
+  Graubünden
+  Jura
+  Lucerne
+  Neuchâtel
+  Nidwalden
+  Obwalden
+  Schaffhausen
+  Schwyz
+  Solothurn
+  St. Gallen
+  Thurgau
+  Ticino
+  Uri
+  Valais
+  Vaud
+  Zug
+  Zürich
+
+Syria (SY)
+  Al-Hasakah
+  Aleppo
+  Ar-Raqqah
+  As-Suwayda
+  Damascus
+  Daraa
+  Deir ez-Zor
+  Hama
+  Homs
+  Idlib
+  Latakia
+  Quneitra
+  Rif Dimashq
+  Tartus
+
+Taiwan (TW)
+  Changhua
+  Chiayi
+  Chiayi County
+  Hsinchu
+  Hsinchu County
+  Hualien
+  Kaohsiung
+  Keelung
+  Kinmen
+  Lienchiang
+  Miaoli
+  Nantou
+  New Taipei
+  Penghu
+  Pingtung
+  Taichung
+  Tainan
+  Taipei
+  Taitung
+  Taoyuan
+  Yilan
+  Yunlin
+
+Tajikistan (TJ)
+  Dushanbe
+  Gorno-Badakhshan
+  Khatlon
+  Nohiyahoi Tobei Jumhurí
+  Sughd
+
+Tanzania (TZ)
+  Arusha
+  Dar es Salaam
+  Dodoma
+  Geita
+  Iringa
+  Kagera
+  Katavi
+  Kigoma
+  Kilimanjaro
+  Lindi
+  Manyara
+  Mara
+  Mbeya
+  Morogoro
+  Mtwara
+  Mwanza
+  Njombe
+  North Pemba
+  Pwani
+  Rukwa
+  Ruvuma
+  Shinyanga
+  Simiyu
+  Singida
+  Songwe
+  South Pemba
+  Tabora
+  Tanga
+  Zanzibar Central/South
+  Zanzibar North
+  Zanzibar Urban/West
+
+Thailand (TH)
+  Amnat Charoen
+  Ang Thong
+  Bangkok
+  Bueng Kan
+  Buri Ram
+  Chachoengsao
+  Chai Nat
+  Chaiyaphum
+  Chanthaburi
+  Chiang Mai
+  Chiang Rai
+  Chon Buri
+  Chumphon
+  Kalasin
+  Kamphaeng Phet
+  Kanchanaburi
+  Khon Kaen
+  Krabi
+  Lampang
+  Lamphun
+  Loei
+  Lopburi
+  Mae Hong Son
+  Maha Sarakham
+  Mukdahan
+  Nakhon Nayok
+  Nakhon Pathom
+  Nakhon Phanom
+  Nakhon Ratchasima
+  Nakhon Sawan
+  Nakhon Si Thammarat
+  Nan
+  Narathiwat
+  Nong Bua Lam Phu
+  Nong Khai
+  Nonthaburi
+  Pathum Thani
+  Pattani
+  Pattaya
+  Phang Nga
+  Phatthalung
+  Phayao
+  Phetchabun
+  Phetchaburi
+  Phichit
+  Phitsanulok
+  Phra Nakhon Si Ayutthaya
+  Phrae
+  Phuket
+  Prachin Buri
+  Prachuap Khiri Khan
+  Ranong
+  Ratchaburi
+  Rayong
+  Roi Et
+  Sa Kaeo
+  Sakon Nakhon
+  Samut Prakan
+  Samut Sakhon
+  Samut Songkhram
+  Saraburi
+  Satun
+  Si Sa Ket
+  Sing Buri
+  Songkhla
+  Sukhothai
+  Suphanburi
+  Surat Thani
+  Surin
+  Tak
+  Trang
+  Trat
+  Ubon Ratchathani
+  Udon Thani
+  Uthai Thani
+  Uttaradit
+  Yala
+  Yasothon
+
+Timor-Leste (TL)
+  Aileu
+  Ainaro
+  Baucau
+  Bobonaro
+  Cova Lima
+  Dili
+  Ermera
+  Lautém
+  Liquiçá
+  Manatuto
+  Manufahi
+  Oecusse
+  Viqueque
+
+Togo (TG)
+  Centrale
+  Kara
+  Maritime
+  Plateaux
+  Savanes
+
+Tokelau (TK)
+  Tokelau
+
+Tonga (TO)
+  Haʻapai
+  ʻEua
+  Niuas
+  Tongatapu
+  Vavaʻu
+
+Trinidad & Tobago (TT)
+  Arima
+  Chaguanas
+  Couva-Tabaquite-Talparo
+  Diego Martin
+  Mayaro-Rio Claro
+  Penal-Debe
+  Point Fortin
+  Port of Spain
+  Princes Town
+  San Fernando
+  San Juan-Laventille
+  Sangre Grande
+  Siparia
+  Tobago
+  Tunapuna-Piarco
+
+Tristan da Cunha (TA)
+  Tristan da Cunha
+
+Tunisia (TN)
+  Ariana
+  Béja
+  Ben Arous
+  Bizerte
+  Gabès
+  Gafsa
+  Jendouba
+  Kairouan
+  Kasserine
+  Kebili
+  Kef
+  Mahdia
+  Manouba
+  Medenine
+  Monastir
+  Nabeul
+  Sfax
+  Sidi Bouzid
+  Siliana
+  Sousse
+  Tataouine
+  Tozeur
+  Tunis
+  Zaghouan
+
+Türkiye (TR)
+  Adana
+  Adıyaman
+  Afyonkarahisar
+  Ağrı
+  Aksaray
+  Amasya
+  Ankara
+  Antalya
+  Ardahan
+  Artvin
+  Aydın
+  Balıkesir
+  Bartın
+  Batman
+  Bayburt
+  Bilecik
+  Bingöl
+  Bitlis
+  Bolu
+  Burdur
+  Bursa
+  Çanakkale
+  Çankırı
+  Çorum
+  Denizli
+  Diyarbakır
+  Düzce
+  Edirne
+  Elazığ
+  Erzincan
+  Erzurum
+  Eskişehir
+  Gaziantep
+  Giresun
+  Gümüşhane
+  Hakkâri
+  Hatay
+  Iğdır
+  Isparta
+  Istanbul
+  Izmir
+  Kahramanmaraş
+  Karabük
+  Karaman
+  Kars
+  Kastamonu
+  Kayseri
+  Kilis
+  Kırıkkale
+  Kırklareli
+  Kırşehir
+  Kocaeli
+  Konya
+  Kütahya
+  Malatya
+  Manisa
+  Mardin
+  Mersin
+  Muğla
+  Muş
+  Nevşehir
+  Niğde
+  Ordu
+  Osmaniye
+  Rize
+  Sakarya
+  Samsun
+  Şanlıurfa
+  Siirt
+  Sinop
+  Sivas
+  Şırnak
+  Tekirdağ
+  Tokat
+  Trabzon
+  Tunceli
+  Uşak
+  Van
+  Yalova
+  Yozgat
+  Zonguldak
+
+Turkmenistan (TM)
+  Ahal
+  Aşgabat
+  Balkan
+  Daşoguz
+  Lebap
+  Mary
+
+Turks & Caicos Islands (TC)
+  Turks & Caicos Islands
+
+Tuvalu (TV)
+  Funafuti
+  Nanumanga
+  Nanumea
+  Niutao
+  Nui
+  Nukufetau
+  Nukulaelae
+  Vaitupu
+
+U.S. Outlying Islands (UM)
+  Baker Island
+  Howland Island
+  Jarvis Island
+  Johnston Atoll
+  Kingman Reef
+  Midway Atoll
+  Navassa Island
+  Palmyra Atoll
+  Wake Island
+
+U.S. Virgin Islands (VI)
+  U.S. Virgin Islands
+
+Uganda (UG)
+  Abim
+  Adjumani
+  Agago
+  Alebtong
+  Amolatar
+  Amudat
+  Amuria
+  Amuru
+  Apac
+  Arua
+  Budaka
+  Bududa
+  Bugiri
+  Bugweri
+  Buhweju
+  Buikwe
+  Bukedea
+  Bukomansibi
+  Bukwa
+  Bulambuli
+  Buliisa
+  Bundibugyo
+  Bunyangabu
+  Bushenyi
+  Busia
+  Butaleja
+  Butambala
+  Butebo
+  Buvuma
+  Buyende
+  Central
+  Dokolo
+  Eastern
+  Gomba
+  Gulu
+  Hoima
+  Ibanda
+  Iganga
+  Isingiro
+  Jinja
+  Kaabong
+  Kabale
+  Kabarole
+  Kaberamaido
+  Kagadi
+  Kakumiro
+  Kalaki
+  Kalangala
+  Kaliro
+  Kalungu
+  Kampala
+  Kamuli
+  Kamwenge
+  Kanungu
+  Kapchorwa
+  Kapelebyong
+  Karenga
+  Kasanda
+  Kasese
+  Katakwi
+  Kayunga
+  Kazo
+  Kibaale
+  Kiboga
+  Kibuku
+  Kikuube
+  Kiruhura
+  Kiryandongo
+  Kisoro
+  Kitagwenda
+  Kitgum
+  Koboko
+  Kole
+  Kotido
+  Kumi
+  Kwania
+  Kween
+  Kyankwanzi
+  Kyegegwa
+  Kyenjojo
+  Kyotera
+  Lamwo
+  Lira
+  Luuka
+  Luwero
+  Lwengo
+  Lyantonde
+  Madi-Okollo
+  Manafwa
+  Maracha
+  Masaka
+  Masindi
+  Mayuge
+  Mbale
+  Mbarara
+  Mitooma
+  Mityana
+  Moroto
+  Moyo
+  Mpigi
+  Mubende
+  Mukono
+  Nabilatuk
+  Nakapiripirit
+  Nakaseke
+  Nakasongola
+  Namayingo
+  Namisindwa
+  Namutumba
+  Napak
+  Nebbi
+  Ngora
+  Northern
+  Ntoroko
+  Ntungamo
+  Nwoya
+  Obongi
+  Otuke
+  Oyam
+  Pader
+  Pakwach
+  Pallisa
+  Rakai
+  Rubanda
+  Rubirizi
+  Rukiga
+  Rukungiri
+  Rwampara
+  Sembabule
+  Serere
+  Sheema
+  Sironko
+  Soroti
+  Tororo
+  Wakiso
+  Western
+  Yumbe
+  Zombo
+  Zombo²
+
+Ukraine (UA)
+  Cherkashchyna
+  Chernihivshchyna
+  Chernivtsi Oblast
+  Crimea
+  Dnipropetrovshchyna
+  Donechchyna
+  Kharkivshchyna
+  Khersonshchyna
+  Khmelnychchyna
+  Kirovohradschyna
+  Kyiv
+  Kyivshchyna
+  Luhanshchyna
+  Lvivshchyna
+  Mykolayivschyna
+  Odeshchyna
+  Poltavshchyna
+  Prykarpattia
+  Rivnenshchyna
+  Sevastopol
+  Sumshchyna
+  Ternopilshchyna
+  Vinnychchyna
+  Volyn
+  Zakarpattia
+  Zaporizhzhya
+  Zhytomyrshchyna
+
+United Arab Emirates (AE)
+  Abu Dhabi
+  Ajman
+  Dubai
+  Fujairah
+  Ras al-Khaimah
+  Sharjah
+  Umm al-Quwain
+
+United Kingdom (GB)
+  Aberdeen
+  Aberdeenshire
+  Anglesey
+  Angus
+  Antrim and Newtownabbey
+  Ards and North Down
+  Argyll and Bute
+  Armagh, Banbridge and Craigavon
+  Barking and Dagenham
+  Barnet
+  Barnsley
+  Bath and North East Somerset
+  Bedford
+  Belfast
+  Bexley
+  Birmingham
+  Blackburn with Darwen
+  Blackpool
+  Blaenau Gwent
+  Bolton
+  Bournemouth, Christchurch and Poole
+  Bracknell Forest
+  Bradford
+  Brent
+  Bridgend
+  Brighton and Hove
+  Bristol
+  Bromley
+  Buckinghamshire
+  Bury
+  Caerphilly
+  Calderdale
+  Cambridgeshire
+  Camden
+  Cardiff
+  Carmarthenshire
+  Causeway Coast and Glens
+  Central Bedfordshire
+  Ceredigion
+  Cheshire East
+  Cheshire West and Chester
+  Clackmannanshire
+  Conwy
+  Cornwall
+  Coventry
+  Croydon
+  Cumbria
+  Darlington
+  Denbighshire
+  Derby
+  Derbyshire
+  Derry and Strabane
+  Devon
+  Doncaster
+  Dorset
+  Dudley
+  Dumfries and Galloway
+  Dundee
+  Durham
+  Ealing
+  East Ayrshire
+  East Dunbartonshire
+  East Lothian
+  East Renfrewshire
+  East Riding of Yorkshire
+  East Sussex
+  Edinburgh
+  Enfield
+  England
+  Essex
+  Falkirk
+  Fermanagh and Omagh
+  Fife
+  Flintshire
+  Gateshead
+  Glasgow
+  Gloucestershire
+  Greenwich
+  Gwynedd
+  Hackney
+  Halton
+  Hammersmith and Fulham
+  Hampshire
+  Haringey
+  Harrow
+  Hartlepool
+  Havering
+  Herefordshire
+  Hertfordshire
+  Highland
+  Hillingdon
+  Hounslow
+  Inverclyde
+  Isle of Wight
+  Isles of Scilly
+  Islington
+  Kensington and Chelsea
+  Kent
+  Kingston upon Hull
+  Kingston upon Thames
+  Kirklees
+  Knowsley
+  Lambeth
+  Lancashire
+  Leeds
+  Leicester
+  Leicestershire
+  Lewisham
+  Lincolnshire
+  Lisburn and Castlereagh
+  Liverpool
+  London
+  Luton
+  Manchester
+  Medway
+  Merthyr Tydfil
+  Merton
+  Mid and East Antrim
+  Mid Ulster
+  Middlesbrough
+  Midlothian
+  Milton Keynes
+  Monmouthshire
+  Moray
+  Neath Port Talbot
+  Newcastle upon Tyne
+  Newham
+  Newport
+  Newry, Mourne and Down
+  Norfolk
+  North Ayrshire
+  North East Lincolnshire
+  North Lanarkshire
+  North Lincolnshire
+  North Northamptonshire
+  North Somerset
+  North Tyneside
+  North Yorkshire
+  Northern Ireland
+  Northumberland
+  Nottingham
+  Nottinghamshire
+  Oldham
+  Orkney Islands
+  Outer Hebrides
+  Oxfordshire
+  Pembrokeshire
+  Perth and Kinross
+  Peter
+  Plymouth
+  Portsmouth
+  Powys
+  Reading
+  Redbridge
+  Redcar and Cleveland
+  Renfrewshire
+  Rhondda Cynon Taf
+  Richmond upon Thames
+  Rochdale
+  Rotherham
+  Rutland
+  Saint Helens
+  Salford
+  Sandwell
+  Scotland
+  Scottish Borders
+  Sefton
+  Sheffield
+  Shetland
+  Shropshire
+  Slough
+  Solihull
+  Somerset
+  South Ayrshire
+  South Gloucestershire
+  South Lanarkshire
+  South Tyneside
+  Southampton
+  Southend-on-Sea
+  Southwark
+  Staffordshire
+  Stirling
+  Stockport
+  Stockton-on-Tees
+  Stoke-on-Trent
+  Suffolk
+  Sunderland
+  Surrey
+  Sutton
+  Swansea
+  Swindon
+  Tameside
+  Telford and Wrekin
+  Thurrock
+  Torbay
+  Torfaen
+  Tower Hamlets
+  Trafford
+  Vale of Glamorgan
+  Wakefield
+  Wales
+  Walsall
+  Waltham Forest
+  Wandsworth
+  Warrington
+  Warwickshire
+  West Berkshire
+  West Dunbartonshire
+  West Lothian
+  West Northamptonshire
+  West Sussex
+  Westminster
+  Wigan
+  Wiltshire
+  Windsor and Maidenhead
+  Wirral
+  Wokingham
+  Wolverhampton
+  Worcestershire
+  Wrexham
+  York
+
+United States (US)
+  Alabama
+  Alaska
+  American Samoa
+  Arizona
+  Arkansas
+  California
+  Colorado
+  Connecticut
+  Delaware
+  Florida
+  Georgia
+  Guam
+  Hawaii
+  Idaho
+  Illinois
+  Indiana
+  Iowa
+  Kansas
+  Kentucky
+  Louisiana
+  Maine
+  Maryland
+  Massachusetts
+  Michigan
+  Minnesota
+  Mississippi
+  Missouri
+  Montana
+  Nebraska
+  Nevada
+  New Hampshire
+  New Jersey
+  New Mexico
+  New York
+  North Carolina
+  North Dakota
+  Northern Mariana Islands
+  Ohio
+  Oklahoma
+  Oregon
+  Pennsylvania
+  Puerto Rico
+  Rhode Island
+  South Carolina
+  South Dakota
+  Tennessee
+  Texas
+  U.S. Outlying Islands
+  U.S. Virgin Islands
+  Utah
+  Vermont
+  Virginia
+  Washington
+  Washington DC
+  West Virginia
+  Wisconsin
+  Wyoming
+
+Uruguay (UY)
+  Artigas
+  Canelones
+  Cerro Largo
+  Colonia
+  Durazno
+  Flores
+  Florida
+  Lavalleja
+  Maldonado
+  Montevideo
+  Paysandú
+  Río Negro
+  Rivera
+  Rocha
+  Salto
+  San José
+  Soriano
+  Tacuarembó
+  Treinta y Tres
+
+Uzbekistan (UZ)
+  Andijan
+  Bukhara
+  Fergana
+  Jizzakh
+  Karakalpakstan
+  Namangan
+  Navoiy
+  Qashqadaryo
+  Samarqand
+  Sirdaryo
+  Surxondaryo
+  Tashkent
+  Tashkent Province
+  Xorazm
+
+Vanuatu (VU)
+  Malampa
+  Penama
+  Sanma
+  Shefa
+  Tafea
+  Torba
+
+Vatican City (VA)
+  Vatican City
+
+Venezuela (VE)
+  Amazonas
+  Anzoátegui
+  Apure
+  Aragua
+  Barinas
+  Bolívar
+  Capital
+  Carabobo
+  Cojedes
+  Delta Amacuro
+  Falcón
+  Federal Dependencies
+  Guárico
+  Lara
+  Mérida
+  Miranda
+  Monagas
+  Nueva Esparta
+  Portuguesa
+  Sucre
+  Táchira
+  Trujillo
+  Vargas
+  Yaracuy
+  Zulia
+
+Vietnam (VN)
+  An Giang
+  Bắc Ninh
+  Cà Mau
+  Cần Thơ
+  Cao Bằng
+  Đà Nẵng
+  Đắk Lắk
+  Điện Biên
+  Đồng Nai
+  Đồng Tháp
+  Gia Lai
+  Hà Tĩnh
+  Hải Phòng
+  Hanoi
+  Ho Chi Minh City
+  Huế
+  Hưng Yên
+  Khánh Hòa
+  Lai Châu
+  Lâm Đồng
+  Lạng Sơn
+  Lào Cai
+  Nghệ An
+  Ninh Bình
+  Phú Thọ
+  Quảng Ngãi
+  Quảng Ninh
+  Quảng Trị
+  Sơn La
+  Tây Ninh
+  Thái Nguyên
+  Thanh Hóa
+  Tuyên Quang
+  Vĩnh Long
+
+Wallis & Futuna (WF)
+  Alo
+  Sigave
+  Uvea
+
+Western Sahara (EH)
+  Western Sahara
+
+Yemen (YE)
+  ’Adan
+  Abyan
+  Al Bayda
+  Al Hudaydah
+  Al Jawf
+  Al Mahrah
+  Al Mahwit
+  Amanat Al Asimah
+  Amran
+  Arkhabil Suqutra
+  Dhale
+  Dhamar
+  Hadramaut
+  Hajjah
+  Ibb
+  Lahij
+  Ma’rib
+  Raymah
+  Sa’dah
+  Sana’a
+  Shabwah
+  Taiz
+
+Zambia (ZM)
+  Central
+  Copperbelt
+  Eastern
+  Luapula
+  Lusaka
+  Muchinga
+  North-Western
+  Northern
+  Southern
+  Western
+
+Zimbabwe (ZW)
+  Bulawayo
+  Harare
+  Manicaland
+  Mashonaland Central
+  Mashonaland East
+  Mashonaland West
+  Masvingo
+  Matabeleland North
+  Matabeleland South
+  Midlands

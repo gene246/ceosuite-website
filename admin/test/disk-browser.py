@@ -11,11 +11,12 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Continue", exact=True).click()
     page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
     page.get_by_role("button", name="Sign in").click()
+    page.locator("[data-tab=changes]").click()
     publish = page.get_by_role("button", name="Publish To Website", exact=True)
     expect(publish).to_be_enabled()
     expect(page.get_by_role("button", name="Version history")).to_have_count(0)
     with page.expect_popup() as review_tab:
-        page.get_by_role("button", name="Preview site", exact=True).click()
+        page.get_by_role("link", name="Open full preview", exact=True).click()
     review = review_tab.value
     expect(review.locator("#review-frame")).to_be_visible(timeout=30000)
     preview = review.frame_locator("iframe")
@@ -24,6 +25,6 @@ with sync_playwright() as pw:
     region.evaluate("link => link.click()")
     expect(preview.locator("html")).to_have_attribute("data-locale", "zh-sg")
     review.close()
-    expect(page.locator("#action-hint")).to_contain_text("Publish To Website sends")
+    expect(page.get_by_role("heading", name="Website with changes")).to_be_visible()
     expect(publish).to_be_enabled()
     browser.close()

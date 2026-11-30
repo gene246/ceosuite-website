@@ -11,7 +11,7 @@ export const directory=cities.flatMap(state=>state.offices.map(office=>{
   const source=(window.CEO_LOCATIONS||[]).find(o=>o.name===office.name)||{};
   const coords=source.map?.match(/!2d(-?[\d.]+)!3d(-?[\d.]+)/);
   const edition=office.translations?.[document.documentElement.dataset.locale||document.documentElement.lang]||{};
-  return {...source,...office,...edition,city:state.name,displayCity:edition.city||state.name,
+  return {...source,...office,...edition,city:state.name,displayCity:edition.city||state.name, stateLat:state.lat, stateLon:state.lon,
     country:state.country||countries[state.name]||source.country||office.country,
     slug:source.slug||office.href.split('/').pop().replace('.html',''),
     href:new URL(office.href,ceoRoot).href,image:office.image?new URL(office.image,ceoRoot).href:'',

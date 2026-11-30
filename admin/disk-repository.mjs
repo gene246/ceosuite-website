@@ -174,26 +174,30 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
     }
   }
 
-  function publish(brand,version) {
+  function publishMany(versions) {
     return queue(async()=>{
       if(activeJob) throw conflict('A publication is already running.');
-      const state=await readState(brand);
-      sameVersion(version,state.version);
-      if(!changed(state.draft,state.published[brand])) throw conflict('Save a change before publishing.');
-      const snapshot=snapshotFor({...state.published,[brand]:state.draft});
+      const sites=Object.keys(versions);
+      const states=await Promise.all(sites.map(brand=>readState(brand)));
+      states.forEach((state,index)=>sameVersion(versions[sites[index]],state.version));
+      const {name,snapshot:liveSnapshot}=await liveState();
+      const next=Object.fromEntries(sites.map((brand,index)=>[brand,states[index].draft]));
+      if(!sites.some(brand=>changed(next[brand],liveSnapshot.brands[brand]))) throw conflict('Save a change before publishing.');
+      const snapshot=snapshotFor({...liveSnapshot.brands,...next});
       validateSnapshot(snapshot);
-      const {name}=await liveState();
       const id=randomUUID();
-      result={id,brand,state:'building'};
+      const owner=sites.length===1?{brand:sites[0]}:{brands:sites};
+      result={id,...owner,state:'building'};
       activeJob=activate(snapshot,name).then(()=>{
-        result={id,brand,state:'published'};
+        result={id,...owner,state:'published'};
       },error=>{
         console.error('[cms] Publish failed:',error.code||error.name);
-        result={id,brand,state:'failed',message:'Build or activation failed. The existing site is still live. Check the CMS service logs.'};
+        result={id,...owner,state:'failed',message:'Build or activation failed. The existing site is still live. Check the CMS service logs.'};
       }).finally(()=>{activeJob=null;});
       return result;
     });
   }
+  function publish(brand,version) {return publishMany({[brand]:version});}
 
   async function rebuildPublished() {
     const {name,snapshot}=await liveState();
@@ -205,8 +209,8 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
     return (allowStaged&&staged.get(key))||await readDiskPhoto(uploads,key);
   }
 
-  return {readState,save,saveBatch,readMedia,readDraftMedia:readMedia,publish,rebuildPublished,
+  return {readState,save,saveBatch,readMedia,readDraftMedia:readMedia,publish,publishMany,rebuildPublished,
     publication:()=>result,waitForPublish:()=>activeJob,
     status:(brand,state)=>({changed:changed(state.draft,state.published[brand]),review:null,
-      publication:result?.brand===brand?result:null})};
+      publication:result?.brand===brand||result?.brands?.includes(brand)?result:null})};
 }

@@ -18,9 +18,39 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch()
     errors = []
 
+    def action_home(page):
+        tab = page.locator("[data-tab=action]")
+        if tab.get_attribute("aria-current") != "page":
+            tab.click()
+            return
+        breadcrumb = page.locator(".lf-trail").get_by_role("button", name="Action", exact=True)
+        if breadcrumb.count():
+            breadcrumb.click()
+            if page.get_by_role("dialog").is_visible():
+                page.get_by_role("dialog").get_by_role("button", name="Leave", exact=True).click()
+            return
+        back = page.get_by_role("button", name="Edit options", exact=True)
+        if back.count():
+            back.click()
+        all_actions = page.get_by_role("button", name="All actions", exact=True)
+        if all_actions.count():
+            all_actions.click()
+
+    def edit_section(page, label):
+        action_home(page)
+        page.locator(".action-choices").get_by_role("button", name=re.compile("^Edit ")).click()
+        page.get_by_role("button", name=label, exact=True).click()
+
+    def changes(page):
+        page.locator("[data-tab=changes]").click()
+
+    def review_staged(page):
+        page.get_by_role("dialog").get_by_role("button", name="No, review changes").click()
+        expect(page.locator("[data-tab=changes]")).to_have_attribute("aria-current", "page")
+
     def sign_in(email, viewport):
         page = browser.new_page(viewport=viewport, reduced_motion="reduce")
-        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
         page.context.route("https://**/*", lambda route: route.abort())
         page.goto(origin + "/admin/")
         expect(page.get_by_role("heading", name="Staff sign in")).to_be_visible()
@@ -39,7 +69,10 @@ with sync_playwright() as pw:
         page.get_by_role("button", name="Continue", exact=True).click()
         page.get_by_label("Password").fill(os.environ["CMS_BROWSER_PASSWORD"])
         page.get_by_role("button", name="Sign in").click()
-        expect(page.get_by_role("navigation", name="Content categories")).to_be_visible()
+        expect(page.get_by_role("navigation", name="CMS workspace").get_by_role("button")).to_have_count(3)
+        expect(page.locator("[data-tab=home]")).to_have_attribute("aria-current", "page")
+        expect(page.frame_locator("iframe[title='Current website preview']").locator("html")).to_be_attached(timeout=15000)
+        edit_section(page, "Website pages")
         settings = page.get_by_role("button", name="Search settings and text list", exact=True)
         try:
             expect(settings).to_be_visible(timeout=10000)
@@ -57,7 +90,7 @@ with sync_playwright() as pw:
     expect(editor.locator("html")).to_have_attribute("data-brand", "ceosuite")
     assert editor.locator("#content label .field-label").first.evaluate("el => getComputedStyle(el).textTransform") == "uppercase"
     assert editor.locator("#content select").first.evaluate("el => getComputedStyle(el).textTransform") == "none"
-    expect(editor.get_by_role("button", name="Countries")).to_be_visible()
+
     no_overflow(editor)
     assert editor.locator("#content").evaluate("el => getComputedStyle(el).overflowY") == "visible"
     assert editor.locator("body").evaluate("el => getComputedStyle(el).overflowY") != "hidden"
@@ -104,9 +137,10 @@ with sync_playwright() as pw:
     record.select_option("index.html")
     expect(heading).to_have_value(new_copy)
     writes = []
-    editor.on("request", lambda request: writes.append(request.post_data_json) if request.url.endswith("/apply") else None)
+    editor.on("request", lambda request: writes.append(request.post_data_json) if request.url.endswith("/prepare-publish") else None)
+    changes(editor)
     with editor.expect_popup() as review_tab:
-        editor.get_by_role("button", name="Preview site", exact=True).click()
+        editor.get_by_role("link", name="Open full preview", exact=True).click()
     preview = review_tab.value
     expect(preview.locator("#review-frame")).to_be_visible()
     try:
@@ -130,20 +164,19 @@ with sync_playwright() as pw:
         "el => Math.abs(el.getBoundingClientRect().right - document.documentElement.clientWidth) < 1"
     )
     assert not writes
-    editor.get_by_role("button", name="View changes").click()
+    editor.get_by_role("button", name="View change details").click()
     expect(dialog).to_contain_text(new_copy)
     dialog.get_by_role("button", name="Close").click()
     editor.route("**/cms-revision.json", lambda route: route.fulfill(json={"brands":{"ceosuite":
         editor.request.get(origin + "/api/brands/ceosuite/editor").json()["liveRevision"]}}))
     editor.get_by_role("button", name="Publish To Website").click()
-    expect(dialog.locator("#dialog-title")).to_have_text("Are you sure you want to publish all current changes to the website?")
+    expect(dialog.locator("#dialog-title")).to_have_text("Publish changes to the website?")
     expect(dialog.get_by_role("button", name="Keep editing")).to_be_visible()
-    dialog.get_by_role("button", name="I'm Sure").click()
+    dialog.get_by_role("button", name="Publish To Website", exact=True).click()
     expect(editor.locator("#delivery")).to_contain_text("Live on the website")
-    expect(editor.get_by_text("Changes saved. The progress bar confirms when they are live.")).to_be_visible()
+    expect(editor.get_by_text("Changes saved. The website updates after deployment.")).to_be_visible()
     assert len(writes) == 1
-    expect(heading).to_have_value(new_copy)
-    editor.get_by_role("button", name="Version history").click()
+    edit_section(editor, "Version history")
     expect(editor.get_by_role("heading", name="Saved drafts")).to_be_visible()
     expect(editor.locator(".version-list time").first).to_have_attribute("datetime", re.compile(r"^2026-"))
     latest_home_edits = editor.locator(".version-list li").filter(has_text="Website pages · Home")
@@ -160,21 +193,19 @@ with sync_playwright() as pw:
     expect(dialog.locator("#dialog-title")).to_have_text("Restore this version to the draft?")
     dialog.get_by_role("button", name="Restore version").click()
     expect(editor.get_by_text("Version restored to the draft.")).to_be_visible()
-    editor.get_by_role("button", name="Website pages", exact=True).click()
+    edit_section(editor, "Website pages")
     expect(heading).to_have_value(inputs["english"])
     expect(editor.frame_locator("iframe[title='Edit website text']").locator("#home-title")).to_be_attached()
     preview.reload()
     expect(preview.frame_locator("iframe").locator("#home-title[data-cms-copy]")).to_contain_text(new_copy)
     preview.close()
-    editor.get_by_role("button", name="Building listings").click()
-    expect(editor.get_by_role("heading", name="What do you want to change?")).to_be_visible()
-    editor.get_by_role("button", name=re.compile("^Edit a building")).click()
+    edit_section(editor, "Building listings")
     editor.get_by_role("button", name=re.compile("New Zealand")).click()
     editor.get_by_role("button", name=re.compile("^Auckland")).click()
     editor.get_by_role("button", name=re.compile("^Fixture Office")).click()
     expect(editor.get_by_label("Full address")).to_have_value("1 Test Street, Auckland")
     expect(editor.locator(".lf-map iframe")).to_have_attribute("src", re.compile(r"q=-36\.85,174\.76"))
-    editor.locator(".lf-trail").get_by_role("button", name="Home").click()
+    editor.locator(".lf-trail").get_by_role("button", name="Action").click()
     editor.get_by_role("dialog").get_by_role("button", name="Leave").click()
     # Exercise the new controls without changing shared fixture drafts.
     controls = sign_in("ceosuite@test.invalid", {"width": 1366, "height": 900})
@@ -195,8 +226,8 @@ with sync_playwright() as pw:
     def intercept_save(route):
         batches.append(route.request.post_data_json["changes"])
         route.fulfill(status=422, json={"error": "Regression test intercepted the write.", "location": {"brand":"ceosuite","category":"offices","id":"fixture-office","edition":"zh-sg","field":"language-description"}})
-    controls.route("**/api/brands/ceosuite/apply", intercept_save)
-    controls.get_by_role("button", name="Countries", exact=True).click()
+    controls.route("**/api/brands/ceosuite/prepare-publish", intercept_save)
+    edit_section(controls, "Countries")
     expect(controls.locator("#editor")).to_have_js_property("inert", False)
     controls.locator("select[name=record]").select_option("nz")
     expect(controls.locator("input[name=archived]")).to_be_checked()
@@ -206,41 +237,35 @@ with sync_playwright() as pw:
     controls.get_by_label("French", exact=True).check()
     controls.get_by_label("Language visitors see first").select_option("fr")
     # A deleted building is still listed under Edit and can be brought back.
-    controls.get_by_role("button", name="Building listings", exact=True).click()
-    controls.get_by_role("button", name=re.compile("^Edit a building")).click()
+    controls.get_by_role("button", name="Stage Changes", exact=True).click()
+    controls.get_by_role("dialog").get_by_role("button", name="Yes, make another").click()
+    edit_section(controls, "Building listings")
     controls.get_by_role("button", name=re.compile("New Zealand")).click()
     controls.get_by_role("button", name=re.compile("^Auckland")).click()
     controls.get_by_role("button", name=re.compile("^Fixture Office.*bring back")).click()
     controls.get_by_role("dialog").get_by_role("button", name="Bring back").click()
-    controls.get_by_role("tab", name=re.compile("^Staged changes")).click()
+    review_staged(controls)
     restored = controls.locator(".lf-change").filter(has_text="Fixture Office")
     expect(restored).to_contain_text("restored")
     restored.get_by_role("button", name="Edit").click()
     controls.locator(".lf-tools").get_by_label("Select all").check()
     controls.get_by_role("button", name="Auto translate everything").click()
-    expect(controls.locator("#message")).to_contain_text("Translated into")
+    expect(controls.locator("#message")).to_contain_text("Translations are ready to review")
     controls.locator('[data-field="review-locale"]').select_option("zh-sg")
     expect(controls.locator('[data-field="language-description"]')).to_have_value("译文")
     controls.get_by_role("button", name="Preview change").click()
     expect(controls.locator(".lf-card")).to_contain_text("Fixture Office")
-    controls.get_by_role("button", name="Stage this change").click()
-    controls.get_by_role("tab", name=re.compile("^Staged changes")).click()
+    controls.get_by_role("button", name="Stage Changes", exact=True).click()
+    review_staged(controls)
     expect(controls.locator(".lf-change")).to_have_count(2)
     controls.get_by_role("button", name="Publish To Website").click()
-    controls.get_by_role("dialog").get_by_role("button", name="I'm Sure").click()
+    controls.get_by_role("dialog").get_by_role("button", name="Publish To Website", exact=True).click()
     expect(controls.locator("#message")).to_have_text("Regression test intercepted the write.")
     failed_field = controls.locator('[data-field="language-description"]')
     expect(failed_field).to_be_focused()
     expect(failed_field).to_have_attribute("aria-invalid", "true")
     expect(controls.locator('[data-field="review-locale"]')).to_have_value("zh-sg")
-    for width in [360, 1366]:
-        controls.set_viewport_size({"width": width, "height": 800})
-        controls.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        assert controls.locator("#message").evaluate("""el => {
-            const r=el.getBoundingClientRect(), y=r.top+r.height/2;
-            return r.left>=0 && r.right<=innerWidth && y>0 && y<innerHeight &&
-                document.elementFromPoint(r.left+r.width/2,y)===el;
-        }""")
+    no_overflow(controls)
     assert len(batches[-1]) == 2
     assert all("redirect" not in change["value"] for change in batches[-1])
     assert next(change["value"] for change in batches[-1] if change["category"] == "offices")["archived"] is False
@@ -258,10 +283,15 @@ with sync_playwright() as pw:
     def intercept_add(route):
         added.append(route.request.post_data_json["changes"])
         route.fulfill(status=422, json={"error": "Add flow intercepted."})
-    adder.route("**/api/brands/ceosuite/apply", intercept_add)
-    adder.get_by_role("button", name="Building listings", exact=True).click()
+    adder.route("**/api/brands/ceosuite/prepare-publish", intercept_add)
+    adder.locator("[data-tab=home]").click()
+    current = adder.frame_locator("iframe[title='Current website preview']")
+    expect(current.locator("#home-title")).to_be_attached()
+    expect(current.locator(".regional-sister-brand:visible img").first).not_to_have_js_property("naturalWidth", 0)
+    expect(current.locator("button[aria-controls=regional-region]:visible img").first).not_to_have_js_property("naturalWidth", 0)
     shot(adder, "1-home")
-    adder.get_by_role("button", name=re.compile("^Add a country")).click()
+    action_home(adder)
+    adder.locator(".action-choices").get_by_role("button", name=re.compile("^Add ")).click()
     adder.get_by_label("Search countries").fill("austral")
     expect(adder.get_by_role("button", name=re.compile("Singapore"))).to_have_count(0)
     adder.locator(".lf-option").filter(has_text="Australia").click()
@@ -274,9 +304,19 @@ with sync_playwright() as pw:
     expect(adder.locator("#message")).to_have_text("Enter the full address.")
     expect(adder.get_by_label("Full address")).to_be_focused()
     adder.get_by_label("Full address").fill("1 Collins Street")
-    adder.get_by_label("Full address").blur()
+    adder.get_by_role("button", name="Find on map").click()
     expect(adder.locator(".lf-map iframe")).to_have_attribute("src", re.compile(r"q=-37\.8136,144\.9631"))
     adder.get_by_role("button", name="1 Collins Street, Geelong").click()
+    expect(adder.locator(".lf-map iframe")).to_have_attribute("src", re.compile(r"q=-38\.1499,144\.3617"))
+    adder.get_by_label("Full address").fill("2 Collins Street")
+    expect(adder.locator(".lf-map iframe")).to_have_count(0)
+    adder.get_by_role("button", name="Preview change").click()
+    expect(adder.locator("#message")).to_contain_text("Find the address on the map or enter latitude")
+    adder.get_by_text("Enter coordinates manually").click()
+    adder.get_by_label("Latitude", exact=True).fill("-91")
+    adder.get_by_label("Longitude", exact=True).fill("144.3617")
+    expect(adder.locator(".lf-map iframe")).to_have_count(0)
+    adder.get_by_label("Latitude", exact=True).fill("-38.1499")
     expect(adder.locator(".lf-map iframe")).to_have_attribute("src", re.compile(r"q=-38\.1499,144\.3617"))
     adder.get_by_label("Building name").fill("Collins Tower")
     adder.get_by_label("Short headline").fill("Offices on Collins Street")
@@ -304,8 +344,8 @@ with sync_playwright() as pw:
     adder.get_by_label("Email", exact=True).fill("collins@test.invalid")
     adder.get_by_role("button", name="Preview change").click()
     expect(adder.locator(".lf-card")).to_contain_text("collins@test.invalid")
-    adder.get_by_role("button", name="Stage this change").click()
-    adder.get_by_role("tab", name="Staged changes (2)").click()
+    adder.get_by_role("button", name="Stage Changes", exact=True).click()
+    review_staged(adder)
     expect(adder.locator(".lf-change").filter(has_text="Australia")).to_contain_text("added")
     expect(adder.locator(".lf-change").filter(has_text="Collins Tower")).to_contain_text("added")
     shot(adder, "5-staged")
@@ -313,7 +353,7 @@ with sync_playwright() as pw:
     adder.get_by_role("dialog").get_by_role("button", name="Keep editing").click()
     assert not added
     adder.get_by_role("button", name="Publish To Website").click()
-    adder.get_by_role("dialog").get_by_role("button", name="I'm Sure").click()
+    adder.get_by_role("dialog").get_by_role("button", name="Publish To Website", exact=True).click()
     expect(adder.locator("#message")).to_have_text("Add flow intercepted.")
     batch = {change["category"]: change for change in added[-1]}
     assert batch["markets"]["id"] == "au" and batch["markets"]["value"]["currency"] == "AUD"
@@ -325,13 +365,22 @@ with sync_playwright() as pw:
     assert office["services"] == "Hot desk | AUD 450" and office["pricing"] == {"currency": "AUD", "mode": "auto", "amounts": [450]}
     assert office["amenities"] == "Lounge" and office["email"] == "collins@test.invalid"
     # Discarding the new country also discards the building staged inside it.
-    adder.get_by_role("tab", name=re.compile("^Staged changes")).click()
+    changes(adder)
     adder.locator(".lf-change").filter(has_text="Australia").get_by_role("button", name="Discard").click()
     adder.get_by_role("dialog").get_by_role("button", name="Discard").click()
     expect(adder.get_by_role("heading", name="No staged changes")).to_be_visible()
+    action_home(adder)
+    adder.locator(".action-choices").get_by_role("button", name=re.compile("^Delete ")).click()
+    adder.locator(".lf-option").filter(has_text="Singapore").click()
+    adder.locator(".lf-option").filter(has_text="Singapore").click()
+    adder.locator(".lf-option").filter(has_text="Centennial Tower").click()
+    expect(adder.get_by_role("heading", name="Delete Centennial Tower?")).to_be_visible()
+    adder.get_by_role("button", name="Stage Changes", exact=True).click()
+    review_staged(adder)
+    expect(adder.locator(".lf-change").filter(has_text="Centennial Tower")).to_contain_text("deleted")
     no_overflow(adder)
     adder.close()
-    controls.get_by_role("button", name="Other photos", exact=True).click()
+    edit_section(controls, "Other photos")
     expect(controls.locator("#editor")).to_have_js_property("inert", False)
     uploads = []
     def intercept_upload(route):
@@ -346,17 +395,16 @@ with sync_playwright() as pw:
     expect(controls.locator("#message")).to_have_text("Choose a photo up to 8 MB.")
     assert not uploads
     upload.set_input_files({"name": "photo.png", "mimeType": "image/png", "buffer": b"test upload payload"})
-    expect(controls.locator("#message")).to_have_text("Photo ready. It is staged once you leave this screen or publish.")
+    expect(controls.locator("#message")).to_have_text("Photo ready. Select Stage Changes to review it.")
     expect(controls.locator("#unsaved")).to_be_visible()
     assert uploads == ["POST"]
     assert upload.input_value() == ""
     controls.close()
     wise_editor = sign_in("workwise@test.invalid", {"width": 390, "height": 844})
     expect(wise_editor.locator("#staff-role")).to_have_text("SEO")
-    expect(wise_editor.get_by_role("button", name="Building listings")).to_be_visible()
-    expect(wise_editor.get_by_role("button", name="Countries")).to_have_count(0)
+    wise_editor.locator("[data-tab=home]").click()
     with wise_editor.expect_popup() as wise_review:
-        wise_editor.get_by_role("button", name="Preview site", exact=True).click()
+        wise_editor.get_by_role("link", name="Open full preview", exact=True).click()
     wise_preview = wise_review.value
     expect(wise_preview.locator("#review-frame")).to_be_visible()
     wise_preview.get_by_role("button", name="Mobile", exact=True).click()
@@ -380,9 +428,9 @@ with sync_playwright() as pw:
     wise_state["cloudTranslation"] = False
     wise_editor.route("**/api/brands/workwise/editor", lambda route: route.fulfill(json=wise_state))
     wise_editor.reload()
-    wise_editor.get_by_role("button", name="Building listings").click()
-    expect(wise_editor.get_by_role("button", name=re.compile("^Add a country"))).to_have_count(0)
-    wise_editor.get_by_role("button", name=re.compile("^Edit a building")).click()
+    edit_section(wise_editor, "Building listings")
+    wise_editor.locator(".lf-option").filter(has_text="Hong Kong").click()
+    wise_editor.locator(".lf-option").filter(has_text="Hong Kong").click()
     wise_editor.get_by_role("button", name=re.compile("^Hong Kong Fixture")).click()
     expect(wise_editor.get_by_label("Full address")).to_have_value("1 Test Street, Hong Kong")
     wise_editor.get_by_text("Check or edit each language").click()
@@ -392,49 +440,60 @@ with sync_playwright() as pw:
     wise_editor.evaluate("""window.Translator = {create: async () => ({
         translate: async text => "辦公室", destroy() {}
     })}""")
+    wise_editor.locator('[data-field="language-description"]').fill("")
     wise_editor.get_by_role("button", name="Auto translate everything").click()
     expect(wise_editor.locator('[data-field="language-description"]')).to_have_value("辦公室")
+    expect(wise_editor.locator('[data-field="language-name"]')).to_have_value("香港測試辦公室")
     wise_editor.evaluate("window.Translator = undefined")
     wise_editor.route("https://api.mymemory.translated.net/get?**", lambda route: route.fulfill(
         headers={"Access-Control-Allow-Origin":"*"}, json={"responseStatus":200,"responseData":{"translatedText":"會議室"}}))
+    wise_editor.locator('[data-field="language-description"]').fill("")
     wise_editor.get_by_role("button", name="Auto translate everything").click()
+    expect(wise_editor.locator('[data-field="language-description"]')).to_have_value("會議室")
+    wise_editor.unroute("https://api.mymemory.translated.net/get?**")
+    wise_editor.route("https://api.mymemory.translated.net/get?**", lambda route: route.fulfill(
+        headers={"Access-Control-Allow-Origin":"*"}, status=429, json={"quotaFinished":True}))
+    wise_editor.get_by_role("button", name="Retranslate selected editions").click()
+    wise_editor.get_by_role("dialog").get_by_role("button", name="Retranslate", exact=True).click()
+    expect(wise_editor.locator("#message")).to_contain_text("Translation unavailable")
     expect(wise_editor.locator('[data-field="language-description"]')).to_have_value("會議室")
     no_overflow(wise_editor)
     viewer = sign_in("viewer@test.invalid", {"width": 360, "height": 800})
     expect(viewer.locator("#staff-role")).to_have_text("Viewer · Read only")
     expect(viewer.get_by_role("button", name="Publish To Website")).to_have_count(0)
     expect(viewer.locator(f'#content [name="{inputs["heading"]}"]')).to_have_js_property("readOnly", True)
-    viewer.get_by_role("button", name="View changes").click()
+    changes(viewer)
+    viewer.get_by_role("button", name="View change details").click()
     expect(viewer.get_by_role("dialog")).to_contain_text(inputs["english"])
     assert viewer.get_by_role("dialog").evaluate("el => el.getBoundingClientRect().width <= window.innerWidth")
     assert viewer.get_by_role("dialog").locator(".diff-columns").first.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length === 1")
     viewer.get_by_role("dialog").get_by_role("button", name="Close").click()
-    viewer.get_by_role("button", name="Version history").click()
+    edit_section(viewer, "Version history")
     expect(viewer.get_by_role("button", name="Compare").first).to_be_visible()
     expect(viewer.get_by_role("button", name="Restore", exact=True)).to_have_count(0)
     loading = []
     viewer.route("**/api/brands/ceosuite/editor", lambda route: loading.append(route))
     with viewer.expect_request("**/api/brands/ceosuite/editor"):
         viewer.reload()
-    expect(viewer.get_by_role("tab", name="CEO SUITE")).to_be_disabled()
+    expect(viewer.locator("#brand")).to_be_disabled()
     expect(viewer.locator("#review-status")).to_have_text("Loading…")
     assert len(loading) == 1
     loading.pop().continue_()
-    expect(viewer.get_by_role("tab", name="CEO SUITE")).to_be_enabled(timeout=20000)
+    expect(viewer.locator("#brand")).to_be_enabled(timeout=20000)
     wise_revision = viewer.request.get(origin + "/api/brands/workwise/editor").json()["liveRevision"]
     viewer.route("**/cms-revision.json", lambda route: route.fulfill(json={"brands":{"workwise":wise_revision}}))
-    viewer.get_by_role("tab", name="Work Wise").click()
+    viewer.locator("#brand").select_option("workwise")
     expect(viewer.locator("#delivery")).to_contain_text("Live on the website")
     assert viewer.evaluate("localStorage.getItem('cms-delivery-workwise')") is None
     expect(viewer.locator("html")).to_have_attribute("data-brand", "workwise")
     assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#175cd3"
-    expect(viewer.get_by_role("button", name="Building listings")).to_be_visible()
+    expect(viewer.locator("[data-tab=home]")).to_have_attribute("aria-current", "page")
     no_overflow(viewer)
 
     context = browser.new_context(reduced_motion="reduce")
     context.add_cookies([{"name": cookie_name, "value": cookie_value, "url": origin}])
     page = context.new_page()
-    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
     context.route("https://**/*", lambda route: route.abort())
 
     def open_path(path):

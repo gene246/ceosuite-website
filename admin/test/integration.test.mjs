@@ -190,6 +190,18 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   assert.equal(await pointer(),activated);
 
   fail=false;
+  const versions={ceosuite:await version(superUser,ceo),workwise:await version(superUser,wise)};
+  await viewer.expect('/api/publish',403,{method:'POST',body:{versions}});
+  const multi=await superUser.expect('/api/publish',202,{method:'POST',body:{versions}});
+  assert.deepEqual(multi.publication.brands,['ceosuite','workwise']);
+  await disk.waitForPublish();
+  assert.equal((await superUser.expect(ceo+'/publication')).id,multi.publication.id);
+  assert.equal((await superUser.expect(wise+'/publication')).state,'published');
+  const combined=await recovered.readState('ceosuite');
+  assert.equal(combined.published.ceosuite.contact.main.email,'next@test.invalid');
+  assert.equal(combined.published.workwise.contact.main.email,'draft@test.invalid');
+
+  const combinedPointer=await pointer();
   const fields=await seo.expect(ceo+'/fields?page=index.html&locale=en-sg');
   const photoField=Object.keys(fields).find(id=>fields[id].kind==='photo');
   const heading=Object.keys(fields).find(id=>fields[id].label==='Heading');
@@ -207,16 +219,23 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
       // Country B's building has only its own edition; the others show the English text.
       translations:market==='aa'?Object.fromEntries(editions.map(edition=>[edition,{...copy,services:'Hot desk | USD 1,000'}])):{'en-ab':copy}}};
   });
-  const batch={version:editors.draft.version,changes:[...markets,...offices,{category:'pages',id:'index.html',
+  const newPin={lat:1.301,lon:103.862};
+  const batch={version:editors.draft.version,changes:[...markets,...offices,{category:'offices',id:'centennial-tower',value:newPin},{category:'pages',id:'index.html',
     value:{'en-sg':{[photoField]:upload.key,[heading]:'A page updated with the country batch'}}}]};
   await post(viewer,ceo,'/apply',batch,403);
   await post(seo,ceo,'/apply',{...batch,changes:[...batch.changes,batch.changes[0]]},422);
   await post(seo,ceo,'/apply',{...batch,version:'0'.repeat(40)},409);
-  assert.equal((await pointer()),activated);
+  assert.equal(await pointer(),combinedPointer);
   const batchPreview=await post(seo,ceo,'/preview',{...batch,page:'index.html',locale:'en-sg',review:true});
   const page=String(await seo.expect(batchPreview.url));
   assert.match(page,/A page updated with the country batch/);
   assert(page.includes('/shared/cms-media/'+upload.key));
+  const assetsRoot=batchPreview.url.slice(0,-'en-sg/'.length);
+  const globe=String(await seo.expect(assetsRoot+'shared/js/office-globe-data.js'));
+  const ceoGroups=JSON.parse(globe.match(/ : (\[.*\]);/)[1]);
+  const singapore=ceoGroups.find(row=>row.name==='Singapore');
+  for(const pin of [singapore,singapore.offices.find(office=>office.name==='Centennial Tower')])
+    assert.deepEqual({lat:pin.lat,lon:pin.lon},newPin);
   const result=await post(seo,ceo,'/apply',batch,202);
   assert.equal(result.publication.state,'building');
   await disk.waitForPublish();
@@ -294,6 +313,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   const passwordHash=await hashPassword(password);
   await fs.writeFile(staffFile,JSON.stringify([{email:'ceosuite@test.invalid',auditId:'ceo-editor',role:'super',passwordHash,brands:['ceosuite']},
     {email:'workwise@test.invalid',auditId:'wise-editor',role:'seo',passwordHash,brands:['workwise']},
+    {email:'both@test.invalid',auditId:'dual-editor',role:'seo',passwordHash,brands:['ceosuite','workwise']},
     {email:'viewer@test.invalid',auditId:'boss-viewer',role:'viewer',passwordHash,brands:['ceosuite','workwise']}]));
   const accounts=await readStaff(staffFile);
   const server=createServer().listen(0,'127.0.0.1');
@@ -303,7 +323,9 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   const app=createApp({accounts,github,env:cmsEnv,ratesFetch,
     mapFetch:async url=>{
       assert.equal(url.searchParams.get('countrycodes'),'sg');
-      return Response.json([{display_name:'Test Street',lat:'1.3',lon:'103.9'}]);
+      return Response.json([{display_name:'Missing latitude',lat:'',lon:'103.9'},
+        {display_name:'Out of range',lat:'91',lon:'103.9'},
+        {display_name:'Test Street',lat:'1.3',lon:'103.9'}]);
     },translatorFetch:async(url,options)=>{
       assert.equal(url.hostname,'api.cognitive.microsofttranslator.com');
       assert.equal(url.searchParams.get('to'),'zh-Hant');
@@ -453,6 +475,12 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   await outside.expect(unsaved.url,404);
   await staff.expect(unsaved.url,404);
 
+  const home=await staff.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg',review:true,workspace:'home'}});
+  const sameHome=await staff.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg',review:true,workspace:'home'}});
+  assert.equal(sameHome.url,home.url);
+  assert.doesNotMatch((await staff.expect(home.url)).toString(),/Unsaved preview test/);
+  await outside.expect(home.url,404);
+  await staff.expect(ceo+'/preview',422,{method:'POST',body:{...previewBody,review:true,workspace:'home'}});
   const visual=await unsavedClient.expect(ceo+'/preview',200,{method:'POST',body:{page:'compare-plans.html',locale:'en-sg',visual:true}});
   assert.doesNotMatch((await unsavedClient.expect(visual.url)).toString(),/Unsaved preview test/);
   assert.match(await reviewHtml(),/Unsaved preview test/);
@@ -496,7 +524,12 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   git.merge('ceosuite');
   assert.deepEqual(JSON.parse(git.read('content/ceosuite.json')).hiddenVersions,[earlierPhotoVersion]);
   const contentPhotos=[firstPhoto,secondPhoto,wisePhoto];
-  // A single Save publishes each brand's text, image and location together.
+  // Both brands' versions refer to the same base. Publish them in one GitHub update.
+  const dual=client(origin);
+  await dual.expect('/api/session');
+  await login(dual,'both@test.invalid');
+  const preparedVersions={};
+  const expected={};
   for(const [brand,user,route,locale,officeId] of [
     ['ceosuite',staff,ceo,'en-sg','fixture-office'],
     ['workwise',workwise,wise,'en-hk','only-hong-kong'],
@@ -514,17 +547,23 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
     const batch={version:data.draft.version,changes:[
       {category:'pages',id:'index.html',value:pages},{category:'offices',id:officeId,value:office},
       ...(brand==='workwise'?[{category:'offices',id:'nan-fung-tower',value:{photo}}]:[])]};
-    const writes=git.writes.length;
-    const result=await user.expect(route+'/apply',200,{method:'POST',body:batch});
-    assert.equal(result.published,true,result.publicationError);
-    assert.equal(result.draft.changed,false);
-    assert.equal(git.writes.slice(writes).filter(row=>row.endpoint==='/git/refs/heads/main').length,1);
-    assert(!git.writes.slice(writes).some(row=>row.endpoint==='/pulls'));
+    const result=await user.expect(route+'/prepare-publish',200,{method:'POST',body:batch});
+    assert.equal(result.draft.changed,true);
+    preparedVersions[brand]=result.draft.version;
+    expected[brand]={pages,officeId,office,photo};
+    contentPhotos.push(photo);
+  }
+  await staff.expect('/api/publish',403,{method:'POST',body:{versions:preparedVersions}});
+  const writes=git.writes.length;
+  const delivered=await dual.expect('/api/publish',200,{method:'POST',body:{versions:preparedVersions}});
+  assert.deepEqual(Object.keys(delivered.liveRevisions).sort(),['ceosuite','workwise']);
+  assert.equal(git.writes.slice(writes).filter(row=>row.endpoint==='/git/refs/heads/main').length,1);
+  assert(!git.writes.slice(writes).some(row=>row.endpoint==='/pulls'));
+  for(const [brand,{pages,officeId,office,photo}] of Object.entries(expected)) {
     const live=JSON.parse(git.read('content/'+brand+'.json'));
     assert.deepEqual(live.pages['index.html'],pages);
     assert.deepEqual(live.offices[officeId],office);
     assert(git.read(photoFile(photo)));
-    contentPhotos.push(photo);
   }
   const checkout=path.join(working,'checkout');
   const contentFiles=['content/ceosuite.json','content/workwise.json',...contentPhotos.map(photoFile)];
@@ -569,7 +608,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
     assert(input.tree.every(entry=>/^content\/(?:ceosuite\.json|workwise\.json|photos\/)/.test(entry.path)));
   }
   for(const {input} of git.writes.filter(r=>r.endpoint==='/git/commits')) {
-    assert.match(input.message,/CMS-Editor: (?:ceo|wise)-editor$/);
+    assert.match(input.message,/CMS-Editor: (?:ceo|wise|dual)-editor$/);
     assert(!input.message.includes('@test.invalid'));
   }
 

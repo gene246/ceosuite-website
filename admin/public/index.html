@@ -33,34 +33,22 @@
     </form>
     <section id="editor" hidden>
       <div class="toolbar">
-        <div id="brand-tabs" class="brand-tabs" role="tablist" aria-label="Website"></div>
-        <select id="brand" hidden tabindex="-1" aria-hidden="true"></select>
-        <div class="publication">
-          <strong id="review-status" aria-live="polite"></strong>
-        </div>
+        <nav id="workspace-tabs" aria-label="CMS workspace">
+          <button type="button" data-tab="home">Home</button>
+          <button type="button" data-tab="action">Action</button>
+          <button type="button" data-tab="changes">Changes <span id="change-count" hidden></span></button>
+        </nav>
+        <label class="website-select">Website <select id="brand"></select></label>
       </div>
-      <div class="workspace">
-        <nav id="categories" aria-label="Content categories"></nav>
-        <div class="workspace-body">
-          <div class="actions workflow" aria-label="Website changes">
-            <span id="workspace-context" class="workspace-context"></span>
-            <button id="preview" type="button" class="quiet">Preview site</button>
-            <a id="review-link" target="_blank" rel="noopener noreferrer" hidden>View approval</a>
-          </div>
-          <section id="content" aria-label="Content fields"></section>
-        </div>
-      </div>
-      <footer id="publish-bar" aria-label="Publish">
-        <div class="publish-state">
+      <div class="workspace-body">
+        <div class="workflow">
+          <span id="review-status" aria-live="polite"></span>
           <span id="unsaved" aria-live="polite" hidden></span>
+          <a id="review-link" target="_blank" rel="noopener noreferrer" hidden>View approval</a>
           <div id="delivery" hidden><progress max="3" aria-label="Website publication progress"></progress><span role="status" aria-live="polite"></span><a hidden target="_blank" rel="noopener">View website checks</a></div>
-          <p id="action-hint" class="hint" aria-live="polite" hidden></p>
         </div>
-        <div class="publish-actions">
-          <button id="view-changes" type="button" class="quiet">View changes</button>
-          <button id="request-review" type="button" aria-describedby="action-hint">Publish To Website</button>
-        </div>
-      </footer>
+          <section id="content" aria-label="Content fields"></section>
+      </div>
     </section>
   </main>
   <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">

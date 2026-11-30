@@ -4,23 +4,21 @@
 import {fillOfficeEditions} from './office-translations.js';
 
 const MAX_EXTERIOR=8, MAX_INTERIOR=12, EXTRA_CURRENCIES=['USD','EUR','GBP','AUD'];
-const TASKS={
-  'add-country':['Add a country','A new country with its first building.'],
-  'add-state':['Add a state','A new state or city in a country already on the website, with its first building.'],
-  'add-building':['Add a building','Another building in a state already on the website.'],
-  edit:['Edit a building','Change any detail of a building on one page.'],
-  delete:['Delete a building','Take a building off the website.'],
-};
+const TASKS={add:'Add a building',edit:'Edit a building',delete:'Delete a building'};
 let world=null, views=new Map(), pendingOpen=null;
 
 const lines=text=>String(text||'').split('\n').map(line=>line.trim()).filter(Boolean);
 const pairs=text=>lines(text).map(line=>{const [name,...rest]=line.split('|');return {name:name.trim(),detail:rest.join('|').trim()};});
 const priceText=(currency,amount)=>currency+' '+new Intl.NumberFormat('en',{maximumFractionDigits:amount<100?2:0}).format(amount);
+const validCoordinates=({lat,lon})=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
 const mapEmbed=(lat,lon)=>'https://maps.google.com/maps?q='+lat+','+lon+'&z=16&output=embed';
 const languageName=new Intl.DisplayNames(['en'],{type:'language'});
 const fold=text=>String(text).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
 export function openListingAt(location) {pendingOpen=location;}
+export function resetListing(brand) {views.delete(brand);}
+export function hasListingForm(brand) {return ['form','preview'].includes(views.get(brand)?.screen);}
+
 
 // Describes one staged change in a few words for the Changes list.
 export function summarize(change) {
@@ -38,10 +36,10 @@ export async function mountListingFlow(ctx) {
   const state=ctx.state(), brand=ctx.brand(), wise=brand==='workwise', editable=ctx.editable();
   const offices=ctx.effective('offices');
   const markets=wise?{hk:{name:'Hong Kong',currency:'HKD',languages:[]}}:ctx.effective('markets');
-  if(!views.has(brand)) views.set(brand,{tab:'make',screen:'home'});
+  if(!views.has(brand)) views.set(brand,{screen:'country',task:ctx.operation,pick:{}});
   let view=views.get(brand);
   const set=next=>{view=next;views.set(brand,view);};
-  const go=(screen,changes={})=>{Object.assign(view,changes,{screen});ctx.rerender();};
+  const go=(screen,changes={})=>{Object.assign(view,changes,{screen});return ctx.rerender();};
 
   const el=(tag,parent,text,cls)=>{const node=make(tag,text,parent);if(cls)node.className=cls;return node;};
   const button=(parent,text,fn,cls='lf-button')=>{
@@ -61,48 +59,19 @@ export async function mountListingFlow(ctx) {
     const at=pendingOpen;pendingOpen=null;
     if(offices[at.id]) {startEdit(at.id,false);if(at.edition) {view.data.reviewLocale=at.edition;view.reviewOpen=true;}}
   }
-  if(['world-country','state'].includes(view.screen)||view.pick?.country?.isNew) await loadWorld();
+  if(ctx.screen!=='changes'&&view.task==='add'&&['country','state'].includes(view.screen)) await loadWorld();
 
   const root=el('div',panel,'','lf');
-  if(view.screen==='home') home(root);
+  if(ctx.screen==='changes') changes(root);
   else {
     trail(root);
     const body=el('section',root,'','lf-body');
-    ({'world-country':worldCountry,country:pickCountry,state:pickState,building:pickBuilding,form,preview,delete:confirmDelete})[view.screen]?.(body);
-  }
-
-  // ---------- Home: make a change / staged changes ----------
-  function home(parent) {
-    const count=ctx.allChanges().length;
-    const tabs=el('div',parent,'','lf-tabs');tabs.setAttribute('role','tablist');
-    for(const [key,label] of [['make','Make a change'],['changes','Staged changes'+(count?' ('+count+')':'')]]) {
-      const tab=button(tabs,label,()=>go('home',{tab:key}),'lf-tab');
-      tab.setAttribute('role','tab');tab.setAttribute('aria-selected',String(view.tab===key));
-    }
-    const body=el('section',parent,'','lf-body');body.setAttribute('role','tabpanel');
-    if(view.tab==='changes') return changes(body);
-    el('h3',body,'What do you want to change?','lf-title');
-    el('p',body,'Each change gets a preview, then waits in Staged changes until you publish everything together.','lf-lead');
-    const grid=el('div',body,'','lf-choices');
-    for(const [key,[label,detail]] of Object.entries(TASKS)) {
-      if(wise&&['add-country','add-state'].includes(key)) continue;
-      const card=button(grid,'',()=>start(key),'lf-choice');
-      el('strong',card,label);el('span',card,wise&&key==='add-building'?'A new Work Wise building in Hong Kong.':detail);
-      card.disabled=!editable&&key!=='edit';
-    }
-  }
-  function start(key) {
-    set({tab:'make',screen:'home',task:key,pick:{}});
-    if(wise) {
-      view.pick.country={code:'hk',name:'Hong Kong'};view.pick.state={name:'Hong Kong'};
-      return key==='add-building'?openForm():go('building');
-    }
-    go(key==='add-country'?'world-country':'country');
+    ({country:pickCountry,state:pickState,building:pickBuilding,form,preview,delete:confirmDelete})[view.screen]?.(body);
   }
 
   function changes(parent) {
     const rows=ctx.allChanges();
-    el('h3',parent,rows.length?'Staged changes':'No staged changes','lf-title');
+    el('h3',parent,rows.length?'Staged changes':'No staged changes in this session','lf-title');
     el('p',parent,rows.length?'These go to the website together when you select Publish To Website.':'Changes you stage appear here until you publish them.','lf-lead');
     if(rows.length) {
       const list=el('ul',parent,'','lf-changes');
@@ -112,55 +81,38 @@ export async function mountListingFlow(ctx) {
         el('span',item,info.action,'lf-badge '+info.action);
         const text=el('span',item,'','lf-change-text');
         el('strong',text,info.label);el('small',text,info.kind+' · '+(owner==='workwise'?'Work Wise':'CEO SUITE'));
-        if(owner===brand&&change.category==='offices'&&!change.value?.archived&&offices[change.id]&&editable) button(item,'Edit',()=>startEdit(change.id),'lf-link');
+        if(owner===brand&&change.category==='offices'&&!change.value?.archived&&offices[change.id]&&editable) button(item,'Edit',()=>ctx.editOffice(change.id),'lf-link');
         if(editable) button(item,'Discard',async()=>{
           if(!await ask({title:'Discard this change?',description:info.label+' '+info.action+'. This cannot be undone.',accept:'Discard',cancel:'Keep it'})) return;
           ctx.discard(owner,change);
-          ctx.rerender();
+          await ctx.rerender();
         },'lf-link danger');
       }
     }
-    sitePreview(parent);
   }
-  // Every staged change of this brand applied to a private copy of the website.
-  function sitePreview(parent) {
-    const box=el('section',parent,'','lf-site');
-    el('h4',box,'Website with staged changes','lf-subtitle');
-    const pages=[['index.html','Home page']];
-    for(const {brand:owner,change} of ctx.allChanges()) if(owner===brand&&change.category==='offices'&&!change.value?.archived)
-      pages.push([state.officeRoutes?.[change.id]||'location/'+change.id+'.html',summarize(change).label]);
-    const tools=el('div',box,'','lf-tools');
-    const page=field(tools,'Page',view.previewPage&&pages.some(([id])=>id===view.previewPage)?view.previewPage:pages[0][0],value=>{view.previewPage=value;task(load)();},{choices:pages,always:true});
-    const frame=el('iframe',box,'','lf-site-frame');frame.title='Website preview with staged changes';
-    const status=el('p',box,'','lf-note');status.setAttribute('aria-live','polite');
-    button(tools,'Refresh',()=>load(),'lf-button quiet');
-    async function load() {
-      status.textContent='Building the preview…';
-      const result=await ctx.preview(page.value);
-      frame.src=result.url;status.textContent='Private preview. It expires after ten minutes.';
-    }
-    load().catch(error=>{status.textContent=error.message;});
-  }
-
   // ---------- Breadcrumb trail ----------
   function trail(parent) {
     const nav=el('nav',parent,'','lf-trail');nav.setAttribute('aria-label','Change progress');
-    const crumbs=[['Home',()=>leave()],[TASKS[view.task][0],null]];
+    const crumbs=[['Action',()=>leave()],[TASKS[view.task],null]];
     const {country,state:place}=view.pick||{};
-    if(country&&!wise) crumbs.push([country.name,()=>go(country.isNew?'world-country':'country')]);
-    if(place&&!wise) crumbs.push([place.name,()=>go('state')]);
+    if(country) crumbs.push([country.name,()=>go('country',{pick:{},data:null,id:null})]);
+    if(place) crumbs.push([place.name,()=>go('state',{pick:{country},data:null,id:null})]);
     if(view.id&&['form','preview','delete'].includes(view.screen)) crumbs.push([offices[view.id]?.name||'Building',()=>go(view.task==='delete'?'delete':'form')]);
     else if(view.screen==='form'||view.screen==='preview') crumbs.push(['New building',view.screen==='preview'?()=>go('form'):null]);
     if(view.screen==='preview') crumbs.push(['Preview',null]);
     crumbs.forEach(([label,fn],i)=>{
       if(i) el('span',nav,'›','lf-sep');
-      if(fn&&i<crumbs.length-1) button(nav,label,fn,'lf-crumb');
+      if(fn&&i<crumbs.length-1) button(nav,label,async()=>{
+        if(i>0&&i<4&&['form','preview'].includes(view.screen)&&view.data&&
+          !await ask({title:'Leave this form?',description:'Unstaged edits to this building will be cleared.',accept:'Leave',cancel:'Keep editing'})) return;
+        await fn();
+      },'lf-crumb');
       else el('span',nav,label,'lf-crumb current');
     });
   }
   async function leave() {
     if(view.data&&!await ask({title:'Leave this change?',description:'What you entered here is discarded. Staged changes stay.',accept:'Leave',cancel:'Keep editing'})) return;
-    set({tab:'make',screen:'home'});ctx.rerender();
+    await ctx.back();
   }
   function heading(parent,title,text) {
     el('h3',parent,title,'lf-title');
@@ -175,56 +127,53 @@ export async function mountListingFlow(ctx) {
     function paint() {
       list.replaceChildren();
       const term=fold(search.value.trim());
-      const shown=items.filter(item=>!term||fold(item.label).includes(term));
-      for(const item of shown.slice(0,80)) {
+      const shown=items.filter(item=>!term||fold(item.label).includes(term)||item.code===term);
+      for(const item of shown) {
         const row=button(list,'',()=>choose(item),'lf-option');
         if(item.icon) el('span',row,item.icon,'lf-flag');
         el('strong',row,item.label);if(item.detail) el('small',row,item.detail);
       }
       if(!shown.length) el('p',list,empty,'lf-note');
-      if(shown.length>80) el('p',list,'Showing 80 of '+shown.length+'. Type to narrow the list.','lf-note');
       if(other&&term&&!shown.some(item=>fold(item.label)===term)) button(list,'Use “'+search.value.trim()+'”',()=>other(search.value.trim()),'lf-option add');
     }
     search.oninput=paint;paint();
     requestAnimationFrame(()=>search.focus({preventScroll:true}));
   }
-  function worldCountry(parent) {
-    heading(parent,'Which country?','Countries already on the website are left out.');
-    const taken=new Set(activeMarkets().map(([code])=>code.toUpperCase()));
-    const items=Object.entries(world.countries).filter(([code])=>!taken.has(code)).map(([code,row])=>({code,label:row.name,detail:row.currency,row}));
-    searchList(parent,'Search countries',items,item=>{
-      view.pick={country:{code:item.code.toLowerCase(),name:item.row.name,isNew:true,currency:item.row.currency,
-        languages:[...item.row.languages],defaultLanguage:item.row.languages[0]}};
-      go('state');
-    });
-  }
   function pickCountry(parent) {
-    heading(parent,'Which country?');
-    const items=activeMarkets().map(([code,market])=>({code,label:market.name,
-      detail:statesOn(code).length+(statesOn(code).length===1?' state':' states')}));
-    searchList(parent,'Search countries',items.sort((a,b)=>a.label.localeCompare(b.label)),item=>{
-      view.pick={country:{code:item.code,name:item.label}};
-      go('state');
+    heading(parent,'Choose a country');
+    const adding=view.task==='add';
+    const existing=activeMarkets().filter(([code])=>adding||statesOn(code,view.task==='edit').length);
+    const items=existing.map(([code,market])=>({code,label:market.name,detail:market.currency}));
+    if(adding&&!wise) for(const [code,row] of Object.entries(world.countries)) {
+      if(markets[code.toLowerCase()]&&!markets[code.toLowerCase()].archived) continue;
+      items.push({code:code.toLowerCase(),label:row.name,detail:row.currency,row});
+    }
+    searchList(parent,'Search countries',items.sort((a,b)=>a.label.localeCompare(b.label,'en')),item=>{
+      const country={code:item.code,name:item.label};
+      if(item.row) Object.assign(country,{isNew:true,currency:item.row.currency,languages:[...item.row.languages],suggestedLanguages:item.row.languages,defaultLanguage:item.row.languages[0]});
+      return go('state',{pick:{country}});
     });
   }
   function pickState(parent) {
     const {country}=view.pick;
+    heading(parent,'Choose a state in '+country.name);
+    const adding=view.task==='add';
     const existing=statesOn(country.code,view.task==='edit');
-    if(['add-country','add-state'].includes(view.task)) {
-      heading(parent,'Which state in '+country.name+'?',view.task==='add-state'?'States already on the website are left out.':'');
-      const known=world?.countries[country.code.toUpperCase()]?.states||[];
-      const items=known.filter(name=>!existing.includes(name)).map(name=>({label:name}));
-      searchList(parent,'Search states',items,item=>pickPlace(item.label),{other:name=>pickPlace(name),empty:'No state matches. Use the typed name instead.'});
-      return;
-    }
-    heading(parent,'Which state in '+country.name+'?');
-    const items=existing.map(name=>({label:name,detail:buildingsIn(country.code,name).filter(([,row])=>!row.archived).length+' buildings'}));
-    searchList(parent,'Search states',items,item=>pickPlace(item.label));
+    const known=adding?world.countries[country.code.toUpperCase()]?.states||[]:[];
+    const names=new Map(known.map(name=>[fold(name),name]));
+    for(const name of existing) names.set(fold(name),name);
+    if(wise) names.set('hong kong','Hong Kong');
+    const items=[...names.values()].sort((a,b)=>a.localeCompare(b,'en')).map(name=>{
+      const count=buildingsIn(country.code,name).filter(([,row])=>!row.archived).length;
+      return {label:name,detail:count?count+(count===1?' building':' buildings'):''};
+    });
+    searchList(parent,'Search states',items,item=>pickPlace(item.label),adding&&!wise?
+      {other:pickPlace,empty:'No matching state. You can use the name you typed.'}:{});
   }
   function pickPlace(name) {
-    view.pick.state={name,isNew:['add-country','add-state'].includes(view.task)};
-    if(['edit','delete'].includes(view.task)) return go('building');
-    openForm();
+    view.pick.state={name,isNew:!statesOn(view.pick.country.code,true).includes(name)};
+    if(view.task!=='add') return go('building');
+    return openForm();
   }
   function pickBuilding(parent) {
     const {country,state:place}=view.pick;
@@ -234,7 +183,7 @@ export async function mountListingFlow(ctx) {
     searchList(parent,'Search buildings',items,item=>{
       if(offices[item.id].archived) return restore(item.id);
       if(view.task==='delete') {view.id=item.id;return go('delete');}
-      startEdit(item.id);
+      return startEdit(item.id);
     });
   }
   async function restore(id) {
@@ -242,7 +191,7 @@ export async function mountListingFlow(ctx) {
     if(!await ask({title:'Bring '+row.name+' back?',description:'It is staged and returns to the website when you publish.',accept:'Bring back'})) return;
     const {redirect,...rest}=ctx.record('offices',id)||{};
     queueChange({category:'offices',id,value:{...rest,archived:false},summary:{label:row.name,action:'restored',kind:'Building'}});
-    finish(row.name+' is staged to come back.');
+    await finish(row.name+' is staged to come back.');
   }
 
   // ---------- One-page building form ----------
@@ -253,70 +202,94 @@ export async function mountListingFlow(ctx) {
   function openForm() {
     view.id=null;view.baseline=false;view.data=blank();
     view.data.currency=view.pick.country.currency||markets[view.pick.country.code]?.currency||'';
-    go('form');
+    return go('form');
   }
   function startEdit(id,render=true) {
     const row=offices[id];
     const services=pairs(row.services);
-    set({tab:'make',task:'edit',screen:'form',id,baseline:isBaseline(id),
+    set({task:'edit',screen:'form',id,baseline:isBaseline(id),
       pick:{country:{code:row.market,name:markets[row.market]?.name||row.market},state:{name:row.city}},
       data:{...blank(),...Object.fromEntries(['name','address','headline','description','info','hours','phone','email'].map(key=>[key,row[key]??''])),
         lat:row.lat??'',lon:row.lon??'',exterior:[...(row.exterior||(row.photo?[row.photo]:[]))],interior:[...(row.interior||[])],
         services:services.map((service,i)=>({name:service.name,detail:service.detail,amount:row.pricing?.amounts?.[i]??''})),
         amenities:lines(row.amenities),currency:row.pricing?.currency||markets[row.market]?.currency||'',priceMode:row.pricing?.mode||'auto',
-        translations:structuredClone(row.translations||{}),locales:row.translations?Object.keys(row.translations):null,
+        translations:structuredClone(row.translations||{}),locales:Object.keys(row.translations||{}),
         original:isBaseline(id)&&row.originalPhoto?endpoint('/office-photo/'+id):null}});
-    if(render) ctx.rerender();
+    if(render) return ctx.rerender();
   }
   function form(parent) {
     const d=view.data, {country,state:place}=view.pick, adding=!view.id;
     heading(parent,adding?'New building in '+place.name:'Edit '+(offices[view.id]?.name||'building'),
       adding?'Everything about the building is on this page.':'Change anything on this page, then preview.');
-    if(country.isNew) countrySettings(parent);
+    let languageSection;
+    if(country.isNew) countrySettings(parent,()=>{languageSection.replaceChildren(languageSection.firstChild);languages(languageSection);});
     section(parent,'Location',box=>{
       const grid=el('div',box,'','lf-fields');
       const fixed=el('p',grid,'','lf-fixed wide');fixed.textContent=(wise?'':country.name+' · ')+place.name;
       const address=field(grid,'Full address',d.address,value=>d.address=value,{wide:true,key:'address'});
       const pin=el('div',box,'','lf-pin');
+      const tools=el('div',pin,'','actions');
       const status=el('p',pin,'','lf-note');status.setAttribute('aria-live','polite');
       const matches=el('div',pin,'','lf-matches');
       const frame=el('div',pin,'','lf-map');
-      const adjust=el('details',pin);el('summary',adjust,'Adjust the pin by hand');
+      const adjust=el('details',pin);el('summary',adjust,'Enter coordinates manually');
       const coords=el('div',adjust,'','lf-fields');
-      const lat=field(coords,'Latitude',d.lat,value=>{d.lat=value===''?'':Number(value);paint();},{type:'number',key:'lat'});
-      const lon=field(coords,'Longitude',d.lon,value=>{d.lon=value===''?'':Number(value);paint();},{type:'number',key:'lon'});
+      let lookup=0;
+      const changeCoordinate=(key,value)=>{
+        lookup++;
+        d[key]=value===''?'':Number(value);
+        matches.replaceChildren();
+        paint();
+      };
+      const lat=field(coords,'Latitude',d.lat,value=>changeCoordinate('lat',value),{type:'number',key:'lat'});
+      const lon=field(coords,'Longitude',d.lon,value=>changeCoordinate('lon',value),{type:'number',key:'lon'});
       lat.step=lon.step='any';
+      lat.min=-90;lat.max=90;lon.min=-180;lon.max=180;
       function paint() {
         frame.replaceChildren();
-        if(d.lat===''||d.lon==='') {status.textContent=d.address?'The pin appears once the address is found.':'Type the address. The pin is placed automatically.';return;}
-        const map=el('iframe',frame);map.src=mapEmbed(d.lat,d.lon);map.title='Map pin for '+(d.name||'the building');map.loading='lazy';
-        status.textContent='Pin placed. Check it sits on the building.';
-      }
-      let lookup=0;
-      async function locate() {
-        const query=d.address.trim();
-        if(query.length<3) return;
-        const id=++lookup;
-        status.textContent='Finding the address on the map…';matches.replaceChildren();
-        try {
-          const result=await api(endpoint('/map-matches'),{method:'POST',json:{address:query.toLowerCase().includes(place.name.toLowerCase())?query:query+', '+place.name,market:country.code},quiet:true});
-          if(id!==lookup) return;
-          if(!result.matches.length) {status.textContent='That address was not found. Add the street or building name, or adjust the pin by hand.';return;}
-          const choose=spot=>{d.lat=spot.lat;d.lon=spot.lon;lat.value=spot.lat;lon.value=spot.lon;paint();};
-          choose(result.matches[0]);
-          if(result.matches.length>1) {
-            el('span',matches,'Not this one?','lf-note');
-            for(const spot of result.matches.slice(1,4)) button(matches,spot.label,()=>{choose(spot);matches.replaceChildren();},'lf-link');
-          }
-        } catch(error) {if(id===lookup) status.textContent=error.message;}
+        if(!validCoordinates(d)) {
+          status.textContent='Search for the address or enter latitude and longitude.';
+          return;
+        }
+        const map=el('iframe',frame);map.src=mapEmbed(d.lat,d.lon);map.title='Map pin for '+(d.name||'the building');
+        const link=el('a',status);
+        status.replaceChildren('Pin at '+d.lat+', '+d.lon+'. Check it against the address. ',link);
+        link.textContent='Open in Google Maps';
+        link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.lat+','+d.lon);
+        link.target='_blank';link.rel='noopener noreferrer';
       }
       if(editable) {
-        let timer;
-        address.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>locate(),1200);});
-        address.addEventListener('change',()=>{clearTimeout(timer);locate();});
+        const locate=button(tools,'Find on map',async()=>{
+          const query=d.address.trim();
+          if(query.length<3) throw Object.assign(Error('Enter a full address first.'),{input:address});
+          const id=++lookup;
+          status.textContent='Finding the address…';matches.replaceChildren();
+          try {
+            const result=await api(endpoint('/map-matches'),{method:'POST',json:{address:query,market:country.code},quiet:true});
+            if(id!==lookup||!pin.isConnected) return;
+            if(!result.matches.length) {status.textContent='Address not found. Try including the city or enter coordinates manually.';return;}
+            const choose=spot=>{d.lat=spot.lat;d.lon=spot.lon;lat.value=spot.lat;lon.value=spot.lon;paint();};
+            choose(result.matches[0]);
+            el('p',matches,'Matched '+result.matches[0].label,'lf-note');
+            for(const spot of result.matches.slice(1)) button(matches,spot.label,()=>{
+              choose(spot);
+              matches.replaceChildren();
+              el('p',matches,'Matched '+spot.label,'lf-note');
+            },'lf-link');
+          } catch(error) {if(id===lookup) status.textContent=error.message;}
+        },'lf-button quiet');
+        locate.disabled=d.address.trim().length<3;
+        const credit=el('a',tools,'© OpenStreetMap contributors','lf-note');
+        credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener noreferrer';
+        address.addEventListener('input',()=>{
+          lookup++;
+          d.lat=d.lon=lat.value=lon.value='';
+          locate.disabled=d.address.trim().length<3;
+          matches.replaceChildren();
+          paint();
+        });
       }
       paint();
-      if(editable&&d.address&&d.lat==='') locate();
     });
     section(parent,'Building',box=>{
       const grid=el('div',box,'','lf-fields');
@@ -337,13 +310,16 @@ export async function mountListingFlow(ctx) {
       field(grid,'Email',d.email,value=>d.email=value,{type:'email',key:'email'});
       field(grid,'Opening hours',d.hours,value=>d.hours=value,{key:'hours',placeholder:'Mon–Fri 9:00–18:00'});
     });
-    section(parent,'Languages',box=>languages(box));
+    section(parent,'Languages',box=>{languageSection=box;languages(box);});
     const actions=el('div',parent,'','lf-nav');
     button(actions,'Cancel',()=>leave(),'lf-button quiet');
-    button(actions,'Preview change',()=>{
+    button(actions,'Preview change',async()=>{
       const problem=check();
-      if(problem) throw Object.assign(Error(problem.message),{input:parent.querySelector('[data-field="'+problem.key+'"]')});
-      go('preview');
+      if(problem) {
+        if(problem.key==='review-locale') await ctx.rerender();
+        throw Object.assign(Error(problem.message),{input:ctx.panel.querySelector('[data-field="'+problem.key+'"]')});
+      }
+      await go('preview');
     });
   }
   function section(parent,title,fill) {
@@ -351,20 +327,19 @@ export async function mountListingFlow(ctx) {
     el('h4',box,title);
     fill(box);
   }
-  function countrySettings(parent) {
+  function countrySettings(parent,updateLanguages) {
     const country=view.pick.country;
     section(parent,'New country settings',box=>{
       const grid=el('div',box,'','lf-fields');
       field(grid,'Currency',country.currency,value=>country.currency=value.toUpperCase().slice(0,3),{key:'currency',maxLength:3});
       const langs=el('div',box,'','lf-chips');
       el('span',langs,'Languages of the '+country.name+' website','field-label');
-      const known=[...new Set([...country.languages,'en','zh','ms','id','th','vi','ko','ja','fil','fr','de','es','ar','hi'])];
+      const known=[...new Set([...country.suggestedLanguages,'en','zh','ms','id','th','vi','ko','ja','fil','fr','de','es','ar','hi'])];
       for(const lang of known) chip(langs,languageName.of(lang)||lang,country.languages.includes(lang),on=>{
         country.languages=on?[...new Set([...country.languages,lang])]:country.languages.filter(value=>value!==lang);
         if(!country.languages.includes(country.defaultLanguage)) country.defaultLanguage=country.languages[0]||'';
-        view.data.locales=null;
+        updateLanguages();
       });
-      el('p',box,'Filled in from the country’s official languages and currency.','lf-note');
     });
   }
   function gallery(parent,title,key,max,hint) {
@@ -444,23 +419,27 @@ export async function mountListingFlow(ctx) {
   }
   function languages(box) {
     const d=view.data, all=editions(), code=view.pick.country.code;
-    d.locales??=all.filter(edition=>wise||edition.locale.endsWith('-'+code)).map(edition=>edition.locale);
+    d.locales??=all.filter(edition=>edition.locale==='en-'+code).map(edition=>edition.locale);
     el('p',box,'The building shows on every country website. Ticked languages get its text; the rest show English.','lf-note');
     const tools=el('div',box,'','lf-tools');
+    d.locales=d.locales.filter(id=>all.some(edition=>edition.locale===id));
     const selectAll=chip(tools,'Select all',d.locales.length===all.length,on=>{d.locales=on?all.map(edition=>edition.locale):[];ctx.rerender();});
     selectAll.closest('label').classList.add('strong');
     if(editable) button(tools,'Auto translate everything',()=>translateAll(),'lf-button');
     const groups=new Map();
     for(const edition of all) groups.set(edition.country,[...(groups.get(edition.country)||[]),edition]);
     const grid=el('div',box,'','lf-language-grid');
+    const review=el('div',box);
     for(const [country,list] of groups) {
       const group=el('fieldset',grid,'','lf-language');el('legend',group,country);
       for(const edition of list) chip(group,edition.label,d.locales.includes(edition.locale),on=>{
         d.locales=on?[...new Set([...d.locales,edition.locale])]:d.locales.filter(locale=>locale!==edition.locale);
         selectAll.checked=d.locales.length===all.length;
+        review.replaceChildren();
+        reviewEditions(review);
       });
     }
-    reviewEditions(box);
+    reviewEditions(review);
   }
   function source() {
     const d=view.data;
@@ -472,28 +451,40 @@ export async function mountListingFlow(ctx) {
     return d.services.filter(item=>item.name.trim()).map(item=>item.name.trim()+' | '+
       (wise?item.detail.trim():Number(item.amount)>0?priceText(d.currency,Number(item.amount)):'')).join('\n');
   }
-  async function translateAll() {
+  async function translateAll(replace=false) {
     const d=view.data;
     if(!d.locales.length) throw Error('Tick at least one language first.');
     if(!d.name.trim()) throw Error('Enter the building name first.');
-    for(const locale of d.locales) delete d.translations[locale];
-    show('Translating every field into '+d.locales.length+' languages…');
+    if(replace&&!await ask({title:'Retranslate selected editions?',
+      description:'Successful translations will replace the existing text for these editions.',
+      accept:'Retranslate',cancel:'Keep existing translations'})) return;
+    show(replace?'Retranslating selected editions…':'Filling missing translations…');
+    const translations=replace?{}:d.translations;
     const failures=new Set();
-    const {failed}=await fillOfficeEditions({editions:d.locales,translations:d.translations,source:source(),
+    const {filled,failed}=await fillOfficeEditions({editions:d.locales,translations,source:source(),
       keepPrices:!wise,translate:ctx.translate,onError:error=>failures.add(error.message)});
+    if(replace) for(const [edition,copy] of Object.entries(translations)) {
+      const prices=pairs(d.translations[edition]?.services);
+      if(!wise&&d.priceMode==='manual'&&prices.length&&copy.services) {
+        copy.services=pairs(copy.services).map((row,index)=>row.name+' | '+(prices[index]?.detail||row.detail)).join('\n');
+      }
+      d.translations[edition]=copy;
+    }
     view.reviewOpen=true;
-    ctx.rerender();
+    await ctx.rerender();
     show(failed.length?'Translation unavailable for '+failed.join(', ')+'. '+[...failures].join(' ')+' Retry, or type those languages yourself.':
-      'Translated into '+d.locales.length+' languages. Check them below.',Boolean(failed.length));
+      filled?'Translations are ready to review.':'The selected editions already have translations for these fields.',Boolean(failed.length));
   }
   function reviewEditions(box) {
     const d=view.data;
     if(!d.locales.length) return;
     const details=el('details',box,'','lf-review');
-    details.open=Boolean(view.reviewOpen);details.ontoggle=()=>{view.reviewOpen=details.open;};
+    details.open=Boolean(view.reviewOpen);details.ontoggle=()=>{if(details.isConnected) view.reviewOpen=details.open;};
     el('summary',details,'Check or edit each language');
     const pick=field(details,'Language',d.reviewLocale&&d.locales.includes(d.reviewLocale)?d.reviewLocale:d.locales[0],
       value=>{d.reviewLocale=value;paint();},{choices:d.locales.map(locale=>[locale,localeLabel(locale)]),always:true,key:'review-locale'});
+    if(editable&&d.locales.some(edition=>Object.values(d.translations[edition]||{}).some(Boolean)))
+      button(details,'Retranslate selected editions',()=>translateAll(true),'lf-button quiet');
     const fields=el('div',details,'','lf-fields');
     const keys=[['name','Translated name'],['city','Translated state or city'],['address','Translated address'],...(wise?[]:[['headline','Translated headline']]),
       ['description','Translated description'],['info','Translated building details'],['hours','Translated opening hours'],['amenities','Translated facilities'],
@@ -539,25 +530,38 @@ export async function mountListingFlow(ctx) {
       if(facilities.length) {const ul=el('ul',body,'','lf-facilities');facilities.forEach(text=>el('li',ul,text));}
       const contact=[d.phone,d.email,copy.hours].filter(Boolean);
       if(contact.length) el('p',body,contact.join(' · '),'lf-note');
-      if(d.lat!==''&&d.lon!=='') {const map=el('iframe',el('div',body,'','lf-map'));map.src=mapEmbed(d.lat,d.lon);map.title='Map pin';map.loading='lazy';}
+      if(validCoordinates(d)) {const map=el('iframe',el('div',body,'','lf-map'));map.src=mapEmbed(d.lat,d.lon);map.title='Map pin';map.loading='lazy';}
     }
     paint();
     const actions=el('div',parent,'','lf-nav');
     button(actions,'Back to editing',()=>go('form'),'lf-button quiet');
-    if(editable) button(actions,'Stage this change',()=>stage());
+    if(editable) button(actions,'Stage Changes',()=>stage());
   }
   function check() {
     const d=view.data;
     if(view.pick.country.isNew) {
       if(!/^[A-Z]{3}$/.test(view.pick.country.currency)) return {key:'currency',message:'Enter the country’s three-letter currency code.'};
+      if(view.pick.country.languages.length>8) return {key:'currency',message:'Choose up to eight languages for the new country.'};
       if(!view.pick.country.languages.length) return {key:'currency',message:'Choose at least one language for the new country.'};
     }
     if(!d.address.trim()) return {key:'address',message:'Enter the full address.'};
-    if(d.lat===''||d.lon==='') return {key:'address',message:'The map pin is missing. Check the address or adjust the pin by hand.'};
+    if(!validCoordinates(d)) return {key:'address',message:'Find the address on the map or enter latitude (−90 to 90) and longitude (−180 to 180).'};
     if(!d.name.trim()) return {key:'name',message:'Enter the building name.'};
     if(!view.baseline&&!wise&&!d.headline.trim()) return {key:'headline',message:'Enter a short headline.'};
     if(!view.baseline&&!d.description.trim()) return {key:'description',message:'Enter a description.'};
     if(!view.baseline&&!d.exterior.length) return {key:'exterior',message:'Add at least one exterior photo.'};
+    const translationSource=source();
+    const translatedFields=Object.keys(translationSource).filter(key=>translationSource[key].trim());
+    for(const edition of d.locales||[]) {
+      const copy=d.translations[edition];
+      if(edition.startsWith('en-')&&!Object.values(copy||{}).some(value=>value.trim())) continue;
+      const missing=translatedFields.find(key=>!copy?.[key]?.trim());
+      if(missing) {
+        view.reviewOpen=true;
+        d.reviewLocale=edition;
+        return {key:'review-locale',message:'Fill the missing '+missing+' translation for '+localeLabel(edition)+', or clear that edition.'};
+      }
+    }
     const unnamed=d.services.findIndex(item=>!item.name.trim());
     if(unnamed>=0) return {key:'service-'+unnamed,message:'Name every service, or remove the empty row.'};
     if(wise) {const missing=d.services.findIndex(item=>!item.detail.trim());if(missing>=0) return {key:'detail-'+missing,message:'Describe every service.'};}
@@ -601,17 +605,18 @@ export async function mountListingFlow(ctx) {
     while(Object.hasOwn(offices,slug)||Object.hasOwn(state.offices,slug)) slug=base+'-'+n++;
     return slug;
   }
-  function stage() {
+  async function stage() {
     const problem=check();
-    if(problem) {go('form');throw Error(problem.message);}
+    if(problem) {await go('form');throw Error(problem.message);}
     const {country,state:place}=view.pick, name=view.data.name.trim();
-    if(country.isNew) queueChange({category:'markets',id:country.code,value:{name:country.name,order:Object.keys(markets).length,
-      currency:country.currency,languages:country.languages,defaultLanguage:country.defaultLanguage||country.languages[0]},
-      summary:{label:country.name,action:'added',kind:'Country'}});
     const id=view.id||slugFor(name);
     const kind=place.isNew?'Building · new state '+place.name:'Building';
-    queueChange({category:'offices',id,value:record(),summary:{label:name,action:view.id?'edited':'added',kind}});
-    finish(name+' is staged. Publish To Website sends every staged change.');
+    const records=[{category:'offices',id,value:record(),summary:{label:name,action:view.id?'edited':'added',kind}}];
+    if(country.isNew) records.unshift({category:'markets',id:country.code,value:{name:country.name,order:Object.keys(markets).length,
+      currency:country.currency,languages:country.languages,defaultLanguage:country.defaultLanguage||country.languages[0]},
+      summary:{label:country.name,action:'added',kind:'Country'}});
+    ctx.queueRecords(records);
+    await finish(name+' is staged.');
   }
 
   // ---------- Delete ----------
@@ -627,17 +632,16 @@ export async function mountListingFlow(ctx) {
       {choices:[['','The “page not found” page'],...others.map(([id,other])=>[id,other.name+' · '+other.city])],wide:true});
     const actions=el('div',parent,'','lf-nav');
     button(actions,'Cancel',()=>leave(),'lf-button quiet');
-    button(actions,'Stage deletion',()=>{
-      const current=ctx.record('offices',view.id)||{};
+    button(actions,'Stage Changes',async()=>{
+      const {redirect:previousRedirect,...current}=ctx.record('offices',view.id)||{};
       queueChange({category:'offices',id:view.id,value:{...current,archived:true,...(redirect.value?{redirect:redirect.value}:{})},
         summary:{label:row.name,action:'deleted',kind:'Building'}});
-      finish(row.name+' is staged for deletion.');
+      await finish(row.name+' is staged for deletion.');
     },'lf-button danger');
   }
-  function finish(message) {
-    set({tab:'make',screen:'home'});
-    ctx.rerender();
-    show(message);
+  async function finish(message) {
+    resetListing(brand);
+    await ctx.staged(message);
   }
 
   // ---------- Small controls ----------
@@ -672,6 +676,9 @@ export async function mountListingFlow(ctx) {
 }
 
 async function loadWorld() {
-  world??=await fetch('/admin/world-data.json',{cache:'force-cache'}).then(response=>response.json());
+  if(world) return;
+  const response=await fetch('/admin/world-data.json');
+  if(!response.ok) throw Error('The country and state list could not load. Open Action and try again.');
+  world=await response.json();
   return world;
 }

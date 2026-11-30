@@ -40,10 +40,8 @@ Add regression tests alongside existing tests when fixing bugs. Files matching `
 
 ## Editing and review
 
-Choose a page, country and language in the CMS. Edit outlined text directly on the rendered page. Use **Page fields** for browser titles and content hidden by the template. Layout remains controlled by the website templates.
+**Home** previews the published website. Open **Action** to edit, add or delete. For building listings, choose the country and state or district first. **Stage Changes** offers to start another edit or review the batch.
 
-Country settings include language checkboxes and a link to that country's contacts. Office creation, photos and history use their dedicated sections.
+**Changes** lists staged edits and opens their private website preview. Select **Open full preview** to switch between laptop, tablet and mobile widths. Preview links work in the same staff session and expire after ten minutes.
 
-**Preview** opens a separate review tab with Laptop, Tablet and Mobile widths. It shows the draft at the time you selected Preview, even if you keep editing in the CMS. Select Preview again to refresh it. Private previews are available only in the same staff session and expire after ten minutes.
-
-In GitHub mode, **Save changes** publishes the selected brand's batch to the deployment branch. Render updates the website after checks and deployment finish. In VPS disk mode the same button builds and switches the live release.
+**Publish To Website** sends the staged brands in one GitHub update. Render builds and deploys after checks pass. In VPS disk mode, the same button builds both websites and switches the live release. [CMS staff guide](docs/cms.md)

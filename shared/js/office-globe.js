@@ -1,4 +1,3 @@
-import {cities} from './office-globe-data.js';
 import {directory,countryGroups,stateUrl} from './location-directory.js';
 import {mountPricingStars} from './pricing-stars.js';
 import {sphereRenderer} from './atlas-sphere.js';
@@ -11,7 +10,7 @@ const el=(tag,parent,text,cls)=>{const e=document.createElement(tag);if(text)e.t
 export function mountGlobe(after,brand,base,options={}) {
   const wise=brand==='workwise';
   const offices=directory.filter(o=>(!wise||o.href.includes('/workwise/'))&&(!options.cityNames||options.cityNames.includes(o.city)));
-  const places=countryGroups(offices).flatMap(g=>g.states.map(state=>({...cities.find(c=>c.name===state.name),...state,country:g.country,browseHref:wise?new URL('../../workwise/locations.html',import.meta.url).href:stateUrl(state.name)})));
+  const places=countryGroups(offices).flatMap(g=>g.states.map(state=>({...state,lat:state.offices[0].stateLat,lon:state.offices[0].stateLon,country:g.country,browseHref:wise?new URL('../../workwise/locations.html',import.meta.url).href:stateUrl(state.name)})));
   const section=document.createElement('section');section.className='office-atlas';section.setAttribute('aria-label','Office Locations');
   section.innerHTML='<div class="atlas-top"><div class="atlas-copy"><h2></h2><div class="atlas-field-label">Choose A Country</div><details class="atlas-filter"><summary aria-label="Choose A Country"><span class="atlas-value">Country</span></summary><div class="atlas-choices"></div></details></div><div class="atlas-stage"><div class="atlas-map"><canvas aria-hidden="true"></canvas></div><div class="atlas-plan"></div><button class="atlas-back" type="button">← Back To Globe</button></div></div>';
   after.after(section);

@@ -114,6 +114,8 @@ function applyContact(current,main={},regional={}) {
 function globeFor(brand,offices,media,world) {
   const groups=structuredClone(repoCities);
   for (const city of groups) {
+    const original=city.offices.map(pin=>Object.values(offices).find(row=>pin.href.endsWith('/'+brand+'/'+row.file))).find(Boolean);
+    if(original) city.country=original.country;
     city.offices=city.offices.filter(pin=>{
       const row=Object.values(offices).find(entry=>pin.href.endsWith('/'+brand+'/'+entry.file));
       if (!row) return true;
@@ -128,9 +130,18 @@ function globeFor(brand,offices,media,world) {
       translations:Object.fromEntries(Object.entries(office.translations||{}).map(([locale,copy])=>[locale,
         {name:copy.name,address:copy.address,city:copy.city}]))};
     if (photo) Object.assign(pin,{image:photo,exteriorPhotos:exterior.length?exterior:[photo]});
-    let city=groups.find(group=>group.name===office.city && (!group.country||group.country===country));
+    let city=groups.find(group=>group.name===office.city && group.country===country);
     if (!city) {city={name:office.city,country,lat:office.lat,lon:office.lon,offices:[]};groups.push(city);}
     city.offices.push(pin);
+  }
+  for(const city of groups) {
+    if(city.offices.length!==1) continue;
+    const [pin]=city.offices;
+    const row=Object.values(offices).find(entry=>pin.href.endsWith('/'+brand+'/'+entry.file));
+    if(row?.patch&&(Object.hasOwn(row.patch,'lat')||Object.hasOwn(row.patch,'lon'))) {
+      city.lat=pin.lat;
+      city.lon=pin.lon;
+    }
   }
   const replacement=media[exteriorSlot];
   if (brand==='ceosuite' && replacement) {
@@ -245,9 +256,12 @@ export function prepareSnapshot(snapshot) {
       source=source.replace(/<html\b/i,tag=>tag+' data-cms-locale="'+(locale||settings[brand].defaultLocale)+'"');
     }
     if (office) source=officeTemplate(source,brand,office,locale||settings[brand].defaultLocale);
+    // Some templates (including the Work Wise home page) omit the office data script.
+    const officeData=/<script\b[^>]*\bsrc=["'][^"']*data\/locations\.js["']/i.test(source)?'':
+      '<script src="/'+brand+'/data/locations.js"></script>';
     return source.replace(/<head\b[^>]*>/i,head=>head+
       '<script src="/'+brand+'/data/cms-published.js"></script>').replace(/<\/body>/i,
-      '<script src="'+pageScript+'"></script></body>');
+      officeData+'<script src="'+pageScript+'"></script></body>');
   }};
   for (const brand of brands) {
     for (const locale of Object.keys(settings[brand].locales)) {
