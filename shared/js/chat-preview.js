@@ -2,7 +2,7 @@
 import {directory, countryGroups} from './location-directory.js';
 
 const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 1 1 18 0Z"/><path d="M7 10h10M7 14h6"/></svg>';
-const notice='Preview only — messages and requests are not sent.';
+const notice='Preview only. Messages and requests are not sent.';
 const serviceCopy={
  'Private Offices':'Private offices are a great choice for teams that want a quiet, secure, dedicated space with more privacy and control.',
  'Day Office':'Day offices are ideal when you need a private workspace for a short visit, meetings, or a flexible one-day arrangement.',
