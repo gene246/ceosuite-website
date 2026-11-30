@@ -5,7 +5,7 @@ Philippine regions and provinces: https://psa.gov.ph/classification/psgc
 Vietnam province-level units: https://vanban.chinhphu.vn/?docid=214409&pageid=27160
 Includes CLDR countries and territories and their main subdivisions. Country names also appear where the CMS uses a whole-territory listing.
 
-Afghanistan (AF)
+Afghanistan (AF) · AFN
   Badakhshan
   Badghis
   Baghlan
@@ -41,10 +41,10 @@ Afghanistan (AF)
   Urozgan
   Zabul
 
-Åland Islands (AX)
+Åland Islands (AX) · EUR
   Åland Islands
 
-Albania (AL)
+Albania (AL) · ALL
   Berat County
   Dibër County
   Durrës County
@@ -58,7 +58,7 @@ Albania (AL)
   Tirana County
   Vlorë County
 
-Algeria (DZ)
+Algeria (DZ) · DZD
   Adrar
   Aïn Defla
   Aïn Témouchent
@@ -118,10 +118,10 @@ Algeria (DZ)
   Tlemcen
   Touggourt
 
-American Samoa (AS)
+American Samoa (AS) · USD
   American Samoa
 
-Andorra (AD)
+Andorra (AD) · EUR
   Andorra la Vella
   Canillo
   Encamp
@@ -130,7 +130,7 @@ Andorra (AD)
   Ordino
   Sant Julià de Lòria
 
-Angola (AO)
+Angola (AO) · AOA
   Bengo
   Benguela
   Bié
@@ -150,13 +150,13 @@ Angola (AO)
   Uíge
   Zaire
 
-Anguilla (AI)
+Anguilla (AI) · XCD
   Anguilla
 
-Antarctica (AQ)
+Antarctica (AQ) · No official currency
   Antarctica
 
-Antigua & Barbuda (AG)
+Antigua & Barbuda (AG) · XCD
   Barbuda
   Redonda
   Saint George
@@ -166,7 +166,7 @@ Antigua & Barbuda (AG)
   Saint Peter
   Saint Philip
 
-Argentina (AR)
+Argentina (AR) · ARS
   Buenos Aires
   Buenos Aires Province
   Catamarca
@@ -192,7 +192,7 @@ Argentina (AR)
   Tierra del Fuego
   Tucumán
 
-Armenia (AM)
+Armenia (AM) · AMD
   Aragatsotn
   Ararat
   Armavir
@@ -205,13 +205,13 @@ Armenia (AM)
   Vayots Dzor
   Yerevan
 
-Aruba (AW)
+Aruba (AW) · AWG
   Aruba
 
-Ascension Island (AC)
+Ascension Island (AC) · SHP
   Ascension Island
 
-Australia (AU)
+Australia (AU) · AUD
   Australian Capital Territory
   New South Wales
   Northern Territory
@@ -221,7 +221,7 @@ Australia (AU)
   Victoria
   Western Australia
 
-Austria (AT)
+Austria (AT) · EUR
   Burgenland
   Carinthia
   Lower Austria
@@ -232,7 +232,7 @@ Austria (AT)
   Vienna
   Vorarlberg
 
-Azerbaijan (AZ)
+Azerbaijan (AZ) · AZN
   Absheron
   Agdam
   Agdash
@@ -304,7 +304,7 @@ Azerbaijan (AZ)
   Zaqatala
   Zardab
 
-Bahamas (BS)
+Bahamas (BS) · BSD
   Acklins
   Berry Islands
   Bimini
@@ -338,13 +338,13 @@ Bahamas (BS)
   Spanish Wells
   West Grand Bahama
 
-Bahrain (BH)
+Bahrain (BH) · BHD
   Capital
   Muharraq
   Northern
   Southern
 
-Bangladesh (BD)
+Bangladesh (BD) · BDT
   Bagerhat
   Bandarban
   Barguna
@@ -418,7 +418,7 @@ Bangladesh (BD)
   Tangail
   Thakurgaon
 
-Barbados (BB)
+Barbados (BB) · BBD
   Christ Church
   Saint Andrew
   Saint George
@@ -431,7 +431,7 @@ Barbados (BB)
   Saint Philip
   Saint Thomas
 
-Belarus (BY)
+Belarus (BY) · BYN
   Brest
   Homel
   Hrodna
@@ -440,7 +440,7 @@ Belarus (BY)
   Minsk Region
   Vitebsk
 
-Belgium (BE)
+Belgium (BE) · EUR
   Antwerp
   Brussels
   East Flanders
@@ -455,7 +455,7 @@ Belgium (BE)
   Walloon Brabant
   West Flanders
 
-Belize (BZ)
+Belize (BZ) · BZD
   Belize
   Cayo
   Corozal
@@ -463,7 +463,7 @@ Belize (BZ)
   Stann Creek
   Toledo
 
-Benin (BJ)
+Benin (BJ) · XOF
   Alibori
   Atakora
   Atlantique
@@ -477,10 +477,10 @@ Benin (BJ)
   Plateau
   Zou
 
-Bermuda (BM)
+Bermuda (BM) · BMD
   Bermuda
 
-Bhutan (BT)
+Bhutan (BT) · BTN
   Bumthang
   Chukha
   Dagana
@@ -502,7 +502,7 @@ Bhutan (BT)
   Wangdue Phodrang
   Zhemgang
 
-Bolivia (BO)
+Bolivia (BO) · BOB
   Beni
   Chuquisaca
   Cochabamba
@@ -513,12 +513,12 @@ Bolivia (BO)
   Santa Cruz
   Tarija
 
-Bosnia & Herzegovina (BA)
+Bosnia & Herzegovina (BA) · BAM
   Brčko District
   Federation of Bosnia and Herzegovina
   Republika Srpska
 
-Botswana (BW)
+Botswana (BW) · BWP
   Central
   Chobe
   Francistown
@@ -536,10 +536,10 @@ Botswana (BW)
   Southern
   Sowa Town
 
-Bouvet Island (BV)
+Bouvet Island (BV) · NOK
   Bouvet Island
 
-Brazil (BR)
+Brazil (BR) · BRL
   Acre
   Alagoas
   Amapá
@@ -568,19 +568,19 @@ Brazil (BR)
   Sergipe
   Tocantins
 
-British Indian Ocean Territory (IO)
+British Indian Ocean Territory (IO) · USD
   British Indian Ocean Territory
 
-British Virgin Islands (VG)
+British Virgin Islands (VG) · USD
   British Virgin Islands
 
-Brunei (BN)
+Brunei (BN) · BND
   Belait
   Brunei-Muara
   Temburong
   Tutong
 
-Bulgaria (BG)
+Bulgaria (BG) · EUR
   Blagoevgrad
   Burgas
   Dobrich
@@ -610,7 +610,7 @@ Bulgaria (BG)
   Vratsa
   Yambol
 
-Burkina Faso (BF)
+Burkina Faso (BF) · XOF
   Boucle du Mouhoun
   Cascades
   Centre
@@ -625,7 +625,7 @@ Burkina Faso (BF)
   Sahel
   Sud-Ouest
 
-Burundi (BI)
+Burundi (BI) · BIF
   Bubanza
   Bujumbura
   Bujumbura Rural
@@ -645,7 +645,7 @@ Burundi (BI)
   Rutana
   Ruyigi
 
-Cambodia (KH)
+Cambodia (KH) · KHR
   Banteay Meanchey
   Battambang
   Kampong Cham
@@ -672,7 +672,7 @@ Cambodia (KH)
   Takéo
   Tbong Khmum
 
-Cameroon (CM)
+Cameroon (CM) · XAF
   Adamawa
   Centre
   East
@@ -684,7 +684,7 @@ Cameroon (CM)
   Southwest
   West
 
-Canada (CA)
+Canada (CA) · CAD
   Alberta
   British Columbia
   Manitoba
@@ -699,10 +699,10 @@ Canada (CA)
   Saskatchewan
   Yukon
 
-Canary Islands (IC)
+Canary Islands (IC) · EUR
   Canary Islands
 
-Cape Verde (CV)
+Cape Verde (CV) · CVE
   Barlavento Islands
   Boa Vista
   Brava
@@ -728,15 +728,15 @@ Cape Verde (CV)
   Tarrafal
   Tarrafal de São Nicolau
 
-Caribbean Netherlands (BQ)
+Caribbean Netherlands (BQ) · USD
   Bonaire
   Saba
   Sint Eustatius
 
-Cayman Islands (KY)
+Cayman Islands (KY) · KYD
   Cayman Islands
 
-Central African Republic (CF)
+Central African Republic (CF) · XAF
   Bamingui-Bangoran
   Bangui
   Basse-Kotto
@@ -755,10 +755,10 @@ Central African Republic (CF)
   Sangha-Mbaéré
   Vakaga
 
-Ceuta & Melilla (EA)
+Ceuta & Melilla (EA) · EUR
   Ceuta & Melilla
 
-Chad (TD)
+Chad (TD) · XAF
   Bahr el Gazel
   Batha
   Borkou
@@ -783,7 +783,7 @@ Chad (TD)
   Tibesti
   Wadi Fira
 
-Chile (CL)
+Chile (CL) · CLP
   Antofagasta
   Araucanía
   Arica y Parinacota
@@ -801,7 +801,7 @@ Chile (CL)
   Tarapacá
   Valparaíso
 
-China (CN)
+China (CN) · CNY
   Anhui
   Beijing
   Chongqing
@@ -837,16 +837,16 @@ China (CN)
   Yunnan
   Zhejiang
 
-Christmas Island (CX)
+Christmas Island (CX) · AUD
   Christmas Island
 
-Clipperton Island (CP)
+Clipperton Island (CP) · EUR
   Clipperton Island
 
-Cocos (Keeling) Islands (CC)
+Cocos (Keeling) Islands (CC) · AUD
   Cocos (Keeling) Islands
 
-Colombia (CO)
+Colombia (CO) · COP
   Amazonas
   Antioquia
   Arauca
@@ -881,12 +881,12 @@ Colombia (CO)
   Vaupés
   Vichada
 
-Comoros (KM)
+Comoros (KM) · KMF
   Anjouan
   Grande Comore
   Mohéli
 
-Congo - Brazzaville (CG)
+Congo - Brazzaville (CG) · XAF
   Bouenza
   Brazzaville
   Cuvette
@@ -900,7 +900,7 @@ Congo - Brazzaville (CG)
   Pool
   Sangha
 
-Congo - Kinshasa (CD)
+Congo - Kinshasa (CD) · CDF
   Bas-Congo
   Bas-Uélé
   Équateur
@@ -928,10 +928,10 @@ Congo - Kinshasa (CD)
   Tshopo
   Tshuapa
 
-Cook Islands (CK)
+Cook Islands (CK) · NZD
   Cook Islands
 
-Costa Rica (CR)
+Costa Rica (CR) · CRC
   Alajuela
   Cartago
   Guanacaste
@@ -940,7 +940,7 @@ Costa Rica (CR)
   Puntarenas
   San José
 
-Côte d’Ivoire (CI)
+Côte d’Ivoire (CI) · XOF
   Abidjan
   Bas-Sassandra²
   Comoé
@@ -956,7 +956,7 @@ Côte d’Ivoire (CI)
   Yamoussoukro
   Zanzan²
 
-Croatia (HR)
+Croatia (HR) · EUR
   Bjelovar-Bilogora
   Brod-Posavina
   Dubrovnik-Neretva
@@ -979,7 +979,7 @@ Croatia (HR)
   Zagreb
   Zagreb County
 
-Cuba (CU)
+Cuba (CU) · CUP
   Artemisa
   Camagüey
   Ciego de Ávila
@@ -997,10 +997,10 @@ Cuba (CU)
   Santiago de Cuba
   Villa Clara
 
-Curaçao (CW)
+Curaçao (CW) · XCG
   Curaçao
 
-Cyprus (CY)
+Cyprus (CY) · EUR
   Famagusta
   Kyrenia
   Larnaca
@@ -1008,7 +1008,7 @@ Cyprus (CY)
   Nicosia
   Paphos
 
-Czechia (CZ)
+Czechia (CZ) · CZK
   Jihočeský
   Jihomoravský
   Karlovarský
@@ -1024,17 +1024,17 @@ Czechia (CZ)
   Vysočina
   Zlínský
 
-Denmark (DK)
+Denmark (DK) · DKK
   Capital Region
   Central Denmark
   Northern Denmark
   Southern Denmark
   Zealand
 
-Diego Garcia (DG)
+Diego Garcia (DG) · USD
   Diego Garcia
 
-Djibouti (DJ)
+Djibouti (DJ) · DJF
   Ali Sabieh
   Arta
   Dikhil
@@ -1042,7 +1042,7 @@ Djibouti (DJ)
   Obock
   Tadjourah
 
-Dominica (DM)
+Dominica (DM) · XCD
   Saint Andrew
   Saint David
   Saint George
@@ -1054,7 +1054,7 @@ Dominica (DM)
   Saint Paul
   Saint Peter
 
-Dominican Republic (DO)
+Dominican Republic (DO) · DOP
   Cibao Nordeste
   Cibao Noroeste
   Cibao Norte
@@ -1066,7 +1066,7 @@ Dominican Republic (DO)
   Valdesia
   Yuma
 
-Ecuador (EC)
+Ecuador (EC) · USD
   Azuay
   Bolívar
   Cañar
@@ -1092,7 +1092,7 @@ Ecuador (EC)
   Tungurahua
   Zamora-Chinchipe
 
-Egypt (EG)
+Egypt (EG) · EGP
   Al Sharqia
   Alexandria
   Aswan
@@ -1121,7 +1121,7 @@ Egypt (EG)
   South Sinai
   Suez
 
-El Salvador (SV)
+El Salvador (SV) · USD
   Ahuachapán
   Cabañas
   Chalatenango
@@ -1137,7 +1137,7 @@ El Salvador (SV)
   Sonsonate
   Usulután
 
-Equatorial Guinea (GQ)
+Equatorial Guinea (GQ) · XAF
   Annobón
   Bioko Norte
   Bioko Sur
@@ -1149,7 +1149,7 @@ Equatorial Guinea (GQ)
   Río Muni
   Wele-Nzas
 
-Eritrea (ER)
+Eritrea (ER) · ERN
   Anseba
   Debub
   Gash-Barka
@@ -1157,7 +1157,7 @@ Eritrea (ER)
   Northern Red Sea
   Southern Red Sea
 
-Estonia (EE)
+Estonia (EE) · EUR
   Harju
   Hiiu
   Ida-Virumaa
@@ -1174,13 +1174,13 @@ Estonia (EE)
   Viljandi
   Võrumaa
 
-Eswatini (SZ)
+Eswatini (SZ) · SZL
   Hhohho
   Lubombo
   Manzini
   Shiselweni
 
-Ethiopia (ET)
+Ethiopia (ET) · ETB
   Addis Ababa
   Afar
   Amhara
@@ -1195,13 +1195,13 @@ Ethiopia (ET)
   Southwest Ethiopia Peoples
   Tigray
 
-Falkland Islands (FK)
+Falkland Islands (FK) · FKP
   Falkland Islands
 
-Faroe Islands (FO)
+Faroe Islands (FO) · DKK
   Faroe Islands
 
-Fiji (FJ)
+Fiji (FJ) · FJD
   Ba
   Bua
   Cakaudrove
@@ -1222,7 +1222,7 @@ Fiji (FJ)
   Tailevu
   Western
 
-Finland (FI)
+Finland (FI) · EUR
   Åland Islands
   Central Finland
   Central Ostrobothnia
@@ -1243,7 +1243,7 @@ Finland (FI)
   Tavastia Proper
   Uusimaa
 
-France (FR)
+France (FR) · EUR
   Auvergne-Rhône-Alpes
   Brittany
   Burgundy-Franche-Comté
@@ -1271,16 +1271,16 @@ France (FR)
   St. Pierre & Miquelon
   Wallis & Futuna
 
-French Guiana (GF)
+French Guiana (GF) · EUR
   French Guiana
 
-French Polynesia (PF)
+French Polynesia (PF) · XPF
   French Polynesia
 
-French Southern and Antarctic Lands (TF)
+French Southern and Antarctic Lands (TF) · EUR
   French Southern and Antarctic Lands
 
-Gabon (GA)
+Gabon (GA) · XAF
   Estuaire
   Haut-Ogooué
   Moyen-Ogooué
@@ -1291,7 +1291,7 @@ Gabon (GA)
   Ogooué-Maritime
   Woleu-Ntem
 
-Gambia (GM)
+Gambia (GM) · GMD
   Banjul
   Central River Division
   Lower River Division
@@ -1299,7 +1299,7 @@ Gambia (GM)
   Upper River Division
   West Coast Division
 
-Georgia (GE)
+Georgia (GE) · GEL
   Abkhazia
   Adjara
   Guria
@@ -1313,7 +1313,7 @@ Georgia (GE)
   Shida Kartli
   Tbilisi
 
-Germany (DE)
+Germany (DE) · EUR
   Baden-Württemberg
   Bavaria
   Berlin
@@ -1331,7 +1331,7 @@ Germany (DE)
   Schleswig-Holstein
   Thuringia
 
-Ghana (GH)
+Ghana (GH) · GHS
   Ahafo
   Ashanti
   Bono
@@ -1349,10 +1349,10 @@ Ghana (GH)
   Western
   Western North
 
-Gibraltar (GI)
+Gibraltar (GI) · GIP
   Gibraltar
 
-Greece (GR)
+Greece (GR) · EUR
   Attica
   Central Greece
   Central Macedonia
@@ -1368,14 +1368,14 @@ Greece (GR)
   West Greece
   West Macedonia
 
-Greenland (GL)
+Greenland (GL) · DKK
   Avannaata Kommunia
   Kommune Qeqertalik
   Kujalleq
   Qeqqata
   Sermersooq
 
-Grenada (GD)
+Grenada (GD) · XCD
   Carriacou and Petite Martinique
   Saint Andrew
   Saint David
@@ -1384,13 +1384,13 @@ Grenada (GD)
   Saint Mark
   Saint Patrick
 
-Guadeloupe (GP)
+Guadeloupe (GP) · EUR
   Guadeloupe
 
-Guam (GU)
+Guam (GU) · USD
   Guam
 
-Guatemala (GT)
+Guatemala (GT) · GTQ
   Alta Verapaz
   Baja Verapaz
   Chimaltenango
@@ -1414,10 +1414,10 @@ Guatemala (GT)
   Totonicapán
   Zacapa
 
-Guernsey (GG)
+Guernsey (GG) · GBP
   Guernsey
 
-Guinea (GN)
+Guinea (GN) · GNF
   Beyla
   Boffa
   Boké
@@ -1460,7 +1460,7 @@ Guinea (GN)
   Tougué
   Yomou
 
-Guinea-Bissau (GW)
+Guinea-Bissau (GW) · XOF
   Bafatá
   Biombo
   Bissau
@@ -1474,7 +1474,7 @@ Guinea-Bissau (GW)
   Sul
   Tombali
 
-Guyana (GY)
+Guyana (GY) · GYD
   Barima-Waini
   Cuyuni-Mazaruni
   Demerara-Mahaica
@@ -1486,7 +1486,7 @@ Guyana (GY)
   Upper Demerara-Berbice
   Upper Takutu-Upper Essequibo
 
-Haiti (HT)
+Haiti (HT) · HTG
   Artibonite
   Centre
   Grand’Anse
@@ -1498,10 +1498,10 @@ Haiti (HT)
   Sud
   Sud-Est
 
-Heard Island & McDonald Islands (HM)
+Heard Island & McDonald Islands (HM) · AUD
   Heard Island & McDonald Islands
 
-Honduras (HN)
+Honduras (HN) · HNL
   Atlántida
   Bay Islands
   Choluteca
@@ -1521,7 +1521,7 @@ Honduras (HN)
   Valle
   Yoro
 
-Hong Kong (HK)
+Hong Kong (HK) · HKD
   Central and Western
   Eastern
   Hong Kong
@@ -1542,7 +1542,7 @@ Hong Kong (HK)
   Yau Tsim Mong
   Yuen Long
 
-Hungary (HU)
+Hungary (HU) · HUF
   Bács-Kiskun
   Baranya
   Békés
@@ -1587,7 +1587,7 @@ Hungary (HU)
   Zala
   Zalaegerszeg
 
-Iceland (IS)
+Iceland (IS) · ISK
   Akraneskaupstaður
   Akureyrarbær
   Árneshreppur
@@ -1661,7 +1661,7 @@ Iceland (IS)
   Westfjords
   Þingeyjarsveit
 
-India (IN)
+India (IN) · INR
   Andaman and Nicobar Islands
   Andhra Pradesh
   Arunachal Pradesh
@@ -1699,7 +1699,7 @@ India (IN)
   Uttarākhand
   West Bengal
 
-Indonesia (ID)
+Indonesia (ID) · IDR
   Aceh
   Bali
   Bangka–Belitung Islands
@@ -1739,7 +1739,7 @@ Indonesia (ID)
   West Sumatra
   Yogyakarta
 
-Iran (IR)
+Iran (IR) · IRR
   Ardabil
   Bushehr
   Chaharmahal and Bakhtiari
@@ -1772,7 +1772,7 @@ Iran (IR)
   Yazd
   Zanjan
 
-Iraq (IQ)
+Iraq (IQ) · IQD
   Al Anbar
   Al Muthanna
   Al-Qādisiyyah
@@ -1790,7 +1790,7 @@ Iraq (IQ)
   Saladin
   Wasit
 
-Ireland (IE)
+Ireland (IE) · EUR
   Carlow
   Cavan
   Clare
@@ -1822,10 +1822,10 @@ Ireland (IE)
   Wexford
   Wicklow
 
-Isle of Man (IM)
+Isle of Man (IM) · GBP
   Isle of Man
 
-Israel (IL)
+Israel (IL) · ILS
   Central District
   Haifa District
   Jerusalem
@@ -1833,7 +1833,7 @@ Israel (IL)
   Southern District
   Tel Aviv District
 
-Italy (IT)
+Italy (IT) · EUR
   Abruzzo
   Aosta Valley
   Apulia
@@ -1855,7 +1855,7 @@ Italy (IT)
   Umbria
   Veneto
 
-Jamaica (JM)
+Jamaica (JM) · JMD
   Clarendon
   Hanover
   Kingston
@@ -1871,7 +1871,7 @@ Jamaica (JM)
   Trelawny
   Westmoreland
 
-Japan (JP)
+Japan (JP) · JPY
   Aichi
   Akita
   Aomori
@@ -1920,10 +1920,10 @@ Japan (JP)
   Yamaguchi
   Yamanashi
 
-Jersey (JE)
+Jersey (JE) · GBP
   Jersey
 
-Jordan (JO)
+Jordan (JO) · JOD
   Ajloun
   Amman
   Aqaba
@@ -1937,7 +1937,7 @@ Jordan (JO)
   Tafilah
   Zarqa
 
-Kazakhstan (KZ)
+Kazakhstan (KZ) · KZT
   Abay oblysy
   Almaty
   Almaty oblysy
@@ -1959,7 +1959,7 @@ Kazakhstan (KZ)
   Zhambyl oblysy
   Zhetisū oblysy
 
-Kenya (KE)
+Kenya (KE) · KES
   Baringo
   Bomet
   Bungoma
@@ -2008,15 +2008,15 @@ Kenya (KE)
   Wajir
   West Pokot
 
-Kiribati (KI)
+Kiribati (KI) · AUD
   Gilbert Islands
   Line Islands
   Phoenix Islands
 
-Kosovo (XK)
+Kosovo (XK) · EUR
   Kosovo
 
-Kuwait (KW)
+Kuwait (KW) · KWD
   Al Ahmadi
   Al Asimah
   Al Farwaniyah
@@ -2024,7 +2024,7 @@ Kuwait (KW)
   Hawalli
   Mubarak Al-Kabeer
 
-Kyrgyzstan (KG)
+Kyrgyzstan (KG) · KGS
   Batken
   Bishkek
   Chuy
@@ -2035,7 +2035,7 @@ Kyrgyzstan (KG)
   Osh Region
   Talas
 
-Laos (LA)
+Laos (LA) · LAK
   Attapeu
   Bokeo
   Bolikhamsai
@@ -2055,7 +2055,7 @@ Laos (LA)
   Xaisomboun
   Xiangkhouang
 
-Latvia (LV)
+Latvia (LV) · EUR
   Ādaži
   Aizkraukle
   Alūksne
@@ -2100,7 +2100,7 @@ Latvia (LV)
   Ventspils
   Ventspils Municipality
 
-Lebanon (LB)
+Lebanon (LB) · LBP
   Akkar
   Baalbek-Hermel
   Beirut
@@ -2110,7 +2110,7 @@ Lebanon (LB)
   North
   South
 
-Lesotho (LS)
+Lesotho (LS) · ZAR
   Berea
   Butha-Buthe
   Leribe
@@ -2122,7 +2122,7 @@ Lesotho (LS)
   Quthing
   Thaba-Tseka
 
-Liberia (LR)
+Liberia (LR) · LRD
   Bomi
   Bong
   Gbarpolu
@@ -2139,7 +2139,7 @@ Liberia (LR)
   Rivercess
   Sinoe
 
-Libya (LY)
+Libya (LY) · LYD
   Al Wahat
   Benghazi
   Butnan
@@ -2163,7 +2163,7 @@ Libya (LY)
   Wadi al Shatii
   Zawiya
 
-Liechtenstein (LI)
+Liechtenstein (LI) · CHF
   Balzers
   Eschen
   Gamprin
@@ -2176,7 +2176,7 @@ Liechtenstein (LI)
   Triesenberg
   Vaduz
 
-Lithuania (LT)
+Lithuania (LT) · EUR
   Alytus County
   Kaunas County
   Klaipėda County
@@ -2188,7 +2188,7 @@ Lithuania (LT)
   Utena County
   Vilnius County
 
-Luxembourg (LU)
+Luxembourg (LU) · EUR
   Capellen
   Clervaux
   Diekirch
@@ -2202,10 +2202,10 @@ Luxembourg (LU)
   Vianden
   Wiltz
 
-Macao (MO)
+Macao (MO) · MOP
   Macao
 
-Madagascar (MG)
+Madagascar (MG) · MGA
   Antananarivo
   Antsiranana
   Fianarantsoa
@@ -2213,7 +2213,7 @@ Madagascar (MG)
   Toamasina
   Toliara
 
-Malawi (MW)
+Malawi (MW) · MWK
   Balaka
   Blantyre
   Central
@@ -2246,7 +2246,7 @@ Malawi (MW)
   Thyolo
   Zomba
 
-Malaysia (MY)
+Malaysia (MY) · MYR
   Johor
   Kedah
   Kelantan
@@ -2264,7 +2264,7 @@ Malaysia (MY)
   Selangor
   Terengganu
 
-Maldives (MV)
+Maldives (MV) · MVR
   Addu
   Alif Alif
   Alif Dhaal
@@ -2287,7 +2287,7 @@ Maldives (MV)
   Thaa
   Vaavu
 
-Mali (ML)
+Mali (ML) · XOF
   Bamako
   Gao
   Kayes
@@ -2300,7 +2300,7 @@ Mali (ML)
   Taoudénit
   Tombouctou
 
-Malta (MT)
+Malta (MT) · EUR
   Attard
   Balzan
   Birgu
@@ -2370,7 +2370,7 @@ Malta (MT)
   Żejtun
   Żurrieq
 
-Marshall Islands (MH)
+Marshall Islands (MH) · USD
   Ailinglaplap Atoll
   Ailuk Atoll
   Arno
@@ -2398,10 +2398,10 @@ Marshall Islands (MH)
   Wotho Atoll
   Wotje Atoll
 
-Martinique (MQ)
+Martinique (MQ) · EUR
   Martinique
 
-Mauritania (MR)
+Mauritania (MR) · MRU
   Adrar
   Assaba
   Brakna
@@ -2418,7 +2418,7 @@ Mauritania (MR)
   Tiris Zemmour
   Trarza
 
-Mauritius (MU)
+Mauritius (MU) · MUR
   Agaléga
   Cargados Carajos
   Flacq
@@ -2432,10 +2432,10 @@ Mauritius (MU)
   Rodrigues
   Savanne
 
-Mayotte (YT)
+Mayotte (YT) · EUR
   Mayotte
 
-Mexico (MX)
+Mexico (MX) · MXN
   Aguascalientes
   Baja California
   Baja California Sur
@@ -2469,13 +2469,13 @@ Mexico (MX)
   Yucatán
   Zacatecas
 
-Micronesia (FM)
+Micronesia (FM) · USD
   Chuuk
   Kosrae
   Pohnpei
   Yap
 
-Moldova (MD)
+Moldova (MD) · MDL
   Anenii Noi
   Bălţi
   Basarabeasca
@@ -2514,7 +2514,7 @@ Moldova (MD)
   Transnistria
   Ungheni
 
-Monaco (MC)
+Monaco (MC) · EUR
   Fontvieille
   Jardin Exotique de Monaco
   La Colle
@@ -2533,7 +2533,7 @@ Monaco (MC)
   Spélugues
   Vallon de la Rousse
 
-Mongolia (MN)
+Mongolia (MN) · MNT
   Arkhangai
   Bayan-Ölgii
   Bayankhongor
@@ -2557,7 +2557,7 @@ Mongolia (MN)
   Uvs
   Zavkhan
 
-Montenegro (ME)
+Montenegro (ME) · EUR
   Andrijevica
   Bar
   Berane
@@ -2584,10 +2584,10 @@ Montenegro (ME)
   Žabljak
   Zeta
 
-Montserrat (MS)
+Montserrat (MS) · XCD
   Montserrat
 
-Morocco (MA)
+Morocco (MA) · MAD
   Chaouia-Ouardigha
   Doukkala-Abda
   Fès-Boulemane
@@ -2601,7 +2601,7 @@ Morocco (MA)
   Tangier-Tétouan
   Taza-Al Hoceima-Taounate
 
-Mozambique (MZ)
+Mozambique (MZ) · MZN
   Cabo Delgado
   Gaza
   Inhambane
@@ -2614,7 +2614,7 @@ Mozambique (MZ)
   Tete
   Zambezia
 
-Myanmar (Burma) (MM)
+Myanmar (Burma) (MM) · MMK
   Ayeyarwady
   Bago
   Chin
@@ -2631,7 +2631,7 @@ Myanmar (Burma) (MM)
   Tanintharyi
   Yangon
 
-Namibia (NA)
+Namibia (NA) · NAD
   Erongo
   Hardap
   Karas
@@ -2647,7 +2647,7 @@ Namibia (NA)
   Otjozondjupa
   Zambezi
 
-Nauru (NR)
+Nauru (NR) · AUD
   Aiwo
   Anabar
   Anetan
@@ -2663,7 +2663,7 @@ Nauru (NR)
   Uaboe
   Yaren
 
-Nepal (NP)
+Nepal (NP) · NPR
   Gandaki²
   Karnali²
   Province 1
@@ -2672,7 +2672,7 @@ Nepal (NP)
   Province 5
   Province 7
 
-Netherlands (NL)
+Netherlands (NL) · EUR
   Aruba
   Bonaire
   Curaçao
@@ -2692,10 +2692,10 @@ Netherlands (NL)
   Utrecht
   Zeeland
 
-New Caledonia (NC)
+New Caledonia (NC) · XPF
   New Caledonia
 
-New Zealand (NZ)
+New Zealand (NZ) · NZD
   Auckland
   Bay of Plenty
   Canterbury
@@ -2714,7 +2714,7 @@ New Zealand (NZ)
   Wellington
   West Coast
 
-Nicaragua (NI)
+Nicaragua (NI) · NIO
   Atlántico Norte
   Atlántico Sur
   Boaco
@@ -2733,7 +2733,7 @@ Nicaragua (NI)
   Río San Juan
   Rivas
 
-Niger (NE)
+Niger (NE) · XOF
   Agadez
   Diffa
   Dosso
@@ -2743,7 +2743,7 @@ Niger (NE)
   Tillabéri
   Zinder
 
-Nigeria (NG)
+Nigeria (NG) · NGN
   Abia
   Adamawa
   Akwa Ibom
@@ -2782,13 +2782,13 @@ Nigeria (NG)
   Yobe
   Zamfara
 
-Niue (NU)
+Niue (NU) · NZD
   Niue
 
-Norfolk Island (NF)
+Norfolk Island (NF) · AUD
   Norfolk Island
 
-North Korea (KP)
+North Korea (KP) · KPW
   Chagang
   Kaeseong
   Kangwon
@@ -2803,7 +2803,7 @@ North Korea (KP)
   South Hwanghae
   South Pyongan
 
-North Macedonia (MK)
+North Macedonia (MK) · MKD
   Aerodrom †
   Aračinovo
   Berovo
@@ -2885,10 +2885,10 @@ North Macedonia (MK)
   Želino
   Zrnovci
 
-Northern Mariana Islands (MP)
+Northern Mariana Islands (MP) · USD
   Northern Mariana Islands
 
-Norway (NO)
+Norway (NO) · NOK
   Agder
   Innlandet
   Jan Mayen
@@ -2903,7 +2903,7 @@ Norway (NO)
   Vestland
   Viken
 
-Oman (OM)
+Oman (OM) · OMR
   Ad Dakhiliyah
   Ad Dhahirah
   Al Buraimi
@@ -2916,7 +2916,7 @@ Oman (OM)
   Shamal al Batinah
   Shamal ash Sharqiyah
 
-Pakistan (PK)
+Pakistan (PK) · PKR
   Azad Kashmir
   Balochistan
   Gilgit-Baltistan
@@ -2925,7 +2925,7 @@ Pakistan (PK)
   Punjab
   Sindh
 
-Palau (PW)
+Palau (PW) · USD
   Aimeliik
   Airai
   Angaur
@@ -2943,7 +2943,7 @@ Palau (PW)
   Peleliu
   Sonsorol
 
-Palestine (PS)
+Palestine (PS) · ILS
   Bethlehem
   Deir al-Balah
   Gaza
@@ -2961,7 +2961,7 @@ Palestine (PS)
   Tubas
   Tulkarm
 
-Panama (PA)
+Panama (PA) · PAB
   Bocas del Toro
   Chiriquí
   Coclé
@@ -2977,7 +2977,7 @@ Panama (PA)
   Veraguas
   West Panamá
 
-Papua New Guinea (PG)
+Papua New Guinea (PG) · PGK
   Bougainville
   Central
   Chimbu
@@ -3001,7 +3001,7 @@ Papua New Guinea (PG)
   Western
   Western Highlands
 
-Paraguay (PY)
+Paraguay (PY) · PYG
   Alto Paraguay
   Alto Paraná
   Amambay
@@ -3021,7 +3021,7 @@ Paraguay (PY)
   Presidente Hayes
   San Pedro
 
-Peru (PE)
+Peru (PE) · PEN
   Amazonas
   Ancash
   Apurímac
@@ -3049,7 +3049,7 @@ Peru (PE)
   Tumbes
   Ucayali
 
-Philippines (PH)
+Philippines (PH) · PHP
   Abra
   Agusan del Norte
   Agusan del Sur
@@ -3151,10 +3151,10 @@ Philippines (PH)
   Zamboanga Peninsula
   Zamboanga Sibugay
 
-Pitcairn Islands (PN)
+Pitcairn Islands (PN) · NZD
   Pitcairn Islands
 
-Poland (PL)
+Poland (PL) · PLN
   Greater Poland
   Holy Cross
   Kuyavia-Pomerania
@@ -3172,7 +3172,7 @@ Poland (PL)
   Warmia-Masuria
   West Pomerania
 
-Portugal (PT)
+Portugal (PT) · EUR
   Aveiro
   Azores
   Beja
@@ -3194,10 +3194,10 @@ Portugal (PT)
   Vila Real
   Viseu
 
-Puerto Rico (PR)
+Puerto Rico (PR) · USD
   Puerto Rico
 
-Qatar (QA)
+Qatar (QA) · QAR
   Al Daayen
   Al Khor
   Al Rayyan
@@ -3207,10 +3207,10 @@ Qatar (QA)
   Madinat ash Shamal
   Umm Salal
 
-Réunion (RE)
+Réunion (RE) · EUR
   Réunion
 
-Romania (RO)
+Romania (RO) · RON
   Alba
   Arad
   Argeș
@@ -3254,7 +3254,7 @@ Romania (RO)
   Vaslui
   Vrancea
 
-Russia (RU)
+Russia (RU) · RUB
   Adygea
   Altai
   Altai Krai
@@ -3339,14 +3339,14 @@ Russia (RU)
   Yaroslavl
   Zabaykalsky Krai
 
-Rwanda (RW)
+Rwanda (RW) · RWF
   Eastern
   Kigali
   Northern
   Southern
   Western
 
-Samoa (WS)
+Samoa (WS) · WST
   A’ana
   Aiga-i-le-Tai
   Atua
@@ -3359,7 +3359,7 @@ Samoa (WS)
   Va’a-o-Fonoti
   Vaisigano
 
-San Marino (SM)
+San Marino (SM) · EUR
   Acquaviva
   Borgo Maggiore
   Chiesanuova
@@ -3370,7 +3370,7 @@ San Marino (SM)
   San Marino
   Serravalle
 
-São Tomé & Príncipe (ST)
+São Tomé & Príncipe (ST) · STN
   Água Grande
   Cantagalo
   Caué
@@ -3379,10 +3379,10 @@ São Tomé & Príncipe (ST)
   Mé-Zóchi
   Príncipe
 
-Sark (CQ)
+Sark (CQ) · GBP
   Sark
 
-Saudi Arabia (SA)
+Saudi Arabia (SA) · SAR
   Al Bahah
   Al Jawf
   Al Madinah
@@ -3397,7 +3397,7 @@ Saudi Arabia (SA)
   Riyadh
   Tabuk
 
-Senegal (SN)
+Senegal (SN) · XOF
   Dakar
   Diourbel
   Fatick
@@ -3413,7 +3413,7 @@ Senegal (SN)
   Thiès
   Ziguinchor
 
-Serbia (RS)
+Serbia (RS) · RSD
   Beograd
   Bor
   Braničevo
@@ -3435,7 +3435,7 @@ Serbia (RS)
   Zaječar
   Zlatibor
 
-Seychelles (SC)
+Seychelles (SC) · SCR
   Anse aux Pins
   Anse Boileau
   Anse Etoile
@@ -3464,14 +3464,14 @@ Seychelles (SC)
   Saint Louis
   Takamaka
 
-Sierra Leone (SL)
+Sierra Leone (SL) · SLE
   Eastern
   North Western
   Northern
   Southern
   Western Area
 
-Singapore (SG)
+Singapore (SG) · SGD
   Central Singapore
   North East
   North West
@@ -3479,10 +3479,10 @@ Singapore (SG)
   South East
   South West
 
-Sint Maarten (SX)
+Sint Maarten (SX) · XCG
   Sint Maarten
 
-Slovakia (SK)
+Slovakia (SK) · EUR
   Banská Bystrica
   Bratislava
   Košice
@@ -3492,7 +3492,7 @@ Slovakia (SK)
   Trnava
   Žilina
 
-Slovenia (SI)
+Slovenia (SI) · EUR
   Ajdovščina
   Ankaran
   Apače
@@ -3706,7 +3706,7 @@ Slovenia (SI)
   Zreče
   Žužemberk
 
-Solomon Islands (SB)
+Solomon Islands (SB) · SBD
   Central
   Choiseul
   Guadalcanal
@@ -3718,7 +3718,7 @@ Solomon Islands (SB)
   Temotu
   Western
 
-Somalia (SO)
+Somalia (SO) · SOS
   Awdal
   Bakool
   Banaadir
@@ -3738,7 +3738,7 @@ Somalia (SO)
   Togdheer
   Woqooyi Galbeed
 
-South Africa (ZA)
+South Africa (ZA) · ZAR
   Eastern Cape
   Free State
   Gauteng
@@ -3749,10 +3749,10 @@ South Africa (ZA)
   Northern Cape
   Western Cape
 
-South Georgia & South Sandwich Islands (GS)
+South Georgia & South Sandwich Islands (GS) · GBP
   South Georgia & South Sandwich Islands
 
-South Korea (KR)
+South Korea (KR) · KRW
   Busan
   Daegu
   Daejeon
@@ -3771,7 +3771,7 @@ South Korea (KR)
   South Jeolla
   Ulsan
 
-South Sudan (SS)
+South Sudan (SS) · SSP
   Central Equatoria
   Eastern Equatoria
   Jonglei
@@ -3783,7 +3783,7 @@ South Sudan (SS)
   Western Bahr el Ghazal
   Western Equatoria
 
-Spain (ES)
+Spain (ES) · EUR
   Andalusia
   Aragon
   Asturias
@@ -3804,7 +3804,7 @@ Spain (ES)
   Navarra Chartered Community
   Valencian Community
 
-Sri Lanka (LK)
+Sri Lanka (LK) · LKR
   Ampara
   Anuradhapura
   Badulla
@@ -3840,15 +3840,15 @@ Sri Lanka (LK)
   Vavuniya
   Western
 
-St. Barthélemy (BL)
+St. Barthélemy (BL) · EUR
   St. Barthélemy
 
-St. Helena, Ascension & Tristan da Cunha (SH)
+St. Helena, Ascension & Tristan da Cunha (SH) · SHP
   Ascension Island
   Saint Helena
   Tristan da Cunha
 
-St. Kitts & Nevis (KN)
+St. Kitts & Nevis (KN) · XCD
   Christ Church Nichola Town
   Nevis
   Saint Anne Sandy Point
@@ -3866,7 +3866,7 @@ St. Kitts & Nevis (KN)
   Saint Thomas Middle Island
   Trinity Palmetto Point
 
-St. Lucia (LC)
+St. Lucia (LC) · XCD
   Anse la Raye
   Canaries
   Castries
@@ -3878,13 +3878,13 @@ St. Lucia (LC)
   Soufrière
   Vieux Fort
 
-St. Martin (MF)
+St. Martin (MF) · EUR
   St. Martin
 
-St. Pierre & Miquelon (PM)
+St. Pierre & Miquelon (PM) · EUR
   St. Pierre & Miquelon
 
-St. Vincent & Grenadines (VC)
+St. Vincent & Grenadines (VC) · XCD
   Charlotte
   Grenadines
   Saint Andrew
@@ -3892,7 +3892,7 @@ St. Vincent & Grenadines (VC)
   Saint George
   Saint Patrick
 
-Sudan (SD)
+Sudan (SD) · SDG
   Al Jazirah
   Al Qadarif
   Blue Nile
@@ -3912,7 +3912,7 @@ Sudan (SD)
   West Kurdufan
   White Nile
 
-Suriname (SR)
+Suriname (SR) · SRD
   Brokopondo
   Commewijne
   Coronie
@@ -3924,10 +3924,10 @@ Suriname (SR)
   Sipaliwini
   Wanica
 
-Svalbard & Jan Mayen (SJ)
+Svalbard & Jan Mayen (SJ) · NOK
   Svalbard & Jan Mayen
 
-Sweden (SE)
+Sweden (SE) · SEK
   Blekinge
   Dalarna
   Gävleborg
@@ -3950,7 +3950,7 @@ Sweden (SE)
   Västmanland
   Västra Götaland
 
-Switzerland (CH)
+Switzerland (CH) · CHF
   Aargau
   Appenzell Ausserrhoden
   Appenzell Innerrhoden
@@ -3978,7 +3978,7 @@ Switzerland (CH)
   Zug
   Zürich
 
-Syria (SY)
+Syria (SY) · SYP
   Al-Hasakah
   Aleppo
   Ar-Raqqah
@@ -3994,7 +3994,7 @@ Syria (SY)
   Rif Dimashq
   Tartus
 
-Taiwan (TW)
+Taiwan (TW) · TWD
   Changhua
   Chiayi
   Chiayi County
@@ -4018,14 +4018,14 @@ Taiwan (TW)
   Yilan
   Yunlin
 
-Tajikistan (TJ)
+Tajikistan (TJ) · TJS
   Dushanbe
   Gorno-Badakhshan
   Khatlon
   Nohiyahoi Tobei Jumhurí
   Sughd
 
-Tanzania (TZ)
+Tanzania (TZ) · TZS
   Arusha
   Dar es Salaam
   Dodoma
@@ -4058,7 +4058,7 @@ Tanzania (TZ)
   Zanzibar North
   Zanzibar Urban/West
 
-Thailand (TH)
+Thailand (TH) · THB
   Amnat Charoen
   Ang Thong
   Bangkok
@@ -4138,7 +4138,7 @@ Thailand (TH)
   Yala
   Yasothon
 
-Timor-Leste (TL)
+Timor-Leste (TL) · USD
   Aileu
   Ainaro
   Baucau
@@ -4153,24 +4153,24 @@ Timor-Leste (TL)
   Oecusse
   Viqueque
 
-Togo (TG)
+Togo (TG) · XOF
   Centrale
   Kara
   Maritime
   Plateaux
   Savanes
 
-Tokelau (TK)
+Tokelau (TK) · NZD
   Tokelau
 
-Tonga (TO)
+Tonga (TO) · TOP
   Haʻapai
   ʻEua
   Niuas
   Tongatapu
   Vavaʻu
 
-Trinidad & Tobago (TT)
+Trinidad & Tobago (TT) · TTD
   Arima
   Chaguanas
   Couva-Tabaquite-Talparo
@@ -4187,10 +4187,10 @@ Trinidad & Tobago (TT)
   Tobago
   Tunapuna-Piarco
 
-Tristan da Cunha (TA)
+Tristan da Cunha (TA) · GBP
   Tristan da Cunha
 
-Tunisia (TN)
+Tunisia (TN) · TND
   Ariana
   Béja
   Ben Arous
@@ -4216,7 +4216,7 @@ Tunisia (TN)
   Tunis
   Zaghouan
 
-Türkiye (TR)
+Türkiye (TR) · TRY
   Adana
   Adıyaman
   Afyonkarahisar
@@ -4299,7 +4299,7 @@ Türkiye (TR)
   Yozgat
   Zonguldak
 
-Turkmenistan (TM)
+Turkmenistan (TM) · TMT
   Ahal
   Aşgabat
   Balkan
@@ -4307,10 +4307,10 @@ Turkmenistan (TM)
   Lebap
   Mary
 
-Turks & Caicos Islands (TC)
+Turks & Caicos Islands (TC) · USD
   Turks & Caicos Islands
 
-Tuvalu (TV)
+Tuvalu (TV) · AUD
   Funafuti
   Nanumanga
   Nanumea
@@ -4320,7 +4320,7 @@ Tuvalu (TV)
   Nukulaelae
   Vaitupu
 
-U.S. Outlying Islands (UM)
+U.S. Outlying Islands (UM) · USD
   Baker Island
   Howland Island
   Jarvis Island
@@ -4331,10 +4331,10 @@ U.S. Outlying Islands (UM)
   Palmyra Atoll
   Wake Island
 
-U.S. Virgin Islands (VI)
+U.S. Virgin Islands (VI) · USD
   U.S. Virgin Islands
 
-Uganda (UG)
+Uganda (UG) · UGX
   Abim
   Adjumani
   Agago
@@ -4475,7 +4475,7 @@ Uganda (UG)
   Zombo
   Zombo²
 
-Ukraine (UA)
+Ukraine (UA) · UAH
   Cherkashchyna
   Chernihivshchyna
   Chernivtsi Oblast
@@ -4504,7 +4504,7 @@ Ukraine (UA)
   Zaporizhzhya
   Zhytomyrshchyna
 
-United Arab Emirates (AE)
+United Arab Emirates (AE) · AED
   Abu Dhabi
   Ajman
   Dubai
@@ -4513,7 +4513,7 @@ United Arab Emirates (AE)
   Sharjah
   Umm al-Quwain
 
-United Kingdom (GB)
+United Kingdom (GB) · GBP
   Aberdeen
   Aberdeenshire
   Anglesey
@@ -4736,7 +4736,7 @@ United Kingdom (GB)
   Wrexham
   York
 
-United States (US)
+United States (US) · USD
   Alabama
   Alaska
   American Samoa
@@ -4795,7 +4795,7 @@ United States (US)
   Wisconsin
   Wyoming
 
-Uruguay (UY)
+Uruguay (UY) · UYU
   Artigas
   Canelones
   Cerro Largo
@@ -4816,7 +4816,7 @@ Uruguay (UY)
   Tacuarembó
   Treinta y Tres
 
-Uzbekistan (UZ)
+Uzbekistan (UZ) · UZS
   Andijan
   Bukhara
   Fergana
@@ -4832,7 +4832,7 @@ Uzbekistan (UZ)
   Tashkent Province
   Xorazm
 
-Vanuatu (VU)
+Vanuatu (VU) · VUV
   Malampa
   Penama
   Sanma
@@ -4840,10 +4840,10 @@ Vanuatu (VU)
   Tafea
   Torba
 
-Vatican City (VA)
+Vatican City (VA) · EUR
   Vatican City
 
-Venezuela (VE)
+Venezuela (VE) · VES
   Amazonas
   Anzoátegui
   Apure
@@ -4870,7 +4870,7 @@ Venezuela (VE)
   Yaracuy
   Zulia
 
-Vietnam (VN)
+Vietnam (VN) · VND
   An Giang
   Bắc Ninh
   Cà Mau
@@ -4906,15 +4906,15 @@ Vietnam (VN)
   Tuyên Quang
   Vĩnh Long
 
-Wallis & Futuna (WF)
+Wallis & Futuna (WF) · XPF
   Alo
   Sigave
   Uvea
 
-Western Sahara (EH)
+Western Sahara (EH) · MAD
   Western Sahara
 
-Yemen (YE)
+Yemen (YE) · YER
   ’Adan
   Abyan
   Al Bayda
@@ -4938,7 +4938,7 @@ Yemen (YE)
   Shabwah
   Taiz
 
-Zambia (ZM)
+Zambia (ZM) · ZMW
   Central
   Copperbelt
   Eastern
@@ -4950,7 +4950,7 @@ Zambia (ZM)
   Southern
   Western
 
-Zimbabwe (ZW)
+Zimbabwe (ZW) · ZWG
   Bulawayo
   Harare
   Manicaland

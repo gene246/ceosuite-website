@@ -42,7 +42,10 @@ export async function buildSite(destination, published, readMedia) {
   }
   writeEnvFile(path.join(destination,'shared/js/env.generated.js'));
   console.log(`[build] generated ${await exportLocaleRoutes(destination,{...context,freshDestination:true})} official locale routes`);
-  if (managed) await managed.writeManaged(destination,published,context,readMedia,{mediaCopied:true});
+  const renderCommit=process.env.RENDER_GIT_COMMIT;
+  if (managed) await managed.writeManaged(destination,published,context,readMedia,{
+    mediaCopied:true,commit:/^[a-f0-9]{40}$/.test(renderCommit)?renderCommit:undefined,
+  });
   const siteOrigin = writeSeoFiles(destination,context);
   console.log(siteOrigin ? `[build] robots.txt + sitemap.xml for ${siteOrigin}` : '[build] SITE_URL not set: robots.txt only, no sitemap.xml');
 }

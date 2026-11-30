@@ -67,8 +67,14 @@ export async function createGitHub(env=process.env,fetcher=fetch) {
       const seconds=Math.floor(Date.now()/1000);
       const jwt=encodeJson({alg:'RS256',typ:'JWT'})+'.'+encodeJson({iat:seconds-60,exp:seconds+540,iss:appId});
       const signed=jwt+'.'+sign('RSA-SHA256',Buffer.from(jwt),key).toString('base64url');
-      const {value}=await call('/app/installations/'+installation+'/access_tokens',signed,{method:'POST',
-        body:{repositories:[repository],permissions:{contents:'write',pull_requests:'write'}}});
+      const endpoint='/app/installations/'+installation+'/access_tokens';
+      const permissions={contents:'write',pull_requests:'write'};
+      let result=await call(endpoint,signed,{method:'POST',allow:[403,422],
+        body:{repositories:[repository],permissions:{...permissions,actions:'read'}}});
+      if(!result.value) {
+        result=await call(endpoint,signed,{method:'POST',body:{repositories:[repository],permissions}});
+      }
+      const {value}=result;
       const expiration=Date.parse(value.expires_at);
       if(typeof value.token!=='string'||!value.token||!(expiration>Date.now())) throw unavailable();
       token=value.token;

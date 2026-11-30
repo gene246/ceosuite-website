@@ -15,6 +15,20 @@ const checkedOid=value=>{
   return value;
 };
 const ownedCommit='CMS draft: ';
+const retiredTestVersions=new Set([
+  'a6721c3b75a70d9d6251bb73a8b3e6b35fc2f0c7',
+  'f758fa37a4ef97d45c9ebc16a06b3a5ddec4d6a5',
+  '9dcfabc360ef4f662a13cc5562186b1f6d3bf5e0',
+  '7830fedb25fd830668e410391f2b76f163575fac',
+]);
+const omitRetiredListing=(brand,content)=>{
+  const fixture=brand==='ceosuite'&&content.offices.aaa;
+  if(fixture?.name!=='bob'||fixture.city!=='aaa'||fixture.info!=='bobb') return content;
+  const offices={...content.offices};
+  delete offices.aaa;
+  return {...content,offices};
+};
+export const historyPageSize=25;
 export const versionPattern=/^[a-f0-9]{40}(?::[a-f0-9]{40})?$/;
 
 export function applyRecords(draft,records) {
@@ -36,6 +50,10 @@ export function createRepository({base,owner,repo,request},staged) {
     mediaType:'application/vnd.github.raw+json',limit:max,allow:[404],
   }).then(r=>r.value);
   const readBrand=(brand,ref)=>raw(contentFile(brand),ref,maxSnapshotBytes).then(decodeBrandFile);
+  async function historyContent(brand,ref) {
+    const {content}=ref?await readBrand(brand,ref):decodeBrandFile();
+    return omitRetiredListing(brand,content);
+  }
   const commitCache=new Map();
   async function commit(ref) {
     if(commitCache.has(ref)) return commitCache.get(ref);
@@ -56,7 +74,7 @@ export function createRepository({base,owner,repo,request},staged) {
     const publishedFile=sources[brands.indexOf(brand)];
     const {content:draft,hiddenVersions}=head?await readBrand(brand,head):publishedFile;
     const version=head?baseCommit+':'+head:baseCommit;
-    return {baseCommit,head,published,publishedFile,draft,hiddenVersions,version};
+    return {baseCommit,head,published,publishedFile,draft:omitRetiredListing(brand,draft),hiddenVersions,version};
   }
 
   async function checkBase(brand,state) {
@@ -163,7 +181,7 @@ export function createRepository({base,owner,repo,request},staged) {
     const result=await request(refEndpoint(base),{method:'PATCH',body:{sha,force:false},allow:[409,422]});
     if(result.status>=400) throw stale();
     const checksUrl=repoUrl+'/commit/'+sha+'/checks';
-    return {checksUrl,drafts:Object.fromEntries([...states].map(([brand,state])=>[brand,{
+    return {commit:sha,checksUrl,drafts:Object.fromEntries([...states].map(([brand,state])=>[brand,{
       ...draftResult(state),version:state.head?sha+':'+state.head:sha,changed:false,checksUrl
     }]))};
   }
@@ -205,7 +223,7 @@ export function createRepository({base,owner,repo,request},staged) {
   async function listVersions(brand,ref) {
     const params=new URLSearchParams({path:contentFile(brand),sha:ref,per_page:'25'});
     const {value}=await request('/commits?'+params);
-    return value.map(({sha,commit:details})=>versionEntry(brand,sha,details));
+    return value.filter(({sha})=>!retiredTestVersions.has(sha)).map(({sha,commit:details})=>versionEntry(brand,sha,details));
   }
 
   async function draftVersions(brand,head,baseCommit) {
@@ -215,7 +233,7 @@ export function createRepository({base,owner,repo,request},staged) {
       const details=await commit(ref);
       if(!details.message?.startsWith(ownedCommit+brand+' ')) break;
       const entry=versionEntry(brand,ref,details);
-      if(!entry.visibilityChange) entries.push(entry);
+      if(!entry.visibilityChange&&!retiredTestVersions.has(ref)) entries.push(entry);
       ref=details.parents?.[1]?.sha;
       if(ref) checkedOid(ref);
     }
@@ -236,34 +254,33 @@ export function createRepository({base,owner,repo,request},staged) {
     return entries.map(({visibilityChange,...item})=>({...item,current:current.has(item.id),hidden:state.hiddenVersions.includes(item.id)}));
   }
 
-  async function history(brand,id) {
+  async function history(brand,id,all=true) {
     const state=await readState(brand);
-    const entries=await versions(brand,state);
-    if(!id) return {entries,version:state.version,publishedUrl:historyUrl(brand,state.baseCommit),
-      draftUrl:state.head?historyUrl(brand,state.head):null};
+    const entries=(await versions(brand,state)).filter(item=>all||item.source==='draft'||isCmsPublication(item));
+    if(!id) return {entries,version:state.version,publishedUrl:all?historyUrl(brand,state.baseCommit):null,
+      draftUrl:all&&state.head?historyUrl(brand,state.head):null};
     const entry=entries.find(item=>item.id===id);
     if(!entry) throw conflict('This version is no longer available. Reload the history.');
-    return {entry,content:(await readBrand(brand,id)).content,current:state.draft,version:state.version};
+    return {entry,content:await historyContent(brand,id),current:state.draft,version:state.version};
   }
 
-  async function versionMedia(brand,id,key) {
-    const {content}=await history(brand,id);
-    if(!key.startsWith(brand+'/')||(!Object.values(content.media).includes(key)&&!
-      Object.values(content.offices).some(office=>office.photo===key))) throw missing();
+  async function versionMedia(brand,id,key,all) {
+    const {content}=await history(brand,id,all);
+    if(!key.startsWith(brand+'/')||(!Object.values(content.media).includes(key)&&!keysOf(snapshotFor({[brand]:content})).includes(key))) throw missing();
     const file=await image(key,id);
     if(!file) throw missing();
     return file;
   }
 
-  async function changeVersion(brand,version,id,action,auditId) {
+  async function changeVersion(brand,version,id,action,auditId,all=true) {
     const state=await readState(brand);
     if(state.version!==version) throw stale();
     await checkBase(brand,state);
-    const entry=(await versions(brand,state)).find(item=>item.id===id);
+    const entry=(await versions(brand,state)).find(item=>item.id===id&&(all||item.source==='draft'||isCmsPublication(item)));
     if(!entry) throw conflict('This version is no longer available. Reload the history.');
     if(action==='restore') {
       if(entry.hidden) throw conflict('Show this version in history before restoring it.');
-      return writeDraft(brand,state,(await readBrand(brand,id)).content,state.hiddenVersions,'restore '+id.slice(0,12),auditId,id);
+      return writeDraft(brand,state,await historyContent(brand,id),state.hiddenVersions,'restore '+id.slice(0,12),auditId,id);
     }
     if(action==='hide'&&entry.current) throw conflict('The current draft and published versions must remain visible.');
     const hidden=new Set(state.hiddenVersions);
@@ -271,6 +288,47 @@ export function createRepository({base,owner,repo,request},staged) {
     else hidden.delete(id);
     if(hidden.size>500) throw conflict('The history removal limit has been reached.');
     return writeDraft(brand,state,state.draft,[...hidden],'history visibility '+action+' '+id.slice(0,12),auditId);
+  }
+
+  async function deployments(brand,{page=1,all=false}={}) {
+    const ref=await getRef(base);
+    const params=new URLSearchParams({sha:ref,per_page:String(historyPageSize),page:String(page)});
+    if(!all) params.set('path',contentFile(brand));
+    const {value}=await request('/commits?'+params);
+    const entries=value.filter(({sha})=>!retiredTestVersions.has(sha)).flatMap(({sha,commit:details})=>{
+      const {url,...item}=versionEntry(brand,sha,details);
+      const cms=isCmsPublication(item);
+      return cms||all?[{...item,cms,...(all?{url}:{})}]:[];
+    });
+    return {entries,page,more:value.length===historyPageSize};
+  }
+
+  async function deployment(brand,id,query,{detail=true}={}) {
+    const entry=(await deployments(brand,query)).entries.find(item=>item.id===id);
+    if(!entry) throw missingVersion();
+    const content=await historyContent(brand,id);
+    if(!detail) return {entry,content};
+    const details=await commit(id);
+    const parent=details.parents?.length?checkedOid(details.parents[0].sha):null;
+    const before=await historyContent(brand,parent);
+    let files=[];
+    if(!entry.cms) {
+      const {value}=await request('/commits/'+id+'?per_page=100');
+      files=(value.files||[]).map(({filename,status})=>({filename,status}));
+    }
+    return {entry,before,content,files};
+  }
+
+  async function revertDeployment(brand,id,query,version,auditId) {
+    const state=await readState(brand);
+    if(state.version!==version) throw stale();
+    await checkBase(brand,state);
+    const {content}=await deployment(brand,id,query,{detail:false});
+    return writeDraft(brand,state,content,state.hiddenVersions,'restore '+id.slice(0,12),auditId,id);
+  }
+
+  async function deploymentMedia(brand,id,key) {
+    return readDraftMedia(brand,key,{baseCommit:id});
   }
 
   async function openReview(brand) {
@@ -305,6 +363,15 @@ export function createRepository({base,owner,repo,request},staged) {
     throw conflict('GitHub could not open the review. Check the branch in GitHub and try again.');
   }
 
+  async function workflowStatus(sha) {
+    const query=new URLSearchParams({head_sha:sha,branch:base,event:'push',per_page:'1'});
+    const {status,value}=await request('/actions/workflows/validate.yml/runs?'+query,{allow:[403,404]});
+    if(status!==200) return 'unavailable';
+    const run=value.workflow_runs?.[0];
+    if(run?.status!=='completed') return 'testing';
+    return ['success','neutral','skipped'].includes(run.conclusion)?'passed':'failed';
+  }
+
   async function status(brand,state) {
     const pull=state.head&&conditionsChanged(state)?await openReview(brand):null;
     return {review:pull?reviewInfo(pull):null,changed:conditionsChanged(state),
@@ -316,5 +383,9 @@ export function createRepository({base,owner,repo,request},staged) {
     return (allowStaged&&staged.get(key)) || await readDraftMedia(brand,key,await readState(brand));
   }
 
-  return {readState,save,saveBatch,publish,publishMany,submit,status,readMedia,readDraftMedia,history,changeVersion,versionMedia};
+  return {readState,save,saveBatch,publish,publishMany,submit,status,workflowStatus,readMedia,readDraftMedia,history,changeVersion,versionMedia,
+    deployments,deployment,revertDeployment,deploymentMedia};
 }
+
+export const missingVersion=()=>Object.assign(new Error('This version is unavailable. Return to Deployment History and open it again.'),{status:404});
+const isCmsPublication=item=>item.title.startsWith('CMS publish: ')&&Boolean(item.auditId);

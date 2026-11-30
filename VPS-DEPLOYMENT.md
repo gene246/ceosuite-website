@@ -90,4 +90,6 @@ Use `sudo nginx -t` before reloading Nginx. Open `/admin/` and check `/en-sg/` a
 
 **Publish To Website** validates the batch, writes `data/draft.json` and photos under `data/uploads/`, then builds both sites in one release with the staged changes applied. Once the build passes, the CMS atomically switches `data/live` to the completed site under `data/releases/`. A build failure leaves the current site live and the saved changes available for retry. Check `sudo journalctl -u ceosuite-cms` for the service log.
 
+Deployment History records each CMS publication with its publishing account. Older releases keep their content and history files so staff can preview them and restore a draft. The server retains full site builds for the current and previous release. Publications made before history tracking was installed may have no history entry.
+
 For a code update, stop the CMS service, update the approved application files from `main`, install dependencies, and run `build:live` again as `ceosuite`. It rebuilds the currently published content. Start the CMS service after the update. Back up `/srv/ceosuite/data` and `/etc/ceosuite` separately from the application checkout.

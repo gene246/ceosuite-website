@@ -218,6 +218,11 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const record=draftRecord(brand,req.body);
     res.json(await repository.save(brand,record.version,{...record,auditId:req.staff.auditId}));
   });
+  editor.put('/draft/batch',writeAccess,async(req,res)=>{
+    const {brand}=req.params;
+    const {version,records}=draftBatch(brand,req.body);
+    res.json(await repository.saveBatch(brand,version,records,req.staff.auditId));
+  });
   // Auto-priced buildings are re-converted with the day's rates on every publish.
   // Rates are units per US dollar, so one request covers every currency pair.
   let rateCache=null;
@@ -252,16 +257,16 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
        Object.entries(versions).some(([brand,version])=>!brands.includes(brand)||typeof version!=='string'||!versionPattern.test(version)))
       throw clientError(422,'Choose the saved changes to publish.');
     if(Object.keys(versions).some(brand=>!req.staff.brands.includes(brand))) throw clientError(403,'You do not have access to this brand.');
-    if(disk) return res.status(202).json({publication:await disk.publishMany(versions)});
-    const {checksUrl,drafts}=await repository.publishMany(versions,req.staff.auditId);
-    res.json({checksUrl,drafts,liveRevisions:Object.fromEntries(Object.entries(drafts).map(([brand,draft])=>[brand,draftIdentity(draft.content)]))});
+    if(disk) return res.status(202).json({publication:await disk.publishMany(versions,req.staff.auditId)});
+    const {commit,checksUrl,drafts}=await repository.publishMany(versions,req.staff.auditId);
+    res.json({commit,checksUrl,drafts,liveRevisions:Object.fromEntries(Object.entries(drafts).map(([brand,draft])=>[brand,draftIdentity(draft.content)]))});
   });
   editor.post('/apply',writeAccess,async(req,res)=>{
     const {brand}=req.params;
     const {draft,priceNote}=await savePublishDraft(brand,req.body,req.staff.auditId);
     if(!draft.changed) return res.json({draft});
     try {
-      if(disk) return res.status(202).json({draft,priceNote,publication:await disk.publish(brand,draft.version)});
+      if(disk) return res.status(202).json({draft,priceNote,publication:await disk.publish(brand,draft.version,req.staff.auditId)});
       const published=await repository.publish(brand,draft.version,req.staff.auditId);
       return res.json({draft:published,published:true,priceNote,checksUrl:published.checksUrl,liveRevision:draftIdentity(published.content)});
     } catch(error) {
@@ -276,28 +281,32 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     editor.post('/publish',writeAccess,async(req,res)=>{
       const {version}=req.body||{};
       if(typeof version!=='string'||!versionPattern.test(version)) throw clientError(422,'Invalid draft version.');
-      res.status(202).json(await disk.publish(req.params.brand,version));
+      res.status(202).json(await disk.publish(req.params.brand,version,req.staff.auditId));
     });
     editor.get('/publication',(req,res)=>{
       const result=disk.publication();
       res.json(result?.brand===req.params.brand||result?.brands?.includes(req.params.brand)?result:null);
     });
   } else {
+    editor.get('/ci-status/:commit',async(req,res)=>{
+      if(!oid.test(req.params.commit)) throw clientError(422,'Invalid publication commit.');
+      res.json({state:await repository.workflowStatus(req.params.commit)});
+    });
     editor.post('/review',writeAccess,async(req,res)=>{
       const {version}=req.body||{};
       if(typeof version!=='string'||!versionPattern.test(version)) throw clientError(422,'Invalid draft version.');
       res.json(await repository.submit(req.params.brand,version));
     });
-    editor.get('/history',async(req,res)=>res.json(await repository.history(req.params.brand)));
+    editor.get('/history',async(req,res)=>res.json(await repository.history(req.params.brand,undefined,req.staff.role==='super')));
     editor.get('/history/:id',async(req,res)=>{
       if(!oid.test(req.params.id)) throw clientError(404,'Version not found.');
-      res.json(await repository.history(req.params.brand,req.params.id));
+      res.json(await repository.history(req.params.brand,req.params.id,req.staff.role==='super'));
     });
     editor.get('/history/:id/media/:file',async(req,res)=>{
       const {brand,id,file}=req.params;
       const key=brand+'/'+file;
       if(!oid.test(id)||!keyPattern.test(key)) throw clientError(404,'Photo not found.');
-      const media=await repository.versionMedia(brand,id,key);
+      const media=await repository.versionMedia(brand,id,key,req.staff.role==='super');
       res.type(media.type).send(media.bytes);
     });
     editor.post('/history/:id',writeAccess,async(req,res)=>{
@@ -305,9 +314,28 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       if(!oid.test(req.params.id)||typeof version!=='string'||!versionPattern.test(version)||!['restore','hide','show'].includes(action)) {
         throw clientError(422,'Invalid version action.');
       }
-      res.json(await repository.changeVersion(req.params.brand,version,req.params.id,action,req.staff.auditId));
+      res.json(await repository.changeVersion(req.params.brand,version,req.params.id,action,req.staff.auditId,req.staff.role==='super'));
     });
   }
+  const releaseId=disk?/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/:oid;
+  function historyQuery(req,input) {
+    const all=input?.all===true||input?.all==='1';
+    if(all&&(disk||req.staff.role!=='super')) throw clientError(403,'Only super accounts can view Git commit history.');
+    const page=Number(input?.page??1);
+    if(!Number.isInteger(page)||page<1||page>50000) throw clientError(422,'Invalid history page.');
+    return {page,all};
+  }
+  editor.get('/deployments',async(req,res)=>res.json(await repository.deployments(req.params.brand,historyQuery(req,req.query))));
+  editor.get('/deployments/:id',async(req,res)=>{
+    if(!releaseId.test(req.params.id)) throw clientError(404,'Version not found.');
+    res.json(await repository.deployment(req.params.brand,req.params.id,historyQuery(req,req.query)));
+  });
+  editor.post('/deployments/:id/revert',writeAccess,async(req,res)=>{
+    const {version}=req.body||{};
+    if(!releaseId.test(req.params.id)||typeof version!=='string'||!versionPattern.test(version))
+      throw clientError(422,'Invalid release or draft version.');
+    res.json(await repository.revertDeployment(req.params.brand,req.params.id,historyQuery(req,req.body),version,req.staff.auditId));
+  });
   editor.post('/media',writeAccess,rateLimit({windowMs:60000,limit:12,standardHeaders:'draft-8',legacyHeaders:false}),
     express.raw({type:'application/octet-stream',limit:maxImageBytes}),async (req,res)=>{
       const {brand}=req.params;
@@ -355,8 +383,11 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const change=batch?draftBatch(brand,req.body):unsaved?{version:unsaved.version,records:[draftRecord(brand,unsaved)]}:null;
     const sessionId=req.sessionID;
     const review=req.body?.review===true;
-    const workspace=review&&['home','changes'].includes(req.body?.workspace)?req.body.workspace:null;
+    const workspace=review&&['home','changes','history'].includes(req.body?.workspace)?req.body.workspace:null;
     if(workspace==='home'&&(change||req.body?.visual)) throw clientError(422,'The current website preview uses published content.');
+    const historical=req.body?.historical;
+    if((workspace==='history'||historical)&&(workspace!=='history'||typeof historical?.id!=='string'||
+      !releaseId.test(historical.id)||change||req.body?.visual)) throw clientError(422,'Invalid historical preview.');
     const slot=workspace&&[...previews].find(([,preview])=>preview.sessionId===sessionId&&preview.workspace===workspace)?.[0];
     const id=review?(slot||randomBytes(16).toString('hex')):sessionId;
     const base=review?'/cms-preview/'+id:previewBase;
@@ -371,33 +402,42 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       const state=await repository.readState(brand);
       if(change&&change.version!==state.version) throw clientError(409,'The draft changed. Reload the editor and review the latest values.');
       const published=workspace==='home';
+      const version=historical?await repository.deployment(brand,historical.id,historyQuery(req,historical),{detail:false}):null;
       const snapshot=snapshotFor(published?state.published:
-        {...state.published,[brand]:change?applyRecords(state.draft,change.records):state.draft});
+        {...state.published,[brand]:version?.content??(change?applyRecords(state.draft,change.records):state.draft)});
       const visual=req.body?.visual===true;
       const context=prepareSnapshot(snapshot);
       const locales=(context.settings||regionalSettings)[brand];
-      const locale=Object.hasOwn(locales.locales,req.body?.locale||'')?req.body.locale:locales.defaultLocale;
+      const regions=published?locales.regions.map(region=>({
+        code:region.code,name:region.name,defaultLocale:region.defaultLocale,
+        editions:region.locales.map(id=>[id,locales.locales[id].label]),
+      })):null;
+      const hasLocale=id=>regions?regions.some(region=>region.editions.some(([code])=>code===id)):Object.hasOwn(locales.locales,id);
+      const defaultLocale=published&&hasLocale('en-sg')?'en-sg':locales.defaultLocale;
+      const locale=hasLocale(req.body?.locale||'')?req.body.locale:defaultLocale;
       const page=typeof req.body?.page==='string'?req.body.page:'index.html';
       const file=Object.hasOwn(context.routes?.[brand]||routeCatalog[brand],page)?page:'index.html';
       context.visualEditing=visual?{brand,file,locale}:null;
       if(visual) context.transform ||= (source,site,path,edition)=>site===brand&&path===file&&edition===locale?
         fieldsIn(source,{},true,fieldBase(site,path)):source;
-      const identity=draftIdentity(snapshot)+(visual?':visual:'+brand+':'+file+':'+locale:'');
+      const identity=draftIdentity(snapshot)+(historical?':history:'+historical.id:visual?':visual:'+brand+':'+file+':'+locale:'');
       const slug=routeSlug(brand,file,locale,context);
-      const destination=base+prefix(brand,locale)+(slug?slug+'/':'');
+      const url=base+prefix(brand,locale)+(slug?slug+'/':'');
+      const result=published?{url,locale,regions}:{url};
       const current=previews.get(id);
-      if(current?.identity===identity && current.expires>Date.now()) return res.json({url:destination});
+      if(current?.identity===identity && current.expires>Date.now()) return res.json(result);
       dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-cms-preview-'));
       writeEnvFile(path.join(dir,'shared/js/env.generated.js'));
       await writeManaged(dir,snapshot,context,async key=>{
         const site=key.split('/')[0];
+        if(historical&&site===brand) return (await repository.deploymentMedia(site,historical.id,key)).bytes;
         const upload=change&&site===brand?photos.get(key):null;
         return (upload||await repository.readDraftMedia(site,key,site===brand&&!published?state:{baseCommit:state.baseCommit})).bytes;
       },{onDemand:true,previewBase:base});
       await removePreview(id);
       previews.set(id,{dir,identity,context,sessionId,review,workspace,expires:Date.now()+10*60000});
       dir=null;
-      res.json({url:destination});
+      res.json(result);
     } finally {
       previewing.delete(sessionId);
       if(dir) await fs.rm(dir,{recursive:true,force:true});

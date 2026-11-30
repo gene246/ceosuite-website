@@ -16,6 +16,7 @@ const tel = phone => 'tel:'+phone.replace(/[^\d+]/g,'');
 const stripHtml = file => file.slice(0,-5);
 const slugify = value => value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const activeData = x => Object.values(x).some(value=>Object.keys(value).length>0);
+const stateKey = ({market,city}) => market+':'+city.normalize('NFKC').trim().toLowerCase();
 
 function actualOffices(brand, changes, markets) {
   const baseline=repoOffices[brand];
@@ -213,7 +214,18 @@ export function prepareSnapshot(snapshot) {
       const entries=Object.entries(edits).filter(([key])=>Object.hasOwn(runtime,key));
       if(entries.length) (interactiveCopy[file]||={})[locale]=entries.map(([key,text])=>({target:runtime[key].target,when:runtime[key].when,text}));
     }
-    publicData[brand]={markets,interactiveCopy,marketListsChanged:Object.keys(data.markets).length>0, officeChanges:changed.map(({id,file,office,original,photo,country,record})=>office.archived?{id,file,archived:true}:({
+    const footerStates=new Map();
+    if(brand==='ceosuite') {
+      const originalStates=new Set(Object.values(repoOffices[brand]).map(({office})=>stateKey(office)));
+      for(const {office} of changed) {
+        if(office.archived) continue;
+        const key=stateKey(office);
+        if(originalStates.has(key)||footerStates.has(key)) continue;
+        const labels=Object.fromEntries(Object.entries(office.translations||{}).filter(([,copy])=>copy.city).map(([locale,copy])=>[locale,copy.city]));
+        footerStates.set(key,{city:office.city,market:office.market,labels});
+      }
+    }
+    publicData[brand]={markets,interactiveCopy,footerStates:[...footerStates.values()],marketListsChanged:Object.keys(data.markets).length>0, officeChanges:changed.map(({id,file,office,original,photo,country,record})=>office.archived?{id,file,archived:true}:({
       id,file,oldFile:original?file:null,oldName:original?.office.name,oldAddress:original?.office.address,
       oldDetailAddress:original?.record.detailAddress,oldLocationLine:original?.record.locationLine,
       oldPhone:original?.office.phone,oldEmail:original?.office.email,oldMap:original?.record.map,
@@ -298,7 +310,7 @@ export async function copyPublishedMedia(destination,snapshot,readMedia) {
   }
 }
 
-export async function writeManaged(destination, snapshot, context, readMedia,{onDemand=false,mediaCopied=false,previewBase=''}={}) {
+export async function writeManaged(destination, snapshot, context, readMedia,{onDemand=false,mediaCopied=false,previewBase='',commit}={}) {
   const write = async (file,body) => {
     if(previewBase) {
       body=body.replace(/(["'])(\/shared\/cms-media\/)/g,'$1'+previewBase+'$2');
@@ -370,7 +382,7 @@ export async function writeManaged(destination, snapshot, context, readMedia,{on
     }
   }
   if (!mediaCopied) await copyPublishedMedia(destination,snapshot,readMedia);
-  await write(marker,JSON.stringify({schema:1,revision:snapshot.revision,release:snapshot.release,brands:Object.fromEntries(brands.map(brand=>[brand,draftIdentity(snapshot.brands[brand])]))}));
+  await write(marker,JSON.stringify({schema:1,revision:snapshot.revision,release:snapshot.release,commit,brands:Object.fromEntries(brands.map(brand=>[brand,draftIdentity(snapshot.brands[brand])]))}));
 }
 
 export function draftIdentity(data) {

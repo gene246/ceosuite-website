@@ -237,19 +237,32 @@
         else anchor.replaceWith(...anchor.childNodes);
       }
     }
-    const footer=document.querySelector('footer');
-    const firstCity=footer?.querySelector('a[href*="ceo_loc="],a[href*="locations.html?city="]');
-    const footerList=firstCity?.closest('ul')||firstCity?.parentElement?.parentElement;
-    if (footerList && edits.length) for(const market of edits) {
-      if ([...footerList.querySelectorAll('a')].some(a=>a.getAttribute('href')===marketHref(market))) continue;
-      const row=firstCity.closest('li')?document.createElement('li'):document.createElement('div');
-      const link=document.createElement('a');
-      link.href=marketHref(market);
-      link.textContent=market.name;
-      link.className=firstCity.className;
-      link.dataset.noLocalize='';
-      row.append(link);
-      footerList.append(row);
+    const footerLists=document.querySelectorAll('footer .footer-our-locations-menu > ul, footer .footer__cities');
+    for(const list of footerLists) {
+      const example=list.querySelector('a');
+      const append=(href,label,market=false)=>{
+        const row=document.createElement('li');
+        const link=document.createElement('a');
+        link.href=href;
+        link.textContent=label;
+        if(example) link.className=example.className;
+        link.setAttribute('data-cms-copy','');
+        if(market) link.dataset.noLocalize='';
+        row.append(link);
+        list.append(row);
+      };
+      for(const market of edits) {
+        if ([...list.querySelectorAll('a')].some(a=>a.getAttribute('href')===marketHref(market))) continue;
+        append(marketHref(market),market.name,true);
+      }
+      for(const {city,market,labels} of data.footerStates||[]) {
+        if([...list.querySelectorAll('a[href]')].some(anchor=>{
+          const params=locOf(anchor)?.searchParams;
+          return params?.get('ceo_state')===city&&params.get('ceo_market')===market;
+        })) continue;
+        const query=new URLSearchParams({ceo_loc:city.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,'-'),ceo_state:city,ceo_market:market});
+        append(hrefOf('locations.html')+'?'+query,labels[pageLocale]||city);
+      }
     }
     const select=document.querySelector('.ceo-location-list input[name="location"]')?.closest('.custom-dropdown');
     const first=select?.querySelector('li[data-slug]');

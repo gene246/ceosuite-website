@@ -9,10 +9,9 @@
   <script type="module" src="/admin/editor.js"></script>
 </head>
 <body data-view="login">
-  <header><h1>Content Management System</h1><div class="account"><span id="staff-role" hidden></span><button id="logout" type="button" class="quiet" hidden>Sign out</button></div></header>
+  <header><h1>Content Management System</h1><div class="account"><span id="staff-role" hidden></span><button id="logout" type="button" class="quiet" hidden>Sign Out</button></div></header>
   <main>
     <p id="message" role="status" aria-live="polite" hidden></p>
-    <p id="activity" role="status" aria-live="polite" hidden></p>
     <form id="login" hidden>
       <img class="login-logo" src="/admin/ceosuite-logo.svg" alt="CEO SUITE">
       <h2>Staff sign in</h2>
@@ -38,19 +37,49 @@
           <button type="button" data-tab="action">Action</button>
           <button type="button" data-tab="changes">Changes <span id="change-count" hidden></span></button>
         </nav>
-        <label class="website-select">Website <select id="brand"></select></label>
+        <fieldset id="brand" class="brand-picker" aria-label="Website">
+          <div class="brand-switch">
+            <label><input type="radio" name="website" value="ceosuite"><span>CEO SUITE</span></label>
+            <label><input type="radio" name="website" value="workwise"><span>Work Wise</span></label>
+          </div>
+        </fieldset>
+        <span id="single-brand" class="single-brand" hidden></span>
       </div>
       <div class="workspace-body">
         <div class="workflow">
           <span id="review-status" aria-live="polite"></span>
           <span id="unsaved" aria-live="polite" hidden></span>
           <a id="review-link" target="_blank" rel="noopener noreferrer" hidden>View approval</a>
-          <div id="delivery" hidden><progress max="3" aria-label="Website publication progress"></progress><span role="status" aria-live="polite"></span><a hidden target="_blank" rel="noopener">View website checks</a></div>
+          <section id="delivery" aria-labelledby="delivery-title">
+            <div class="delivery-track">
+              <div class="delivery-heading">
+                <strong id="delivery-title">Deployment Progress</strong>
+                <p id="delivery-complete" role="status" hidden><span aria-hidden="true">✓</span> Latest changes deployed <time></time></p>
+              </div>
+              <ol id="delivery-steps">
+                <li aria-current="step">Making Changes</li>
+                <li>Running Automated Testing</li>
+                <li>Deploying</li>
+              </ol>
+              <div class="delivery-status">
+                <span id="delivery-status" role="status"></span>
+                <a id="delivery-checks" hidden target="_blank" rel="noopener">View automated tests</a>
+              </div>
+            </div>
+            <div class="delivery-duration">
+              <span id="delivery-duration-label">Deployment Duration</span>
+              <time id="delivery-duration-value" aria-labelledby="delivery-duration-label">—</time>
+            </div>
+          </section>
         </div>
           <section id="content" aria-label="Content fields"></section>
       </div>
     </section>
   </main>
+  <dialog id="activity" aria-label="Loading">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span role="status">Loading...</span>
+  </dialog>
   <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
     <form method="dialog">
       <div class="dialog-heading"><h2 id="dialog-title"></h2><p id="dialog-description" hidden></p></div>

@@ -4,7 +4,7 @@ import {createPublicKey,verify} from 'node:crypto';
 const json=(value,status=200)=>Response.json(value,{status});
 const absent=(status=404)=>new Response(null,{status});
 
-export function githubFixture(privateKey) {
+export function githubFixture(privateKey,{actions=true}={}) {
   const refs=new Map(), trees=new Map(), commits=new Map(), blobs=new Map(), pulls=new Map();
   const writes=[];
   let next=0, tokenCount=0;
@@ -34,7 +34,9 @@ export function githubFixture(privateKey) {
       assert.equal(JSON.parse(Buffer.from(header,'base64url')).alg,'RS256');
       assert.equal(JSON.parse(Buffer.from(payload,'base64url')).iss,'1');
       assert(verify('RSA-SHA256',Buffer.from(header+'.'+payload),createPublicKey(privateKey),Buffer.from(signature,'base64url')));
-      assert.deepEqual(input,{repositories:['site'],permissions:{contents:'write',pull_requests:'write'}});
+      assert.deepEqual(input,{repositories:['site'],permissions:{contents:'write',pull_requests:'write',
+        ...(input.permissions.actions?{actions:'read'}:{})}});
+      if(!actions&&input.permissions.actions) return absent(422);
       tokenCount++;
       return json({token:'fixture-installation-token',expires_at:new Date(Date.now()+3600000).toISOString()},201);
     }
@@ -43,6 +45,12 @@ export function githubFixture(privateKey) {
     const endpoint=decodeURIComponent(address.pathname.slice('/repos/example/site'.length));
     if(method!=='GET') writes.push({method,endpoint,input});
     if(endpoint==='') return json({private:true});
+    if(endpoint==='/actions/workflows/validate.yml/runs') {
+      assert.equal(address.searchParams.get('branch'),'main');
+      assert.equal(address.searchParams.get('event'),'push');
+      if(!actions) return absent(403);
+      return json({workflow_runs:commits.has(address.searchParams.get('head_sha'))?[{status:'completed',conclusion:'success'}]:[]});
+    }
     if(endpoint.startsWith('/git/ref/heads/')) {
       const sha=refs.get(endpoint.slice('/git/ref/heads/'.length));
       return sha?json({object:{sha}}):absent();
@@ -51,14 +59,24 @@ export function githubFixture(privateKey) {
     if(endpoint==='/commits' && method==='GET') {
       const file=address.searchParams.get('path');
       const limit=Number(address.searchParams.get('per_page'));
+      const page=Number(address.searchParams.get('page')||1);
       const entries=[];
-      for(let sha=address.searchParams.get('sha'); sha&&entries.length<limit;) {
+      for(let sha=address.searchParams.get('sha'); sha&&entries.length<limit*page;) {
         const current=commits.get(sha);
         const parent=current.parents[0]?.sha;
-        if(files(sha)?.get(file)!==files(parent)?.get(file)) entries.push({sha,commit:current});
+        if(!file||files(sha)?.get(file)!==files(parent)?.get(file)) entries.push({sha,commit:current});
         sha=parent;
       }
-      return json(entries);
+      return json(entries.slice((page-1)*limit));
+    }
+    if(endpoint.startsWith('/commits/') && method==='GET') {
+      const sha=endpoint.split('/').at(-1);
+      const current=commits.get(sha);
+      if(!current) return absent();
+      const before=files(current.parents[0]?.sha)||new Map(), after=files(sha);
+      const changes=[...new Set([...before.keys(),...after.keys()])].filter(file=>before.get(file)!==after.get(file));
+      return json({files:changes.map(filename=>({filename,
+        status:!before.has(filename)?'added':!after.has(filename)?'removed':'modified'}))});
     }
     if(endpoint.startsWith('/contents/')) {
       const sha=files(address.searchParams.get('ref'))?.get(endpoint.slice('/contents/'.length));

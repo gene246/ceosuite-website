@@ -50,3 +50,26 @@ The existing translator and geocoder have external availability, language covera
 CLDR 49 still lists Vietnam's old provinces and omits Negros Island Region in the Philippines. The generator adds the latest national lists for those markets and the Hong Kong districts. The reference and picker were checked against each other for all 257 countries and territories and 4,443 location choices.
 
 The GitHub fixture confirmed that both brands reach the deployment branch through one fast-forward update. The disk fixture confirmed that both brands use one release and one live pointer update. Live public-provider samples returned text for all nine configured non-English languages and coordinates for a Singapore address. No production credentials or write paths were used. Browser checks covered all three roles, add, edit and delete, the prompt after staging, and both private previews. The public globe regression checked pin placement during motion.
+
+## Changes table and deployment timing
+
+The Changes tab shows each staged edit in a table with its own delete control. A country created for its first building appears with the listing and is retained while another staged building needs it. Saved draft changes appear alongside edits staged in memory. Draft deletion checks the loaded version and never alters the public branch.
+
+The workspace progress header starts its clock when Publish To Website is confirmed. GitHub workflow status separates automated testing from deployment. The public site revision marker confirms completion. VPS mode uses its existing activation result. Work Wise starts building actions in Hong Kong and skips the country and state prompts for adding or deleting a building.
+
+- [x] Trace the table, draft saves and deployment confirmation.
+- [x] Implement row deletion and the Hong Kong building actions. The CMS fixtures verified that another staged row and other saved draft records survive deletion.
+- [x] Connect the segmented progress header to publication, workflow status and the live marker. The CMS fixtures covered workflow failure, the legacy marker and a matching revision from an older commit. Chromium verified that the timer stops after the matching commit reaches the website.
+- [x] Run the website and CMS validation suites. All 70 website tests and all nine CMS tests passed, including the Chromium checks.
+
+GitHub Actions read access is optional for existing installations. The timer and live confirmation still work without it. Confirmation is measured when the browser observes the public marker, since the CMS does not own the Render deployment event stream.
+
+## Editing Forms and Release History
+
+The CMS workspace switches between brands with a two-position control. Blocking requests use one loading indicator. Building details, facilities and services use repeatable inputs while storing the same content format. New listings use the selected market's currency. Previously saved prices keep their original denomination.
+
+Release history belongs to Changes. Staff see CMS publications for the selected website. Super accounts may also browse the deployment branch's Git commits. The detail view shows the selected revision's changes and an authenticated content preview. Reverting stages a new draft. Historical Git commits are retained. Known test releases are excluded from the CMS and their test listing is removed from historical previews.
+
+- [x] Verify navigation, the busy state, repeatable fields and UK and Australian currency defaults in Chromium.
+- [x] Verify role-scoped history, historical media, test-listing exclusion and draft-only restoration using disposable fixtures.
+- [x] Run the website and CMS validation suites. All 70 website tests and nine CMS tests passed, including Chromium.

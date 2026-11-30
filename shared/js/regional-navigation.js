@@ -70,10 +70,13 @@ async function start(){
   const whatsApp=window.Contact.whatsAppLink();
   if(whatsApp) channels.unshift({label:'WhatsApp',icon:'whatsapp',href:whatsApp});
   const selectedCity=new URLSearchParams(location.search).get('ceo_loc');
-  const selectedState=brand==='ceosuite'&&selectedCity?Object.entries(routes.ceosuite).find(([,r])=>new URLSearchParams(r.query).get('ceo_loc')===selectedCity):null;
+  const selectedState=brand==='ceosuite'&&selectedCity&&!new URLSearchParams(location.search).has('ceo_state')?
+    Object.entries(routes.ceosuite).find(([,r])=>new URLSearchParams(r.query).get('ceo_loc')===selectedCity):null;
   const internal=()=>{
-    const city=new URLSearchParams(location.search).get('ceo_loc');
-    const state=brand==='ceosuite'&&city?Object.entries(routes.ceosuite).find(([,r])=>new URLSearchParams(r.query).get('ceo_loc')===city):null;
+    const query=new URLSearchParams(location.search);
+    const city=query.get('ceo_loc');
+    const state=brand==='ceosuite'&&city&&!query.has('ceo_state')?
+      Object.entries(routes.ceosuite).find(([,r])=>new URLSearchParams(r.query).get('ceo_loc')===city):null;
     return state?.[0]||root.dataset.routePage||((root.dataset.page||'index').replace(/\.html$/,'')+'.html');
   };
   if(selectedState?.[1].hero&&document.querySelector('.ceo-location-banner')){

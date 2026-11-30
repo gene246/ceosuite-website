@@ -36,11 +36,13 @@ const omitted = new Set(['EU','EZ','QO','UN','XA','XB','ZZ']);
 const extraNames = {cnhk:territories['HK-alt-short'],cnmo:territories['MO-alt-short'],cnnm:'Inner Mongolia',cntw:territories.TW};
 const updatedNames = {phcom:'Davao de Oro',phmou:'Mountain Province'};
 const languagePattern = /^[a-z]{2,3}$/;
+const today = new Date().toISOString().slice(0, 10);
 const countries = {};
 for (const [code, territory] of Object.entries(territories)) {
   if (!/^[A-Z]{2}$/.test(code) || omitted.has(code)) continue;
   const rows = currencies[code] || [];
-  const current = rows.map(row => Object.entries(row)[0]).find(([, value]) => !value._to && value._tender !== 'false');
+  const current = rows.map(row => Object.entries(row)[0]).find(([, value]) =>
+    value._tender !== 'false' && (!value._from || value._from <= today) && (!value._to || value._to >= today));
   const spoken = Object.entries(info[code]?.languagePopulation || {})
     .filter(([, value]) => ['official','de_facto_official'].includes(value._officialStatus))
     .sort((a, b) => Number(b[1]._populationPercent) - Number(a[1]._populationPercent))
@@ -79,7 +81,7 @@ const lines = [
   '',
 ];
 for (const [code, row] of Object.entries(output.countries)) {
-  lines.push(row.name+' ('+code+')', ...row.states.map(state => '  '+state), '');
+  lines.push(row.name+' ('+code+') · '+(row.currency||'No official currency'), ...row.states.map(state => '  '+state), '');
 }
 await fs.writeFile(reference, lines.join('\n'));
 console.log('Wrote', Object.keys(countries).length, 'countries and territories to', path.relative(process.cwd(), target), 'and', path.relative(process.cwd(), reference));

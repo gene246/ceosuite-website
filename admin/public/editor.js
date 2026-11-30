@@ -1,9 +1,9 @@
 import {translateOfficeTexts} from './mymemory.js';
-import {mountListingFlow,openListingAt,resetListing,hasListingForm,summarize} from './listing-flow.js';
+import {mountListingFlow,openListingAt,resetListing,hasListingForm,summarize,countryCatalog} from './listing-flow.js';
 import {bindVisualPage} from './visual-page.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
-const categories={pages:'Website pages',offices:'Building listings',markets:'Countries',media:'Other photos',contact:'Contact & social',history:'Version history'};
+const categories={pages:'Website pages',offices:'Building listings',markets:'Countries',media:'Other photos',contact:'Contact & social'};
 const brands={ceosuite:'CEO SUITE',workwise:'Work Wise'};
 const officeNames={name:'Building name',market:'Country',city:'City',address:'Complete address',headline:'Showcase headline',
   description:'Description',info:'Building details',hours:'Opening hours',phone:'Phone',
@@ -14,11 +14,13 @@ const mediaNames={'centennial-tower-exterior':'Centennial Tower globe exterior'}
 const recordLabels={pages:'Page',offices:'Office',markets:'Market',media:'Photo slot',contact:'Contact set'};
 const maxPhotoBytes=8*1024*1024;
 let csrf='', state, screen='home', operation='', category='', selected='', locale='', busy=false, dirty=false, editable=false, hintId=0;
-let activeForm, collectEdit, visiblePageFields={};
+let activeForm, collectEdit, selectedBrand, superUser=false, visiblePageFields={};
 let afterQueue;
+let historyPage=1, allHistory=false, selectedVersion;
 const queues=new Map();
 const queueVersions=new Map();
 const savedDrafts=new Map();
+const brandStates=new Map();
 const pageCatalogs=new Map();
 const make=(tag,text,parent)=>{
   const element=document.createElement(tag);
@@ -27,14 +29,14 @@ const make=(tag,text,parent)=>{
   return element;
 };
 const option=(value,label=value)=>new Option(label,value);
-const endpoint=path=>'/api/brands/'+brandSelect.value+path;
-const queue=()=>queues.get(brandSelect.value);
+const endpoint=path=>'/api/brands/'+selectedBrand+path;
+const queue=()=>queues.get(selectedBrand);
 const record=(type,id)=>{
   const pending=queue()?.get(type+':'+id);
   return pending?pending.value??undefined:state.draft.content[type][id];
 };
 const difference=(type,id)=>!equal(record(type,id),state.published[type][id]);
-const labelBrand=()=>brands[brandSelect.value];
+const labelBrand=()=>brands[selectedBrand];
 const uploadUrl=(key,revision)=>endpoint((revision?'/history/'+revision:'')+'/media/'+key.split('/').at(-1));
 const equal=(left,right)=>JSON.stringify(left)===JSON.stringify(right);
 function show(text,error=false) {
@@ -50,33 +52,25 @@ function markDirty(value) {
 function syncActions() {
   const building=state?.status.publication?.state==='building';
   const publish=get('request-review');
-  const total=allChanges().length;
+  const total=changesForTable().length;
   if(publish) publish.disabled=busy||(!total&&!savedDrafts.size)||building;
   get('change-count').hidden=!total;
   get('change-count').textContent=total;
   get('unsaved').hidden=!total&&!dirty;
   get('unsaved').textContent=total?total+(total===1?' staged change':' staged changes'):'Unstaged edits on this page';
 }
-// Plain-language progress for each server action, shown while it runs.
-function activityLabel(url,method) {
-  if(method==='GET') return 'Loading…';
-  if(url.endsWith('/login')) return 'Signing in…';
-  if(url.endsWith('/logout')) return 'Signing out…';
-  if(url.endsWith('/draft')) return 'Saving draft…';
-  if(url.endsWith('/apply')||url.endsWith('/prepare-publish')) return 'Saving your changes…';
-  if(url.endsWith('/review')) return 'Requesting review…';
-  if(url.endsWith('/publish')) return 'Starting publish…';
-  if(url.endsWith('/preview')) return 'Generating preview…';
-  if(url.endsWith('/media')) return 'Uploading photo…';
-  if(url.includes('/history/')) return 'Updating history…';
-  return 'Working…';
+const loading=get('activity');
+const running=new Set();
+loading.oncancel=event=>event.preventDefault();
+function trackActivity(id,start=false) {
+  if(start) running.add(id); else running.delete(id);
+  if(running.size&&!loading.open) loading.showModal();
+  else if(!running.size&&loading.open) loading.close();
 }
-const running=new Map();
-function trackActivity(id,label) {
-  if(label) running.set(id,label); else running.delete(id);
-  const node=get('activity');
-  node.textContent=[...running.values()].at(-1)||'';
-  node.hidden=!running.size;
+async function loadingWhile(run) {
+  const id=Symbol();
+  trackActivity(id,true);
+  try {return await run();} finally {trackActivity(id);}
 }
 async function api(url, {method='GET',json,bytes,quiet=false}={}) {
   const headers={};
@@ -84,7 +78,7 @@ async function api(url, {method='GET',json,bytes,quiet=false}={}) {
   if(json!==undefined) headers['Content-Type']='application/json';
   if(bytes) headers['Content-Type']='application/octet-stream';
   const id=Symbol();
-  if(!quiet) trackActivity(id,activityLabel(url,method));
+  if(!quiet) trackActivity(id,true);
   try {
     const response=await fetch(url,{method,headers,body:bytes||(json===undefined?undefined:JSON.stringify(json)),cache:'no-store'});
     const body=response.status===204?{}:await response.json().catch(()=>({}));
@@ -130,7 +124,7 @@ function task(fn) {
     syncActions();
     let target;
     try {await fn(event);} catch(error) {
-      if(['offices','markets','pages','contact','media'].includes(error.location?.category)&&error.location.brand===brandSelect.value) {
+      if(['offices','markets','pages','contact','media'].includes(error.location?.category)&&error.location.brand===selectedBrand) {
         screen='action';operation='edit';category=error.location.category;selected=error.location.id;locale=error.location.edition||'';
         if(category==='offices') openListingAt(error.location);
         await render();
@@ -253,15 +247,79 @@ function ask({title,description='',content,accept,cancel='Cancel'}) {
 function allChanges() {
   return [...queues].flatMap(([owner,items])=>[...items.values()].map(change=>({brand:owner,change})));
 }
-// Discarding a new country also discards the buildings staged inside it.
-function discardChange(owner,change) {
-  const items=queues.get(owner);
-  items?.delete(change.category+':'+change.id);
-  if(change.category==='markets') for(const [key,other] of [...items||[]]) if(other.category==='offices'&&other.value?.market===change.id&&summarize(other).action==='added') items.delete(key);
-  if(!items?.size) queueVersions.delete(owner);
-  if(owner===brandSelect.value&&change.category==='markets') updateLocales();
-  syncActions();
+function changesForTable() {
+  const rows=[];
+  for(const [brand,snapshot] of brandStates) {
+    const items=queues.get(brand);
+    const pending=new Map();
+    for(const [category,published] of Object.entries(snapshot.published)) {
+      const draft=snapshot.draft.content[category];
+      for(const id of new Set([...Object.keys(published),...Object.keys(draft)])) {
+        if(!equal(published[id],draft[id])) pending.set(category+':'+id,edit(category,id,draft[id]??null));
+      }
+    }
+    for(const [key,change] of items||[]) pending.set(key,change);
+    const changes=[...pending.values()].filter(({category,id,value})=>!equal(snapshot.published[category][id],value??undefined));
+    const newCountries=new Map(changes.filter(({category,id,value})=>category==='markets'&&value&&!snapshot.markets[id]&&!snapshot.published.markets[id])
+      .map(change=>[change.id,change]));
+    const officesByCountry=new Map();
+    for(const change of changes) if(change.category==='offices'&&!change.value?.archived&&newCountries.has(change.value?.market)) {
+      const market=change.value.market;
+      officesByCountry.set(market,(officesByCountry.get(market)||0)+1);
+    }
+    for(const change of changes) {
+      if(change.category==='markets'&&officesByCountry.has(change.id)) continue;
+      const market=change.category==='offices'&&!change.value?.archived?newCountries.get(change.value?.market):null;
+      const record=snapshot[change.category]?.[change.id];
+      const described={...change,value:change.value||snapshot.published[change.category][change.id]};
+      const info={...summarize(described)};
+      if(!change.summary) {
+        if(change.category==='offices'&&record?.name&&!described.value?.name) info.label=record.name;
+        if(change.value===null) info.action='reset';
+        else if(!record&&!snapshot.published[change.category][change.id]&&['offices','markets'].includes(change.category)) info.action='added';
+        else if(change.category==='offices'&&snapshot.published.offices[change.id]?.archived&&!change.value.archived) info.action='restored';
+      }
+      if(market) info.kind+=' · '+market.value.name;
+      const related=market&&officesByCountry.get(market.id)===1?[change,market]:[change];
+      rows.push({brand,snapshot,change,info,related});
+    }
+    const publishedHidden=snapshot.publishedHiddenVersions;
+    const draftHidden=snapshot.draft.hiddenVersions;
+    for(const id of new Set([...publishedHidden,...draftHidden])) {
+      if(publishedHidden.includes(id)!==draftHidden.includes(id)) rows.push({brand,snapshot,versionId:id,
+        info:{label:'Version '+id.slice(0,8),kind:'Version history',action:draftHidden.includes(id)?'hidden':'restored'}});
+    }
+  }
+  return rows;
 }
+
+async function deleteChange({brand,snapshot,versionId,info,related}) {
+  if(!await ask({title:'Delete this staged change?',description:info.label,accept:'Delete',cancel:'Keep change'})) return;
+  const items=queues.get(brand);
+  const version=snapshot.draft.version;
+  const url='/api/brands/'+brand;
+  let draft;
+  if(versionId) {
+    const action=snapshot.publishedHiddenVersions.includes(versionId)?'hide':'show';
+    draft=await api(url+'/history/'+versionId,{method:'POST',json:{version,action}});
+  } else {
+    const recorded=related.filter(({category,id})=>!equal(snapshot.published[category][id],snapshot.draft.content[category][id]));
+    if(recorded.length) draft=await api(url+'/draft/batch',{method:'PUT',json:{version,
+      changes:recorded.map(({category,id})=>edit(category,id,snapshot.published[category][id]??null))}});
+    for(const {category,id} of related) items?.delete(category+':'+id);
+  }
+  if(!items?.size) queueVersions.delete(brand);
+  if(draft) {
+    if(queueVersions.get(brand)===version) queueVersions.set(brand,draft.version);
+    snapshot.draft=draft;
+    if(draft.changed) savedDrafts.set(brand,draft.version);
+    else savedDrafts.delete(brand);
+    snapshot.status.changed=draft.changed;
+  }
+  if(brand===selectedBrand) {updateLocales();status(snapshot.status);}
+  await render();
+}
+
 function queueChange(change) {queueRecords([change]);}
 function queueRecords(changes) {
   const pending=new Map(queue());
@@ -271,9 +329,9 @@ function queueRecords(changes) {
     else pending.set(key,change);
   }
   if(pending.size>100) throw Error('Publish some staged changes before adding more.');
-  if(!queue().size&&pending.size) queueVersions.set(brandSelect.value,state.draft.version);
-  if(!pending.size) queueVersions.delete(brandSelect.value);
-  queues.set(brandSelect.value,pending);
+  if(!queue().size&&pending.size) queueVersions.set(selectedBrand,state.draft.version);
+  if(!pending.size) queueVersions.delete(selectedBrand);
+  queues.set(selectedBrand,pending);
   if(changes.some(change=>change.category==='markets')) updateLocales();
   syncActions();
 }
@@ -295,7 +353,7 @@ async function keepEdits() {
   return false;
 }
 async function mayDiscard() {
-  if(screen==='action'&&category==='offices'&&hasListingForm(brandSelect.value))
+  if(screen==='action'&&category==='offices'&&hasListingForm(selectedBrand))
     return ask({title:'Leave this building form?',description:'Unstaged edits to this building will be cleared.',accept:'Leave',cancel:'Keep editing'});
   return await keepEdits()||ask({title:'Leave this unfinished item?',description:'Your other changes will stay ready to save.',
     accept:'Discard this item',cancel:'Keep editing'});
@@ -307,7 +365,7 @@ function readable(value) {
 
 function fieldLabel(type,path,id) {
   const key=path.at(-1);
-  const label=type==='pages'?(pageCatalogs.get([brandSelect.value,id,path[0]].join(':'))?.[key]?.label||
+  const label=type==='pages'?(pageCatalogs.get([selectedBrand,id,path[0]].join(':'))?.[key]?.label||
     (key?.startsWith('photo-')?'Page photo':'Page text')):
     (type==='offices'?officeNames[key]:type==='contact'?contactNames[key]:null)||readable(key||'Photo');
   const edition=type==='pages'?path[0]:path[0]==='translations'?path[1]:null;
@@ -343,20 +401,6 @@ function recordDiff(type,id,before,after) {
 function draftDiff(before,after) {
   return Object.keys(before).flatMap(type=>[...new Set([...Object.keys(before[type]),...Object.keys(after[type])])]
     .flatMap(id=>recordDiff(type,id,before[type][id],after[type][id])));
-}
-
-function pendingDiff() {
-  const current=structuredClone(state.draft.content);
-  for(const {category,id,value} of queue()?.values()||[]) {
-    if(value===null) delete current[category][id];
-    else current[category][id]=value;
-  }
-  const rows=draftDiff(state.published,current);
-  if(!equal(state.publishedHiddenVersions,state.draft.hiddenVersions)) {
-    const short=ids=>ids.map(id=>id.slice(0,8));
-    rows.push({group:'Version history',label:'Hidden versions',before:short(state.publishedHiddenVersions),after:short(state.draft.hiddenVersions)});
-  }
-  return rows;
 }
 
 function diffView(rows,before='Before',after='After',revision) {
@@ -461,7 +505,7 @@ async function pages() {
   if(missing.length) make('p',missing.length+' other editions use site copy for these fields.',panel).className='note';
   const fields=await api(endpoint('/fields')+'?'+new URLSearchParams({page:selected,locale}));
   visiblePageFields=fields;
-  pageCatalogs.set([brandSelect.value,selected,locale].join(':'),fields);
+  pageCatalogs.set([selectedBrand,selected,locale].join(':'),fields);
   const views=make('div',null,panel);views.className='actions';
   const visual=make('section',null,panel);visual.className='visual-page';
   const inspector=make('aside',null,visual);inspector.className='page-inspector';
@@ -616,11 +660,8 @@ async function translateTexts(language,texts) {
 }
 async function offices() {
   return mountListingFlow({make,panel,show,ask,api,endpoint,uploadPhoto,uploadUrl,task,queueChange,queueRecords,effective,record,
-    state:()=>state,brand:()=>brandSelect.value,editable:()=>editable,translate:translateTexts,
-    screen,operation,allChanges,discard:discardChange,rerender:render,staged,back:openAction,editOffice:id=>{
-      openListingAt({id});
-      return openAction('edit','offices');
-    }});
+    state:()=>state,brand:()=>selectedBrand,editable:()=>editable,translate:translateTexts,loadingWhile,
+    operation,rerender:render,staged,back:openAction});
 }
 async function markets() {
   const all=effective('markets');
@@ -636,24 +677,24 @@ async function markets() {
   const form=beginForm();
   const grid=make('div',null,form);
   grid.className='fields';
-  const regionNames=new Intl.DisplayNames(['en'],{type:'region',fallback:'none'});
-  if(selected==='new') {
-    const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const regions=[...letters].flatMap(first=>[...letters].map(last=>first+last))
-      .filter(code=>!Object.hasOwn(all,code.toLowerCase())&&!['AC','CP','DG','EA','EU','EZ','IC','QO','TA','UN','XA','XB','XK','ZZ'].includes(code))
-      .map(code=>[code.toLowerCase(),regionNames.of(code)]).filter(([,name])=>name)
-      .sort((a,b)=>a[1].localeCompare(b[1]));
-    const country=field(grid,'slug','Choose a country','',{required:true,choices:[['','Select a country'],...regions]});
-    country.onchange=()=>{form.elements.name.value=country.selectedOptions[0]?.text||'';};
-  }
+  const catalog=selected==='new'?(await countryCatalog(api)).countries:null;
+  const regions=catalog?Object.entries(catalog).filter(([code])=>!Object.hasOwn(all,code.toLowerCase()))
+    .map(([code,row])=>[code.toLowerCase(),row.name]):[];
+  const country=catalog?field(grid,'slug','Choose a Country','',{required:true,choices:[['','Select a Country'],...regions]}):null;
   const countryActions=make('div',null,panel);countryActions.className='actions';
   action(countryActions,'Country contact details',async()=>{if(!await mayDiscard())return;category='contact';await render();});
   field(grid,'name','Name shown on the website',current.name,{required:true});
   field(grid,'order','Display order',current.order??Object.keys(all).length,{type:'number',required:true});
   const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
-  const currencies=[...new Set([...Object.values(all).map(row=>row.currency),...(Intl.supportedValuesOf?.('currency')||[])])]
+  const currencies=[...new Set([...Object.values(all).map(row=>row.currency),...Object.values(catalog||{}).map(row=>row.currency),
+    ...(Intl.supportedValuesOf?.('currency')||[])])]
     .filter(Boolean).map(code=>[code,currencyNames.of(code)+' ('+code+')']).sort((a,b)=>a[1].localeCompare(b[1]));
-  field(grid,'currency','Currency',current.currency||'',{required:true,choices:[['','Select a currency'],...currencies]});
+  const currency=field(grid,'currency','Currency',current.currency||'',{required:true,choices:[['','Select a Currency'],...currencies]});
+  if(country) country.onchange=()=>{
+    const choice=catalog[country.value.toUpperCase()];
+    form.elements.name.value=choice?.name||'';
+    currency.value=choice?.currency||'';
+  };
   const displayLanguages=new Intl.DisplayNames(['en'],{type:'language'});
   let listed=[...(current.languages||['en'])];
   const defaultLanguage=field(grid,'defaultLanguage','Language visitors see first',current.defaultLanguage||'en',
@@ -716,7 +757,7 @@ async function media() {
   submit(form,()=>edit('media',selected,picked||null));
 }
 async function contact() {
-  const markets=brandSelect.value==='ceosuite'?effective('markets'):{};
+  const markets=selectedBrand==='ceosuite'?effective('markets'):{};
   selectRecord([['main',selectionLabel('contact','main',labelBrand()+' main contacts')],
     ...Object.entries(markets).filter(([,row])=>!row.archived).map(([id,row])=>[id,selectionLabel('contact',id,row.name)])]);
   const form=beginForm();
@@ -724,89 +765,127 @@ async function contact() {
   const baseline=state.contacts[selected]||{};
   const current={...baseline,...record('contact',selected)};
   for(const key of fields) field(form,key,contactNames[key],current[key],{type:key==='address'?'textarea':'text'});
-  if(selected!=='main'&&brandSelect.value==='ceosuite') action(panel,'Country languages and settings',async()=>{if(!await mayDiscard())return;category='markets';await render();});
+  if(selected!=='main'&&selectedBrand==='ceosuite') action(panel,'Country languages and settings',async()=>{if(!await mayDiscard())return;category='markets';await render();});
   submit(form,()=>{
     const values=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]).filter(([key,value])=>value!==(baseline[key]||'')));
     return edit('contact',selected,Object.keys(values).length?values:null);
   });
 }
 
-async function compareVersion(item,restore=false) {
-  const version=await api(endpoint('/history/'+item.id));
-  const rows=draftDiff(version.current,version.content);
-  const content=diffView(rows,'Current draft','This version',item.id);
-  if(!restore) {
-    await ask({title:'Compare version',description:dateLabel(item.date),content,cancel:'Close'});
-    return;
-  }
-  if(!rows.length) {show('This version matches the current draft.');return;}
-  if(!await ask({title:'Review version to restore',description:dateLabel(item.date)+'. Restoring creates a new draft commit for review.',content,accept:'Continue'})) return;
-  if(!await ask({title:'Restore this version to the draft?',description:'This creates a new draft commit for review.',accept:'Restore version'})) return;
-  await updateVersion(item.id,version.version,'restore','Version restored to the draft.');
-}
-
-async function updateVersion(id,version,action,message) {
-  applyDraft(await api(endpoint('/history/'+id),{method:'POST',json:{version,action}}));
-  updateLocales();
-  await render();
-  show(message);
-}
-
 const formatDate=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
-function dateLabel(date) {return date&&Number.isFinite(Date.parse(date))?formatDate.format(new Date(date)):'Date unavailable';}
+function dateLabel(date) {return date&&Number.isFinite(Date.parse(date))?formatDate.format(new Date(date)):'Date Unavailable';}
 
-async function history() {
-  const {entries,version,publishedUrl,draftUrl}=await api(endpoint('/history'));
-  const links=make('div',null,panel);
-  links.className='actions';
-  for(const [label,url] of [['Published history on GitHub',publishedUrl],['Draft history on GitHub',draftUrl]]) {
-    if(!url) continue;
-    const link=make('a',label,links);
-    link.href=url;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
+const historyOptions=()=>({page:historyPage,all:allHistory});
+const historyParams=({page,all})=>new URLSearchParams({page,...(all?{all:'1'}:{})});
+
+async function deploymentHistory(parent) {
+  const section=make('section',null,parent);
+  section.className='deployment-history';
+  const toolbar=make('div',null,section);
+  toolbar.className='actions history-toolbar';
+  make('h3','Deployment History',toolbar);
+  if(superUser&&state.mode==='github') {
+    const scope=field(toolbar,'history-scope','History Source',String(Number(allHistory)),
+      {choices:[['0','CMS Publications'],['1','All Git Commits']]});
+    scope.onchange=task(async()=>{allHistory=scope.value==='1';historyPage=1;await render();});
   }
-  function list(items,parent) {
-    const list=make('ul',null,parent);
+  const query=historyOptions();
+  try {
+    const {entries,more}=await api(endpoint('/deployments?')+historyParams(query));
+    const list=make('ul',null,section);
     list.className='version-list';
-    for(const item of items) {
+    for(const item of entries) {
       const row=make('li',null,list);
-      const summary=make('div',null,row);
-      const [first,...rest]=item.title.split(' ');
-      const recordName=first==='pages'&&rest[0]==='index.html'?'Home':readable(rest.join(' ').replace(/\.html$/,''));
-      make('strong',categories[first]?categories[first]+' · '+recordName:readable(item.title),summary);
-      const meta=make('div',null,summary);
+      row.dataset.version=item.id;
+      const details=make('div',null,row);
+      make('strong',item.title,details);
+      const meta=make('div',null,details);
       meta.className='version-meta';
-      const time=make('time',dateLabel(item.date),meta);
-      if(item.date) time.dateTime=item.date;
-      if(item.current) make('span','Latest',meta);
-      const commit=make('a','Commit '+item.id.slice(0,8),meta);
-      commit.className='commit';
-      commit.href=item.url;
-      commit.target='_blank';
-      commit.rel='noopener noreferrer';
-      if(item.auditId) make('span',item.auditId,meta).className='commit';
-      const actions=make('div',null,row);
-      actions.className='actions version-actions';
-      action(actions,'Compare',()=>compareVersion(item));
-      if(editable&&!item.hidden) action(actions,'Restore',()=>compareVersion(item,true));
-      if(editable&&(!item.current||item.hidden)) action(actions,item.hidden?'Show':'Hide',async()=>{
-        const title=item.hidden?'Show this version in history?':'Hide this version from the list?';
-        const description=item.hidden?'The version will return to active history.':'The commit stays in Git. You can show it again from Hidden versions.';
-        if(!await ask({title,description,accept:item.hidden?'Show version':'Hide version'})) return;
-        await updateVersion(item.id,version,item.hidden?'show':'hide',item.hidden?'Version is visible again.':'Version hidden from the list.');
+      const date=make('time',dateLabel(item.date),meta);
+      if(item.date) date.dateTime=item.date;
+      make('span',item.cms?'CMS · '+(item.auditId||'Account Unavailable'):'Git',meta);
+      const view=action(row,'View Changes',async()=>{
+        const details=await api(endpoint('/deployments/'+item.id+'?')+historyParams(query));
+        selectedVersion={...details,query,version:state.draft.version};
+        screen='version';
+        await render();
+        window.scrollTo({top:0,behavior:'instant'});
+        requestAnimationFrame(()=>panel.querySelector('.version-title')?.focus({preventScroll:true}));
       });
+      view.className='quiet';
     }
+    if(!entries.length) make('p',historyPage===1&&!more?'No CMS publications yet.':'No matching entries on this page.',section).className='note';
+    if(historyPage>1||more) {
+      const nav=make('nav',null,section);
+      nav.className='actions';
+      nav.setAttribute('aria-label','History Pagination');
+      const previous=action(nav,'Previous Page',async()=>{historyPage--;await render();});
+      previous.disabled=historyPage===1;
+      const next=action(nav,'Next Page',async()=>{historyPage++;await render();});
+      next.disabled=!more;
+    }
+  } catch(error) {make('p',error.message,section).className='note';}
+}
+
+function versionTable(caption,labels,rows) {
+  const holder=make('div',null,panel);
+  holder.className='change-table-scroll';
+  const table=make('table',null,holder);
+  table.className='change-table version-table';
+  table.setAttribute('aria-label',caption);
+  const header=table.createTHead().insertRow();
+  for(const label of labels) make('th',label,header).scope='col';
+  const body=table.createTBody();
+  for(const [first,...other] of rows) {
+    const row=body.insertRow();
+    make('th',first,row).scope='row';
+    for(const value of other) make('td',value,row);
   }
-  for(const [source,title] of [['draft','Saved drafts'],['published','Published versions']]) {
-    const items=entries.filter(item=>item.source===source&&!item.hidden);
-    if(items.length) {make('h3',title,panel);list(items,panel);}
+}
+
+async function versionScreen() {
+  const {entry,before,content,files,query,version}=selectedVersion;
+  action(panel,'Back to Changes',async()=>{screen='changes';await render();}).className='quiet';
+  const title=make('h2',entry.title,panel);
+  title.tabIndex=-1;
+  title.className='version-title';
+  const meta=make('div',null,panel);
+  meta.className='version-meta';
+  const date=make('time',dateLabel(entry.date),meta);
+  if(entry.date) date.dateTime=entry.date;
+  if(entry.cms) make('span','CMS · '+(entry.auditId||'Account Unavailable'),meta);
+  if(superUser&&entry.url) {
+    const link=make('a','View Git Commit',meta);
+    link.href=entry.url;link.rel='noopener noreferrer';link.target='_blank';
   }
-  const removed=entries.filter(item=>item.hidden);
-  if(removed.length) {
-    const section=make('details',null,panel);
-    make('summary','Hidden versions · '+removed.length,section);
-    list(removed,section);
+  const rows=draftDiff(before,content);
+  make('h3','Changes in This Version',panel);
+  const text=value=>Array.isArray(value)?value.join(', '):value===true?'Yes':value===false?'No':String(value??'Site Default');
+  if(rows.length) versionTable('Version Content Changes',['Field','Before','After'],rows.map(row=>[
+    row.group+' · '+row.label,text(row.before),text(row.after)
+  ]));
+  if(files.length) versionTable('Changed Files',['File','Action'],files.map(file=>[file.filename,readable(file.status)]));
+  if(!rows.length&&!files.length) make('p','This commit did not change CMS content for this website.',panel).className='note';
+  make('h3','Version Preview',panel);
+  if(!entry.cms) make('p','The preview shows this version’s CMS content using the current website design.',panel).className='note';
+  await workspacePreview(panel,'history',{id:entry.id,...query});
+  if(editable) {
+    const buttons=make('div',null,panel);
+    buttons.className='actions version-actions';
+    const revert=action(buttons,'Revert to This Version',async()=>{
+      if(!await ask({title:'Revert to this version?',description:'This replaces the saved and staged changes for this website. Publish the new draft to apply it to the live site.',
+        accept:'Revert Draft',cancel:'Cancel'})) return;
+      const draft=await api(endpoint('/deployments/'+entry.id+'/revert'),{method:'POST',json:{version,...query}});
+      queue()?.clear();
+      queueVersions.delete(selectedBrand);
+      applyDraft(draft);
+      updateLocales();
+      screen='changes';
+      await render();
+      show('Version restored to the draft.');
+    });
+    revert.className='danger';
+    revert.disabled=equal(content,state.draft.content)&&!queue()?.size;
   }
 }
 
@@ -815,7 +894,7 @@ function openAction(nextOperation='', nextCategory='') {
   operation=nextOperation;
   category=nextCategory;
   selected='';locale='';
-  resetListing(brandSelect.value);
+  resetListing(selectedBrand);
   return render();
 }
 
@@ -830,61 +909,98 @@ async function staged(message) {
   show(message);
 }
 
-function workspacePreview(parent,kind) {
+function workspacePreview(parent,kind,historical) {
   const stagedPreview=kind==='changes';
+  const home=kind==='home';
   const box=make('section',null,parent);
   box.className='workspace-preview';
   const tools=make('div',null,box);
-  tools.className='actions preview-tools';
-  const pages=[...new Map([
-    ...state.pages.map(id=>[id,id==='index.html'?'Home page':readable(id.replace(/\.html$/,''))]),
-    ...(stagedPreview?[...queue().values()].filter(change=>change.category==='offices'&&!change.value?.archived)
-      .map(change=>[state.officeRoutes[change.id]||'location/'+change.id+'.html',summarize(change).label]):[])
-  ])];
-  const page=field(tools,'preview-page','Page','index.html',{choices:pages});
-  const display=new Intl.DisplayNames(['en'],{type:'language'});
-  const publishedLocales=brandSelect.value==='workwise'?state.baselineLocales:[...new Set([
-    ...state.baselineLocales.filter(id=>!state.published.markets[id.split('-').at(-1)]?.archived),
-    ...Object.entries(state.published.markets).filter(([,market])=>!market.archived&&market.languages)
-      .flatMap(([id,market])=>market.languages.map(language=>language+'-'+id))
-  ])];
-  const editions=stagedPreview?state.supportedLocales:publishedLocales;
-  const edition=field(tools,'preview-edition','Language edition','',{choices:[['','Default'],...editions.map(id=>[id,display.of(id)])]});
+  tools.className=home?'preview-tools home-preview-tools':'actions preview-tools';
+  let page,country,edition,full;
+  let regions=[];
+  if(!home) {
+    const pages=[...new Map([
+      ...state.pages.map(id=>[id,id==='index.html'?'Home page':readable(id.replace(/\.html$/,''))]),
+      ...(stagedPreview?[...queue().values()]:[]).filter(change=>change.category==='offices'&&!change.value?.archived)
+        .map(change=>[state.officeRoutes[change.id]||'location/'+change.id+'.html',summarize(change).label])
+    ])];
+    page=field(tools,'preview-page','Page','index.html',{choices:pages});
+    page.onchange=load;
+    const display=new Intl.DisplayNames(['en'],{type:'language'});
+    edition=field(tools,'preview-edition','Language edition','',{choices:[['','Default'],...state.supportedLocales.map(id=>[id,display.of(id)])]});
+    full=make('a','Open full preview',tools);
+    full.target='_blank';
+    full.rel='noopener noreferrer';
+    full.hidden=true;
+  } else {
+    country=field(tools,'preview-country','Country','',{choices:[]});
+    edition=field(tools,'preview-edition','Language','',{choices:[]});
+    for(const filter of [country,edition]) {
+      const label=filter.labels[0].querySelector('.field-label');
+      label.id=filter.name+'-label';
+      filter.setAttribute('aria-labelledby',label.id);
+    }
+    country.onchange=()=>{
+      setEditions(regions.find(region=>region.code===country.value));
+      return load();
+    };
+  }
+  function setEditions(region,current=region.defaultLocale) {
+    edition.replaceChildren(...region.editions.map(choice=>option(...choice)));
+    edition.value=current;
+  }
   const status=make('p','',box);
   status.className='note';
   status.setAttribute('role','status');
   const frame=make('iframe',null,box);
-  frame.title=stagedPreview?'Website preview with staged changes':'Current website preview';
+  frame.title=stagedPreview?'Website preview with staged changes':home?'Current website preview':'Historical Website Preview';
   frame.setAttribute('sandbox','allow-same-origin allow-scripts');
   frame.hidden=true;
-  const full=make('a','Open full preview',tools);
-  full.target='_blank';
-  full.rel='noopener noreferrer';
-  full.hidden=true;
   const refresh=action(tools,'Refresh preview',load);
-  page.onchange=edition.onchange=load;
+  if(home) {
+    refresh.className='preview-reload';
+    refresh.title='Refresh preview';
+    refresh.setAttribute('aria-label','Refresh preview');
+    refresh.replaceChildren();
+    make('span','⟳',refresh).setAttribute('aria-hidden','true');
+  }
+  edition.onchange=load;
+  const filters=[page,country,edition].filter(Boolean);
   let loading=false;
   async function load() {
     if(loading||!frame.isConnected) return;
     loading=true;
-    refresh.disabled=page.disabled=edition.disabled=true;
+    refresh.disabled=true;
+    for(const filter of filters) filter.disabled=true;
     status.textContent='Preparing preview…';
     const changes=stagedPreview?[...queue().values()]:[];
     try {
-      const result=await api(endpoint('/preview'),{method:'POST',quiet:true,json:{
-        page:page.value,locale:edition.value,review:true,workspace:kind,
-        ...(changes.length?{changes,version:queueVersions.get(brandSelect.value)}:{})
+      const result=await api(endpoint('/preview'),{method:'POST',json:{
+        ...(page?{page:page.value}:{}),locale:edition.value,review:true,workspace:kind,
+        ...(historical?{historical}:{}),
+        ...(changes.length?{changes,version:queueVersions.get(selectedBrand)}:{})
       }});
+      if(country) {
+        regions=result.regions;
+        const active=regions.find(region=>region.editions.some(([id])=>id===result.locale));
+        country.replaceChildren(...regions.map(region=>option(region.code,region.name)));
+        country.value=active.code;
+        setEditions(active,result.locale);
+      }
       status.textContent='Loading website…';
       frame.onload=()=>{status.textContent='';};
       frame.src=result.url;
-      full.href='/admin/review.html?'+new URLSearchParams({page:result.url});
-      frame.hidden=full.hidden=false;
+      if(full) {
+        full.href='/admin/review.html?'+new URLSearchParams({page:result.url});
+        full.hidden=false;
+      }
+      frame.hidden=false;
     } catch(error) {
       status.textContent=error.message;
     } finally {
       loading=false;
-      refresh.disabled=page.disabled=edition.disabled=false;
+      refresh.disabled=false;
+      for(const filter of filters) filter.disabled=!filter.options.length;
     }
   }
   return load();
@@ -894,10 +1010,18 @@ async function actionScreen() {
   if(!operation) {
     make('h2','Action',panel);
     const grid=make('div',null,panel);
-    grid.className='lf-choices action-choices';
-    for(const [key,label,description] of [['edit','Edit','Update a building or website content.'],['add','Add','Add a building in a new or existing location.'],['delete','Delete','Remove a building from the website.']]) {
+    grid.className='lf-choices action-choices primary-actions';
+    const wise=selectedBrand==='workwise';
+    for(const [key,label,icon,description] of [
+      ['edit','Edit','✎','Update a building or website content.'],
+      ['add','Add','+',wise?'Add a building in Hong Kong.':'Add a building in a new or existing location.'],
+      ['delete','Delete','−',wise?'Remove an existing Hong Kong building.':'Remove a building from the website.']
+    ]) {
       const button=action(grid,'',()=>key==='edit'?openAction(key):openAction(key,'offices'));
       button.className='lf-choice';
+      const symbol=make('span',icon,button);
+      symbol.className='action-symbol';
+      symbol.setAttribute('aria-hidden','true');
       make('strong',label,button);
       make('span',description,button);
       button.disabled=!editable&&key!=='edit';
@@ -910,7 +1034,7 @@ async function actionScreen() {
     const grid=make('div',null,panel);
     grid.className='lf-choices action-choices';
     for(const [key,name] of Object.entries(categories)) {
-      if((key==='markets'&&brandSelect.value==='workwise')||(key==='history'&&state.mode==='disk')) continue;
+      if(key==='markets'&&selectedBrand==='workwise') continue;
       action(grid,name,()=>openAction('edit',key)).className='lf-choice';
     }
     return;
@@ -918,25 +1042,56 @@ async function actionScreen() {
   if(category==='offices') return offices();
   action(panel,'Edit options',async()=>{if(await mayDiscard()) await openAction('edit');}).className='quiet back-to-actions';
   make('h2',categories[category],panel);
-  await ({pages,markets,media,contact,history})[category]();
+  await ({pages,markets,media,contact})[category]();
 }
 
 async function changesScreen() {
   make('h2','Changes',panel);
-  await offices();
-  if(savedDrafts.size) {
-    const saved=make('p','Saved changes awaiting publication in '+[...savedDrafts.keys()].map(brand=>brands[brand]).join(' and ')+'.',panel);
-    saved.className='note';
+  const rows=changesForTable();
+  if(rows.length) {
+    const table=make('table',null,make('div',null,panel));
+    table.parentElement.className='change-table-scroll';
+    table.className='change-table';
+    table.setAttribute('aria-label','Staged changes');
+    const header=table.createTHead().insertRow();
+    for(const label of ['Change','Website','Action',...(editable?['Delete']:[])]) make('th',label,header).scope='col';
+    const body=table.createTBody();
+    for(const row of rows) {
+      const {brand,change,info}=row;
+      const active=brand===selectedBrand;
+      const item=body.insertRow();
+      const name=make('th',null,item);
+      name.scope='row';
+      make('strong',info.label,name);
+      make('small',info.kind,name);
+      if(active&&change) {
+        const fields=row.related.flatMap(({category,id,value})=>recordDiff(category,id,state.published[category][id],value));
+        if(fields.length) {
+          const details=make('details',null,name);
+          make('summary',fields.length+(fields.length===1?' field':' fields'),details);
+          details.append(diffView(fields,'On the website','Staged'));
+        }
+      }
+      make('td',brands[brand],item);
+      make('span',info.action,make('td',null,item)).className='lf-badge '+info.action;
+      if(editable&&active&&change?.category==='offices'&&change.value&&!change.value.archived) {
+        action(name,'Edit',()=>{
+          openListingAt({id:change.id});
+          return openAction('edit','offices');
+        }).className='lf-link';
+      }
+      if(editable) {
+        const remove=action(make('td',null,item),'Delete',()=>deleteChange(row));
+        remove.className='lf-link danger';
+        remove.title='Delete staged change for '+info.label;
+      }
+    }
+  } else {
+    make('p','No staged changes.',panel).className='note';
   }
-  const controls=make('div',null,panel);
-  controls.className='actions changes-publish';
-  if(state.status.changed||queue().size) {
-    action(controls,'View change details',async()=>{
-      await ask({title:'Changes to the website',content:diffView(pendingDiff(),'On the website','With your changes'),cancel:'Close'});
-    }).className='quiet';
-  }
-  const hasChanges=savedDrafts.size||allChanges().length;
-  if(editable&&hasChanges) {
+  if(editable&&(savedDrafts.size||allChanges().length)) {
+    const controls=make('div',null,panel);
+    controls.className='actions changes-publish';
     const publish=action(controls,'Publish To Website',publishAll);
     publish.id='request-review';
     publish.className='';
@@ -944,9 +1099,10 @@ async function changesScreen() {
   if(state.status.changed||queue().size) {
     make('h3','Website with changes',panel);
     await workspacePreview(panel,'changes');
-  } else if(allChanges().length) {
+  } else if(rows.length) {
     make('p','Choose the website with staged changes to preview them.',panel).className='note';
   }
+  await deploymentHistory(panel);
 }
 
 async function render() {
@@ -958,7 +1114,7 @@ async function render() {
   panel.getAnimations().forEach(animation=>animation.cancel());
   panel.replaceChildren();
   for(const button of get('workspace-tabs').querySelectorAll('button')) {
-    if(button.dataset.tab===screen) button.setAttribute('aria-current','page');
+    if(button.dataset.tab===(screen==='version'?'changes':screen)) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -969,6 +1125,7 @@ async function render() {
     make('h2','Current website',panel);
     await workspacePreview(panel,'home');
   } else if(screen==='changes') await changesScreen();
+  else if(screen==='version') await versionScreen();
   else await actionScreen();
   syncActions();
 }
@@ -996,123 +1153,205 @@ function updateLocales() {
 }
 function status(info) {
   state.status=info;
-  if(info.changed) savedDrafts.set(brandSelect.value,state.draft.version);
-  else savedDrafts.delete(brandSelect.value);
-  const disk=state.mode==='disk';
-  get('review-status').textContent=disk&&info.publication?.state==='building'?'Updating website…':
-    disk&&info.publication?.state==='failed'?'Publish failed':
-    info.review?'Awaiting approval':info.changed?'Saved changes are waiting to go live':'Up to date';
+  if(info.changed) savedDrafts.set(selectedBrand,state.draft.version);
+  else savedDrafts.delete(selectedBrand);
+  get('review-status').textContent=info.review?'Awaiting approval':'';
   const review=get('review-link');
   review.hidden=!info.review;
   if(info.review) review.href=info.review.url;
   syncActions();
 }
 async function loadBrand() {
-  if(!queue()) queues.set(brandSelect.value,new Map());
-  document.documentElement.dataset.brand=brandSelect.value;
+  if(!queue()) queues.set(selectedBrand,new Map());
+  document.documentElement.dataset.brand=selectedBrand;
   stopDelivery();
   state=null;
   panel.replaceChildren();
   get('review-status').textContent='Loading…';
   get('review-link').hidden=true;
   state=await api(endpoint('/editor'));
+  brandStates.set(selectedBrand,state);
   state.baselineLocales=state.supportedLocales;
   updateLocales();
   status(state.status);
-  if(state.mode==='github'&&state.liveRevision) {
-    const stored=readDelivery(brandSelect.value);
-    const pending=stored?.revision===state.liveRevision;
-    watchDelivery(brandSelect.value,pending?stored:{revision:state.liveRevision},pending);
+  const brand=selectedBrand;
+  const stored=readDelivery(brand);
+  if(state.mode==='github'&&stored&&stored.revision===state.liveRevision) watchDelivery(brand,stored);
+  const job=state.status.publication;
+  if(state.mode==='disk') {
+    if(job?.state==='building') watchPublication(brand,job);
+    else if(job) finishDiskDelivery(brand,job);
+    else if(stored?.completedAt) showDelivery('published',stored);
+    else if(stored?.sourceBrand&&!stored.failedAt) watchPublication(stored.sourceBrand,{id:stored.job},brand);
   }
-  if(state.mode==='disk'&&state.status.publication?.state==='building') watchPublication(brandSelect.value,state.status.publication);
-  if(state.mode==='disk'&&state.status.publication?.state==='failed') show(state.status.publication.message,true);
   await render();
 }
 
 let deliveryRun=0;
-let deliveryTimer;
+let deliveryPoll;
+let deliveryClock;
 function stopDelivery() {
   deliveryRun++;
-  clearTimeout(deliveryTimer);
-  get('delivery').hidden=true;
+  clearTimeout(deliveryPoll);
+  clearInterval(deliveryClock);
+  showDelivery('editing');
 }
-function deliveryStep(step,text) {
-  const box=get('delivery');
-  box.hidden=false;
-  box.querySelector('progress').value=step;
-  box.querySelector('span').textContent=text;
-  const link=box.querySelector('a');
-  link.hidden=step!==2||!state?.status?.checksUrl;
-  if(!link.hidden) link.href=state.status.checksUrl;
+
+function showDelivery(phase,entry={},message='') {
+  const active={editing:0,saving:0,testing:1,failed:1,deploying:2,'deploy-failed':2,published:3}[phase];
+  const track=get('delivery-steps');
+  for(const [index,step] of [...track.children].entries()) {
+    step.classList.toggle('complete',index<active);
+    if(index===active) step.setAttribute('aria-current','step');
+    else step.removeAttribute('aria-current');
+  }
+  track.dataset.phase=phase;
+  const statusNode=get('delivery-status');
+  if(statusNode.textContent!==message) statusNode.textContent=message;
+  const complete=get('delivery-complete');
+  complete.hidden=phase!=='published';
+  if(!complete.hidden) {
+    const date=complete.querySelector('time');
+    date.dateTime=new Date(entry.completedAt).toISOString();
+    date.textContent=formatDate.format(new Date(entry.completedAt));
+  }
+  const checks=get('delivery-checks');
+  checks.hidden=!entry.checksUrl||['editing','saving','published'].includes(phase);
+  if(!checks.hidden) checks.href=entry.checksUrl;
+  const duration=get('delivery-duration-value');
+  clearInterval(deliveryClock);
+  if(!Number.isFinite(entry.started)) {
+    duration.textContent='—';
+    duration.removeAttribute('datetime');
+    return;
+  }
+  function updateDuration() {
+    const seconds=Math.max(0,Math.floor(((entry.completedAt||entry.failedAt||Date.now())-entry.started)/1000));
+    const hours=Math.floor(seconds/3600);
+    const minutes=Math.floor(seconds/60)%60;
+    const leftover=seconds%60;
+    duration.dateTime='PT'+seconds+'S';
+    duration.textContent=[...(hours?[hours]:[]),minutes,leftover].map(part=>String(part).padStart(2,'0')).join(':');
+  }
+  updateDuration();
+  if(!entry.completedAt&&!entry.failedAt) deliveryClock=setInterval(updateDuration,1000);
 }
+
 function readDelivery(brand) {
   try {return JSON.parse(localStorage.getItem('cms-delivery-'+brand));} catch {return null;}
 }
-function watchDelivery(brand,entry,pending=true) {
+function storeDelivery(brand,entry) {
+  try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
+}
+function watchDelivery(brand,entry) {
   stopDelivery();
+  if(entry.completedAt) {showDelivery('published',entry);return;}
   const run=deliveryRun;
-  if(pending) {
-    try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
-    deliveryStep(2,'Changes saved. Waiting for website checks and deployment.');
-  }
-  const poll=async()=>{
-    if(run!==deliveryRun)return;
+  let phase=entry.failedAt?'failed':'testing';
+  showDelivery(phase,entry,'Waiting for GitHub Actions.');
+  async function poll() {
+    if(run!==deliveryRun) return;
     try {
       const response=await fetch('/cms-revision.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
       const marker=response.ok?await response.json():null;
-      if(run!==deliveryRun)return;
-      if(marker?.brands?.[brand]===entry.revision) {
-        deliveryStep(3,'Live on the website');
-        if(readDelivery(brand)?.revision===entry.revision) {
-          try {localStorage.removeItem('cms-delivery-'+brand);} catch {}
-        }
+      if(run!==deliveryRun) return;
+      if(marker?.brands?.[brand]===entry.revision&&(!entry.commit||marker.commit===entry.commit)) {
+        entry.completedAt=Date.now();
+        storeDelivery(brand,entry);
+        showDelivery('published',entry);
         return;
       }
-    } catch { /* A restarting frontend can briefly be unreachable. */ }
-    if(run!==deliveryRun)return;
-    if(!pending) {
-      deliveryStep(2,'Checking which version is live on the website…');
-      deliveryTimer=setTimeout(poll,30000);
-      return;
+    } catch { /* The frontend can be briefly unreachable during a release. */ }
+    if(run!==deliveryRun) return;
+    let message='';
+    if(entry.commit) {
+      try {
+        const result=await api('/api/brands/'+brand+'/ci-status/'+entry.commit,{quiet:true});
+        if(run!==deliveryRun) return;
+        if(result.state==='passed') phase='deploying';
+        else if(result.state==='failed') phase='failed';
+        else if(result.state==='testing') phase='testing';
+        else message='Testing status is unavailable. Waiting for the website to confirm this release.';
+      } catch { /* Keep tracking the live website when GitHub is temporarily unavailable. */ }
+    }
+    if(run!==deliveryRun) return;
+    if(phase==='failed'&&!entry.failedAt) {
+      entry.failedAt=Date.now();
+      storeDelivery(brand,entry);
+    } else if(phase!=='failed'&&entry.failedAt) {
+      delete entry.failedAt;
+      storeDelivery(brand,entry);
     }
     const delayed=Date.now()-entry.started>15*60000;
-    if(delayed) deliveryStep(2,'Saved. The website has not confirmed this update yet. Check the deployment status.');
-    deliveryTimer=setTimeout(poll,delayed?30000:8000);
-  };
+    message||=phase==='failed'?'Automated testing failed. The website is still on its previous release.':
+      delayed?'The website has yet to confirm this release.':
+      phase==='deploying'?'GitHub Actions passed. Waiting for the website to go live.':'Running website and CMS checks.';
+    showDelivery(phase,entry,message);
+    deliveryPoll=setTimeout(poll,delayed||phase==='failed'?30000:8000);
+  }
   poll();
 }
 
+function finishDiskDelivery(brand,job) {
+  const saved=readDelivery(brand);
+  const entry=saved?.job===job.id?saved:{job:job.id,started:job.startedAt};
+  if(job.state==='published') entry.completedAt=job.finishedAt??Date.now();
+  else entry.failedAt=job.finishedAt??Date.now();
+  storeDelivery(brand,entry);
+  if(brand===selectedBrand) showDelivery(job.state==='published'?'published':'deploy-failed',entry,job.message);
+}
+
 const watched=new Set();
-function watchPublication(brand,job) {
-  if(!job||watched.has(brand)) return;
-  watched.add(brand);
+function watchPublication(brand,job,displayBrand=brand) {
+  const saved=readDelivery(displayBrand);
+  const entry=saved?.job===job.id?saved:{job:job.id,started:job.startedAt};
+  if(saved?.job!==job.id) storeDelivery(displayBrand,entry);
+  if(displayBrand===selectedBrand) showDelivery('deploying',entry,'Building and activating the website.');
+  const watchKey=displayBrand+':'+job.id;
+  if(watched.has(watchKey)) return;
+  watched.add(watchKey);
   const url='/api/brands/'+brand;
   async function poll() {
     try {
       const result=await api(url+'/publication',{quiet:true});
       if(result?.state==='building'&&result.id===job.id) {setTimeout(poll,1500);return;}
-      watched.delete(brand);
-      if(brandSelect.value!==brand||state?.mode!=='disk') return;
-      const latest=await api(url+'/editor',{quiet:true});
-      for(const owner of result?.brands||[result?.brand]) if(owner&&owner!==brand&&result.state==='published') savedDrafts.delete(owner);
-      if(brandSelect.value!==brand||state?.mode!=='disk') return;
+      watched.delete(watchKey);
+      if(result?.id===job.id) {
+        const tracked=new Set([...(result.brands||[result.brand]),displayBrand]);
+        for(const owner of tracked) if(owner&&readDelivery(owner)?.job===job.id) finishDiskDelivery(owner,result);
+      }
+      if(selectedBrand!==displayBrand||state?.mode!=='disk') return;
+      const latest=await api('/api/brands/'+displayBrand+'/editor',{quiet:true});
+      for(const owner of result?.brands||[result?.brand]) if(owner&&owner!==displayBrand&&result.state==='published') {
+        const savedState=brandStates.get(owner);
+        if(savedState) {
+          savedState.published=structuredClone(savedState.draft.content);
+          savedState.publishedHiddenVersions=[...savedState.draft.hiddenVersions];
+          savedState.status.changed=false;
+        }
+        savedDrafts.delete(owner);
+      }
+      if(selectedBrand!==displayBrand||state?.mode!=='disk') return;
       state.published=latest.published;
-      const sameDraft=equal(latest.draft.content,state.draft.content);
+      state.publishedHiddenVersions=latest.publishedHiddenVersions;
+      const sameDraft=equal(latest.draft.content,state.draft.content)&&equal(latest.draft.hiddenVersions,state.draft.hiddenVersions);
       if(sameDraft) {
-        if(queueVersions.get(brand)===state.draft.version) queueVersions.set(brand,latest.draft.version);
+        if(queueVersions.get(displayBrand)===state.draft.version) queueVersions.set(displayBrand,latest.draft.version);
         state.draft.version=latest.draft.version;
       }
-      status({...latest.status,changed:!equal(state.draft.content,state.published)});
+      const changed=!equal(state.draft.content,state.published)||!equal(state.draft.hiddenVersions,state.publishedHiddenVersions);
+      status({...latest.status,changed});
       if(screen==='changes'&&!busy) await render();
       if(result?.id!==job.id) show('Publication status changed. Check the live site before retrying.',true);
       else if(result.state==='failed') show(result.message,true);
       else if(sameDraft) show('Published.');
       else show('Published. Reload to see the latest saved draft.');
     } catch {
-      watched.delete(brand);
-      if(brandSelect.value===brand&&state?.mode==='disk') {
-        show('Could not check the build. Reload the editor to see its status.',true);
-      }
+      const receipt=readDelivery(displayBrand);
+      if(selectedBrand===displayBrand&&state?.mode==='disk'&&receipt?.job===job.id&&!receipt.completedAt&&!receipt.failedAt) {
+        showDelivery('deploying',entry,'Waiting for the CMS to confirm the build.');
+        setTimeout(poll,5000);
+      } else watched.delete(watchKey);
     }
   }
   setTimeout(poll,1500);
@@ -1130,10 +1369,15 @@ async function signInView() {
     const staff=await api('/api/me');
     if(!staff.brands.length) throw Error('No brands assigned. Ask your administrator for access.');
     editable=staff.role!=='viewer';
+    superUser=staff.role==='super';
     get('staff-role').textContent={super:'Super',seo:'SEO',viewer:'Viewer · Read only'}[staff.role];
     get('staff-role').hidden=false;
-    brandSelect.replaceChildren(...staff.brands.map(brand=>option(brand,brands[brand])));
-    brandSelect.dataset.last=brandSelect.value;
+    selectedBrand=staff.brands.includes('ceosuite')?'ceosuite':staff.brands[0];
+    syncBrand();
+    brandSelect.hidden=staff.brands.length===1;
+    const single=get('single-brand');
+    single.hidden=!brandSelect.hidden;
+    single.textContent=brands[selectedBrand];
     login.hidden=true;
     document.body.dataset.view='editor';
     get('delivery').after(get('message'));
@@ -1167,7 +1411,7 @@ login.onsubmit=task(async()=>{
   await signInView();
 });
 get('logout').onclick=task(async()=>{
-  if((dirty||hasListingForm(brandSelect.value)||[...queues.values()].some(items=>items.size))&&
+  if((dirty||hasListingForm(selectedBrand)||[...queues.values()].some(items=>items.size))&&
     !await ask({title:'Sign out without saving?',description:'Changes that are ready to save will be cleared.',accept:'Sign out'})) return;
   await api('/api/logout',{method:'POST'});
   queues.clear();
@@ -1175,12 +1419,17 @@ get('logout').onclick=task(async()=>{
   dirty=false;
   location.reload();
 });
-brandSelect.onchange=task(async()=>{
-  const next=brandSelect.value;
-  brandSelect.value=brandSelect.dataset.last;
-  if(!await mayDiscard()) return;
-  brandSelect.value=next;
-  brandSelect.dataset.last=next;
+function syncBrand() {
+  for(const input of brandSelect.querySelectorAll('input')) input.checked=input.value===selectedBrand;
+}
+brandSelect.onchange=task(async event=>{
+  const next=event.target.value;
+  syncBrand();
+  if(next===selectedBrand||!await mayDiscard()) return;
+  selectedBrand=next;
+  syncBrand();
+  if(screen==='version') screen='changes';
+  historyPage=1;
   if(screen==='action') {
     operation=category='';
     selected='';locale='';
@@ -1192,10 +1441,12 @@ brandSelect.onchange=task(async()=>{
 async function publishAll() {
   if(!await ask({title:'Publish changes to the website?',description:'The staged changes shown here will be sent for deployment.',
     accept:'Publish To Website',cancel:'Keep editing'})) return;
-  const current=brandSelect.value;
+  const current=selectedBrand;
   const targets=new Set([...savedDrafts.keys(),...allChanges().map(({brand})=>brand)]);
   const priceNotes=new Set();
-  if(state.mode==='github') {stopDelivery();deliveryStep(1,'Saving your edits…');}
+  const started=Date.now();
+  stopDelivery();
+  showDelivery('saving',{started},'Saving your staged changes.');
   try {
     for(const owner of targets) {
       const items=queues.get(owner);
@@ -1206,7 +1457,9 @@ async function publishAll() {
       queueVersions.delete(owner);
       if(draft.changed) savedDrafts.set(owner,draft.version);
       else savedDrafts.delete(owner);
+      const saved=brandStates.get(owner);
       if(owner===current) applyDraft(draft);
+      else if(saved) {saved.draft=draft;saved.status.changed=draft.changed;}
       if(priceNote) priceNotes.add(priceNote);
     }
     if(!savedDrafts.size) {
@@ -1218,10 +1471,14 @@ async function publishAll() {
     const result=await api('/api/publish',{method:'POST',json:{versions:Object.fromEntries(savedDrafts)}});
     if(result.publication) {
       const job=result.publication;
-      const belongs=job.brand===current||job.brands?.includes(current);
-      if(belongs) {
+      const owners=job.brands||[job.brand];
+      for(const owner of owners) storeDelivery(owner,{job:job.id,started});
+      if(owners.includes(current)) {
         status({...state.status,publication:job});
         watchPublication(current,job);
+      } else {
+        storeDelivery(current,{job:job.id,started,sourceBrand:owners[0]});
+        watchPublication(owners[0],job,current);
       }
       await render();
       show('The website build has started.');
@@ -1239,11 +1496,22 @@ async function publishAll() {
       }
       for(const [brand,revision] of Object.entries(result.liveRevisions)) {
         savedDrafts.delete(brand);
-        const entry={revision,started:Date.now()};
+        const saved=brandStates.get(brand);
+        if(saved&&brand!==current) {
+          saved.draft=result.drafts[brand];
+          saved.published=structuredClone(saved.draft.content);
+          saved.publishedHiddenVersions=[...saved.draft.hiddenVersions];
+          saved.status.changed=false;
+        }
+        const entry={commit:result.commit,revision,started,checksUrl:result.checksUrl};
+        storeDelivery(brand,entry);
         if(brand===current) watchDelivery(brand,entry);
-        else try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
       }
-      if(!result.liveRevisions[current]) stopDelivery();
+      if(!result.liveRevisions[current]) {
+        const entry={commit:result.commit,revision:state.liveRevision,started,checksUrl:result.checksUrl};
+        storeDelivery(current,entry);
+        watchDelivery(current,entry);
+      }
       await render();
       show(priceNotes.size?[...priceNotes].join(' '):'Changes saved. The website updates after deployment.',Boolean(priceNotes.size));
     }
@@ -1253,7 +1521,7 @@ async function publishAll() {
     throw error;
   }
 }
-window.addEventListener('beforeunload',event=>{if(dirty||(screen==='action'&&category==='offices'&&hasListingForm(brandSelect.value))||[...queues.values()].some(items=>items.size)) event.preventDefault();});
+window.addEventListener('beforeunload',event=>{if(dirty||(screen==='action'&&category==='offices'&&hasListingForm(selectedBrand))||[...queues.values()].some(items=>items.size)) event.preventDefault();});
 signInView().catch(error=>show(error.message,true));
 
 const policies={

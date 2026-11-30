@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {brands,emptySnapshot,keyPattern,keysOf,maxImageBytes,maxSnapshotBytes} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor,photoType} from '../scripts/cms/content.mjs';
 import {ContentError,validateSnapshot} from '../scripts/cms/validate.mjs';
-import {applyRecords} from './repository.mjs';
+import {applyRecords,historyPageSize,missingVersion} from './repository.mjs';
 import {prepareSnapshot} from '../scripts/cms/managed.mjs';
 
 const child=fileURLToPath(new URL('./build-release.mjs',import.meta.url));
@@ -138,8 +138,8 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
     return saveBatch(brand,version,[record]);
   }
 
-  async function activate(snapshot,previous) {
-    const name='release-'+randomUUID();
+  async function activate(snapshot,previous,publication) {
+    const name='release-'+(publication?.id||randomUUID());
     const directory=path.join(releases,name);
     const site=path.join(directory,'site');
     const temporary=path.join(root,'.live-'+name);
@@ -153,6 +153,9 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
       for(const file of ['index.html','robots.txt','cms-revision.json']) {
         if(!(await fs.stat(path.join(site,file))).isFile()) throw new Error('Incomplete release.');
       }
+      await fs.writeFile(path.join(directory,'history.json'),JSON.stringify({
+        previous,entry:publication?{...publication,date:new Date().toISOString()}:null
+      }),{mode:0o600});
       // Windows supports atomic file replacement but cannot replace a directory junction.
       // The Linux VPS uses a symlink as Nginx's document root.
       if(process.platform==='win32') await fs.writeFile(temporary,path.relative(root,site),{mode:0o600});
@@ -166,7 +169,7 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
     try {
       for(const entry of await fs.readdir(releases,{withFileTypes:true})) {
         if(entry.isDirectory()&&releaseName.test(entry.name)&&entry.name!==name&&entry.name!==previous) {
-          await fs.rm(path.join(releases,entry.name),{recursive:true,force:true});
+          await fs.rm(path.join(releases,entry.name,'site'),{recursive:true,force:true});
         }
       }
     } catch(error) {
@@ -174,7 +177,7 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
     }
   }
 
-  function publishMany(versions) {
+  function publishMany(versions,auditId) {
     return queue(async()=>{
       if(activeJob) throw conflict('A publication is already running.');
       const sites=Object.keys(versions);
@@ -187,17 +190,19 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
       validateSnapshot(snapshot);
       const id=randomUUID();
       const owner=sites.length===1?{brand:sites[0]}:{brands:sites};
-      result={id,...owner,state:'building'};
-      activeJob=activate(snapshot,name).then(()=>{
-        result={id,...owner,state:'published'};
+      const startedAt=Date.now();
+      result={id,...owner,state:'building',startedAt};
+      const publication={id,brands:sites,auditId,cms:true,title:'CMS publish: '+sites.join(' and ')+' changes'};
+      activeJob=activate(snapshot,name,publication).then(()=>{
+        result={id,...owner,state:'published',startedAt,finishedAt:Date.now()};
       },error=>{
         console.error('[cms] Publish failed:',error.code||error.name);
-        result={id,...owner,state:'failed',message:'Build or activation failed. The existing site is still live. Check the CMS service logs.'};
+        result={id,...owner,state:'failed',startedAt,finishedAt:Date.now(),message:'Build or activation failed. The existing site is still live. Check the CMS service logs.'};
       }).finally(()=>{activeJob=null;});
       return result;
     });
   }
-  function publish(brand,version) {return publishMany({[brand]:version});}
+  function publish(brand,version,auditId) {return publishMany({[brand]:version},auditId);}
 
   async function rebuildPublished() {
     const {name,snapshot}=await liveState();
@@ -209,7 +214,47 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
     return (allowStaged&&staged.get(key))||await readDiskPhoto(uploads,key);
   }
 
+  async function deploymentPage(brand,page) {
+    let {name}=await liveState();
+    const entries=[];
+    let seen=0;
+    const visited=new Set();
+    while(name&&releaseName.test(name)&&!visited.has(name)&&entries.length<=historyPageSize) {
+      visited.add(name);
+      const text=await fs.readFile(path.join(releases,name,'history.json'),'utf8').catch(error=>{
+        if(error.code==='ENOENT') return null;
+        throw error;
+      });
+      if(!text) break;
+      const {previous,entry}=JSON.parse(text);
+      if(entry?.brands.includes(brand)&&seen++>=(page-1)*historyPageSize) entries.push({entry,name,previous});
+      name=previous;
+    }
+    return entries;
+  }
+
+  async function deployments(brand,{page=1}={}) {
+    const rows=await deploymentPage(brand,page);
+    return {entries:rows.slice(0,historyPageSize).map(({entry})=>entry),page,more:rows.length>historyPageSize};
+  }
+
+  async function deployment(brand,id,{page=1}={}, {detail=true}={}) {
+    const selected=(await deploymentPage(brand,page)).slice(0,historyPageSize).find(({entry})=>entry.id===id);
+    if(!selected) throw missingVersion();
+    const {entry,name,previous}=selected;
+    const content=(await readSnapshot(path.join(releases,name,'content.json'))).brands[brand];
+    if(!detail) return {entry,content};
+    const prior=previous&&releaseName.test(previous)?await readSnapshot(path.join(releases,previous,'content.json'),{optional:true}):null;
+    return {entry,content,before:(prior||emptySnapshot()).brands[brand],files:[]};
+  }
+
+  async function revertDeployment(brand,id,query,version,auditId) {
+    const {content}=await deployment(brand,id,query,{detail:false});
+    return saveBatch(brand,version,[],auditId,{prepare:()=>content});
+  }
+
   return {readState,save,saveBatch,readMedia,readDraftMedia:readMedia,publish,publishMany,rebuildPublished,
+    deployments,deployment,revertDeployment,deploymentMedia:(brand,_id,key)=>readMedia(brand,key),
     publication:()=>result,waitForPublish:()=>activeJob,
     status:(brand,state)=>({changed:changed(state.draft,state.published[brand]),review:null,
       publication:result?.brand===brand||result?.brands?.includes(brand)?result:null})};

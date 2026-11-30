@@ -1288,6 +1288,8 @@
     }
     const service = params.get('service') || params.get('ceo_svc');
     const city = params.get('ceo_loc') || pages.find(item => item.path === 'location-listing/'+page)?.city;
+    const stateFilter = params.get('ceo_state');
+    const marketFilter = window.CMS_PUBLISHED?.markets?.find(market=>market.code===params.get('ceo_market'));
     const expressions = { 'private-offices': /private/i, 'virtual-offices': /virtual/i, coworking: /cowork|dedicated|day pass/i,
       meetings: /meeting/i, 'meetings-events': /meeting/i };
     const pattern = expressions[serviceKey(service)];
@@ -1312,7 +1314,7 @@
     const {directory} = await import('./location-directory.js');
     const geography = await fetch(local('../shared/data/atlas-geography.json')).then(r=>r.json());
     if (!listing.isConnected) return;
-    const state = directory.find(o=>slugify(o.city)===city)?.city;
+    const state = stateFilter || directory.find(o=>slugify(o.city)===city)?.city;
     const products = [];
     window.ceoLocationProductCache = {};
     for (const checkbox of listing.querySelectorAll('input[data-product-permalink]')) {
@@ -1360,7 +1362,9 @@
         card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();focus();}});
         card.querySelector('a[href^="tel:"]')?.parentElement.classList.add('listing-phone');
       }
-      card.hidden = Boolean((city && entry && slugify(entry.city)!==city) || (pattern && office && !office.prices.some(price => pattern.test(price.service))));
+      const outsideState=stateFilter?office?.city!==stateFilter:city&&entry&&slugify(entry.city)!==city;
+      const outsideMarket=marketFilter&&office?.country!==marketFilter.name&&!marketFilter.baselineNames?.includes(office?.country);
+      card.hidden = Boolean(outsideState || outsideMarket || (pattern && office && !office.prices.some(price => pattern.test(price.service))));
       if (!card.hidden) products.push(product);
     }
     const titleOrder = new Intl.Collator('en', {numeric:true, sensitivity:'base'});
