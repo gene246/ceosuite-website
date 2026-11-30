@@ -83,7 +83,9 @@ For a new public-site variable, update `.env.example`, `render.yaml` (`sync: fal
 ## Working alongside the other agent
 - Run `git status` and `git log -5` first. Treat uncommitted changes you did not make as the other agent's or the owner's work: do not revert, reformat or "clean up" them.
 - Stay within the files the task needs. No drive-by refactors or mass formatting.
-- Prefer a branch per task (`claude/<topic>`, `codex/<topic>`); the owner merges to `main`.
+- Use `development` for engineering work and `main` for release. Do not create task branches.
+- Merge or push engineering changes to `main` only when the owner explicitly requests that release. Return the checkout to `development` after releasing.
+- The CMS manages `cms-review/ceosuite` and `cms-review/workwise` for staff drafts and version history. Keep those service refs separate from the engineering branches.
 - Commit only when asked. Small, focused commits. Never force-push, reset --hard, or skip hooks.
 - Record non-obvious decisions in the owning doc under `docs/` instead of new parallel plan files.
 
