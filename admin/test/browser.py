@@ -20,6 +20,8 @@ with sync_playwright() as pw:
     errors = []
 
     def action_home(page):
+        expect(page.get_by_role("dialog")).to_be_hidden()
+        expect(page.locator("#editor")).to_have_js_property("inert", False)
         tab = page.locator("[data-tab=action]")
         if tab.get_attribute("aria-current") != "page":
             tab.click()
@@ -607,7 +609,6 @@ with sync_playwright() as pw:
     listed_section(wise_editor, "Add", "Building Listings")
     expect(wise_editor.get_by_role("heading", name="New building in Hong Kong")).to_be_visible()
     expect(wise_editor.get_by_label("Search countries")).to_have_count(0)
-    action_home(wise_editor)
     listed_section(wise_editor, "Delete", "Building Listings")
     expect(wise_editor.get_by_role("heading", name="Which building do you want to delete?")).to_be_visible()
     expect(wise_editor.get_by_label("Search countries")).to_have_count(0)
