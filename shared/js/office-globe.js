@@ -34,9 +34,12 @@ export function mountGlobe(after,brand,base,options={}) {
     filterAnimation?.cancel();filter.open=true;
     if(!motion.matches)filterAnimation=choices.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
   },{signal:events.signal});
-  // Keep the southern offices inside the cropped opening view.
+  // The opening and idle view is fitted to the pins (see fitHome); these are only fallbacks.
   let yaw=(wise?114:108)*rad,pitch=(wise?20:6)*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
   const pins=[],buttons=[];
+  // Idle motion sways gently around a home pose that frames every pin, and any
+  // interruption (drag, hover, filter, details) glides back to it before resuming.
+  let home={yaw,pitch,sway:0},idle=false,settle=null,swayClock=0,swaySpeed=1,interacted=false;
   let preview=null, touchPreview=null, pointerType='', cursor=-1, nextPreview=0;
   function clearPreview(){
     if(preview!==null)pins[preview].classList.remove('atlas-pin-preview');
@@ -86,11 +89,51 @@ export function mountGlobe(after,brand,base,options={}) {
     };
     pins.push(pin);
   }
-  function project(lon,lat) {
+  function project(lon,lat,turn=yaw,tilt=pitch) {
     const cl=Math.cos(lat*rad),x=cl*Math.cos(lon*rad),y=Math.sin(lat*rad),z=cl*Math.sin(lon*rad);
-    const forward=x*Math.cos(yaw)+z*Math.sin(yaw);
-    return [.5+.47*(z*Math.cos(yaw)-x*Math.sin(yaw)),.5-.47*(y*Math.cos(pitch)-forward*Math.sin(pitch)),forward*Math.cos(pitch)+y*Math.sin(pitch)];
+    const forward=x*Math.cos(turn)+z*Math.sin(turn);
+    return [.5+.47*(z*Math.cos(turn)-x*Math.sin(turn)),.5-.47*(y*Math.cos(tilt)-forward*Math.sin(tilt)),forward*Math.cos(tilt)+y*Math.sin(tilt)];
   }
+  const wrap=angle=>Math.atan2(Math.sin(angle),Math.cos(angle));
+  // Pixel clearance between the pins and the visible crop (and the globe's limb).
+  // `worst` is the tightest pin; `score` also rewards balanced space on both axes
+  // so the group is centred even when one axis is the limiting one.
+  function fit(turn,tilt) {
+    const size=map.clientWidth,height=map.clientHeight;
+    let across=Infinity,down=Infinity,limb=Infinity;
+    for(const place of places) {
+      const [u,v,depth]=project(place.lon,place.lat,turn,tilt);
+      across=Math.min(across,u*size,(1-u)*size);
+      down=Math.min(down,v*size,height-12-v*size);
+      limb=Math.min(limb,(depth-.25)*size);
+    }
+    const worst=Math.min(across,down,limb);
+    return {worst,score:worst+.15*(across+down)};
+  }
+  function fitHome() {
+    if(!map.clientWidth||!places.length)return;
+    let sx=0,sy=0,sz=0;
+    for(const {lon,lat} of places){const cl=Math.cos(lat*rad);sx+=cl*Math.cos(lon*rad);sy+=Math.sin(lat*rad);sz+=cl*Math.sin(lon*rad);}
+    const centre=Math.atan2(sz,sx);
+    let best={yaw:centre,pitch:0,worst:-Infinity,score:-Infinity};
+    const search=(yaws,pitches,step)=>{
+      for(let y=yaws[0];y<=yaws[1];y+=step)for(let p=pitches[0];p<=pitches[1];p+=step){
+        const result=fit(y,p);
+        if(result.score>best.score)best={yaw:y,pitch:p,...result};
+      }
+    };
+    search([centre-50*rad,centre+50*rad],[-45*rad,45*rad],2*rad);
+    search([best.yaw-2*rad,best.yaw+2*rad],[best.pitch-2*rad,best.pitch+2*rad],.25*rad);
+    // Sway only as far as every pin keeps a comfortable share of its margin.
+    let sway=0;
+    if(best.worst>0)for(let a=.5*rad;a<=9*rad;a+=.5*rad){
+      if(Math.min(fit(best.yaw-a,best.pitch).worst,fit(best.yaw+a,best.pitch).worst)<best.worst*.45)break;
+      sway=a;
+    }
+    home={yaw:best.yaw,pitch:best.pitch,sway};
+    if(!interacted){yaw=home.yaw;pitch=home.pitch;}
+  }
+  function idlePose(){return [home.yaw+home.sway*Math.sin(swayClock/14000*2*Math.PI),home.pitch];}
   function tooltipBounds() {
     const {left,right,top,bottom}=section.getBoundingClientRect();
     const viewport=window.visualViewport;
@@ -112,8 +155,11 @@ export function mountGlobe(after,brand,base,options={}) {
       bounds
     });
     // Keep the full callout readable when neither side of the phone pin has room.
-    const top=mobile.matches&&bounds.bottom-bounds.top>=tip.offsetHeight
-      ? Math.max(bounds.top,Math.min(placement.top,bounds.bottom-tip.offsetHeight))
+    // When the visible slice of the section is shorter than the callout, fall back to the screen.
+    const viewport=window.visualViewport,viewTop=(viewport?.offsetTop??0)+8,viewBottom=(viewport?.offsetTop??0)+(viewport?.height??innerHeight)-8;
+    const fits=bounds.bottom-bounds.top>=tip.offsetHeight;
+    const top=mobile.matches
+      ? Math.max(fits?bounds.top:viewTop,Math.min(placement.top,(fits?bounds.bottom:viewBottom)-tip.offsetHeight))
       : placement.top;
     tip.dataset.side=placement.side;
     tip.style.setProperty('--popup-tip-x',placement.tipX+'px');
@@ -219,20 +265,39 @@ export function mountGlobe(after,brand,base,options={}) {
   function active(){return !disposed&&!drag&&!section.dataset.phase&&visible&&!document.hidden&&!window.frameElement?.inert&&!motion.matches&&!filter.open&&inspected===null;}
   function tick(time){
     frame=0;
-    if(!active()){clearPreview();return;}
-    if(time-last>40){
-      // Keep the markers still under touch callouts. Dragging still rotates the globe.
-      if(mobile.matches)placeTooltip();
-      else {
-        yaw+=Math.min(time-last,100)*.000045;
-        draw();
-      }
+    if(!active()){idle=false;clearPreview();return;}
+    // Glide every frame while re-aligning; the slow sway is drawn at ~25 fps.
+    if(settle||time-last>40){
+      // Phones hold the pins still under an open callout, easing the sway out and back in.
+      const elapsed=Math.min(time-last,100),hold=mobile.matches&&preview!==null;
+      swaySpeed=Math.max(0,Math.min(1,swaySpeed+(hold?-1:1)*elapsed/200));
+      swayClock+=elapsed*swaySpeed;
+      const [targetYaw,targetPitch]=idlePose();
+      if(settle){
+        const progress=Math.min(1,(time-settle.start)/settle.duration);
+        const eased=progress<.5?4*progress**3:1-(-2*progress+2)**3/2;
+        yaw=settle.yaw+wrap(targetYaw-settle.yaw)*eased;
+        pitch=settle.pitch+(targetPitch-settle.pitch)*eased;
+        if(progress>=1)settle=null;
+      } else {yaw=targetYaw;pitch=targetPitch;}
+      draw();
       last=time;
-      cyclePreview(time);
+      if(!settle)cyclePreview(time);
     }
     frame=requestAnimationFrame(tick);
   }
-  function sync(){cancelAnimationFrame(frame);if(active()){last=performance.now();frame=requestAnimationFrame(tick);}else clearPreview();}
+  function sync(){
+    cancelAnimationFrame(frame);frame=0;
+    if(!active()){idle=false;settle=null;clearPreview();return;}
+    const now=performance.now();
+    if(!idle){
+      // Resume from wherever the interruption left the globe, back to the framed view.
+      idle=true;swayClock=0;swaySpeed=1;clearPreview();
+      const distance=Math.hypot(wrap(home.yaw-yaw),home.pitch-pitch);
+      settle={yaw,pitch,start:now,duration:600+900*Math.min(1,distance/(Math.PI/2))};
+    }
+    last=now;frame=requestAnimationFrame(tick);
+  }
   map.addEventListener('pointerdown',e=>{
     if(section.dataset.phase||e.button!==0)return;
     pointerType=e.pointerType;
@@ -242,7 +307,7 @@ export function mountGlobe(after,brand,base,options={}) {
     if(!drag||drag.id!==e.pointerId)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.moved&&Math.hypot(dx,dy)<6)return;
-    if(!drag.moved){drag.moved=true;map.setPointerCapture(e.pointerId);inspect(null);map.classList.add('is-dragging');}
+    if(!drag.moved){drag.moved=true;interacted=true;map.setPointerCapture(e.pointerId);inspect(null);map.classList.add('is-dragging');}
     yaw=drag.yaw-dx/map.clientWidth*Math.PI*2;pitch=drag.pitch+dy/map.clientWidth*Math.PI*2;draw();
   },{signal:events.signal});
   function endDrag(e){if(!drag||e.pointerId!==drag.id)return;suppressClick=drag.moved;drag=null;map.classList.remove('is-dragging');if(map.hasPointerCapture(e.pointerId))map.releasePointerCapture(e.pointerId);sync();}
@@ -255,7 +320,7 @@ export function mountGlobe(after,brand,base,options={}) {
   for(const [target,type] of [[motion,'change'],[document,'visibilitychange'],[window,'brand:visibility']])target.addEventListener(type,()=>{if(inspected!==null)inspect(inspected,touchPreview!==null);sync();},{signal:events.signal});
   filter.addEventListener('toggle',sync,{signal:events.signal});
   const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});viewport.observe(map);
-  const resize=new ResizeObserver(draw);resize.observe(map);overview();
+  const resize=new ResizeObserver(()=>{fitHome();draw();});resize.observe(map);fitHome();overview();
   return ()=>{disposed=true;sequence++;filterAnimation?.cancel();events.abort();stopStars?.();removeMap?.();renderSphere.dispose?.();clearInterval(carousel);cancelAnimationFrame(frame);resize.disconnect();viewport.disconnect();section.remove();};
 }
 
