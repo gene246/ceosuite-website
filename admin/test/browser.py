@@ -579,6 +579,7 @@ with sync_playwright() as pw:
     private_photo = draft_home.locator('[role="tabpanel"]:visible [data-space-image]')
     expect(private_photo).to_have_attribute("src", re.compile(r"/shared/cms-media/workwise/"))
     expect(private_photo).to_have_attribute("alt", "A meeting table and chairs")
+    private_photo.scroll_into_view_if_needed()
     expect(private_photo).not_to_have_js_property("naturalWidth", 0)
     expect(draft_home.locator('[role="tabpanel"]:visible [data-space-perks]')).to_contain_text("Furnished and ready")
     draft_home.get_by_role("button", name="Next workspace").click()
