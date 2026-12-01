@@ -404,6 +404,7 @@ html[data-site] main .perspective-stories figure[data-side="2"] {visibility:hidd
 html[data-site] main .stagger-controls button:is(button,:hover,:focus-visible,:active),
 html[data-site] main .stagger-controls button .flow-arrow {--foreground:#202623;color:#202623!important;-webkit-text-fill-color:#202623!important;opacity:1!important}
 @media(max-width:699px) {
+ html[data-site="ceosuite"] main .perspective-stories {padding-inline:0}
  html[data-site] main .perspective-stories .stagger-track {padding:8px 0 20px;overflow:clip}
  html[data-site] main .perspective-stories figure {width:79%;max-width:none;min-height:0;padding:clamp(16px,4.6vw,26px)}
  html[data-site] main .perspective-stories figure[data-side="-1"] {transform:translateX(-78%) rotateY(10deg) scale(.9)}
