@@ -164,11 +164,8 @@ export function validateBrand(brand,data,{draft=false}={}) {
     }
     if (row.archived!==undefined) requireThat(typeof row.archived==='boolean','Archive must be a checkbox.');
     if (row.photo) requireThat(keyPattern.test(row.photo) && row.photo.startsWith(brand+'/'),'Choose a media file from this brand.');
-    if (row.redirect) {
-      const next=data.offices[row.redirect];
-      requireThat(row.archived && row.redirect!==id && (own(baseline,row.redirect)||own(data.offices,row.redirect)) && !next?.archived &&
-        !markets[next?.market||baseline[row.redirect]?.office.market]?.archived, 'The redirect must point to an active office in the same brand.');
-    }
+    // Read older removal records without requiring their unused redirect target to exist.
+    if (row.redirect) requireThat(row.archived,'Only archived buildings can have a previous redirect.');
     verifyContact(Object.fromEntries(['phone','email'].filter(key=>own(row,key)).map(key=>[key,row[key]])),['phone','email'],{brand,category:'offices',id});
     for (const [key,max] of [['lat',90],['lon',180]]) {
       if (own(row,key)) at(Number.isFinite(row[key]) && Math.abs(row[key])<=max,key,'Enter valid map coordinates for '+id+'.');

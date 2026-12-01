@@ -235,6 +235,36 @@ export function createRepository({base,owner,repo,request},staged) {
     return value.filter(({sha})=>!retiredTestVersions.has(sha)).map(({sha,commit:details})=>versionEntry(brand,sha,details));
   }
 
+  const latestPublications=new Map();
+  async function latestPublication(brand) {
+    const ref=await getRef(base);
+    const cached=latestPublications.get(brand);
+    if(cached?.ref===ref) return cached.result;
+    const result=(async()=>{
+      const entry=(await listVersions(brand,ref)).find(isCmsPublication);
+      if(!entry) return null;
+      const startedAt=Date.parse(entry.date);
+      if(!Number.isFinite(startedAt)) return null;
+      const {content}=await readBrand(brand,entry.id);
+      return {id:entry.id,startedAt,revision:draftIdentity(content)};
+    })();
+    latestPublications.set(brand,{ref,result});
+    try {return await result;}
+    catch(error) {
+      if(latestPublications.get(brand)?.result===result) latestPublications.delete(brand);
+      throw error;
+    }
+  }
+
+  async function includesPublication(expected,live) {
+    if(expected===live) return true;
+    if(!oid.test(live||'')) return false;
+    try {
+      const {value}=await request('/compare/'+expected+'...'+live+'?per_page=1',{allow:[404]});
+      return value?.status==='ahead';
+    } catch {return false;}
+  }
+
   async function draftVersions(brand,head,baseCommit) {
     const entries=[];
     // Every CMS commit has its base as the first parent and its previous draft as the optional second parent.
@@ -372,13 +402,30 @@ export function createRepository({base,owner,repo,request},staged) {
     throw conflict('GitHub could not open the review. Check the branch in GitHub and try again.');
   }
 
-  async function workflowStatus(sha) {
+  async function workflowProgress(sha,{includeSteps=true}={}) {
     const query=new URLSearchParams({head_sha:sha,branch:base,event:'push',per_page:'1'});
-    const {status,value}=await request('/actions/workflows/validate.yml/runs?'+query,{allow:[403,404]});
-    if(status!==200) return 'unavailable';
+    const {status,value,rateLimited}=await request('/actions/workflows/validate.yml/runs?'+query,{allow:[403,404,429]});
+    if(status!==200) return {state:'unavailable',reason:rateLimited?'temporary':status===403?'access':'workflow'};
     const run=value.workflow_runs?.[0];
-    if(run?.status!=='completed') return 'testing';
-    return ['success','neutral','skipped'].includes(run.conclusion)?'passed':'failed';
+    if(!run) return {state:'waiting'};
+    if(run.status==='completed') {
+      if(run.conclusion==='success') return {state:'passed'};
+      if(['neutral','skipped'].includes(run.conclusion)) return {state:'finished'};
+      return {state:'failed',cancelled:run.conclusion==='cancelled'};
+    }
+    if(run.status!=='in_progress') return {state:'queued'};
+    if(!includeSteps||!Number.isSafeInteger(run.id)) return {state:'testing'};
+    const jobs=await request('/actions/runs/'+run.id+'/jobs?filter=latest&per_page=100',{allow:[403,404,429]}).catch(()=>null);
+    if(!Array.isArray(jobs?.value?.jobs)||jobs.value.total_count>jobs.value.jobs.length) return {state:'testing'};
+    const steps=jobs.value.jobs.flatMap(job=>job.steps||[]).filter(step=>step.conclusion!=='skipped');
+    if(!steps.length) return {state:'testing'};
+    return {state:'testing',completed:steps.filter(step=>step.status==='completed').length,total:steps.length};
+  }
+
+  async function workflowStatus(sha) {
+    const {state}=await workflowProgress(sha,{includeSteps:false});
+    if(['waiting','queued'].includes(state)) return 'testing';
+    return state==='finished'?'passed':state;
   }
 
   async function status(brand,state) {
@@ -392,7 +439,7 @@ export function createRepository({base,owner,repo,request},staged) {
     return (allowStaged&&staged.get(key)) || await readDraftMedia(brand,key,await readState(brand));
   }
 
-  return {readState,save,saveBatch,publish,publishMany,submit,status,workflowStatus,readMedia,readDraftMedia,history,changeVersion,versionMedia,
+  return {readState,save,saveBatch,publish,publishMany,submit,status,workflowStatus,workflowProgress,latestPublication,includesPublication,readMedia,readDraftMedia,history,changeVersion,versionMedia,
     deployments,deployment,revertDeployment,deploymentMedia};
 }
 

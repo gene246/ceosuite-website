@@ -51,7 +51,10 @@ export async function createGitHub(env=process.env,fetcher=fetch) {
         body:body===undefined?undefined:JSON.stringify(body)});
       if(!response.ok) {
         await response.body?.cancel();
-        if(allow.includes(response.status)) return {status:response.status};
+        if(allow.includes(response.status)) {
+          const rateLimited=response.status===429||response.headers.has('retry-after')||response.headers.get('x-ratelimit-remaining')==='0';
+          return {status:response.status,rateLimited};
+        }
         throw unavailable();
       }
       const bytes=await bytesOf(response,limit);

@@ -52,7 +52,11 @@ test('advertised regional language choices and Work Wise footprint',()=>{
  const native={sg:'zh-sg',hk:'zh-hk',kr:'ko-kr',my:'ms-my',id:'id-id',ph:'fil-ph',th:'th-th',vn:'vi-vn',cn:'zh-cn',jp:'ja-jp'};
  assert.equal(regionalSettings.ceosuite.regions.length,10);
  for(const region of regionalSettings.ceosuite.regions){
-  assert.equal(region.locales.length,2);
+  assert.equal(region.locales.length,region.code==='sg'?3:2);
+  if(region.code==='sg') {
+   assert.ok(region.locales.includes('zh-hant-sg'));
+   assert.equal(region.defaultLocale,'en-sg');
+  }
   assert.ok(region.locales.includes('en-'+region.code));
   assert.ok(region.locales.includes(native[region.code]));
  }

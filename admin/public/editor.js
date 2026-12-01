@@ -3,6 +3,7 @@ import {mountListingFlow,openListingAt,resetListing,hasListingForm,summarize,cou
 import {bindVisualPage} from './visual-page.js';
 import {listTranslations,listItemLabel,listNames,listPreviewPage,showListed} from './listed-components.js';
 import {openOnComputer} from './workspace-access.js';
+import {marketLanguageOptions,marketLanguageScript} from './market-languages.js';
 import {listingPageGroup,websitePageGroups} from './page-navigation.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
@@ -11,7 +12,7 @@ const listingEditors={careerPages:'Career Vacancies',workspacePages:'Workspace L
 const brands={ceosuite:'CEO SUITE',workwise:'Work Wise'};
 const officeNames={name:'Building name',market:'Country',city:'City',address:'Complete address',headline:'Showcase headline',
   description:'Description',info:'Building details',hours:'Opening hours',phone:'Phone',
-  email:'Email',lat:'Latitude',lon:'Longitude',archived:'Archive this office',redirect:'Redirect old URL to an active office'};
+  email:'Email',lat:'Latitude',lon:'Longitude',archived:'Archive this office',redirect:'Previous redirect'};
 const contactNames={phone:'Main phone',email:'Email',address:'Address',whatsapp:'WhatsApp number (country code and digits)',facebook:'Facebook URL',
   linkedin:'LinkedIn URL',instagram:'Instagram URL'};
 const mediaNames={'centennial-tower-exterior':'Centennial Tower globe exterior'};
@@ -233,6 +234,7 @@ function submit(form, collect, afterSave) {
     if(!dirty||!await keepEdits()) return;
     await staged('Your changes are ready to review.');
   });
+  return actions;
 }
 function applyDraft(draft) {
   state.draft=draft;
@@ -807,10 +809,6 @@ async function markets() {
   const regions=catalog?Object.entries(catalog).filter(([code])=>!Object.hasOwn(all,code.toLowerCase()))
     .map(([code,row])=>[code.toLowerCase(),row.name]):[];
   const country=catalog?field(grid,'slug','Choose a Country','',{required:true,choices:[['','Select a Country'],...regions]}):null;
-  if(operation==='edit') {
-    const countryActions=make('div',null,panel);countryActions.className='actions';
-    action(countryActions,'Country Contact Details',async()=>{if(!await mayDiscard())return;await openAction('individual','contact');});
-  }
   field(grid,'name','Name shown on the website',current.name,{required:true});
   field(grid,'order','Display order',current.order??Object.keys(all).length,{type:'number',required:true});
   const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
@@ -824,9 +822,13 @@ async function markets() {
     currency.value=choice?.currency||'';
   };
   const displayLanguages=new Intl.DisplayNames(['en'],{type:'language'});
-  let listed=[...(current.languages||['en'])];
+  const originalLanguages=current.languages||['en'];
+  let listed=[...originalLanguages];
+  const languageScript=code=>marketLanguageScript(code,selected);
+  const languageOptions=preferred=>marketLanguageOptions(listed,selected,preferred)
+    .map(code=>[code,displayLanguages.of(languageScript(code))]);
   const defaultLanguage=field(grid,'defaultLanguage','Language visitors see first',current.defaultLanguage||'en',
-    {required:true,choices:listed.map(code=>[code,displayLanguages.of(code)])});
+    {required:true,choices:languageOptions(current.defaultLanguage)});
   field(grid,'archived','Hide This Country',current.archived,{type:'checkbox'});
   field(grid,'redirect','Send Visitors To',[current.redirect].filter(Boolean)[0]||'',{choices:[['','No Redirect'],
     ...Object.entries(all).filter(([id,row])=>id!==selected&&!row.archived).map(([id,row])=>[id,row.name])]});
@@ -834,13 +836,15 @@ async function markets() {
   const languageChoices=make('fieldset',null,form);
   make('legend','Languages included in this country',languageChoices);
   const candidates=[...new Set([...state.locales.map(code=>code.slice(0,code.lastIndexOf('-'))),...listed,
-    'en','zh','zh-hans','zh-hant','ko','ms','id','fil','th','vi','ja','fr','de','es','pt','it','ar','hi'])];
+    'en','zh-hans','zh-hant','ko','ms','id','fil','th','vi','ja','fr','de','es','pt','it','ar','hi'])].filter(code=>code!=='zh');
   for(const code of candidates) {
-    const checkbox=field(languageChoices,'include-'+code,displayLanguages.of(code),listed.includes(code),{type:'checkbox'});
+    const matches=value=>languageScript(value)===code;
+    const checkbox=field(languageChoices,'include-'+code,displayLanguages.of(code),listed.some(matches),{type:'checkbox'});
     checkbox.onchange=()=>{
       const previous=defaultLanguage.value;
-      listed=checkbox.checked?[...listed,code]:listed.filter(value=>value!==code);
-      defaultLanguage.replaceChildren(...listed.map(value=>option(value,displayLanguages.of(value))));
+      const original=originalLanguages.filter(matches);
+      listed=checkbox.checked?[...listed,...(original.length?original:[code])]:listed.filter(value=>!matches(value));
+      defaultLanguage.replaceChildren(...languageOptions(previous).map(choice=>option(...choice)));
       if(listed.includes(previous)) defaultLanguage.value=previous;
     };
   }
@@ -862,10 +866,15 @@ async function markets() {
     return edit('markets',id,Object.keys(values).length?values:null);
   }
   previewForm(form,'Locations on the Website',{page:'index.html',selector:'.office-atlas'},collect);
-  submit(form,collect,change=>{
+  const formActions=submit(form,collect,change=>{
     selected=change.id;
     updateLocales();
   });
+  if(operation==='edit') {
+    const actions=formActions||make('div',null,form);
+    actions.className='actions form-actions';
+    action(actions,'Country Contact Details',async()=>{if(!await mayDiscard())return;await openAction('individual','contact');});
+  }
 }
 async function media() {
   const slots=Object.keys(state.media);
@@ -1054,7 +1063,6 @@ async function staged(message) {
     await render();
     get('workspace-tabs').querySelector('[data-tab=changes]').focus();
   }
-  show(message);
 }
 
 function landingPage() {
@@ -1101,9 +1109,12 @@ function landingPage() {
   }
   function setLanguages(preferred) {
     const [code,market]=markets.find(([code])=>code===country.value);
-    const choices=market.languages.map(lang=>[lang+'-'+code,languageName.of(lang)]);
+    const requested=preferred?.endsWith('-'+code)?preferred.slice(0,-code.length-1):null;
+    const selected=market.languages.includes(requested)?requested:market.defaultLanguage;
+    const choices=marketLanguageOptions(market.languages,code,selected)
+      .map(lang=>[lang+'-'+code,languageName.of(marketLanguageScript(lang,code))]);
     language.replaceChildren(...choices.map(choice=>option(...choice)));
-    language.value=choices.some(([id])=>id===preferred)?preferred:market.defaultLanguage+'-'+code;
+    language.value=selected+'-'+code;
     updateLink();
   }
   country.onchange=()=>setLanguages();
@@ -1114,7 +1125,6 @@ function landingPage() {
     queueChange(edit('landing','root',language.value===automatic?null:{locale:language.value}));
     screen='changes';
     await render();
-    show('Landing page change staged.');
   });
 }
 
@@ -1551,16 +1561,7 @@ async function loadBrand() {
   state.baselineLocales=state.supportedLocales;
   updateLocales();
   status(state.status);
-  const brand=selectedBrand;
-  const stored=readDelivery(brand);
-  if(state.mode==='github'&&stored&&stored.revision===state.liveRevision) watchDelivery(brand,stored);
-  const job=state.status.publication;
-  if(state.mode==='disk') {
-    if(job?.state==='building') watchPublication(brand,job);
-    else if(job) finishDiskDelivery(brand,job);
-    else if(stored?.completedAt) showDelivery('published',stored);
-    else if(stored?.sourceBrand&&!stored.failedAt) watchPublication(stored.sourceBrand,{id:stored.job},brand);
-  }
+  followDelivery(selectedBrand,{initial:state.status.publication});
   await render();
 }
 
@@ -1583,6 +1584,14 @@ function showDelivery(phase,entry={},message='') {
     else step.removeAttribute('aria-current');
   }
   track.dataset.phase=phase;
+  const progress=get('delivery-test-progress');
+  progress.hidden=phase!=='testing'||!entry.testProgress;
+  if(!progress.hidden) {
+    const {completed,total}=entry.testProgress;
+    progress.max=total;
+    progress.value=completed;
+    message+=' '+completed+' of '+total+' steps finished.';
+  }
   const statusNode=get('delivery-status');
   if(statusNode.textContent!==message) statusNode.textContent=message;
   const complete=get('delivery-complete');
@@ -1592,9 +1601,6 @@ function showDelivery(phase,entry={},message='') {
     date.dateTime=new Date(entry.completedAt).toISOString();
     date.textContent=formatDate.format(new Date(entry.completedAt));
   }
-  const checks=get('delivery-checks');
-  checks.hidden=!entry.checksUrl||['editing','saving','published'].includes(phase);
-  if(!checks.hidden) checks.href=entry.checksUrl;
   const duration=get('delivery-duration-value');
   clearInterval(deliveryClock);
   if(!Number.isFinite(entry.started)) {
@@ -1614,124 +1620,63 @@ function showDelivery(phase,entry={},message='') {
   if(!entry.completedAt&&!entry.failedAt) deliveryClock=setInterval(updateDuration,1000);
 }
 
-function readDelivery(brand) {
-  try {return JSON.parse(localStorage.getItem('cms-delivery-'+brand));} catch {return null;}
-}
-function storeDelivery(brand,entry) {
-  try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
-}
-function watchDelivery(brand,entry) {
-  stopDelivery();
-  if(entry.completedAt) {showDelivery('published',entry);return;}
+function followDelivery(brand,{source=brand,initial}={}) {
   const run=deliveryRun;
-  let phase=entry.failedAt?'failed':'testing';
-  showDelivery(phase,entry,'Waiting for GitHub Actions.');
-  async function poll() {
-    if(run!==deliveryRun) return;
-    try {
-      const response=await fetch('/cms-revision.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
-      const marker=response.ok?await response.json():null;
-      if(run!==deliveryRun) return;
-      if(marker?.brands?.[brand]===entry.revision&&(!entry.commit||marker.commit===entry.commit)) {
-        entry.completedAt=Date.now();
-        storeDelivery(brand,entry);
-        showDelivery('published',entry);
-        return;
-      }
-    } catch { /* The frontend can be briefly unreachable during a release. */ }
-    if(run!==deliveryRun) return;
-    let message='';
-    if(entry.commit) {
-      try {
-        const result=await api('/api/brands/'+brand+'/ci-status/'+entry.commit,{quiet:true});
-        if(run!==deliveryRun) return;
-        if(result.state==='passed') phase='deploying';
-        else if(result.state==='failed') phase='failed';
-        else if(result.state==='testing') phase='testing';
-        else message='Testing status is unavailable. Waiting for the website to confirm this release.';
-      } catch { /* Keep tracking the live website when GitHub is temporarily unavailable. */ }
-    }
-    if(run!==deliveryRun) return;
-    if(phase==='failed'&&!entry.failedAt) {
-      entry.failedAt=Date.now();
-      storeDelivery(brand,entry);
-    } else if(phase!=='failed'&&entry.failedAt) {
-      delete entry.failedAt;
-      storeDelivery(brand,entry);
-    }
-    const delayed=Date.now()-entry.started>15*60000;
-    message||=phase==='failed'?'Automated testing failed. The website is still on its previous release.':
-      delayed?'The website has yet to confirm this release.':
-      phase==='deploying'?'GitHub Actions passed. Waiting for the website to go live.':'Running website and CMS checks.';
-    showDelivery(phase,entry,message);
-    deliveryPoll=setTimeout(poll,delayed||phase==='failed'?30000:8000);
+  const disk=state.mode==='disk';
+  let previous;
+  function display(job) {
+    if(!job) {showDelivery('editing');return;}
+    const phase=job.state==='building'?'deploying':disk&&job.state==='failed'?'deploy-failed':job.state;
+    const entry={started:job.startedAt,testProgress:job.testProgress,
+      ...(job.state==='published'?{completedAt:job.finishedAt}:job.state==='failed'?{failedAt:job.finishedAt}:{})};
+    showDelivery(phase,entry,job.message||(job.state==='building'?'Building and activating the website.':''));
   }
-  poll();
-}
-
-function finishDiskDelivery(brand,job) {
-  const saved=readDelivery(brand);
-  const entry=saved?.job===job.id?saved:{job:job.id,started:job.startedAt};
-  if(job.state==='published') entry.completedAt=job.finishedAt??Date.now();
-  else entry.failedAt=job.finishedAt??Date.now();
-  storeDelivery(brand,entry);
-  if(brand===selectedBrand) showDelivery(job.state==='published'?'published':'deploy-failed',entry,job.message);
-}
-
-const watched=new Set();
-function watchPublication(brand,job,displayBrand=brand) {
-  const saved=readDelivery(displayBrand);
-  const entry=saved?.job===job.id?saved:{job:job.id,started:job.startedAt};
-  if(saved?.job!==job.id) storeDelivery(displayBrand,entry);
-  if(displayBrand===selectedBrand) showDelivery('deploying',entry,'Building and activating the website.');
-  const watchKey=displayBrand+':'+job.id;
-  if(watched.has(watchKey)) return;
-  watched.add(watchKey);
-  const url='/api/brands/'+brand;
   async function poll() {
     try {
-      const result=await api(url+'/publication',{quiet:true});
-      if(result?.state==='building'&&result.id===job.id) {setTimeout(poll,1500);return;}
-      watched.delete(watchKey);
-      if(result?.id===job.id) {
-        const tracked=new Set([...(result.brands||[result.brand]),displayBrand]);
-        for(const owner of tracked) if(owner&&readDelivery(owner)?.job===job.id) finishDiskDelivery(owner,result);
-      }
-      if(selectedBrand!==displayBrand||state?.mode!=='disk') return;
-      const latest=await api('/api/brands/'+displayBrand+'/editor',{quiet:true});
-      for(const owner of result?.brands||[result?.brand]) if(owner&&owner!==displayBrand&&result.state==='published') {
-        const savedState=brandStates.get(owner);
-        if(savedState) {
-          savedState.published=structuredClone(savedState.draft.content);
-          savedState.publishedHiddenVersions=[...savedState.draft.hiddenVersions];
-          savedState.status.changed=false;
-        }
-        savedDrafts.delete(owner);
-      }
-      if(selectedBrand!==displayBrand||state?.mode!=='disk') return;
-      state.published=latest.published;
-      state.publishedHiddenVersions=latest.publishedHiddenVersions;
-      const sameDraft=equal(latest.draft.content,state.draft.content)&&equal(latest.draft.hiddenVersions,state.draft.hiddenVersions);
-      if(sameDraft) {
-        if(queueVersions.get(displayBrand)===state.draft.version) queueVersions.set(displayBrand,latest.draft.version);
-        state.draft.version=latest.draft.version;
-      }
-      const changed=!equal(state.draft.content,state.published)||!equal(state.draft.hiddenVersions,state.publishedHiddenVersions);
-      status({...latest.status,changed});
-      if(screen==='changes'&&!busy) await render();
-      if(result?.id!==job.id) show('Publication status changed. Check the live site before retrying.',true);
-      else if(result.state==='failed') show(result.message,true);
-      else if(sameDraft) show('Published.');
-      else show('Published. Reload to see the latest saved draft.');
-    } catch {
-      const receipt=readDelivery(displayBrand);
-      if(selectedBrand===displayBrand&&state?.mode==='disk'&&receipt?.job===job.id&&!receipt.completedAt&&!receipt.failedAt) {
-        showDelivery('deploying',entry,'Waiting for the CMS to confirm the build.');
-        setTimeout(poll,5000);
-      } else watched.delete(watchKey);
+      if(busy) return;
+      const job=await api('/api/brands/'+source+'/publication',{quiet:true});
+      if(run!==deliveryRun||busy||equal(job,previous)) return;
+      if(disk&&job&&job.state!=='building'&&(job.id!==previous?.id||previous.state==='building'))
+        await refreshDiskDelivery(brand,job,run);
+      if(run!==deliveryRun||busy) return;
+      if(disk&&source===brand) status({...state.status,publication:job});
+      previous=job;
+      display(job);
+    } catch { /* Keep the last known progress while the CMS is temporarily unreachable. */ }
+    finally {
+      if(run===deliveryRun) deliveryPoll=setTimeout(poll,busy?250:disk?1500:8000);
     }
   }
-  setTimeout(poll,1500);
+  if(initial) {
+    previous=initial;
+    display(initial);
+  }
+  // Start after the current sign-in or publish action releases the editor.
+  deliveryPoll=setTimeout(poll,0);
+}
+
+async function refreshDiskDelivery(brand,job,run) {
+  const latest=await api('/api/brands/'+brand+'/editor',{quiet:true});
+  if(run!==deliveryRun||busy) return;
+  for(const owner of job.brands||[job.brand]) if(owner&&owner!==brand&&job.state==='published') {
+    const saved=brandStates.get(owner);
+    if(saved) {
+      saved.published=structuredClone(saved.draft.content);
+      saved.publishedHiddenVersions=[...saved.draft.hiddenVersions];
+      saved.status.changed=false;
+    }
+    savedDrafts.delete(owner);
+  }
+  state.published=latest.published;
+  state.publishedHiddenVersions=latest.publishedHiddenVersions;
+  const sameDraft=equal(latest.draft.content,state.draft.content)&&equal(latest.draft.hiddenVersions,state.draft.hiddenVersions);
+  if(sameDraft) {
+    if(queueVersions.get(brand)===state.draft.version) queueVersions.set(brand,latest.draft.version);
+    state.draft.version=latest.draft.version;
+  }
+  const changed=!equal(state.draft.content,state.published)||!equal(state.draft.hiddenVersions,state.publishedHiddenVersions);
+  status({...latest.status,changed});
+  if(screen==='changes') await render();
 }
 
 async function signInView() {
@@ -1867,6 +1812,7 @@ async function publishAll() {
     }
     if(!savedDrafts.size) {
       stopDelivery();
+      followDelivery(current);
       await render();
       show('The website is already up to date.');
       return;
@@ -1875,14 +1821,9 @@ async function publishAll() {
     if(result.publication) {
       const job=result.publication;
       const owners=job.brands||[job.brand];
-      for(const owner of owners) storeDelivery(owner,{job:job.id,started});
-      if(owners.includes(current)) {
-        status({...state.status,publication:job});
-        watchPublication(current,job);
-      } else {
-        storeDelivery(current,{job:job.id,started,sourceBrand:owners[0]});
-        watchPublication(owners[0],job,current);
-      }
+      const source=owners.includes(current)?current:owners[0];
+      if(source===current) status({...state.status,publication:job});
+      followDelivery(current,{source,initial:job});
       await render();
       show('The website build has started.');
     } else {
@@ -1893,11 +1834,10 @@ async function publishAll() {
         const {content,hiddenVersions}=result.drafts[current];
         state.published=structuredClone(content);
         state.publishedHiddenVersions=[...hiddenVersions];
-        state.liveRevision=result.liveRevisions[current];
         applyDraft(result.drafts[current]);
         status({...state.status,checksUrl:result.checksUrl,review:null});
       }
-      for(const [brand,revision] of Object.entries(result.liveRevisions)) {
+      for(const brand of Object.keys(result.drafts)) {
         savedDrafts.delete(brand);
         const saved=brandStates.get(brand);
         if(saved&&brand!==current) {
@@ -1906,20 +1846,15 @@ async function publishAll() {
           saved.publishedHiddenVersions=[...saved.draft.hiddenVersions];
           saved.status.changed=false;
         }
-        const entry={commit:result.commit,revision,started,checksUrl:result.checksUrl};
-        storeDelivery(brand,entry);
-        if(brand===current) watchDelivery(brand,entry);
       }
-      if(!result.liveRevisions[current]) {
-        const entry={commit:result.commit,revision:state.liveRevision,started,checksUrl:result.checksUrl};
-        storeDelivery(current,entry);
-        watchDelivery(current,entry);
-      }
+      stopDelivery();
+      followDelivery(current,{source:result.drafts[current]?current:Object.keys(result.drafts)[0]});
       await render();
       show(priceNotes.size?[...priceNotes].join(' '):'Changes saved. The website updates after deployment.',Boolean(priceNotes.size));
     }
   } catch(error) {
     stopDelivery();
+    followDelivery(current);
     if(error.location?.brand!==current) await render();
     throw error;
   }

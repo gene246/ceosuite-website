@@ -123,6 +123,21 @@ test('landing settings select only active CEO SUITE editions and preserve region
   assert.throws(()=>prepareSnapshot(snapshot),/for CEO SUITE/);
 });
 
+test('duplicate legacy Chinese codes share a menu entry while preserving saved routes and defaults',()=>{
+  const snapshot=emptySnapshot();
+  const markets=snapshot.brands.ceosuite.markets;
+  markets.sg={languages:['zh','en','zh-hans','zh-hant'],defaultLanguage:'en'};
+  markets.hk={languages:['zh','zh-hant','en'],defaultLanguage:'zh-hant'};
+  const {settings}=prepareSnapshot(snapshot);
+  const singapore=settings.ceosuite.regions.find(region=>region.code==='sg');
+  const hongKong=settings.ceosuite.regions.find(region=>region.code==='hk');
+  assert.deepEqual(singapore.locales,['zh-sg','en-sg','zh-hant-sg']);
+  assert.deepEqual(hongKong.locales,['zh-hant-hk','en-hk']);
+  assert.equal(hongKong.defaultLocale,'zh-hant-hk');
+  assert.ok(settings.ceosuite.locales['zh-hans-sg']);
+  assert.ok(settings.ceosuite.locales['zh-hk']);
+});
+
 test('article edits and removals follow legacy regional variants',()=>{
   const snapshot=emptySnapshot();
   const {lists}=snapshot.brands.ceosuite;
@@ -181,8 +196,14 @@ test('managed locale copy is escaped, identified and stays local to its requeste
   const page='index.html', brand='ceosuite', locale='zh-sg';
   const fields=Object.entries(fieldsIn(pageSource(brand,page,locale)));
   const field=fields.find(([,row])=>row.label==='Heading')[0];
-  snapshot.brands[brand].pages[page]={[locale]:{[field]:'新办公室 <Suite> & more'}};
+  const traditional='zh-hant-sg';
+  snapshot.brands[brand].pages[page]={
+    [locale]:{[field]:'新办公室 <Suite> & more'},
+    [traditional]:{[field]:'傳統中文辦公室'},
+  };
   const context=prepareSnapshot(snapshot);
+  assert.match(renderLocalePage({brand,locale:traditional,internal:page},context),/data-cms-copy="">[^<]*傳統中文辦公室/);
+  assert.doesNotMatch(renderLocalePage({brand,locale,internal:page},context),/傳統中文辦公室/);
   assert.match(renderLocalePage({brand,locale,internal:page},context),/data-cms-copy="">[^<]*新办公室 &lt;Suite&gt; &amp; more/);
   assert.doesNotMatch(renderLocalePage({brand,locale:'en-sg',internal:page},context),/新办公室 &lt;Suite&gt;/);
   assert.equal(renderLocalePage({brand:'workwise',locale:'en-hk',internal:page},context),

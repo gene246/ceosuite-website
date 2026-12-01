@@ -13,11 +13,8 @@ export async function countryCatalog(api) {
 
 const lines=text=>String(text||'').split('\n').map(line=>line.trim()).filter(Boolean);
 const pairs=text=>lines(text).map(line=>{const [name,...rest]=line.split('|');return {name:name.trim(),detail:rest.join('|').trim()};});
-const detailRows=text=>lines(text).map(line=>{
-  const split=line.indexOf(': ');
-  return split<0?{name:'',detail:line,legacy:true}:{name:line.slice(0,split),detail:line.slice(split+2)};
-});
-const detailLines=rows=>rows.map(({name,detail})=>[name.trim(),detail.trim()].filter(Boolean).join(': ')).filter(Boolean).join('\n');
+const detailRows=text=>lines(text).map(detail=>({detail}));
+const detailLines=rows=>rows.map(item=>item.detail.trim()).filter(Boolean).join('\n');
 const facilityLines=rows=>rows.map(item=>item.name.trim()).filter(Boolean).join('\n');
 const currencyName=new Intl.DisplayNames(['en'],{type:'currency'});
 const currencyLabel=code=>/^[A-Z]{3}$/.test(code||'')?code+' · '+currencyName.of(code):'Choose a Currency';
@@ -69,7 +66,6 @@ export async function mountListingFlow(ctx) {
   // Edit also lists states whose only buildings were deleted, so they can be brought back.
   const statesOn=(code,withDeleted=false)=>[...new Set(Object.values(offices).filter(row=>row.market===code&&(withDeleted||!row.archived)).map(row=>row.city))].sort((a,b)=>a.localeCompare(b));
   const buildingsIn=(code,city)=>Object.entries(offices).filter(([,row])=>row.market===code&&row.city===city).sort((a,b)=>a[1].name.localeCompare(b[1].name));
-  const countryName=code=>view.pick?.country?.code===code?view.pick.country.name:markets[code]?.name||code.toUpperCase();
   const isBaseline=id=>Object.hasOwn(state.offices,id);
 
   // A rejected publish reopens the building on the field the server named.
@@ -226,9 +222,9 @@ export async function mountListingFlow(ctx) {
     section(parent,'Location',box=>{
       const grid=el('div',box,'','lf-fields');
       const fixed=el('p',grid,'','lf-fixed wide');fixed.textContent=(wise?'':country.name+' · ')+place.name;
-      const address=field(grid,'Full Address',d.address,value=>d.address=value,{wide:true,key:'address',required:true});
+      const addressRow=el('div',box,'','lf-address');
+      const address=field(addressRow,'Full Address',d.address,value=>d.address=value,{key:'address',required:true});
       const pin=el('div',box,'','lf-pin');
-      const tools=el('div',pin,'','actions');
       const status=el('p',pin,'','lf-note');status.setAttribute('aria-live','polite');
       const matches=el('div',pin,'','lf-matches');
       const frame=el('div',pin,'','lf-map');
@@ -259,7 +255,7 @@ export async function mountListingFlow(ctx) {
         link.target='_blank';link.rel='noopener noreferrer';
       }
       if(editable) {
-        const locate=button(tools,'Find on map',async()=>{
+        const locate=button(addressRow,'Find on map',async()=>{
           const query=d.address.trim();
           if(query.length<3) throw Object.assign(Error('Enter a full address first.'),{input:address});
           const id=++lookup;
@@ -267,7 +263,7 @@ export async function mountListingFlow(ctx) {
           try {
             const result=await api(endpoint('/map-matches'),{method:'POST',json:{address:query,market:country.code}});
             if(id!==lookup||!pin.isConnected) return;
-            if(!result.matches.length) {status.textContent='Address not found. Try including the city or enter coordinates manually.';return;}
+            if(!result.matches.length) {status.textContent='No match. Try a street number and name, or enter coordinates manually.';return;}
             const choose=spot=>{d.lat=spot.lat;d.lon=spot.lon;lat.value=spot.lat;lon.value=spot.lon;paint();};
             choose(result.matches[0]);
             el('p',matches,'Matched '+result.matches[0].label,'lf-note');
@@ -279,7 +275,8 @@ export async function mountListingFlow(ctx) {
           } catch(error) {if(id===lookup) status.textContent=error.message;}
         },'lf-button quiet');
         locate.disabled=d.address.trim().length<3;
-        const credit=el('a',tools,'© OpenStreetMap contributors','lf-note');
+        const credit=el('a',pin,'© OpenStreetMap contributors','lf-note');
+        adjust.before(credit);
         credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener noreferrer';
         address.addEventListener('input',()=>{
           lookup++;
@@ -297,7 +294,7 @@ export async function mountListingFlow(ctx) {
       if(!wise) field(grid,'Short Headline',d.headline,value=>d.headline=value,{key:'headline',required:!view.baseline,placeholder:'e.g. Grade A offices in the CBD'});
       field(grid,'Description',d.description,value=>d.description=value,{type:'textarea',wide:true,key:'description',required:!view.baseline});
       rowFields(box,'Building Details',d.details,[
-        ['name','Detail Name','detail-name',{required:true}],['detail','Detail Description','detail-text',{required:true}]
+        ['detail','Bullet text','detail-text']
       ]);
     });
     section(parent,'Photos',box=>{
@@ -323,14 +320,10 @@ export async function mountListingFlow(ctx) {
     inlinePreview.hidden=true;
     button(actions,'Cancel',()=>leave(),'lf-button quiet');
     button(actions,'Preview change',async()=>{
-      const problem=check();
-      if(problem) {
-        if(problem.key==='review-locale') await ctx.rerender();
-        throw Object.assign(Error(problem.message),{input:ctx.panel.querySelector('[data-field="'+problem.key+'"]')});
-      }
+      await requireValidBuilding();
       inlinePreview.replaceChildren();
       inlinePreview.hidden=false;
-      preview(inlinePreview,()=>parent.scrollIntoView({block:'start'}));
+      await preview(inlinePreview,()=>parent.scrollIntoView({block:'start'}));
       inlinePreview.scrollIntoView({block:'start'});
     });
   }
@@ -407,7 +400,7 @@ export async function mountListingFlow(ctx) {
           const input=field(row,label,item[key],value=>{
             item[key]=value;
             onUpdate();
-          },{...settings,key:id+'-'+index,required:options.required&&!item.legacy});
+          },{...settings,key:id+'-'+index});
           if(kind==='money') {
             const prefix=el('span',null,currencyLabel(view.data.currency),'currency-prefix');
             prefix.setAttribute('aria-hidden','true');
@@ -494,7 +487,7 @@ export async function mountListingFlow(ctx) {
   function source() {
     const d=view.data;
     return {name:d.name,city:view.pick.state.name,address:d.address,headline:wise?'':d.headline,description:d.description,info:detailLines(d.details),hours:d.hours,
-      amenities:facilityLines(d.amenities),services:serviceLines()};
+      amenities:facilityLines(d.amenities),services:view.baseline&&!wise?'':serviceLines()};
   }
   function serviceLines() {
     const d=view.data;
@@ -514,8 +507,10 @@ export async function mountListingFlow(ctx) {
     const {filled,failed}=await ctx.loadingWhile(()=>fillOfficeEditions({editions:d.locales,translations,source:source(),
       keepPrices:!wise,translate:ctx.translate,onError:error=>failures.add(error.message)}));
     if(replace) for(const [edition,copy] of Object.entries(translations)) {
-      const prices=pairs(d.translations[edition]?.services);
-      if(!wise&&d.priceMode==='manual'&&prices.length&&copy.services) {
+      const priorServices=d.translations[edition]?.services;
+      if(view.baseline&&!wise&&priorServices) copy.services=priorServices;
+      else if(!wise&&d.priceMode==='manual'&&priorServices&&copy.services) {
+        const prices=pairs(priorServices);
         copy.services=pairs(copy.services).map((row,index)=>row.name+' | '+(prices[index]?.detail||row.detail)).join('\n');
       }
       d.translations[edition]=copy;
@@ -546,8 +541,8 @@ export async function mountListingFlow(ctx) {
         {key:'language-'+key,type:key==='description'?'textarea':'text',wide:['description','address'].includes(key)});
       const rows=el('div',fields,'','wide');
       const info=detailRows(copy.info);
-      rowFields(rows,'Translated Building Details',info,[['name','Detail Name','language-info-name'],
-        ['detail','Detail Description','language-info-description']],()=>update('info',detailLines(info)));
+      rowFields(rows,'Translated Building Details',info,[['detail','Bullet text','language-info-description']],
+        ()=>update('info',detailLines(info)));
       const facilities=lines(copy.amenities).map(name=>({name}));
       rowFields(rows,'Translated Facilities',facilities,[['name','Facility','language-facility']],()=>update('amenities',facilityLines(facilities)));
       const services=pairs(copy.services);
@@ -559,53 +554,42 @@ export async function mountListingFlow(ctx) {
   }
 
   // ---------- Preview of one change ----------
-  function preview(parent,backToForm) {
-    const d=view.data, copyOf=locale=>({...source(),...(locale?d.translations[locale]:{})});
-    heading(parent,'Building Preview','Review the building before staging it.');
-    const choices=[['','English'],...(d.locales||[]).filter(locale=>d.translations[locale]).map(locale=>[locale,localeLabel(locale)])];
-    const pick=field(el('div',parent,'','lf-tools'),'Language',view.previewLocale||'',value=>{view.previewLocale=value;paint();},{choices,always:true});
-    const card=el('article',parent,'','lf-card');
-    function paint() {
-      card.replaceChildren();
-      const copy=copyOf(pick.value);
-      const photos=[...d.exterior.map(key=>uploadUrl(key)),...(d.exterior.length||!d.original?[]:[d.original])];
-      const hero=el('div',card,'','lf-card-hero');
-      if(photos[0]) {const img=el('img',hero);img.src=photos[0];img.alt=copy.name+' exterior';}
-      const strip=el('div',card,'','lf-card-strip');
-      for(const src of [...photos.slice(1),...d.interior.map(key=>uploadUrl(key))]) {const img=el('img',strip);img.src=src;img.alt='Building photo';}
-      const body=el('div',card,'','lf-card-body');
-      el('small',body,[copy.city,countryName(view.pick.country.code)].filter(Boolean).join(' · ').toUpperCase(),'lf-eyebrow');
-      el('h3',body,copy.name);
-      if(copy.headline) el('p',body,copy.headline,'lf-card-headline');
-      el('p',body,copy.address,'lf-note');
-      for(const text of String(copy.description||'').split(/\n\s*\n/).filter(Boolean)) el('p',body,text);
-      const info=lines(copy.info);if(info.length) {const ul=el('ul',body);info.forEach(text=>el('li',ul,text));}
-      const prices=pairs(copy.services);
-      if(prices.length) {
-        const list=el('ul',body,'','lf-price-list');
-        for(const item of prices) {const li=el('li',list);el('span',li,item.name);el('strong',li,item.detail);}
-        if(!wise&&d.priceMode==='auto'&&pick.value) el('p',body,'Shown in this country’s currency after publishing.','lf-note');
-      }
-      const facilities=lines(copy.amenities);
-      if(facilities.length) {const ul=el('ul',body,'','lf-facilities');facilities.forEach(text=>el('li',ul,text));}
-      const contact=[d.phone,d.email,copy.hours].filter(Boolean);
-      if(contact.length) el('p',body,contact.join(' · '),'lf-note');
-      if(validCoordinates(d)) {const map=el('iframe',el('div',body,'','lf-map'));map.src=mapEmbed(d.lat,d.lon);map.title='Map pin';map.loading='lazy';}
+  async function preview(parent,backToForm) {
+    const {country}=view.pick;
+    const originalPage=state.officeRoutes[view.id];
+    const available=state.pageEditions[originalPage];
+    const choices=editions().filter(({locale})=>!available||available.includes(locale))
+      .map(({locale,label,country})=>[locale,wise?label:label+' ('+country+')']);
+    const preferred=view.previewLocale||view.data.reviewLocale;
+    const locale=choices.find(([code])=>code===preferred)?.[0]||
+      choices.find(([code])=>code==='en-'+country.code)?.[0]||
+      choices.find(([code])=>code.endsWith('-'+country.code))?.[0]||choices[0]?.[0];
+    if(choices.length) {
+      const changeLocale=task(async event=>{
+        await requireValidBuilding(true);
+        view.previewLocale=event.target.value;
+        await load(view.previewLocale);
+      });
+      const pick=field(el('div',parent,'','lf-tools'),'Preview language',locale,()=>{},{choices,always:true});
+      pick.addEventListener('change',changeLocale);
     }
-    paint();
+    const openWebsite=ctx.websitePreview(parent,'Building on the Website');
+    const load=value=>{
+      const records=editable?buildingChanges():[];
+      const id=view.id||records.find(row=>row.category==='offices').id;
+      return openWebsite({page:originalPage||'location/'+id+'.html',locale:value,records});
+    };
     const actions=el('div',parent,'','lf-nav');
     button(actions,'Back to editing',backToForm,'lf-button quiet');
-    const openWebsite=ctx.websitePreview(parent,'Building on the Website');
-    button(actions,'View Building Page',async()=>{
-      const problem=check();
-      if(problem) throw Error(problem.message);
-      const records=editable?buildingChanges():[];
-      const id=view.id||records.find(row=>row.category==='offices')?.id;
-      if(!id) return;
-      const locale=pick.value||d.locales?.find(code=>code.startsWith('en-'))||d.locales?.[0];
-      await openWebsite({page:state.officeRoutes[id]||'location/'+id+'.html',records,locale});
-    },'lf-button quiet');
     if(editable) button(actions,'Stage Changes',()=>stage());
+    await load(locale);
+  }
+  async function requireValidBuilding(fromPreview=false) {
+    const problem=check();
+    if(!problem) return;
+    if(fromPreview||problem.key==='review-locale') await go('form');
+    const input=panel.querySelector('[data-field="'+CSS.escape(problem.key)+'"]');
+    throw Object.assign(Error(problem.message),{input});
   }
   function check() {
     const d=view.data;
@@ -620,25 +604,28 @@ export async function mountListingFlow(ctx) {
     if(!view.baseline&&!wise&&!d.headline.trim()) return {key:'headline',message:'Enter a short headline.'};
     if(!view.baseline&&!d.description.trim()) return {key:'description',message:'Enter a description.'};
     if(!view.baseline&&!d.exterior.length) return {key:'exterior',message:'Add at least one exterior photo.'};
-    const translationSource=source();
-    const translatedFields=Object.keys(translationSource).filter(key=>translationSource[key].trim());
-    for(const edition of d.locales||[]) {
-      const copy=d.translations[edition];
-      if(edition.startsWith('en-')&&!Object.values(copy||{}).some(value=>value.trim())) continue;
-      const missing=translatedFields.find(key=>!copy?.[key]?.trim());
-      if(missing) {
-        view.reviewOpen=true;
-        d.reviewLocale=edition;
-        return {key:'review-locale',message:'Fill the missing '+missing+' translation for '+localeLabel(edition)+', or clear that edition.'};
+    if(!view.baseline) {
+      const translationSource=source();
+      const translatedFields=Object.keys(translationSource).filter(key=>translationSource[key].trim());
+      for(const edition of d.locales||[]) {
+        const copy=d.translations[edition];
+        if(edition.startsWith('en-')&&!Object.values(copy||{}).some(value=>value.trim())) continue;
+        const missing=translatedFields.find(key=>!copy?.[key]?.trim());
+        if(missing) {
+          view.reviewOpen=true;
+          d.reviewLocale=edition;
+          return {key:'review-locale',message:'Fill the missing '+missing+' translation for '+localeLabel(edition)+', or clear that edition.'};
+        }
       }
     }
-    const incomplete=d.details.findIndex(item=>(item.name.trim()||item.detail.trim())&&(!item.detail.trim()||(!item.legacy&&!item.name.trim())));
-    if(incomplete>=0) return {key:(!d.details[incomplete].name.trim()?'detail-name-':'detail-text-')+incomplete,message:'Enter a name and description for this detail, or clear the row.'};
-    const used=item=>item.name.trim()||String(item.amount??'').trim()||item.detail?.trim();
-    const unnamed=d.services.findIndex(item=>used(item)&&!item.name.trim());
-    if(unnamed>=0) return {key:'service-'+unnamed,message:'Name every service, or remove the empty row.'};
-    if(wise) {const missing=d.services.findIndex(item=>used(item)&&!item.detail?.trim());if(missing>=0) return {key:'detail-'+missing,message:'Describe every service.'};}
-    else {const missing=d.services.findIndex(item=>used(item)&&!(Number(item.amount)>0));if(missing>=0) return {key:'amount-'+missing,message:'Enter a price above zero for every service.'};}
+    if(!view.baseline) {
+      const used=item=>item.name.trim()||String(item.amount??'').trim()||item.detail?.trim();
+      const unnamed=d.services.findIndex(item=>used(item)&&!item.name.trim());
+      if(unnamed>=0) return {key:'service-'+unnamed,message:'Name this service or remove the row.'};
+      const missing=d.services.findIndex(item=>used(item)&&(wise?!item.detail?.trim():!(Number(item.amount)>0)));
+      if(missing>=0) return wise?{key:'detail-'+missing,message:'Describe this service.'}:
+        {key:'amount-'+missing,message:'Enter a price above zero for this service.'};
+    }
     if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return {key:'email',message:'Enter a valid email address.'};
     return null;
   }
@@ -689,8 +676,7 @@ export async function mountListingFlow(ctx) {
     return records;
   }
   async function stage() {
-    const problem=check();
-    if(problem) {await go('form');throw Error(problem.message);}
+    await requireValidBuilding(true);
     ctx.queueRecords(buildingChanges());
     await finish(view.data.name.trim()+' is staged.');
   }
@@ -698,14 +684,10 @@ export async function mountListingFlow(ctx) {
   // ---------- Delete ----------
   function confirmDelete(parent) {
     const row=offices[view.id];
-    heading(parent,'Delete '+row.name+'?','It leaves the globe, menus and directory after you publish. You can bring it back later from Edit a building.');
+    heading(parent,'Delete '+row.name+'?','Publishing removes this building and its page. You can restore it from Edit a building.');
     const card=el('div',parent,'','lf-card compact');
     if(row.photo||row.originalPhoto) {const img=el('img',card);img.src=row.photo?uploadUrl(row.photo):endpoint('/office-photo/'+view.id);img.alt=row.name;}
     const text=el('div',card,'','lf-card-body');el('h3',text,row.name);el('p',text,row.address,'lf-note');
-    const others=Object.entries(offices).filter(([id,other])=>id!==view.id&&!other.archived);
-    const nearby=others.find(([,other])=>other.city===row.city)?.[0]||'';
-    const redirect=field(el('div',parent,'','lf-fields'),'Send visitors of its page to',nearby,()=>{},
-      {choices:[['','The “page not found” page'],...others.map(([id,other])=>[id,other.name+' · '+other.city])],wide:true});
     const actions=el('div',parent,'','lf-nav');
     const openWebsite=ctx.websitePreview(parent,'Building on the Website');
     button(actions,'View Building Page',()=>openWebsite({page:state.officeRoutes[view.id]||'location/'+view.id+'.html'}),'lf-button quiet');
@@ -713,7 +695,7 @@ export async function mountListingFlow(ctx) {
     button(actions,'Cancel',()=>leave(),'lf-button quiet');
     function removal() {
       const {redirect:previousRedirect,...current}=ctx.record('offices',view.id)||{};
-      return {category:'offices',id:view.id,value:{...current,archived:true,...(redirect.value?{redirect:redirect.value}:{})},
+      return {category:'offices',id:view.id,value:{...current,archived:true},
         summary:{label:row.name,action:'deleted',kind:'Building'}};
     }
     button(actions,'Stage Changes',async()=>{

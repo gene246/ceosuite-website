@@ -658,9 +658,11 @@
 
     function updateCaption(automatic) {
       const caption = gallery.querySelector('[aria-live]');
-      caption.setAttribute('aria-live',automatic ? 'off' : 'polite');
-      caption.href = local(photos[current].dataset.destination);
-      caption.textContent = manual ? photos[current].alt : 'Visit '+photos[current].alt;
+      if (caption) {
+        caption.setAttribute('aria-live',automatic ? 'off' : 'polite');
+        caption.href = local(photos[current].dataset.destination);
+        caption.textContent = manual ? photos[current].alt : 'Visit '+photos[current].alt;
+      }
       const count = gallery.querySelector('.gallery-count');
       if (count) count.textContent = format(current+1)+' / '+format(photos.length);
       previews.forEach((button,i)=>{

@@ -8,6 +8,7 @@ import {effectiveMarkets,landingLocale,validateSnapshot} from './validate.mjs';
 import {renderOfficialContent} from '../official-content.mjs';
 import {withoutWithdrawnLinks} from './archive.mjs';
 import {articleDataOutputs,prepareLists,renderLists} from './listed.mjs';
+import {marketLanguageOptions,marketLanguageScript} from '../../admin/public/market-languages.js';
 
 const asJson = value => JSON.stringify(value).replaceAll('<','\\u003c');
 const marker = '/cms-revision.json';
@@ -82,17 +83,20 @@ function changeRegions(settings, markets, edits, contact, wiseContact) {
       for (const [locale,record] of Object.entries(config.locales)) if(record.region===code) delete config.locales[locale];
       return;
     }
-    const locales=change?.languages || !baseline ? market.languages.map(lang=>lang+'-'+code) : baseline.locales;
-    const defaultLocale=change?.defaultLanguage || !baseline ? market.defaultLanguage+'-'+code : baseline.defaultLocale;
+    const locales=marketLanguageOptions(market.languages,code,market.defaultLanguage).map(lang=>lang+'-'+code);
+    const defaultLocale=market.defaultLanguage+'-'+code;
     regions.push({...baseline,code,defaultLocale,locales,name:market.name,customName:change?.name||undefined,
       flag:baseline?.flag||'/shared/assets/regional/global.svg'});
     const primary = contact[code] || {};
-    for (const locale of locales) {
-      const language=locale.slice(0,locale.lastIndexOf('-'));
-      const officialLanguage=language==='zh'?'zh-Hans':new Intl.Locale(language).toString();
-      const label=syntheticLanguages[language]||new Intl.DisplayNames([officialLanguage],{type:'language'}).of(officialLanguage);
-      config.locales[locale] ||= {...fallback,region:code,managed:true,label,
-        shortLabel:language.split('-')[0].toUpperCase(),language:officialLanguage,contentLocale:locale,source:undefined};
+    for (const language of market.languages) {
+      const locale=language+'-'+code;
+      const script=marketLanguageScript(language,code);
+      const officialLanguage=new Intl.Locale(script).toString();
+      const label=syntheticLanguages[script]||new Intl.DisplayNames([officialLanguage],{type:'language'}).of(officialLanguage);
+      const shortLabel=script==='zh-hans'?'简':script==='zh-hant'?'繁':language.split('-')[0].toUpperCase();
+      config.locales[locale] ||= {...fallback,region:code,managed:true,label,shortLabel,
+        language:officialLanguage,contentLocale:locale,source:undefined};
+      if (locales.includes(locale) && config.locales[locale].contentLocale!==locale) config.locales[locale].managed=true;
     }
     for (const current of Object.values(config.locales).filter(row=>row.region===code)) applyContact(current,contact.main,primary);
   });
@@ -242,7 +246,7 @@ export function prepareSnapshot(snapshot) {
       oldAmenities:original?.office.amenities,oldServices:original?.office.services,
       name:office.name,address:office.address,city:office.city,market:office.market,country,
       changed:Object.keys(offices[brand][id].patch),
-      archived:!!office.archived,redirect:office.redirect,photo:photo||null,phone:office.phone,email:office.email,hours:office.hours,
+      archived:!!office.archived,photo:photo||null,phone:office.phone,email:office.email,hours:office.hours,
       headline:office.headline,description:office.description,info:office.info,translations:office.translations,map:record.map,
     })),contact:data.contact,defaults:siteContacts[brand],
     ...(brand==='workwise'&&lists[brand]?.articles.news?.length?{news:lists[brand].articles.news.map(({body,...row})=>row)}:{}),
@@ -384,18 +388,8 @@ export async function writeManaged(destination, snapshot, context, readMedia,{on
         'export const cities = globalThis.document?.documentElement.dataset.site==="workwise" ? '+asJson(wise)+' : '+asJson(primary)+';\n');
     }
     for (const {brand,row,aliases} of context.retired) {
-      const next=context.offices[brand][row.office.redirect];
-      await fs.rm(path.join(destination,brand,row.file),{force:true});
-      for (const [file,original] of aliases) {
-        await fs.rm(path.join(destination,brand,file),{force:true});
-        if (!next) continue;
-        await write(brand+'/'+file,redirection('/'+brand+'/'+next.file));
-        for (const locale of Object.keys(context.settings[brand].locales)) {
-          for (const slug of new Set([original.slug,routeSlug(brand,file,locale)])) {
-            await write(prefix(brand,locale)+slug+'/index.html',redirection(prefix(brand,locale)+routeSlug(brand,next.file,locale,context)+'/'));
-          }
-        }
-      }
+      const files=new Set([row.file,...aliases.map(([file])=>file)]);
+      for (const file of files) await fs.rm(path.join(destination,brand,file),{force:true});
     }
     for (const {locale,destination:target} of context.retiredMarkets) {
       if (target) await write(locale+'/index.html',redirection('/'+target+'/'));
@@ -410,7 +404,7 @@ export async function writeManaged(destination, snapshot, context, readMedia,{on
     }
   }
   if (!mediaCopied) await copyPublishedMedia(destination,snapshot,readMedia);
-  await write(marker,JSON.stringify({schema:1,revision:snapshot.revision,release:snapshot.release,commit,brands:Object.fromEntries(brands.map(brand=>[brand,draftIdentity(snapshot.brands[brand])]))}));
+  await write(marker,JSON.stringify({schema:1,revision:snapshot.revision,release:snapshot.release,commit,builtAt:commit?Date.now():undefined,brands:Object.fromEntries(brands.map(brand=>[brand,draftIdentity(snapshot.brands[brand])]))}));
 }
 
 export function draftIdentity(data) {

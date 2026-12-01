@@ -86,7 +86,9 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
   await fs.mkdir(releases,{recursive:true,mode:0o750});
   await fs.mkdir(uploads,{recursive:true,mode:0o700});
   const draftFile=path.join(root,'draft.json');
-  let pending=Promise.resolve(), activeJob, result=null;
+  let pending=Promise.resolve(), activeJob;
+  const publications=new Map();
+  const publication=brand=>publications.get(brand)||null;
   const queue=operation=>{
     const task=pending.then(operation);
     pending=task.catch(()=>{});
@@ -193,15 +195,18 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
       const id=randomUUID();
       const owner=sites.length===1?{brand:sites[0]}:{brands:sites};
       const startedAt=Date.now();
-      result={id,...owner,state:'building',startedAt};
-      const publication={id,brands:sites,auditId,cms:true,title:'CMS publish: '+sites.join(' and ')+' changes'};
-      activeJob=activate(snapshot,name,publication).then(()=>{
-        result={id,...owner,state:'published',startedAt,finishedAt:Date.now()};
-      },error=>{
+      const initial={id,...owner,state:'building',startedAt};
+      for(const brand of sites) publications.set(brand,initial);
+      const release={id,brands:sites,auditId,cms:true,title:'CMS publish: '+sites.join(' and ')+' changes'};
+      function finish(state,message) {
+        const result={...initial,state,finishedAt:Date.now(),message};
+        for(const brand of sites) publications.set(brand,result);
+      }
+      activeJob=activate(snapshot,name,release).then(()=>finish('published'),error=>{
         console.error('[cms] Publish failed:',error.code||error.name);
-        result={id,...owner,state:'failed',startedAt,finishedAt:Date.now(),message:'Build or activation failed. The existing site is still live. Check the CMS service logs.'};
+        finish('failed','Build or activation failed. The existing site is still live. Check the CMS service logs.');
       }).finally(()=>{activeJob=null;});
-      return result;
+      return initial;
     });
   }
   function publish(brand,version,auditId) {return publishMany({[brand]:version},auditId);}
@@ -257,7 +262,6 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
 
   return {readState,save,saveBatch,readMedia,readDraftMedia:readMedia,publish,publishMany,rebuildPublished,
     deployments,deployment,revertDeployment,deploymentMedia:(brand,_id,key)=>readMedia(brand,key),
-    publication:()=>result,waitForPublish:()=>activeJob,
-    status:(brand,state)=>({changed:changed(state.draft,state.published[brand]),review:null,
-      publication:result?.brand===brand||result?.brands?.includes(brand)?result:null})};
+    publication,waitForPublish:()=>activeJob,
+    status:(brand,state)=>({changed:changed(state.draft,state.published[brand]),review:null,publication:publication(brand)})};
 }

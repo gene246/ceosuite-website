@@ -32,13 +32,6 @@ test('Render export contains both brands, nested pages and shared modules only',
 test('every public locale URL has identical rendered and Render entry pages', async () => {
   let count=0;
   const targets=new Map();
-  const redirects=new Set();
-  for(const {brand,row,aliases} of context.retired||[]){
-    if(!context.offices[brand][row.office.redirect])continue;
-    for(const [file,original] of aliases)for(const locale of Object.keys(settings[brand].locales)){
-      for(const slug of [original.slug,routeSlug(brand,file,locale,context)]) redirects.add(prefix(brand,locale)+slug+'/index.html');
-    }
-  }
   for(const brand of ['ceosuite','workwise'])for(const locale of Object.keys(settings[brand].locales)){
     for(const [internal,row] of Object.entries(routes[brand])){
       if(row.query || row.locales&&!row.locales.includes(locale))continue;
@@ -53,11 +46,6 @@ test('every public locale URL has identical rendered and Render entry pages', as
   for(let offset=0;offset<pages.length;offset+=16){
     await Promise.all(pages.slice(offset,offset+16).map(async ({route,internal,brand,locale,slug})=>{
       const deployed=await fs.promises.readFile(dist+route,'utf8');
-      if(redirects.has(route)){
-        assert.match(deployed,/<meta http-equiv="refresh"/);
-        count++;
-        return;
-      }
       const local='<!-- Generated locale route; edit the original brand page, then run npm run routes:local. -->\n'+renderLocalePage({brand,locale,internal,slug},context);
       assert.equal(local,deployed,route);
       assert.ok(local.startsWith('<!-- Generated locale route;'),route);

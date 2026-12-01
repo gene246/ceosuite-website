@@ -139,7 +139,7 @@
     const main=document.querySelector('main')||document.body;
     for (const originalRow of data.officeChanges) {
       const copy=originalRow.translations?.[pageLocale]||{};
-      const row={...originalRow,...copy,changed:[...new Set([...originalRow.changed,...Object.keys(copy)])]};
+      const row={...originalRow,...copy,changed:[...new Set([...(originalRow.changed||[]),...Object.keys(copy)])]};
       const anchors=[...document.querySelectorAll('a[href]')].filter(a=>officeLink(a,row));
       const blocks=new Set(anchors.map(anchor=>anchor.closest('[data-directory-row],.location-card,[class*="2xl:flex-row"][class*="bg-white"]')).filter(Boolean));
       if (row.archived) {

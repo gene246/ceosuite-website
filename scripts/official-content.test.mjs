@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {ROOT,resolveLocaleRoute,renderLocalePage} from './locale-routes.mjs';
+import {ROOT,regionalSettings,resolveLocaleRoute,renderLocalePage} from './locale-routes.mjs';
 import {officialContent,renderOfficialContent} from './official-content.mjs';
 
 const plain=value=>value.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replace(/\s+/g,' ').trim();
@@ -67,10 +67,18 @@ test('native Work Wise slugs and historical source URLs resolve to the retained 
 });
 
 test('compatibility Chinese routes use an actual official regional language edition',()=>{
-  const html=renderLocalePage({brand:'ceosuite',locale:'zh-hant-sg',internal:'index.html',slug:''});
+  const html=renderLocalePage({brand:'ceosuite',locale:'zh-hans-sg',internal:'index.html',slug:''});
   assert.match(html,/data-locale="zh-sg"/);
   assert.match(html,/rel="canonical" href="\/zh-sg\/"/);
-  assert.doesNotMatch(html,/hreflang="zh-hant-sg"/);
+  assert.doesNotMatch(html,/hreflang="zh-hans-sg"/);
+});
+
+test('Singapore Traditional Chinese has a distinct published edition and retains the Singapore source fallback',()=>{
+  const html=renderLocalePage({brand:'ceosuite',locale:'zh-hant-sg',internal:'index.html',slug:''});
+  assert.match(html,/data-locale="zh-hant-sg"/);
+  assert.match(html,/rel="canonical" href="\/zh-hant-sg\/"/);
+  assert.match(html,/hreflang="zh-hant-sg"/);
+  assert.equal(regionalSettings.ceosuite.locales['zh-hant-sg'].contentLocale,'zh-sg');
 });
 
 test('text patches reject a template changed since synchronization',()=>{

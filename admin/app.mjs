@@ -23,6 +23,7 @@ import {canWriteStaff,staffKey} from './staff-file.mjs';
 import {stagePhotos,validateImage} from './storage.mjs';
 import {createRepository,versionPattern,applyRecords} from './repository.mjs';
 import {oid} from './github.mjs';
+import {githubDeploymentStatus} from './deployment-status.mjs';
 import {convertOfficePrices} from '../scripts/cms/pricing.mjs';
 import {listedBaseline,listedTopics} from '../scripts/cms/listed.mjs';
 
@@ -73,7 +74,7 @@ function trustedProxy(env) {
   return addresses;
 }
 
-export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch,mapFetch=fetch,ratesFetch=fetch}) {
+export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch,mapFetch=fetch,ratesFetch=fetch,deliveryFetch=fetch}) {
   const production=env.NODE_ENV==='production'||Boolean(env.RENDER);
   if(production&&!env.CMS_ORIGIN) throw new Error('Set CMS_ORIGIN to the public HTTPS address of the editor.');
   const origin=localEndpoint(env.CMS_ORIGIN||'http://localhost:3080','CMS_ORIGIN',production).origin;
@@ -89,6 +90,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   }});
   const store=new StaffSessions();
   const repository=disk||createRepository(github,photos);
+  const deliveries=disk?null:githubDeploymentStatus(repository,siteOrigin||origin,deliveryFetch);
   const previewBase=disk||env.CMS_PATH_ROUTING==='1'?'/cms-preview':'';
   const sessions=session({name:production?'__Host-ceosuite_staff':'ceosuite_staff',secret,store,
     resave:false,saveUninitialized:false,cookie:{httpOnly:true,secure:production,sameSite:'strict',path:'/',maxAge:8*3600000}});
@@ -194,18 +196,23 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   if(mapEndpoint.protocol!=='https:'||mapEndpoint.username||mapEndpoint.password)
     throw Error('CMS_GEOCODER_URL must be an HTTPS search endpoint.');
   const mapCache=new Map();
+  const unitDetail=/^(?:#\s*\d[\w-]*|(?:floor|level|unit|suite|room)\s+\d[\w-]*|\d+(?:st|nd|rd|th)?\s+(?:floor|level))$/i;
   let nextMapLookup=0;
   editor.post('/map-matches',writeAccess,rateLimit({windowMs:60000,limit:15,keyGenerator:req=>req.staff.auditId,
     standardHeaders:'draft-8',legacyHeaders:false}),async(req,res)=>{
     const {address,market}=req.body||{};
     if(typeof address!=='string'||address.trim().length<3||address.length>700||typeof market!=='string'||!/^[a-z]{2}$/.test(market))
       throw clientError(422,'Enter the office address and select its country first.');
-    const key=market+' '+address.trim().toLowerCase();
+    // Search for the building without delivery details or trailing editor notes.
+    const query=address.trim().replace(/(,\s*[^,()]+?)\s+\([^()]+\)$/,'$1')
+      .split(',').map(part=>part.trim()).filter(part=>part&&!unitDetail.test(part)).join(', ');
+    if(query.length<3) throw clientError(422,'Enter a street address or building name.');
+    const key=market+' '+query.toLowerCase();
     if(mapCache.has(key)) return res.json({matches:mapCache.get(key)});
     if(Date.now()<nextMapLookup) throw clientError(429,'Another address lookup is running. Try again in a moment.');
     nextMapLookup=Date.now()+1100;
     const url=new URL(mapEndpoint);
-    url.search=new URLSearchParams({q:address.trim(),limit:'6',format:'jsonv2',countrycodes:market});
+    url.search=new URLSearchParams({q:query,limit:'6',format:'jsonv2',countrycodes:market});
     if(market==='hk') {
       // OpenStreetMap classifies Hong Kong as CN-HK within China.
       for(const [param,value] of Object.entries({countrycodes:'cn,hk',viewbox:'113.83,22.57,114.46,22.14',bounded:'1',addressdetails:'1'})) url.searchParams.set(param,value);
@@ -280,6 +287,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(Object.keys(versions).some(brand=>!req.staff.brands.includes(brand))) throw clientError(403,'You do not have access to this brand.');
     if(disk) return res.status(202).json({publication:await disk.publishMany(versions,req.staff.auditId)});
     const {commit,checksUrl,drafts}=await repository.publishMany(versions,req.staff.auditId);
+    deliveries.invalidate(Object.keys(drafts));
     res.json({commit,checksUrl,drafts,liveRevisions:Object.fromEntries(Object.entries(drafts).map(([brand,draft])=>[brand,draftIdentity(draft.content)]))});
   });
   editor.post('/apply',writeAccess,async(req,res)=>{
@@ -289,6 +297,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     try {
       if(disk) return res.status(202).json({draft,priceNote,publication:await disk.publish(brand,draft.version,req.staff.auditId)});
       const published=await repository.publish(brand,draft.version,req.staff.auditId);
+      deliveries.invalidate([brand]);
       return res.json({draft:published,published:true,priceNote,checksUrl:published.checksUrl,liveRevision:draftIdentity(published.content)});
     } catch(error) {
       if(!(error instanceof ContentError)&&!(error.status>=400&&error.status<500))
@@ -298,15 +307,15 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
         : 'Your edits were saved, but publication could not be confirmed. Reload to check their status.'});
     }
   });
+  editor.get('/publication',async(req,res)=>{
+    const brand=req.params.brand;
+    res.json(disk?disk.publication(brand):await deliveries.read(brand));
+  });
   if(disk) {
     editor.post('/publish',writeAccess,async(req,res)=>{
       const {version}=req.body||{};
       if(typeof version!=='string'||!versionPattern.test(version)) throw clientError(422,'Invalid draft version.');
       res.status(202).json(await disk.publish(req.params.brand,version,req.staff.auditId));
-    });
-    editor.get('/publication',(req,res)=>{
-      const result=disk.publication();
-      res.json(result?.brand===req.params.brand||result?.brands?.includes(req.params.brand)?result:null);
     });
   } else {
     editor.get('/ci-status/:commit',async(req,res)=>{

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {once} from 'node:events';
+import {setTimeout as delay} from 'node:timers/promises';
 import {createServer} from 'node:http';
 import {generateKeyPairSync,randomBytes} from 'node:crypto';
 import {execFile,spawn} from 'node:child_process';
@@ -13,6 +14,7 @@ import sharp from 'sharp';
 import bcrypt from 'bcrypt';
 import {createApp} from '../app.mjs';
 import {createGitHub} from '../github.mjs';
+import {createRepository} from '../repository.mjs';
 import {readStaff} from '../staff-file.mjs';
 import {hashPassword} from '../hash-password.mjs';
 import {githubFixture} from './github-fixture.mjs';
@@ -154,7 +156,7 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
   if(process.env.CMS_TEST_BROWSER==='1') {
     await promisify(execFile)('python',[fileURLToPath(new URL('./disk-browser.py',import.meta.url))],{
       timeout:60000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password}});
-    assert.equal(disk.publication(),null);
+    assert.equal(disk.publication('ceosuite'),null);
     t.diagnostic('Disk browser passed: same-domain preview navigation and direct-save affordance.');
   }
   let resume;
@@ -166,6 +168,8 @@ test('Disk CMS persists photos, isolates same-origin previews and switches live 
     assert.equal(job.state,'building');
     assert.equal(await pointer(),initial);
     assert.equal((await seo.expect(ceo+'/publication')).id,job.id);
+    assert.deepEqual(await viewer.expect(ceo+'/publication'),job);
+    assert.equal(await viewer.expect(wise+'/publication'),null);
     await post(superUser,wise,'/publish',{version:await version(superUser,wise)},409);
     await save(superUser,ceo,{version:await version(superUser,ceo),category:'contact',id:'main',value:{email:'next@test.invalid'}});
   } finally {resume();}
@@ -286,7 +290,7 @@ function client(origin,{publicOrigin=origin,forwardHeaders={}}={}) {
     const response=await fetch(origin+url,{method,headers,body:bytes||(body?JSON.stringify(body):undefined)});
     cookie=response.headers.get('set-cookie')?.split(';')[0]||cookie;
     const data=response.headers.get('content-type')?.includes('application/json')?await response.json():Buffer.from(await response.arrayBuffer());
-    if(data.csrf) csrf=data.csrf;
+    if(data?.csrf) csrf=data.csrf;
     return {status:response.status,data,headers:response.headers};
   }
   return Object.assign(call,{
@@ -344,7 +348,8 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   const env={CMS_GITHUB_REPOSITORY:'example/site',CMS_GITHUB_APP_ID:'1',CMS_GITHUB_INSTALLATION_ID:'2',CMS_GITHUB_KEY_FILE:key};
   const existingInstallation=githubFixture(pair.privateKey,{actions:false});
   const legacyGitHub=await createGitHub(env,existingInstallation.fetcher);
-  assert.equal((await legacyGitHub.request('/actions/workflows/validate.yml/runs?branch=main&event=push',{allow:[403]})).status,403);
+  const legacyRepository=createRepository(legacyGitHub,stagePhotos());
+  assert.deepEqual(await legacyRepository.workflowProgress(existingInstallation.base()),{state:'unavailable',reason:'access'});
   const publicRepo=async (url,options)=>url.endsWith('/repos/example/site')?Response.json({private:false}):git.fetcher(url,options);
   await assert.rejects(createGitHub(env,publicRepo),/private GitHub repository/);
   const github=await createGitHub(env,git.fetcher);
@@ -359,12 +364,21 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   await once(server,'listening');
   const origin='http://127.0.0.1:'+server.address().port;
   const cmsEnv={CMS_ORIGIN:origin,SITE_URL:'https://workspace.test.invalid',CMS_SESSION_SECRET:randomBytes(32).toString('hex')};
+  let mapLookups=0;
+  let liveMarker=null;
   const app=createApp({accounts,github,env:cmsEnv,ratesFetch,
+    deliveryFetch:async (url,options)=>{
+      assert.equal(url.href,'https://workspace.test.invalid/cms-revision.json');
+      assert.equal(options.redirect,'error');
+      return liveMarker?Response.json(liveMarker):new Response(null,{status:404});
+    },
     mapFetch:async url=>{
+      mapLookups++;
       assert.equal(url.searchParams.get('countrycodes'),'sg');
+      assert.equal(url.searchParams.get('q'),'Centennial Tower, 3 Temasek Avenue, Singapore');
       return Response.json([{display_name:'Missing latitude',lat:'',lon:'103.9'},
         {display_name:'Out of range',lat:'91',lon:'103.9'},
-        {display_name:'Test Street',lat:'1.3',lon:'103.9'}]);
+        {display_name:'Centennial Tower',lat:'1.3',lon:'103.9'}]);
     },translatorFetch:async(url,options)=>{
       assert.equal(url.hostname,'api.cognitive.microsofttranslator.com');
       assert.equal(url.searchParams.get('to'),'zh-Hant');
@@ -422,9 +436,13 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   cmsEnv.CMS_TRANSLATOR_KEY='fixture-only';
   assert.deepEqual(await staff.expect(ceo+'/translate',200,translation),{texts:['會議室']});
   delete cmsEnv.CMS_TRANSLATOR_KEY;
-  const search={method:'POST',body:{market:'sg',address:'Test Street'}};
+  const search={method:'POST',body:{market:'sg',address:'Centennial Tower, 21st Floor, 3 Temasek Avenue, Singapore (Testing Edit)'}};
+  const pin={matches:[{label:'Centennial Tower',lat:1.3,lon:103.9}]};
   await viewer.expect(ceo+'/map-matches',403,search);
-  assert.deepEqual(await staff.expect(ceo+'/map-matches',200,search),{matches:[{label:'Test Street',lat:1.3,lon:103.9}]});
+  assert.deepEqual(await staff.expect(ceo+'/map-matches',200,search),pin);
+  assert.deepEqual(await staff.expect(ceo+'/map-matches',200,{...search,body:{...search.body,
+    address:'Centennial Tower, #21-01, 3 Temasek Avenue, Singapore'}}),pin);
+  assert.equal(mapLookups,1);
   const beforeViewerWrites=git.writes.length;
   assert.equal((await save(viewer,ceo,version,'contact','main',null)).status,403);
   await submit(viewer,ceo,version,403);
@@ -529,7 +547,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
 
   const home=await staff.expect(ceo+'/preview',200,{method:'POST',body:{review:true,workspace:'home'}});
   assert.equal(home.locale,'en-sg');
-  assert.deepEqual(home.regions.find(region=>region.code==='sg').editions.map(([id])=>id),['zh-sg','en-sg']);
+  assert.deepEqual(home.regions.find(region=>region.code==='sg').editions.map(([id])=>id),['zh-sg','zh-hant-sg','en-sg']);
   assert.deepEqual(home.regions.find(region=>region.code==='my').editions.map(([id])=>id),['ms-my','en-my']);
   const sameHome=await staff.expect(ceo+'/preview',200,{method:'POST',body:{page:'index.html',locale:'en-sg',review:true,workspace:'home'}});
   assert.deepEqual(sameHome,home);
@@ -544,6 +562,17 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   assert.notEqual(newer.url,unsaved.url);
   assert.doesNotMatch((await unsavedClient.expect(newer.url)).toString(),/Unsaved preview test/);
   assert.match(await reviewHtml(),/Unsaved preview test/);
+
+  // A removal saved by an older editor must stop serving the page without a redirect.
+  const removed=await unsavedClient.expect(ceo+'/preview',200,{method:'POST',body:{review:true,page:'index.html',locale:'en-sg',
+    change:{version:change.version,category:'offices',id:'centennial-tower',value:{archived:true,redirect:'menara-maxis-26th'}}}});
+  const removedRoot=removed.url.slice(0,-'/en-sg/'.length);
+  for (const route of ['/ceosuite/location/centennial-tower.html','/en-sg/location/centennial-tower/']) {
+    const response=await fetch(origin+removedRoot+route,{headers:{cookie:unsavedClient.getCookie()},redirect:'manual'});
+    assert.equal(response.status,404,route);
+    assert.equal(response.headers.get('location'),null,route);
+  }
+  await unsavedClient.expect(removedRoot+'/ceosuite/404.html');
   await unsavedClient.expect('/api/logout',204,{method:'POST',body:{}});
   await unsavedClient.expect(unsaved.url,404);
   assert.equal(git.writes.length,writesBeforePreview);
@@ -635,6 +664,35 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
   assert.equal(delivered.commit,git.base());
   assert.deepEqual(Object.keys(delivered.liveRevisions).sort(),['ceosuite','workwise']);
   assert.equal(git.writes.slice(writes).filter(row=>row.endpoint==='/git/refs/heads/main').length,1);
+
+  git.setWorkflow(delivered.commit,'testing',{completed:3,total:14});
+  const publicationPath=ceo+'/publication';
+  const [authorStatus,viewerStatus]=await Promise.all([dual.expect(publicationPath),viewer.expect(publicationPath)]);
+  assert.deepEqual(viewerStatus,authorStatus);
+  assert.equal(authorStatus.id,delivered.commit);
+  assert.equal(authorStatus.state,'testing');
+  assert.deepEqual(authorStatus.testProgress,{completed:3,total:14});
+  assert(!authorStatus.checksUrl);
+  await outside.expect(publicationPath,401);
+  await workwise.expect(publicationPath,403);
+  assert.equal((await workwise.expect(wise+'/publication')).id,delivered.commit);
+
+  git.setWorkflow(delivered.commit,'testing',{completed:8,total:14});
+  await delay(5100);
+  assert.deepEqual((await viewer.expect(publicationPath)).testProgress,{completed:8,total:14});
+
+  git.setWorkflow(delivered.commit,'passed');
+  liveMarker={commit:'0'.repeat(40),brands:delivered.liveRevisions};
+  await delay(5100);
+  assert.equal((await viewer.expect(publicationPath)).state,'deploying');
+
+  liveMarker={...liveMarker,commit:delivered.commit,builtAt:Date.now()};
+  await delay(5100);
+  const complete=await viewer.expect(publicationPath);
+  assert.equal(complete.state,'published');
+  assert.equal(complete.finishedAt,liveMarker.builtAt);
+  assert.equal(complete.startedAt,authorStatus.startedAt);
+  assert.deepEqual(await dual.expect(publicationPath),complete);
   assert(!git.writes.slice(writes).some(row=>row.endpoint==='/pulls'));
   for(const route of [ceo,wise]) {
     const history=await dual.expect(route+'/deployments');

@@ -18,7 +18,7 @@ The older brand phrase catalogs and `interface.json` remain historical/reference
 
 ## Country and language behavior
 
-CEO SUITE advertises ten official regions, including Japan, with each region's actual official language menu. This replaces the earlier invented English/Simplified/Traditional combination for every country. Old synthetic URLs continue working through an actual supported regional edition; canonical URLs and advertised language alternatives identify those real editions.
+CEO SUITE advertises ten official regions, including Japan, with each region's actual official language menu. This replaces the earlier invented English/Simplified/Traditional combination for every country. Old synthetic URLs continue working through an actual supported regional edition. Singapore enables English, Simplified Chinese, and Traditional Chinese by default. English is the first visitor language, and `/zh-sg/` remains the Simplified Chinese URL. The Traditional Chinese edition uses the verified Singapore Chinese source when separate Traditional Chinese copy has not been supplied in the CMS.
 
 Work Wise retains its Hong Kong interface and its official English, Traditional Chinese and Simplified Chinese choices. Historical official English country editions remain resolvable. Several other country links on the official Work Wise site return 404 or redirect to Hong Kong; the project does not fabricate Malay, Korean, Indonesian, Filipino or Japanese Work Wise pages for those broken links.
 

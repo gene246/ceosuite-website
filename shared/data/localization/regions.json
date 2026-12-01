@@ -10,6 +10,7 @@
         "defaultLocale": "en-sg",
         "locales": [
           "zh-sg",
+          "zh-hant-sg",
           "en-sg"
         ]
       },
@@ -517,6 +518,7 @@
       },
       "zh-hant-sg": {
         "region": "sg",
+        "managed": true,
         "label": "繁體中文",
         "shortLabel": "繁",
         "phone": "tel:+6591829667",

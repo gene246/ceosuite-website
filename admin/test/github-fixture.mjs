@@ -7,12 +7,13 @@ const absent=(status=404)=>new Response(null,{status});
 export function githubFixture(privateKey,{actions=true}={}) {
   const refs=new Map(), trees=new Map(), commits=new Map(), blobs=new Map(), pulls=new Map();
   const writes=[];
+  const workflows=new Map();
   let next=0, tokenCount=0, rejectPublication=false;
   const id=()=> (++next).toString(16).padStart(40,'0');
   const tree=(files=new Map())=>{const sha=id();trees.set(sha,files);return sha;};
   const commit=(files,parents=[],message='fixture base')=>{
     const sha=id();
-    const committer={date:new Date(Date.UTC(2026,10,26,0,next)).toISOString()};
+    const committer={date:new Date(message.startsWith('CMS publish: ')?Date.now():Date.UTC(2026,10,26,0,next)).toISOString()};
     commits.set(sha,{sha,tree:{sha:tree(files)},message,committer,parents:parents.map(sha=>({sha}))});
     return sha;
   };
@@ -49,7 +50,28 @@ export function githubFixture(privateKey,{actions=true}={}) {
       assert.equal(address.searchParams.get('branch'),'main');
       assert.equal(address.searchParams.get('event'),'push');
       if(!actions) return absent(403);
-      return json({workflow_runs:commits.has(address.searchParams.get('head_sha'))?[{status:'completed',conclusion:'success'}]:[]});
+      const sha=address.searchParams.get('head_sha');
+      const {phase}=workflows.get(sha)||{};
+      const id=Number.parseInt(sha,16);
+      const run=phase==='testing'||phase==='queued'?{id,status:phase==='testing'?'in_progress':'queued'}:
+        {id,status:'completed',conclusion:phase==='failed'?'failure':'success'};
+      return json({workflow_runs:commits.has(sha)&&phase!=='waiting'?[run]:[]});
+    }
+    if(/^\/actions\/runs\/\d+\/jobs$/.test(endpoint)) {
+      assert.equal(address.searchParams.get('filter'),'latest');
+      const id=Number(endpoint.split('/')[3]);
+      const progress=workflows.get(id.toString(16).padStart(40,'0'))?.progress;
+      if(!progress) return json({total_count:0,jobs:[]});
+      const steps=Array.from({length:progress.total},(_,index)=>({
+        name:'Internal step '+index,status:index<progress.completed?'completed':'in_progress',
+      }));
+      steps.push({name:'Review branch check',status:'completed',conclusion:'skipped'});
+      return json({total_count:1,jobs:[{name:'Internal job',steps}]});
+    }
+    if(endpoint.startsWith('/compare/')) {
+      const [previous,live]=endpoint.slice('/compare/'.length).split('...');
+      if(!commits.has(previous)||!commits.has(live)) return absent();
+      return json({status:includes(live,previous)?'ahead':'behind'});
     }
     if(endpoint.startsWith('/git/ref/heads/')) {
       const sha=refs.get(endpoint.slice('/git/ref/heads/'.length));
@@ -147,5 +169,5 @@ export function githubFixture(privateKey,{actions=true}={}) {
   function read(file,ref=base()) {
     return blobs.get(files(ref)?.get(file));
   }
-  return {fetcher,rejectPublication:value=>{rejectPublication=value;},writes,merge,read,base,get tokens(){return tokenCount;}};
+  return {fetcher,setWorkflow:(sha,phase,progress)=>workflows.set(sha,{phase,progress}),rejectPublication:value=>{rejectPublication=value;},writes,merge,read,base,get tokens(){return tokenCount;}};
 }
