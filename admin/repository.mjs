@@ -1,7 +1,8 @@
 import {brands,keysOf,maxImageBytes,maxSnapshotBytes} from '../scripts/cms/snapshot.mjs';
 import {contentFile,decodeBrandFile,photoFile,photoType,snapshotFor} from '../scripts/cms/content.mjs';
 import {ContentError,validateSnapshot} from '../scripts/cms/validate.mjs';
-import {prepareSnapshot} from '../scripts/cms/managed.mjs';
+import {draftIdentity,prepareSnapshot} from '../scripts/cms/managed.mjs';
+import {rebindPageRecords} from '../scripts/cms/baseline.mjs';
 import {oid} from './github.mjs';
 
 const reviewRef=brand=>'cms-review/'+brand;
@@ -70,11 +71,13 @@ export function createRepository({base,owner,repo,request},staged) {
   async function readState(brand) {
     const [baseCommit,head]=await Promise.all([getRef(base),getRef(reviewRef(brand),true)]);
     const sources=await Promise.all(brands.map(site=>readBrand(site,baseCommit)));
-    const published=Object.fromEntries(brands.map((site,i)=>[site,sources[i].content]));
-    const publishedFile=sources[brands.indexOf(brand)];
-    const {content:draft,hiddenVersions}=head?await readBrand(brand,head):publishedFile;
+    const published=Object.fromEntries(brands.map((site,i)=>[site,rebindPageRecords(site,sources[i].content)]));
+    const raw=sources[brands.indexOf(brand)];
+    const publishedFile={...raw,content:published[brand]};
+    const {content:draft,hiddenVersions}=head?await readBrand(brand,head):raw;
     const version=head?baseCommit+':'+head:baseCommit;
-    return {baseCommit,head,published,publishedFile,draft:omitRetiredListing(brand,draft),hiddenVersions,version};
+    return {baseCommit,head,published,publishedFile,publishedRevision:draftIdentity(raw.content),
+      draft:omitRetiredListing(brand,rebindPageRecords(brand,draft)),hiddenVersions,version};
   }
 
   async function checkBase(brand,state) {
@@ -84,8 +87,11 @@ export function createRepository({base,owner,repo,request},staged) {
       throw conflict('This review branch was edited outside the CMS. Resolve it in GitHub before saving.');
     if(!conditionsChanged(state)) return;
     const priorBase=checkedOid(previous.parents?.[0]?.sha);
-    if(priorBase!==state.baseCommit && !equal(state.publishedFile,await readBrand(brand,priorBase)))
-      throw conflict('Published content for this brand changed while this draft was open. Resolve the review branch in GitHub.');
+    if(priorBase!==state.baseCommit) {
+      const prior=await readBrand(brand,priorBase);
+      if(!equal(state.publishedFile,{...prior,content:rebindPageRecords(brand,prior.content)}))
+        throw conflict('Published content for this brand changed while this draft was open. Resolve the review branch in GitHub.');
+    }
   }
 
   async function image(key,ref) {
@@ -178,8 +184,11 @@ export function createRepository({base,owner,repo,request},staged) {
       tree:checkedOid(tree.sha),parents:[first.baseCommit]}});
     const sha=checkedOid(value.sha);
     for(const [brand,state] of states) if(await getRef(reviewRef(brand),true)!==state.head) throw stale();
-    const result=await request(refEndpoint(base),{method:'PATCH',body:{sha,force:false},allow:[409,422]});
-    if(result.status>=400) throw stale();
+    const result=await request(refEndpoint(base),{method:'PATCH',body:{sha,force:false},allow:[403,409,422]});
+    if(result.status>=400) {
+      if(await getRef(base)!==first.baseCommit) throw stale();
+      throw conflict('GitHub blocked publication to '+base+'. Your drafts are saved. Ask the repository administrator to check the branch rules and CMS app access.');
+    }
     const checksUrl=repoUrl+'/commit/'+sha+'/checks';
     return {commit:sha,checksUrl,drafts:Object.fromEntries([...states].map(([brand,state])=>[brand,{
       ...draftResult(state),version:state.head?sha+':'+state.head:sha,changed:false,checksUrl
@@ -363,6 +372,18 @@ export function createRepository({base,owner,repo,request},staged) {
     throw conflict('GitHub could not open the review. Check the branch in GitHub and try again.');
   }
 
+  async function includesCommit(commit,head) {
+    if(commit===head) return true;
+    const {status,value}=await request('/compare/'+checkedOid(commit)+'...'+checkedOid(head)+'?per_page=1',{allow:[404,409,422]});
+    return status===200&&['ahead','identical'].includes(value.status);
+  }
+
+  async function publishedAt(ref,state) {
+    if(ref===state.baseCommit) return state.published;
+    if(!await includesCommit(ref,state.baseCommit)) return null;
+    return Object.fromEntries(await Promise.all(brands.map(async brand=>[brand,(await readBrand(brand,ref)).content])));
+  }
+
   async function workflowStatus(sha) {
     const query=new URLSearchParams({head_sha:sha,branch:base,event:'push',per_page:'1'});
     const {status,value}=await request('/actions/workflows/validate.yml/runs?'+query,{allow:[403,404]});
@@ -384,7 +405,7 @@ export function createRepository({base,owner,repo,request},staged) {
   }
 
   return {readState,save,saveBatch,publish,publishMany,submit,status,workflowStatus,readMedia,readDraftMedia,history,changeVersion,versionMedia,
-    deployments,deployment,revertDeployment,deploymentMedia};
+    deployments,deployment,revertDeployment,deploymentMedia,includesCommit,publishedAt};
 }
 
 export const missingVersion=()=>Object.assign(new Error('This version is unavailable. Return to Deployment History and open it again.'),{status:404});

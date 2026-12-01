@@ -623,12 +623,26 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
     contentPhotos.push(photo);
   }
   await staff.expect('/api/publish',403,{method:'POST',body:{versions:preparedVersions}});
+  const previouslyLive=git.base();
+  git.rejectPublication(true);
+  const blocked=await dual.expect('/api/publish',409,{method:'POST',body:{versions:preparedVersions}});
+  assert.match(blocked.error,/GitHub blocked publication.*drafts are saved.*branch rules/);
+  assert.equal(git.base(),previouslyLive);
+  assert.equal((await dual.expect(ceo+'/editor')).draft.version,preparedVersions.ceosuite);
+  git.rejectPublication(false);
   const writes=git.writes.length;
   const delivered=await dual.expect('/api/publish',200,{method:'POST',body:{versions:preparedVersions}});
   assert.equal(delivered.commit,git.base());
   assert.deepEqual(Object.keys(delivered.liveRevisions).sort(),['ceosuite','workwise']);
   assert.equal(git.writes.slice(writes).filter(row=>row.endpoint==='/git/refs/heads/main').length,1);
   assert(!git.writes.slice(writes).some(row=>row.endpoint==='/pulls'));
+  assert.deepEqual(await dual.expect(ceo+'/ci-status/'+previouslyLive+'?live='+delivered.commit),{state:'included'});
+  const priorHome=await dual.expect(ceo+'/preview',200,{method:'POST',body:{review:true,workspace:'home',liveCommit:previouslyLive}});
+  assert.equal(priorHome.live,true);
+  assert.doesNotMatch((await dual.expect(priorHome.url)).toString(),/ceosuite published together/);
+  const currentHome=await dual.expect(ceo+'/preview',200,{method:'POST',body:{review:true,workspace:'home',liveCommit:delivered.commit}});
+  assert.equal(currentHome.live,true);
+  assert.match((await dual.expect(currentHome.url)).toString(),/ceosuite published together/);
   for(const route of [ceo,wise]) {
     const history=await dual.expect(route+'/deployments');
     assert.equal(history.entries[0].id,delivered.commit);

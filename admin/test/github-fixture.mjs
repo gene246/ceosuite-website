@@ -7,7 +7,7 @@ const absent=(status=404)=>new Response(null,{status});
 export function githubFixture(privateKey,{actions=true}={}) {
   const refs=new Map(), trees=new Map(), commits=new Map(), blobs=new Map(), pulls=new Map();
   const writes=[];
-  let next=0, tokenCount=0;
+  let next=0, tokenCount=0, rejectPublication=false;
   const id=()=> (++next).toString(16).padStart(40,'0');
   const tree=(files=new Map())=>{const sha=id();trees.set(sha,files);return sha;};
   const commit=(files,parents=[],message='fixture base')=>{
@@ -50,6 +50,11 @@ export function githubFixture(privateKey,{actions=true}={}) {
       assert.equal(address.searchParams.get('event'),'push');
       if(!actions) return absent(403);
       return json({workflow_runs:commits.has(address.searchParams.get('head_sha'))?[{status:'completed',conclusion:'success'}]:[]});
+    }
+    if(endpoint.startsWith('/compare/')) {
+      const [before,after]=endpoint.slice('/compare/'.length).split('...');
+      if(!commits.has(before)||!commits.has(after)) return absent();
+      return json({status:before===after?'identical':includes(after,before)?'ahead':'diverged'});
     }
     if(endpoint.startsWith('/git/ref/heads/')) {
       const sha=refs.get(endpoint.slice('/git/ref/heads/'.length));
@@ -110,6 +115,7 @@ export function githubFixture(privateKey,{actions=true}={}) {
     if(endpoint.startsWith('/git/refs/heads/') && method==='PATCH') {
       assert.equal(input.force,false);
       const branch=endpoint.slice('/git/refs/heads/'.length);
+      if(branch==='main'&&rejectPublication) return absent(422);
       const head=refs.get(branch);
       if(!head) return absent();
       if(!includes(input.sha,head)) return absent(422);
@@ -146,5 +152,5 @@ export function githubFixture(privateKey,{actions=true}={}) {
   function read(file,ref=base()) {
     return blobs.get(files(ref)?.get(file));
   }
-  return {fetcher,writes,merge,read,base,get tokens(){return tokenCount;}};
+  return {fetcher,rejectPublication:value=>{rejectPublication=value;},writes,merge,read,base,get tokens(){return tokenCount;}};
 }

@@ -97,6 +97,13 @@ export function fieldsIn(html, changes, annotate=false, base, fixed=false) {
   const stack = [];
   const fields = {};
   const tokens = html.match(htmlTokens) || [];
+  if(changes&&Object.keys(changes).length) changes=rebindFields(fieldsIn(html,undefined,false,base),changes);
+  const anchors=new Map();
+  for(const tag of tokens) {
+    if(!/^<[a-z]/i.test(tag)) continue;
+    const anchor=attribute(tag,'data-cms-key')||attribute(tag,'id');
+    if(anchor) anchors.set(anchor,(anchors.get(anchor)||0)+1);
+  }
   let section = 'Page title';
   let position = 0;
   let description=false,headEnd=-1;
@@ -171,12 +178,15 @@ export function fieldsIn(html, changes, annotate=false, base, fixed=false) {
     const parent = stack.at(-1);
     if (!value || !parent || !textTags.has(parent.tag) || stack.some(entry => entry.excluded) ||
         !stack.some(entry => ['main','body','title'].includes(entry.tag)) || !/[\p{L}\p{N}]/u.test(value)) continue;
-    const binding='text-'+position+'-'+index;
-    const id = binding+'-'+fingerprint(value);
+    const anchor=attribute(tokens[parent.index],'data-cms-key')||attribute(tokens[parent.index],'id');
+    const explicit=anchors.get(anchor)===1&&/^[a-z][a-z0-9-]{0,80}$/i.test(anchor);
+    const legacyId='text-'+position+'-'+index+'-'+fingerprint(value);
+    const binding=explicit?'text-key-'+anchor:'text-'+position+'-'+index;
+    const id=explicit?binding+'-'+(parent.copyCount=(parent.copyCount||0)+1):legacyId;
     const listed=stack.some(entry=>entry.listed);
     if (!listed&&/^h[1-3]$/.test(parent.tag)) section = value.slice(0,100);
     const fixedSection=stack.findLast(entry=>entry.fixedSection)?.fixedSection;
-    if(!listed) fields[id] = {section:fixedSection||section,binding,label:parent.price?'Price':parent.tag === 'title' ? 'Browser title' :
+    if(!listed) fields[id] = {section:fixedSection||section,binding,legacyId,label:parent.price?'Price':parent.tag === 'title' ? 'Browser title' :
       /^h[1-6]$/.test(parent.tag) ? 'Heading' : parent.tag==='a' ? 'Link label' : 'Text',value};
     if(fixed&&!listed&&parent.tag!=='title') {
       const item=fields[id];
@@ -269,4 +279,41 @@ export function runtimeFields(brand,file,locale) {
 export function pageFields(brand,file,locale,fixed=false) {
   return {...fieldsIn(pageSource(brand,file,locale),undefined,false,fieldBase(brand,file),fixed),...runtimeFields(brand,file,locale)};
 }
+const legacyField=/^(text|photo|alt)-\d+(?:-\d+)?-([a-f0-9]{12})$/;
+
+export function rebindFields(catalog,edits) {
+  let result=edits;
+  for(const [oldId,value] of Object.entries(edits)) {
+    if(Object.hasOwn(catalog,oldId)) continue;
+    const exact=Object.entries(catalog).filter(([,item])=>item.legacyId===oldId);
+    const fingerprint=legacyField.exec(oldId);
+    const matches=exact.length||!fingerprint?exact:Object.entries(catalog).filter(([id,item])=>{
+      const current=legacyField.exec(item.legacyId||id);
+      return current?.[1]===fingerprint[1]&&current[2]===fingerprint[2];
+    });
+    if(matches.length!==1||Object.hasOwn(result,matches[0][0])) continue;
+    if(result===edits) result={...edits};
+    result[matches[0][0]]=value;
+    delete result[oldId];
+  }
+  return result;
+}
+
+export function rebindPageRecords(brand,data) {
+  let result=data;
+  if(!data.pages||typeof data.pages!=='object'||Array.isArray(data.pages)) return result;
+  const pages=new Set(pageList(brand));
+  for(const [file,editions] of Object.entries(data.pages)) {
+    if(!pages.has(file)||!editions||typeof editions!=='object'||Array.isArray(editions)) continue;
+    for(const [locale,edits] of Object.entries(editions)) {
+      if(!edits||typeof edits!=='object'||Array.isArray(edits)) continue;
+      const rebound=rebindFields(pageFields(brand,file,locale),edits);
+      if(rebound===edits) continue;
+      if(result===data) result={...data,pages:{...data.pages}};
+      result.pages[file]={...result.pages[file],[locale]:rebound};
+    }
+  }
+  return result;
+}
+
 export const fieldBase=(brand,file)=>'https://content.invalid/'+brand+'/'+file;

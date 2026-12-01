@@ -282,3 +282,38 @@ test('photo fields survive locale URL normalization and publish the replacement,
   assert(visual.includes('data-cms-photo="'+id+'"'));
   assert.match(visual,/src="\/shared\/old.jpg"/);
 });
+
+test('page field overrides survive unrelated markup and explicitly keyed copy changes',()=>{
+  const before='<main><h1>Workspace headline</h1><p>Original summary</p></main>';
+  const after='<main><aside></aside><h1 data-cms-key="workspace-title">Workspace headline</h1><p>Original summary</p></main>';
+  const old=Object.keys(fieldsIn(before))[0];
+  assert.match(fieldsIn(after,{[old]:'Saved heading'}),/Saved heading/);
+  const keyed=Object.keys(fieldsIn(after))[0];
+  assert.match(fieldsIn(after.replace('Workspace headline','New source heading'),{[keyed]:'Saved heading'}),/Saved heading/);
+  const ambiguous='<main><div></div><h1>Workspace headline</h1><h1>Workspace headline</h1></main>';
+  assert.doesNotMatch(fieldsIn(ambiguous,{[old]:'Saved heading'}),/Saved heading/);
+});
+
+test('news and archive settings render by edition with safe article formatting',()=>{
+  const brand='workwise';
+  const snapshot=emptySnapshot();
+  snapshot.brands[brand].lists['news/office-update']={
+    title:'English news',date:'2026-12-01',body:'## Office update\n- [Contact us](/workwise/en-hk/)\n- [Unsafe](javascript:alert)\n\n<example>',
+    bodyFormat:'markdown',translations:{'zh-hk':{title:'辦公室新聞',summary:'辦公室摘要',body:'## 辦公室消息\n- 會議室'}},
+  };
+  snapshot.brands[brand].lists['news-settings/archive']={
+    title:'Workspace News',summary:'Updates from our workspaces',translations:{'zh-hk':{title:'工作空間新聞',summary:'工作空間更新'}},
+  };
+  const context=prepareSnapshot(snapshot);
+  const article=locale=>renderLocalePage({brand,locale,internal:'news/office-update.html'},context);
+  assert.match(article('en-hk'),/<h2>Office update<\/h2><ul><li><a href="/);
+  assert.match(article('en-hk'),/&lt;example&gt;/);
+  assert.doesNotMatch(article('en-hk'),/href="javascript:/i);
+  assert.match(article('zh-hk'),/<h1 data-cms-copy>辦公室新聞<\/h1>/);
+  assert.match(article('zh-hk'),/<h2>辦公室消息<\/h2><ul><li>會議室<\/li><\/ul>/);
+  const archive=renderLocalePage({brand,locale:'zh-hk',internal:'news.html'},context);
+  assert.match(archive,/工作空間新聞/);
+  assert.match(archive,/content="工作空間更新"/);
+  assert.match(archive,/辦公室新聞/);
+  assert.match(article('zh-hans'),/English news/);
+});

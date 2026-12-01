@@ -21,6 +21,61 @@ const hasClass=(node,name)=>node?.classes.includes(name);
 const plainText=html=>decode(html.replace(/<\/(?:p|h[1-6]|li|ul|ol|blockquote)\s*>|<br\s*\/?\s*>/gi,'\n')
   .replace(/<[^>]*>/g,'').split('\n').map(line=>line.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n'));
 const paragraphs=text=>text.split(/\n+/).filter(line=>line.trim()).map(line=>'<p>'+esc(line)+'</p>').join('');
+function articleLink(value) {
+  try {
+    const url=new URL(value,'https://content.invalid/');
+    if(!value||/[\s\\\x00-\x1f]/.test(value)||value.startsWith('//')||
+      !['http:','https:','mailto:','tel:'].includes(url.protocol)||url.username||url.password) return '';
+    return value.replaceAll('(','%28').replaceAll(')','%29');
+  } catch {return '';}
+}
+
+function articleEditorCopy(html) {
+  return plainText(html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi,(_tag,attrs,contents)=>{
+    const label=plainText(contents).replaceAll('[','').replaceAll(']','');
+    const href=articleLink(attributes('<a '+attrs+'>','href'));
+    return href&&label?'['+label+']('+href+')':contents;
+  }).replace(/<h([1-6])\b[^>]*>/gi,(_tag,level)=>'\n'+'#'.repeat(Math.max(2,Number(level)))+' ')
+    .replace(/<(ul|ol)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi,(_tag,list,contents)=>{
+      let index=0;
+      return contents.replace(/<li\b[^>]*>/gi,()=>'\n'+(list.toLowerCase()==='ol'?++index+'. ':'- '));
+    }));
+}
+
+function articleBody(item) {
+  if(item.bodyFormat!=='markdown') return paragraphs(item.body);
+  const inline=text=>{
+    let end=0;
+    const output=[];
+    for(const match of text.matchAll(/\[([^\]\r\n]+)\]\(([^()\s]+)\)/g)) {
+      const href=articleLink(match[2]);
+      output.push(esc(text.slice(end,match.index)),href?'<a href="'+esc(href)+'">'+esc(match[1])+'</a>':esc(match[0]));
+      end=match.index+match[0].length;
+    }
+    return output.join('')+esc(text.slice(end));
+  };
+  const output=[];
+  let list='';
+  const closeList=()=>{if(list) output.push('</'+list+'>');list='';};
+  for(const input of item.body.split(/\r?\n/)) {
+    const line=input.trim();
+    const bullet=/^(-|\d+\.)\s+(.+)$/.exec(line);
+    if(bullet) {
+      const next=bullet[1]==='-'?'ul':'ol';
+      if(list!==next) {closeList();list=next;output.push('<'+list+'>');}
+      output.push('<li>'+inline(bullet[2])+'</li>');
+      continue;
+    }
+    closeList();
+    if(!line) continue;
+    const heading=/^(#{2,6})\s+(.+)$/.exec(line);
+    const tag=heading?'h'+heading[1].length:'p';
+    output.push('<'+tag+'>'+inline(heading?.[2]||line)+'</'+tag+'>');
+  }
+  closeList();
+  return output.join('');
+}
+
 const photoUrl=key=>'/shared/cms-media/'+key;
 const idFor=value=>createHash('sha256').update(value).digest('hex').slice(0,16);
 const localAsset=(brand,file,value)=>!value?'':new URL(value,'https://site.invalid/'+brand+'/'+file).pathname;
@@ -142,7 +197,7 @@ export function listedBaseline(brand) {
   const catalog={};
   for(const kind of ['blog','news']) for(const row of articleSources(brand,kind)) {
     const id=kind+'/'+row.slug;
-    catalog[id]={title:row.title,summary:row.excerpt||'',body:plainText(row.body||''),date:row.date,
+    catalog[id]={title:row.title,summary:row.excerpt||'',body:articleEditorCopy(row.body||''),date:row.date,
       originalPhoto:localAsset(brand,listPage(brand,kind),row.image)};
   }
   const faq=markup(pageSource(brand,listPage(brand,'faq'),regionalSettings[brand].defaultLocale));
@@ -196,13 +251,14 @@ export function listedTopics(brand) {
 }
 
 const fieldLists={
-  blog:['title','summary','date','body','photo'],news:['title','summary','date','body','photo'],
+  blog:['title','summary','date','body','bodyFormat','photo'],news:['title','summary','date','body','bodyFormat','photo'],
+  'news-settings':['title','summary'],
   faq:['title','body','topic'],showcase:['title','office','photo','position','useBuildingPhoto'],
   clients:['title','photo','position'],testimonials:['title','byline','body','photo','position'],
 };
 const textLimits={title:180,summary:700,body:50000,byline:240};
 const textValid=(value,max)=>typeof value==='string'&&value.length<=max&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
-export function validateLists(brand,data,requireThat) {
+export function validateLists(brand,data,requireThat,validLocale) {
   const records=Object.entries(data.lists||{});
   if(!records.length) return;
   requireThat(records.length<=500,'Too many list changes.');
@@ -212,9 +268,22 @@ export function validateLists(brand,data,requireThat) {
     requireThat(Object.hasOwn(fieldLists,kind)&&!!slug&&slug.length<=110&&slugPattern.test(slug)&&!extra.length&&
       !['constructor','prototype','index'].includes(slug),'Choose a valid list item.');
     const original=baseline[id];
+    const settings=kind==='news-settings';
+    requireThat(!settings||brand==='workwise'&&slug==='archive','Choose the Work Wise News page.');
     requireThat(patch&&typeof patch==='object'&&!Array.isArray(patch)&&
-      Object.keys(patch).length&&Object.keys(patch).every(field=>field==='archived'||fieldLists[kind].includes(field)),
+      Object.keys(patch).length&&Object.keys(patch).every(field=>field==='translations'||field==='archived'&&!settings||fieldLists[kind].includes(field)),
     'That item contains an unsupported field.');
+    if(Object.hasOwn(patch,'bodyFormat'))
+      requireThat(patch.bodyFormat==='markdown'&&Object.hasOwn(patch,'body'),'Choose valid article formatting.');
+    if(Object.hasOwn(patch,'translations')) {
+      const translations=patch.translations;
+      requireThat(translations&&typeof translations==='object'&&!Array.isArray(translations)&&Object.keys(translations).length<=64,'Choose valid language editions.');
+      for(const [locale,edition] of Object.entries(translations)) {
+        requireThat(validLocale(locale)&&edition&&typeof edition==='object'&&!Array.isArray(edition),'Choose a published language edition.');
+        for(const [field,value] of Object.entries(edition)) requireThat(Object.hasOwn(textLimits,field)&&
+          fieldLists[kind].includes(field)&&textValid(value,textLimits[field])&&Boolean(value.trim()),'Enter valid '+field+' text for '+locale+'.');
+      }
+    }
     requireThat(patch.archived===undefined||patch.archived===true,'Invalid removal.');
     if(isArticle(kind)&&!original) requireThat(!Object.hasOwn(routeCatalog[brand],articleFile(kind,slug))&&
       !Object.values(routeCatalog[brand]).some(row=>[row.slug,...Object.values(row.localeSlugs||{})].includes(kind+'/'+slug)),
@@ -226,6 +295,7 @@ export function validateLists(brand,data,requireThat) {
     for(const [key,max] of Object.entries(textLimits)) if(Object.hasOwn(patch,key)) {
       requireThat(textValid(patch[key],max),'Enter valid '+key+' text.');
     }
+    if(settings) continue;
     const item={...original,...patch};
     requireThat(item.title?.trim(),'Enter a name or title.');
     if(isArticle(kind)?!original||original.body||Object.hasOwn(patch,'body'):['faq','testimonials'].includes(kind)) {
@@ -241,6 +311,11 @@ export function validateLists(brand,data,requireThat) {
     if(kind==='showcase') requireThat(typeof item.office==='string'&&slugPattern.test(item.office)&&
       (Object.hasOwn(repoOffices[brand],item.office)||Object.hasOwn(data.offices,item.office)),'Choose a building for the showcase.');
   }
+}
+
+function localizedPatch(patch,locale,article=false) {
+  const edition=patch.translations?.[locale];
+  return edition?{...patch,...edition,...(article&&edition.body?{bodyFormat:'markdown'}:{})}:patch;
 }
 
 function itemsFor(brand,patches,kind) {
@@ -266,8 +341,10 @@ export function prepareLists(brand,patches,routes) {
       if(!routes[file]) routes[file]={slug:kind+'/'+slug,query:'',template:articleSample[brand]};
       if(!item.patch) return original;
       return {...original,slug,kind,title:item.title,date:item.date,excerpt:item.summary||'',
-        image:item.photo?photoUrl(item.photo):original?.image||'',body:Object.hasOwn(item.patch,'body')?paragraphs(item.body):original?.body||'',
-        managed:true,managedFields:Object.keys(item.patch)};
+        image:item.photo?photoUrl(item.photo):original?.image||'',body:Object.hasOwn(item.patch,'body')?articleBody(item):original?.body||'',
+        managed:true,managedFields:Object.keys(item.patch),
+        ...(item.translations?{translations:Object.fromEntries(Object.entries(item.translations).map(([locale,{title,summary}])=>
+          [locale,{title,summary}]))}:{})};
     });
     for(const id of Object.keys(patches).filter(id=>id.startsWith(kind+'/')&&patches[id].archived)) {
       const file=id+'.html';
@@ -444,7 +521,7 @@ function renderArticle(brand,tree,item,kind,locale,fresh) {
   const oldPhoto=tree.find(node=>within(node,main)&&node.name==='img'&&
     (hasClass(node.parent,'mb-5')||node.token.includes('fetchpriority="high"')));
   const title=item.patch.title??(oldTitle&&!fresh?plainText(tree.inside(oldTitle)):item.title);
-  const copy=Object.hasOwn(item.patch,'body')?paragraphs(item.body):body?tree.inside(body):item.baselineBody;
+  const copy=Object.hasOwn(item.patch,'body')?articleBody(item):body?tree.inside(body):item.baselineBody;
   const photo=item.patch.photo?photoUrl(item.patch.photo):oldPhoto&&!fresh?
     localAsset(brand,articleFile(kind,item.slug),attributes(oldPhoto.token,'src')):item.originalPhoto;
   if(fresh) {
@@ -482,6 +559,10 @@ function renderArticle(brand,tree,item,kind,locale,fresh) {
 }
 
 function updateArticleMeta(tree,{title,description,image,canonical}) {
+  const head=tree.find(node=>node.name==='head');
+  if(description&&head&&!head.children.some(node=>node.name==='meta'&&attributes(node.token,'name')==='description')) {
+    tree.replace({start:head.closeStart,end:head.closeStart},'<meta name="description" content="'+esc(description)+'">');
+  }
   if(title!==undefined) tree.fill(tree.find(node=>node.name==='title'),esc(title));
   for(const node of tree.nodes) {
     if(canonical&&node.name==='script'&&attributes(node.token,'type')==='application/ld+json') tree.replace(node,'');
@@ -544,7 +625,9 @@ export function renderLists(source,brand,file,locale,lists,offices) {
   const refreshShowcase=homePage&&Object.values(offices).some(row=>row.office.archived)&&
     Object.entries(listedBaseline(brand)).some(([id,item])=>id.startsWith('showcase/')&&offices[item.office]?.office.archived);
   if(!lists&&!refreshShowcase) return source;
-  const {patches={},articles={},owners}=lists||{};
+  const {patches:allPatches={},articles={},owners}=lists||{};
+  const patches=Object.fromEntries(Object.entries(allPatches).map(([id,patch])=>
+    [id,localizedPatch(patch,locale,isArticle(id.split('/')[0]))]));
   const faqChanges=Object.keys(patches).some(id=>id.startsWith('faq/'));
   const isFaq=file===listPage(brand,'faq')&&faqChanges;
   const homeFaq=brand==='workwise'&&homePage&&faqChanges;
@@ -566,13 +649,17 @@ export function renderLists(source,brand,file,locale,lists,offices) {
     renderArticle(brand,tree,{...baseline,...patches[id],patch:patches[id],slug:article.slug,
       baselineBody:articleSources(brand,kind).find(row=>row.slug===article.slug)?.body},kind,locale,!Object.hasOwn(routeCatalog[brand],file));
   }
-  if(listingKind) renderArticleCards(brand,tree,listingKind,articles[listingKind]);
+  if(listingKind) renderArticleCards(brand,tree,listingKind,articles[listingKind].map(row=>{
+    const patch=patches[listingKind+'/'+row.slug];
+    return patch?{...row,title:patch.title??row.title,excerpt:patch.summary??row.excerpt}:row;
+  }));
   if(listingKind&&brand==='workwise'&&listingKind==='news') {
     const main=tree.find(node=>node.name==='main');
     const heading=tree.find(node=>within(node,main)&&/^h[1-6]$/.test(node.name));
-    const title=locale.startsWith('zh')?'新聞':'News';
-    tree.fill(heading,esc(title));
-    updateArticleMeta(tree,{title:title+' | Work Wise',description:title,image:'',canonical:prefix(brand,locale)+'news/'});
+    const settings=patches['news-settings/archive'];
+    const title=settings?.title||(locale==='zh-hans'?'新闻':locale.startsWith('zh')?'新聞':'News');
+    tree.fill(heading,'<span data-cms-copy>'+esc(title)+'</span>');
+    updateArticleMeta(tree,{title:title+' | Work Wise',description:settings?.summary||title,image:'',canonical:prefix(brand,locale)+'news/'});
   }
   return tree.finish();
 }

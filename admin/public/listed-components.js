@@ -14,7 +14,8 @@ export const listPreviewPage=(brand,kind,id)=>isArticle(kind)&&id? id+'.html':({
   blog:brand==='workwise'?'blogs.html':'blog.html',news:'news.html',
   faq:brand==='workwise'?'faqs.html':'frequently-asked-questions.html',
 })[kind]||'index.html';
-export const listItemLabel=(change,baseline)=>change.value?.title||baseline?.title||change.id.split('/').at(-1).replaceAll('-',' ');
+export const listItemLabel=(change,baseline)=>change.id==='news-settings/archive'?'News Page Settings':
+  change.value?.title||baseline?.title||change.id.split('/').at(-1).replaceAll('-',' ');
 const slugify=text=>text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,95).replace(/^-|-$/g,'');
 const rank=(items,index)=>{
   const before=items[index-1]?.[1].position, after=items[index]?.[1].position;
@@ -22,6 +23,41 @@ const rank=(items,index)=>{
   if(after===undefined) return before+100;
   return (before+after)/2;
 };
+
+export function listTranslations(ctx,form,current,keyLabels,editorValues) {
+  const {state,make,field,editable}=ctx;
+  const details=make('details',null,form);
+  make('summary','Language Editions',details);
+  const editions=structuredClone(current.translations||{});
+  const choices=state.locales.filter(locale=>locale!==state.defaultLocale);
+  const names=new Intl.DisplayNames(['en'],{type:'language'});
+  const select=field(details,'list-locale','Language edition','',
+    {choices:[['','Select an edition'],...choices.map(locale=>[locale,names.of(locale)])]});
+  const fields=make('div',null,details);
+  fields.className='fields listed-fields';
+  function showFields() {
+    fields.replaceChildren();
+    const locale=select.value;
+    if(!locale) return;
+    for(const [key,label] of Object.entries(keyLabels)) {
+      const options={type:key==='title'||key==='byline'?'text':'textarea',maxLength:{title:180,summary:700,body:50000,byline:240}[key]};
+      const input=field(fields,'translated-'+key,label,editions[locale]?.[key]||'',options);
+      input.placeholder=editorValues?.[key]?.value||'Uses the default copy';
+      input.readOnly=!editable;
+      input.oninput=()=>{
+        const values=editions[locale]||{};
+        if(input.value.trim()) values[key]=input.value.trim();
+        else delete values[key];
+        if(Object.keys(values).length) editions[locale]=values;
+        else delete editions[locale];
+      };
+    }
+  }
+  select.disabled=false;
+  select.oninput=event=>event.stopPropagation();
+  select.onchange=event=>{event.stopPropagation();showFields();};
+  return {editions,locale:()=>select.value};
+}
 
 export async function showListed(ctx) {
   const {kind,operation,state,brand,panel,make,editable,field,selectRecord,effective,beginForm,
@@ -91,6 +127,7 @@ export async function showListed(ctx) {
       faq:topic==='Home'?'.ww-faqs':'main',
     })[kind]||'main';
   }
+  let translations;
   const website=(options={})=>{
     const {change,article=false,topic=current.topic}=options;
     siteHeading.textContent=article?'Full Article Preview':listNames[kind]+' on the Website';
@@ -100,7 +137,8 @@ export async function showListed(ctx) {
       return;
     }
     const page=article?listPreviewPage(brand,kind,change?.id||id):sectionPage(topic);
-    return loadActionPreview(frame,{page,records:change?[change]:[],selector:article?'main':sectionTarget(topic),status});
+    return loadActionPreview(frame,{page,records:change?[change]:[],locale:translations?.locale()||undefined,
+      selector:article?'main':sectionTarget(topic),status});
   };
   action(tools,'Show Website Section',()=>website()).className='quiet';
   if(isArticle(kind)&&!adding) action(tools,'Read Full Article',()=>website({article:true})).className='quiet';
@@ -129,7 +167,7 @@ export async function showListed(ctx) {
   const title=input('title',format.title,{required:true,maxLength:180});
   if(format.summary) input('summary',format.summary,{type:'textarea',maxLength:700});
   if(format.byline) input('byline',format.byline,{maxLength:240});
-  if(isArticle(kind)) input('date','Publish Date',{type:'date',required:true});
+  if(isArticle(kind)) input('date','Display Date',{type:'date',required:true});
   if(kind==='faq') {
     const topics=state.faqTopics.map(topic=>[topic,topic.replaceAll('_',' ')]);
     const choice=input('topic','Topic',{required:true,choices:topics});
@@ -151,7 +189,10 @@ export async function showListed(ctx) {
     placement=field(fields,'position','Position',String(index),{choices:Array.from({length:otherItems.length+1},(_,i)=>
       [String(i),i===0?'1 · First':i===otherItems.length?(i+1)+' · Last':String(i+1)])});
   }
-  if(format.body) input('body',format.body,{type:'textarea',required:!isArticle(kind)||adding||Boolean(current.body),maxLength:50000}).rows=isArticle(kind)?12:5;
+  if(format.body) input('body',format.body,{type:'textarea',required:!isArticle(kind)||adding||Boolean(current.body),maxLength:50000,
+    ...(isArticle(kind)?{hint:'Use ## for headings, - or 1. for lists, and [label](link) for links.'}:{})}).rows=isArticle(kind)?12:5;
+  translations=listTranslations(ctx,form,current,Object.fromEntries(Object.entries(format)
+    .filter(([key])=>['title','summary','body','byline'].includes(key))),inputs);
   let photo=current.photo;
   let useBuildingPhoto=current.useBuildingPhoto===true;
   let photoInput;
@@ -205,6 +246,9 @@ export async function showListed(ctx) {
       values.position=next===items.findIndex(([key])=>key===id)?current.position:rank(otherItems,next);
     }
     if(photo) values.photo=photo;
+    if(isArticle(kind)&&values.body!==baseline.body&&(current.bodyFormat==='markdown'||values.body!==current.body))
+      values.bodyFormat='markdown';
+    if(Object.keys(translations.editions).length) values.translations=translations.editions;
     if(useBuildingPhoto&&!photo) values.useBuildingPhoto=true;
     for(const key of Object.keys(values)) if(values[key]===(baseline[key]??'')&&key!=='useBuildingPhoto') delete values[key];
     const value=Object.keys(values).length?values:null;

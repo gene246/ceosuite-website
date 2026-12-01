@@ -1524,19 +1524,22 @@
     }
     function draw() {
       const publishedText=value=>window.SiteLocale?.translate(value||'')||value||'';
+      const locale=document.documentElement.dataset.locale;
+      const articleText=(post,key,source=key)=>post.translations?.[locale]?.[key]??
+        (post.managedFields?.includes(key)?post[source]:publishedText(post[source]));
       const query = new FormData(form);
       const term = String(query.get(kind+'_search') || '').trim().toLowerCase();
       const category = query.get('selected_category');
       const identities=new Set();
       const list = data.filter(post => {
-        if(!(post.title+' '+post.excerpt+' '+publishedText(post.title)+' '+publishedText(post.excerpt)).toLowerCase().includes(term)||
+        if(!(post.title+' '+post.excerpt+' '+articleText(post,'title')+' '+articleText(post,'summary','excerpt')).toLowerCase().includes(term)||
           (category&&category!=='all'&&!pages.find(p=>p.path===kind+'/'+post.slug+'.html')?.categories?.includes(category)))return false;
         const identity=window.SiteLocale?.contentIdentity(kind+'/'+post.slug+'.html')||post.slug;
         if(identities.has(identity))return false;
         identities.add(identity);return true;
       });
       const sort = query.get(kind+'_sorting') || 'newest-to-oldest';
-      list.sort((a,b) => sort === 'a-to-z' ? publishedText(a.title).localeCompare(publishedText(b.title)) : sort === 'z-to-a' ? publishedText(b.title).localeCompare(publishedText(a.title)) :
+      list.sort((a,b) => sort === 'a-to-z' ? articleText(a,'title').localeCompare(articleText(b,'title')) : sort === 'z-to-a' ? articleText(b,'title').localeCompare(articleText(a,'title')) :
         sort === 'oldest-to-newest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date) || rank(a.slug)-rank(b.slug));
       const count = Math.ceil(list.length/9);
       current = Math.max(1,Math.min(current,count));
@@ -1548,13 +1551,13 @@
         const img = copy.querySelector('img'); img.removeAttribute('data-lazy-srcset'); img.removeAttribute('srcset');
         img.removeAttribute('data-lazy-src');
         img.src = post.image ? local(post.image) : local(site==='workwise' ? 'img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg' : '../shared/site-assets/prelive.ceosuite.com/wp-content/uploads/2026/10/Group-11.svg');
-        const title=post.managedFields?.includes('title')?post.title:publishedText(post.title);
+        const title=articleText(post,'title');
         img.alt = title;
         if(!post.image){img.style.objectFit='contain';img.style.padding='40px';img.style.background='#f6f1e9';img.style.boxSizing='border-box';}
         copy.querySelector('h6').textContent = title;
         copy.querySelector('p').textContent = post.date.split('-').reverse().join('/');
         const description = copy.querySelector('h6 + div');
-        if (description) description.textContent = post.managedFields?.includes('summary')?post.excerpt:publishedText(post.excerpt);
+        if (description) description.textContent = articleText(post,'summary','excerpt');
         return copy;
       });
       if (site === 'ceosuite') styleArticleCards(cards);

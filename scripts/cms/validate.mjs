@@ -1,5 +1,5 @@
 import {brands,categories,exteriorSlot,keyPattern,languagePattern,maxSnapshotBytes,revisionPattern,slugPattern} from './snapshot.mjs';
-import {officeFile,pageFields,pageList,regionBaseline,repoOffices} from './baseline.mjs';
+import {officeFile,pageFields,pageList,rebindFields,regionBaseline,repoOffices} from './baseline.mjs';
 import {regionalSettings,routeCatalog,routeSlug} from '../locale-routes.mjs';
 import {priceModes} from './pricing.mjs';
 import {validateLists} from './listed.mjs';
@@ -74,13 +74,13 @@ export function validateBrand(brand,data,{draft=false}={}) {
     if((category==='lists'||category==='landing')&&!own(data,category)) continue;
     requireThat(object(data[category]), 'Missing '+category+' records.');
   }
-  validateLists(brand,data,requireThat);
   const markets = effectiveMarkets(data.markets);
   function validLocale(locale) {
     const market=markets[locale.split('-').at(-1)];
     return own(regionalSettings[brand].locales,locale) ||
       (brand==='ceosuite' && market?.languages.includes(locale.slice(0,locale.lastIndexOf('-'))));
   }
+  validateLists(brand,data,requireThat,validLocale);
   requireThat(brand==='ceosuite'||!Object.keys(data.markets).length,'Work Wise is Hong Kong only.');
   requireThat(Object.keys(data.markets).length<=64,'Too many markets.');
   for (const [id,row] of Object.entries(data.markets)) {
@@ -213,7 +213,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
     for (const [locale,fields] of Object.entries(locales)) {
       requireThat(validLocale(locale) && object(fields),'Unknown page language.');
       const catalog=pageFields(brand,file,locale);
-      for (const [key,value] of Object.entries(fields)) {
+      for (const [key,value] of Object.entries(rebindFields(catalog,fields))) {
         const requireThat=(ok,message)=>{if(!ok) throw Object.assign(new ContentError(message),{location:{brand,category:'pages',id:file,field:key,edition:locale}});};
         requireThat(own(catalog,key) && validText(value,9000),'A page field changed in the repository. Reopen the page and review the field before publishing.');
         if(catalog[key].kind==='photo') requireThat(keyPattern.test(value)&&value.startsWith(brand+'/'),'Choose an uploaded photo for this site.');

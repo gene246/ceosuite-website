@@ -4,7 +4,7 @@ Report suspected vulnerabilities privately to the repository maintainer through 
 
 Only public contact destinations belong in generated browser configuration. Keep credentials out of browser code, screenshots, logs and documentation. `env.mjs` emits a fixed allow-list; the production build writes it directly into `dist`.
 
-Keep CMS staff hashes, its session secret and the GitHub App private key in the admin service's secret configuration. Use a private GitHub repository for branches containing drafts. Require review and passing checks on the production branch, dismiss stale approvals, and exclude the CMS app from bypass permissions. Keep automatic Render PR previews disabled for drafts. See [the CMS runbook](docs/cms.md).
+Keep CMS staff hashes, its session secret and the GitHub App private key in the admin service's secret configuration. Use a private GitHub repository for branches containing drafts. Review engineering releases through pull requests and require passing checks before Render activates a release. The direct CMS publishing workflow requires a deployment branch that accepts a fast-forward update from the GitHub App. If your policy requires a pull request for every update, use the GitHub review workflow for saved CMS drafts. Keep the CMS app outside branch-rule bypass lists. Keep automatic Render PR previews disabled for drafts. See [the CMS runbook](docs/cms.md).
 
 The CSP allows inline styles for layout and animation. It blocks inline scripts and string evaluation. BrandView needs same-origin framing, and Maps and Matterport have explicit frame permissions.
 

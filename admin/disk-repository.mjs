@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {brands,emptySnapshot,keyPattern,keysOf,maxImageBytes,maxSnapshotBytes,withOptionalCategories} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor,photoType} from '../scripts/cms/content.mjs';
 import {ContentError,validateSnapshot} from '../scripts/cms/validate.mjs';
+import {rebindPageRecords} from '../scripts/cms/baseline.mjs';
 import {applyRecords,historyPageSize,missingVersion} from './repository.mjs';
 import {prepareSnapshot} from '../scripts/cms/managed.mjs';
 
@@ -106,8 +107,8 @@ export async function createDiskRepository(directory,staged,{builder=buildReleas
   async function readState(brand) {
     const {snapshot:current}=await liveState();
     const draftSnapshot=await readSnapshot(draftFile,{optional:true,draft:true})||current;
-    const published=current.brands;
-    const draft=draftSnapshot.brands[brand];
+    const published=Object.fromEntries(brands.map(site=>[site,rebindPageRecords(site,current.brands[site])]));
+    const draft=rebindPageRecords(brand,draftSnapshot.brands[brand]);
     return {draft,published,draftSnapshot,hiddenVersions:[],publishedFile:{hiddenVersions:[]},
       version:digest(published[brand])+':'+digest(draft)};
   }
