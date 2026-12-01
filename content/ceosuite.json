@@ -1,9 +1,27 @@
 {
   "pages": {},
-  "offices": {},
-  "markets": {},
+  "offices": {
+    "lotte-center": {
+      "archived": true
+    }
+  },
+  "markets": {
+    "sg": {
+      "languages": [
+        "zh",
+        "en",
+        "zh-hant"
+      ]
+    }
+  },
   "media": {},
   "contact": {},
+  "lists": {},
+  "landing": {
+    "root": {
+      "locale": "en-my"
+    }
+  },
   "hiddenVersions": [
     "da1d3eac9f6778850315939be6c4142e157ff904"
   ]
