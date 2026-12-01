@@ -565,7 +565,7 @@ test('Editor previews drafts privately, supports legacy reviews and publishes ba
       ceosuite:(await staff.expect(ceo+'/editor')).draft.version,
     }}});
     const {stdout}=await promisify(execFile)('python',[fileURLToPath(new URL('./browser.py',import.meta.url))],{
-      timeout:240000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password,
+      timeout:process.platform==='win32'?480000:240000,env:{...process.env,CMS_BROWSER_ORIGIN:origin,CMS_BROWSER_PASSWORD:password,
         CMS_BROWSER_COOKIE:staff.getCookie(),CMS_BROWSER_EXPECTED:JSON.stringify({...editedCopy,baselineCommit,priorCommit:prior.commit,heading:Object.keys(pageFields['en-sg'])[0],photo:'/shared/cms-media/'+secondPhoto})},
     });
     t.diagnostic(stdout.trim());

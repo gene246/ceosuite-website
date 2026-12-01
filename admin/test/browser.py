@@ -332,9 +332,12 @@ with sync_playwright() as pw:
     expect(history.get_by_text("squash merge", exact=True)).to_have_count(0)
     history.get_by_label("History Source").select_option("1")
     prior = history.locator(f'li[data-version="{inputs["baselineCommit"]}"]')
-    prior.get_by_role("button", name="View Changes").click()
+    with editor.expect_response(lambda response: response.url.endswith("/preview") and
+        (response.request.post_data_json.get("historical") or {}).get("id") == inputs["baselineCommit"], timeout=20000) as prior_preview:
+        prior.get_by_role("button", name="View Changes").click()
+    assert prior_preview.value.ok, prior_preview.value.text()
     expect(editor.get_by_role("link", name="View Git Commit")).to_be_visible()
-    expect(archived.locator("#home-title")).to_be_attached()
+    expect(archived.locator("#home-title")).to_be_attached(timeout=20000)
     editor.get_by_role("button", name="Back to Changes").click()
     prior_cms = history.locator(f'li[data-version="{inputs["priorCommit"]}"]')
     prior_cms.get_by_role("button", name="View Changes").click()
