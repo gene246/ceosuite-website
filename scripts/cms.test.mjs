@@ -317,3 +317,44 @@ test('news and archive settings render by edition with safe article formatting',
   assert.match(archive,/辦公室新聞/);
   assert.match(article('zh-hans'),/English news/);
 });
+
+test('CMS careers and Work Wise listings publish detail pages, directory links and booking categories',()=>{
+  const snapshot=emptySnapshot();
+  snapshot.brands.ceosuite.lists['career/fixture-new-role']={
+    title:'Fixture Operations Role',body:'## Responsibilities\n- Welcome guests',bodyFormat:'markdown',area:'Singapore',
+    applicationLink:'https://example.test/apply',
+  };
+  snapshot.brands.workwise.lists['workspace/fixture-new-room']={
+    title:'Fixture Meeting Space',summary:'A new meeting space',body:'A description',workspaceType:'meeting-room',price:'HKD 200 per hour',
+    translations:{'zh-hk':{title:'會議室測試',body:'## 會議室資料'}},
+  };
+  const context=prepareSnapshot(snapshot);
+  const page=(brand,locale,internal)=>renderLocalePage({brand,locale,internal},context);
+  assert.match(page('ceosuite','en-sg','careers.html'),/href="\/ceosuite\/career\/fixture-new-role\.html">Fixture Operations Role/);
+  const vacancy=page('ceosuite','en-sg','career/fixture-new-role.html');
+  assert.match(vacancy,/<h1>Fixture Operations Role<\/h1>/);
+  assert.match(vacancy,/<h2>Responsibilities<\/h2><ul><li>Welcome guests<\/li><\/ul>/);
+  assert.match(vacancy,/href="https:\/\/example\.test\/apply">Apply/);
+  assert.match(page('workwise','zh-hk','spaces.html'),/href="\/workwise\/product\/fixture-new-room\.html">會議室測試/);
+  const room=page('workwise','zh-hk','product/fixture-new-room.html');
+  assert.match(room,/<h1>會議室測試<\/h1>/);
+  assert.match(room,/HKD 200 per hour/);
+  assert.match(room,/href="\/workwise\/get-in-touch\.html\?type=booking&amp;space=Meeting\+Room#workspace-booking"/);
+  assert.match(buildSitemap('https://preview.example',context),/\/workwise\/zh-hk\/product\/fixture-new-room\//);
+  assert.doesNotMatch(buildSitemap('https://preview.example',context),/\/workwise\/en-sg\/product\/fixture-new-room\//);
+
+  const invalid=structuredClone(snapshot);
+  invalid.brands.workwise.lists['workspace/fixture-new-room'].workspaceType='unknown';
+  assert.throws(()=>prepareSnapshot(invalid),/existing booking category/);
+  invalid.brands.workwise.lists['workspace/fixture-new-room'].workspaceType='meeting-room';
+  invalid.brands.ceosuite.lists['career/fixture-new-role'].applicationLink='javascript:invalid';
+  assert.throws(()=>prepareSnapshot(invalid),/HTTPS application link/);
+
+  snapshot.brands.ceosuite.lists['career/fixture-new-role']={archived:true};
+  snapshot.brands.ceosuite.lists['career/marketing-manager-ceo-suite']={archived:true};
+  const archived=prepareSnapshot(snapshot);
+  assert.equal(archived.routes.ceosuite['career/fixture-new-role.html'],undefined);
+  assert.equal(archived.routes.ceosuite['career/marketing-manager-ceo-suite.html'],undefined);
+  assert.doesNotMatch(renderLocalePage({brand:'ceosuite',locale:'en-sg',internal:'careers.html'},archived),
+    /href="[^"]*career\/(?:fixture-new-role|marketing-manager-ceo-suite)/);
+});

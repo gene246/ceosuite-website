@@ -1134,7 +1134,7 @@ function workspacePreview(parent,kind,historical,versionContent) {
         .map(change=>[state.officeRoutes[change.id]||'location/'+change.id+'.html',summarize(change).label]),
       ...Object.entries(versionContent?.lists||effective('lists')).flatMap(([id,item])=>{
         const kind=id.split('/')[0];
-        if(!['blog','news'].includes(kind)||item.archived||state.lists[id]) return [];
+        if(!['blog','news','career','workspace'].includes(kind)||item.archived||state.lists[id]) return [];
         return [[listPreviewPage(selectedBrand,kind,id),item.title],
           [listPreviewPage(selectedBrand,kind),listNames[kind]]];
       })
@@ -1311,7 +1311,10 @@ async function actionScreen() {
     action(panel,'All Actions',()=>openAction()).className='quiet';
     const grid=make('div',null,panel);
     grid.className='lf-choices action-choices';
-    const options={offices:categories.offices,...(selectedBrand==='ceosuite'?{markets:categories.markets}:{}),...listNames};
+    const listingKind=selectedBrand==='ceosuite'?'career':'workspace';
+    const contentLists=Object.fromEntries(Object.entries(listNames).filter(([key])=>
+      !['career','workspace'].includes(key)||operation!=='edit'&&key===listingKind));
+    const options={offices:categories.offices,...(selectedBrand==='ceosuite'?{markets:categories.markets}:{}),...contentLists};
     if(operation==='edit'&&selectedBrand==='workwise') options.newsSettings='News Page Settings';
     if(operation==='edit') for(const [key,name] of Object.entries(listingEditors)) {
       if(state.pages.some(id=>listingPageGroup(id)===key)) options[key]=name;
@@ -1326,11 +1329,16 @@ async function actionScreen() {
   if(Object.hasOwn(listingEditors,category)) {
     action(panel,'Back to Lists',()=>openAction('edit')).className='quiet back-to-actions';
     make('h2',listingEditors[category],panel);
-    const choices=state.pages.filter(id=>listingPageGroup(id)===category).map(id=>[id,pageLabel(id)])
-      .sort(([,a],[,b])=>a.localeCompare(b));
-    const picker=field(panel,'listingPage',category==='careerPages'?'Vacancy':'Workspace','',
+    const kind=category==='careerPages'?'career':'workspace';
+    const items=effective('lists');
+    const sourcePages=state.pages.filter(id=>listingPageGroup(id)===category&&
+      !items[kind+'/'+id.split('/').at(-1).slice(0,-5)]?.archived).map(id=>[id,pageLabel(id)]);
+    const managedPages=Object.entries(items).filter(([id,item])=>id.startsWith(kind+'/')&&!item.fixed&&!item.archived)
+      .map(([id,item])=>[id,item.title]);
+    const choices=[...sourcePages,...managedPages].sort(([,a],[,b])=>a.localeCompare(b));
+    const picker=field(panel,'listingPage',kind==='career'?'Vacancy':'Workspace','',
       {choices:[['','Select an Item'],...choices]});
-    picker.onchange=task(()=>picker.value&&openListingPage(picker.value));
+    picker.onchange=task(()=>picker.value&&(picker.value.endsWith('.html')?openListingPage(picker.value):openAction('edit',kind,picker.value)));
     return;
   }
   const fixed=['pages','media','contact'].includes(category);

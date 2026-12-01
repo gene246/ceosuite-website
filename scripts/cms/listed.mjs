@@ -15,6 +15,12 @@ const articleFiles={ceosuite:{blog:['blog','CEO_BLOG'],news:['news','CEO_NEWS']}
 const articleSample={ceosuite:'blog/communicate-globally-start-a-conference-call-2.html',workwise:'blog/why-hospitality-led-workspaces-matter.html'};
 const isArticle=kind=>kind==='blog'||kind==='news';
 const isHome=kind=>['showcase','clients','testimonials'].includes(kind);
+const listingTypes={
+  career:{brand:'ceosuite',directory:'career',index:'careers.html'},
+  workspace:{brand:'workwise',directory:'product',index:'spaces.html'},
+};
+const workspaceTypes={coworking:'Coworking','private-offices':'Private Offices','meeting-room':'Meeting Room','virtual-office':'Virtual Office'};
+const listingFile=(kind,slug)=>listingTypes[kind].directory+'/'+slug+'.html';
 export const articleFile=(kind,id)=>kind+'/'+id+'.html';
 const attributes=(token,name)=>decode(token.match(new RegExp('\\s'+name+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))','i'))?.slice(1).find(value=>value!==undefined)||'');
 const hasClass=(node,name)=>node?.classes.includes(name);
@@ -195,6 +201,16 @@ function officeId(brand,href) {
 export function listedBaseline(brand) {
   if(catalogCache[brand]) return catalogCache[brand];
   const catalog={};
+  for(const [kind,{brand:site,directory}] of Object.entries(listingTypes)) {
+    if(site!==brand) continue;
+    for(const [file,row] of Object.entries(routeCatalog[brand])) {
+      if(!file.startsWith(directory+'/')||row.contentAlias||row.query) continue;
+      const slug=file.slice(directory.length+1,-5);
+      const source=pageSource(brand,file);
+      const title=plainText(source.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]||'').split(' | ')[0];
+      catalog[kind+'/'+slug]={title:title||slug.replaceAll('-',' '),fixed:true};
+    }
+  }
   for(const kind of ['blog','news']) for(const row of articleSources(brand,kind)) {
     const id=kind+'/'+row.slug;
     catalog[id]={title:row.title,summary:row.excerpt||'',body:articleEditorCopy(row.body||''),date:row.date,
@@ -253,10 +269,12 @@ export function listedTopics(brand) {
 const fieldLists={
   blog:['title','summary','date','body','bodyFormat','photo'],news:['title','summary','date','body','bodyFormat','photo'],
   'news-settings':['title','summary'],
+  career:['title','summary','body','bodyFormat','photo','area','applicationLink'],
+  workspace:['title','summary','body','bodyFormat','photo','area','price','workspaceType'],
   faq:['title','body','topic'],showcase:['title','office','photo','position','useBuildingPhoto'],
   clients:['title','photo','position'],testimonials:['title','byline','body','photo','position'],
 };
-const textLimits={title:180,summary:700,body:50000,byline:240};
+const textLimits={title:180,summary:700,body:50000,byline:240,area:160,price:160};
 const textValid=(value,max)=>typeof value==='string'&&value.length<=max&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
 export function validateLists(brand,data,requireThat,validLocale) {
   const records=Object.entries(data.lists||{});
@@ -269,6 +287,8 @@ export function validateLists(brand,data,requireThat,validLocale) {
       !['constructor','prototype','index'].includes(slug),'Choose a valid list item.');
     const original=baseline[id];
     const settings=kind==='news-settings';
+    const listing=Object.hasOwn(listingTypes,kind)?listingTypes[kind]:null;
+    requireThat(!listing||listing.brand===brand,'Choose a listing for this website.');
     requireThat(!settings||brand==='workwise'&&slug==='archive','Choose the Work Wise News page.');
     requireThat(patch&&typeof patch==='object'&&!Array.isArray(patch)&&
       Object.keys(patch).length&&Object.keys(patch).every(field=>field==='translations'||field==='archived'&&!settings||fieldLists[kind].includes(field)),
@@ -288,6 +308,9 @@ export function validateLists(brand,data,requireThat,validLocale) {
     if(isArticle(kind)&&!original) requireThat(!Object.hasOwn(routeCatalog[brand],articleFile(kind,slug))&&
       !Object.values(routeCatalog[brand]).some(row=>[row.slug,...Object.values(row.localeSlugs||{})].includes(kind+'/'+slug)),
     'An article already uses that address.');
+    if(listing&&!original?.fixed) requireThat(!Object.hasOwn(routeCatalog[brand],listingFile(kind,slug))&&
+      !Object.values(routeCatalog[brand]).some(row=>[row.slug,...Object.values(row.localeSlugs||{})].includes(listing.directory+'/'+slug)),
+      'A listing already uses that address.');
     if(patch.archived) {
       requireThat(Object.keys(patch).length===1,'A removed item cannot also contain edits.');
       continue;
@@ -296,6 +319,15 @@ export function validateLists(brand,data,requireThat,validLocale) {
       requireThat(textValid(patch[key],max),'Enter valid '+key+' text.');
     }
     if(settings) continue;
+    if(listing) {
+      requireThat(!original?.fixed,'Use the existing page editor for this listing.');
+      requireThat(Boolean(patch.body?.trim()),'Enter a listing description.');
+      if(kind==='workspace') requireThat(Object.hasOwn(workspaceTypes,patch.workspaceType),'Choose an existing booking category.');
+      else {
+        const link=typeof patch.applicationLink==='string'&&patch.applicationLink.length<=600&&articleLink(patch.applicationLink);
+        requireThat(link&&/^(https:\/\/|mailto:)/i.test(link),'Enter an HTTPS application link or a mailto link.');
+      }
+    }
     const item={...original,...patch};
     requireThat(item.title?.trim(),'Enter a name or title.');
     if(isArticle(kind)?!original||original.body||Object.hasOwn(patch,'body'):['faq','testimonials'].includes(kind)) {
@@ -330,6 +362,22 @@ export function prepareLists(brand,patches,routes) {
   const withdrawals=new Map();
   const owners=articleOwners(brand);
   const articles={};
+  const listings={};
+  for(const [id,patch] of Object.entries(patches)) {
+    const [kind,slug]=id.split('/');
+    if(!Object.hasOwn(listingTypes,kind)||listingTypes[kind].brand!==brand) continue;
+    const file=listingFile(kind,slug);
+    if(patch.archived) {
+      for(const [candidate,row] of Object.entries(routes)) if(candidate===file||row.contentAlias===file) {
+        withdrawals.set(candidate,row);
+        delete routes[candidate];
+      }
+    } else {
+      routes[file]={slug:listingTypes[kind].directory+'/'+slug,query:'',template:listingTypes[kind].index};
+      if(brand==='workwise') routes[file].locales=regionalSettings[brand].regions[0].locales;
+      listings[file]={kind,patch};
+    }
+  }
   for(const kind of ['blog','news']) {
     if(!Object.keys(patches).some(id=>id.startsWith(kind+'/'))) continue;
     const baseline=articleSources(brand,kind);
@@ -355,7 +403,7 @@ export function prepareLists(brand,patches,routes) {
     }
   }
   if(brand==='workwise'&&articles.news?.length) routes['news.html']={slug:'news',query:'',template:'blogs.html'};
-  return {patches,articles,withdrawals,owners};
+  return {patches,articles,listings,withdrawals,owners};
 }
 
 function faqRow(item) {
@@ -620,14 +668,52 @@ function renderArticleCards(brand,tree,kind,rows) {
     '<template data-cms-article-sample>'+prototypes+'</template>');
 }
 
+function renderListingPages(tree,brand,file,locale,listings) {
+  const main=tree.find(node=>node.name==='main');
+  if(!main) return;
+  const current=listings[file];
+  const pathFor=path=>'/'+brand+'/'+path;
+  const summary=item=>item.summary?'<p>'+esc(item.summary)+'</p>':'';
+  const area=item=>item.area?'<p>'+esc(item.area)+'</p>':'';
+  const price=item=>item.price?'<p><strong>'+esc(item.price)+'</strong></p>':'';
+  const photo=item=>item.photo?'<img class="article__hero" src="'+esc(photoUrl(item.photo))+'" alt="'+esc(item.title)+'">':'';
+  const layout=brand==='workwise'?'ww-section ww-wrap':'container py-10';
+  if(current) {
+    const item=localizedPatch(current.patch,locale,true);
+    const index=listingTypes[current.kind].index;
+    const href=current.kind==='career'?articleLink(item.applicationLink):
+      pathFor('get-in-touch.html')+'?'+new URLSearchParams({type:'booking',space:workspaceTypes[item.workspaceType]})+'#workspace-booking';
+    const action=current.kind==='career'?'Apply':'Enquire Now';
+    const description=articleBody(item);
+    tree.fill(main,'<section class="'+layout+'" data-cms-copy><p><a href="'+esc(pathFor(index))+'">'+
+      (current.kind==='career'?'Careers':'Our Spaces')+'</a></p><h1>'+esc(item.title)+'</h1>'+
+      area(item)+summary(item)+photo(item)+price(item)+
+      '<div class="blog-content">'+description+'</div><p><a href="'+esc(href)+'">'+action+'</a></p></section>');
+    updateArticleMeta(tree,{title:item.title,description:item.summary||plainText(description).slice(0,155),image:item.photo?photoUrl(item.photo):'',
+      canonical:prefix(brand,locale)+file.slice(0,-5)+'/'});
+    return;
+  }
+  const rows=Object.entries(listings).filter(([,row])=>listingTypes[row.kind].index===file);
+  if(!rows.length) return;
+  const cards=rows.map(([path,{patch}])=>{
+    const item=localizedPatch(patch,locale,true);
+    return '<article data-cms-copy>'+photo(item)+'<h3><a href="'+esc(pathFor(path))+'">'+esc(item.title)+'</a></h3>'+
+      area(item)+summary(item)+price(item)+'</article>';
+  });
+  const title=brand==='workwise'?'Workspace Listings':'Open Positions';
+  const indexSection='<section class="'+layout+'" aria-label="'+title+'"><div class="article-grid">'+cards.join('')+'</div></section>';
+  tree.replace({start:main.closeStart,end:main.closeStart},indexSection);
+}
+
 export function renderLists(source,brand,file,locale,lists,offices) {
   const homePage=file==='index.html'||routeCatalog[brand][file]?.contentAlias==='index.html';
   const refreshShowcase=homePage&&Object.values(offices).some(row=>row.office.archived)&&
     Object.entries(listedBaseline(brand)).some(([id,item])=>id.startsWith('showcase/')&&offices[item.office]?.office.archived);
   if(!lists&&!refreshShowcase) return source;
-  const {patches:allPatches={},articles={},owners}=lists||{};
+  const {patches:allPatches={},articles={},listings={},owners}=lists||{};
+  const listingPage=Object.hasOwn(listings,file)||Object.values(listings).some(row=>listingTypes[row.kind].index===file);
   const patches=Object.fromEntries(Object.entries(allPatches).map(([id,patch])=>
-    [id,localizedPatch(patch,locale,isArticle(id.split('/')[0]))]));
+    [id,localizedPatch(patch,locale,isArticle(id.split('/')[0])||Object.hasOwn(listingTypes,id.split('/')[0]))]));
   const faqChanges=Object.keys(patches).some(id=>id.startsWith('faq/'));
   const isFaq=file===listPage(brand,'faq')&&faqChanges;
   const homeFaq=brand==='workwise'&&homePage&&faqChanges;
@@ -637,8 +723,9 @@ export function renderLists(source,brand,file,locale,lists,offices) {
   const id=owners?.get(file)||file.replace(/\.html$/,'');
   const listingKind=['blog','news'].find(k=>articles[k]&&file===listPage(brand,k));
   const detail=isArticle(kind)&&patches[id]&&!patches[id].archived;
-  if(!home&&!about&&!isFaq&&!homeFaq&&!detail&&!listingKind) return source;
+  if(!home&&!about&&!isFaq&&!homeFaq&&!detail&&!listingKind&&!listingPage) return source;
   const tree=markup(source);
+  if(listingPage) renderListingPages(tree,brand,file,locale,listings);
   if(isFaq) renderFaq(brand,tree,patches);
   if(homeFaq) renderHomeFaq(brand,tree,patches);
   if(about) renderAboutTestimonials(tree,patches);

@@ -18,6 +18,12 @@ For website pages, select outlined text or a photo to open its editing controls.
 
 Listed items show the selected content and its website section on the same screen. **Read Full Article** opens the selected blog post or news article in the preview. **Preview Change** shows an add or edit with your other staged changes. **Preview Removal** shows the section after deletion. Use **Position** to move a home showcase slide, client logo or testimonial. Showcase slides can use an uploaded photo or the building’s photo. Work Wise shows its News link, client logos and testimonials when those lists have content. Use **Language Editions** to enter different copy for any listed item. Leave an edition field empty to use the default copy. In Work Wise, open **Listed Components → Edit → News Page Settings** to change the archive heading and search description by edition. Article bodies support headings, lists and links. **Display Date** sets the date readers see on the article. The article goes live with the batch.
 
+### Career and workspace listings
+
+Use **Listed Components → Add** to create a CEO SUITE career vacancy or a Work Wise workspace listing. Enter its title and description, and choose **Preview Change** to check the new page. A vacancy needs an HTTPS application link or a mailto link. A Work Wise listing needs a booking category. Its display price appears on the listing, and enquiries use the existing form for the selected category.
+
+Use **Edit** to open new and existing listings. **Delete** stages removal from the directory and the published routes. You can cancel a staged removal in **Changes**. Use **Language Editions** to add localized listing copy.
+
 ### Building locations and translations
 
 **Add** uses the country and territory catalogue from Unicode CLDR 49, with updates from the Hong Kong, Philippine and Vietnamese government registers. Existing listings keep their city or state names. Search for a state or enter a place that is missing from the list. In Work Wise, **Add** opens the Hong Kong building form, and **Delete** opens the list of existing buildings. The [country and state reference](countries-and-states.txt) and the editor list come from `scripts/cms/world-data.mjs`.

@@ -1,17 +1,23 @@
 export const listNames={
   blog:'Blog Posts',news:'News Articles',faq:'FAQs',showcase:'Home Showcase',clients:'Client Logos',testimonials:'Testimonials',
+  career:'Career Vacancies',workspace:'Workspace Listings',
 };
 const config={
   blog:{name:'Blog Post',title:'Title',summary:'Short Summary',body:'Article',photo:'Cover Photo'},
   news:{name:'News Article',title:'Title',summary:'Short Summary',body:'Article',photo:'Cover Photo'},
+  career:{name:'Vacancy',title:'Position Title',summary:'Summary',body:'Job Description',area:'Location',photo:'Photo'},
+  workspace:{name:'Workspace',title:'Workspace Name',summary:'Summary',body:'Description',area:'Location',price:'Display Price',photo:'Photo'},
   faq:{name:'Question',title:'Question',body:'Answer'},
   showcase:{name:'Showcase Slide',title:'Caption',photo:'Slide Photo'},
   clients:{name:'Client Logo',title:'Client Name',photo:'Logo'},
   testimonials:{name:'Testimonial',title:'Name',byline:'Role or Company',body:'Quote',photo:'Portrait or Logo'},
 };
 const isArticle=kind=>kind==='blog'||kind==='news';
-export const listPreviewPage=(brand,kind,id)=>isArticle(kind)&&id? id+'.html':({
-  blog:brand==='workwise'?'blogs.html':'blog.html',news:'news.html',
+const isListing=kind=>kind==='career'||kind==='workspace';
+const formatted=kind=>isArticle(kind)||isListing(kind);
+export const listPreviewPage=(brand,kind,id)=>formatted(kind)&&id?
+  (kind==='workspace'?id.replace(/^workspace\//,'product/'):id)+'.html':({
+  blog:brand==='workwise'?'blogs.html':'blog.html',news:'news.html',career:'careers.html',workspace:'spaces.html',
   faq:brand==='workwise'?'faqs.html':'frequently-asked-questions.html',
 })[kind]||'index.html';
 export const listItemLabel=(change,baseline)=>change.id==='news-settings/archive'?'News Page Settings':
@@ -40,7 +46,8 @@ export function listTranslations(ctx,form,current,keyLabels,editorValues) {
     const locale=select.value;
     if(!locale) return;
     for(const [key,label] of Object.entries(keyLabels)) {
-      const options={type:key==='title'||key==='byline'?'text':'textarea',maxLength:{title:180,summary:700,body:50000,byline:240}[key]};
+      const options={type:['summary','body'].includes(key)?'textarea':'text',
+      maxLength:{title:180,summary:700,body:50000,byline:240,area:160,price:160}[key]};
       const input=field(fields,'translated-'+key,label,editions[locale]?.[key]||'',options);
       input.placeholder=editorValues?.[key]?.value||'Uses the default copy';
       input.readOnly=!editable;
@@ -63,8 +70,8 @@ export async function showListed(ctx) {
   const {kind,operation,state,brand,panel,make,editable,field,selectRecord,effective,beginForm,
     photoPanel,markDirty,action,ask,staged,queueChange,submit,loadActionPreview,setSelected,originalPhoto,uploadUrl,fieldProblem}=ctx;
   const format=config[kind];
-  const ordered=Object.hasOwn(format,'photo')&&!isArticle(kind);
-  const items=Object.entries(effective('lists')).filter(([id,item])=>id.startsWith(kind+'/')&&!item.archived)
+  const ordered=Object.hasOwn(format,'photo')&&!formatted(kind);
+  const items=Object.entries(effective('lists')).filter(([id,item])=>id.startsWith(kind+'/')&&!item.archived&&(operation!=='edit'||!item.fixed))
     .sort(([,a],[,b])=>ordered?a.position-b.position:a.title.localeCompare(b.title));
   const adding=operation==='add';
   const deleting=operation==='delete';
@@ -97,7 +104,7 @@ export async function showListed(ctx) {
 
   function showItem(item,photoUrl) {
     titlePreview.textContent=item.title||'Enter '+format.title.toLowerCase()+' to see it here.';
-    details.textContent=[item.date,item.byline,item.topic,item.summary].filter(Boolean).join(' · ');
+    details.textContent=[item.date,item.byline,item.topic,item.area,item.price,item.summary].filter(Boolean).join(' · ');
     details.hidden=!details.textContent;
     const copy=item.body||'';
     text.textContent=copy.length>450?copy.slice(0,447).trimEnd()+'…':copy;
@@ -130,7 +137,7 @@ export async function showListed(ctx) {
   let translations;
   const website=(options={})=>{
     const {change,article=false,topic=current.topic}=options;
-    siteHeading.textContent=article?'Full Article Preview':listNames[kind]+' on the Website';
+    siteHeading.textContent=article?(isListing(kind)?'Listing Page Preview':'Full Article Preview'):listNames[kind]+' on the Website';
     if(!article&&kind==='news'&&brand==='workwise'&&(!items.length||deleting&&change&&items.length===1)) {
       status.textContent='The News page appears when it has an article.';
       frame.hidden=true;
@@ -141,7 +148,7 @@ export async function showListed(ctx) {
       selector:article?'main':sectionTarget(topic),status});
   };
   action(tools,'Show Website Section',()=>website()).className='quiet';
-  if(isArticle(kind)&&!adding) action(tools,'Read Full Article',()=>website({article:true})).className='quiet';
+  if(formatted(kind)&&!adding) action(tools,isListing(kind)?'View Listing Page':'Read Full Article',()=>website({article:true})).className='quiet';
 
   if(deleting) {
     showItem(current,photoFor(current));
@@ -168,6 +175,11 @@ export async function showListed(ctx) {
   if(format.summary) input('summary',format.summary,{type:'textarea',maxLength:700});
   if(format.byline) input('byline',format.byline,{maxLength:240});
   if(isArticle(kind)) input('date','Display Date',{type:'date',required:true});
+  if(format.area) input('area',format.area,{maxLength:160});
+  if(format.price) input('price',format.price,{maxLength:160,hint:'Shown on the listing page. Enquiries use the booking category.'});
+  if(kind==='career') input('applicationLink','Application Link',{required:true,maxLength:600,hint:'Enter an HTTPS link or a mailto link.'});
+  if(kind==='workspace') input('workspaceType','Booking Category',{required:true,choices:[['','Choose a category'],
+    ['coworking','Coworking'],['private-offices','Private Offices'],['meeting-room','Meeting Room'],['virtual-office','Virtual Office']]});
   if(kind==='faq') {
     const topics=state.faqTopics.map(topic=>[topic,topic.replaceAll('_',' ')]);
     const choice=input('topic','Topic',{required:true,choices:topics});
@@ -190,9 +202,9 @@ export async function showListed(ctx) {
       [String(i),i===0?'1 · First':i===otherItems.length?(i+1)+' · Last':String(i+1)])});
   }
   if(format.body) input('body',format.body,{type:'textarea',required:!isArticle(kind)||adding||Boolean(current.body),maxLength:50000,
-    ...(isArticle(kind)?{hint:'Use ## for headings, - or 1. for lists, and [label](link) for links.'}:{})}).rows=isArticle(kind)?12:5;
+    ...(formatted(kind)?{hint:'Use ## for headings, - or 1. for lists, and [label](link) for links.'}:{})}).rows=formatted(kind)?12:5;
   translations=listTranslations(ctx,form,current,Object.fromEntries(Object.entries(format)
-    .filter(([key])=>['title','summary','body','byline'].includes(key))),inputs);
+    .filter(([key])=>['title','summary','body','byline','area','price'].includes(key))),inputs);
   let photo=current.photo;
   let useBuildingPhoto=current.useBuildingPhoto===true;
   let photoInput;
@@ -246,7 +258,7 @@ export async function showListed(ctx) {
       values.position=next===items.findIndex(([key])=>key===id)?current.position:rank(otherItems,next);
     }
     if(photo) values.photo=photo;
-    if(isArticle(kind)&&values.body!==baseline.body&&(current.bodyFormat==='markdown'||values.body!==current.body))
+    if(formatted(kind)&&values.body!==baseline.body&&(current.bodyFormat==='markdown'||values.body!==current.body))
       values.bodyFormat='markdown';
     if(Object.keys(translations.editions).length) values.translations=translations.editions;
     if(useBuildingPhoto&&!photo) values.useBuildingPhoto=true;
@@ -257,7 +269,7 @@ export async function showListed(ctx) {
   const previewButton=action(form,'Preview Change',async()=>{
     if(!form.reportValidity()) return;
     const change=collect();
-    await website({change,article:isArticle(kind),topic:inputs.topic?.value||current.topic});
+    await website({change,article:formatted(kind),topic:inputs.topic?.value||current.topic});
     sitePreview.scrollIntoView({block:'nearest'});
   });
   previewButton.className='quiet';

@@ -78,6 +78,11 @@ Unique template IDs and explicit keys keep edits attached to their fields. An ol
 
 Staff accounts stay in the hosting secret file. Staff will be able to create and remove career and Work Wise workspace listings. Existing page templates and the Work Wise booking flow remain in use. Shared navigation controls need a separate decision.
 
+- [x] Add career and workspace listing forms and routes. Careers use a staff-supplied application link. Work Wise listings use an existing booking category and a display price.
+- [x] Verify creation, localization, routing, publication and removal for both brands.
+
+The clean Windows checkout passed the website validation gate with 86 tests and the CMS fixture suite with Chromium enabled. A separate Chromium flow created, previewed and published both listing types and tested GitHub review for a workspace edit. Renderer tests covered localized listings, application and booking links, and withdrawal from the directory and route catalog.
+
 ## Editing Forms and Release History
 
 The CMS workspace switches between brands with a two-position control. Blocking requests use one loading indicator. Building details, facilities and services use repeatable inputs while storing the same content format. New listings use the selected market's currency. Previously saved prices keep their original denomination.
