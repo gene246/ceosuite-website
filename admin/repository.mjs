@@ -372,18 +372,6 @@ export function createRepository({base,owner,repo,request},staged) {
     throw conflict('GitHub could not open the review. Check the branch in GitHub and try again.');
   }
 
-  async function includesCommit(commit,head) {
-    if(commit===head) return true;
-    const {status,value}=await request('/compare/'+checkedOid(commit)+'...'+checkedOid(head)+'?per_page=1',{allow:[404,409,422]});
-    return status===200&&['ahead','identical'].includes(value.status);
-  }
-
-  async function publishedAt(ref,state) {
-    if(ref===state.baseCommit) return state.published;
-    if(!await includesCommit(ref,state.baseCommit)) return null;
-    return Object.fromEntries(await Promise.all(brands.map(async brand=>[brand,(await readBrand(brand,ref)).content])));
-  }
-
   async function workflowStatus(sha) {
     const query=new URLSearchParams({head_sha:sha,branch:base,event:'push',per_page:'1'});
     const {status,value}=await request('/actions/workflows/validate.yml/runs?'+query,{allow:[403,404]});
@@ -405,7 +393,7 @@ export function createRepository({base,owner,repo,request},staged) {
   }
 
   return {readState,save,saveBatch,publish,publishMany,submit,status,workflowStatus,readMedia,readDraftMedia,history,changeVersion,versionMedia,
-    deployments,deployment,revertDeployment,deploymentMedia,includesCommit,publishedAt};
+    deployments,deployment,revertDeployment,deploymentMedia};
 }
 
 export const missingVersion=()=>Object.assign(new Error('This version is unavailable. Return to Deployment History and open it again.'),{status:404});

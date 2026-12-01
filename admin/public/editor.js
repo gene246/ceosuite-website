@@ -56,10 +56,8 @@ function markDirty(value) {
 function syncActions() {
   const building=state?.status.publication?.state==='building';
   const publish=get('request-review');
-  const saveDraft=get('save-draft');
   const total=changesForTable().length;
   if(publish) publish.disabled=busy||(!total&&!savedDrafts.size)||building;
-  if(saveDraft) saveDraft.disabled=busy||!allChanges().length||building;
   get('change-count').hidden=!total;
   get('change-count').textContent=total;
   get('unsaved').hidden=!total&&!dirty;
@@ -352,7 +350,7 @@ function queueRecords(changes) {
     if(equal(state.draft.content[change.category][change.id],change.value??undefined)) pending.delete(key);
     else pending.set(key,change);
   }
-  if(pending.size>100) throw Error('Save your draft before staging more changes.');
+  if(pending.size>100) throw Error('Publish some staged changes before adding more.');
   if(!queue().size&&pending.size) queueVersions.set(selectedBrand,state.draft.version);
   if(!pending.size) queueVersions.delete(selectedBrand);
   queues.set(selectedBrand,pending);
@@ -942,8 +940,6 @@ async function deploymentHistory(parent) {
   const query=historyOptions();
   try {
     const {entries,more}=await api(endpoint('/deployments?')+historyParams(query));
-    const live=state.mode==='github'?await publicRevision():null;
-    if(state.mode==='github') make('p','GitHub records each release when it reaches the deployment branch. The live label follows the public website.',section).className='note';
     const list=make('ul',null,section);
     list.className='version-list';
     for(const item of entries) {
@@ -956,7 +952,6 @@ async function deploymentHistory(parent) {
       const date=make('time',dateLabel(item.date),meta);
       if(item.date) date.dateTime=item.date;
       make('span',item.cms?'CMS · '+(item.auditId||'Account Unavailable'):'Git',meta);
-      if(live?.commit===item.id) make('span','Live',meta);
       const view=action(row,'View Changes',async()=>{
         const details=await api(endpoint('/deployments/'+item.id+'?')+historyParams(query));
         selectedVersion={...details,query,version:state.draft.version};
@@ -1187,7 +1182,6 @@ function workspacePreview(parent,kind,historical,versionContent) {
   edition.onchange=load;
   const filters=[page,country,edition].filter(Boolean);
   let loading=false;
-  let liveMessage='';
   async function load() {
     if(loading||!frame.isConnected) return;
     loading=true;
@@ -1196,10 +1190,8 @@ function workspacePreview(parent,kind,historical,versionContent) {
     status.textContent='Preparing preview…';
     const changes=stagedPreview?[...queue().values()]:[];
     try {
-      const marker=home&&state.mode==='github'?await publicRevision():null;
       const result=await api(endpoint('/preview'),{method:'POST',json:{
         ...(page?{page:page.value}:{}),locale:edition.value,review:true,workspace:kind,
-        ...(marker?.commit?{liveCommit:marker.commit}:{}),
         ...(historical?{historical}:{}),
         ...(changes.length?{changes,version:queueVersions.get(selectedBrand)}:{})
       }});
@@ -1211,8 +1203,7 @@ function workspacePreview(parent,kind,historical,versionContent) {
         setEditions(active,result.locale);
       }
       status.textContent='Loading website…';
-      liveMessage=result.live===false?'Live revision unavailable. Showing the deployment branch.':'';
-      frame.onload=()=>{status.textContent=liveMessage;};
+      frame.onload=()=>{status.textContent='';};
       frame.src=result.url;
       if(full) {
         full.href='/admin/review.html?'+new URLSearchParams({page:result.url});
@@ -1466,12 +1457,7 @@ async function changesScreen() {
   if(editable&&(savedDrafts.size||allChanges().length)) {
     const controls=make('div',null,panel);
     controls.className='actions changes-publish';
-    if(allChanges().length) {
-      const save=action(controls,'Save Draft',saveStagedDrafts);
-      save.id='save-draft';
-      save.className='quiet';
-    }
-    if(state.mode==='github'&&savedDrafts.has(selectedBrand)&&!queue().size&&!state.status.review) {
+    if(state.mode==='github'&&(savedDrafts.has(selectedBrand)||queue().size)&&!state.status.review) {
       action(controls,'Request GitHub Review',requestGitHubReview).className='quiet';
     }
     const publish=action(controls,'Publish To Website',publishAll);
@@ -1559,7 +1545,7 @@ async function loadBrand() {
   status(state.status);
   const brand=selectedBrand;
   const stored=readDelivery(brand);
-  if(state.mode==='github'&&stored&&(stored.commit||stored.revision===state.liveRevision)) watchDelivery(brand,stored);
+  if(state.mode==='github'&&stored&&stored.revision===state.liveRevision) watchDelivery(brand,stored);
   const job=state.status.publication;
   if(state.mode==='disk') {
     if(job?.state==='building') watchPublication(brand,job);
@@ -1626,44 +1612,31 @@ function readDelivery(brand) {
 function storeDelivery(brand,entry) {
   try {localStorage.setItem('cms-delivery-'+brand,JSON.stringify(entry));} catch {}
 }
-async function publicRevision() {
-  try {
-    const response=await fetch('/cms-revision.json',{cache:'no-store',signal:AbortSignal.timeout(4000)});
-    return response.ok?await response.json():null;
-  } catch {return null;}
-}
-
 function watchDelivery(brand,entry) {
   stopDelivery();
-  if(entry.completedAt) {showDelivery('published',entry,entry.superseded?'A newer release is live.':'');return;}
+  if(entry.completedAt) {showDelivery('published',entry);return;}
   const run=deliveryRun;
   let phase=entry.failedAt?'failed':'testing';
   showDelivery(phase,entry,'Waiting for GitHub Actions.');
   async function poll() {
     if(run!==deliveryRun) return;
-    const marker=await publicRevision();
+    try {
+      const response=await fetch('/cms-revision.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+      const marker=response.ok?await response.json():null;
+      if(run!==deliveryRun) return;
+      if(marker?.brands?.[brand]===entry.revision&&(!entry.commit||marker.commit===entry.commit)) {
+        entry.completedAt=Date.now();
+        storeDelivery(brand,entry);
+        showDelivery('published',entry);
+        return;
+      }
+    } catch { /* The frontend can be briefly unreachable during a release. */ }
     if(run!==deliveryRun) return;
-    const markLive=(superseded=false)=>{
-      entry.completedAt=Date.now();
-      delete entry.failedAt;
-      entry.superseded=superseded;
-      storeDelivery(brand,entry);
-      showDelivery('published',entry,superseded?'A newer release is live.':'');
-    };
-    if(marker?.brands?.[brand]===entry.revision&&(!entry.commit||marker.commit===entry.commit)) {
-      markLive();
-      return;
-    }
     let message='';
     if(entry.commit) {
       try {
-        const query=marker?.commit&&marker.commit!==entry.commit?'?'+new URLSearchParams({live:marker.commit}):'';
-        const result=await api('/api/brands/'+brand+'/ci-status/'+entry.commit+query,{quiet:true});
+        const result=await api('/api/brands/'+brand+'/ci-status/'+entry.commit,{quiet:true});
         if(run!==deliveryRun) return;
-        if(result.state==='included') {
-          markLive(marker.brands?.[brand]!==entry.revision);
-          return;
-        }
         if(result.state==='passed') phase='deploying';
         else if(result.state==='failed') phase='failed';
         else if(result.state==='testing') phase='testing';
@@ -1847,23 +1820,19 @@ function acceptSavedDraft(brand,draft) {
   }
 }
 
-async function saveStagedDrafts() {
-  try {
-    for(const [brand,items] of queues) {
-      if(!items.size) continue;
-      const draft=await api('/api/brands/'+brand+'/draft/batch',{method:'PUT',json:{
-        version:queueVersions.get(brand),changes:[...items.values()]
-      }});
-      acceptSavedDraft(brand,draft);
-    }
-  } finally {
-    await render();
-  }
-  show('Draft saved.');
-}
-
 async function requestGitHubReview() {
-  const review=await api(endpoint('/review'),{method:'POST',json:{version:state.draft.version}});
+  if(!await ask({title:'Request GitHub review for '+brands[selectedBrand]+'?',
+    description:'The staged changes for this website will be sent for review.',accept:'Request Review'})) return;
+  const {draft}=await api(endpoint('/prepare-publish'),{method:'POST',json:{
+    version:queueVersions.get(selectedBrand)||state.draft.version,changes:[...queue().values()],
+  }});
+  acceptSavedDraft(selectedBrand,draft);
+  if(!draft.changed) {
+    await render();
+    show('There are no changes to send for review.');
+    return;
+  }
+  const review=await api(endpoint('/review'),{method:'POST',json:{version:draft.version}});
   status({...state.status,review});
   await render();
   show('GitHub review requested. The website updates after the approved merge passes its checks.');

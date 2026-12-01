@@ -24,7 +24,7 @@ Test locally on `development`. For deployment, see [Two Render Web Services](#tw
 
 ### 2. Configure the publishing branch
 
-The GitHub App needs Contents write access to the two CMS draft branches and the configured deployment branch (normally `main`). Publish To Website makes one fast-forward update containing the staged brands’ content and referenced uploads. Rules that require a pull request or approval for every update to this branch will reject the publish. The editor keeps the batch as saved drafts and directs staff to check the branch rules. Staff can request GitHub review for each saved brand draft when the deployment branch requires a pull request. Keep force pushes and branch deletions disabled.
+The GitHub App needs Contents write access to the two CMS draft branches and the configured deployment branch (normally `main`). Publish To Website makes one fast-forward update containing the staged brands’ content and referenced uploads. Rules that require a pull request or approval for every update to this branch will reject the publish. The editor keeps the batch as saved drafts and directs staff to check the branch rules. Staff can request GitHub review for each brand in Changes when the deployment branch requires a pull request. Keep force pushes and branch deletions disabled.
 
 If `validate` fails at the secret scan, check its GitHub Actions log. The workflow references Gitleaks `v2`, which uses Node 20. Gitleaks recommends `v3` for current GitHub-hosted runners. For an organization-owned repository, store the license as a GitHub Actions secret named `GITLEAKS_LICENSE` and pass it to the scan step. [Gitleaks Action setup](https://github.com/gitleaks/gitleaks-action#migrating-from-v2-to-v3)
 

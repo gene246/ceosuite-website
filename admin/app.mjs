@@ -311,9 +311,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   } else {
     editor.get('/ci-status/:commit',async(req,res)=>{
       if(!oid.test(req.params.commit)) throw clientError(422,'Invalid publication commit.');
-      const live=typeof req.query.live==='string'&&oid.test(req.query.live)?req.query.live:null;
-    if(live&&await repository.includesCommit(req.params.commit,live)) return res.json({state:'included'});
-    res.json({state:await repository.workflowStatus(req.params.commit)});
+      res.json({state:await repository.workflowStatus(req.params.commit)});
     });
     editor.post('/review',writeAccess,async(req,res)=>{
       const {version}=req.body||{};
@@ -433,9 +431,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       if(change&&change.version!==state.version) throw clientError(409,'The draft changed. Reload the editor and review the latest values.');
       const published=workspace==='home';
       const version=historical?await repository.deployment(brand,historical.id,historyQuery(req,historical),{detail:false}):null;
-      const requestedLive=published&&!disk&&typeof req.body.liveCommit==='string'&&oid.test(req.body.liveCommit)?req.body.liveCommit:null;
-      const liveContent=requestedLive?await repository.publishedAt(requestedLive,state):null;
-      const snapshot=snapshotFor(published?liveContent||state.published:
+      const snapshot=snapshotFor(published?state.published:
         {...state.published,[brand]:version?.content??(change?applyRecords(state.draft,change.records):state.draft)});
       const visual=req.body?.visual===true;
       const context=prepareSnapshot(snapshot);
@@ -456,7 +452,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       const identity=draftIdentity(snapshot)+(historical?':history:'+historical.id:visual?':visual:'+brand+':'+file+':'+locale:'');
       const slug=routeSlug(brand,file,locale,context);
       const url=base+prefix(brand,locale)+(slug?slug+'/':'');
-      const result=published?{url,locale,regions,...(!disk?{live:Boolean(liveContent)}:{})}:{url};
+      const result=published?{url,locale,regions}:{url};
       const current=previews.get(id);
       if(current?.identity===identity && current.expires>Date.now()) return res.json(result);
       dir=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-cms-preview-'));
@@ -465,7 +461,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
         const site=key.split('/')[0];
         if(historical&&site===brand) return (await repository.deploymentMedia(site,historical.id,key)).bytes;
         const upload=change&&site===brand?photos.get(key):null;
-        return (upload||await repository.readDraftMedia(site,key,site===brand&&!published?state:{baseCommit:liveContent?requestedLive:state.baseCommit})).bytes;
+        return (upload||await repository.readDraftMedia(site,key,site===brand&&!published?state:{baseCommit:state.baseCommit})).bytes;
       },{onDemand:true,previewBase:base});
       await removePreview(id);
       previews.set(id,{dir,identity,context,sessionId,review,workspace,expires:Date.now()+10*60000});

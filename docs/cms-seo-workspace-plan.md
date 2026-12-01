@@ -66,18 +66,17 @@ GitHub Actions read access is optional for existing installations. The timer and
 
 ## CMS review follow-up
 
-Staff need to save a batch between sessions, publish under the repository's branch rules, and know when a release reaches visitors. Template changes must preserve saved fields. The CMS uses GitHub draft branches or VPS storage, with one fixed set of public templates per brand. Existing saved drafts, roles, URLs and approvals must continue to work.
+Staff need to publish under the repository's branch rules. Template changes must preserve saved fields. The CMS uses GitHub draft branches or VPS storage, with one fixed set of public templates per brand. Existing saved drafts, roles, URLs and approvals must continue to work.
 
 - [x] Check hosted branch rules and handle rejected publications without losing the draft. Verify review submission with a disposable GitHub repository fixture.
-- [x] Add draft saving, use the public revision when available, and confirm later deployments that contain the release. Exercise the editor and both publishing modes.
 - [x] Keep CMS field bindings stable through template changes and preserve existing overrides. Run focused rendering and compatibility checks.
 - [x] Add locale controls and preserve existing article formatting. Verify the published editions and template settings.
 
-GitHub returned HTTP 403 for both private-repository branch rules endpoints because the feature requires a plan upgrade. The direct publication path stays available alongside the existing reviewed path. The checkout remains on the engineering branch for implementation and verification. Staff can save a brand draft and request a GitHub pull request. Direct publication errors distinguish a moved branch from a rejected write at the same branch tip. Home uses the served revision when GitHub confirms it is on the deployment branch. History still shows branch commits and marks the live commit.
+GitHub returned HTTP 403 for both private-repository branch rules endpoints because the feature requires a plan upgrade. The direct publication path stays available alongside the existing reviewed path. The checkout remains on the engineering branch for implementation and verification. Staff can send staged changes for GitHub review. Direct publication errors distinguish a moved branch from a rejected write at the same branch tip.
 
 Unique template IDs and explicit keys keep edits attached to their fields. An old unkeyed field can be reassigned when its fingerprint matches one field. Conflicting or ambiguous matches need a developer to identify the intended field. Existing articles retain their original markup until staff edit the body. The body editor supports headings, lists and links. The date field is display-only.
 
-Career and Work Wise workspace route creation, shared navigation editing, and new account storage need separate product decisions. Existing controls and hosting-based account management remain in use.
+Staff accounts stay in the hosting secret file. Staff will be able to create and remove career and Work Wise workspace listings. Existing page templates and the Work Wise booking flow remain in use. Shared navigation controls need a separate decision.
 
 ## Editing Forms and Release History
 

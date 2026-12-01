@@ -51,11 +51,6 @@ export function githubFixture(privateKey,{actions=true}={}) {
       if(!actions) return absent(403);
       return json({workflow_runs:commits.has(address.searchParams.get('head_sha'))?[{status:'completed',conclusion:'success'}]:[]});
     }
-    if(endpoint.startsWith('/compare/')) {
-      const [before,after]=endpoint.slice('/compare/'.length).split('...');
-      if(!commits.has(before)||!commits.has(after)) return absent();
-      return json({status:before===after?'identical':includes(after,before)?'ahead':'diverged'});
-    }
     if(endpoint.startsWith('/git/ref/heads/')) {
       const sha=refs.get(endpoint.slice('/git/ref/heads/'.length));
       return sha?json({object:{sha}}):absent();
