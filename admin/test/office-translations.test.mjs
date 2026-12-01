@@ -38,5 +38,18 @@ test('remote translation maps the language codes and keeps requests within the p
     assert.equal(result.length,1);
     assert(result[0].startsWith('translation'));
   }
+  const boundaryCases=['x'.repeat(501),'字'.repeat(180),('😀'.repeat(126))+'\n  Meeting room'];
+  for(const source of boundaryCases) {
+    const chunks=[];
+    const result=await translateOfficeTexts('zh-Hans',[source],async url=>{
+      const chunk=url.searchParams.get('q');
+      assert(Buffer.byteLength(chunk)<=500);
+      assert(!chunk.includes('\uFFFD'));
+      chunks.push(chunk);
+      return Response.json({responseStatus:200,responseData:{translatedText:chunk}});
+    });
+    assert.equal(chunks.length,2);
+    assert.deepEqual(result,[source]);
+  }
   await assert.rejects(translateOfficeTexts('vi',['Office'],async()=>Response.json({quotaFinished:true,responseStatus:429})));
 });
