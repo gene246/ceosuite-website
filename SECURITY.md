@@ -6,7 +6,9 @@ Only public contact destinations belong in generated browser configuration. Keep
 
 Keep CMS staff hashes, its session secret and the GitHub App private key in the admin service's secret configuration. Use a private GitHub repository for branches containing drafts. Require review and passing checks on the production branch, dismiss stale approvals, and exclude the CMS app from bypass permissions. Keep automatic Render PR previews disabled for drafts. See [the CMS runbook](docs/cms.md).
 
-The CSP permits inline styles for recovered layouts and animation geometry; executable inline scripts and string evaluation are prohibited. Same-origin framing is required by BrandView. Maps/Matterport have explicit frame permissions. Hosting headers are configured locally in `render.yaml`; verify actual HTTPS response headers after an authorized deployment. HSTS deliberately excludes subdomains and preload.
+The CSP allows inline styles for layout and animation. It blocks inline scripts and string evaluation. BrandView needs same-origin framing, and Maps and Matterport have explicit frame permissions.
+
+Use the `headers` rules in [the public site Blueprint](render.yaml) for the Render Static Site that serves both brands. If the service was created manually, enter those rules on the service's **Headers** page. A successful site build alone does not apply Blueprint settings to a manually managed service. After applying the rules, use `curl -I` on `/en-sg/` and `/workwise/en-hk/` to verify the headers on both live HTTPS pages. [Render static-site headers](https://render.com/docs/static-site-headers)
 
 Rich article, career and legal data is maintained by the project team and passes through `SafeContent.html`. A future CMS must preserve this boundary and validate URL schemes. Enquiry draft restoration excludes named contact/message fields and permits bounded workspace selections for up to 15 minutes. Expiry is checked when the form mounts; there is no guaranteed timed erasure or automatic redaction of arbitrary selection text. Preview chat clears on close. Contact buttons open external drafts and do not prove message delivery.
 

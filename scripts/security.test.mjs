@@ -5,7 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {csp} from './security-policy.mjs';
+import {csp,securityHeaders} from './security-policy.mjs';
 import {isPublicPath,isPublicRealPath} from './preview-policy.mjs';
 import {regionalSettings} from './locale-routes.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -46,8 +46,10 @@ test('both theme bundles embed the pinned upstream Swiper distribution and block
       const result=extend({},payload); if({}.polluted||result.safe.value!==42||Object.hasOwn(result,'constructor'))throw Error('pollution');`,context);
   }
 });
-test('hosting CSP matches preview and forbids inline script and eval',()=>{
-  assert.ok(read('render.yaml').includes(JSON.stringify(csp)));
+test('Render headers match the local policy and CSP forbids inline script and eval',()=>{
+  const rules=read('render.yaml').matchAll(/^[ \t]*- path: \/\*\r?\n[ \t]+name: ([^\r\n]+)\r?\n[ \t]+value: ([^\r\n]+)$/gm);
+  const headers=Object.fromEntries(Array.from(rules,([,name,value])=>[name,value.startsWith('"')?JSON.parse(value):value]));
+  assert.deepEqual(headers,{...securityHeaders,'Strict-Transport-Security':'max-age=31536000'});
   assert.match(csp,/script-src 'self';/);assert.match(csp,/frame-ancestors 'self'/);
   assert.doesNotMatch(csp,/unsafe-eval/);
 });
