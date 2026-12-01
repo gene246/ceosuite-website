@@ -154,11 +154,14 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     }]));
     const locales=Object.keys(regionalSettings[brand].locales);
     const markets=brand==='ceosuite'?regionBaseline():{};
+    const pages=pageList(brand);
+    const pageEditions=Object.fromEntries(pages.filter(page=>routeCatalog[brand][page].locales).map(page=>[page,routeCatalog[brand][page].locales]));
     res.json({mode:disk?'disk':'github',cloudTranslation:Boolean(env.CMS_TRANSLATOR_KEY),draft:{content:state.draft,version:state.version,hiddenVersions:state.hiddenVersions},published:state.published[brand],
       liveRevision:disk?undefined:draftIdentity(state.published[brand]),
-      publishedHiddenVersions:state.publishedFile.hiddenVersions,pages:pageList(brand),locales,
+      publishedHiddenVersions:state.publishedFile.hiddenVersions,pages,pageEditions,locales,
       defaultLocale:regionalSettings[brand].defaultLocale,
       localeRegions:Object.fromEntries(Object.entries(regionalSettings[brand].locales).map(([code,value])=>[code,value.region])),
+      localeLanguages:Object.fromEntries(Object.entries(regionalSettings[brand].locales).map(([code,value])=>[code,value.language])),
       supportedLocales:regionalSettings[brand].regions.flatMap(region=>region.locales),
       offices:baseOffices,officeRoutes:Object.fromEntries(Object.keys(baseOffices).map(id=>[id,officeFile(brand,id)])),
       markets,media:mediaSlots[brand],contacts:contactBaseline(brand),lists:listedBaseline(brand),faqTopics:listedTopics(brand),

@@ -1,12 +1,49 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {emptySnapshot,exteriorSlot,keysOf} from './cms/snapshot.mjs';
-import {fieldBase,fieldsIn,pageFields,pageSource,repoOffices} from './cms/baseline.mjs';
+import {fieldBase,fieldsIn,officeFile,pageFields,pageList,pageSource,repoOffices} from './cms/baseline.mjs';
+import {listingPageGroup,websitePageGroups} from '../admin/public/page-navigation.js';
 import {prepareSnapshot} from './cms/managed.mjs';
 import {regionalSettings,renderLocalePage,routeSlug} from './locale-routes.mjs';
 import {buildSitemap} from './seo.mjs';
 import {listedBaseline} from './cms/listed.mjs';
 import {decodeBrand} from './cms/content.mjs';
+
+test('fixed page groups and listing editors cover each brand without duplicate routes',()=>{
+  function entries(groups) {
+    return groups.flatMap(group=>[...group.entries.map(([id])=>id),...entries(group.children)]);
+  }
+  for(const brand of ['ceosuite','workwise']) {
+    const pages=pageList(brand);
+    const groups=websitePageGroups(brand,pages,id=>id);
+    assert.deepEqual(entries(groups).sort(),pages.filter(id=>!listingPageGroup(id)).sort());
+    const offices=new Set(Object.keys(repoOffices[brand]).map(id=>officeFile(brand,id)));
+    assert.ok(pages.filter(id=>listingPageGroup(id)==='offices').every(id=>offices.has(id)));
+    assert.ok(entries(groups).includes(brand==='workwise'?'partials/get-in-touch.html':'partials/contact-us.html'));
+    assert.ok(entries(groups).includes('404.html'));
+  }
+  const ceo=websitePageGroups('ceosuite',pageList('ceosuite'),id=>id);
+  assert.ok(entries(ceo.find(group=>group.label==='About Us').children.filter(group=>group.label==='Resources')).includes('blog.html'));
+  assert.equal(listingPageGroup('career/marketing-manager-ceo-suite.html'),'careerPages');
+  assert.equal(listingPageGroup('product/meeting-room.html'),'workspacePages');
+});
+
+test('page settings group archive fields by where they appear without changing field IDs',()=>{
+  for(const [brand,file,locale] of [
+    ['ceosuite','blog.html','en-sg'],
+    ['ceosuite','blog.html','zh-cn'],
+    ['workwise','blogs.html','en-hk'],
+  ]) {
+    const settings=pageFields(brand,file,locale,true);
+    const full=pageFields(brand,file,locale);
+    const items=Object.values(settings);
+    assert.ok(items.some(item=>item.section==='Page Content'&&item.editorLabel==='Page Heading'));
+    assert.ok(items.some(item=>item.section==='Sort Menu'&&item.editorLabel==='Sort Option'));
+    assert.equal(items.some(item=>/quote has expired|could not locate your form/i.test(item.value)),false);
+    assert.ok(Object.keys(settings).every(id=>Object.hasOwn(full,id)));
+    if(brand==='ceosuite') assert.ok(items.some(item=>item.section==='Category Filter'&&item.editorLabel==='Category Option'));
+  }
+});
 
 const photo='ceosuite/3aebcc27-2af1-44eb-a11b-16c8d0c39a5e.png';
 const edition=locale=>({name:'Test Office '+locale,city:'Auckland '+locale,address:'1 Test Street '+locale,

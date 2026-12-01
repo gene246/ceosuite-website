@@ -184,6 +184,10 @@ body[data-view=login] #message { width: min(100%, 30rem); margin: 0 auto; }
 .primary-actions .lf-choice strong { font-size: 1.25rem; }
 .action-section + .action-section { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .action-choices.individual-choices .lf-choice { min-height: 3.5rem; overflow-wrap: anywhere; }
+.website-page-group { margin-block: 1.35rem; }
+.website-page-group > h4 { margin-block: 0 .65rem; }
+.website-page-group > h5 { margin-block: 0 .6rem; font-size: .95rem; }
+.website-page-group > .website-page-group { margin-inline-start: .85rem; padding-inline-start: .85rem; border-inline-start: 1px solid var(--border); }
 .individual-status { color: var(--muted); font-size: .8rem; }
 .listed-fields label:has(textarea) { grid-column: 1 / -1; }
 .listed-photo { max-width: 30rem; margin-block: 1.25rem; }
@@ -252,6 +256,10 @@ fieldset, details { border: 1px solid var(--border); padding: 1.25rem; margin: 1
 legend { padding: 0 .4rem; font-weight: 700; color: var(--accent); }
 summary { cursor: pointer; font-size: .95rem; font-weight: 650; line-height: 1.6; color: var(--accent); }
 details[open] summary { padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.optional-fields { margin: .8rem 0 0; padding: .65rem 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+details.optional-fields > summary { padding: 0; margin: 0; border: 0; }
+.optional-fields[open] > summary { margin-bottom: .9rem; }
+.optional-fields > label:last-child { margin-bottom: 0; }
 .badge { display: inline-block; margin-left: .5rem; padding: 0 .5rem; border-radius: 1rem; background: var(--tint); border: 1px solid var(--accent); font-size: .8rem; font-weight: 700; }
 .form-actions { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; }
 img { display: block; max-width: min(100%, 23rem); max-height: 15rem; margin: .6rem 0; object-fit: contain; }
@@ -360,7 +368,7 @@ input, select, textarea { transition: background-color 150ms ease, border-color 
 .visual-page iframe { display: block; grid-row: 1; grid-column: 1; width: 100%; height: max(28rem, calc(100dvh - 9rem)); border: 1px solid var(--border); border-radius: .5rem; background: white; }
 .page-inspector { grid-column: 2; grid-row: 1; padding: 1rem; border-radius: .5rem; background: #f5f6f8; border: 1px solid var(--border); }
 .page-inspector label { margin: .75rem 0; }
-.field-example { margin: 0; }
+.field-label .field-context { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; }
 .page-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: 1rem 1.25rem; margin-bottom: 1.25rem; }
 .list-row { display: flex; gap: .65rem; align-items: end; margin-bottom: .6rem; flex-wrap: wrap; }
 .list-row label { flex: 1 1 9rem; margin: 0; }

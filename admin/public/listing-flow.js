@@ -305,7 +305,11 @@ export async function mountListingFlow(ctx) {
       gallery(box,'Interior','interior',MAX_INTERIOR,'Shown on the building’s own page.');
     });
     if(!view.baseline) section(parent,wise?'Services':'Services and prices',box=>services(box));
-    else section(parent,'Services and prices',box=>el('p',box,'This building’s services are part of its page design. Change them in Website pages.','lf-note'));
+    else section(parent,'Services and prices',box=>{
+      el('p',box,'Use the building page to edit its services, prices and other page text.','lf-note');
+      if(state.pages.includes(state.officeRoutes[view.id])) button(box,'Edit Building Page',
+        ()=>ctx.openBuildingPage(view.id,country.code,d.reviewLocale,JSON.stringify(d)!==view.initialData),'lf-button quiet');
+    });
     section(parent,'Contact',box=>{
       const grid=el('div',box,'','lf-fields');
       field(grid,'Phone',d.phone,value=>d.phone=value,{type:'tel',key:'phone',placeholder:'+65 6123 4567'});
@@ -313,6 +317,7 @@ export async function mountListingFlow(ctx) {
       field(grid,'Opening hours',d.hours,value=>d.hours=value,{key:'hours',placeholder:'Mon–Fri 9:00–18:00'});
     });
     section(parent,'Languages',box=>{languageSection=box;languages(box);});
+    if(view.baseline) view.initialData??=JSON.stringify(d);
     const actions=el('div',parent,'','lf-nav');
     const inlinePreview=el('section',parent,'','action-preview');
     inlinePreview.hidden=true;

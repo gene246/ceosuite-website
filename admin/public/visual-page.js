@@ -18,7 +18,7 @@ export function bindVisualPage(frame,fields,form,editable,onSelect,photoUrl) {
       if(!editable) continue;
       node.contentEditable='plaintext-only';
       node.tabIndex=0;
-      node.title='Edit '+fields[node.dataset.cmsField].label;
+      node.title='Edit '+(fields[node.dataset.cmsField].editorLabel||fields[node.dataset.cmsField].label);
       node.style.outline='1px dashed #772b35';
       node.style.outlineOffset='3px';
       node.style.cursor='text';

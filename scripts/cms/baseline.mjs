@@ -100,6 +100,7 @@ export function fieldsIn(html, changes, annotate=false, base, fixed=false) {
   let section = 'Page title';
   let position = 0;
   let description=false,headEnd=-1;
+  const archive=fixed&&/\/(?:blogs?|news)\.html$/.test(base||'');
   for (let index=0; index<tokens.length; index++) {
     const token = tokens[index];
     if (token.startsWith('<') && token.length > 1) {
@@ -108,6 +109,12 @@ export function fieldsIn(html, changes, annotate=false, base, fixed=false) {
       const [,close,rawTag] = match;
       const tag = rawTag.toLowerCase();
       const listed=stack.some(entry=>entry.listed);
+      if(archive&&!close&&tag==='input') {
+        const name=attribute(token,'name');
+        const label=stack.findLast(entry=>entry.tag==='label');
+        if(label&&name==='selected_category') label.optionRole='Category Option';
+        if(label&&['blog_sorting','news_sorting'].includes(name)) label.optionRole='Sort Option';
+      }
       if(close&&tag==='head') headEnd=index;
       if(!close&&tag==='meta'&&attribute(token,'name')?.toLowerCase()==='description') {
         description=true;
@@ -145,12 +152,13 @@ export function fieldsIn(html, changes, annotate=false, base, fixed=false) {
       } else if (!voidElements.has(tag) && !['script','style'].includes(tag) && !token.endsWith('/>')) {
         const classes=fixed?(attribute(token,'class')||'').split(/\s+/):[];
         const home=base?.endsWith('/index.html');
-        const archive=/\/(?:blogs?|news)\.html$/.test(base||'');
         const listed=classes.includes('faq-tab-content')||base?.endsWith('/ceosuite/about-us.html')&&classes.includes('stagger-track')||
           home&&classes.some(name=>
           ['workspace-gallery','ww-hero-visual','stagger-track','ww-faqs'].includes(name)||
           name==='swiper-wrapper'&&stack.some(entry=>entry.clientSection))||
-          archive&&tag==='a'&&classes.includes('group')&&stack.some(entry=>entry.tag==='main');
+          archive&&tag==='a'&&classes.includes('group')&&stack.some(entry=>entry.tag==='main')||
+          classes.some(name=>['wc-airwallex-currency-switching-quote-expire','gform_not_found'].includes(name))||
+          archive&&classes.includes('pagination-numbers');
         const fixedSection=fixed&&fixedSections[attribute(token,'block-name')||attribute(token,'id')];
         const price=fixed&&(classes.includes('workspace-price')||/\sdata-space-price(?:\s|=|>)/.test(token));
         stack.push({tag,index,listed,price,fixedSection,clientSection:classes.includes('ceo-client'),
@@ -170,6 +178,25 @@ export function fieldsIn(html, changes, annotate=false, base, fixed=false) {
     const fixedSection=stack.findLast(entry=>entry.fixedSection)?.fixedSection;
     if(!listed) fields[id] = {section:fixedSection||section,binding,label:parent.price?'Price':parent.tag === 'title' ? 'Browser title' :
       /^h[1-6]$/.test(parent.tag) ? 'Heading' : parent.tag==='a' ? 'Link label' : 'Text',value};
+    if(fixed&&!listed&&parent.tag!=='title') {
+      const item=fields[id];
+      const optionRole=archive&&stack.findLast(entry=>entry.optionRole)?.optionRole;
+      const archiveButton=archive&&attribute(tokens[parent.index],'data-text')?.trim();
+      if(optionRole||['Categories','Sort By'].includes(archiveButton)) {
+        const categories=optionRole==='Category Option'||archiveButton==='Categories';
+        item.section=categories?'Category Filter':'Sort Menu';
+        item.editorLabel=optionRole||(categories?'Categories Button':'Sort By Button');
+        item.labelWithCopy=Boolean(optionRole);
+      } else {
+        const element=stack.findLast(entry=>/^(?:h[1-6]|a|button|p|label|li|blockquote|figcaption)$/.test(entry.tag));
+        const roles={a:'Link Text',button:'Button Text',p:'Paragraph',label:'Field Label',li:'List Item',blockquote:'Quote',figcaption:'Caption'};
+        const pageHeading=element?.tag==='h1'||archive&&element?.tag==='h5'&&section==='Page title';
+        item.editorLabel=parent.price?'Price':pageHeading?'Page Heading':
+          roles[element?.tag]||(element?'Section Heading':'Page Copy');
+        item.labelWithCopy=true;
+        if(archive&&pageHeading) item.section='Page Content';
+      }
+    }
     if(annotate && !listed && parent.tag!=='title') {
       const copy=changes?.[id]??value;
       if(!tokens[parent.index].includes('data-cms-copy')) tokens[parent.index]=tokens[parent.index].replace(/>$/,' data-cms-copy="">');

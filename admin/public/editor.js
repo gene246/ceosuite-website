@@ -3,9 +3,11 @@ import {mountListingFlow,openListingAt,resetListing,hasListingForm,summarize,cou
 import {bindVisualPage} from './visual-page.js';
 import {listItemLabel,listNames,listPreviewPage,showListed} from './listed-components.js';
 import {openOnComputer} from './workspace-access.js';
+import {listingPageGroup,websitePageGroups} from './page-navigation.js';
 const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
 const categories={pages:'Website Pages',offices:'Building Listings',markets:'Countries',media:'Website Photos',contact:'Contact Details',lists:'Listed Components',landing:'Landing Page'};
+const listingEditors={careerPages:'Career Vacancies',workspacePages:'Workspace Listings'};
 const brands={ceosuite:'CEO SUITE',workwise:'Work Wise'};
 const officeNames={name:'Building name',market:'Country',city:'City',address:'Complete address',headline:'Showcase headline',
   description:'Description',info:'Building details',hours:'Opening hours',phone:'Phone',
@@ -157,10 +159,11 @@ function action(parent,text,fn) {
   button.addEventListener('click',task(fn));
   return button;
 }
-function field(parent,name,label,value,{type='text',choices,required=false,readOnly=false,hint,pattern,maxLength}={}) {
+function field(parent,name,label,value,{type='text',choices,required=false,readOnly=false,hint,pattern,maxLength,context}={}) {
   const wrapper=make('label',null,parent);
   const caption=make('span',label,wrapper);
   caption.className='field-label';
+  if(context) make('span',' · '+context,caption).className='field-context';
   caption.id='field-label-'+(++hintId);
   const input=make(choices?'select':type==='textarea'?'textarea':'input',null,wrapper);
   input.setAttribute('aria-labelledby',caption.id);
@@ -208,6 +211,16 @@ function beginForm() {
   },true);
   return form;
 }
+
+function optionalDetails(parent) {
+  const details=make('details',null,parent);
+  details.className='optional-fields';
+  make('summary','Add Optional Details',details);
+  return details;
+}
+
+const unusedText=(baseline,record,id)=>!baseline?.trim()&&!Object.hasOwn(record,id);
+
 function submit(form, collect, afterSave) {
   if(!editable) return;
   collectEdit=collect;
@@ -375,10 +388,10 @@ function readable(value) {
 function pageLabel(id) {
   if(id==='index.html') return 'Home Page';
   if(['frequently-asked-questions.html','faqs.html'].includes(id)) return 'FAQs';
-  if(id==='404.html') return '404 Page';
+  if(id==='404.html') return 'Page Not Found (404)';
   const name=id.replace(/\.html$/,'').split('/').at(-1).replaceAll('-amp-','-and-');
   const qualifier=id.startsWith('partials/')?' Form':id.startsWith('product/')?' Product':'';
-  return readable(name).replace(/\b[a-z]/g,letter=>letter.toUpperCase())+qualifier;
+  return readable(name).replace(/\b[a-z]/g,letter=>letter.toUpperCase()).replace(/\bCeo\b/g,'CEO')+qualifier;
 }
 
 function fieldLabel(type,path,id) {
@@ -491,26 +504,52 @@ function photoPanel(parent,original,existing,afterUpload,label='Replacement phot
   }));
   return img;
 }
+const pageRegion=code=>state.localeRegions?.[code]||code.split('-').at(-1);
+const editionLanguage=code=>{
+  const configured=state.localeLanguages?.[code];
+  if(configured) return configured;
+  if(code==='zh-hk') return 'zh-Hant';
+  if(code==='zh-cn') return 'zh-Hans';
+  const suffix='-'+pageRegion(code);
+  const language=code.endsWith(suffix)?code.slice(0,-suffix.length):code;
+  return language==='zh'?'zh-Hans':language;
+};
+
+function availablePageLocales(file) {
+  const allowed=state.pageEditions?.[file];
+  return state.locales.filter(code=>{
+    const region=pageRegion(code);
+    const market=record('markets',region);
+    return (!allowed||allowed.includes(code))&&!market?.archived&&
+      (!market?.languages||market.languages.some(language=>code===language+'-'+region));
+  });
+}
+
 async function pages() {
+  if(selected==='404.html') make('p','This is the template for the Page Not Found screen.',panel).className='note';
+  const pageLocales=availablePageLocales(selected);
+  if(!pageLocales.length) {
+    make('p','This page has no active language editions.',panel);
+    return;
+  }
+  if(!pageLocales.includes(locale)) locale=pageLocales.includes(state.defaultLocale)?state.defaultLocale:pageLocales[0];
   const controls=make('div',null,panel);controls.className='page-controls';
-  const regionOf=code=>state.localeRegions?.[code]||code.split('-').at(-1);
-  const countries=[...new Set(state.locales.map(regionOf))];
+  const countries=[...new Set(pageLocales.map(pageRegion))];
   const marketNames=effective('markets');
   const regionNames=new Intl.DisplayNames(['en'],{type:'region'});
-  const country=field(controls,'pageCountry','Country',regionOf(locale||state.defaultLocale),
-    {choices:countries.map(code=>[code,marketNames[code]?.name||regionNames.of(code.toUpperCase())])});
+  const country=field(controls,'pageCountry','Country',pageRegion(locale),
+    {choices:countries.map(code=>[code,marketNames[code]?.name||(code==='hk'?'Hong Kong':regionNames.of(code.toUpperCase()))])});
   country.onchange=task(async()=>{
-    if(!await mayDiscard()) {country.value=regionOf(locale);return;}
-    locale=state.locales.find(code=>regionOf(code)===country.value);
+    if(!await mayDiscard()) {country.value=pageRegion(locale);return;}
+    const choices=pageLocales.filter(code=>pageRegion(code)===country.value);
+    const language=editionLanguage(locale).toLowerCase();
+    locale=choices.find(code=>editionLanguage(code).toLowerCase()===language)||
+      choices.find(code=>editionLanguage(code).split('-')[0]===language.split('-')[0])||choices[0];
     await render();
   });
-  const editions=state.locales.filter(code=>regionOf(code)===country.value);
+  const editions=pageLocales.filter(code=>pageRegion(code)===country.value);
   const languageNames=new Intl.DisplayNames(['en'],{type:'language'});
-  const lang=field(controls,'locale','Language edition',locale,{choices:editions.map(code=>{
-    const suffix='-'+regionOf(code);
-    return [code,languageNames.of(code.endsWith(suffix)?code.slice(0,-suffix.length):code)];
-  })});
-  if(!lang.value) lang.value=state.locales.includes(state.defaultLocale)?state.defaultLocale:state.locales[0];
+  const lang=field(controls,'locale','Language edition',locale,{choices:editions.map(code=>[code,languageNames.of(editionLanguage(code))])});
   locale=lang.value;
   lang.onchange=task(async()=>{
     if(!await mayDiscard()) {lang.value=locale;return;}
@@ -520,7 +559,7 @@ async function pages() {
   const locales=record('pages',selected)||{};
   const changes=locales[locale]||{};
   const binding=key=>key.slice(0,key.lastIndexOf('-'));
-  const missing=state.locales.filter(lang=>lang!==locale&&Object.keys(changes).some(key=>
+  const missing=pageLocales.filter(lang=>lang!==locale&&Object.keys(changes).some(key=>
     !Object.keys(locales[lang]||{}).some(existing=>binding(existing)===binding(key))));
   if(missing.length) make('p',missing.length+' other editions use site copy for these fields.',panel).className='note';
   const fields=await api(endpoint('/fields')+'?'+new URLSearchParams({page:selected,locale,fixed:'1'}));
@@ -549,20 +588,30 @@ async function pages() {
   const visualButton=action(views,'Edit page visually',()=>switchView(false));
   const fieldsButton=action(views,'Settings',()=>switchView(true));
   const groups=new Map();
+  const searchGroup='Page Title and Search Results';
+  const copyContext=item=>{
+    if(!item.labelWithCopy) return '';
+    const copy=item.value.trim().replace(/\s+/g,' ');
+    return copy.length>48?copy.slice(0,47).trimEnd()+'…':copy;
+  };
   for(const [id,item] of Object.entries(fields)) {
     if((item.kind==='photo'&&!item.space)||item.kind==='alt') {
       const input=make('input',null,form);input.type='hidden';input.name=id;input.value=changes[id]||'';
       if(item.kind==='alt') input.value=changes[id]??item.value;
       continue;
     }
-    const sectionName=['Browser title','Search description'].includes(item.label)?'Search settings':item.section;
+    const optional=item.kind!=='photo'&&unusedText(item.value,changes,id);
+    if(optional&&!editable) continue;
+    const browserTitle=item.label==='Browser title';
+    const searchDescription=item.label==='Search description';
+    const sectionName=browserTitle||searchDescription?searchGroup:item.section==='Page title'?'Page Content':item.section;
     if(!groups.has(sectionName)) {
       const section=make('details',null,form);
       const summary=make('summary',null,section);
       make('span',sectionName,summary);
       const badge=make('span',null,summary);
       badge.className='badge';
-      groups.set(sectionName,{section,badge,inputs:[]});
+      groups.set(sectionName,{section,badge,inputs:[],optional:null});
     }
     const group=groups.get(sectionName);
     const value=changes[id]??item.value;
@@ -588,13 +637,18 @@ async function pages() {
       group.inputs.push(input);
       continue;
     }
-    const input=field(group.section,id,item.label,value,{type:item.value.length>65||value.includes('\n')?'textarea':'text',
-      hint:item.label==='Search description'?'A short summary that can appear below the title in search results.':undefined});
-    if(item.label!=='Browser title'&&item.label!=='Search description'&&item.value)
-      make('p','Original: '+item.value.slice(0,140),input.parentElement).className='hint field-example';
+    const label=browserTitle?'Browser Tab Title':searchDescription?'Search Results Description':item.editorLabel||item.label;
+    if(optional) group.optional??=optionalDetails(group.section);
+    const input=field(optional?group.optional:group.section,id,label,value,{
+      type:searchDescription||!browserTitle&&(item.value.length>65||value.includes('\n'))?'textarea':'text',
+      hint:browserTitle?'Appears in the browser tab and may appear as the search result title.':
+        searchDescription?'May appear below the title in search results.':undefined,
+      context:copyContext(item),
+    });
     group.inputs.push(input);
-    if(item.label==='Browser title') titleCounter(input);
+    if(browserTitle) titleCounter(input);
   }
+  for(const {section,optional} of groups.values()) if(optional) section.append(optional);
   if(!Object.keys(fields).length) make('p','This page has no static editable text fields.',form);
   // Each section heading counts fields that differ from site copy, so hidden edits stay visible.
   const countEdits=()=>{
@@ -608,7 +662,7 @@ async function pages() {
   form.addEventListener('input',countEdits);
   const withEdits=[...groups.values()].filter(group=>!group.badge.hidden);
   for(const group of withEdits) group.section.open=true;
-  const first=groups.get('Search settings')?.section||form.querySelector('details');
+  const first=groups.get(searchGroup)?.section||form.querySelector('details');
   if(first&&!withEdits.length) first.open=true;
   submit(form,()=>{
     const patch={...Object.fromEntries(Object.entries(changes).filter(([key])=>!Object.hasOwn(fields,key))),
@@ -625,7 +679,7 @@ async function pages() {
     updateSelection();
     selection.replaceChildren();
     inspector.hidden=false;
-    make('strong',item.section+' · '+item.label,selection);
+    make('strong',item.section+' · '+(item.editorLabel||item.label),selection);
     if(item.kind==='photo') {
       if(!editable) return;
       const alt=form.elements[item.altId];
@@ -676,8 +730,8 @@ function titleCounter(input) {
   const counter=make('span',null,input.parentElement);
   counter.className='hint';
   counter.id='field-hint-'+(++hintId);
-  input.setAttribute('aria-describedby',counter.id);
-  const update=()=>{counter.textContent=input.value.length+' characters. Search results usually show about the first 60.';};
+  input.setAttribute('aria-describedby',[input.getAttribute('aria-describedby'),counter.id].filter(Boolean).join(' '));
+  const update=()=>{counter.textContent=input.value.length+' characters. Aim for about 60.';};
   input.addEventListener('input',update);
   update();
 }
@@ -706,7 +760,14 @@ async function translateTexts(language,texts) {
 async function offices() {
   return mountListingFlow({make,panel,show,ask,api,endpoint,uploadPhoto,uploadUrl,task,queueChange,queueRecords,effective,record,
     state:()=>state,brand:()=>selectedBrand,editable:()=>editable,translate:translateTexts,loadingWhile,
-    operation,rerender:render,staged,back:openAction,websitePreview});
+    operation,rerender:render,staged,back:openAction,websitePreview,
+    openBuildingPage:async(id,market,edition,changed)=>{
+      if(changed&&!await mayDiscard()) return;
+      const file=state.officeRoutes[id];
+      const available=availablePageLocales(file);
+      const editions=available.filter(code=>pageRegion(code)===market);
+      await openListingPage(file,available.includes(edition)?edition:editions.find(code=>editionLanguage(code)==='en')||editions[0]);
+    }});
 }
 async function markets() {
   const all=effective('markets');
@@ -834,11 +895,23 @@ async function contact() {
   const form=beginForm();
   const fields=selected==='main'?Object.keys(contactNames):['phone','email','address','whatsapp'];
   const baseline=state.contacts[selected]||{};
-  const current={...baseline,...record('contact',selected)};
-  for(const key of fields) field(form,key,contactNames[key],current[key],{type:key==='address'?'textarea':'text'});
+  const saved=record('contact',selected)||{};
+  const current={...baseline,...saved};
+  const hasDetails=key=>!unusedText(baseline[key],saved,key);
+  const existing=fields.filter(hasDetails);
+  const blanks=fields.filter(key=>!hasDetails(key));
+  const contactField=(parent,key)=>field(parent,key,contactNames[key],current[key],{type:key==='address'?'textarea':'text'});
+  for(const key of existing) contactField(form,key);
+  if(!existing.length) make('p','No contact details are set for this selection.',form).className='note';
+  if(editable&&blanks.length) {
+    const optional=optionalDetails(form);
+    for(const key of blanks) contactField(optional,key);
+  }
   if(selected!=='main'&&selectedBrand==='ceosuite') action(panel,'Country languages and settings',async()=>{if(!await mayDiscard())return;category='markets';await render();});
   function collect() {
-    const values=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]).filter(([key,value])=>value!==(baseline[key]||'')));
+    const submitted=new FormData(form);
+    const values={...Object.fromEntries(Object.entries(saved).filter(([key])=>!submitted.has(key))),
+      ...Object.fromEntries([...submitted].map(([key,value])=>[key,value.trim()]).filter(([key,value])=>value!==(baseline[key]||'')))};
     return edit('contact',selected,Object.keys(values).length?values:null);
   }
   const page=selectedBrand==='workwise'?'get-in-touch.html':'contact-us.html';
@@ -1148,6 +1221,41 @@ function workspacePreview(parent,kind,historical,versionContent) {
   return load();
 }
 
+async function openListingPage(file,edition='') {
+  category='pages';
+  selected=file;
+  locale=edition;
+  await render();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function renderWebsiteGroup(parent,{label,entries,children},level=4) {
+  const section=make('section',null,parent);
+  section.className='website-page-group';
+  const heading=make('h'+level,label,section);
+  heading.id='website-page-group-'+(++hintId);
+  section.setAttribute('aria-labelledby',heading.id);
+  if(entries.length) {
+    const grid=make('div',null,section);
+    grid.className='lf-choices action-choices individual-choices';
+    for(const [id,name] of entries) {
+      const page=id.endsWith('.html');
+      const button=action(grid,name,async()=>{
+        await openAction('individual',page?'pages':id,page?id:'');
+        window.scrollTo({top:0,behavior:'instant'});
+      });
+      button.className='lf-choice';
+      const status=page&&(difference('pages',id)?'Changed':Object.hasOwn(state.published.pages,id)?'Published':'');
+      if(status) {
+        button.setAttribute('aria-label',name);
+        button.setAttribute('aria-description',status);
+        make('span',status,button).className='individual-status';
+      }
+    }
+  }
+  for(const child of children) renderWebsiteGroup(section,child,level+1);
+}
+
 async function actionScreen() {
   if(!operation) {
     const listed=make('section',null,panel);
@@ -1171,32 +1279,10 @@ async function actionScreen() {
     const heading=make('h2','Individual Components',fixed);
     heading.id='individual-components';
     fixed.setAttribute('aria-labelledby',heading.id);
-    const pages=state.pages.filter(id=>!/^(?:blog|news)\//.test(id));
-    const pageChoices=ids=>ids.map(id=>[id,pageLabel(id)]).sort(([a,labelA],[b,labelB])=>
-      Number(b==='index.html')-Number(a==='index.html')||labelA.localeCompare(labelB));
-    const addChoices=(title,choices)=>{
-      make('h3',title,fixed);
-      const grid=make('div',null,fixed);
-      grid.className='lf-choices action-choices individual-choices';
-      for(const [id,label] of choices) {
-        const page=id.endsWith('.html');
-        const button=action(grid,label,async()=>{
-          await openAction('individual',page?'pages':id,page?id:'');
-          window.scrollTo({top:0,behavior:'instant'});
-        });
-        button.className='lf-choice';
-        const status=page&&(difference('pages',id)?'Changed':Object.hasOwn(state.published.pages,id)?'Published':'');
-        if(status) {
-          button.setAttribute('aria-label',label);
-          button.setAttribute('aria-description',status);
-          make('span',status,button).className='individual-status';
-        }
-      }
-    };
-    addChoices('Website Sections',[...(Object.keys(state.media).length?[['media',categories.media]]:[]),['contact',categories.contact]]);
-    addChoices('Website Pages',pageChoices(pages.filter(id=>!id.includes('/'))));
-    const nested=pages.filter(id=>id.includes('/'));
-    if(nested.length) addChoices('Building and Other Pages',pageChoices(nested));
+    make('h3','Website Sections',fixed);
+    for(const group of websitePageGroups(selectedBrand,state.pages,pageLabel)) renderWebsiteGroup(fixed,group);
+    renderWebsiteGroup(fixed,{label:'Across the Website',children:[],
+      entries:[...(Object.keys(state.media).length?[['media',categories.media]]:[]),['contact',categories.contact]]});
     return;
   }
   if(!category) {
@@ -1205,21 +1291,46 @@ async function actionScreen() {
     const grid=make('div',null,panel);
     grid.className='lf-choices action-choices';
     const options={offices:categories.offices,...(selectedBrand==='ceosuite'?{markets:categories.markets}:{}),...listNames};
+    if(operation==='edit') for(const [key,name] of Object.entries(listingEditors)) {
+      if(state.pages.some(id=>listingPageGroup(id)===key)) options[key]=name;
+    }
     for(const [key,name] of Object.entries(options)) {
       action(grid,name,()=>openAction(operation,key)).className='lf-choice';
     }
     return;
   }
   if(category==='offices') return offices();
+  if(Object.hasOwn(listingEditors,category)) {
+    action(panel,'Back to Lists',()=>openAction('edit')).className='quiet back-to-actions';
+    make('h2',listingEditors[category],panel);
+    const choices=state.pages.filter(id=>listingPageGroup(id)===category).map(id=>[id,pageLabel(id)])
+      .sort(([,a],[,b])=>a.localeCompare(b));
+    const picker=field(panel,'listingPage',category==='careerPages'?'Vacancy':'Workspace','',
+      {choices:[['','Select an Item'],...choices]});
+    picker.onchange=task(()=>picker.value&&openListingPage(picker.value));
+    return;
+  }
   const fixed=['pages','media','contact'].includes(category);
-  const back=action(panel,fixed?'All Actions':'←',async()=>{if(await mayDiscard()) await openAction(fixed?'':operation);});
+  const source=category==='pages'&&operation==='edit'&&listingPageGroup(selected);
+  const listing=source==='offices'||Object.hasOwn(listingEditors,source)?source:null;
+  const buildingId=listing==='offices'&&Object.keys(state.officeRoutes).find(id=>state.officeRoutes[id]===selected);
+  const back=action(panel,listing==='offices'?'Back to Building Listing':listing?'Back to '+listingEditors[listing]:fixed?'All Actions':'←',async()=>{
+    if(!await mayDiscard()) return;
+    if(!listing) return openAction(fixed?'':operation);
+    if(buildingId) openListingAt({id:buildingId});
+    category=listing;
+    selected='';
+    locale='';
+    await render();
+  });
   back.className=fixed?'quiet back-to-actions':'back-to-actions back-to-lists';
   if(!fixed) {
     back.setAttribute('aria-label','Back to Lists');
     back.title='Back to Lists';
   }
   if(category==='pages'&&!state.pages.includes(selected)) selected='index.html';
-  make('h2',category==='pages'?pageLabel(selected):categories[category]||listNames[category],panel);
+  make('h2',category==='pages'?(buildingId?effective('offices')[buildingId]?.name||pageLabel(selected):pageLabel(selected)):
+    categories[category]||listNames[category],panel);
   if(fixed||category==='markets') return ({pages,markets,media,contact})[category]();
   return showListed({kind:category,operation,state,brand:selectedBrand,panel,make,editable,field,selectRecord,effective,beginForm,
     photoPanel,markDirty,action,ask,staged,queueChange,submit,fieldProblem,uploadUrl,loadActionPreview,
