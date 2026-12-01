@@ -219,11 +219,18 @@ async function start(){
   language.append(node('span','',current.shortLabel));language.insertAdjacentHTML('beforeend',chevronIcon);
   const ceoSlot=document.querySelector('header .language-div');
   const wiseSlot=document.querySelector('.ww-header-inner');
-  if(ceoSlot)ceoSlot.append(controls);
-  else if(wiseSlot)wiseSlot.insertBefore(controls,wiseSlot.querySelector('.ww-menu-toggle'));
-  else document.querySelector('header')?.append(controls);
-  if (wiseSlot) wiseSlot.append(sisterLink);
-  else controls.before(sisterLink);
+  const fallbackSlot=root.dataset.page==='404'?document.querySelector('header .site-header__inner'):null;
+  if(fallbackSlot) {
+    const cluster=node('div','regional-fallback-controls');
+    cluster.append(sisterLink,controls);
+    fallbackSlot.insertBefore(cluster,fallbackSlot.querySelector('.nav-toggle'));
+  } else {
+    if(ceoSlot)ceoSlot.append(controls);
+    else if(wiseSlot)wiseSlot.insertBefore(controls,wiseSlot.querySelector('.ww-menu-toggle'));
+    else document.querySelector('header')?.append(controls);
+    if(wiseSlot)wiseSlot.append(sisterLink);
+    else controls.before(sisterLink);
+  }
   mountNavbarWaves(sisterLink);
   document.addEventListener('pointerdown',event=>{if(openPanel&&!openPanel.contains(event.target)&&!controls.contains(event.target))closePanel();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape')closePanel(true);});
