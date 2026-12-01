@@ -3,6 +3,7 @@
 const root=document.documentElement;
 import './carousel-motion.js';
 import {mountNavbarWaves} from './logo-wave.js';
+import {formatLocationLabel} from './regional-settings.js';
 const brand=root.dataset.site;
 const dataRoot=new URL('../data/localization/',import.meta.url);
 const assetRoot=new URL('../../',import.meta.url);
@@ -27,9 +28,15 @@ async function readRegionalContext(){
   const current=config.locales[locale];
   const selectedLanguage=current.language||(locale==='zh-hk'?'zh-Hant':locale.startsWith('zh-')?'zh-Hans':'en');
   const regionNames=new Intl.DisplayNames([selectedLanguage],{type:'region'});
-  const countryName=r=>r.customName||(r.code==='hk'&&selectedLanguage.startsWith('zh')
-    ?(current.region==='cn'?(selectedLanguage==='zh-Hant'?'中國 · 香港':'中国 · 香港'):'香港')
-    :regionNames.of(r.code.toUpperCase()));
+  const countryName=region=>{
+    if(selectedLanguage==='en'&&region.name) return formatLocationLabel(region.customName||region.name);
+    if(region.customName) return region.customName;
+    if(region.code==='cn'&&selectedLanguage.startsWith('zh')) return selectedLanguage==='zh-Hant'?'中國':'中国';
+    if(region.code==='hk'&&selectedLanguage.startsWith('zh')) {
+      return current.region==='cn'?(selectedLanguage==='zh-Hant'?'中國 · 香港':'中国 · 香港'):'香港';
+    }
+    return regionNames.of(region.code.toUpperCase());
+  };
   return {settings,config,locale,current,selectedLanguage,countryName};
 }
 
@@ -204,7 +211,7 @@ async function start(){
     return {label:countryName(r),flag:r.flag,active:r.code===current.region,locale:same||r.defaultLocale,href:currentUrl(same||r.defaultLocale).href};
   }));flag.append(image(region.flag,countryName(region)));flag.insertAdjacentHTML('beforeend',chevronIcon);
   if(brand==='workwise'){
-    const display=node('span','regional-fixed-region');display.title=countryName({code:'hk'});
+    const display=node('span','regional-fixed-region');display.title=countryName(region);
     display.append(image('/shared/assets/regional/hk.svg',display.title));
     flag.replaceWith(display);document.getElementById('regional-region')?.remove();
   }
@@ -279,6 +286,11 @@ async function start(){
   const collator=new Intl.Collator(selectedLanguage,{sensitivity:'base',numeric:true});
   function sortFooterLocations(){
     for(const list of document.querySelectorAll('footer .footer-our-locations-menu > ul, footer .footer__cities')){
+      if(selectedLanguage==='en') for(const link of list.querySelectorAll(':scope > li > a')) {
+        const label=link.textContent.trim();
+        const formatted=formatLocationLabel(label);
+        if(label!==formatted) link.textContent=formatted;
+      }
       const rows=[...list.querySelectorAll(':scope > li')];
       const sorted=[...rows].sort((a,b)=>collator.compare(a.textContent.trim(),b.textContent.trim()));
       if(sorted.some((row,index)=>row!==rows[index]))list.append(...sorted);

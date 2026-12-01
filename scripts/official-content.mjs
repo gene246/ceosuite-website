@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {preserveEnglishLocationLabel} from '../shared/js/regional-settings.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const tokenPattern=/<!--[\s\S]*?-->|<(script|style)\b(?:"[^"]*"|'[^']*'|[^'">])*?>[\s\S]*?<\/\1\s*>|<(?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+/gi;
@@ -34,6 +35,8 @@ export function renderOfficialContent(source,brand,page,locale){
   const tokens=source.match(tokenPattern)||[];
   for(const [index,value] of selected.patches){
     if(typeof tokens[index]!=='string'||tokens[index].startsWith('<')||/[<>]/.test(value))throw new Error(`Invalid text-only content patch: ${brand}/${page}`);
+    const anchor=tokens[index-1]?.match(/^<a\b[^>]*\shref=(["'])(.*?)\1/i);
+    if(preserveEnglishLocationLabel(anchor?.[2],tokens[index],value,locale)) continue;
     tokens[index]=value;
   }
   let schemaIndex=0;

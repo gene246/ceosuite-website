@@ -26,6 +26,15 @@ test('state URLs use the official query route and retain every state',()=>{
   }
 });
 
+test('location links retain their English casing and still localize into Chinese',()=>{
+  for(const [locale,label] of [['en-cn','Hangzhou'],['en-sg','Hangzhou'],['zh-cn','杭州']]){
+    const html=renderLocalePage(resolveLocaleRoute('/'+locale+'/'));
+    const footer=html.slice(html.indexOf('<footer'));
+    const link=footer.match(/<a\b[^>]*[?&]ceo_loc=hangzhou[^>]*>([^<]+)<\/a>/);
+    assert.equal(link?.[1],label,locale);
+  }
+});
+
 test('localized HTML keeps scripts, image paths and editable template manifests on their original asset roots',()=>{
   for(const url of ['/zh-hk/contact-us/','/workwise/en-hk/get-in-touch/','/ko-kr/location/centennial-tower/']){
     const route=resolveLocaleRoute(url);assert.ok(route,url);

@@ -1,4 +1,5 @@
 /* Official copy inside the retained interactive components. No remote HTML or code. */
+import {preserveEnglishLocationLabel} from './regional-settings.js';
 const norm=value=>String(value||'').replace(/\s+/g,' ').trim();
 const skip='script,style,svg,textarea,noscript,[data-no-localize],[data-cms-copy],[translate="no"],.price-reels';
 let dispose;
@@ -58,7 +59,10 @@ export async function mountOfficialContent({brand,page,locale}){
     if(scope.nodeType===3){
       if(!scope.parentElement?.closest(skip)){
         const value=messages.get(norm(scope.nodeValue));
-        if(value&&!translated.has(norm(scope.nodeValue))&&norm(scope.nodeValue)!==norm(value))scope.nodeValue=value;
+        if(value&&!translated.has(norm(scope.nodeValue))&&norm(scope.nodeValue)!==norm(value)) {
+          const href=scope.parentElement?.closest('a')?.getAttribute('href');
+          if(!preserveEnglishLocationLabel(href,scope.nodeValue,value,locale)) scope.nodeValue=value;
+        }
       }
       return;
     }

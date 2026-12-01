@@ -11,6 +11,14 @@ export function compareLocations(a,b){
   const rank=name=>locationOrder.includes(name)?locationOrder.indexOf(name):locationOrder.length;
   return rank(a)-rank(b)||a.localeCompare(b,'en');
 }
+export function formatLocationLabel(label) {
+  if(label!==label.toUpperCase()&&label!==label.toLowerCase()) return label;
+  return label.toLowerCase().replace(/(^|[\s-])(\p{Script=Latin})/gu,(_,separator,letter)=>separator+letter.toUpperCase());
+}
+export function preserveEnglishLocationLabel(href,original,replacement,locale) {
+  return /^en(?:-|$)/i.test(locale)&&/[?&]ceo_(?:loc|state)=/.test(href||'')&&
+    original.trim().toLowerCase()===replacement.trim().toLowerCase();
+}
 export function displayCountry(country,locale='en',market){
   const hongKong=market?market==='hk':country==='Hong Kong';
   return hongKong&&/-cn$/i.test(locale)?managedMarkets?.find(row=>row.code==='cn')?.name||'China':country;
