@@ -82,7 +82,7 @@ export async function mountListingFlow(ctx) {
   const root=el('div',panel,'','lf');
   trail(root);
   const body=el('section',root,'','lf-body');
-  ({country:pickCountry,state:pickState,building:pickBuilding,form,preview,delete:confirmDelete})[view.screen]?.(body);
+  ({country:pickCountry,state:pickState,building:pickBuilding,form,delete:confirmDelete})[view.screen]?.(body);
 
   // ---------- Breadcrumb trail ----------
   function trail(parent) {
@@ -92,13 +92,12 @@ export async function mountListingFlow(ctx) {
     const direct=wise&&['add','delete'].includes(view.task);
     if(country&&!direct) crumbs.push([country.name,()=>go('country',{pick:{},data:null,id:null})]);
     if(place&&!direct) crumbs.push([place.name,()=>go('state',{pick:{country},data:null,id:null})]);
-    if(view.id&&['form','preview','delete'].includes(view.screen)) crumbs.push([offices[view.id]?.name||'Building',()=>go(view.task==='delete'?'delete':'form')]);
-    else if(view.screen==='form'||view.screen==='preview') crumbs.push(['New building',view.screen==='preview'?()=>go('form'):null]);
-    if(view.screen==='preview') crumbs.push(['Preview',null]);
+    if(view.id&&['form','delete'].includes(view.screen)) crumbs.push([offices[view.id]?.name||'Building',null]);
+    else if(view.screen==='form') crumbs.push(['New building',null]);
     crumbs.forEach(([label,fn],i)=>{
       if(i) el('span',nav,'›','lf-sep');
       if(fn&&i<crumbs.length-1) button(nav,label,async()=>{
-        if(i>0&&i<4&&['form','preview'].includes(view.screen)&&view.data&&
+        if(i>0&&i<4&&view.screen==='form'&&view.data&&
           !await ask({title:'Leave this form?',description:'Unstaged edits to this building will be cleared.',accept:'Leave',cancel:'Keep editing'})) return;
         await fn();
       },'lf-crumb');
@@ -315,6 +314,8 @@ export async function mountListingFlow(ctx) {
     });
     section(parent,'Languages',box=>{languageSection=box;languages(box);});
     const actions=el('div',parent,'','lf-nav');
+    const inlinePreview=el('section',parent,'','action-preview');
+    inlinePreview.hidden=true;
     button(actions,'Cancel',()=>leave(),'lf-button quiet');
     button(actions,'Preview change',async()=>{
       const problem=check();
@@ -322,7 +323,10 @@ export async function mountListingFlow(ctx) {
         if(problem.key==='review-locale') await ctx.rerender();
         throw Object.assign(Error(problem.message),{input:ctx.panel.querySelector('[data-field="'+problem.key+'"]')});
       }
-      await go('preview');
+      inlinePreview.replaceChildren();
+      inlinePreview.hidden=false;
+      preview(inlinePreview,()=>parent.scrollIntoView({block:'start'}));
+      inlinePreview.scrollIntoView({block:'start'});
     });
   }
   function section(parent,title,fill) {
@@ -550,9 +554,9 @@ export async function mountListingFlow(ctx) {
   }
 
   // ---------- Preview of one change ----------
-  function preview(parent) {
+  function preview(parent,backToForm) {
     const d=view.data, copyOf=locale=>({...source(),...(locale?d.translations[locale]:{})});
-    heading(parent,'Preview this change','This is how the building reads on the website. Stage it when it looks right.');
+    heading(parent,'Building Preview','Review the building before staging it.');
     const choices=[['','English'],...(d.locales||[]).filter(locale=>d.translations[locale]).map(locale=>[locale,localeLabel(locale)])];
     const pick=field(el('div',parent,'','lf-tools'),'Language',view.previewLocale||'',value=>{view.previewLocale=value;paint();},{choices,always:true});
     const card=el('article',parent,'','lf-card');
@@ -585,7 +589,17 @@ export async function mountListingFlow(ctx) {
     }
     paint();
     const actions=el('div',parent,'','lf-nav');
-    button(actions,'Back to editing',()=>go('form'),'lf-button quiet');
+    button(actions,'Back to editing',backToForm,'lf-button quiet');
+    const openWebsite=ctx.websitePreview(parent,'Building on the Website');
+    button(actions,'View Building Page',async()=>{
+      const problem=check();
+      if(problem) throw Error(problem.message);
+      const records=editable?buildingChanges():[];
+      const id=view.id||records.find(row=>row.category==='offices')?.id;
+      if(!id) return;
+      const locale=pick.value||d.locales?.find(code=>code.startsWith('en-'))||d.locales?.[0];
+      await openWebsite({page:state.officeRoutes[id]||'location/'+id+'.html',records,locale});
+    },'lf-button quiet');
     if(editable) button(actions,'Stage Changes',()=>stage());
   }
   function check() {
@@ -659,9 +673,7 @@ export async function mountListingFlow(ctx) {
     while(Object.hasOwn(offices,slug)||Object.hasOwn(state.offices,slug)) slug=base+'-'+n++;
     return slug;
   }
-  async function stage() {
-    const problem=check();
-    if(problem) {await go('form');throw Error(problem.message);}
+  function buildingChanges() {
     const {country,state:place}=view.pick, name=view.data.name.trim();
     const id=view.id||slugFor(name);
     const kind=place.isNew?'Building · new state '+place.name:'Building';
@@ -669,8 +681,13 @@ export async function mountListingFlow(ctx) {
     if(country.isNew) records.unshift({category:'markets',id:country.code,value:{name:country.name,order:Object.keys(markets).length,
       currency:country.currency,languages:country.languages,defaultLanguage:country.defaultLanguage||country.languages[0]},
       summary:{label:country.name,action:'added',kind:'Country'}});
-    ctx.queueRecords(records);
-    await finish(name+' is staged.');
+    return records;
+  }
+  async function stage() {
+    const problem=check();
+    if(problem) {await go('form');throw Error(problem.message);}
+    ctx.queueRecords(buildingChanges());
+    await finish(view.data.name.trim()+' is staged.');
   }
 
   // ---------- Delete ----------
@@ -685,11 +702,17 @@ export async function mountListingFlow(ctx) {
     const redirect=field(el('div',parent,'','lf-fields'),'Send visitors of its page to',nearby,()=>{},
       {choices:[['','The “page not found” page'],...others.map(([id,other])=>[id,other.name+' · '+other.city])],wide:true});
     const actions=el('div',parent,'','lf-nav');
+    const openWebsite=ctx.websitePreview(parent,'Building on the Website');
+    button(actions,'View Building Page',()=>openWebsite({page:state.officeRoutes[view.id]||'location/'+view.id+'.html'}),'lf-button quiet');
+    button(actions,'Preview Removal',()=>openWebsite({page:'locations.html',records:[removal()]}),'lf-button quiet');
     button(actions,'Cancel',()=>leave(),'lf-button quiet');
-    button(actions,'Stage Changes',async()=>{
+    function removal() {
       const {redirect:previousRedirect,...current}=ctx.record('offices',view.id)||{};
-      queueChange({category:'offices',id:view.id,value:{...current,archived:true,...(redirect.value?{redirect:redirect.value}:{})},
-        summary:{label:row.name,action:'deleted',kind:'Building'}});
+      return {category:'offices',id:view.id,value:{...current,archived:true,...(redirect.value?{redirect:redirect.value}:{})},
+        summary:{label:row.name,action:'deleted',kind:'Building'}};
+    }
+    button(actions,'Stage Changes',async()=>{
+      queueChange(removal());
       await finish(row.name+' is staged for deletion.');
     },'lf-button danger');
   }

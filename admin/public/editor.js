@@ -13,7 +13,7 @@ const officeNames={name:'Building name',market:'Country',city:'City',address:'Co
 const contactNames={phone:'Main phone',email:'Email',address:'Address',whatsapp:'WhatsApp number (country code and digits)',facebook:'Facebook URL',
   linkedin:'LinkedIn URL',instagram:'Instagram URL'};
 const mediaNames={'centennial-tower-exterior':'Centennial Tower globe exterior'};
-const recordLabels={pages:'Page',offices:'Office',markets:'Market',media:'Photo slot',contact:'Contact set'};
+const recordLabels={offices:'Office',markets:'Market',media:'Photo slot',contact:'Contact set'};
 const maxPhotoBytes=8*1024*1024;
 let csrf='', state, screen='home', operation='', category='', selected='', locale='', busy=false, dirty=false, editable=false, hintId=0;
 let activeForm, collectEdit, selectedBrand, superUser=false, visiblePageFields={};
@@ -372,6 +372,15 @@ function readable(value) {
   return value.replaceAll(/[-_]+/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,letter=>letter.toUpperCase());
 }
 
+function pageLabel(id) {
+  if(id==='index.html') return 'Home Page';
+  if(['frequently-asked-questions.html','faqs.html'].includes(id)) return 'FAQs';
+  if(id==='404.html') return '404 Page';
+  const name=id.replace(/\.html$/,'').split('/').at(-1).replaceAll('-amp-','-and-');
+  const qualifier=id.startsWith('partials/')?' Form':id.startsWith('product/')?' Product':'';
+  return readable(name).replace(/\b[a-z]/g,letter=>letter.toUpperCase())+qualifier;
+}
+
 function fieldLabel(type,path,id) {
   const key=path.at(-1);
   const label=type==='pages'?(pageCatalogs.get([selectedBrand,id,path[0]].join(':'))?.[key]?.label||
@@ -484,8 +493,6 @@ function photoPanel(parent,original,existing,afterUpload,label='Replacement phot
 }
 async function pages() {
   const controls=make('div',null,panel);controls.className='page-controls';
-  selectRecord(state.pages.filter(id=>! /^(?:blog|news)\//.test(id)).map(id=>
-    [id,selectionLabel('pages',id,id==='index.html'?'Home':readable(id.replace(/\.html$/,'').replaceAll('/',' · ')))]),'index.html',controls);
   const regionOf=code=>state.localeRegions?.[code]||code.split('-').at(-1);
   const countries=[...new Set(state.locales.map(regionOf))];
   const marketNames=effective('markets');
@@ -522,9 +529,8 @@ async function pages() {
   const views=make('div',null,panel);views.className='actions';
   const visual=make('section',null,panel);visual.className='visual-page';
   const inspector=make('aside',null,visual);inspector.className='page-inspector';
-  make('h3','Edit this page',inspector);
+  inspector.hidden=true;
   const selection=make('div',null,inspector);
-  make('p',editable?'Select text or a photo to edit.':'Browse the page and its settings.',selection);
   const frame=make('iframe',null,visual);frame.title='Edit website text';
   frame.setAttribute('sandbox','allow-same-origin allow-scripts');
   inspector.addEventListener('focusin',()=>frame.setAttribute('data-cms-editing',''));
@@ -532,14 +538,16 @@ async function pages() {
     if(!inspector.contains(event.relatedTarget)) frame.removeAttribute('data-cms-editing');
   });
   const form=beginForm();
+  let showingSettings=false;
   const switchView=(fields)=>{
+    showingSettings=fields;
     form.querySelectorAll('details').forEach(section=>section.hidden=!fields);
-    visual.hidden=fields;
+    inspector.hidden=true;
     visualButton.setAttribute('aria-pressed',String(!fields));fieldsButton.setAttribute('aria-pressed',String(fields));
   };
   form.showField=id=>{if(form.elements.namedItem(id)?.type==='hidden'&&!fields[id]?.space) {switchView(false);selectField(id);} else switchView(true);};
   const visualButton=action(views,'Edit page visually',()=>switchView(false));
-  const fieldsButton=action(views,selectedBrand==='workwise'&&selected==='index.html'?'Page fields and photos':'Search settings and text list',()=>switchView(true));
+  const fieldsButton=action(views,'Settings',()=>switchView(true));
   const groups=new Map();
   for(const [id,item] of Object.entries(fields)) {
     if((item.kind==='photo'&&!item.space)||item.kind==='alt') {
@@ -613,9 +621,10 @@ async function pages() {
   let updateSelection=()=>{};
   function selectField(id) {
     const item=fields[id], input=form.elements[id];
-    if(!input) return;
+    if(!input||showingSettings) return;
     updateSelection();
     selection.replaceChildren();
+    inspector.hidden=false;
     make('strong',item.section+' · '+item.label,selection);
     if(item.kind==='photo') {
       if(!editable) return;
@@ -697,7 +706,7 @@ async function translateTexts(language,texts) {
 async function offices() {
   return mountListingFlow({make,panel,show,ask,api,endpoint,uploadPhoto,uploadUrl,task,queueChange,queueRecords,effective,record,
     state:()=>state,brand:()=>selectedBrand,editable:()=>editable,translate:translateTexts,loadingWhile,
-    operation,rerender:render,staged,back:openAction});
+    operation,rerender:render,staged,back:openAction,websitePreview});
 }
 async function markets() {
   const all=effective('markets');
@@ -709,12 +718,20 @@ async function markets() {
   if(operation==='delete') {
     if(!selected) make('p','There are no countries to remove.',panel);
     else if(affected.length) make('p','Remove the buildings in '+current.name+' before removing the country.',panel);
-    else action(panel,'Stage Removal',async()=>{
-      if(!await ask({title:'Remove '+current.name+'?',accept:'Stage Removal'})) return;
+    function removal() {
       const value=state.markets[selected]||state.published.markets[selected]?{...record('markets',selected),archived:true}:null;
-      queueChange(edit('markets',selected,value));
-      await staged('Removal staged.');
-    }).className='danger';
+      return edit('markets',selected,value);
+    }
+    const preview=websitePreview(panel,'Locations on the Website');
+    action(panel,'Show Website Section',()=>preview({page:'index.html',selector:'.office-atlas'})).className='quiet';
+    if(selected&&!affected.length&&editable) {
+      action(panel,'Preview Removal',()=>preview({page:'index.html',selector:'.office-atlas',records:[removal()]})).className='quiet';
+      action(panel,'Stage Removal',async()=>{
+        if(!await ask({title:'Remove '+current.name+'?',accept:'Stage Removal'})) return;
+        queueChange(removal());
+        await staged('Removal staged.');
+      }).className='danger';
+    }
     return;
   }
   if(affected.length) {
@@ -766,7 +783,7 @@ async function markets() {
       if(listed.includes(previous)) defaultLanguage.value=previous;
     };
   }
-  submit(form,()=>{
+  function collect() {
     const id=selected==='new'?form.elements.slug.value.trim().toLowerCase():selected;
     if(selected==='new'&&Object.hasOwn(all,id)) throw fieldProblem(form.elements.slug,'This country is already listed.');
     const values=Object.fromEntries(['name','currency','defaultLanguage','redirect'].map(key=>[key,form.elements[key].value.trim()]));
@@ -782,7 +799,9 @@ async function markets() {
       if(JSON.stringify(values[key])===JSON.stringify(base[key])||key==='archived'&&!values[key]) delete values[key];
     }
     return edit('markets',id,Object.keys(values).length?values:null);
-  },change=>{
+  }
+  previewForm(form,'Locations on the Website',{page:'index.html',selector:'.office-atlas'},collect);
+  submit(form,collect,change=>{
     selected=change.id;
     updateLocales();
   });
@@ -804,7 +823,9 @@ async function media() {
     markDirty(true);
     show('Original selected. Publish to restore it on the website.');
   });
-  submit(form,()=>edit('media',selected,picked||null));
+  const collect=()=>edit('media',selected,picked||null);
+  previewForm(form,'Photo on the Website',{page:'index.html',selector:'.office-atlas'},collect);
+  submit(form,collect);
 }
 async function contact() {
   const markets=selectedBrand==='ceosuite'?effective('markets'):{};
@@ -816,10 +837,14 @@ async function contact() {
   const current={...baseline,...record('contact',selected)};
   for(const key of fields) field(form,key,contactNames[key],current[key],{type:key==='address'?'textarea':'text'});
   if(selected!=='main'&&selectedBrand==='ceosuite') action(panel,'Country languages and settings',async()=>{if(!await mayDiscard())return;category='markets';await render();});
-  submit(form,()=>{
+  function collect() {
     const values=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]).filter(([key,value])=>value!==(baseline[key]||'')));
     return edit('contact',selected,Object.keys(values).length?values:null);
-  });
+  }
+  const page=selectedBrand==='workwise'?'get-in-touch.html':'contact-us.html';
+  const edition=state.locales.find(code=>state.localeRegions?.[code]===selected);
+  previewForm(form,'Contact Page Preview',{page,locale:edition},collect);
+  submit(form,collect);
 }
 
 const formatDate=new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'});
@@ -939,11 +964,11 @@ async function versionScreen() {
   }
 }
 
-function openAction(nextOperation='', nextCategory='') {
+function openAction(nextOperation='', nextCategory='', nextPage='') {
   screen='action';
   operation=nextOperation;
   category=nextCategory;
-  selected='';locale='';
+  selected=nextPage;locale='';
   resetListing(selectedBrand);
   return render();
 }
@@ -1143,9 +1168,35 @@ async function actionScreen() {
     }
     const fixed=make('section',null,panel);
     fixed.className='action-section';
-    make('h2','Individual Components',fixed);
-    const editContent=action(fixed,'Edit Page Content',()=>openAction('individual','pages'));
-    editContent.className='lf-choice fixed-content-action';
+    const heading=make('h2','Individual Components',fixed);
+    heading.id='individual-components';
+    fixed.setAttribute('aria-labelledby',heading.id);
+    const pages=state.pages.filter(id=>!/^(?:blog|news)\//.test(id));
+    const pageChoices=ids=>ids.map(id=>[id,pageLabel(id)]).sort(([a,labelA],[b,labelB])=>
+      Number(b==='index.html')-Number(a==='index.html')||labelA.localeCompare(labelB));
+    const addChoices=(title,choices)=>{
+      make('h3',title,fixed);
+      const grid=make('div',null,fixed);
+      grid.className='lf-choices action-choices individual-choices';
+      for(const [id,label] of choices) {
+        const page=id.endsWith('.html');
+        const button=action(grid,label,async()=>{
+          await openAction('individual',page?'pages':id,page?id:'');
+          window.scrollTo({top:0,behavior:'instant'});
+        });
+        button.className='lf-choice';
+        const status=page&&(difference('pages',id)?'Changed':Object.hasOwn(state.published.pages,id)?'Published':'');
+        if(status) {
+          button.setAttribute('aria-label',label);
+          button.setAttribute('aria-description',status);
+          make('span',status,button).className='individual-status';
+        }
+      }
+    };
+    addChoices('Website Sections',[...(Object.keys(state.media).length?[['media',categories.media]]:[]),['contact',categories.contact]]);
+    addChoices('Website Pages',pageChoices(pages.filter(id=>!id.includes('/'))));
+    const nested=pages.filter(id=>id.includes('/'));
+    if(nested.length) addChoices('Building and Other Pages',pageChoices(nested));
     return;
   }
   if(!category) {
@@ -1161,35 +1212,68 @@ async function actionScreen() {
   }
   if(category==='offices') return offices();
   const fixed=['pages','media','contact'].includes(category);
-  action(panel,fixed?'All Actions':'Back to Lists',async()=>{if(await mayDiscard()) await openAction(fixed?'':operation);}).className='quiet back-to-actions';
-  if(fixed) {
-    const tabs=make('div',null,panel);tabs.className='actions fixed-content-tabs';
-    for(const key of ['pages','media','contact']) {
-      const button=action(tabs,categories[key],async()=>{if(await mayDiscard()) await openAction('individual',key);});
-      if(key===category) {button.disabled=true;button.setAttribute('aria-current','page');}
-    }
+  const back=action(panel,fixed?'All Actions':'←',async()=>{if(await mayDiscard()) await openAction(fixed?'':operation);});
+  back.className=fixed?'quiet back-to-actions':'back-to-actions back-to-lists';
+  if(!fixed) {
+    back.setAttribute('aria-label','Back to Lists');
+    back.title='Back to Lists';
   }
-  make('h2',categories[category]||listNames[category],panel);
+  if(category==='pages'&&!state.pages.includes(selected)) selected='index.html';
+  make('h2',category==='pages'?pageLabel(selected):categories[category]||listNames[category],panel);
   if(fixed||category==='markets') return ({pages,markets,media,contact})[category]();
   return showListed({kind:category,operation,state,brand:selectedBrand,panel,make,editable,field,selectRecord,effective,beginForm,
-    photoPanel,markDirty,action,ask,staged,queueChange,submit,fieldProblem,
+    photoPanel,markDirty,action,ask,staged,queueChange,submit,fieldProblem,uploadUrl,loadActionPreview,
     originalPhoto:id=>endpoint('/list-photo?'+new URLSearchParams({id})),setSelected:id=>{selected=id;},
-    preview:async(page,change)=>{
-      const changes=new Map(queue());
-      changes.set('lists:'+change.id,change);
-      const result=await api(endpoint('/preview'),{method:'POST',json:{
-        review:true,workspace:'item',page,changes:[...changes.values()],version:queueVersions.get(selectedBrand)||state.draft.version,
-      }});
-      let frame=activeForm.querySelector('.listed-preview');
-      if(!frame) {
-        frame=make('iframe',null,activeForm);
-        frame.className='listed-preview';
-        frame.title='Preview Change';
-        frame.setAttribute('sandbox','allow-same-origin allow-scripts');
-      }
-      frame.src=result.url;
-      frame.scrollIntoView({block:'nearest'});
+  });
+}
+
+async function loadActionPreview(frame,{page,records=[],locale,selector='main',status}) {
+  const changes=new Map(editable?queue():undefined);
+  for(const record of records) changes.set(record.category+':'+record.id,record);
+  status.textContent='Loading preview…';
+  try {
+    const result=await api(endpoint('/preview'),{method:'POST',json:{
+      review:true,workspace:'item',page,locale,
+      ...(changes.size?{changes:[...changes.values()],version:queueVersions.get(selectedBrand)||state.draft.version}:{}),
     }});
+    frame.onload=()=>{
+      frame.onload=null;
+      const target=frame.contentDocument?.querySelector(selector);
+      status.textContent=target?'':'This section is empty in this preview.';
+      if(target) frame.contentWindow.scrollTo(0,frame.contentWindow.scrollY+target.getBoundingClientRect().top-100);
+    };
+    frame.src=result.url;
+    frame.hidden=false;
+  } catch(error) {
+    status.textContent=error.message;
+  }
+}
+
+function websitePreview(parent,title) {
+  const section=make('section',null,parent);
+  section.className='action-preview';
+  section.hidden=true;
+  make('h3',title,section);
+  const status=make('p',null,section);
+  status.setAttribute('role','status');
+  const frame=make('iframe',null,section);
+  frame.title=title;
+  frame.className='listed-preview';
+  frame.hidden=true;
+  frame.setAttribute('sandbox','allow-same-origin allow-scripts');
+  return options=>{
+    section.hidden=false;
+    return loadActionPreview(frame,{...options,status});
+  };
+}
+
+function previewForm(form,title,options,collect) {
+  const controls=make('div',null,form);controls.className='actions';
+  const preview=websitePreview(form,title);
+  action(controls,editable?'Preview Change':'Show Website Section',async()=>{
+    if(editable&&!form.reportValidity()) return;
+    await preview(editable?{...options,records:[collect()]}:options);
+  }).className='quiet';
 }
 
 async function changesScreen() {

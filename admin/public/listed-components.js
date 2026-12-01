@@ -23,9 +23,9 @@ const rank=(items,index)=>{
   return (before+after)/2;
 };
 
-export function showListed(ctx) {
+export async function showListed(ctx) {
   const {kind,operation,state,brand,panel,make,editable,field,selectRecord,effective,beginForm,
-    photoPanel,markDirty,action,ask,staged,queueChange,submit,preview,setSelected,originalPhoto,fieldProblem}=ctx;
+    photoPanel,markDirty,action,ask,staged,queueChange,submit,loadActionPreview,setSelected,originalPhoto,uploadUrl,fieldProblem}=ctx;
   const format=config[kind];
   const ordered=Object.hasOwn(format,'photo')&&!isArticle(kind);
   const items=Object.entries(effective('lists')).filter(([id,item])=>id.startsWith(kind+'/')&&!item.archived)
@@ -39,17 +39,87 @@ export function showListed(ctx) {
   let id=adding?'':selectRecord(items.map(([key,item])=>[key,item.title]));
   const current=items.find(([key])=>key===id)?.[1]||{};
   const baseline=state.lists[id]||{};
+  const region=make('section',null,panel);
+  region.className='action-preview';
+  make('h3',adding?'New Item Preview':'Selected Item Preview',region);
+  const card=make('article',null,region);
+  card.className='action-preview-card';
+  const image=make('img',null,card);
+  const titlePreview=make('h4',null,card);
+  const details=make('p',null,card);
+  const text=make('p',null,card);
+  const sitePreview=make('section',null,panel);
+  sitePreview.className='action-preview';
+  const siteHeading=make('h3',listNames[kind]+' on the Website',sitePreview);
+  const tools=make('div',null,sitePreview);tools.className='actions';
+  const status=make('p',null,sitePreview);status.setAttribute('role','status');
+  const frame=make('iframe',null,sitePreview);
+  frame.title='Preview Change';
+  frame.className='listed-preview';
+  frame.hidden=true;
+  frame.setAttribute('sandbox','allow-same-origin allow-scripts');
+
+  function showItem(item,photoUrl) {
+    titlePreview.textContent=item.title||'Enter '+format.title.toLowerCase()+' to see it here.';
+    details.textContent=[item.date,item.byline,item.topic,item.summary].filter(Boolean).join(' · ');
+    details.hidden=!details.textContent;
+    const copy=item.body||'';
+    text.textContent=copy.length>450?copy.slice(0,447).trimEnd()+'…':copy;
+    text.hidden=!text.textContent;
+    image.alt=item.title||format.photo||'';
+    image.hidden=!photoUrl;
+    if(photoUrl&&image.getAttribute('src')!==photoUrl) image.src=photoUrl;
+    if(!photoUrl) image.removeAttribute('src');
+  }
+  const buildingPhoto=office=>{
+    const row=effective('offices')[office];
+    const key=row?.exterior?.[0]||row?.photo;
+    return key?uploadUrl(key):row?.originalPhoto?'/api/brands/'+brand+'/office-photo/'+encodeURIComponent(office):'';
+  };
+  function photoFor(item) {
+    return item.photo?uploadUrl(item.photo):item.originalPhoto&&!item.useBuildingPhoto?originalPhoto(id):
+      kind==='showcase'&&item.office?buildingPhoto(item.office):'';
+  }
+  function sectionPage(topic) {
+    return kind==='faq'&&topic==='Home'?'index.html':listPreviewPage(brand,kind);
+  }
+  function sectionTarget(topic) {
+    return ({
+      showcase:brand==='workwise'?'.ww-hero':'.workspace-gallery',
+      clients:brand==='workwise'?'.ww-cms-clients':'.ceo-client',
+      testimonials:brand==='workwise'?'.ww-cms-testimonials':'.stagger-stories',
+      faq:topic==='Home'?'.ww-faqs':'main',
+    })[kind]||'main';
+  }
+  const website=(options={})=>{
+    const {change,article=false,topic=current.topic}=options;
+    siteHeading.textContent=article?'Full Article Preview':listNames[kind]+' on the Website';
+    if(!article&&kind==='news'&&brand==='workwise'&&(!items.length||deleting&&change&&items.length===1)) {
+      status.textContent='The News page appears when it has an article.';
+      frame.hidden=true;
+      return;
+    }
+    const page=article?listPreviewPage(brand,kind,change?.id||id):sectionPage(topic);
+    return loadActionPreview(frame,{page,records:change?[change]:[],selector:article?'main':sectionTarget(topic),status});
+  };
+  action(tools,'Show Website Section',()=>website()).className='quiet';
+  if(isArticle(kind)&&!adding) action(tools,'Read Full Article',()=>website({article:true})).className='quiet';
+
   if(deleting) {
+    showItem(current,photoFor(current));
+    const removal=()=>({category:'lists',id,value:baseline.title||state.published.lists[id]?{archived:true}:null,
+      summary:{label:current.title,action:'deleted',kind:listNames[kind]}});
+    action(tools,'Preview Removal',()=>website({change:removal()})).className='quiet';
     action(panel,'Stage Removal',async()=>{
       if(!await ask({title:'Remove '+current.title+'?',description:'You can undo this in Changes.',accept:'Stage Removal'})) return;
-      const value=baseline.title||state.published.lists[id]?{archived:true}:null;
-      queueChange({category:'lists',id,value,summary:{label:current.title,action:'deleted',kind:listNames[kind]}});
+      queueChange(removal());
       await staged('Removal staged.');
     }).className='danger';
-    return;
+    return website();
   }
 
   const form=beginForm();
+  sitePreview.before(form);
   const fields=make('div',null,form);fields.className='fields listed-fields';
   const inputs={};
   const input=(name,label,options={})=>{
@@ -92,6 +162,7 @@ export function showListed(ctx) {
     photoPanel(section,current.originalPhoto&&!useBuildingPhoto?originalPhoto(id):'',photo,key=>{
       photo=key;useBuildingPhoto=false;markDirty(true);
       if(remove) remove.hidden=false;
+      paintItem();
     },'Choose '+format.photo);
     photoInput=section.querySelector('input[type=file]');
     let remove;
@@ -102,12 +173,21 @@ export function showListed(ctx) {
         section.querySelector('img').hidden=true;
         remove.hidden=true;
         markDirty(true);
+        paintItem();
       });
       remove.className='quiet';
       remove.hidden=!editable||useBuildingPhoto||!(current.photo||current.originalPhoto);
     }
   }
-  if(!editable) return;
+  function paintItem() {
+    const item={...current,...Object.fromEntries(Object.entries(inputs).map(([name,control])=>[name,control.value.trim()])),
+      photo,useBuildingPhoto:useBuildingPhoto||kind==='showcase'&&inputs.office.value!==current.office};
+    showItem(item,photoFor(item));
+  }
+  form.addEventListener('input',paintItem);
+  form.addEventListener('change',paintItem);
+  paintItem();
+  if(!editable) return website();
   function collect() {
     const values=Object.fromEntries(Object.entries(inputs).map(([key,control])=>[key,control.value.trim()]));
     if(!values.title) throw fieldProblem(title,'Enter '+format.title.toLowerCase()+'.');
@@ -133,10 +213,10 @@ export function showListed(ctx) {
   const previewButton=action(form,'Preview Change',async()=>{
     if(!form.reportValidity()) return;
     const change=collect();
-    const page=kind==='faq'&&(inputs.topic.value||current.topic)==='Home'?'index.html':
-      listPreviewPage(brand,kind,isArticle(kind)?change.id:null);
-    await preview(page,change);
+    await website({change,article:isArticle(kind),topic:inputs.topic?.value||current.topic});
+    sitePreview.scrollIntoView({block:'nearest'});
   });
   previewButton.className='quiet';
   submit(form,collect,change=>setSelected(change.id));
+  return website();
 }

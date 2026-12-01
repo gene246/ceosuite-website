@@ -47,13 +47,13 @@ with sync_playwright() as pw:
         action_home(page)
         page.locator(".primary-actions").get_by_role("button", name=verb, exact=True).click()
         page.get_by_role("button", name=label, exact=True).click()
+        expect(page.locator("#editor")).to_have_js_property("inert", False, timeout=15000)
 
     def edit_section(page, label):
         if label in ("Website pages", "Other photos"):
             action_home(page)
-            page.get_by_role("button", name="Edit Page Content", exact=True).click()
-            if label == "Other photos":
-                page.get_by_role("button", name="Website Photos", exact=True).click()
+            components = page.get_by_role("region", name="Individual Components")
+            components.get_by_role("button", name="Home Page" if label == "Website pages" else "Website Photos", exact=True).click()
         else:
             listed_section(page, "Edit", "Building Listings" if label == "Building listings" else label)
 
@@ -96,7 +96,7 @@ with sync_playwright() as pw:
         expect(page.locator("[data-tab=home]")).to_have_attribute("aria-current", "page")
         expect(page.frame_locator("iframe[title='Current website preview']").locator("html")).to_be_attached(timeout=15000)
         edit_section(page, "Website pages")
-        settings = page.get_by_role("button", name=re.compile(r"^(Search settings and text list|Page fields and photos)$"))
+        settings = page.get_by_role("button", name="Settings", exact=True)
         try:
             expect(settings).to_be_visible(timeout=10000)
             settings.evaluate("el => el.scrollIntoView({block:'center'})")
@@ -104,6 +104,16 @@ with sync_playwright() as pw:
         except Exception as error:
             raise AssertionError(f"{error}\n{page.locator('#message').text_content()}\n{errors}") from error
         return page
+
+    def full_width_page_preview(page):
+        preview = page.locator(".visual-page")
+        expect(preview.locator(".page-inspector")).to_be_hidden()
+        assert preview.evaluate("""el => {
+            const section = el.getBoundingClientRect();
+            const frame = el.querySelector('iframe').getBoundingClientRect();
+            return Math.abs(section.left - frame.left) < 1 && Math.abs(section.right - frame.right) < 1;
+        }""")
+
 
     def no_overflow(page):
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
@@ -146,6 +156,7 @@ with sync_playwright() as pw:
         fields = editor.locator("#content [name]").evaluate_all("els => els.slice(0, 10).map(el => [el.name, el.value])")
         raise AssertionError(f"{error}\n{editor.locator('#message').text_content()}\n{fields}\n{errors}") from error
     editor.get_by_role("button", name="Edit page visually", exact=True).click()
+    full_width_page_preview(editor)
     visual = editor.frame_locator("iframe[title='Edit website text']")
     visual_text = visual.locator("#home-title [data-cms-field]").first
     expect(visual_text).to_have_attribute("contenteditable", "plaintext-only")
@@ -154,6 +165,7 @@ with sync_playwright() as pw:
     picture = visual.locator("img[data-cms-photo]:visible").first
     original = picture.get_attribute("src")
     picture.evaluate("el => el.click()")
+    expect(editor.locator(".page-inspector")).to_be_visible()
     photo_url = "**/api/brands/ceosuite/media"
     fake_key = "ceosuite/00000000-0000-4000-8000-000000000001.png"
     editor.route(photo_url, lambda route: route.fulfill(json={"key": fake_key}))
@@ -164,18 +176,21 @@ with sync_playwright() as pw:
     editor.get_by_role("button", name="Restore original photo").click()
     expect(picture).to_have_attribute("src", original)
     editor.unroute(photo_url)
-    editor.get_by_role("button", name=re.compile(r"^(Search settings and text list|Page fields and photos)$")).click()
+    editor.get_by_role("button", name="Settings", exact=True).click()
     heading.evaluate("el => { el.closest('details').open = true; }")
     new_copy = "Preview before saving in Chromium"
     heading.fill(new_copy)
-    record = editor.locator("#content select[name=record]")
-    expect(editor.locator("#content label:has(select[name=record]) .field-label")).to_have_text("Page")
-    another = record.locator("option:not([value='index.html'])").first.get_attribute("value")
-    record.select_option(another)
-    expect(record).to_have_value(another)
+    expect(editor.locator("#content select[name=record]")).to_have_count(0)
+    action_home(editor)
+    components = editor.get_by_role("region", name="Individual Components")
+    expect(components.get_by_role("button", name="Contact Details", exact=True)).to_be_visible()
+    with editor.expect_response(lambda response: '/fields?' in response.url and 'page=about-us.html' in response.url) as about_fields:
+        components.get_by_role("button", name="About Us", exact=True).click()
+    assert about_fields.value.ok
+    expect(editor.get_by_role("heading", name="About Us", exact=True)).to_be_visible()
     expect(editor.locator("#unsaved")).to_contain_text(re.compile(r"\d+ staged changes?"))
     expect(editor.locator("#editor")).to_have_js_property("inert", False, timeout=15000)
-    record.select_option("index.html")
+    edit_section(editor, "Website pages")
     expect(heading).to_have_value(new_copy)
     writes = []
     editor.on("request", lambda request: writes.append(request.post_data_json) if request.url.endswith("/prepare-publish") else None)
@@ -325,6 +340,7 @@ with sync_playwright() as pw:
     expect(controls.locator('[data-field="language-description"]')).to_have_value("译文")
     controls.get_by_role("button", name="Preview change").click()
     expect(controls.locator(".lf-card")).to_contain_text("Fixture Office")
+    expect(controls.get_by_label("Full Address", exact=True)).to_be_visible()
     controls.get_by_role("button", name="Stage Changes", exact=True).click()
     review_staged(controls)
     expect(change_row(controls, "Fixture Office")).to_be_visible()
@@ -521,9 +537,23 @@ with sync_playwright() as pw:
     controls.close()
 
     content_editor = sign_in("S-SuperAdmin01", {"width": 1366, "height": 900})
+    listed_section(content_editor, "Delete", "Client Logos")
+    selected_logo = content_editor.locator(".action-preview-card img")
+    expect(selected_logo).to_be_visible()
+    expect(selected_logo).not_to_have_js_property("naturalWidth", 0)
+    client_preview = content_editor.frame_locator("iframe[title='Preview Change']")
+    expect(client_preview.locator(".ceo-client")).to_be_attached()
+    pending_before_removal_preview = content_editor.locator("#unsaved").text_content()
+    with content_editor.expect_response(lambda response: response.url.endswith("/preview") and
+                                         response.request.post_data_json.get("changes")) as client_removal:
+        content_editor.get_by_role("button", name="Preview Removal", exact=True).click()
+    assert client_removal.value.ok
+    assert client_removal.value.request.post_data_json["changes"][-1]["value"] == {"archived": True}
+    assert content_editor.locator("#unsaved").text_content() == pending_before_removal_preview
     listed_section(content_editor, "Add", "FAQs")
     content_editor.get_by_label("Question", exact=True).fill("Where can I see the workspace?")
     content_editor.get_by_label("Answer", exact=True).fill("Choose a building to see available workspaces.")
+    expect(content_editor.locator(".action-preview-card")).to_contain_text("Choose a building to see available workspaces.")
     expect(content_editor.locator(".form-actions")).to_have_css("position", "static")
     content_editor.get_by_role("button", name="Preview Change", exact=True).click()
     listed_preview = content_editor.frame_locator("iframe[title='Preview Change']")
@@ -557,7 +587,9 @@ with sync_playwright() as pw:
     workspace.get_by_role("button", name="Previous workspace").click()
     expect(original_panel.locator("[data-space-title]")).to_have_text(original_title)
     edit_section(wise_editor, "Website pages")
-    wise_editor.get_by_role("button", name="Page fields and photos", exact=True).click()
+    full_width_page_preview(wise_editor)
+    wise_editor.get_by_role("button", name="Settings", exact=True).click()
+    full_width_page_preview(wise_editor)
     private_offices = wise_editor.locator("details").filter(has_text="Home · Private Offices")
     private_offices.locator("summary").click()
     thumbnail = private_offices.locator("img")
@@ -603,6 +635,9 @@ with sync_playwright() as pw:
     review_staged(wise_editor)
     expect(change_row(wise_editor, "A Work Wise News Update")).to_contain_text("News Articles")
     listed_section(wise_editor, "Delete", "News Articles")
+    expect(wise_editor.locator(".action-preview-card")).to_contain_text("A Work Wise News Update")
+    wise_editor.get_by_role("button", name="Read Full Article", exact=True).click()
+    expect(news_preview.get_by_role("heading", name="A Work Wise News Update")).to_be_visible(timeout=15000)
     wise_editor.get_by_role("button", name="Stage Removal", exact=True).click()
     wise_editor.get_by_role("dialog").get_by_role("button", name="Stage Removal", exact=True).click()
     review_staged(wise_editor)
