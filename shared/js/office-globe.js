@@ -38,7 +38,7 @@ export function mountGlobe(after,brand,base,options={}) {
   let yaw=(wise?114:108)*rad,pitch=(wise?20:6)*rad,drag=null,suppressClick=false,inspected=null,frame=0,last=0,visible=false,carousel=0,sequence=0,removeMap,disposed=false;
   const pins=[],buttons=[];
   // Idle motion stays in the fitted view. Interactions return the globe to that view before resuming.
-  let home={yaw,pitch,minYaw:yaw,maxYaw:yaw},idle=false,settle=null,swayClock=0,swaySpeed=1,interacted=false;
+  let home={yaw,pitch,minYaw:yaw,maxYaw:yaw},idle=false,settle=null,swayClock=0,interacted=false;
   let preview=null, touchPreview=null, pointerType='', cursor=-1, nextPreview=0;
   function clearPreview(){
     if(preview!==null)pins[preview].classList.remove('atlas-pin-preview');
@@ -229,15 +229,16 @@ export function mountGlobe(after,brand,base,options={}) {
     inspect(null);draw();sync();
   }
   back.onclick=()=>{overview();filter.querySelector('summary').focus({preventScroll:true});};
-  function active(){return !disposed&&!drag&&!section.dataset.phase&&visible&&!document.hidden&&!window.frameElement?.inert&&!motion.matches&&!filter.open&&inspected===null;}
+  function active(){
+    return !disposed&&!drag?.moved&&!section.dataset.phase&&visible&&!document.hidden&&
+      !window.frameElement?.inert&&!motion.matches&&!filter.open&&(inspected===null||touchPreview!==null);
+  }
   function tick(time){
     frame=0;
     if(!active()){idle=false;clearPreview();return;}
     // Glide every frame while re-aligning; the slow sweep is drawn at ~25 fps.
     if(settle||time-last>40){
-      // Phones hold the pins still under an open callout, easing the sweep out and back in.
-      const elapsed=Math.min(time-last,100),hold=mobile.matches&&preview!==null;
-      swaySpeed=Math.max(0,Math.min(1,swaySpeed+(hold?-1:1)*elapsed/200));
+
       if(settle){
         const progress=Math.min(1,(time-settle.start)/settle.duration);
         const eased=progress<.5?4*progress**3:1-(-2*progress+2)**3/2;
@@ -245,12 +246,12 @@ export function mountGlobe(after,brand,base,options={}) {
         pitch=settle.pitch+(home.pitch-settle.pitch)*eased;
         if(progress>=1)settle=null;
       } else {
-        swayClock+=elapsed*swaySpeed;
+        swayClock+=Math.min(time-last,100);
         yaw=atlasSweepYaw(home,swayClock);pitch=home.pitch;
       }
       draw(true);
       last=time;
-      if(!settle)cyclePreview(time);
+      if(!settle&&inspected===null)cyclePreview(time);
     }
     frame=requestAnimationFrame(tick);
   }
@@ -260,7 +261,7 @@ export function mountGlobe(after,brand,base,options={}) {
     const now=performance.now();
     if(!idle){
       // Resume from wherever the interruption left the globe, back to the framed view.
-      idle=true;swayClock=0;swaySpeed=1;clearPreview();
+      idle=true;swayClock=0;clearPreview();
       const distance=Math.hypot(wrap(home.yaw-yaw),home.pitch-pitch);
       settle=distance>.001?{yaw,pitch,start:now,duration:600+900*Math.min(1,distance/(Math.PI/2))}:null;
       draw(true);
@@ -270,7 +271,7 @@ export function mountGlobe(after,brand,base,options={}) {
   map.addEventListener('pointerdown',e=>{
     if(section.dataset.phase||e.button!==0)return;
     pointerType=e.pointerType;
-    suppressClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};sync();
+    suppressClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};
   },{signal:events.signal});
   map.addEventListener('pointermove',e=>{
     if(!drag||drag.id!==e.pointerId)return;

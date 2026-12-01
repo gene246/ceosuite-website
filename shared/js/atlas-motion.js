@@ -1,6 +1,7 @@
 const rad=Math.PI/180;
 const step=rad/2;
 const endPause=2400;
+const sweepDegreesPerSecond=3;
 const wrap=angle=>Math.atan2(Math.sin(angle),Math.cos(angle));
 
 export function projectAtlasPoint(lon,lat,yaw,pitch) {
@@ -78,7 +79,7 @@ export function fitAtlasSweep(places,width,height) {
 }
 
 function travelTime(from,to) {
-  return Math.max(1600,Math.abs(to-from)/(5*rad)*1000);
+  return Math.max(2400,Math.abs(to-from)/(sweepDegreesPerSecond*rad)*1000);
 }
 
 function glide(from,to,elapsed,duration) {

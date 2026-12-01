@@ -16,21 +16,34 @@ with sync_playwright() as pw:
             globe.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
             stats = globe.evaluate("""async (map,width) => {
                 const states = [];
-                let worst = 0, frames = 0;
+                let worst = 0, frames = 0, activePin = '', openedAt = 0, previewYaw, previewTravel = 0;
                 const start = performance.now();
                 while (performance.now() - start < 9000) {
                     await new Promise(requestAnimationFrame);
                     const current = map.querySelector('.atlas-pin-preview')?.getAttribute('aria-label') || '';
                     if(states.at(-1)!==current) states.push(current);
+                    const now = performance.now();
+                    if (current !== activePin) {
+                        activePin = current;
+                        openedAt = now;
+                        previewYaw = undefined;
+                    }
+                    if (current && now - openedAt >= 650) {
+                        const yaw = Number(map.dataset.yaw);
+                        previewYaw ??= yaw;
+                        previewTravel = Math.max(previewTravel, Math.abs(yaw - previewYaw));
+                    }
                     const viewport = visualViewport;
                     worst = Math.max(worst, Math.abs(innerWidth-width),
                         Math.abs(document.documentElement.scrollWidth-width),
                         Math.abs(viewport.width-width), Math.abs(viewport.offsetLeft), Math.abs(scrollX));
                     frames++;
                 }
-                return {states,worst,frames};
+                return {states,worst,frames,previewTravel};
             }""", width)
             assert stats["worst"] <= 1 and len(stats["states"]) >= 4, (engine, width, route, stats)
+            if route == "/ceosuite/":
+                assert stats["previewTravel"] > 0.005, (engine, width, route, stats)
             print(engine, width, route, stats, flush=True)
             page.close()
     browser.close()
