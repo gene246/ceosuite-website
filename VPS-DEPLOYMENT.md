@@ -1,15 +1,31 @@
 # Ubuntu VPS setup
 
-Ubuntu Server 24.04 LTS, x64, Gen2. Replace `example.com`, `VPS_IP` and `VPS_USER` with your values. In the VPS firewall, allow SSH from your IP and web traffic on ports 80 and 443. Point the domain at the VPS before issuing the certificate.
+Use Ubuntu Server 24.04 LTS, x64, Gen2. You’ll need a VPS account with `sudo`, access to the private repo’s GitHub settings, and control of the site’s DNS. Replace `example.com`, `VPS_IP` and `VPS_USER` with your values. Allow inbound TCP 22 from your IP and TCP 80 and 443 from the internet in the provider firewall and any firewall enabled on Ubuntu.
 
 ## 1. Sign in from Windows
 
-Run in PowerShell. Give the VPS administrator only the `.pub` file to authorize.
+Run in PowerShell. Reuse the key if you already made it.
 
 ~~~powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE/.ssh" | Out-Null
 ssh-keygen -t ed25519 -f "$env:USERPROFILE/.ssh/ceosuite-vps"
 Get-Content "$env:USERPROFILE/.ssh/ceosuite-vps.pub"
+~~~
+
+Add the displayed public key when creating the VPS, or give it to the VPS administrator to add to your account. If you already have console access as `VPS_USER`, run these commands there. Append the public key on its own line and keep the other keys in the file.
+
+~~~bash
+install -d -m 0700 ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 0600 ~/.ssh/authorized_keys
+read -r -p 'Paste the public key and press Enter. ' vps_public_key &&
+  printf '%s\n' "$vps_public_key" >> ~/.ssh/authorized_keys
+sudo ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+~~~
+
+Connect from PowerShell. On first login, compare the host fingerprint with the one from the VPS console or administrator. [Ubuntu SSH setup](https://ubuntu.com/server/docs/how-to/security/openssh-server/)
+
+~~~powershell
 ssh -i "$env:USERPROFILE/.ssh/ceosuite-vps" VPS_USER@VPS_IP
 ~~~
 
@@ -46,6 +62,8 @@ Use the version in `.nvmrc` if it has changed. [Official Node releases](https://
 
 ## 3. Clone the private repository
 
+Run `sudo -i` and use that root shell for steps 3–5. The checkout is private.
+
 ~~~bash
 sudo useradd --system --user-group --home-dir /srv/ceosuite --shell /usr/sbin/nologin ceosuite
 sudo install -d -o ceosuite -g www-data -m 0750 /srv/ceosuite
@@ -55,7 +73,7 @@ sudo -u ceosuite -H ssh-keygen -t ed25519 -N '' -f /srv/ceosuite/.ssh/id_ed25519
 sudo -u ceosuite cat /srv/ceosuite/.ssh/id_ed25519.pub
 ~~~
 
-In GitHub, add the server’s public key under **Repository settings → Deploy keys**. Leave write access off. Compare GitHub’s host fingerprint on first connection. [Deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys) · [Host fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
+In the GitHub repository, open **Settings → Deploy keys → Add deploy key** and paste the server’s public key. Leave **Allow write access** unchecked. Compare GitHub’s host fingerprint on first connection. [Deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys) · [Host fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
 
 ~~~bash
 sudo -u ceosuite -H sh -c 'umask 027; git clone --branch main git@github.com:gene246/ceosuite-website.git /srv/ceosuite/app'
@@ -74,7 +92,7 @@ sudo -u ceosuite node -p "require('node:crypto').randomBytes(32).toString('hex')
 sudo -u ceosuite nano admin/.env
 ~~~
 
-Set `SITE_URL=https://example.com` in the root `.env`. Use your own contact values there if needed. Set these values in `admin/.env` and paste the generated session secret.
+Set `SITE_URL=https://example.com` in the root `.env`. Check both brands’ contact values there. Set these values in `admin/.env` and paste the generated session secret. Disk mode works without GitHub App credentials.
 
 ~~~dotenv
 CMS_STORAGE_MODE=disk
@@ -89,12 +107,29 @@ CMS_STAFF_FILE=/etc/ceosuite/cms-staff.json
 CMS_SESSION_SECRET=PASTE_GENERATED_SECRET
 ~~~
 
-Create the private staff file using the [staff account template](docs/cms-staff-accounts.md#add-an-account), or copy in your existing one securely.
+Create the private staff file. For a new account, use a password of at least 14 characters and up to 72 UTF-8 bytes.
 
 ~~~bash
 sudo install -d -o root -g ceosuite -m 0750 /etc/ceosuite
 sudo -u ceosuite npm --prefix admin run hash-password
 sudoedit /etc/ceosuite/cms-staff.json
+~~~
+
+Paste the account below and replace `PASTE_GENERATED_HASH` with the hash printed by the command. You can also paste your existing private staff JSON. [Staff accounts](docs/cms-staff-accounts.md#add-an-account)
+
+~~~json
+[
+  {
+    "username": "SEO-User01",
+    "auditId": "seo-user01",
+    "role": "seo",
+    "brands": ["ceosuite", "workwise"],
+    "passwordHash": "PASTE_GENERATED_HASH"
+  }
+]
+~~~
+
+~~~bash
 sudo chown root:ceosuite /etc/ceosuite/cms-staff.json
 sudo chmod 0640 /etc/ceosuite/cms-staff.json
 sudo -u ceosuite npm --prefix admin run check-staff -- /etc/ceosuite/cms-staff.json
@@ -102,7 +137,7 @@ sudo -u ceosuite npm run mode:view
 sudo -u ceosuite -g www-data sh -c 'umask 027; npm --prefix admin run build:live'
 ~~~
 
-The first VPS build starts from the site templates. Render’s published overrides, drafts and uploaded photos stay in GitHub.
+The first disk build starts from the site templates. Render’s published CMS edits, drafts and uploaded photos stay in GitHub. Check both brands on a test domain first if you’re moving a live site from Render.
 
 ## 5. Start the CMS and Nginx
 
@@ -130,7 +165,7 @@ WantedBy=multi-user.target
 ~~~bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now ceosuite-cms
-curl -fsS http://127.0.0.1:3080/healthz
+curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3080/healthz
 ~~~
 
 Open `sudoedit /etc/nginx/sites-available/ceosuite` and paste. If the domain already has an Nginx configuration, apply these routes in its existing server block.
@@ -169,15 +204,24 @@ server {
 
 ~~~bash
 sudo ln -s /etc/nginx/sites-available/ceosuite /etc/nginx/sites-enabled/ceosuite
-sudo nginx -t && sudo systemctl reload nginx
+sudo nginx -t && sudo systemctl enable --now nginx && sudo systemctl reload nginx
+~~~
+
+Set the domain’s DNS `A` record to the VPS public IPv4 address and wait for it to resolve. Remove a stale `AAAA` record for this hostname if you’re using the IPv4-only configuration above. When the domain reaches this Nginx server, run the certificate setup. Use a contact email you monitor when Certbot prompts. [Certbot Nginx setup](https://eff-certbot.readthedocs.io/en/stable/using.html#nginx)
+
+~~~bash
+getent ahostsv4 example.com
 sudo certbot --nginx -d example.com --redirect
 sudo nginx -t
+sudo systemctl enable --now certbot.timer
+sudo certbot renew --dry-run
 curl -fsS -o /dev/null https://example.com/admin/
 curl -fsS -o /dev/null https://example.com/en-sg/
 curl -fsS -o /dev/null https://example.com/workwise/en-hk/
+curl -fsS -o /dev/null https://example.com/sitemap.xml
 ~~~
 
-Open `/admin/` and sign in before pointing staff at the new site.
+Open `/admin/`, sign in with the staff account and open the preview for each brand before sharing the URL. Run `exit` to leave the root shell.
 
 ## Switch modes
 
@@ -187,7 +231,7 @@ Run from the repo root. The command edits only that checkout’s `admin/.env`. R
 npm run mode:view
 ~~~
 
-- **VPS** uses `disk`. Run `sudo -u ceosuite npm run mode:switch -- disk` in the VPS checkout and keep this Nginx setup in disk mode. CMS content lives in `/srv/ceosuite/data`.
+- **VPS** uses `disk`. In the VPS root shell, run `sudo -u ceosuite npm run mode:switch -- disk` from `/srv/ceosuite/app`. Keep this Nginx setup in disk mode. CMS content lives in `/srv/ceosuite/data`.
 - **Render** uses `github`. Run `npm run mode:switch -- github` in a local checkout to use the GitHub App there. On Render, set `CMS_STORAGE_MODE=github` in the CMS service environment with the other [GitHub App settings](PROJECT-GUIDE.md#set-up-the-staff-editor). Service environment values take precedence.
 - Point DNS at whichever host should serve the public site after checking its content. Drafts and uploads stay with their storage mode. For sign-ins that survive restarts, configure an optional persistent Redis store separately on each host in `CMS_SESSION_REDIS_URL`.
 
@@ -206,12 +250,22 @@ sudo nginx -t
 
 Keep the backup private and off the VPS. A failed build leaves the existing public release active.
 
-After backing up, run these commands to update the code from `main`.
+After backing up, run `sudo -i` and update the code from `main`.
 
 ~~~bash
 cd /srv/ceosuite/app
+sudo -u ceosuite git rev-parse HEAD
 sudo systemctl stop ceosuite-cms
-sudo -u ceosuite -H sh -c 'umask 027; git pull --ff-only origin main' &&
+sudo -u ceosuite -H sh -c 'umask 027; git switch main && git pull --ff-only origin main' &&
+  sudo -u ceosuite npm ci --prefix admin --omit=dev &&
+  sudo -u ceosuite -g www-data sh -c 'umask 027; npm --prefix admin run build:live' &&
+  sudo systemctl start ceosuite-cms
+~~~
+
+Keep the commit ID printed above. To roll back the code after a failed update, replace `PREVIOUS_COMMIT` with that ID.
+
+~~~bash
+sudo -u ceosuite -H sh -c 'umask 027; git switch --detach PREVIOUS_COMMIT' &&
   sudo -u ceosuite npm ci --prefix admin --omit=dev &&
   sudo -u ceosuite -g www-data sh -c 'umask 027; npm --prefix admin run build:live' &&
   sudo systemctl start ceosuite-cms
