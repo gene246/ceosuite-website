@@ -7,6 +7,7 @@ Ubuntu Server 24.04 LTS, x64, Gen2. Replace `example.com`, `VPS_IP` and `VPS_USE
 Run in PowerShell. Give the VPS administrator only the `.pub` file to authorize.
 
 ~~~powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE/.ssh" | Out-Null
 ssh-keygen -t ed25519 -f "$env:USERPROFILE/.ssh/ceosuite-vps"
 Get-Content "$env:USERPROFILE/.ssh/ceosuite-vps.pub"
 ssh -i "$env:USERPROFILE/.ssh/ceosuite-vps" VPS_USER@VPS_IP
