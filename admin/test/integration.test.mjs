@@ -14,6 +14,7 @@ import sharp from 'sharp';
 import bcrypt from 'bcrypt';
 import {createApp} from '../app.mjs';
 import {createGitHub} from '../github.mjs';
+import {connectStaffSessions} from '../session-store.mjs';
 import {createRepository} from '../repository.mjs';
 import {readStaff} from '../staff-file.mjs';
 import {hashPassword} from '../hash-password.mjs';
@@ -302,6 +303,66 @@ function client(origin,{publicOrigin=origin,forwardHeaders={}}={}) {
     getCookie:()=>cookie,
   });
 }
+
+test('Redis-backed staff sessions survive a CMS restart and respect sign-out, expiry and changed credentials',
+  {skip:!process.env.CMS_TEST_REDIS_URL},async t=>{
+    const secret=randomBytes(32).toString('hex');
+    const redisUrl=process.env.CMS_TEST_REDIS_URL;
+    const passwordHash=await hashPassword(password);
+    const owner={username:'O-Restart01',role:'owner',brands:['ceosuite'],passwordHash};
+    const viewer={username:'V-Restart02',role:'viewer',brands:['ceosuite'],passwordHash};
+    const accounts=new Map([['o-restart01',owner],['v-restart02',viewer]]);
+    const github={base:'main',owner:'example',repo:'example/site',request:()=>assert.fail('Unexpected GitHub request')};
+    let server,app,store,origin;
+    async function stop() {
+      if(server?.listening) await new Promise(resolve=>server.close(resolve));
+      await app?.locals.close();
+      app=null;
+    }
+    t.after(async()=>{
+      if(app) await store.clear();
+      await stop();
+    });
+    async function start(port=0) {
+      store=await connectStaffSessions(redisUrl,secret);
+      server=createServer().listen(port,'127.0.0.1');
+      await once(server,'listening');
+      origin='http://127.0.0.1:'+server.address().port;
+      app=createApp({accounts,github,sessionStore:store,env:{CMS_ORIGIN:origin,CMS_SESSION_SECRET:secret}});
+      server.on('request',app);
+    }
+    await start();
+    const port=server.address().port;
+    const first=client(origin), second=client(origin);
+    for(const [browser,account] of [[first,owner],[second,viewer]]) {
+      await browser.expect('/api/session');
+      await browser.expect('/api/login',200,{method:'POST',body:{username:account.username,password}});
+    }
+    assert.notEqual(first.getCookie(),second.getCookie());
+    const firstCookie=first.getCookie();
+
+    await stop();
+    accounts.set('v-restart02',{...viewer,brands:['workwise']});
+    await start(port);
+    assert.equal((await first.expect('/api/me')).username,owner.username);
+    assert.deepEqual(await second.expect('/api/me'),{username:viewer.username,role:'viewer',brands:['workwise']});
+    await second.expect(ceo+'/publication',403);
+    await first.expect('/api/logout',204,{method:'POST',body:{}});
+    const replay=await fetch(origin+'/api/me',{headers:{cookie:firstCookie}});
+    assert.equal(replay.status,401);
+    await replay.body.cancel();
+
+    await stop();
+    accounts.set('v-restart02',{...viewer,passwordHash:await hashPassword('A different fixture password')});
+    await start(port);
+    assert.equal((await second.expect('/api/session')).signedIn,false);
+    await second.expect('/api/me',401);
+
+    await store.set('expiry-fixture',{cookie:{expires:new Date(Date.now()+750)}});
+    assert(await store.get('expiry-fixture'));
+    await delay(1200);
+    assert.equal(await store.get('expiry-fixture'),null);
+  });
 
 test('Staff file accepts only scoped cost-12 hashes and the CLI helper uses a fresh salt',async t=>{
   const working=await fs.mkdtemp(path.join(os.tmpdir(),'ceosuite-staff-fixture-'));

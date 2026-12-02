@@ -38,6 +38,8 @@ services:
         sync: false
       - key: CMS_SESSION_SECRET
         generateValue: true
+      - key: CMS_SESSION_REDIS_URL
+        sync: false
       - key: CMS_STAFF_FILE
         value: /etc/secrets/cms-staff.json
       - key: CMS_GITHUB_REPOSITORY

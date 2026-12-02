@@ -34,12 +34,13 @@ Use the staff account guide to choose usernames and roles, generate a private pa
 
 ### 4. Create the Render service and add the two files
 
-1. In the Render dashboard, select **New → Blueprint**, connect the private repository and choose `main`. Set **Blueprint Path** to `render.cms.yaml`. The plan should show one `ceosuite-cms` Web Service on the paid Standard plan. Keep it at one instance because sessions and unsaved uploads live in memory. The existing public Static Site has its own Blueprint, `render.yaml`.
+1. In the Render dashboard, select **New → Blueprint**, connect the private repository and choose `main`. Set **Blueprint Path** to `render.cms.yaml`. The plan should show one `ceosuite-cms` Web Service on the paid Standard plan. Keep it at one instance because unsaved uploads and previews live in memory. The existing public Static Site has its own Blueprint, `render.yaml`.
 2. Fill in the values below when prompted. For `CMS_ORIGIN`, enter the editor's HTTPS origin without `/admin/` or a trailing slash. After creation, confirm it matches the URL shown on the CMS service page and correct it under **Environment** if needed.
 
    | Render variable | Value |
    | --- | --- |
    | `CMS_ORIGIN` | Editor origin, for example `https://ceosuite-cms.onrender.com` |
+   | `CMS_SESSION_REDIS_URL` | Private Redis-compatible connection URL for sign-ins that survive CMS restarts. Leave blank for memory-only sessions. |
    | `CMS_GITHUB_REPOSITORY` | Private repository in `owner/repository` format |
    | `CMS_GITHUB_APP_ID` | Numeric App ID |
    | `CMS_GITHUB_INSTALLATION_ID` | Numeric Installation ID |
@@ -52,6 +53,8 @@ Use the staff account guide to choose usernames and roles, generate a private pa
    | `cms-github-app.pem` | The complete GitHub App private key, including its header, footer and line breaks |
 
 4. Save and deploy. The Blueprint already points to `/etc/secrets/cms-staff.json` and `/etc/secrets/cms-github-app.pem`, generates `CMS_SESSION_SECRET`, and sets `CMS_GITHUB_BASE_BRANCH` to `main`. An initial start can fail before both files are present. Add the files and redeploy the CMS service.
+
+For persistent sign-ins, set `CMS_SESSION_REDIS_URL` on the CMS backend only. Use the internal URL for a Render Key Value instance in the same region, or a TLS `rediss://` URL from an external provider. Enable persistence on the session store. Render's free Key Value tier loses its data if the store itself restarts. Keep the existing `CMS_SESSION_SECRET` across deployments so the CMS can validate its signed cookies. Staff sign in once after switching from memory to Redis, then their sessions survive CMS restarts until they expire or the staff member signs out. [Render Key Value](https://render.com/docs/key-value#data-persistence)
 
 [Render Blueprint setup](https://render.com/docs/infrastructure-as-code#2-connect-and-deploy-your-blueprint) · [Render Secret Files](https://render.com/docs/configure-environment-variables#secret-files) · [Render pricing](https://render.com/pricing)
 

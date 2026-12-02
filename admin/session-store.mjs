@@ -1,4 +1,36 @@
 import session from 'express-session';
+import {RedisStore} from 'connect-redis';
+import {createClient} from 'redis';
+import {createHmac} from 'node:crypto';
+
+export async function connectStaffSessions(url,secret) {
+  if(!/^rediss?:\/\//i.test(url)) throw new Error('Set CMS_SESSION_REDIS_URL to a Redis connection URL.');
+  if(!secret||secret.length<32) throw new Error('Set a random session secret of at least 32 characters.');
+  let client,timeout;
+  let warned=false;
+  try {
+    client=createClient({url,disableOfflineQueue:true,socket:{connectTimeout:5000},
+      commandOptions:{timeout:5000,rejectInFlight:true}});
+    client.on('ready',()=>{warned=false;});
+    client.on('error',error=>{
+      if(warned) return;
+      warned=true;
+      console.error('[cms] Staff session storage unavailable:',error.code||error.name);
+    });
+    await Promise.race([client.connect(),new Promise((_,reject)=>{
+      timeout=setTimeout(()=>reject(new Error()),10000);
+    })]);
+  } catch {
+    if(client?.isOpen) client.destroy();
+    throw new Error('Could not connect to the staff session store. Check CMS_SESSION_REDIS_URL.');
+  } finally {
+    clearTimeout(timeout);
+  }
+  const scope=createHmac('sha256',secret).update('cms-session-store').digest('hex').slice(0,32);
+  const store=new RedisStore({client,prefix:'ceosuite:staff-session:'+scope+':',disableTouch:true});
+  store.close=()=>{if(client.isOpen) client.destroy();};
+  return store;
+}
 
 export class StaffSessions extends session.Store {
   #sessions=new Map();

@@ -1,95 +1,217 @@
-# Linux VPS deployment
+# Ubuntu VPS setup
 
-Run the CMS on loopback. Nginx serves the live static files and forwards `/admin/`, `/api/` and `/cms-preview/` on the same HTTPS hostname.
+Ubuntu Server 24.04 LTS, x64, Gen2. Replace `example.com`, `VPS_IP` and `VPS_USER` with your values. In the VPS firewall, allow SSH from your IP and web traffic on ports 80 and 443. Point the domain at the VPS before issuing the certificate.
 
-## Set up the files
+## 1. Sign in from Windows
 
-1. Install Node 22.23.5 or a newer Node 22 patch and Nginx. Create a service user named `ceosuite`. Put an approved copy of `main` in `/srv/ceosuite/app`.
-2. Give the service user write access to `/srv/ceosuite/data`. On Debian or Ubuntu, use `sudo install -d -o ceosuite -g www-data -m 2750 /srv/ceosuite/data` so Nginx can read releases. Keep the application and data directories separate.
-3. From the application root, run `npm ci --prefix admin --omit=dev`. Copy the two example env files if needed and run `npm run mode:switch -- disk`. Set `SITE_URL=https://example.com` in the root `.env`. In `admin/.env` set these values.
+Run in PowerShell. Give the VPS administrator only the `.pub` file to authorize.
 
-```dotenv
+~~~powershell
+ssh-keygen -t ed25519 -f "$env:USERPROFILE/.ssh/ceosuite-vps"
+Get-Content "$env:USERPROFILE/.ssh/ceosuite-vps.pub"
+ssh -i "$env:USERPROFILE/.ssh/ceosuite-vps" VPS_USER@VPS_IP
+~~~
+
+## 2. Install packages and Node
+
+Run on Ubuntu. `uname -m` should show `x86_64`.
+
+~~~bash
+uname -m
+sudo apt update
+sudo apt install -y ca-certificates curl git openssh-client nginx certbot python3-certbot-nginx xz-utils gpgv nano
+
+(
+  set -e
+  cd "$(mktemp -d)"
+  node_version=v22.23.5
+  archive="node-$node_version-linux-x64.tar.xz"
+  curl -fsSO "https://nodejs.org/dist/$node_version/$archive"
+  curl -fsSO "https://nodejs.org/dist/$node_version/SHASUMS256.txt.asc"
+  curl -fsSL -o nodejs-keyring.kbx https://raw.githubusercontent.com/nodejs/release-keys/main/gpg/pubring.kbx
+  gpgv --keyring "$PWD/nodejs-keyring.kbx" --output SHASUMS256.txt < SHASUMS256.txt.asc
+  sha256sum --check --ignore-missing SHASUMS256.txt
+  sudo install -d -m 0755 /opt/nodejs
+  sudo tar --no-same-owner -xJf "$archive" -C /opt/nodejs
+  for bin in node npm npx; do
+    sudo ln -sfn "/opt/nodejs/${archive%.tar.xz}/bin/$bin" "/usr/local/bin/$bin"
+  done
+)
+node --version
+npm --version
+~~~
+
+Use the version in `.nvmrc` if it has changed. [Official Node releases](https://nodejs.org/en/download/archive/v22)
+
+## 3. Clone the private repository
+
+~~~bash
+sudo useradd --system --user-group --home-dir /srv/ceosuite --shell /usr/sbin/nologin ceosuite
+sudo install -d -o ceosuite -g www-data -m 0750 /srv/ceosuite
+sudo install -d -o ceosuite -g www-data -m 2750 /srv/ceosuite/data
+sudo install -d -o ceosuite -g ceosuite -m 0700 /srv/ceosuite/.ssh
+sudo -u ceosuite -H ssh-keygen -t ed25519 -N '' -f /srv/ceosuite/.ssh/id_ed25519
+sudo -u ceosuite cat /srv/ceosuite/.ssh/id_ed25519.pub
+~~~
+
+In GitHub, add the server’s public key under **Repository settings → Deploy keys**. Leave write access off. Compare GitHub’s host fingerprint on first connection. [Deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys) · [Host fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
+
+~~~bash
+sudo -u ceosuite -H sh -c 'umask 027; git clone --branch main git@github.com:gene246/ceosuite-website.git /srv/ceosuite/app'
+cd /srv/ceosuite/app
+sudo -u ceosuite npm ci --prefix admin --omit=dev
+~~~
+
+## 4. Configure the VPS
+
+~~~bash
+sudo -u ceosuite install -m 0600 .env.example .env
+sudo -u ceosuite install -m 0600 admin/.env.example admin/.env
+sudo -u ceosuite npm run mode:switch -- disk
+sudo -u ceosuite nano .env
+sudo -u ceosuite node -p "require('node:crypto').randomBytes(32).toString('hex')"
+sudo -u ceosuite nano admin/.env
+~~~
+
+Set `SITE_URL=https://example.com` in the root `.env`. Use your own contact values there if needed. Set these values in `admin/.env` and paste the generated session secret.
+
+~~~dotenv
 CMS_STORAGE_MODE=disk
 CMS_DATA_DIR=/srv/ceosuite/data
 CMS_ORIGIN=https://example.com
+SITE_URL=https://example.com
 CMS_HOST=127.0.0.1
 CMS_TRUST_PROXY=loopback
 PORT=3080
 NODE_ENV=production
 CMS_STAFF_FILE=/etc/ceosuite/cms-staff.json
-CMS_SESSION_SECRET=replace-with-a-generated-secret
-```
+CMS_SESSION_SECRET=PASTE_GENERATED_SECRET
+~~~
 
-Generate the session secret with `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Use the [staff account template](PROJECT-GUIDE.md#3-generate-the-staff-password-hashes). Keep the staff file readable only by `ceosuite`. Give the service user read access to the env files and keep the admin env private.
+Create the private staff file using the [staff account template](docs/cms-staff-accounts.md#add-an-account), or copy in your existing one securely.
 
-## Build and start
+~~~bash
+sudo install -d -o root -g ceosuite -m 0750 /etc/ceosuite
+sudo -u ceosuite npm --prefix admin run hash-password
+sudoedit /etc/ceosuite/cms-staff.json
+sudo chown root:ceosuite /etc/ceosuite/cms-staff.json
+sudo chmod 0640 /etc/ceosuite/cms-staff.json
+sudo -u ceosuite npm --prefix admin run check-staff -- /etc/ceosuite/cms-staff.json
+sudo -u ceosuite npm run mode:view
+sudo -u ceosuite -g www-data sh -c 'umask 027; npm --prefix admin run build:live'
+~~~
 
-From the application root, run the first build as the service user.
+The first VPS build starts from the site templates. Render’s published overrides, drafts and uploaded photos stay in GitHub.
 
-```sh
-sudo -u ceosuite sh -c 'umask 027; npm --prefix admin run build:live'
-```
+## 5. Start the CMS and Nginx
 
-The first build uses the site templates. GitHub drafts and saved photos stay in GitHub.
+Open `sudoedit /etc/systemd/system/ceosuite-cms.service` and paste.
 
-Set up a systemd unit at `/etc/systemd/system/ceosuite-cms.service`. Use the absolute Node path on your server.
-
-```ini
+~~~ini
 [Unit]
 Description=CEO SUITE and Work Wise CMS
 After=network.target
 
 [Service]
 User=ceosuite
+Group=www-data
+SupplementaryGroups=ceosuite
 UMask=0027
 WorkingDirectory=/srv/ceosuite/app/admin
-ExecStart=/usr/bin/node --env-file=.env server.mjs
+ExecStart=/usr/local/bin/node --env-file=.env server.mjs
 Restart=on-failure
 TimeoutStopSec=16min
 
 [Install]
 WantedBy=multi-user.target
-```
+~~~
 
-Run `sudo systemctl daemon-reload`, then `sudo systemctl enable --now ceosuite-cms`.
+~~~bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now ceosuite-cms
+curl -fsS http://127.0.0.1:3080/healthz
+~~~
 
-## Route the public site and editor
+Open `sudoedit /etc/nginx/sites-available/ceosuite` and paste. If the domain already has an Nginx configuration, apply these routes in its existing server block.
 
-Add these locations to the public domain’s HTTPS server block. Configure the certificate and HTTP-to-HTTPS redirect for that domain.
+~~~nginx
+server {
+    listen 80;
+    server_name example.com;
 
-```nginx
-root /srv/ceosuite/data/live;
-index index.html;
-open_file_cache off;
+    root /srv/ceosuite/data/live;
+    index index.html;
+    open_file_cache off;
 
-location ~ ^/(admin|api|cms-preview)(/|$) {
-    client_max_body_size 9m;
-    proxy_pass http://127.0.0.1:3080;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-Host $host;
-    proxy_set_header X-Forwarded-For $remote_addr;
-    proxy_set_header X-Forwarded-Proto $scheme;
+    location ~ ^/(admin|api|cms-preview)(/|$) {
+        client_max_body_size 9m;
+        proxy_pass http://127.0.0.1:3080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        rewrite ^/ceosuite/$ /en-sg/ redirect;
+        rewrite ^/workwise/$ /workwise/en-hk/ redirect;
+        try_files $uri $uri/ =404;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options SAMEORIGIN always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://www.google.com https://maps.google.com https://my.matterport.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" always;
+    }
 }
+~~~
 
-location / {
-    rewrite ^/ceosuite/$ /en-sg/ redirect;
-    rewrite ^/workwise/$ /workwise/en-hk/ redirect;
-    try_files $uri $uri/ =404;
-    add_header X-Content-Type-Options nosniff always;
-    add_header X-Frame-Options SAMEORIGIN always;
-    add_header Referrer-Policy strict-origin-when-cross-origin always;
-    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
-    add_header Strict-Transport-Security "max-age=31536000" always;
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://www.google.com https://maps.google.com https://my.matterport.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" always;
-}
-```
+~~~bash
+sudo ln -s /etc/nginx/sites-available/ceosuite /etc/nginx/sites-enabled/ceosuite
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d example.com --redirect
+sudo nginx -t
+curl -fsS -o /dev/null https://example.com/admin/
+curl -fsS -o /dev/null https://example.com/en-sg/
+curl -fsS -o /dev/null https://example.com/workwise/en-hk/
+~~~
 
-Use `sudo nginx -t` before reloading Nginx. Open `/admin/` and check `/en-sg/` and `/workwise/en-hk/` on the same hostname.
+Open `/admin/` and sign in before pointing staff at the new site.
 
-## Publish and update
+## Switch modes
 
-**Publish To Website** validates the batch, writes `data/draft.json` and photos under `data/uploads/`, then builds both sites in one release with the staged changes applied. Once the build passes, the CMS atomically switches `data/live` to the completed site under `data/releases/`. A build failure leaves the current site live and the saved changes available for retry. Check `sudo journalctl -u ceosuite-cms` for the service log.
+Run from the repo root. The command edits only that checkout’s `admin/.env`. Restart the CMS after changing modes.
 
-Deployment History records each CMS publication with its publishing account. Older releases keep their content and history files so staff can preview them and restore a draft. The server retains full site builds for the current and previous release. Publications made before history tracking was installed may have no history entry.
+~~~bash
+npm run mode:view
+~~~
 
-For a code update, stop the CMS service, update the approved application files from `main`, install dependencies, and run `build:live` again as `ceosuite`. It rebuilds the currently published content. Start the CMS service after the update. Back up `/srv/ceosuite/data` and `/etc/ceosuite` separately from the application checkout.
+- **VPS** uses `disk`. Run `sudo -u ceosuite npm run mode:switch -- disk` in the VPS checkout and keep this Nginx setup in disk mode. CMS content lives in `/srv/ceosuite/data`.
+- **Render** uses `github`. Run `npm run mode:switch -- github` in a local checkout to use the GitHub App there. On Render, set `CMS_STORAGE_MODE=github` in the CMS service environment with the other [GitHub App settings](PROJECT-GUIDE.md#set-up-the-staff-editor). Service environment values take precedence.
+- Point DNS at whichever host should serve the public site after checking its content. Drafts and uploads stay with their storage mode. For sign-ins that survive restarts, configure an optional persistent Redis store separately on each host in `CMS_SESSION_REDIS_URL`.
+
+## Backup and errors
+
+Stop the CMS briefly during the backup so drafts and photos are captured together. The public site stays available through Nginx.
+
+~~~bash
+sudo install -d -m 0700 /var/backups/ceosuite
+sudo systemctl stop ceosuite-cms
+sudo sh -c 'umask 077; tar -C / -czf "/var/backups/ceosuite/$(date +%F-%H%M%S).tar.gz" srv/ceosuite/data etc/ceosuite srv/ceosuite/app/.env srv/ceosuite/app/admin/.env'
+sudo systemctl start ceosuite-cms
+sudo journalctl -u ceosuite-cms -n 80 --no-pager
+sudo nginx -t
+~~~
+
+Keep the backup private and off the VPS. A failed build leaves the existing public release active.
+
+After backing up, run these commands to update the code from `main`.
+
+~~~bash
+cd /srv/ceosuite/app
+sudo systemctl stop ceosuite-cms
+sudo -u ceosuite -H sh -c 'umask 027; git pull --ff-only origin main' &&
+  sudo -u ceosuite npm ci --prefix admin --omit=dev &&
+  sudo -u ceosuite -g www-data sh -c 'umask 027; npm --prefix admin run build:live' &&
+  sudo systemctl start ceosuite-cms
+~~~

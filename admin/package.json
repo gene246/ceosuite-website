@@ -15,10 +15,12 @@
   "dependencies": {
     "bcrypt": "6.0.0",
     "ceosuite-website": "file:..",
+    "connect-redis": "11.0.0",
     "express": "5.3.0",
     "express-rate-limit": "8.7.5",
     "express-session": "1.19.0",
     "helmet": "8.3.0",
+    "redis": "6.4.0",
     "sharp": "0.35.5"
   }
 }

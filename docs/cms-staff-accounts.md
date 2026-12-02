@@ -45,7 +45,7 @@ Sign in with your username and password. Usernames are case-insensitive, and the
 
 5. Restart the local CMS or update the `cms-staff.json` Secret File on the Render **CMS service** and redeploy that service. Share the sign-in details privately with the staff member. Keep the staff file and generated hashes in private storage outside Git.
 
-To rename an account, change `username` and keep `auditId` so its history stays attributable. To reset a password, generate a new hash. To change access, update `role` or `brands`. To revoke access, remove the account. Apply any change by restarting the CMS. Staff will need to sign in again after a restart.
+To rename an account, change `username` and keep `auditId` so its history stays attributable. To reset a password, generate a new hash. To change access, update `role` or `brands`. To revoke access, remove the account. Apply any change by restarting the CMS. With persistent sessions enabled, account changes take effect on restart and a renamed, removed or password-reset account loses its previous session.
 
 ## Switch existing accounts to usernames
 

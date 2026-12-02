@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isIP} from 'node:net';
-import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
+import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {brands,categories,exteriorSlot,keyPattern,localEndpoint,maxImageBytes} from '../scripts/cms/snapshot.mjs';
 import {snapshotFor} from '../scripts/cms/content.mjs';
 import {fieldBase,fieldsIn,mediaSlots,pageFields,pageList,regionBaseline,repoOffices,runtimeFields,siteContacts,officeFile} from '../scripts/cms/baseline.mjs';
@@ -74,7 +74,7 @@ function trustedProxy(env) {
   return addresses;
 }
 
-export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,translatorFetch=fetch,mapFetch=fetch,ratesFetch=fetch,deliveryFetch=fetch}) {
+export function createApp({accounts,github,env=process.env,photos=stagePhotos(),disk,sessionStore,translatorFetch=fetch,mapFetch=fetch,ratesFetch=fetch,deliveryFetch=fetch}) {
   const production=env.NODE_ENV==='production'||Boolean(env.RENDER);
   if(production&&!env.CMS_ORIGIN) throw new Error('Set CMS_ORIGIN to the public HTTPS address of the editor.');
   const origin=localEndpoint(env.CMS_ORIGIN||'http://localhost:3080','CMS_ORIGIN',production).origin;
@@ -88,7 +88,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     directives:{connectSrc:env.CMS_TRANSLATOR_KEY?["'self'"]:["'self'",'https://api.mymemory.translated.net/get'],defaultSrc:["'self'"],scriptSrc:["'self'"],styleSrc:["'self'"],imgSrc:["'self'","blob:"],frameSrc:["'self'",'https://www.google.com','https://maps.google.com'],
       formAction:["'self'"],frameAncestors:["'self'"],objectSrc:["'none'"],upgradeInsecureRequests:production?[]:null},
   }});
-  const store=new StaffSessions();
+  const store=sessionStore||new StaffSessions();
   const repository=disk||createRepository(github,photos);
   const deliveries=disk?null:githubDeploymentStatus(repository,siteOrigin||origin,deliveryFetch);
   const previewBase=disk||env.CMS_PATH_ROUTING==='1'?'/cms-preview':'';
@@ -99,8 +99,14 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     if(!matching(req.get('x-cms-csrf'),req.session.csrf)) throw clientError(403,'Refresh the editor to continue.');
     next();
   };
+  const credentialVersion=(key,account)=>createHmac('sha256',secret).update('staff-session\0'+key+'\0'+account.passwordHash).digest('hex');
+  function sessionStaff(req) {
+    const key=req.session.staff;
+    const staff=accounts.get(key);
+    return staff&&matching(req.session.credentialVersion,credentialVersion(key,staff))?staff:null;
+  }
   function actor(req,_res,next) {
-    req.staff=accounts.get(req.session.staff);
+    req.staff=sessionStaff(req);
     if(!req.staff) throw clientError(401,'Sign in to continue.');
     next();
   }
@@ -121,7 +127,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
   app.use('/api',protect,noStore,sessions,express.json({limit:'512kb'}));
   app.get('/api/session',(req,res)=>{
     req.session.csrf ||= randomBytes(32).toString('base64url');
-    res.json({csrf:req.session.csrf,signedIn:accounts.has(req.session.staff),origin});
+    res.json({csrf:req.session.csrf,signedIn:Boolean(sessionStaff(req)),origin});
   });
   const signInLimit={windowMs:15*60000,skipSuccessfulRequests:true,standardHeaders:'draft-8',legacyHeaders:false,
     handler:(_req,res)=>res.status(429).json({error:'Too many sign-in attempts. Try again in 15 minutes.'})};
@@ -135,7 +141,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     const old=req.sessionID;
     await sessionCall(req.session,'regenerate');
     await removeSessionPreviews(old);
-    Object.assign(req.session,{staff:key,csrf:randomBytes(32).toString('base64url')});
+    Object.assign(req.session,{staff:key,credentialVersion:credentialVersion(key,staff),csrf:randomBytes(32).toString('base64url')});
     await sessionCall(req.session,'save');
     res.json({csrf:req.session.csrf});
   });
@@ -489,7 +495,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
     sessions(req,res,async error=>{
       if(error) return next(error);
       const preview=previews.get(id||req.sessionID);
-      if(!accounts.has(req.session.staff) || !preview || preview.sessionId!==req.sessionID || preview.expires<Date.now()) return next();
+      if(!sessionStaff(req) || !preview || preview.sessionId!==req.sessionID || preview.expires<Date.now()) return next();
       try {
         res.set({'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff',
           'Content-Security-Policy':previewPolicy,'Referrer-Policy':'no-referrer'});
