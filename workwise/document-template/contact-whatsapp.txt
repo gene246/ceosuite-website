@@ -1,4 +1,4 @@
-Hello Work Wise team, Could you help me find a suitable workspace?
+Hello XYZ team, Could you help me find a suitable workspace?
 I'm {fullName}.
 
 Company Name: {company}

@@ -1,4 +1,4 @@
-Hello CEO SUITE team, Could you help me find a suitable workspace?
+Hello ABC team, Could you help me find a suitable workspace?
 I'm {fullName}.
 
 Company Name: {company}

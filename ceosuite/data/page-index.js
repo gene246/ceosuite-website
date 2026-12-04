@@ -28,12 +28,12 @@ window.BRAND_PAGES = [
   },
   {
     "path": "about-us.html",
-    "title": "About CEO SUITE - Serviced Office, Virtual Office & Coworking",
+    "title": "About ABC - Serviced Office, Virtual Office & Coworking",
     "city": ""
   },
   {
     "path": "blog/ceo-suite-launches-its-blog-2.html",
-    "title": "CEO SUITE Launches its Blog",
+    "title": "ABC Launches its Blog",
     "city": "",
     "categories": [
       "our-blog"
@@ -102,7 +102,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "career/marketing-manager-ceo-suite.html",
-    "title": "Marketing Manager (CEO SUITE)",
+    "title": "Marketing Manager (ABC)",
     "city": ""
   },
   {
@@ -172,7 +172,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "location/chinachem-tower.html",
-    "title": "Work Wise Chinachem Tower",
+    "title": "XYZ Chinachem Tower",
     "city": ""
   },
   {
@@ -217,7 +217,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "location/nan-fung-tower.html",
-    "title": "Work Wise Nan Fung Tower",
+    "title": "XYZ Nan Fung Tower",
     "city": ""
   },
   {
@@ -272,32 +272,32 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/ceo-suite-3.html",
-    "title": "CEO SUITE",
+    "title": "ABC",
     "city": ""
   },
   {
     "path": "news/ceo-suite-expands-its-commercial-network-in-asia-2.html",
-    "title": "CEO SUITE Expands its Commercial Network in Asia",
+    "title": "ABC Expands its Commercial Network in Asia",
     "city": ""
   },
   {
     "path": "news/ceo-suite-celebrates-its-10th-anniversary-2.html",
-    "title": "CEO SUITE celebrates its 10th Anniversary",
+    "title": "ABC celebrates its 10th Anniversary",
     "city": ""
   },
   {
     "path": "news/ceo-suite-jakarta-one-pacific-place-2.html",
-    "title": "CEO SUITE Jakarta – One Pacific Place",
+    "title": "ABC Jakarta – One Pacific Place",
     "city": ""
   },
   {
     "path": "news/ceo-suite-expands-to-jakarta-and-bangkok-2.html",
-    "title": "CEO SUITE expands to Jakarta and Bangkok",
+    "title": "ABC expands to Jakarta and Bangkok",
     "city": ""
   },
   {
     "path": "news/ceo-suite-regions-finest-serviced-office-2.html",
-    "title": "CEO SUITE – Region’s Finest Serviced Office",
+    "title": "ABC – Region’s Finest Serviced Office",
     "city": ""
   },
   {
@@ -322,7 +322,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/ceo-suite-sets-up-in-bangkok-2.html",
-    "title": "CEO SUITE sets up in Bangkok",
+    "title": "ABC sets up in Bangkok",
     "city": ""
   },
   {
@@ -337,7 +337,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand-2.html",
-    "title": "“Virtual office” among offerings as CEO SUITE debuts in Thailand",
+    "title": "“Virtual office” among offerings as ABC debuts in Thailand",
     "city": ""
   },
   {
@@ -445,7 +445,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "blog/ceo-suite-launches-its-blog-3.html",
-    "title": "CEO SUITE Launches its Blog",
+    "title": "ABC Launches its Blog",
     "city": "",
     "categories": []
   },
@@ -461,22 +461,22 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/ceo-suite-launches-exclusive-deals-for-visa-corporate-cardholders-in-asia-pacific.html",
-    "title": "CEO SUITE Launches Exclusive Deals for Visa Corporate Cardholders in Asia Pacific",
+    "title": "ABC Launches Exclusive Deals for Visa Corporate Cardholders in Asia Pacific",
     "city": ""
   },
   {
     "path": "news/interview-feng-shui-matters-for-business-in-asia-ceo-suite-chief.html",
-    "title": "[INTERVIEW] Feng shui matters for business in Asia: CEO SUITE chief",
+    "title": "[INTERVIEW] Feng shui matters for business in Asia: ABC chief",
     "city": ""
   },
   {
     "path": "news/vietnam-and-korea-business-ties-intensify-with-ceo-suite-hanoi-lotte-center-launch.html",
-    "title": "Vietnam and Korea Business Ties Intensify with CEO SUITE Hanoi Lotte Center Launch",
+    "title": "Vietnam and Korea Business Ties Intensify with ABC Hanoi Lotte Center Launch",
     "city": ""
   },
   {
     "path": "news/ceo-suite-opens-its-first-location-in-vietnam-offering-premium-serviced-offices-at-hanoi-lotte-center.html",
-    "title": "CEO SUITE Opens its First Location in Vietnam, Offering Premium Serviced Offices at Hanoi Lotte Center",
+    "title": "ABC Opens its First Location in Vietnam, Offering Premium Serviced Offices at Hanoi Lotte Center",
     "city": ""
   },
   {
@@ -491,7 +491,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/ceo-suite-expanding-in-region-on-bullish-demand.html",
-    "title": "“CEO SUITE Expanding in Region on Bullish Demand”",
+    "title": "“ABC Expanding in Region on Bullish Demand”",
     "city": ""
   },
   {
@@ -501,32 +501,32 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/ceo-suite.html",
-    "title": "CEO SUITE",
+    "title": "ABC",
     "city": ""
   },
   {
     "path": "news/ceo-suite-celebrates-its-10th-anniversary.html",
-    "title": "CEO SUITE celebrates its 10th Anniversary",
+    "title": "ABC celebrates its 10th Anniversary",
     "city": ""
   },
   {
     "path": "news/ceo-suite-expands-its-commercial-network-in-asia.html",
-    "title": "CEO SUITE Expands its Commercial Network in Asia",
+    "title": "ABC Expands its Commercial Network in Asia",
     "city": ""
   },
   {
     "path": "news/ceo-suite-expands-to-jakarta-and-bangkok.html",
-    "title": "CEO SUITE expands to Jakarta and Bangkok",
+    "title": "ABC expands to Jakarta and Bangkok",
     "city": ""
   },
   {
     "path": "news/ceo-suite-jakarta-one-pacific-place.html",
-    "title": "CEO SUITE Jakarta – One Pacific Place",
+    "title": "ABC Jakarta – One Pacific Place",
     "city": ""
   },
   {
     "path": "news/ceo-suite-regions-finest-serviced-office.html",
-    "title": "CEO SUITE - Region's Finest Serviced Office",
+    "title": "ABC - Region's Finest Serviced Office",
     "city": ""
   },
   {
@@ -546,7 +546,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/ceo-suite-sets-up-in-bangkok.html",
-    "title": "CEO SUITE sets up in Bangkok",
+    "title": "ABC sets up in Bangkok",
     "city": ""
   },
   {
@@ -556,7 +556,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand.html",
-    "title": "“Virtual office” among offerings as CEO SUITE debuts in Thailand",
+    "title": "“Virtual office” among offerings as ABC debuts in Thailand",
     "city": ""
   },
   {
@@ -648,7 +648,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "location-listing/index--89e91408b8.html",
-    "title": "Service Office Rental in Makati - CEO SUITE",
+    "title": "Service Office Rental in Makati - ABC",
     "city": "manila"
   },
   {
@@ -663,7 +663,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "location-listing/index--3d04dbc462.html",
-    "title": "Serviced Office and Virtual Office in TP.HCM - CEO SUITE",
+    "title": "Serviced Office and Virtual Office in TP.HCM - ABC",
     "city": "ho-chi-minh-city"
   },
   {
@@ -673,7 +673,7 @@ window.BRAND_PAGES = [
   },
   {
     "path": "location-listing/index--6445dfc5b3.html",
-    "title": "HangZhou - CEO SUITE",
+    "title": "HangZhou - ABC",
     "city": "hangzhou"
   },
   {

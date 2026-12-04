@@ -1,6 +1,6 @@
 Subject: Workspace Enquiry — {interest}
 
-Dear CEO SUITE Team,
+Dear ABC Team,
 
 I am writing to enquire about your workspace solutions.
 My name is {fullName}.

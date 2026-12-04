@@ -1,4 +1,4 @@
-// Local-only recreation of CEO SUITE's sales-chat flow. No transport or persistence.
+// Local-only recreation of ABC's sales-chat flow. No transport or persistence.
 import {directory, countryGroups} from './location-directory.js';
 
 const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 1 1 18 0Z"/><path d="M7 10h10M7 14h6"/></svg>';
@@ -12,14 +12,14 @@ const serviceCopy={
  'Virtual Offices':'A virtual office gives you a business presence, mail handling, and support without a full-time physical desk.',
  'Meeting Rooms':'Meeting rooms provide a professional space for presentations, client meetings, or team discussions.'
 };
-const consent='I consent to receive CEOSUITE news, offers, and updates by email and understand that I can withdraw consent at any time.';
+const consent='I consent to receive ABC news, offers, and updates by email and understand that I can withdraw consent at any time.';
 let panel, launcher, body, officePanel, composer, office, service, imageIndex=0;
 let lead={};
 const site=document.documentElement.dataset.site;
-const brandName=site==='workwise'?'Work Wise':'CEOSUITE';
+const brandName=site==='workwise'?'XYZ':'ABC';
 const base=new URL('../../'+site+'/',import.meta.url);
-// Work Wise pages do not load CEO_LOCATIONS or its brand/price metadata.
-// Use the same location catalogue as the Work Wise location pages instead.
+// XYZ pages do not load CEO_LOCATIONS or its brand/price metadata.
+// Use the same location catalogue as the XYZ location pages instead.
 if(site==='workwise')await import('../../workwise/data/locations.js');
 const availableOffices=site==='workwise'?(window.WW_LOCATIONS||[]).map(o=>({
  ...o,country:'Hong Kong',image:new URL(o.heroImage,base).href,
@@ -79,7 +79,7 @@ function requestForm(type){
   if(tour)select(form,'Time',Array.from({length:17},(_,i)=>{const hour=9+Math.floor(i/2);return `${(hour+11)%12+1}:${i%2?'30':'00'} ${hour>=12?'PM':'AM'}`;}));
   else{const term=select(form,'Contract Term',['Select term',...Array.from({length:12},(_,i)=>`${i+1} ${i?'months':'month'}`)]);term.options[0].value='';term.options[0].disabled=true;}
   const label=el('label','chat-field');label.append(el('span','','Final remarks'));const remarks=el('textarea');remarks.name='Final remarks';remarks.rows=3;remarks.placeholder=tour?'Preferred start date, term, or other details.':'Layout, amenities, or anything else we should know.';label.append(remarks);form.append(label);
-  const opt=el('label','chat-consent');const checkbox=el('input');checkbox.type='checkbox';checkbox.name='Email updates';opt.append(checkbox,el('span','',consent.replace('CEOSUITE',brandName)));form.append(opt);
+  const opt=el('label','chat-consent');const checkbox=el('input');checkbox.type='checkbox';checkbox.name='Email updates';opt.append(checkbox,el('span','',consent.replace('ABC',brandName)));form.append(opt);
  }
  submit(form,callback?'Request callback':'Submit',()=>{
   const summary=el('dl','chat-summary');for(const [key,value] of [...Object.entries(lead),...new FormData(form)]){summary.append(el('dt','',key),el('dd','',value));}

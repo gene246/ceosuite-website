@@ -1,6 +1,6 @@
 Subject: Office Tour Request — {location}
 
-Dear Work Wise Team,
+Dear XYZ Team,
 
 I would like to arrange a tour of your office.
 My name is {fullName}.

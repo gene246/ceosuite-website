@@ -117,7 +117,7 @@
           '<li data-dropdown><a href="office-services.html" data-dropdown-trigger class="chevron" aria-expanded="false">Office &amp; Services</a><div class="dropdown">' + svc + '</div></li>' +
           '<li><a href="compare-plans.html">Compare Plans</a></li>' +
           '<li data-dropdown><a href="about-us.html" data-dropdown-trigger class="chevron" aria-expanded="false">About Us</a><div class="dropdown">' +
-            '<div class="dropdown__label">Our Company</div><a href="about-us.html">About CEO SUITE</a><a href="our-brands.html">Our Brands</a><a href="careers.html">Careers</a>' +
+            '<div class="dropdown__label">Our Company</div><a href="about-us.html">About ABC</a><a href="our-brands.html">Our Brands</a><a href="careers.html">Careers</a>' +
             '<a href="partner-page.html">Partners</a><div class="dropdown__label">Resources</div><a href="frequently-asked-questions.html">FAQ</a><a href="blog.html">Blog</a><a href="news.html">News</a>' +
             '</div></li>' +
           '<li><a href="contact-us.html#enquiry">Enquire Now</a></li>' +
@@ -139,7 +139,7 @@
           '<div class="footer__logo footer__newsletter"><a href="index.html"><img src="' + esc(SITE.logo) + '" alt="' + esc(SITE.name) + '"></a>' +
             '<h4>Sign Up For Our Newsletter</h4>' +
             '<a class="btn btn--primary" href="#" data-contact="email" data-template="newsletter">Subscribe Now</a></div>' +
-          '<div class="footer__col"><h4>CEO SUITE</h4><ul><li><a href="about-us.html">About Us</a></li><li><a href="frequently-asked-questions.html">FAQ</a></li><li><a href="careers.html">Careers</a></li><li><a href="blog.html">Blog</a></li></ul></div>' +
+          '<div class="footer__col"><h4>ABC</h4><ul><li><a href="about-us.html">About Us</a></li><li><a href="frequently-asked-questions.html">FAQ</a></li><li><a href="careers.html">Careers</a></li><li><a href="blog.html">Blog</a></li></ul></div>' +
           '<div class="footer__col"><h4>Our Locations</h4><ul class="footer__cities">' + cityLinks + '</ul></div>' +
           '<div class="footer__col"><h4>Quick Links</h4><ul><li><a href="service-booking.html">Service Booking</a></li><li><a href="book-a-meeting-room.html">Book a Meeting Room</a></li><li><a href="news.html">News</a></li><li><a href="contact-us.html">Contact Us</a></li></ul></div>' +
         '</div>' +

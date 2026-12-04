@@ -1,4 +1,4 @@
-/* CEO SUITE page arrivals. Animate existing content; never delay navigation or
+/* ABC page arrivals. Animate existing content; never delay navigation or
    persist hidden styles. Inspired by the Aurex reference's staged ease-out. */
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

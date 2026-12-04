@@ -120,7 +120,7 @@ test('landing settings select only active CEO SUITE editions and preserve region
   ceo.markets.sg={languages:['zh'],defaultLanguage:'zh'};
   assert.equal(prepareSnapshot(snapshot).landingLocale,'zh-sg');
   snapshot.brands.workwise.landing.root={locale:'en-hk'};
-  assert.throws(()=>prepareSnapshot(snapshot),/for CEO SUITE/);
+  assert.throws(()=>prepareSnapshot(snapshot),/for ABC/);
 });
 
 test('duplicate legacy Chinese codes share a menu entry while preserving saved routes and defaults',()=>{
@@ -210,6 +210,21 @@ test('managed locale copy is escaped, identified and stays local to its requeste
     renderLocalePage({brand:'workwise',locale:'en-hk',internal:page}));
 });
 
+test('CMS page edits take precedence over localized ABC and XYZ copy',()=>{
+  const index='index.html';
+  for(const [brand,locale,name] of [['ceosuite','zh-sg','ABC'],['workwise','zh-hk','XYZ']]) {
+    const snapshot=emptySnapshot();
+    const route={brand,locale,internal:index};
+    const branded=Object.entries(pageFields(brand,index,locale)).find(([,field])=>field.label==='Text'&&field.value===name);
+    assert.ok(branded,`${brand} has a branded CMS text field`);
+    assert.match(renderLocalePage(route,prepareSnapshot(snapshot)),new RegExp(`>${name}<`));
+
+    snapshot.brands[brand].pages[index]={[locale]:{[branded[0]]:'Custom '+name+' heading'}};
+    const published=renderLocalePage(route,prepareSnapshot(snapshot));
+    assert.match(published,new RegExp(`data-cms-copy=""[^>]*>\\s*(?:<span[^>]*><\\/span>)?Custom ${name} heading`));
+  }
+});
+
 test('markets and offices share validated data, with stable routes and explicit archival',()=>{
   const snapshot=emptySnapshot();
   snapshot.brands.ceosuite.markets.nz=market;
@@ -221,7 +236,7 @@ test('markets and offices share validated data, with stable routes and explicit 
   assert.equal(routeSlug(route.brand,route.internal,route.locale,context),'location/test-office');
   const shown=renderLocalePage(route,context);
   assert.match(shown,/data-cms-office="test-office"/);
-  assert.match(shown,/<title>Test Office en-nz \| CEO SUITE<\/title>/);
+  assert.match(shown,/<title>Test Office en-nz \| ABC<\/title>/);
   assert.match(shown,/<link rel="canonical" href="\/en-nz\/location\/test-office\/">/);
   assert.match(buildSitemap('https://preview.example',context),/\/en-nz\/location\/test-office\//);
   assert.doesNotMatch(buildSitemap('https://preview.example',context),/\/workwise\/en-hk\/location\/test-office\//);

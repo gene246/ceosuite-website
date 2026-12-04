@@ -74,7 +74,7 @@ test('legacy location filters ignore unknown service keys and preserve valid fil
 });
 
 test('published legal editions and legacy fallback data omit reported template claims',()=>{
-  const bad=/Month date, year|\bABC(?: Company)?\b|abc\.com|process your payments|email us at (?:prelive\.)?(?:www\.)?ceosuite\.com|\+852\s+x{4}\s+x{4}/i;
+  const bad=/Month date, year|\bABC Company\b|abc\.com|process your payments|email us at (?:prelive\.)?(?:www\.)?ceosuite\.com|\+852\s+x{4}\s+x{4}/i;
   for(const brand of ['ceosuite','workwise']){
     assert.doesNotMatch(read(brand+'/data/legal.js'),bad,brand+' fallback');
     for(const internal of ['privacy-policy.html','terms-of-use.html']){

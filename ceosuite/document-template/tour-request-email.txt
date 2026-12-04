@@ -1,6 +1,6 @@
 Subject: Office Tour Request — {location}
 
-Dear CEO SUITE Team,
+Dear ABC Team,
 
 I would like to visit your office to assess its suitability for my workspace requirements.
 My name is {fullName}.

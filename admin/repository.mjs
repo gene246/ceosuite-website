@@ -393,7 +393,7 @@ export function createRepository({base,owner,repo,request},staged) {
     const current=await openReview(brand);
     if(current) return reviewInfo(current);
     const {status,value}=await request('/pulls',{method:'POST',allow:[422],body:{
-      head:reviewRef(brand),base,title:'Review '+(brand==='ceosuite'?'CEO SUITE':'Work Wise')+' website content',
+      head:reviewRef(brand),base,title:'Review '+(brand==='ceosuite'?'ABC':'XYZ')+' website content',
       body:'Review the content and photos in this branch. The website publishes through Render after an approved merge.',
     }});
     if(status!==422) return reviewInfo(value);

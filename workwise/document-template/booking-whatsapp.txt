@@ -1,4 +1,4 @@
-Hello Work Wise team, I'd like to book a workspace.
+Hello XYZ team, I'd like to book a workspace.
 I'm {fullName}.
 
 Company Name: {company}

@@ -1,4 +1,4 @@
-Hello CEO SUITE team, Could you help me arrange a tour of a suitable business centre?
+Hello ABC team, Could you help me arrange a tour of a suitable business centre?
 I'm {fullName}.
 
 Company Name: {company}

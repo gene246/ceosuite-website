@@ -1,5 +1,5 @@
 /**
- * workwise/data/locations.js  -  Work Wise locations (Hong Kong)
+ * workwise/data/locations.js  -  XYZ locations (Hong Kong)
  * ---------------------------------------------------------------------------
  * locations.html lists these; location.html?slug=<slug> shows one.
  * Image paths are relative to the workwise/ folder.
@@ -19,8 +19,8 @@
       cardImage: U + '07/3-Nan-Fung-683x1024.jpg',
       heroImage: U + '07/2-scaled.webp',
       description: '',
-      phone: '+852 6795 3268',
-      email: 'sales@hk.ceosuite.com',
+      phone: '+65 80837723',
+      email: 'taneuzin.developer.01@gmail.com',
       perks: [
         perk('workplace_18071108-1-1.svg', 'Private Offices'), perk('desk_10549675-3-2.svg', 'Quiet Focus Pods'),
         perk('lounge_15442202-2.svg', 'Lounge & Breakout Area'), perk('wifi_2859724-1.svg', 'Enterprise-Grade Wi-Fi'),
@@ -47,8 +47,8 @@
       cardImage: U + '07/2-Chinachem.png',
       heroImage: U + '06/1-Chinachem-Tower-scaled.jpg',
       description: 'Prime Central CBD spot, hop off Central MTR or Hong Kong Station and you’re here. Smooth transport, steady crowd flow, and all the business, shopping, and food spots you’d want nearby.',
-      phone: '+852 3166 6160 / 6795 3268',
-      email: 'sales@hk.ceosuite.com',
+      phone: '+65 80837723',
+      email: 'taneuzin.developer.01@gmail.com',
       perks: [
         perk('workplace_18071108-1-1.svg', 'Private Offices'), perk('desk_10549675-3-2.svg', 'Quiet Focus Pods'),
         perk('lounge_15442202-2.svg', 'Lounge & Breakout Area'), perk('wifi_2859724-1.svg', 'Enterprise-Grade Wi-Fi'),

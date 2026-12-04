@@ -1,4 +1,4 @@
-/* Work Wise content reveals and decorative ribbon motion.
+/* XYZ content reveals and decorative ribbon motion.
    The circular inversion is exclusively owned by entry.js on load/refresh. */
 let dispose;
 export function mountMotion() {

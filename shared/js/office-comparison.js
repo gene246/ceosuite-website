@@ -88,7 +88,7 @@ function mount() {
 
     details.replaceChildren();
     const images=el('div',details,'','oc-row oc-images');
-    for(const office of selected){const cell=el('div',images);const a=el('a',cell);a.href=office.href;const img=el('img',a);img.src=office.image;img.alt=office.name+' Exterior';img.loading='lazy';if(office.photoCredit&&office.photoCredit!=='CEO SUITE'){const credit=el('a',cell,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}}
+    for(const office of selected){const cell=el('div',images);const a=el('a',cell);a.href=office.href;const img=el('img',a);img.src=office.image;img.alt=office.name+' Exterior';img.loading='lazy';if(office.photoCredit&&office.photoCredit!=='ABC'){const credit=el('a',cell,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}}
     const names=el('div',details,'','oc-row oc-names');
     for(const office of selected){const cell=el('div',names);el('p',cell,office.country,'oc-country');el('h2',cell,office.city+' - '+office.name);const link=el('a',cell,'','oc-view');link.href=office.href;el('span',link,'View Office');el('span',link,'','oc-view-arrow').setAttribute('aria-hidden','true');}
     const rows=[['Address',o=>o.address],['Office Hours',o=>o.hours||'Contact Office For Details']];

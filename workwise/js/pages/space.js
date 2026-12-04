@@ -44,11 +44,11 @@
     '<div class="split__media"><img src="' + E(S.howImage) + '" alt="" loading="lazy"></div></div></section>';
 
   /* 5. CTA */
-  html += '<section class="section"><div class="container"><div class="cta-band"><h2>Let’s get you set up</h2><p>Come see what Work Wise feels like.</p>' +
+  html += '<section class="section"><div class="container"><div class="cta-band"><h2>Let’s get you set up</h2><p>Come see what XYZ feels like.</p>' +
     '<div class="btn-row"><a class="btn btn--mint" href="get-in-touch.html?type=tour#enquiry">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
     '<a class="btn btn--outline" href="get-in-touch.html">Get in Touch <img src="img/theme/wise/right-arrow-green.svg" alt=""></a></div></div></div></section>';
 
   main.innerHTML = html;
-  document.title = S.title + ' | Work Wise';
+  document.title = S.title + ' | XYZ';
   UI.refresh(main); Contact.init();
 })();

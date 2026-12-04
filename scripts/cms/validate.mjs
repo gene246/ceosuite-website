@@ -81,7 +81,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
       (brand==='ceosuite' && market?.languages.includes(locale.slice(0,locale.lastIndexOf('-'))));
   }
   validateLists(brand,data,requireThat,validLocale);
-  requireThat(brand==='ceosuite'||!Object.keys(data.markets).length,'Work Wise is Hong Kong only.');
+  requireThat(brand==='ceosuite'||!Object.keys(data.markets).length,'XYZ is Hong Kong only.');
   requireThat(Object.keys(data.markets).length<=64,'Too many markets.');
   for (const [id,row] of Object.entries(data.markets)) {
     plain(row,marketKeys);
@@ -98,11 +98,11 @@ export function validateBrand(brand,data,{draft=false}={}) {
     at(market.languages.includes(market.defaultLanguage),'defaultLanguage','Choose a default from the selected languages.');
     if (row.redirect) at(row.archived && row.redirect!==id && own(markets,row.redirect) && !markets[row.redirect].archived,'redirect','Choose an active redirect market.');
   }
-  requireThat(Object.values(markets).some(market=>!market.archived),'Keep at least one active CEO SUITE market.');
+  requireThat(Object.values(markets).some(market=>!market.archived),'Keep at least one active ABC market.');
   const landing=data.landing||{};
   plain(landing,['root']);
   if(own(landing,'root')) {
-    requireThat(brand==='ceosuite','The landing page setting is for CEO SUITE.');
+    requireThat(brand==='ceosuite','The landing page setting is for ABC.');
     plain(landing.root,['locale']);
     requireThat(availableLandingLocale(landing.root.locale,markets),'Choose an active country and language for the landing page on Home.');
   }
@@ -126,7 +126,7 @@ export function validateBrand(brand,data,{draft=false}={}) {
     if (!own(baseline,id)) requireThat(!routeIds.has(officeFile(brand,id)) && !reservedSlugs.has(officeFile(brand,id).slice(0,-5)) &&
       !Object.keys(baseline).some(existing=>officeFile(brand,existing)===officeFile(brand,id)), 'That office URL is already in use.');
     const office={...baseline[id]?.office,...row};
-    if (brand==='workwise') requireThat(office.market==='hk' && office.city==='Hong Kong','Work Wise offices must be in Hong Kong.');
+    if (brand==='workwise') requireThat(office.market==='hk' && office.city==='Hong Kong','XYZ offices must be in Hong Kong.');
     for (const [key,value] of Object.entries(row)) {
       if (['lat','lon','archived','translations','exterior','interior','pricing'].includes(key)) continue;
       at(validText(value,key==='description'||key==='info'?16000:700),key, 'Invalid office '+key+'.');

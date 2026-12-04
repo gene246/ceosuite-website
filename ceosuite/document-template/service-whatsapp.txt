@@ -1,4 +1,4 @@
-Hello CEO SUITE team, I'd like to ask about your services.
+Hello ABC team, I'd like to ask about your services.
 I'm {fullName}.
 
 Company Name: {company}

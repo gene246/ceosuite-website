@@ -1,5 +1,5 @@
 /* Vanilla adaptation of the user-supplied Kiln Wordmark Footer by @kedhareswer.
-   Geometry and weight lens live in kiln-geometry.js; links remain owned by Work Wise. */
+   Geometry and weight lens live in kiln-geometry.js; links remain owned by XYZ. */
 import {layoutWord,glyphPath,lensWeights,approach,TILES,leanTile,nextTile} from './kiln-geometry.js';
 
 let heroInstance;
@@ -21,8 +21,8 @@ export function mountWordmark(footer, {hero=false}={}) {
   }
   const tile = svg('svg',{class:'ww-kiln-tile',preserveAspectRatio:'none','aria-hidden':'true'},hero?null:footer);
   const disc = svg('ellipse',{},tile), slab = svg('rect',{y:0,height:1000},tile);
-  const layout = layoutWord('work wise',10);
-  const word = svg('svg',{class:'ww-kiln-word',viewBox:`0 ${layout.top-8} ${layout.width} ${layout.bottom-layout.top+16}`,role:'group','aria-label':'Interactive Work Wise wordmark'});
+  const layout = layoutWord('XYZ',10);
+  const word = svg('svg',{class:'ww-kiln-word',viewBox:`0 ${layout.top-8} ${layout.width} ${layout.bottom-layout.top+16}`,role:'group','aria-label':'Interactive XYZ wordmark'});
   const paths = [], groups = [];
   layout.letters.forEach((letter,index)=>{
     const group = svg('g',{class:'ww-kiln-letter',style:`--letter-delay:${140+index*70}ms`},word);

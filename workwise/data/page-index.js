@@ -1,62 +1,62 @@
 window.BRAND_PAGES = [
   {
     "path": "blogs.html",
-    "title": "Blogs - WorkWise",
+    "title": "Blogs - XYZ",
     "city": ""
   },
   {
     "path": "index.html",
-    "title": "Work Wise by CEO SUITE",
+    "title": "XYZ by ABC",
     "city": ""
   },
   {
     "path": "book-a-tour.html",
-    "title": "Book a Tour: Visit Our Work Wise Flexible Offices in Central HK",
+    "title": "Book a Tour: Visit Our XYZ Flexible Offices in Central HK",
     "city": ""
   },
   {
     "path": "booking.html",
-    "title": "Booking - WorkWise",
+    "title": "Booking - XYZ",
     "city": ""
   },
   {
     "path": "faqs.html",
-    "title": "FAQs - WorkWise",
+    "title": "FAQs - XYZ",
     "city": ""
   },
   {
     "path": "get-in-touch.html",
-    "title": "Get In Touch - WorkWise",
+    "title": "Get In Touch - XYZ",
     "city": ""
   },
   {
     "path": "locations.html",
-    "title": "Work Wise Locations: Flexible Offices in Central Hong Kong",
+    "title": "XYZ Locations: Flexible Offices in Central Hong Kong",
     "city": ""
   },
   {
     "path": "location/nan-fung-tower.html",
-    "title": "Nan Fung Tower - WorkWise",
+    "title": "Nan Fung Tower - XYZ",
     "city": ""
   },
   {
     "path": "location/work-wise-hong-kong-2.html",
-    "title": "Chinachem Tower - WorkWise",
+    "title": "Chinachem Tower - XYZ",
     "city": ""
   },
   {
     "path": "privacy-policy.html",
-    "title": "Privacy Policy - WorkWise",
+    "title": "Privacy Policy - XYZ",
     "city": ""
   },
   {
     "path": "product/coworking-zone.html",
-    "title": "Coworking Zone - WorkWise",
+    "title": "Coworking Zone - XYZ",
     "city": ""
   },
   {
     "path": "product/meeting-room.html",
-    "title": "Meeting Room - WorkWise",
+    "title": "Meeting Room - XYZ",
     "city": ""
   },
   {
@@ -66,27 +66,27 @@ window.BRAND_PAGES = [
   },
   {
     "path": "product/private-office.html",
-    "title": "Private Office - WorkWise",
+    "title": "Private Office - XYZ",
     "city": ""
   },
   {
     "path": "coworking.html",
-    "title": "Coworking - WorkWise",
+    "title": "Coworking - XYZ",
     "city": ""
   },
   {
     "path": "virtual-office.html",
-    "title": "Virtual Office - WorkWise",
+    "title": "Virtual Office - XYZ",
     "city": ""
   },
   {
     "path": "meeting-room.html",
-    "title": "Meeting Room - WorkWise",
+    "title": "Meeting Room - XYZ",
     "city": ""
   },
   {
     "path": "private-offices.html",
-    "title": "Private Offices - WorkWise",
+    "title": "Private Offices - XYZ",
     "city": ""
   },
   {
@@ -96,54 +96,54 @@ window.BRAND_PAGES = [
   },
   {
     "path": "terms-of-use.html",
-    "title": "Terms Of Use - WorkWise",
+    "title": "Terms Of Use - XYZ",
     "city": ""
   },
   {
     "path": "why-choose-us.html",
-    "title": "Why Choose Work Wise? Flexible Office Solutions by CEO SUITE",
+    "title": "Why Choose XYZ? Flexible Office Solutions by ABC",
     "city": ""
   },
   {
     "path": "workplace-solution-landing-page.html",
-    "title": "Work Wise by CEO SUITE",
+    "title": "XYZ by ABC",
     "city": ""
   },
   {
     "path": "blog/why-hospitality-led-workspaces-matter.html",
-    "title": "Why Hospitality-Led Workspaces Matter - WorkWise",
+    "title": "Why Hospitality-Led Workspaces Matter - XYZ",
     "city": "",
     "categories": []
   },
   {
     "path": "blog/future-of-flexible-work-asia.html",
-    "title": "The Future of Flexible Work in Asia - WorkWise",
+    "title": "The Future of Flexible Work in Asia - XYZ",
     "city": "",
     "categories": []
   },
   {
     "path": "space/flexible-space-on-your-terms.html",
-    "title": "Coworking - WorkWise",
+    "title": "Coworking - XYZ",
     "city": ""
   },
   {
     "path": "space/for-teams-who-need-focus-and-privacy.html",
-    "title": "Private Offices - WorkWise",
+    "title": "Private Offices - XYZ",
     "city": ""
   },
   {
     "path": "space.html",
-    "title": "空間 - WorkWise",
+    "title": "空間 - XYZ",
     "city": ""
   },
   {
     "path": "product-category/uncategorized-en-hk.html",
-    "title": "Uncategorized @en-hk – WorkWise",
+    "title": "Uncategorized @en-hk – XYZ",
     "city": ""
   },
   {
     "path": "blog.html",
-    "title": "部落格 - WorkWise",
+    "title": "部落格 - XYZ",
     "city": ""
   }
 ];

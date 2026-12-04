@@ -1,4 +1,4 @@
-Hello CEO SUITE team, I'd like to apply for an available role.
+Hello ABC team, I'd like to apply for an available role.
 I'm {fullName}.
 
 Company Name: {company}

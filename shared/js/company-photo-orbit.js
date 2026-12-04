@@ -9,7 +9,7 @@ function mount() {
   const photos = [...orbit.querySelectorAll('img')];
   if (photos.length !== 3) return;
   orbit.setAttribute('role','region');
-  orbit.setAttribute('aria-label','CEO SUITE office photographs');
+  orbit.setAttribute('aria-label','ABC office photographs');
   const controls = document.createElement('div');
   controls.className = 'orbit-controls';
   controls.innerHTML = '<button type="button" aria-label="Previous office photo">←</button><span class="orbit-counter" aria-hidden="true"></span><button type="button" aria-label="Next office photo" data-carousel-next>→</button>';

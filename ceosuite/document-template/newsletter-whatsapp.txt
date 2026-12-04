@@ -1,4 +1,4 @@
-Hello CEO SUITE team, I'd like to receive your newsletter. Please let me know how to subscribe.
+Hello ABC team, I'd like to receive your newsletter. Please let me know how to subscribe.
 I'm {fullName}.
 
 Company Name: {company}

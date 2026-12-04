@@ -81,7 +81,7 @@
     '<a class="btn btn--outline" style="color:#fff;border-color:#fff" href="#" data-contact="email" data-template="serviceGeneral" data-var-service="' + E(S.enquiry) + '">Send an email</a></div></div></section>');
 
   main.innerHTML = out.join('');
-  document.title = S.title + ' | CEO SUITE';
+  document.title = S.title + ' | ABC';
   CEO.locationBrowser(document.getElementById('available-in'), 'Singapore');
   UI.refresh(main); Contact.init();
 })();

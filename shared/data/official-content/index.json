@@ -23,7 +23,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "48cd90b40dd021636af11b52456337553a67eac2f8e9215cd4d24f7221d63ce3"
+    "sourceSha256": "b50847d9674c957a2a1a99523df07697ec2edfb9997ffc23027cfece3b0c80bc"
   },
   "ceosuite/blog/communicate-globally-start-a-conference-call-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/communicate-globally-start-a-conference-call-2.json",
@@ -49,7 +49,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "9322f2c0d69309ef063a4684e5ecff0bedc6a7292238a7c4b1ae2202516d15c5"
+    "sourceSha256": "57169817f593c782ae437af91abc367f3a6e59d9963e409d98615dc70ba377a1"
   },
   "ceosuite/blog/how-flexible-working-can-work-for-you-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/how-flexible-working-can-work-for-you-2.json",
@@ -75,7 +75,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "4e71ede02083db8d57e31ee714e3bcaf8493aed7fc955e9e7729f9c3d0c51c38"
+    "sourceSha256": "f97611697a2016a61212b6f53e508e7533616b74495c26382999a83c6f1f3709"
   },
   "ceosuite/blog/5-things-only-startup-business-owners-understand-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/5-things-only-startup-business-owners-understand-2.json",
@@ -101,7 +101,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "299717b582b869ee47456cb70d1e8d03b9dea3900575ff2e7eab9b7a68fc6c40"
+    "sourceSha256": "ec770e19123a7d98314af851f895fe976eead841e0487b1d6e1a63d4ed6052c1"
   },
   "ceosuite/about-us.html": {
     "file": "shared/data/official-content/ceosuite/about-us.json",
@@ -127,7 +127,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "272111f5afc12f84a0706070c623f21c5fa1266d4357ac24dfb409a2e58c70d1"
+    "sourceSha256": "efd5911aabdccd5e3510da76fad8f5e210d5423620dce505f84eb3717b4a2082"
   },
   "ceosuite/blog/ceo-suite-launches-its-blog-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/ceo-suite-launches-its-blog-2.json",
@@ -153,7 +153,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "ec4a404de536157adc279539fb054f5f5fdf0791eecc618480ea8349e68006ca"
+    "sourceSha256": "2c37b31d2666a6434670107562075da638b9ba0689ef2d355a60c2c6d15539ef"
   },
   "ceosuite/blog/sharing-office-space-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/sharing-office-space-2.json",
@@ -179,7 +179,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "141e64d4593a8c3d8a6d3c72eae2e2e08660f38bcb847084cf1640fff9a49910"
+    "sourceSha256": "e6fc48f7621cd8935d4f44677484e860c0537389cd0da379b588d477ead8fb2c"
   },
   "ceosuite/blog/top-benefits-of-having-a-virtual-office-space-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/top-benefits-of-having-a-virtual-office-space-2.json",
@@ -205,7 +205,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "3a1c684c3dcd9538a78f9bd66b63ed7f7dfee6eca725a642ccf422a7bccd732d"
+    "sourceSha256": "fcd286bed536539a1264e9acb927e822d9beb00176a97f92482fc66a2fa507f3"
   },
   "ceosuite/blog/top-benefits-of-renting-a-conference-room-for-your-next-meeting-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/top-benefits-of-renting-a-conference-room-for-your-next-meeting-2.json",
@@ -231,7 +231,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "d0c42f793603476138685b205872ba6dc1bd9668096a71d506ff74c1dd40f098"
+    "sourceSha256": "52765b54c01142973ceb9124ee854fe1702aa72509b85f6618c0d8439d165f05"
   },
   "ceosuite/blog/top-benefits-of-renting-an-office-space-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/top-benefits-of-renting-an-office-space-2.json",
@@ -257,7 +257,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "efa7a81ce49467e05ffe3a40ca5e7466433d5eb7dcf874f13e9ffb928057c190"
+    "sourceSha256": "7f84cecbfd4548b5a71ebb8710d0156b084a67c2ced8b5ac6711a003bdcae6cc"
   },
   "ceosuite/blog/transmit-better-messages-use-video-conferencing-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/transmit-better-messages-use-video-conferencing-2.json",
@@ -283,7 +283,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "5ba42f5c1bd5a3662c3748f2a31a58deb13c6147bfac61df06ef6d6530a555b2"
+    "sourceSha256": "075a491772097ea7da7e4eaf1d339fd20851a02c4dd808fa91e270b67c9e4d6f"
   },
   "ceosuite/blog/what-you-need-to-know-about-a-co-working-office-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/what-you-need-to-know-about-a-co-working-office-2.json",
@@ -309,7 +309,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "b2fb67ed66bef2d7b0f7c22cd18307be46b4e5974fb17ac056c730258c80d332"
+    "sourceSha256": "64c4f15f0a436db02965c8a3a16d281efe7e034fb71f91ae23e9904e80cf2f73"
   },
   "ceosuite/blog/why-your-business-needs-managed-office-solutions-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/why-your-business-needs-managed-office-solutions-2.json",
@@ -335,7 +335,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "3cb12623d485ab0e42634300f88abb8da0977c0051d12c56768b1a4ecf02474f"
+    "sourceSha256": "d5a6a2371270af6619392cfc20fed84ef62a30594319fdc7519b7e3c3f57d51c"
   },
   "ceosuite/blog/why-time-management-has-nothing-to-do-with-productivity-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/why-time-management-has-nothing-to-do-with-productivity-2.json",
@@ -361,7 +361,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "2857c23449af5182b14a44d9743a7bb03cec3571bd2b8b5bb4369ae92d183594"
+    "sourceSha256": "32c4e19c32aa20869b406a6a24d02e954c1f917cbfcea3b2162da1becb36d7db"
   },
   "ceosuite/blog/why-your-business-needs-to-offer-phone-support-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/why-your-business-needs-to-offer-phone-support-2.json",
@@ -387,7 +387,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "45f97c3ae712a2fa3dbcfd43ffba8d35185380d3e4d89346c7ba9acd7f7dd3a7"
+    "sourceSha256": "4ba0a00c987d317dc402d7d776822f35dd947407da1e49e13b0615672addaf65"
   },
   "ceosuite/career/marketing-manager-ceo-suite.html": {
     "file": "shared/data/official-content/ceosuite/career/marketing-manager-ceo-suite.json",
@@ -413,7 +413,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "d77e1336c8cfb9463514893483c1b53632dab857866f9b9dd690c83174016078"
+    "sourceSha256": "c7400385f57ec243056cf5eb65db299cd82b0f1d5a025a3739b0cddc890feb78"
   },
   "ceosuite/career/sales-amp-business-development-manager.html": {
     "file": "shared/data/official-content/ceosuite/career/sales-amp-business-development-manager.json",
@@ -439,7 +439,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "f77346b49b93524625be639b3a703df6e03b5309bac3541a9d12c9c5af38d78b"
+    "sourceSha256": "3bc280c295ea9f4144121c914572038371491194c5e664e996cbf97dd11f1424"
   },
   "ceosuite/career/sales-business-development-manager-1.html": {
     "file": "shared/data/official-content/ceosuite/career/sales-business-development-manager-1.json",
@@ -455,7 +455,7 @@
       "en-vn",
       "en-jp"
     ],
-    "sourceSha256": "14cf10951b6f4a4c70a2aa3082ead1bed2f53a8b9b2144dee562ce35b19b26f0"
+    "sourceSha256": "5aef307cb587e67bf27bea0e675d99864127c483e9b0f36c6f2f930be9062f75"
   },
   "ceosuite/book-a-meeting-room.html": {
     "file": "shared/data/official-content/ceosuite/book-a-meeting-room.json",
@@ -481,7 +481,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "cc7e14270a148c4625a76bdc1606f63dee1d1b66120f9e62ea97e4b8f8bf8011"
+    "sourceSha256": "d9b401df4a964c2252e8f2f9108be7845ea9c0a1a78c7c7e26607884bd2be88e"
   },
   "ceosuite/co-working.html": {
     "file": "shared/data/official-content/ceosuite/co-working.json",
@@ -507,7 +507,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "7f6f2b8790b7d01d28089b9357d375d6cbdb02a90e883150edc0826ccf3e53c6"
+    "sourceSha256": "e63e07ad8c432d88c56dd4af3e28f1ae7eb677f620f998cc29c195e715d1eeda"
   },
   "ceosuite/conference-facilities.html": {
     "file": "shared/data/official-content/ceosuite/conference-facilities.json",
@@ -533,7 +533,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "10b3aa54e83f49a2a867fdecbaa1e7cf62fd571592748a2621ac499c75d0f4c1"
+    "sourceSha256": "303fda01d625245f9acaf8d424c18b65f7101b81de7f44526104a9cc63df1d4d"
   },
   "ceosuite/contact-us.html": {
     "file": "shared/data/official-content/ceosuite/contact-us.json",
@@ -559,7 +559,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "e29598da113422dd57b846bc2ddd98a49a78e14671eb6e93764898c88ab84d04"
+    "sourceSha256": "331d0b6026034d8328b6199b1cf5c719fb6bc9ada958d67dee09f48648946e75"
   },
   "ceosuite/frequently-asked-questions.html": {
     "file": "shared/data/official-content/ceosuite/frequently-asked-questions.json",
@@ -585,7 +585,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "5abdc176ebee461bfb9f88e05adb4bda6843c277878c8ff727b4ba617a217f7f"
+    "sourceSha256": "058e1bfda07f091853ba620ec13f6951305052c155dde10d64838e886ee69d9c"
   },
   "ceosuite/locations.html": {
     "file": "shared/data/official-content/ceosuite/locations.json",
@@ -611,14 +611,14 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "6b1343f8234983a01f1225fbbaa91f2fcd9a2949f47029cf320ee92bfa0e14c1"
+    "sourceSha256": "2eac8c6838b74350d09c3db39c68c7437edd6fa3cee7f6bae8f1bf52e460756a"
   },
   "ceosuite/home.html": {
     "file": "shared/data/official-content/ceosuite/home.json",
     "locales": [
       "en-sg"
     ],
-    "sourceSha256": "01d337b4e272fa2a3bff5baca45e9d791b2f4be62d89ae98084be3c4a20e48ea"
+    "sourceSha256": "43debb205839cc2b1ec4ae4c2b7d19963b83de152272542bfbf6c9dd07312b1f"
   },
   "ceosuite/location/athenee-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/athenee-tower.json",
@@ -644,7 +644,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "31f2442ec0be97ec647c85fb6c93ff06c582a73fd5e66585b82c3158f0a44bff"
+    "sourceSha256": "e318127365b8608934ca3e58570cf373ce9255b8f523bd6b0b21da488b4ed737"
   },
   "ceosuite/location/axa-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/axa-tower.json",
@@ -670,7 +670,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "eeebdf7ed90354b2d5d36bd9b859392ca0e603d98212ecc679fde24cb6746323"
+    "sourceSha256": "4e874633523a63d6179cbb308e75a988a3fc172ee1b936bcbe8b8882b048ab9a"
   },
   "ceosuite/location/axiata-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/axiata-tower.json",
@@ -696,7 +696,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "ffc7d6ee706c9db9ca479ae9c6d5eea9bebcccc1318f5c91eb5bf9fdcb1eee5d"
+    "sourceSha256": "9bfcefd74de814f0462c0329bb55761c29b882f47c9daba4a071e535f0be0b4c"
   },
   "ceosuite/location/centennial-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/centennial-tower.json",
@@ -722,7 +722,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "86d894962fe5ddad4f72ab0ef052409d191a7823b9508fc3bb421c3f1272543b"
+    "sourceSha256": "71439632cec171a04e96154d2f170975eb40815bd6f8bea67ef553176de7db53"
   },
   "ceosuite/location/chinachem-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/chinachem-tower.json",
@@ -748,7 +748,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "b9098559e023e4d4b3fd15a9bc7b1605580583f41bca98e29a2a13f271b0d8fa"
+    "sourceSha256": "8ee9655e91e338c3613ff470b3a1b28ce6ed4f702e37fe38f2f8a35ff6df649c"
   },
   "ceosuite/location/k11-atelier-victoria-dockside.html": {
     "file": "shared/data/official-content/ceosuite/location/k11-atelier-victoria-dockside.json",
@@ -774,7 +774,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "9e4060093b13572ac22c34e5cbcf0215de46533e66554d17e011c43938b3e5b3"
+    "sourceSha256": "6c8fc6f5bfdbe73690359705b5645b63eecc80209cce18b172283a1e4209e377"
   },
   "ceosuite/location/kyobo-building-2.html": {
     "file": "shared/data/official-content/ceosuite/location/kyobo-building-2.json",
@@ -800,7 +800,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "d3b0383b13c3c5075a34ffc95539ed47b53d336ddf48246d767a1b662146fead"
+    "sourceSha256": "3162c1b5d9a126d98a906912712894792f330e1b2747399ab80312730db139e9"
   },
   "ceosuite/location/lkg-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/lkg-tower.json",
@@ -826,7 +826,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "eaac3f6052ccdc88d3a13f4869b3a17e82b0cd3740d521a4b2b6c3f367e896dd"
+    "sourceSha256": "12eaae3d9f4ef62ad8b74f686ca7fdac9c2fba62218a16e3f8cd482ea19ae459"
   },
   "ceosuite/location/indonesia-stock-exchange.html": {
     "file": "shared/data/official-content/ceosuite/location/indonesia-stock-exchange.json",
@@ -852,7 +852,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "fb62a66c97099567bb7ebcac002f998b08ec74beca51f4b5debe015947c788fd"
+    "sourceSha256": "30568f94691b7b638485e7f0ed428fe59a02083e0b0c5d78f3f50749c77ae8d7"
   },
   "ceosuite/location/lotte-center-copy.html": {
     "file": "shared/data/official-content/ceosuite/location/lotte-center-copy.json",
@@ -878,7 +878,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "ae027fd01091c4d46385e48b762e845f70d81863bfcc679fc3d5981b8901b669"
+    "sourceSha256": "ca64b9ab3706c2598b4fa186276c16188007cc15700329df51094b7c8e6ee04c"
   },
   "ceosuite/location/lujiazui-finance-plaza.html": {
     "file": "shared/data/official-content/ceosuite/location/lujiazui-finance-plaza.json",
@@ -904,7 +904,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "3eb53c12d28d2782d72b46c5d922d2a4dabe98738244e20b46c9a2600305c45e"
+    "sourceSha256": "b620bb17699b0dc1b87a45a131cc7dc029bb74c4d33675019643a381f908e314"
   },
   "ceosuite/location/menara-maxis-36th.html": {
     "file": "shared/data/official-content/ceosuite/location/menara-maxis-36th.json",
@@ -930,7 +930,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "1ec552c8640e2bc8a3b7e240a9cd28fb29328bfbf60a3ca9e029f4f443407609"
+    "sourceSha256": "76ff816d2cd1530093ea76eabc9aad317fdf784d8e78f8c4fbc86fb182e4ecbc"
   },
   "ceosuite/location/menara-maxis-26th.html": {
     "file": "shared/data/official-content/ceosuite/location/menara-maxis-26th.json",
@@ -956,7 +956,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "6a33b8bc801e7f8ce65e7d5f56735b46f84e328a4bd49bdf7a1129c75d885665"
+    "sourceSha256": "9fc93242cc8fe0432e9c06ebaa8b7ae94be29ed8497e91c2bc951e06f6d166e6"
   },
   "ceosuite/location/nan-fung-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/nan-fung-tower.json",
@@ -982,7 +982,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "e5750c8875affa074617338f624280df6355b658b6fba15446abbeee60a63285"
+    "sourceSha256": "149feda9978ce320c973f05de1b09a36812bb60701b6365899007100e5c249a8"
   },
   "ceosuite/location/one-pacific-place.html": {
     "file": "shared/data/official-content/ceosuite/location/one-pacific-place.json",
@@ -1008,7 +1008,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "074e2de94cb320254a800d860b596b49dcf480f405205083310cb4c6f1e02fc4"
+    "sourceSha256": "e91d7014f4910b994b21d297841511e2f869f904a3930d3d0aada65276cc2737"
   },
   "ceosuite/location/parnas-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/parnas-tower.json",
@@ -1034,7 +1034,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "1b3c2bb8d68a15f8e26bfc5beff1a607add9550765a44700fbfb3ae693c7bb21"
+    "sourceSha256": "e3b85f51afbe1e4da449a2afa5b8d8a43a847d509e7d8073fe1be17f7f37e183"
   },
   "ceosuite/location/ping-an-finance-center.html": {
     "file": "shared/data/official-content/ceosuite/location/ping-an-finance-center.json",
@@ -1060,7 +1060,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "24d6645fa11a54ebefb63c40888e9486f7d5a17ee9f5527f0fda6fe1f6f97c83"
+    "sourceSha256": "1a39b4f2c5a17e997a9e302aaec4cce467fa8db54adc28485d37570eeb488d08"
   },
   "ceosuite/location/q-sentral.html": {
     "file": "shared/data/official-content/ceosuite/location/q-sentral.json",
@@ -1086,7 +1086,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "76ec2809ea606a298971115a783eade46ef77c271a24c3992f6ecb34dc703648"
+    "sourceSha256": "9a31fce42ea7b35a276009aa7bc1e5ccfca18e1408174f5b855bdfae7703db8e"
   },
   "ceosuite/location/sahid-sudirman-center.html": {
     "file": "shared/data/official-content/ceosuite/location/sahid-sudirman-center.json",
@@ -1112,7 +1112,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "2c4119e6e8914b07c20e4a9515cf361f45a670b4da88db5ee6f551506e3fe733"
+    "sourceSha256": "0acbd6e7af599d77e9967a00d13d0cbcff0ac54696dfa3c439188d8fe369158e"
   },
   "ceosuite/location/shanghai-puxi-hong-kong-new-world.html": {
     "file": "shared/data/official-content/ceosuite/location/shanghai-puxi-hong-kong-new-world.json",
@@ -1138,7 +1138,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "4cd5e38b1323341bbfb519d540ce9bb6bfdd80fa94caefd83c534ce7afa7c723"
+    "sourceSha256": "ff583c320740e3533c44a41e16d431303e9bf36d7fa97950c2c7f3fc56d43d2f"
   },
   "ceosuite/location/shanghai-world-financial-centre.html": {
     "file": "shared/data/official-content/ceosuite/location/shanghai-world-financial-centre.json",
@@ -1164,7 +1164,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "037e2a048f13934056e34813e0f1748afbd9ce19f08ceaefd10075c167e35552"
+    "sourceSha256": "84cd71a8f05207203f4cb4c6bb57525edcc80759072284856ea47e70aeeaf0a4"
   },
   "ceosuite/location/sunshine-financial-center.html": {
     "file": "shared/data/official-content/ceosuite/location/sunshine-financial-center.json",
@@ -1190,7 +1190,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "0fce8739fad60b3e408db8ab19f4e1543e801487f4b8e65a2fb862501937e0d5"
+    "sourceSha256": "4e6df6ec9fc19bb49573add2700cc6e54e7a2f2432befecd07d309d457036133"
   },
   "ceosuite/location/the-exchange-twin-towers.html": {
     "file": "shared/data/official-content/ceosuite/location/the-exchange-twin-towers.json",
@@ -1216,7 +1216,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "6ef8f846eed12e57e6e9d6ac68ebefb179ef97345658ed415cfdc88e22cd95e1"
+    "sourceSha256": "0d001d31590f53329886605618ccbce8dea2acf25dce265b9357950879379751"
   },
   "ceosuite/news.html": {
     "file": "shared/data/official-content/ceosuite/news.json",
@@ -1242,7 +1242,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "47bde783715b692661bebebad7346b9596246122010576e4fa50978043e127b3"
+    "sourceSha256": "2c941d31b0e0da66127127f10460c29496b0824aa815e6eaff47a33f012c4e9a"
   },
   "ceosuite/news/ceo-suite-3.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-3.json",
@@ -1268,7 +1268,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "0b590f3cd206dd76cea7a16df3df740194be40b98fe27420aec93fb7b6c40adf"
+    "sourceSha256": "2d993d87669fd473a30d56c9450d3e2f99b5f99f10fce8c532eff6885bc96dfb"
   },
   "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia-2.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia-2.json",
@@ -1294,7 +1294,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "f02b9996511432f0cc008bbb1482fd3ab89e3e92d2aea59e4fb097cd7d11ee14"
+    "sourceSha256": "a6abbfd972aaf513892b4d3205114256832ce1b92a7869f1ecf8f367613ad7c8"
   },
   "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary-2.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-celebrates-its-10th-anniversary-2.json",
@@ -1320,7 +1320,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "3660286f0025b0fb4b00d493ab00d4d15c6220e683d4889b15d1dc562c40af83"
+    "sourceSha256": "b2ed989cacee4b879dae371251c2e0dc0576e0b685ec6a71bc5ce5cdf417873f"
   },
   "ceosuite/news/ceo-suite-jakarta-one-pacific-place-2.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-jakarta-one-pacific-place-2.json",
@@ -1346,7 +1346,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "cb4a1fd50fbc2b976f388fe08aa05fc21db80724da14c96f0c797bdd907f7a8d"
+    "sourceSha256": "01586ca3096c9e53e98c955d8bdd073cc55e56794e6c281e929ebbf085b1ac57"
   },
   "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok-2.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok-2.json",
@@ -1372,7 +1372,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "9ff6053f55f1f9929451957bb458015b2b980716e0f1315e348e844d497cca35"
+    "sourceSha256": "aa994bc15a62103d3ca2335bbdca0f624ff72848c2f245e1c61d75c59feaac1f"
   },
   "ceosuite/news/ceo-suite-regions-finest-serviced-office-2.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-regions-finest-serviced-office-2.json",
@@ -1398,7 +1398,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "84999cd5dd32c451011e5e9cda1aa0828d11efc57f5e46848ad486347fb0d2e2"
+    "sourceSha256": "e1863b6da37bd12ba6a5acbb7adcfd43e8e9a677a2da84c29f08b1ee0a3fd31d"
   },
   "ceosuite/news/instant-office-2.html": {
     "file": "shared/data/official-content/ceosuite/news/instant-office-2.json",
@@ -1424,7 +1424,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "25792ac1c7674a0872432a1e19fc0ac42927e965d39218b960e5c449d0564620"
+    "sourceSha256": "49b70a10c528290d7c7cbf7fba8da5b205c1ab3e30951cb296df901fcac6529f"
   },
   "ceosuite/news/luxurious-office-2.html": {
     "file": "shared/data/official-content/ceosuite/news/luxurious-office-2.json",
@@ -1450,7 +1450,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "ed84c64d2d9e649ea7ad0c55d32abb0a5282ef799d3d27181cb9db5ebda83d85"
+    "sourceSha256": "7f73caf5e3d0541591b4d7bb03e3803104f7d2bdd8fe8d857e46bc94a46919d2"
   },
   "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati-2.html": {
     "file": "shared/data/official-content/ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati-2.json",
@@ -1476,7 +1476,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "2868a5dd4a894135c2d3e62439200e32e1d1aa2be59f6088eb1263b75c0e2185"
+    "sourceSha256": "20ed60565f36c378192f6e58d44206f767a2f0ec3bd9c66e8bb2de28ec71d37c"
   },
   "ceosuite/news/open-your-jakarta-office-in-10-minutes-2.html": {
     "file": "shared/data/official-content/ceosuite/news/open-your-jakarta-office-in-10-minutes-2.json",
@@ -1502,7 +1502,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "4221dcbafda5221317cf2821ed88fc191539140663d6f00324807087ba13d897"
+    "sourceSha256": "ae9112b67adb5b2a422701e688d9ab8fb4a0d9069da7589b134d2d4deafa6b41"
   },
   "ceosuite/news/ceo-suite-sets-up-in-bangkok-2.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-sets-up-in-bangkok-2.json",
@@ -1528,7 +1528,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "9bb2abf402fa4b77685175ccf542fbfa7162f3f041e449a5f6f75820ebea42e9"
+    "sourceSha256": "471e033796990e66f5fd203a420b14a50aff56f788f4a1286262db1ac21e4962"
   },
   "ceosuite/news/rent-an-office-on-hourly-basis-why-not-2.html": {
     "file": "shared/data/official-content/ceosuite/news/rent-an-office-on-hourly-basis-why-not-2.json",
@@ -1554,7 +1554,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "e5716038145bd7cb1933ae8bb6674003a3431f2b61780c0d7d0d49bf2112fff3"
+    "sourceSha256": "28bdd38902679c03169731e9e6586dd3e7691fef221f6504344340885c684ae6"
   },
   "ceosuite/news/serviced-offices-popular-among-foreign-firms-2.html": {
     "file": "shared/data/official-content/ceosuite/news/serviced-offices-popular-among-foreign-firms-2.json",
@@ -1580,7 +1580,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "1b7c91777a13d136b1890559d47f5e12e88142bfac62d47a95efcd52e0bc0be0"
+    "sourceSha256": "8b3595a004a632d3f28111daf00a625621fcef7a7eb3295662048507f86a55c4"
   },
   "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand-2.html": {
     "file": "shared/data/official-content/ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand-2.json",
@@ -1606,7 +1606,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "cf6a6174efae202bd9711599eaa252645727d04f93d6929fe707863715986569"
+    "sourceSha256": "fcaf95960761776cf0b92934778dcd61fbd52f7a535d5602ca1b18120a7e3d65"
   },
   "ceosuite/news/virtual-office-a-promising-business-2.html": {
     "file": "shared/data/official-content/ceosuite/news/virtual-office-a-promising-business-2.json",
@@ -1632,7 +1632,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "080935080d315e53d6d59536240f0ea160be075f48f8c50d445d10fb3f266f3b"
+    "sourceSha256": "b6d9807b77d129382eeb026fedfc68e631bbfba32e6542b865ecd642078af542"
   },
   "ceosuite/office-amp-services-coworking.html": {
     "file": "shared/data/official-content/ceosuite/office-amp-services-coworking.json",
@@ -1658,7 +1658,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "fbdb9c487e0922534cbfa4ca0b57f0fb96a8bdcfe711f37a3cd6f5029eb7f80e"
+    "sourceSha256": "2e22912374b9e202e9c79f6f4a8fa89e9048b3db156215213e078af92f46c5d2"
   },
   "ceosuite/office-amp-services-business.html": {
     "file": "shared/data/official-content/ceosuite/office-amp-services-business.json",
@@ -1684,7 +1684,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "f5722e5a49ea97ea90d28dfd0284a06e6c3aa0d825f6b8b6be111be0ebcc9202"
+    "sourceSha256": "3d87b86c8fb24167f221db8e4cefbdd5d10f2bbbe2516b3577495acdd30a4aa8"
   },
   "ceosuite/our-brands.html": {
     "file": "shared/data/official-content/ceosuite/our-brands.json",
@@ -1710,7 +1710,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "51f4e82cfbf11dfe589f3317844aeaa6e0aa1f31ee75706d50fbefcd8dc6de96"
+    "sourceSha256": "140235947db4fe371094831d4683404b2f6692c10b063fd05cedfdcdf49379fc"
   },
   "ceosuite/office-amp-services-meeting.html": {
     "file": "shared/data/official-content/ceosuite/office-amp-services-meeting.json",
@@ -1736,7 +1736,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "35bd14c1ee029e0ddb758cd30b0858631c21f88b1ec6d62c5ae539b9fa7653cf"
+    "sourceSha256": "259f3ce6a24ff3007aaa32eeeac7766beeb4d66f934db08c137f0dc5266d3747"
   },
   "ceosuite/office-amp-services-virtual-offices.html": {
     "file": "shared/data/official-content/ceosuite/office-amp-services-virtual-offices.json",
@@ -1762,7 +1762,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "60c0cdd02684a0780d71af8102a98d48b5e08feddec6ee75f042af08c1dbffbc"
+    "sourceSha256": "54e0102cccdffd9d1726f1308bdee3071b0731eb7802460ac846216cb380ee82"
   },
   "ceosuite/office-services.html": {
     "file": "shared/data/official-content/ceosuite/office-services.json",
@@ -1788,7 +1788,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "b4fc94cc02f10a4858522c6cfdb135273caf612c08f1c14949805fc7c0dc5236"
+    "sourceSha256": "c2fbbe351c5e5c90bb9f844ae438f06b644a57d9aae4b38eacf1a0e5f59aa9fa"
   },
   "ceosuite/privacy-policy.html": {
     "file": "shared/data/official-content/ceosuite/privacy-policy.json",
@@ -1814,7 +1814,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "a03225d2b91ef4eeba5f527490939517307a3fd36b0f397ff55314566b86209b"
+    "sourceSha256": "d0d0f3fa742252248a857e4bbaff1f13849dcc3195a8cca2d8ce0fc92570eb5a"
   },
   "ceosuite/partner-page.html": {
     "file": "shared/data/official-content/ceosuite/partner-page.json",
@@ -1840,7 +1840,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "8efa4dc8e2963d4d27040ba6348a90cc7a07978bb26e7c5fa132e886c3fbb806"
+    "sourceSha256": "46ccde49914069093f2a8827648f09f2dc006a21d6d0dcea80d6fae1a09ee6a6"
   },
   "ceosuite/serviced-office.html": {
     "file": "shared/data/official-content/ceosuite/serviced-office.json",
@@ -1866,7 +1866,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "e39730b852b5ccdb83a3b9c675126b461471545cd3b1673efec8ecb4647ea345"
+    "sourceSha256": "7f7b014d243f902ce8ddc95e9452d8fee7727b7933b9e6b1c6a303bd2c76b6f3"
   },
   "ceosuite/service-booking.html": {
     "file": "shared/data/official-content/ceosuite/service-booking.json",
@@ -1892,7 +1892,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "d91843046a087383d26a5fb01a3175bc3af8d6cb77beea42ba302e9efdc5b9d1"
+    "sourceSha256": "6d6a692ac614c19e07cbb81eacad008bf9cfe2939cd260ad6b65e8698d708cc2"
   },
   "ceosuite/terms-of-use.html": {
     "file": "shared/data/official-content/ceosuite/terms-of-use.json",
@@ -1918,7 +1918,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "5ba9661d967421da5a02d739963d0adbbb668ff05ce27c848207f19bcc7e031c"
+    "sourceSha256": "5fc2a55148b8ae440ddd3bec58c3e7709e6bd674f4cf2cbc3f58dd1f6aeecb9e"
   },
   "ceosuite/virtual-offices.html": {
     "file": "shared/data/official-content/ceosuite/virtual-offices.json",
@@ -1944,7 +1944,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "7a80ad6174f9d05b46635391925c78726770f87ba280864c2e3d9e15a0cf7240"
+    "sourceSha256": "497518a917d8f34c48fffd403fa81989e1414f922ec88eba173f3abf3d31d72d"
   },
   "ceosuite/services.html": {
     "file": "shared/data/official-content/ceosuite/services.json",
@@ -1970,7 +1970,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "7c910dddc310cc15046daffa8c7ede03d2dadeb5a22c76d2fd9cbb48e4c30fa1"
+    "sourceSha256": "ffb3895b7725ed0f0e4f459e9acade76003cde0fc364819a28fe1a14b9dfe044"
   },
   "ceosuite/blog.html": {
     "file": "shared/data/official-content/ceosuite/blog.json",
@@ -1996,7 +1996,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "6c501c020681c76658264e2750edf1f6faf06e31d4eb1d0d36dfeadd2046890c"
+    "sourceSha256": "9af134471892346fe9a5ac9636e745fa65a54d8ddae8b116a107a29a17095c6d"
   },
   "ceosuite/careers.html": {
     "file": "shared/data/official-content/ceosuite/careers.json",
@@ -2022,7 +2022,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "54e9f8a08ccee7a44e962274282c2e418fa289231dd5348e98a4ad9449b99d77"
+    "sourceSha256": "4104facd6a7ce55f17f1ff313907ba2ff9ac351ca41cb2100e9014932173d867"
   },
   "ceosuite/blog/service-excellence-anticipating-needs-before-they-become-requests-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/service-excellence-anticipating-needs-before-they-become-requests-2.json",
@@ -2048,7 +2048,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "13d7e9a0c2cf1ee625eaa664c1de960865eb6cce1c1aef8ffaae8d5e4ce0404d"
+    "sourceSha256": "8c8ede2dbc1deca68e5773ce510fddf598eaf021b6321704bcf68d59754ffa9e"
   },
   "ceosuite/blog/global-connectivity-using-our-network-as-your-regional-passport-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/global-connectivity-using-our-network-as-your-regional-passport-2.json",
@@ -2074,7 +2074,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "35b5206549b15ed431f4b3b555f6e5b7b777bd7abf93f5306d6e78f2c37d3823"
+    "sourceSha256": "6eedb26d3e02caefb672a2de946e4f0339b035734b770fd4a3d1d092785d29a6"
   },
   "ceosuite/blog/business-setup-your-gateway-to-the-worlds-fastest-growing-markets-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/business-setup-your-gateway-to-the-worlds-fastest-growing-markets-2.json",
@@ -2100,7 +2100,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "3c3003ed9eb2cfbd64efe8d38772ef09c4182ca7339d259d427cb9ff4eb872d3"
+    "sourceSha256": "caed065d0b214a933493e5d94766bf85988b62397cecfa4b251d310eccba6ed6"
   },
   "ceosuite/blog/ceo-suite-launches-its-blog-3.html": {
     "file": "shared/data/official-content/ceosuite/blog/ceo-suite-launches-its-blog-3.json",
@@ -2126,7 +2126,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "3b2f93467698db8de6bb094ef8a77c03ca2384a781374fe7c5a344ef1d3eb09a"
+    "sourceSha256": "907113ec7716e50d9e21ed93dfbcb03fc0357df56f869ac0852d0ee7f4d5f539"
   },
   "ceosuite/booking-detail.html": {
     "file": "shared/data/official-content/ceosuite/booking-detail.json",
@@ -2152,7 +2152,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "5d809f67e3affc1fda30b25d4912cc5dfe277869d8efe99f5093da5b35f9b407"
+    "sourceSha256": "7112f70354e698948b41e5705a0cd5a623fea587ad757dd0a36ee2bc6b8757a4"
   },
   "ceosuite/news/why-set-up-virtual-office-in-hong-kong.html": {
     "file": "shared/data/official-content/ceosuite/news/why-set-up-virtual-office-in-hong-kong.json",
@@ -2178,7 +2178,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "568f492b804c1899812d62b95cdcbad63f0061eb01d7187136d2827279c17113"
+    "sourceSha256": "eb3f4f4a1e4344e95a1845fe01033d309ee68f47367f508c3040d74d1c92f4a1"
   },
   "ceosuite/news/ceo-suite-launches-exclusive-deals-for-visa-corporate-cardholders-in-asia-pacific.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-launches-exclusive-deals-for-visa-corporate-cardholders-in-asia-pacific.json",
@@ -2204,7 +2204,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "bbac7b2c658a60ba9bc87d9fff58c70372d5aa3a487015fc490df51e480d37b3"
+    "sourceSha256": "5b9d2ad44d125f92dc293e009aca65c43cfe6e9f1e80f8d2d66cc5c9877cf234"
   },
   "ceosuite/news/interview-feng-shui-matters-for-business-in-asia-ceo-suite-chief.html": {
     "file": "shared/data/official-content/ceosuite/news/interview-feng-shui-matters-for-business-in-asia-ceo-suite-chief.json",
@@ -2230,7 +2230,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "a0222e2d03038b24e010e120be7331772f8f1460ce7ec6cf30e148ba2f8d7809"
+    "sourceSha256": "abdbe086402cf722ea8a52deff061d23e717cf9c4d2a7fc4c5942f8cc8ead82a"
   },
   "ceosuite/news/vietnam-and-korea-business-ties-intensify-with-ceo-suite-hanoi-lotte-center-launch.html": {
     "file": "shared/data/official-content/ceosuite/news/vietnam-and-korea-business-ties-intensify-with-ceo-suite-hanoi-lotte-center-launch.json",
@@ -2256,7 +2256,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "f04278fd8c79481fa190755967bbb764d1fb03518c437f034273124980510bd8"
+    "sourceSha256": "93c6da1e3d98803b668b04fa452b81e727b04d8cb9b42ad7b0ed84777e20846e"
   },
   "ceosuite/news/ceo-suite-opens-its-first-location-in-vietnam-offering-premium-serviced-offices-at-hanoi-lotte-center.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-opens-its-first-location-in-vietnam-offering-premium-serviced-offices-at-hanoi-lotte-center.json",
@@ -2282,7 +2282,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "0d60192b67ce01b0236c0fd1155091c3d44bdffb0e133e4606a2add1e62b0916"
+    "sourceSha256": "bc4c916844d4bdd1ef00b39e938538781fe87ced19808caafe8fb77524dcef1a"
   },
   "ceosuite/news/kls-finest-serviced-offices.html": {
     "file": "shared/data/official-content/ceosuite/news/kls-finest-serviced-offices.json",
@@ -2308,7 +2308,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "82d370b002d78d036bee5ff889ac2859fc26222f8c6e5dfa4830fa4df255a4bb"
+    "sourceSha256": "ad5d9a467ae24537fb95a1cd9d57a28d90a0d290e75038696be46645075468b1"
   },
   "ceosuite/news/pursuing-the-indonesian-dream.html": {
     "file": "shared/data/official-content/ceosuite/news/pursuing-the-indonesian-dream.json",
@@ -2334,7 +2334,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "8653577df8513a312acb1112b38dc3c54fa741eb8bf61dcc390c40d7ad00018c"
+    "sourceSha256": "7707ebcb686867cba53127492058d9074f026b57f60ee485e6ea910a4574b10f"
   },
   "ceosuite/news/ceo-suite-expanding-in-region-on-bullish-demand.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-expanding-in-region-on-bullish-demand.json",
@@ -2360,7 +2360,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "444f24ac70ec05e9207f02f2970286fbc437be58c3b386564acd8204ebea08b6"
+    "sourceSha256": "6cba3f52dca794fd8e75ea887cc5844dacfc53fbafd61b4b4e42abaa1bab7a2d"
   },
   "ceosuite/news/for-a-balanced-life.html": {
     "file": "shared/data/official-content/ceosuite/news/for-a-balanced-life.json",
@@ -2386,7 +2386,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "9e42dfba6fcbcbeb521c8ca7530c9d5ad8fb4657ce243bb5cac913a2fb267656"
+    "sourceSha256": "9dcae324cf74d5b29a747ef56bd10ee0e5a3927121c5e38c3c8fbfaa4a770b12"
   },
   "ceosuite/news/ceo-suite.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite.json",
@@ -2412,7 +2412,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "394ed8fb26a5f5ccb8a50246024f06b9a99c3522d5ffc3cfc6f396d297c4533e"
+    "sourceSha256": "d8c39cbbe2d151004bee22081903736b69985ba85bb67bfe65fb8025f70dbe1d"
   },
   "ceosuite/news/ceo-suite-celebrates-its-10th-anniversary.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-celebrates-its-10th-anniversary.json",
@@ -2438,7 +2438,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "ceb2c325bdbf7ffcec3420240fe61a62b599677e2ff004fd2c8713131ebb8170"
+    "sourceSha256": "373dbb57981364930491ea28e7d90e21e6a5a0f52519a9644600247c2dbb6d59"
   },
   "ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-expands-its-commercial-network-in-asia.json",
@@ -2464,7 +2464,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "5161e8d3ec7282aa83b1b86ae46310ee77c369b8f0b9db4804210c907ac86bb5"
+    "sourceSha256": "0aaf02a8b6c08e313cf0bdaec9d98ca47a14a376446ea1e90b9e33af4de94a36"
   },
   "ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-expands-to-jakarta-and-bangkok.json",
@@ -2490,7 +2490,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "31f28a251b08ef7bded7f530eb6f9f96eb54e7038603a3cd245695c0c9e17a74"
+    "sourceSha256": "fd36720817d0feedf9a9c99f67d1022560d438055f174bff6b95d67415c7b262"
   },
   "ceosuite/news/ceo-suite-jakarta-one-pacific-place.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-jakarta-one-pacific-place.json",
@@ -2516,7 +2516,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "cf6e434e47f1d09e9b9be6ed89c00ea7674470fd285991c7c26cb85e9840cda4"
+    "sourceSha256": "7bdf5e71bf12730c6208e47ebf19546e96ad1f08ea7b5057e11bf2b067c7dcf0"
   },
   "ceosuite/news/ceo-suite-regions-finest-serviced-office.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-regions-finest-serviced-office.json",
@@ -2542,7 +2542,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "2439e76c58e6b876c279c2966ccfc232cad192d13c5493ebdbb0ea2316e684f9"
+    "sourceSha256": "0a764f0a8916dbf36ebee8739b2bcb4916ae89b7e88764a2955591ee4f8ac651"
   },
   "ceosuite/news/luxurious-office.html": {
     "file": "shared/data/official-content/ceosuite/news/luxurious-office.json",
@@ -2568,7 +2568,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "b769608ef86927a179e80361b87e0d8450ffe85a538042d8b7040cfc46c57e2e"
+    "sourceSha256": "c13a96ad03e0d2c2508c4df167c6b5303c9545b405700721645769b760124f02"
   },
   "ceosuite/news/instant-office.html": {
     "file": "shared/data/official-content/ceosuite/news/instant-office.json",
@@ -2594,7 +2594,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "ba5bbe36da3ecf49babe4e7f81aa93085c795277cedf7fd0c11e4d84c2b9c07b"
+    "sourceSha256": "9384c06dae7adb9dec69ad535d0edfbf42277f0c6291bd003cdfda5ac5642df9"
   },
   "ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati.html": {
     "file": "shared/data/official-content/ceosuite/news/jakarta-firm-opens-2-m-facility-in-makati.json",
@@ -2620,7 +2620,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "e06ec7012248eb5e65740dbf1879e81652eb65325d1a49ede711362721001456"
+    "sourceSha256": "0305d9b94a4313723e16faadb034b0712f7cf856203dce0d91a9227c4fe67a06"
   },
   "ceosuite/news/ceo-suite-sets-up-in-bangkok.html": {
     "file": "shared/data/official-content/ceosuite/news/ceo-suite-sets-up-in-bangkok.json",
@@ -2646,7 +2646,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "9e3e81e3529b6afa060b277e93056cdaef5d02afea05e258447abf547d6a009a"
+    "sourceSha256": "10b9e5e0f3ba3d2f1cefc0a840326ca0c9eb3dcf0c29caa3d4e2707d6259b70d"
   },
   "ceosuite/news/open-your-jakarta-office-in-10-minutes.html": {
     "file": "shared/data/official-content/ceosuite/news/open-your-jakarta-office-in-10-minutes.json",
@@ -2672,7 +2672,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "f5ba4bc25e72815fddfe35955e9fe0c5605fdf13192c9f0aaf2cc970956b3170"
+    "sourceSha256": "dc05980fccce9317892107fe5f310c10fe2e5085125bf1cf1e85be6a9e69229c"
   },
   "ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand.html": {
     "file": "shared/data/official-content/ceosuite/news/virtual-office-among-offerings-as-ceo-suite-debuts-in-thailand.json",
@@ -2698,7 +2698,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "8950a82adbd5ed2a2394c687798cbb9c2c575eaaeea91301ecd2cf14513e513f"
+    "sourceSha256": "68570aada0c3c95fe0c29317105b87c6838941ac79509e989d7a1c173f81cf6d"
   },
   "ceosuite/news/virtual-office-a-promising-business.html": {
     "file": "shared/data/official-content/ceosuite/news/virtual-office-a-promising-business.json",
@@ -2724,7 +2724,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "810a6f63866b870af01d59376cbd97025055e5fa8e2e509478a708af17649bea"
+    "sourceSha256": "2373e4596224e2d6ddb08231d6dae42ddc9f3e6548a2a07ac84af89720458019"
   },
   "ceosuite/news/rent-an-office-on-hourly-basis-why-not.html": {
     "file": "shared/data/official-content/ceosuite/news/rent-an-office-on-hourly-basis-why-not.json",
@@ -2750,7 +2750,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "7cd13327819b7943fe523c648fdc9b5e8b9a4ab599114ce20870613e39c8238a"
+    "sourceSha256": "455ebab1826b05a49b510b3ed4a7805882e2177763cbf8904d3aabb5ef8bf40c"
   },
   "ceosuite/news/serviced-offices-popular-among-foreign-firms.html": {
     "file": "shared/data/official-content/ceosuite/news/serviced-offices-popular-among-foreign-firms.json",
@@ -2776,7 +2776,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "b60394c780182e18b23d7ec6a1e3d80f4568653989948dab2e42e260e075701c"
+    "sourceSha256": "f811c1bdc0b03a66de416235bd9ffadaf1ef8666ae0962afacc18abb4dfbb964"
   },
   "ceosuite/blog/serviced-office-customizing-your-suite-to-reflect-your-brand-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/serviced-office-customizing-your-suite-to-reflect-your-brand-2.json",
@@ -2802,7 +2802,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "0217ca83757991abd31bec6f84d2bd32febd5f67879494b2d13ef64b74fffe2c"
+    "sourceSha256": "d52ee8a6d3479ba2bf57135b8520d645bf7b6b1a1653b32a8a02ac677ae7018b"
   },
   "ceosuite/blog/scalability-moving-from-a-desk-to-a-floor-as-your-team-grows-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/scalability-moving-from-a-desk-to-a-floor-as-your-team-grows-2.json",
@@ -2828,7 +2828,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "b87107e9cc247648183278fdb27b50701c39092960adf623f229b240552b89f6"
+    "sourceSha256": "be9e212d8ccb345326a108f20edc30bafbf9ae08004583781bcdeeaf4e07c504"
   },
   "ceosuite/blog/the-ceo-mindset-why-the-best-leaders-prioritize-their-environment-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/the-ceo-mindset-why-the-best-leaders-prioritize-their-environment-2.json",
@@ -2854,7 +2854,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "343c8738acd0f575ce177a36710bab04a400023d17ddfbb922b8d39edb3b027c"
+    "sourceSha256": "6416543e03af71561d5d5a4bb7f9c1f0592643904a5fa8dbfcc6da015896594a"
   },
   "ceosuite/blog/accounting-tax-managing-regional-finances-through-one-partner-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/accounting-tax-managing-regional-finances-through-one-partner-2.json",
@@ -2880,7 +2880,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "df2e4c462cc2d02739711dfb9ffc2e9b2b6e2df0c72f3244751d6478bbc5c9d3"
+    "sourceSha256": "2df4415e2144e193d44e0340a314495487846d6a84c5454347eb2362e26e4bf3"
   },
   "ceosuite/blog/iwd-preview-how-we-empower-women-leaders-globally-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/iwd-preview-how-we-empower-women-leaders-globally-2.json",
@@ -2906,7 +2906,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "198ad47cd155c21aa28ade23ca4234eaf670de437fc230ff5558e60de37a4dde"
+    "sourceSha256": "14f27784a168bc32f03fe535b8b047df5067bb03780cafdb35e7fd3b403b6d51"
   },
   "ceosuite/blog/meeting-rooms-hosting-high-stakes-negotiations-with-confidence-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/meeting-rooms-hosting-high-stakes-negotiations-with-confidence-2.json",
@@ -2932,7 +2932,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "49880882851c291868f526f41f61da5a3bfe4e5646ff22c8351e239c0471faeb"
+    "sourceSha256": "7e688fee336d544c922ef139178f4389d4b69333648c89edb9bebb72675e12c9"
   },
   "ceosuite/news/tailored-suites.html": {
     "file": "shared/data/official-content/ceosuite/news/tailored-suites.json",
@@ -2958,7 +2958,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "4f8a6bf2296f749438e7efec67805d867e305d0e3f70dcdb74f6a29416213580"
+    "sourceSha256": "29085c8d11443a4ab691d41a98e723fc48911c6df7e465d142c900928b1d80b9"
   },
   "ceosuite/location/lotte-center.html": {
     "file": "shared/data/official-content/ceosuite/location/lotte-center.json",
@@ -2984,7 +2984,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "5d0c8d8222823263048c397836c21953a77128bcc21ad11e8aed626294e5f241"
+    "sourceSha256": "439c78022b06094a5b9f31811aeefa6940cbab0ea5fc92a3d22ee376584f503b"
   },
   "ceosuite/blog/tasks-delegation-tips-for-leaders-bosses-and-business-owners-2.html": {
     "file": "shared/data/official-content/ceosuite/blog/tasks-delegation-tips-for-leaders-bosses-and-business-owners-2.json",
@@ -3010,7 +3010,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "13efa845b5874f92e4771d301c1a93f1d0e9183f1416acd32fbb18feb0968a63"
+    "sourceSha256": "e8431081f3f27ec39bb7597270237194c0e919fd1af71218453877edcb1899ff"
   },
   "ceosuite/location-listing/index--ce2f6dbda6.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--ce2f6dbda6.json",
@@ -3036,7 +3036,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "7a1d66cc2726d02ac6790735e9971cec8bee6f293429bd6d6d2cae6e90d9d820"
+    "sourceSha256": "257c09c4a0abafe72d9d4ec065c556a6a475333d2bb1ef9c441e6fdc7c34d95a"
   },
   "ceosuite/location-listing/index--dc91cad6f9.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--dc91cad6f9.json",
@@ -3062,7 +3062,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "864ae0ed84417a4d8f647aa1c52efbbc9f598291f2dec4f2c4d2924ea3549775"
+    "sourceSha256": "c17c0a8b9962f237e3e447a2cb683ce3e9bf2902640337fe2ace40f438f4dffe"
   },
   "ceosuite/location-listing/index--63c6145112.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--63c6145112.json",
@@ -3088,7 +3088,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "b9ad25e4d3ebe3e7cef14e16d686f71786a2c93af8abacbfa7cdbe14061f7739"
+    "sourceSha256": "4ba76c201574621c0ec721cee64f3a0b0c942068bbc566a748358694d3e1d046"
   },
   "ceosuite/location-listing/index--8edf64712b.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--8edf64712b.json",
@@ -3114,7 +3114,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "7cd566158fe783947e6bfb17108178644424f186d171d6fe3b1940d6598717fe"
+    "sourceSha256": "2e6fef733274a924f49c536c91bf23b910298fd4d620f1898826726f0382a026"
   },
   "ceosuite/location-listing/index--89e91408b8.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--89e91408b8.json",
@@ -3140,7 +3140,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "ea94bddd0e424a2079e6a7d8021dbef9c71086b115b60cfe803bb5cd6f33863c"
+    "sourceSha256": "b0964ebf3dab5601f0a7a6448e6b82e1c4e05909309a83f08959ae2db731c6ae"
   },
   "ceosuite/location-listing/index--f32ff16778.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--f32ff16778.json",
@@ -3166,7 +3166,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "edefe73a3ae44de237f05d3eb9a693b0e0a78fe8a498fb92a60ecc54f954b949"
+    "sourceSha256": "91b5df02c8ee216883d398f42c6ec8660430aca2db48c7e870db1ecf1fd2bea1"
   },
   "ceosuite/location-listing/index--1ed87b3538.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--1ed87b3538.json",
@@ -3192,7 +3192,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "7e37a5ba729a44174d70b21de18746a6e739dbf060ca1e62db028f6e249fb49f"
+    "sourceSha256": "0c104ab4ea2840030252b8f64b5e33a1075a52f22644c2a215cb0f1c66be4cba"
   },
   "ceosuite/location-listing/index--3d04dbc462.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--3d04dbc462.json",
@@ -3218,7 +3218,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "d87888734cd6155e9c638b458c192a24a5f618c5c50881f3419b461e95beb172"
+    "sourceSha256": "0f3318b4b4dd9b60e750dfaf77838016b5c43825713eb87bdd302b23ec4f5f62"
   },
   "ceosuite/location-listing/index--888597585c.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--888597585c.json",
@@ -3244,7 +3244,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "8fd4d7ca4a92a8de140a243ef03bf1fc7e472f8b454def923c951b59157ff465"
+    "sourceSha256": "e54107f42deb094b0387abbfecbad810ba04a4f903a963ca1a6b8e5486f27206"
   },
   "ceosuite/location-listing/index--6445dfc5b3.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--6445dfc5b3.json",
@@ -3270,7 +3270,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "61030de9961b461a5f8c617d9651dabeb58144b5d3a2d13ea82fb7a808e229c7"
+    "sourceSha256": "a5eb71f632cc2bc2803bccf09aa8ad1511c17ee3c96c91abfde11667264d9074"
   },
   "ceosuite/location-listing/index--7a9c1cd95f.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--7a9c1cd95f.json",
@@ -3296,7 +3296,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "d41ed4d219b936257a69cd5128c489dc3d6ddc82c6f0e90165a8451b321453c3"
+    "sourceSha256": "6f712065397aaefde7e3b64472eb9f8942d0f96d70f6cbad87bd8ae9516d72a3"
   },
   "ceosuite/location-listing/index--498e5f6da1.html": {
     "file": "shared/data/official-content/ceosuite/location-listing/index--498e5f6da1.json",
@@ -3322,7 +3322,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "e53bf18396f14c466de6457dd78fdaf1ba24118bbf46f4d05e6ea672fa6ffe39"
+    "sourceSha256": "2495558c1591c3e2ba838afe6b028bde7121e611a1060ad2580536282f0ecf5f"
   },
   "ceosuite/location/hyundai-i-park-tower.html": {
     "file": "shared/data/official-content/ceosuite/location/hyundai-i-park-tower.json",
@@ -3348,7 +3348,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "a8c0b5df961122e6aa4d383fb04c7378f9831b7dd0622163d4aa7c0644bc06b0"
+    "sourceSha256": "85093a51b5a95a803c6850408ef85c76fedf549c3ecb95f67510c06889d95017"
   },
   "ceosuite/career.html": {
     "file": "shared/data/official-content/ceosuite/career.json",
@@ -3374,7 +3374,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "672527fb89641df661ffcd095ed3e14a737d96d17b2e1bf64490d16e49d61e83"
+    "sourceSha256": "4a9b3ffb68f69ff28dd1cbad428490fac8f125601f53545f067b91cb26b84668"
   },
   "ceosuite/compare-plans.html": {
     "file": "shared/data/official-content/ceosuite/compare-plans.json",
@@ -3400,7 +3400,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "5b42151b658aef537f0663852edfc35f3055539594ccfde8556330bc8dff7d4e"
+    "sourceSha256": "84db5ef98f466d71d640cab740daf805eef45bc317d4f9919a588acb47017e11"
   },
   "ceosuite/location.html": {
     "file": "shared/data/official-content/ceosuite/location.json",
@@ -3426,7 +3426,7 @@
       "ja-jp",
       "en-jp"
     ],
-    "sourceSha256": "dbc64300fd924b702f9cd183fe48302643bb76e92607035657ddcf9be85cf217"
+    "sourceSha256": "1def7265e266dd44035e9b41766bcd53816a9893f049dc44a50aba1c6dfc989d"
   },
   "ceosuite/partials/contact-us.html": {
     "file": "shared/data/official-content/ceosuite/partials/contact-us.json",
@@ -3543,7 +3543,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "a070dfa84f8a9703e167edbf1e7c4082250f2cdab58c88f86131e6507508c12e"
+    "sourceSha256": "f0d582ff2f950a4bd10a4f1e47828f52f2de66dc0fe0aea83a7c9cedf34af461"
   },
   "workwise/index.html": {
     "file": "shared/data/official-content/workwise/index.json",
@@ -3556,7 +3556,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "3d4115d3195c1e46dfa9a1eb98ed05aa4d51656fadc2365fc6f3685f543f39c2"
+    "sourceSha256": "2ea54f787db6c90c0783ca3b992dcbd498eeb0cc47712a803987b6a66f94223d"
   },
   "workwise/book-a-tour.html": {
     "file": "shared/data/official-content/workwise/book-a-tour.json",
@@ -3569,7 +3569,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "d320abcd16a77cf8b61cb4cf88bbd8e26387da884719c754edc3245637530943"
+    "sourceSha256": "f7afffdb646126f0e2a43488ca1896a22653a728e626cb8c8a44b50c5ec4545a"
   },
   "workwise/booking.html": {
     "file": "shared/data/official-content/workwise/booking.json",
@@ -3582,7 +3582,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "3ae51a5de2b70e5d76120b1c757f591ebce910468f7e4fd57cef1f8d381a65d6"
+    "sourceSha256": "8fb153a14be818ba5bd61519f97fa5ac07a2cb089b0a6451a20d9c5abfdeeb31"
   },
   "workwise/faqs.html": {
     "file": "shared/data/official-content/workwise/faqs.json",
@@ -3595,7 +3595,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "74fea8cc8e4c301a885fbcb2d7c042df7e1a12c658466f18f4385f407902e217"
+    "sourceSha256": "35dd20f45681e35325933c9a31ff089a497afd648182811fbd24c832ab2693c0"
   },
   "workwise/get-in-touch.html": {
     "file": "shared/data/official-content/workwise/get-in-touch.json",
@@ -3608,7 +3608,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "7e248d9d629326e3df3ffd2966d85e3656a85fb810bb752a6794c8345c39bf7d"
+    "sourceSha256": "0cfab2ee72fa2aa85db81beb547caf3fc09ec2c7128f44a816c4bf77942aa831"
   },
   "workwise/locations.html": {
     "file": "shared/data/official-content/workwise/locations.json",
@@ -3621,7 +3621,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "6f64643f8625ec2e26f15cf8935e844c94c916aac53df173a68faa54b5e8dfa8"
+    "sourceSha256": "2aa283458bc7cd516e02673a9275664ae4b930d2452f0cf5029a957e603d6e89"
   },
   "workwise/location/nan-fung-tower.html": {
     "file": "shared/data/official-content/workwise/location/nan-fung-tower.json",
@@ -3647,7 +3647,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "287916d28973194dd5f9a2f07a1e22c9a48b0b72234aa7663eb9a386c00a25a9"
+    "sourceSha256": "f46559dc6d163daf15c6116fb6b649df378fc7edbccf7c300a26370f853bf6cc"
   },
   "workwise/location/work-wise-hong-kong-2.html": {
     "file": "shared/data/official-content/workwise/location/work-wise-hong-kong-2.json",
@@ -3672,7 +3672,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "2229f28856eacfcd3a5e52efcb2035368e630d27f3ac22ac3ea68e7d30831959"
+    "sourceSha256": "c037c2bdc7c9adfeaffa6acc2e29f27869f002b463bb41cf4768201fd43e874c"
   },
   "workwise/privacy-policy.html": {
     "file": "shared/data/official-content/workwise/privacy-policy.json",
@@ -3685,7 +3685,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "6bc0f1ad96cecc2dda64cd58753110053cc1e12edc686f809be254cc200d9167"
+    "sourceSha256": "82e9129f86623ca253e04304ac29e781069723fc44ad409176e87de0d7e3dea9"
   },
   "workwise/product/coworking-zone.html": {
     "file": "shared/data/official-content/workwise/product/coworking-zone.json",
@@ -3711,7 +3711,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "11939a9f68e615ab05f692ad72409856b3a2c98c457e9288481571bd4e05fd2f"
+    "sourceSha256": "7a7072172247e7b997b716e9bd480cf56489cc2278894000a6d847a1a39ff81d"
   },
   "workwise/product/meeting-room.html": {
     "file": "shared/data/official-content/workwise/product/meeting-room.json",
@@ -3737,7 +3737,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "3664bcb11ad1779a4e2085bede53d3ee3e8fec827972adf22b4fd27facb4fc84"
+    "sourceSha256": "e31536a56ec630b6259f351974a3f7e452a655ff559fd6c26311295e94153d3f"
   },
   "workwise/property-owner.html": {
     "file": "shared/data/official-content/workwise/property-owner.json",
@@ -3762,7 +3762,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "1d0430602099e3f4846fc306067ac07d5f965b62faaa1a0fde3b11108d5718b2"
+    "sourceSha256": "2aac61c42301b86a6632f5375a8786ccfe6b1ec8df11a2d81b0a1cdabe3fa153"
   },
   "workwise/product/private-office.html": {
     "file": "shared/data/official-content/workwise/product/private-office.json",
@@ -3788,7 +3788,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "b4a200705168d2778a92e092ee2b38c55994cbcfb577e5e6c849e3850ffd4592"
+    "sourceSha256": "7840b366b09153c523609443148fe132120e8c12e1285fae5056665208848d5b"
   },
   "workwise/coworking.html": {
     "file": "shared/data/official-content/workwise/coworking.json",
@@ -3813,7 +3813,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "4fdd7e44007abe5bbef20fe6bf38647997a8b2a10f4e4e6e777e8839b7471d2b"
+    "sourceSha256": "d544e96bb150540c5d9e916502b7029f5dafa05b9379bccbc61d1ec46b47a0a7"
   },
   "workwise/virtual-office.html": {
     "file": "shared/data/official-content/workwise/virtual-office.json",
@@ -3838,7 +3838,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "995db58171aad2d4d16b381aa5c7e70d8ffacb839d14d5eae919c6a5b3b15ef8"
+    "sourceSha256": "4d19b13c6b786ba4f25332c427a1a2bc24165f2fd21f3dd7ddc9ca6494766952"
   },
   "workwise/meeting-room.html": {
     "file": "shared/data/official-content/workwise/meeting-room.json",
@@ -3863,7 +3863,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "5c6c8e938a8ccd414261ae26037473089df843e5ae057e93cdc819572627e41a"
+    "sourceSha256": "b09d5b2ded8b0a19b7b2c0b681ce94b444ccfdb859f321c3c1a6a9a117b1d9e7"
   },
   "workwise/private-offices.html": {
     "file": "shared/data/official-content/workwise/private-offices.json",
@@ -3888,7 +3888,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "244a12a680a88fad04f55553a96c8adace9be182cedad12c940063909366d03e"
+    "sourceSha256": "85acebe535d8acabfbb0c242463e10f6d86870973f3219984caa2f61a540c2d9"
   },
   "workwise/spaces.html": {
     "file": "shared/data/official-content/workwise/spaces.json",
@@ -3901,7 +3901,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "f6b8cabc6e4516c58a33087a30ee266b505d453c9616433cbb8edbf3c150d17c"
+    "sourceSha256": "9a23ceb4d9efca3274dff93e83e59e985d53463b16e35999d88294122a7aa62c"
   },
   "workwise/terms-of-use.html": {
     "file": "shared/data/official-content/workwise/terms-of-use.json",
@@ -3914,7 +3914,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "134382ab7327345a17c783ad913a3b135a07241bdfe84132ee9728aefe6695f0"
+    "sourceSha256": "8834f4877daa5a10d420eceb6f6e7ea6e7ea336984163bd228dd0b014f0646cb"
   },
   "workwise/why-choose-us.html": {
     "file": "shared/data/official-content/workwise/why-choose-us.json",
@@ -3927,14 +3927,14 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "7310a733008a6b7383b17a1b9378fa24430849752b87c01a34312fc55a783d8c"
+    "sourceSha256": "61f60df4b48e49e0cd7ea540d16640407f7bf3b2908dcbfb0bba3af1513a157d"
   },
   "workwise/workplace-solution-landing-page.html": {
     "file": "shared/data/official-content/workwise/workplace-solution-landing-page.json",
     "locales": [
       "en-hk"
     ],
-    "sourceSha256": "d244d1a019ece5046e118832c4e4149086cccd217e7efc18cd1af2aa1a472f23"
+    "sourceSha256": "7d9bcf97169e3dda5108f8536debea6ca648ec3dfd3834ac742f643dc508ff87"
   },
   "workwise/blog/why-hospitality-led-workspaces-matter.html": {
     "file": "shared/data/official-content/workwise/blog/why-hospitality-led-workspaces-matter.json",
@@ -3959,7 +3959,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "290758a4ee3bc098e1f031e382743bea6e29071021fcead8e4a682a40c7d91f4"
+    "sourceSha256": "1ce470d257bff5c57f0b88a45d90c23e9e00aee0178be030e1d1f39bbb55df1b"
   },
   "workwise/blog/future-of-flexible-work-asia.html": {
     "file": "shared/data/official-content/workwise/blog/future-of-flexible-work-asia.json",
@@ -3984,7 +3984,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "7d487c83f1c12cd5018dcd04886803a57d70ce09df3098e2fad65b3e0f2926bf"
+    "sourceSha256": "87164815798bb1f9189e1bcc6e6c5ef86385a50837139cc4280504fba14af9eb"
   },
   "workwise/space/flexible-space-on-your-terms.html": {
     "file": "shared/data/official-content/workwise/space/flexible-space-on-your-terms.json",
@@ -4009,7 +4009,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "3e45ab7ac8141d3b0350aab8da6bfe4c57fc60a11f111928a2b360b7574a777d"
+    "sourceSha256": "0759f6faf7879f097c2215f0b32b29b02841d561f14199f12e7dcd20162a7e23"
   },
   "workwise/space/for-teams-who-need-focus-and-privacy.html": {
     "file": "shared/data/official-content/workwise/space/for-teams-who-need-focus-and-privacy.json",
@@ -4034,7 +4034,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "d2ebeb3710a99edf5cf371e0b727f50e5e3f412eb348b0a752a1e7b7f51a53d8"
+    "sourceSha256": "57a6e15e82b7c1d300bdcdb0732cf912bdb4fe9f218b3a0e664a43b41cd086eb"
   },
   "workwise/space.html": {
     "file": "shared/data/official-content/workwise/space.json",
@@ -4047,7 +4047,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "574ca25d5e195f2e4849fe554974101f00619bdce15cbb19164225ac0ca42f4e"
+    "sourceSha256": "004fe519fa34837e10094ad265c7dcae55d69981493fc647b824d6f95c18f00b"
   },
   "workwise/product-category/uncategorized-en-hk.html": {
     "file": "shared/data/official-content/workwise/product-category/uncategorized-en-hk.json",
@@ -4073,7 +4073,7 @@
       "zh-hans",
       "en-jp"
     ],
-    "sourceSha256": "673c80694eb7710445a2b7c5b19236eba0ba196ce858dab3fd60e062aa22e9c6"
+    "sourceSha256": "84d38744bee9dee642f596e384657b9dfb51bfe6c2d4a8e9f81015cd2fa8b0bb"
   },
   "workwise/blog.html": {
     "file": "shared/data/official-content/workwise/blog.json",
@@ -4086,7 +4086,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "9144a853244415ac1bde34f93e92899ac53ae6ba8a8cbb00bd20532775736e8a"
+    "sourceSha256": "4feaeaced259e533520d405aaf1848b138701947d83431048752cbafef041b93"
   },
   "workwise/location.html": {
     "file": "shared/data/official-content/workwise/location.json",
@@ -4099,7 +4099,7 @@
       "en-vn",
       "zh-hans"
     ],
-    "sourceSha256": "67f0f3c71b5c7167b517c22434706095936fe164f576bdb730877ca2ddb1afc5"
+    "sourceSha256": "6bacf24d3784b07b4eb3d072bccdf99b7de4813448a48f2e242aa54e86856b7f"
   },
   "workwise/partials/booking.html": {
     "file": "shared/data/official-content/workwise/partials/booking.json",

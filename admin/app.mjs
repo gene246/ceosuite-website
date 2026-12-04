@@ -224,7 +224,7 @@ export function createApp({accounts,github,env=process.env,photos=stagePhotos(),
       for(const [param,value] of Object.entries({countrycodes:'cn,hk',viewbox:'113.83,22.57,114.46,22.14',bounded:'1',addressdetails:'1'})) url.searchParams.set(param,value);
     }
     try {
-      const response=await mapFetch(url,{headers:{'User-Agent':'CEO-SUITE-Staff-Office-Editor/1.0'},signal:AbortSignal.timeout(10000),redirect:'error'});
+      const response=await mapFetch(url,{headers:{'User-Agent':'ABC-Staff-Office-Editor/1.0'},signal:AbortSignal.timeout(10000),redirect:'error'});
       if(!response.ok) throw Error();
       const rows=await response.json();
       const matches=rows.filter(row=>row&&typeof row.lat==='string'&&row.lat.trim()&&typeof row.lon==='string'&&row.lon.trim()).filter(row=>market!=='hk'||row.address?.country_code==='hk'||Object.values(row.address||{}).includes('CN-HK')).map(row=>({label:row.display_name,lat:Number(row.lat),lon:Number(row.lon)}))

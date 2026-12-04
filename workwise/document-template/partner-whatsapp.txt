@@ -1,4 +1,4 @@
-Hello Work Wise team, I'd like to discuss a property partnership.
+Hello XYZ team, I'd like to discuss a property partnership.
 I'm {fullName}.
 
 Company Name: {company}

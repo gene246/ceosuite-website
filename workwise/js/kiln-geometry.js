@@ -154,6 +154,12 @@ export const GLYPHS                                    = {
     return [diag(0, 0, foot, XH, V), diag(106 - V, 0, 106 - V + slope * (XH + DESC), XH + DESC, V)]
   }],
   z: [98, (V, h) => [rect(0, 0, 98, h), rect(0, XH - h, 98, XH), diag(98 - V * 1.15, h * 0.5, 0, XH - h * 0.5, V * 1.15)]],
+  X: [106, (V) => [diag(0, 0, 106 - V, XH, V), diag(106 - V, 0, 0, XH, V)]],
+  Y: [106, (V) => {
+    const stem = (106 - V) / 2
+    return [diag(0, 0, stem, XH / 2, V), diag(106 - V, 0, stem, XH / 2, V), rect(stem, XH / 2, stem + V, XH)]
+  }],
+  Z: [98, (V, h) => [rect(0, 0, 98, h), rect(0, XH - h, 98, XH), diag(98 - V, h / 2, 0, XH - h / 2, V)]],
   "-": [60, (_V, h) => [rect(0, XH / 2 - h / 2, 60, XH / 2 + h / 2)]],
   ".": [30, (V) => [rect(15 - V / 2, XH - V, 15 + V / 2, XH)]],
   " ": [46, () => []],

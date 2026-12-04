@@ -2,7 +2,7 @@
   "name": "ceosuite-website",
   "version": "1.0.0",
   "private": true,
-  "description": "One static workspace website with CEO SUITE and Work Wise sections, built with HTML, CSS and JavaScript.",
+  "description": "One static workspace website with ABC and XYZ sections, built with HTML, CSS and JavaScript.",
   "type": "module",
   "scripts": {
     "env": "node scripts/env.mjs",

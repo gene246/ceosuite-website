@@ -1,4 +1,4 @@
-Hello CEO SUITE team, I'd like to enquire about a meeting room.
+Hello ABC team, I'd like to enquire about a meeting room.
 I'm {fullName}.
 
 Company Name: {company}

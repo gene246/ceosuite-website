@@ -1,8 +1,8 @@
 /* Auto-extracted from the original site. Safe to edit by hand. */
 window.CEO_FAQ_ALL = [
   {
-    "q": "Why choose CEO SUITE?",
-    "a": "We’re Asia’s only one-stop Serviced Office Provider, run by multi-cultural industry experts. For more than 28 years, our predominantly female team have provided premium workplace solutions at reasonable rates, helping businesses of all sizes to expand throughout Asia with a minimum of culture shock. Located in some of the most prestigious buildings in the Asia-Pacific region, we offer an unparalleled range of services, from sourcing the right local business partners to legal accounting, payroll and IT. We leverage our broad connections and experience to enable you to make an impact in a region where every city has its own regulations, culture and ways of conducting business. By joining one CEO SUITE location, you are supported at our premium locations across Asia."
+    "q": "Why choose ABC?",
+    "a": "We’re Asia’s only one-stop Serviced Office Provider, run by multi-cultural industry experts. For more than 28 years, our predominantly female team have provided premium workplace solutions at reasonable rates, helping businesses of all sizes to expand throughout Asia with a minimum of culture shock. Located in some of the most prestigious buildings in the Asia-Pacific region, we offer an unparalleled range of services, from sourcing the right local business partners to legal accounting, payroll and IT. We leverage our broad connections and experience to enable you to make an impact in a region where every city has its own regulations, culture and ways of conducting business. By joining one ABC location, you are supported at our premium locations across Asia."
   },
   {
     "q": "What is a serviced office?",
@@ -37,8 +37,8 @@ window.CEO_FAQ_ALL = [
     "a": "Although a virtual office is not a universal solution for every business, there are many good reasons why it makes sense to consider getting one. For lean start-ups that are still testing the waters: the less capital you spend, the better. Establishing a virtual office kick-starts your most important business operations and gives you the advantage of having a prestigious business address to present to your clients and business prospects. Even with SMEs, a virtual office helps lower overheads by eliminating the cost of a physical office for your small group of workers. When it comes to large-scale businesses, branching out internationally may be one of your goals. When exploring a totally different market, a virtual office can be the best solution."
   },
   {
-    "q": "Can I upgrade my virtual office to a serviced office with CEO SUITE?",
-    "a": "Yes, you can. In fact, CEO SUITE welcomes upgrades and downgrades of your availed package. One of the things that separates us from our competitors is that our clients can customize their office solutions in accordance with their changing requirements."
+    "q": "Can I upgrade my virtual office to a serviced office with ABC?",
+    "a": "Yes, you can. In fact, ABC welcomes upgrades and downgrades of your availed package. One of the things that separates us from our competitors is that our clients can customize their office solutions in accordance with their changing requirements."
   },
   {
     "q": "How can I book a venue?",
@@ -49,7 +49,7 @@ window.CEO_FAQ_ALL = [
     "a": "Yes, we extend a 30-minute leeway for all clients. Beyond that, we charge a small one-time admin fee that varies for each center."
   },
   {
-    "q": "Does CEO SUITE rent out presentation equipment?",
+    "q": "Does ABC rent out presentation equipment?",
     "a": "Yes, we have in-house presentation equipment available for rent."
   },
   {
@@ -57,7 +57,7 @@ window.CEO_FAQ_ALL = [
     "a": "Yes, we’ll help out in whatever way we can to make your event a success. Our IT specialists and/or office assistants can help in setting-up any presentation equipment."
   },
   {
-    "q": "Does CEO SUITE provide catering services?",
+    "q": "Does ABC provide catering services?",
     "a": "Yes, we do. Once you get in touch with us, our manager can send you a list of food items and cuisines to choose from. If you would prefer food from a specific establishment, we can order it for you, a service charge on top of your food bill may be applicable."
   },
   {

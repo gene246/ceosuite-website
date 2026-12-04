@@ -163,7 +163,7 @@ function globeFor(brand,offices,media,world) {
 
 function officeTemplate(source,brand,row,locale) {
   const edition=row.office.translations?.[locale]||{};
-  const label=escapeHtml(edition.name||row.office.name)+' | '+(brand==='ceosuite'?'CEO SUITE':'Work Wise');
+  const label=escapeHtml(edition.name||row.office.name)+' | '+(brand==='ceosuite'?'ABC':'XYZ');
   const description=edition.headline||edition.description||row.office.headline||row.office.name;
   return source.replace('<html ','<html data-cms-office="'+row.id+'" data-cms-edition="'+locale+'" ')
     .replace(/<title>[\s\S]*?<\/title>/i,()=>'<title>'+label+'</title>')
@@ -293,7 +293,7 @@ export function prepareSnapshot(snapshot) {
       source=source.replace(/<html\b/i,tag=>tag+' data-cms-locale="'+(locale||settings[brand].defaultLocale)+'"');
     }
     if (office) source=officeTemplate(source,brand,office,locale||settings[brand].defaultLocale);
-    // Some templates (including the Work Wise home page) omit the office data script.
+    // Some templates (including the XYZ home page) omit the office data script.
     const officeData=/<script\b[^>]*\bsrc=["'][^"']*data\/locations\.js["']/i.test(source)?'':
       '<script src="/'+brand+'/data/locations.js"></script>';
     return source.replace(/<head\b[^>]*>/i,head=>head+

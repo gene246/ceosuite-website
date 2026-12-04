@@ -56,7 +56,7 @@
       ],
       idealFor: { image: U + '2026/07/Ideal-For-scaled.jpeg', items: ['Business corporations and multinationals', 'Representative office & SMEs', 'Flexible project space', 'Short term swing space', 'Risk free new market entry'] },
       benefits: benefitsOffice,
-      faq: ['What is a serviced office?', 'Why would I need a serviced office?', 'Are serviced offices better value', 'Why choose CEO SUITE?'],
+      faq: ['What is a serviced office?', 'Why would I need a serviced office?', 'Are serviced offices better value', 'Why choose ABC?'],
       enquiry: 'Private Office',
     },
 
@@ -111,7 +111,7 @@
       ],
       idealFor: { image: U + '2026/07/Idal-For-scaled.jpeg', items: ['Business meetings', 'Corporate trainings', 'Business travelers', 'Home office users', 'Training venue'] },
       benefits: benefitsOffice.slice(0, 11),
-      faq: ['How can I book a venue?', 'Can I get access to the venue early', 'Does CEO SUITE rent out presentation', 'Do you provide technical assistance', 'Does CEO SUITE provide catering', 'Is wired/wireless internet', 'Are you able to provide staff', 'Can my event go beyond', 'Can we bring in our own food'],
+      faq: ['How can I book a venue?', 'Can I get access to the venue early', 'Does ABC rent out presentation', 'Do you provide technical assistance', 'Does ABC provide catering', 'Is wired/wireless internet', 'Are you able to provide staff', 'Can my event go beyond', 'Can we bring in our own food'],
       enquiry: 'Meetings & Events',
       bookLink: 'book-a-meeting-room.html',
     },
@@ -129,7 +129,7 @@
         { title: 'Other Services', image: U + '2026/07/Other-Services-scaled.jpg', items: ['Start-up assistance', 'Market research', 'Relocation service', 'Interior design project management', 'Seminar organization'] },
       ],
       idealFor: { image: U + '2026/08/Ideal-For-2-scaled.jpg', items: ['Business corporations and multinationals', 'Representative office & SMEs', 'Flexible project space', 'Short term swing space', 'Risk free new market entry'] },
-      faq: ['Why choose CEO SUITE?', 'What is a serviced office?'],
+      faq: ['Why choose ABC?', 'What is a serviced office?'],
       enquiry: 'Business Support',
     },
   };

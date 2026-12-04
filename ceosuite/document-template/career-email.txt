@@ -1,6 +1,6 @@
 Subject: Application Enquiry — {job}
 
-Dear CEO SUITE Team,
+Dear ABC Team,
 
 I am writing to express my interest in an available position.
 My name is {fullName}.

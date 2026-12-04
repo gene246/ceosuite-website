@@ -6,10 +6,10 @@
  * number and email that power the contact buttons live in the root `.env`.
  */
 window.CEO_SITE = {
-  name: 'CEO SUITE',
+  name: 'ABC',
   tagline: 'First choice for global workplace',
-  phone: '+65 9182 9667',
-  phoneHref: 'tel:+6591829667',
+  phone: '+65 80837723',
+  phoneHref: 'tel:+6580837723',
   logo: 'img/uploads/2026/10/Group-11.svg',
 
   social: {

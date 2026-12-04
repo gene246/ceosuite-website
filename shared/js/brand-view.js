@@ -138,7 +138,7 @@ export function createBrandView() {
     }
     const frame = document.createElement('iframe');
     frame.setAttribute('data-brand-view',brand);
-    frame.title = brand === 'ceosuite' ? 'CEO SUITE' : 'Work Wise';
+    frame.title = brand === 'ceosuite' ? 'ABC' : 'XYZ';
     frame.allowFullscreen = true;
     frame.inert = true;
     frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;border:0;margin:0;background:white;z-index:2147483647;visibility:hidden';

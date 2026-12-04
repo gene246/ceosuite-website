@@ -107,9 +107,9 @@ async function start(){
   const sister=brand==='ceosuite'?'workwise':'ceosuite';
   const sisterLink=node('a','regional-sister-brand');
   sisterLink.href=publicUrl(sister,'index.html',otherLocale(sister)).href;
-  sisterLink.setAttribute('aria-label',sister==='workwise'?'Work Wise homepage':'CEO SUITE homepage');
-  sisterLink.title=sister==='workwise'?'Visit Work Wise':'Visit CEO SUITE';
-  sisterLink.append(image(sister==='workwise'?'/workwise/img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg':'/ceosuite/img/uploads/2026/10/Group-11.svg',sister==='workwise'?'Work Wise':'CEO SUITE'));
+  sisterLink.setAttribute('aria-label',sister==='workwise'?'XYZ homepage':'ABC homepage');
+  sisterLink.title=sister==='workwise'?'Visit XYZ':'Visit ABC';
+  sisterLink.append(image(sister==='workwise'?'/workwise/img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg':'/ceosuite/img/uploads/2026/10/Group-11.svg',sister==='workwise'?'XYZ':'ABC'));
 
   const localizeLink=anchor=>{
     if(anchor.closest('[data-no-localize]')||anchor.hasAttribute('download'))return;

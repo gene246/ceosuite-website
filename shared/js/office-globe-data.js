@@ -17,7 +17,7 @@ export const cities = [
           "../shared/img/office-exteriors/centennial-tower.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       }
     ]
   },
@@ -62,7 +62,7 @@ export const cities = [
           "../shared/img/office-exteriors/kyobo-building.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       }
     ]
   },
@@ -82,10 +82,10 @@ export const cities = [
           "../shared/img/office-exteriors/k11-atelier-victoria-dockside.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
-        "name": "Work Wise Chinachem Tower",
+        "name": "XYZ Chinachem Tower",
         "address": "Level 5-7 Chinachem Tower, 34-37 Connaught Rd, Central Hong Kong",
         "image": "../workwise/img/uploads/sites/2/2026/07/2-Chinachem.png",
         "href": "../workwise/location/work-wise-hong-kong-2.html",
@@ -96,7 +96,7 @@ export const cities = [
         ]
       },
       {
-        "name": "Work Wise Nan Fung Tower",
+        "name": "XYZ Nan Fung Tower",
         "address": "Level 21 & 23, 88 Connaught Road Central, Sheung Wan, Hong Kong",
         "image": "../workwise/img/uploads/sites/2/2026/07/3-Nan-Fung.jpg",
         "href": "../workwise/location/nan-fung-tower.html",
@@ -124,7 +124,7 @@ export const cities = [
           "../shared/img/office-exteriors/one-pacific-place.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
         "name": "Indonesia Stock Exchange",
@@ -137,7 +137,7 @@ export const cities = [
           "../shared/img/office-exteriors/indonesia-stock-exchange.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
         "name": "AXA Tower",
@@ -150,7 +150,7 @@ export const cities = [
           "../shared/img/office-exteriors/axa-tower.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
         "name": "Sahid Sudirman Center",
@@ -163,7 +163,7 @@ export const cities = [
           "../shared/img/office-exteriors/sahid-sudirman-center.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       }
     ]
   },
@@ -183,7 +183,7 @@ export const cities = [
           "../shared/img/office-exteriors/lkg-tower.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       }
     ]
   },
@@ -203,7 +203,7 @@ export const cities = [
           "../shared/img/office-exteriors/menara-maxis.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
         "name": "Q Sentral",
@@ -216,7 +216,7 @@ export const cities = [
           "../shared/img/office-exteriors/q-sentral.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
         "name": "Axiata Tower",
@@ -229,7 +229,7 @@ export const cities = [
           "../shared/img/office-exteriors/axiata-tower.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
         "name": "Menara Maxis 26th",
@@ -242,7 +242,7 @@ export const cities = [
           "../shared/img/office-exteriors/menara-maxis.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       }
     ]
   },
@@ -298,7 +298,7 @@ export const cities = [
           "../shared/img/office-exteriors/athenee-tower.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       }
     ]
   },
@@ -347,7 +347,7 @@ export const cities = [
           "../shared/img/office-exteriors/shanghai-world-financial.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       },
       {
         "name": "Lujiazui Finance Plaza",
@@ -360,7 +360,7 @@ export const cities = [
           "../shared/img/office-exteriors/lujiazui-finance-plaza.jpg"
         ],
         "photoSource": "https://ceosuite.vn/locations/",
-        "photoCredit": "CEO SUITE"
+        "photoCredit": "ABC"
       }
     ]
   },

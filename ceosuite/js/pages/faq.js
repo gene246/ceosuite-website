@@ -9,12 +9,12 @@
 (function () {
   'use strict';
   var GROUPS = [
-    { id: 'general', label: 'General', q: ['Why choose CEO SUITE?'] },
+    { id: 'general', label: 'General', q: ['Why choose ABC?'] },
     { id: 'office', label: 'Service Office', q: ['What is a serviced office?', 'Why would I need a serviced office?', 'Are serviced offices better value'] },
     { id: 'cowork', label: 'Coworking', q: ['What is a coworking space', 'Do I need a coworking space', 'What are the differences between standard coworking'] },
     { id: 'virtual', label: 'Virtual Office', q: ['What is a virtual office?', 'Why would I need a virtual office?', 'Can I upgrade my virtual office'] },
-    { id: 'events', label: 'Event Services', q: ['How can I book a venue?', 'Can I get access to the venue early', 'Does CEO SUITE rent out presentation', 'Do you provide technical assistance', 'Is wired/wireless internet', 'Are you able to provide staff', 'Can my event go beyond'] },
-    { id: 'food', label: 'Food & Beverage', q: ['Does CEO SUITE provide catering', 'Can we bring in our own food'] },
+    { id: 'events', label: 'Event Services', q: ['How can I book a venue?', 'Can I get access to the venue early', 'Does ABC rent out presentation', 'Do you provide technical assistance', 'Is wired/wireless internet', 'Are you able to provide staff', 'Can my event go beyond'] },
+    { id: 'food', label: 'Food & Beverage', q: ['Does ABC provide catering', 'Can we bring in our own food'] },
   ];
   var root = document.getElementById('faq-root');
   root.innerHTML =

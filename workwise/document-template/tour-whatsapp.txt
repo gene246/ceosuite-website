@@ -1,4 +1,4 @@
-Hello Work Wise team, Could I arrange an office tour?
+Hello XYZ team, Could I arrange an office tour?
 I'm {fullName}.
 
 Company Name: {company}

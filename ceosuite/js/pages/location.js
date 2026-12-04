@@ -81,7 +81,7 @@
 
   /* ---- 7. Book a tour form (WhatsApp / email, pre-filled) ---- */
   html += '<section class="section"><div class="container" style="max-width:820px"><div class="section__head section__head--center"><h2>Book a Tour</h2>' +
-    '<p>The best way to experience CEO SUITE is to visit us in person. Fill in the form and choose how to send it - your message is pre-written for you.</p></div>' +
+    '<p>The best way to experience ABC is to visit us in person. Fill in the form and choose how to send it - your message is pre-written for you.</p></div>' +
     '<form class="form-card" data-contact-form data-template="tourRequest" data-var-location="' + E(loc.name) + '"><div class="form-grid">' +
       '<label class="field"><span>Full name <em>*</em></span><input name="name" required autocomplete="name"></label>' +
       '<label class="field"><span>Company name</span><input name="company" autocomplete="organization"></label>' +
@@ -102,6 +102,6 @@
   }
 
   main.innerHTML = html;
-  document.title = loc.name + ' | CEO SUITE';
+  document.title = loc.name + ' | ABC';
   UI.refresh(main); Contact.init();
 })();

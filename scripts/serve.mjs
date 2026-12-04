@@ -83,5 +83,5 @@ http.createServer((req, res) => {
   if (req.method === 'HEAD') return res.end();
   fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
 }).listen(PORT, '127.0.0.1', () => {
-  console.log(`\n  Dev server running:\n   - References   http://localhost:${PORT}/mirror/\n   - Home         http://localhost:${PORT}/\n   - CEO SUITE    http://localhost:${PORT}/ceosuite/\n   - Work Wise    http://localhost:${PORT}/workwise/\n`);
+  console.log(`\n  Dev server running:\n   - References   http://localhost:${PORT}/mirror/\n   - Home         http://localhost:${PORT}/\n   - ABC    http://localhost:${PORT}/ceosuite/\n   - XYZ    http://localhost:${PORT}/workwise/\n`);
 });

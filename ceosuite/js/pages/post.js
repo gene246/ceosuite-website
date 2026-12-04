@@ -13,7 +13,7 @@
     el.innerHTML = '<div class="article"><h1>Article not found</h1><p><a class="accent" href="' + type + '.html">Back to ' + type + '</a></p></div>';
     return;
   }
-  document.title = post.title + ' | CEO SUITE';
+  document.title = post.title + ' | ABC';
 
   var more = posts.filter(function (p) { return p.slug !== slug; }).slice(0, 3);
   el.innerHTML =

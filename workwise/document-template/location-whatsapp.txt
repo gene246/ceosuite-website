@@ -1,4 +1,4 @@
-Hello Work Wise team, Could you share details of this office?
+Hello XYZ team, Could you share details of this office?
 I'm {fullName}.
 
 Company Name: {company}

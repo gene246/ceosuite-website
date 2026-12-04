@@ -1,4 +1,4 @@
-Hello CEO SUITE team, I'd like to discuss a property partnership.
+Hello ABC team, I'd like to discuss a property partnership.
 I'm {fullName}.
 
 Company Name: {company}

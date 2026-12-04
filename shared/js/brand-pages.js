@@ -173,7 +173,7 @@
     const link = document.createElement('a');
     link.className = 'sister-brand';
     link.href = local(site === 'ceosuite' ? '../workwise/' : '../ceosuite/');
-    link.textContent = site === 'ceosuite' ? 'Work Wise' : 'CEO SUITE';
+    link.textContent = site === 'ceosuite' ? 'XYZ' : 'ABC';
     actions.append(link);
   }
   addBrandLink();
@@ -189,7 +189,7 @@
       if(media.tagName!=='A') {
         const link=document.createElement('a');
         link.className=media.className;link.href=button.href;
-        link.setAttribute('aria-label',wise?'Work Wise homepage':'CEO SUITE homepage');
+        link.setAttribute('aria-label',wise?'XYZ homepage':'ABC homepage');
         link.append(...media.childNodes);media.replaceWith(link);
       }
     }
@@ -497,7 +497,7 @@
     sidebar.nextElementSibling.classList.add('faq-directory-answers');
     const heading=sidebar.querySelector('h1');
     const intro=document.createElement('div');intro.className='faq-directory-intro';
-    const eyebrow=document.createElement('p');eyebrow.className='faq-directory-eyebrow';eyebrow.textContent='CEO SUITE · YOUR QUESTIONS, ANSWERED';
+    const eyebrow=document.createElement('p');eyebrow.className='faq-directory-eyebrow';eyebrow.textContent='ABC · YOUR QUESTIONS, ANSWERED';
     const description=heading.nextElementSibling;
     intro.append(eyebrow,heading,description);
     layout.before(intro);
@@ -564,7 +564,7 @@
     call.href=source.href;
     const number=source.textContent.trim().replace(/\s+/g,' ');
     call.querySelector('span').textContent=number;
-    call.setAttribute('aria-label','Call CEO SUITE '+number);
+    call.setAttribute('aria-label','Call ABC '+number);
     whatsapp.title='Chat on WhatsApp';
   }
   mountContactDock();

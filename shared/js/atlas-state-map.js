@@ -76,7 +76,7 @@ export async function mountStateMap(host,state,isCurrent=()=>true) {
     const photo=el('a',content);photo.href=office.href;
     const img=el('img',photo);img.src=office.image;img.alt=office.name+' Exterior';
     el('strong',content,office.name);el('p',content,office.address);
-    if(office.photoCredit&&office.photoCredit!=='CEO SUITE'){const credit=el('a',content,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}
+    if(office.photoCredit&&office.photoCredit!=='ABC'){const credit=el('a',content,'Photo: '+office.photoCredit,'atlas-photo-credit');credit.href=office.photoSource;credit.target='_blank';credit.rel='noopener';}
     const link=el('a',content,'View More ↗','atlas-popup-action');link.href=office.href;link.dataset.ceoButton='primary';
     popup.hidden=false;pins.forEach((pin,j)=>pin.setAttribute('aria-expanded',String(i===j)));position();
     const pin=pins[i];

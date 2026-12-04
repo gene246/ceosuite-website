@@ -1,4 +1,4 @@
-Hello CEO SUITE team, I'd like to enquire about booking a service.
+Hello ABC team, I'd like to enquire about booking a service.
 I'm {fullName}.
 
 Company Name: {company}

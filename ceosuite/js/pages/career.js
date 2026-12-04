@@ -11,7 +11,7 @@
     el.innerHTML = '<h1>Position not found</h1><p><a class="accent" href="careers.html">See all open positions</a></p>';
     return;
   }
-  document.title = job.title + ' | Careers | CEO SUITE';
+  document.title = job.title + ' | Careers | ABC';
   el.innerHTML =
     '<a class="link-arrow" style="margin-bottom:18px" href="careers.html">All positions</a>' +
     '<h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:24px">' + E(job.title) + '</h1>' +

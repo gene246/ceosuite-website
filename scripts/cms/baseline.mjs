@@ -246,7 +246,7 @@ function wiseWorkspaceFields() {
     const section='Home · '+product.title;
     for(const [slot,label,value] of [
       ['title','Heading',card.title],['copy','Description',card.copy],['label','Photo Caption',card.label],['price','Price',product.prices[0].value],
-      ['alt','Photo Alternative Text',product.title+' at Work Wise'],
+      ['alt','Photo Alternative Text',product.title+' at XYZ'],
       ...card.perks.map((perk,index)=>['perk'+index,'Highlight '+(index+1),perk]),
     ]) {
       const binding='interactive-'+fingerprint(space+'-'+slot);

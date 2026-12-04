@@ -1,6 +1,6 @@
 Subject: Meeting Room Enquiry — {location}
 
-Dear CEO SUITE Team,
+Dear ABC Team,
 
 I would like to enquire about a meeting room for my planned meeting or event.
 My name is {fullName}.

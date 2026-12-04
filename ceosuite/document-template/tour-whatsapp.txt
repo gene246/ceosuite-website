@@ -1,4 +1,4 @@
-Hello CEO SUITE team, Could I arrange an office tour?
+Hello ABC team, Could I arrange an office tour?
 I'm {fullName}.
 
 Company Name: {company}

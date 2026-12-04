@@ -1,4 +1,4 @@
-/* Work Wise home only. Native scrolling stays in control in both directions. */
+/* XYZ home only. Native scrolling stays in control in both directions. */
 let dispose;
 export function mountHeroScroll() {
   dispose?.();

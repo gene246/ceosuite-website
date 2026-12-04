@@ -6,13 +6,13 @@
  * (WORKWISE_WHATSAPP_NUMBER / WORKWISE_CONTACT_EMAIL).
  */
 window.WW_SITE = {
-  name: 'Work Wise',
+  name: 'XYZ',
   logoWhite: 'img/uploads/sites/2/2026/06/Work-Wise-White-1.svg',
   logoBlue: 'img/uploads/sites/2/2026/06/Work-Wise-Blue-1.svg',
-  tagline: 'Flexible workspaces in Central Hong Kong, by CEO SUITE.',
-  phone: '+852 6795 3268',
-  phoneHref: 'tel:+85267953268',
-  emailDisplay: 'sales@hk.ceosuite.com',
+  tagline: 'Flexible workspaces in Central Hong Kong, by ABC.',
+  phone: '+65 80837723',
+  phoneHref: 'tel:+6580837723',
+  emailDisplay: 'taneuzin.developer.01@gmail.com',
   social: {
     linkedin: 'https://www.linkedin.com/company/ceo-suite',
     instagram: 'https://www.instagram.com/ceosuite/',

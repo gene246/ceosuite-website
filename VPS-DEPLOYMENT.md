@@ -2,6 +2,8 @@
 
 Use Ubuntu Server 24.04 LTS, x64, Gen2. You’ll need a VPS account with `sudo`, access to the private repo’s GitHub settings, and control of the site’s DNS. Replace `example.com`, `VPS_IP` and `VPS_USER` with your values. Allow inbound TCP 22 from your IP and TCP 80 and 443 from the internet in the provider firewall and any firewall enabled on Ubuntu.
 
+One VPS runs both components. Nginx serves the static ABC and XYZ site and forwards `/admin`, `/api` and the CMS preview routes to the Node service on loopback. Disk mode stores CMS edits and uploads under `/srv/ceosuite/data` and publishes a new static release on this server when staff save changes.
+
 ## 1. Sign in from Windows
 
 Run in PowerShell. Reuse the key if you already made it.
@@ -76,7 +78,7 @@ sudo -u ceosuite cat /srv/ceosuite/.ssh/id_ed25519.pub
 In the GitHub repository, open **Settings → Deploy keys → Add deploy key** and paste the server’s public key. Leave **Allow write access** unchecked. Compare GitHub’s host fingerprint on first connection. [Deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys) · [Host fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
 
 ~~~bash
-sudo -u ceosuite -H sh -c 'umask 027; git clone --branch main git@github.com:gene246/ceosuite-website.git /srv/ceosuite/app'
+sudo -u ceosuite -H sh -c 'umask 027; git clone --branch test-server git@github.com:gene246/ceosuite-website.git /srv/ceosuite/app'
 cd /srv/ceosuite/app
 sudo -u ceosuite npm ci --prefix admin --omit=dev
 ~~~
@@ -92,7 +94,7 @@ sudo -u ceosuite node -p "require('node:crypto').randomBytes(32).toString('hex')
 sudo -u ceosuite nano admin/.env
 ~~~
 
-Set `SITE_URL=https://example.com` in the root `.env`. Check both brands’ contact values there. Set these values in `admin/.env` and paste the generated session secret. Disk mode works without GitHub App credentials.
+Set `SITE_URL=https://example.com` in the root `.env`. This branch sets both brands’ contact defaults in `.env.example`. Set the root `.env` contact values to match if reusing an existing server configuration. Set these values in `admin/.env` and paste the generated session secret. Disk mode works without GitHub App credentials.
 
 ~~~dotenv
 CMS_STORAGE_MODE=disk
@@ -250,13 +252,13 @@ sudo nginx -t
 
 Keep the backup private and off the VPS. A failed build leaves the existing public release active.
 
-After backing up, run `sudo -i` and update the code from `main`.
+After backing up, run `sudo -i` and update the code from `test-server`.
 
 ~~~bash
 cd /srv/ceosuite/app
 sudo -u ceosuite git rev-parse HEAD
 sudo systemctl stop ceosuite-cms
-sudo -u ceosuite -H sh -c 'umask 027; git switch main && git pull --ff-only origin main' &&
+sudo -u ceosuite -H sh -c 'umask 027; git switch test-server && git pull --ff-only origin test-server' &&
   sudo -u ceosuite npm ci --prefix admin --omit=dev &&
   sudo -u ceosuite -g www-data sh -c 'umask 027; npm --prefix admin run build:live' &&
   sudo systemctl start ceosuite-cms

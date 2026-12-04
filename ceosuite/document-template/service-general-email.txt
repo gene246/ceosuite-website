@@ -1,6 +1,6 @@
 Subject: Business Service Enquiry — {service}
 
-Dear CEO SUITE Team,
+Dear ABC Team,
 
 I would like further information about your business services.
 My name is {fullName}.

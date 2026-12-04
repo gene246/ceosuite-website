@@ -40,7 +40,7 @@ function mount() {
     }
     const officeField=fields.find(f=>f.name==='location'&&f.fill==='locations');
     if(officeField) {
-      officeField.options.forEach(o=>{const office=directory.find(l=>l.name===o.value||l.name.replace(/^Work Wise /,'')===o.value);o.city=office?.city||o.label.split(' – ')[1];});
+      officeField.options.forEach(o=>{const office=directory.find(l=>l.name===o.value||l.name.replace(/^XYZ /,'')===o.value);o.city=office?.city||o.label.split(' – ')[1];});
       if(officeField.options.every(o=>o.city))fields.unshift({name:'cityChoice',label:'State',type:'choice',required:true,
         value:officeField.options.find(o=>o.value===officeField.value)?.city||'',options:[...new Set(officeField.options.map(o=>o.city))].map(c=>({label:c,value:c}))});
     }
@@ -81,7 +81,7 @@ function mount() {
   if(oldBlock && oldBlock.parentElement===main){oldBlock.hidden=true;oldBlock.classList.add('ef-source');}
   let purpose=sources.has(query.get('type'))?query.get('type'):null,index=purpose?0:-1;
   const top=node('div',host,'','ef-top');
-  if(wise)node('span',top,'WORK WISE · ENQUIRE NOW','ef-eyebrow');
+  if(wise)node('span',top,'XYZ · ENQUIRE NOW','ef-eyebrow');
   const progress=node('span',top,'','ef-progress');progress.setAttribute('aria-live','polite');
   const track=node('div',host,'','ef-track'),bar=node('span',track);
   const body=node('div',host,'','ef-body');

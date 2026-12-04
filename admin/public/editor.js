@@ -9,7 +9,7 @@ const get=id=>document.getElementById(id);
 const login=get('login'), editor=get('editor'), panel=get('content'), brandSelect=get('brand');
 const categories={pages:'Website Pages',offices:'Building Listings',markets:'Countries',media:'Website Photos',contact:'Contact Details',lists:'Listed Components',landing:'Landing Page'};
 const listingEditors={careerPages:'Career Vacancies',workspacePages:'Workspace Listings'};
-const brands={ceosuite:'CEO SUITE',workwise:'Work Wise'};
+const brands={ceosuite:'ABC',workwise:'XYZ'};
 const officeNames={name:'Building name',market:'Country',city:'City',address:'Complete address',headline:'Showcase headline',
   description:'Description',info:'Building details',hours:'Opening hours',phone:'Phone',
   email:'Email',lat:'Latitude',lon:'Longitude',archived:'Archive this office',redirect:'Previous redirect'};
@@ -393,7 +393,8 @@ function pageLabel(id) {
   if(id==='404.html') return 'Page Not Found (404)';
   const name=id.replace(/\.html$/,'').split('/').at(-1).replaceAll('-amp-','-and-');
   const qualifier=id.startsWith('partials/')?' Form':id.startsWith('product/')?' Product':'';
-  return readable(name).replace(/\b[a-z]/g,letter=>letter.toUpperCase()).replace(/\bCeo\b/g,'CEO')+qualifier;
+  return readable(name).replace(/\b[a-z]/g,letter=>letter.toUpperCase())
+    .replace(/\bCeo Suite\b/g,'ABC').replace(/\bWork Wise\b/g,'XYZ').replace(/\bCeo\b/g,'CEO')+qualifier;
 }
 
 function fieldLabel(type,path,id) {
@@ -1864,7 +1865,7 @@ openOnComputer(()=>{signInView().catch(error=>show(error.message,true));});
 
 const policies={
   privacy:{title:'Privacy Statement',paragraphs:[
-    'This Content Management System is for authorised staff managing CEO SUITE and Work Wise website content.',
+    'This Content Management System is for authorised staff managing ABC and XYZ website content.',
     'The system processes your username, role, sign-in session and content changes. Draft history can include your account identifier and action timestamps. Passwords are checked against private password hashes.',
     'A necessary session cookie keeps you signed in. Hosting and repository services process data used to operate the CMS and store drafts. Access is limited by staff permissions.',
     'Avoid entering personal or confidential information in website content unless it is approved for publication. Contact your CMS administrator about account access, corrections, removal requests or retention arrangements. Sign out when using a shared device.'

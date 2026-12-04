@@ -18,7 +18,7 @@
   var slug = WW.qs('slug'), post = posts.filter(function (p) { return p.slug === slug; })[0];
   var el = document.getElementById('post');
   if (!post) { el.innerHTML = '<div class="article"><h1>Article not found</h1><p><a class="btn btn--navy" href="blogs.html">Back to blogs</a></p></div>'; return; }
-  document.title = post.title + ' | Work Wise';
+  document.title = post.title + ' | XYZ';
   el.innerHTML = '<div class="article"><a href="blogs.html" style="font-weight:700">← Back</a><h1>' + E(post.title) + '</h1>' +
     '<time class="muted" datetime="' + E(post.date) + '">' + E(WW.fmtDate(post.date)) + '</time>' +
     (post.image ? '<img class="article__hero" src="' + E(post.image) + '" alt="">' : '') + '<div class="article__body">' + SafeContent.html(post.body) + '</div></div>';

@@ -1,4 +1,4 @@
-Hello Work Wise team, I'd like to know more about your workspace options.
+Hello XYZ team, I'd like to know more about your workspace options.
 I'm {fullName}.
 
 Company Name: {company}

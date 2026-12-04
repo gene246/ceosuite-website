@@ -77,7 +77,7 @@ with sync_playwright() as pw:
         page.context.route("https://**/*", lambda route: route.abort())
         page.goto(origin + "/admin/")
         expect(page.get_by_role("heading", name="Staff sign in")).to_be_visible()
-        for brand in ("CEO SUITE", "Work Wise"):
+        for brand in ("ABC", "XYZ"):
             expect(page.get_by_role("img", name=brand, exact=True)).not_to_have_js_property("naturalWidth", 0)
         assert page.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#772b35"
         expect(page.get_by_label("Password")).not_to_be_visible()
@@ -175,7 +175,7 @@ with sync_playwright() as pw:
     action_home(editor)
     fixed.get_by_role("region", name="About Us", exact=True).get_by_role("region", name="Resources").get_by_role("button", name="Blog", exact=True).click()
     editor.get_by_role("button", name="Settings", exact=True).click()
-    expect(editor.get_by_label("Browser Tab Title", exact=True)).to_have_value("Blog | CEO SUITE")
+    expect(editor.get_by_label("Browser Tab Title", exact=True)).to_have_value("Blog | ABC")
     search_description = editor.get_by_label("Search Results Description", exact=True)
     expect(search_description).to_be_hidden()
     editor.locator("details.optional-fields > summary").click()
@@ -195,7 +195,7 @@ with sync_playwright() as pw:
     expect(not_found.locator(".site-header__inner .regional-controls")).to_be_visible()
     listed_section(editor, "Edit", "Career Vacancies")
     editor.get_by_label("Vacancy", exact=True).select_option("career/marketing-manager-ceo-suite.html")
-    expect(editor.get_by_role("heading", name="Marketing Manager CEO Suite", exact=True)).to_be_visible()
+    expect(editor.get_by_role("heading", name="Marketing Manager ABC", exact=True)).to_be_visible()
     expect(editor.locator("#editor")).to_have_js_property("inert", False, timeout=15000)
     editor.get_by_label("Country", exact=True).select_option("cn")
     expect(editor.get_by_label("Language edition")).to_have_value("en-cn")
@@ -915,12 +915,12 @@ with sync_playwright() as pw:
     loading.pop().continue_()
     expect(viewer.locator("#brand")).to_have_js_property("disabled", False, timeout=20000)
     expect(mask).to_be_hidden()
-    expect(viewer.get_by_role("radio", name="CEO SUITE")).to_be_checked()
-    viewer.get_by_role("radio", name="Work Wise").click()
+    expect(viewer.get_by_role("radio", name="ABC")).to_be_checked()
+    viewer.get_by_role("radio", name="XYZ").click()
     expect(viewer.locator("#delivery-steps")).to_have_attribute("data-phase", "editing")
     expect(viewer.locator("#delivery-complete")).to_be_hidden()
     expect(viewer.locator("html")).to_have_attribute("data-brand", "workwise")
-    expect(viewer.get_by_role("radio", name="Work Wise")).to_be_checked()
+    expect(viewer.get_by_role("radio", name="XYZ")).to_be_checked()
     assert viewer.locator("body > header").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(229, 232, 236)"
     assert viewer.locator("html").evaluate("el => getComputedStyle(el).getPropertyValue('--accent').trim()") == "#175cd3"
     expect(viewer.locator("[data-tab=home]")).to_have_attribute("aria-current", "page")

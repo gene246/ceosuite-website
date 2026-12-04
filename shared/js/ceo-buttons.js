@@ -1,4 +1,4 @@
-// Solid, native CEO SUITE actions. No canvas, shadow DOM or optical overlays.
+// Solid, native ABC actions. No canvas, shadow DOM or optical overlays.
 import './dropdown-navigation.js';
 
 const sheet = document.createElement('link');
@@ -49,7 +49,7 @@ function enhance(el) {
   if (!el.classList.contains('ceo-button')) {
     const text = el.textContent.trim();
     const icon = el.matches(carouselControls) || /^[←→↗↙↑↓+−–×‹›]$/.test(text) || !text;
-    const secondary = /^(View Office|Learn More|Explore Work Wise|Back|Previous|Edit|Cancel|Open Tour)/i.test(text) || el.matches('.flow-wise-link,.sister-brand,.atlas-back,.faq-tab,.ef-button:not(.ef-primary),.chat-choices button');
+    const secondary = /^(View Office|Learn More|Explore XYZ|Back|Previous|Edit|Cancel|Open Tour)/i.test(text) || el.matches('.flow-wise-link,.sister-brand,.atlas-back,.faq-tab,.ef-button:not(.ef-primary),.chat-choices button');
     el.classList.add('ceo-button');
     el.dataset.ceoButton = icon ? 'icon' : secondary ? 'secondary' : 'primary';
     if(el.matches('.ef-review .ef-text-button')) el.dataset.ceoButton='primary';

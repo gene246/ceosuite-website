@@ -5,7 +5,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const scriptUrl=document.currentScript.src;
 const base=new URL('../../'+site+'/',scriptUrl);
   function openWorkspaceIntro() {
-    if (site === 'workwise') return; // Work Wise owns its circle-inversion entrance.
+    if (site === 'workwise') return; // XYZ owns its circle-inversion entrance.
     if (window !== window.top || reducedMotion.matches || root.dataset.page === '404') return;
     const navigation = performance.getEntriesByType('navigation')[0];
     if (navigation?.type === 'back_forward' || navigation?.type === 'prerender') return;
@@ -26,8 +26,8 @@ const base=new URL('../../'+site+'/',scriptUrl);
     if (logo) {
       mark = new Image();mark.alt = '';mark.src = logo.src;
       wordmark.append(mark);
-      mark.onerror = ()=>{wordmark.textContent=site==='workwise'?'Work Wise':'CEO SUITE'};
-    } else wordmark.textContent=site==='workwise'?'Work Wise':'CEO SUITE';
+      mark.onerror = ()=>{wordmark.textContent=site==='workwise'?'XYZ':'ABC'};
+    } else wordmark.textContent=site==='workwise'?'XYZ':'ABC';
     const skip = document.createElement('button');
     skip.type = 'button';
     skip.textContent = 'Skip Intro';

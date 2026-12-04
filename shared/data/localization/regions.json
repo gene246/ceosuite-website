@@ -110,12 +110,12 @@
         "region": "sg",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+6591829667",
-        "phoneLabel": "+65 9182 9667",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/6591829667",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -128,12 +128,12 @@
         "region": "sg",
         "label": "简体中文",
         "shortLabel": "ZH",
-        "phone": "tel:+6591829667",
-        "phoneLabel": "+65 9182 9667",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/6591829667",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -146,12 +146,12 @@
         "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+85260866673",
-        "phoneLabel": "+852 6086 6673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/85260866673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -164,12 +164,12 @@
         "region": "hk",
         "label": "繁体中文",
         "shortLabel": "ZH",
-        "phone": "tel:+85260866673",
-        "phoneLabel": "+852 6086 6673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/85260866673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -182,12 +182,12 @@
         "region": "kr",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+821096325755",
-        "phoneLabel": "+82 10 9632 5755",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/821096325755",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -206,12 +206,12 @@
         "region": "kr",
         "label": "한국어",
         "shortLabel": "KO",
-        "phone": "tel:+821096325755",
-        "phoneLabel": "+82 10 9632 5755",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/82107280545",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -230,12 +230,12 @@
         "region": "my",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+60326150000",
-        "phoneLabel": "+603 2615 0000",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -248,12 +248,12 @@
         "region": "my",
         "label": "Bahasa Malaysia",
         "shortLabel": "MS",
-        "phone": "tel:+60326150000",
-        "phoneLabel": "+603 2615 0000",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -266,12 +266,12 @@
         "region": "id",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+628111508481",
-        "phoneLabel": "+62 811 1508 481",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/628111508481",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -284,12 +284,12 @@
         "region": "id",
         "label": "Bahasa Indonesia",
         "shortLabel": "ID",
-        "phone": "tel:+628111508481",
-        "phoneLabel": "+62 811 1508 481",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/628111508481",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -302,12 +302,12 @@
         "region": "ph",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+639399327673",
-        "phoneLabel": "+63 939 932 7673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/639399327673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -320,12 +320,12 @@
         "region": "ph",
         "label": "Filipino",
         "shortLabel": "FIL",
-        "phone": "tel:+639399327673",
-        "phoneLabel": "+63 939 932 7673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/639399327673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -338,12 +338,12 @@
         "region": "th",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+66830678870",
-        "phoneLabel": "+66 83 067 8870",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/66830678870",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -361,12 +361,12 @@
         "region": "th",
         "label": "แบบไทย",
         "shortLabel": "TH",
-        "phone": "tel:+66830678870",
-        "phoneLabel": "+66 83 067 8870",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/66830678870",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -384,12 +384,12 @@
         "region": "vn",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+84837048668",
-        "phoneLabel": "+84 83 704 8668",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/84837048668",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -402,12 +402,12 @@
         "region": "vn",
         "label": "Tiếng Việt",
         "shortLabel": "VI",
-        "phone": "tel:+84837048668",
-        "phoneLabel": "+84 83 704 8668",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/84837048668",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -420,8 +420,8 @@
         "region": "cn",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+8615900521427",
-        "phoneLabel": "+86 159 0052 1427",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WeChat",
@@ -438,8 +438,8 @@
         "region": "cn",
         "label": "简体中文",
         "shortLabel": "ZH",
-        "phone": "tel:+8615900521427",
-        "phoneLabel": "+86 159 0052 1427",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WeChat",
@@ -456,12 +456,12 @@
         "region": "jp",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+60327319333",
-        "phoneLabel": "+60 (3) 2731 9333",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60327319333",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -479,12 +479,12 @@
         "region": "jp",
         "label": "日本語",
         "shortLabel": "JA",
-        "phone": "tel:+60327319333",
-        "phoneLabel": "+60 (3) 2731 9333",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60327319333",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -502,12 +502,12 @@
         "region": "sg",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+6591829667",
-        "phoneLabel": "+65 9182 9667",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/6591829667",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -521,12 +521,12 @@
         "managed": true,
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+6591829667",
-        "phoneLabel": "+65 9182 9667",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/6591829667",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -539,12 +539,12 @@
         "region": "hk",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+85260866673",
-        "phoneLabel": "+852 6086 6673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/85260866673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -557,12 +557,12 @@
         "region": "hk",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+85260866673",
-        "phoneLabel": "+852 6086 6673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/85260866673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -575,12 +575,12 @@
         "region": "kr",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+821096325755",
-        "phoneLabel": "+82 10 9632 5755",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/821096325755",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -599,12 +599,12 @@
         "region": "kr",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+821096325755",
-        "phoneLabel": "+82 10 9632 5755",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/821096325755",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -623,12 +623,12 @@
         "region": "my",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+60326150000",
-        "phoneLabel": "+603 2615 0000",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -641,12 +641,12 @@
         "region": "my",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+60326150000",
-        "phoneLabel": "+603 2615 0000",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -659,12 +659,12 @@
         "region": "id",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+628111508481",
-        "phoneLabel": "+62 811 1508 481",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/628111508481",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -677,12 +677,12 @@
         "region": "id",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+628111508481",
-        "phoneLabel": "+62 811 1508 481",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/628111508481",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -695,12 +695,12 @@
         "region": "ph",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+639399327673",
-        "phoneLabel": "+63 939 932 7673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/639399327673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -713,12 +713,12 @@
         "region": "ph",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+639399327673",
-        "phoneLabel": "+63 939 932 7673",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/639399327673",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -731,12 +731,12 @@
         "region": "th",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+66830678870",
-        "phoneLabel": "+66 83 067 8870",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/66830678870",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -754,12 +754,12 @@
         "region": "th",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+66830678870",
-        "phoneLabel": "+66 83 067 8870",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/66830678870",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -777,12 +777,12 @@
         "region": "vn",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+84837048668",
-        "phoneLabel": "+84 83 704 8668",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/84837048668",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -795,12 +795,12 @@
         "region": "vn",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+84837048668",
-        "phoneLabel": "+84 83 704 8668",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/84837048668",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -813,8 +813,8 @@
         "region": "cn",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+8615900521427",
-        "phoneLabel": "+86 159 0052 1427",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WeChat",
@@ -831,8 +831,8 @@
         "region": "cn",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+8615900521427",
-        "phoneLabel": "+86 159 0052 1427",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WeChat",
@@ -849,12 +849,12 @@
         "region": "jp",
         "label": "简体中文",
         "shortLabel": "简",
-        "phone": "tel:+60327319333",
-        "phoneLabel": "+60 (3) 2731 9333",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60327319333",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -872,12 +872,12 @@
         "region": "jp",
         "label": "繁體中文",
         "shortLabel": "繁",
-        "phone": "tel:+60327319333",
-        "phoneLabel": "+60 (3) 2731 9333",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60327319333",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           },
           {
@@ -925,13 +925,13 @@
         "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+85267953268",
-        "phoneLabel": "+852 6795 3268",
-        "phoneSource": "Work Wise Hong Kong office directory",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
+        "phoneSource": "XYZ Hong Kong office directory",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -943,13 +943,13 @@
         "region": "hk",
         "label": "繁體中文",
         "shortLabel": "ZH",
-        "phone": "tel:+85267953268",
-        "phoneLabel": "+852 6795 3268",
-        "phoneSource": "Work Wise Hong Kong office directory",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
+        "phoneSource": "XYZ Hong Kong office directory",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -961,13 +961,13 @@
         "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+85267953268",
-        "phoneLabel": "+852 6795 3268",
-        "phoneSource": "Work Wise Hong Kong office directory",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
+        "phoneSource": "XYZ Hong Kong office directory",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -979,13 +979,13 @@
         "region": "hk",
         "label": "简体中文",
         "shortLabel": "ZH",
-        "phone": "tel:+85267953268",
-        "phoneLabel": "+852 6795 3268",
-        "phoneSource": "Work Wise Hong Kong office directory",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
+        "phoneSource": "XYZ Hong Kong office directory",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -998,13 +998,13 @@
         "region": "hk",
         "label": "简体中文",
         "shortLabel": "ZH",
-        "phone": "tel:+85267953268",
-        "phoneLabel": "+852 6795 3268",
-        "phoneSource": "Work Wise Hong Kong office directory",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
+        "phoneSource": "XYZ Hong Kong office directory",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/85267953268",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -1016,13 +1016,13 @@
         "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+85267953268",
-        "phoneLabel": "+852 6795 3268",
-        "phoneSource": "Work Wise Hong Kong office directory",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
+        "phoneSource": "XYZ Hong Kong office directory",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],
@@ -1034,13 +1034,13 @@
         "region": "hk",
         "label": "English",
         "shortLabel": "EN",
-        "phone": "tel:+85267953268",
-        "phoneLabel": "+852 6795 3268",
-        "phoneSource": "Work Wise Hong Kong office directory",
+        "phone": "tel:+6580837723",
+        "phoneLabel": "+65 80837723",
+        "phoneSource": "XYZ Hong Kong office directory",
         "channels": [
           {
             "label": "WhatsApp",
-            "href": "https://wa.me/60123606982",
+            "href": "https://wa.me/6580837723",
             "icon": "whatsapp"
           }
         ],

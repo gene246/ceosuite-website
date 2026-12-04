@@ -17,10 +17,10 @@
   screen.className = 'ww-intro';
   screen.setAttribute('role','dialog');
   screen.setAttribute('aria-modal','true');
-  screen.setAttribute('aria-label','Welcome to Work Wise');
+  screen.setAttribute('aria-label','Welcome to XYZ');
   screen.innerHTML = '<div class="ww-intro-ball" aria-hidden="true"></div>' +
-    '<div class="ww-intro-layer"><p class="ww-intro-brand">work wise</p><p>A little space.<br>A lot of possibility.</p></div>' +
-    '<div class="ww-intro-layer ww-intro-inverse" aria-hidden="true"><p class="ww-intro-brand">work wise</p><p>A little space.<br>A lot of possibility.</p></div>' +
+    '<div class="ww-intro-layer"><p class="ww-intro-brand">XYZ</p><p>A little space.<br>A lot of possibility.</p></div>' +
+    '<div class="ww-intro-layer ww-intro-inverse" aria-hidden="true"><p class="ww-intro-brand">XYZ</p><p>A little space.<br>A lot of possibility.</p></div>' +
     '<button type="button" class="ww-intro-skip">Skip intro <span class="ui-diagonal-arrow" aria-hidden="true"></span></button>';
   document.body.prepend(screen);
   root.dataset.wiseIntro = '';

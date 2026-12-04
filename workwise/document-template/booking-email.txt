@@ -1,6 +1,6 @@
 Subject: Workspace Booking Enquiry — {space}
 
-Dear Work Wise Team,
+Dear XYZ Team,
 
 I would like to enquire about reserving workspace for my preferred schedule.
 My name is {fullName}.

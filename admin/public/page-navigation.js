@@ -23,7 +23,7 @@ const navigation = {
     {label:'Home', pages:['index.html']},
     {label:'Our Spaces', pages:[['spaces.html','Explore All Spaces'],'coworking.html','private-offices.html',['meeting-room.html','Meeting Rooms'],'virtual-office.html']},
     {label:'Locations', pages:[['locations.html','Explore Hong Kong']]},
-    {label:'Good to Know', pages:[['why-choose-us.html','Why Work Wise?'],['blogs.html','Stories & Ideas'],'news.html','faqs.html',
+    {label:'Good to Know', pages:[['why-choose-us.html','Why XYZ?'],['blogs.html','Stories & Ideas'],'news.html','faqs.html',
       ['property-owner.html','Partner With Us'],'partials/property-owner.html']},
     {label:'Get in Touch', pages:['get-in-touch.html','partials/get-in-touch.html']},
     {label:'Come Take a Look', pages:['book-a-tour.html','partials/book-a-tour.html']},

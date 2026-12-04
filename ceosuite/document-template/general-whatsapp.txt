@@ -1,4 +1,4 @@
-Hello CEO SUITE team, I'd like to know more about your workspace options.
+Hello ABC team, I'd like to know more about your workspace options.
 I'm {fullName}.
 
 Company Name: {company}

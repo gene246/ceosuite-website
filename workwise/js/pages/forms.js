@@ -1,7 +1,7 @@
 /**
- * workwise/js/pages/forms.js  -  fills dropdowns on the Work Wise enquiry forms
+ * workwise/js/pages/forms.js  -  fills dropdowns on the XYZ enquiry forms
  * ---------------------------------------------------------------------------
- *   <select data-fill="locations">  every Work Wise location (data/locations.js)
+ *   <select data-fill="locations">  every XYZ location (data/locations.js)
  *   <select data-fill="spaces">     the four space types      (data/spaces.js)
  *
  * Pre-selection from the URL:  ?location=Nan%20Fung%20Tower   ?space=Coworking

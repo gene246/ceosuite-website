@@ -34,10 +34,10 @@ window.CEO_HOME = {
     title: 'Offices with On-Site Support',
     subtitle: 'Integrated Business & Workplace Solutions in Asia',
     text: [
-      'CEO SUITE is a premium workspace and business solutions provider with nearly 30 years of experience supporting multinational companies across Asia.',
+      'ABC is a premium workspace and business solutions provider with nearly 30 years of experience supporting multinational companies across Asia.',
       'Trusted by global enterprises, we deliver high-end offices, professional services, and local expertise in prime business locations.',
     ],
-    cta: { label: 'Discover the CEO SUITE Advantage', href: 'office-services.html' },
+    cta: { label: 'Discover the ABC Advantage', href: 'office-services.html' },
   },
 
   /* 3D virtual tours (Matterport). `id` is the `m=` value of the share link. */
@@ -54,11 +54,11 @@ window.CEO_HOME = {
   ],
 
   testimonials: [
-    { quote: 'Everyone knows this prime location well, and CEO SUITE’s outstanding team consistently goes the extra mile, delivering attentive, high-quality service that truly feels like home.', name: 'Percy Chin', role: 'Managing Director, Warner Bros', logo: 'img/uploads/2026/04/a6478a37c9e17db2f1320949cb18506f197bfbc9.png' },
+    { quote: 'Everyone knows this prime location well, and ABC’s outstanding team consistently goes the extra mile, delivering attentive, high-quality service that truly feels like home.', name: 'Percy Chin', role: 'Managing Director, Warner Bros', logo: 'img/uploads/2026/04/a6478a37c9e17db2f1320949cb18506f197bfbc9.png' },
     { quote: 'When we faced challenges renewing our practice license, your team handled every detail with care, resulting in the successful approval of our work and residence permits.', name: 'John Eldred', role: 'Keller and Hackmann LLP', logo: 'img/uploads/2026/04/Frame-1000015129-1.png' },
-    { quote: 'CEO SUITE provides a supportive environment that allows us to focus on our work, with a prime location and dedicated staff that strengthen our clients’ confidence.', name: 'Choi Jong Kyoo', role: 'Chief Representative, POSCO Steel', logo: 'img/uploads/2026/04/Frame-1000015129-2.png' },
-    { quote: 'CEO SUITE facilities are great, and access to all our market entry is a short walk away.', name: 'Peter Knox', role: 'Country Managing Partner, Ernst & Young' },
-    { quote: 'On behalf of the Embassy of Ecuador, I sincerely thank CEO SUITE’s management and staff for their professionalism and support in establishing our Embassy in Indonesia. CEO SUITE comes highly recommended.', name: 'Alfonso Lopez Araujo', role: 'Ambassador of Ecuador in Indonesia' },
-    { quote: 'CEO SUITE is an ideal start-up point for new-to-market companies and service organizations. I strongly recommend CEO SUITE.', name: 'James Castle', role: 'The Castle Group President' },
+    { quote: 'ABC provides a supportive environment that allows us to focus on our work, with a prime location and dedicated staff that strengthen our clients’ confidence.', name: 'Choi Jong Kyoo', role: 'Chief Representative, POSCO Steel', logo: 'img/uploads/2026/04/Frame-1000015129-2.png' },
+    { quote: 'ABC facilities are great, and access to all our market entry is a short walk away.', name: 'Peter Knox', role: 'Country Managing Partner, Ernst & Young' },
+    { quote: 'On behalf of the Embassy of Ecuador, I sincerely thank ABC’s management and staff for their professionalism and support in establishing our Embassy in Indonesia. ABC comes highly recommended.', name: 'Alfonso Lopez Araujo', role: 'Ambassador of Ecuador in Indonesia' },
+    { quote: 'ABC is an ideal start-up point for new-to-market companies and service organizations. I strongly recommend ABC.', name: 'James Castle', role: 'The Castle Group President' },
   ],
 };

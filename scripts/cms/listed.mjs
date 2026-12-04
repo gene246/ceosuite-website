@@ -289,7 +289,7 @@ export function validateLists(brand,data,requireThat,validLocale) {
     const settings=kind==='news-settings';
     const listing=Object.hasOwn(listingTypes,kind)?listingTypes[kind]:null;
     requireThat(!listing||listing.brand===brand,'Choose a listing for this website.');
-    requireThat(!settings||brand==='workwise'&&slug==='archive','Choose the Work Wise News page.');
+    requireThat(!settings||brand==='workwise'&&slug==='archive','Choose the XYZ News page.');
     requireThat(patch&&typeof patch==='object'&&!Array.isArray(patch)&&
       Object.keys(patch).length&&Object.keys(patch).every(field=>field==='translations'||field==='archived'&&!settings||fieldLists[kind].includes(field)),
     'That item contains an unsupported field.');
@@ -746,7 +746,7 @@ export function renderLists(source,brand,file,locale,lists,offices) {
     const settings=patches['news-settings/archive'];
     const title=settings?.title||(locale==='zh-hans'?'新闻':locale.startsWith('zh')?'新聞':'News');
     tree.fill(heading,'<span data-cms-copy>'+esc(title)+'</span>');
-    updateArticleMeta(tree,{title:title+' | Work Wise',description:settings?.summary||title,image:'',canonical:prefix(brand,locale)+'news/'});
+    updateArticleMeta(tree,{title:title+' | XYZ',description:settings?.summary||title,image:'',canonical:prefix(brand,locale)+'news/'});
   }
   return tree.finish();
 }

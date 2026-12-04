@@ -43,7 +43,7 @@ export async function mountLogoWave(link) {
   const letters = [...svg.children].map(path=>({path,box:path.getBBox()}))
     .filter(({box})=>wise ? box.y<55 && box.height>10 : box.y<190 && box.height>=25)
     .sort((a,b)=>(wise ? Math.floor(a.box.y/30)-Math.floor(b.box.y/30) : 0)||a.box.x-b.box.x);
-  // Lift the CEO SUITE wordmark without narrowing the gaps between letters.
+  // Lift the ABC wordmark without narrowing the gaps between letters.
   const lift = document.documentElement.dataset.site==='ceosuite' && link.matches(primary)
     ? 'translateY(-7%)' : 'translateY(-4px) scale(1.2)';
   let animations = [], navigating = false, replaying = false;

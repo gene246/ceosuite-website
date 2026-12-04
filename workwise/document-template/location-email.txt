@@ -1,6 +1,6 @@
 Subject: Office Enquiry — {location}
 
-Dear Work Wise Team,
+Dear XYZ Team,
 
 I would like further information about your office.
 My name is {fullName}.

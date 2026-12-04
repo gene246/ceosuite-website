@@ -1,6 +1,6 @@
 Subject: Workspace Enquiry — {space}
 
-Dear Work Wise Team,
+Dear XYZ Team,
 
 I would like to learn more about your workspace options.
 My name is {fullName}.

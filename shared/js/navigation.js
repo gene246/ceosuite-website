@@ -61,7 +61,7 @@ window.BrandPageTransition=function(direction=1){
     return true;
   }
 
-  // This also runs on legacy detail and error pages with the Work Wise footer.
+  // This also runs on legacy detail and error pages with the XYZ footer.
   document.addEventListener('click',event=>{
     if (event.defaultPrevented || event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
     const a = event.target.closest('a[href]');
@@ -181,7 +181,7 @@ window.BrandPageTransition=function(direction=1){
   });
 
   function eligible(url) {
-    // The standalone Work Wise homepage has no recovered widget lifecycle.
+    // The standalone XYZ homepage has no recovered widget lifecycle.
     if (root.dataset.navigationMode === 'view') return false;
     if (!sameBrand(url) || (identity(url) && identity(url).locale !== root.lang)) return false;
     if (matchesEntry(url)) return true;

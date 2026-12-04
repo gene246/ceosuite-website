@@ -1,7 +1,7 @@
 /**
  * workwise/js/pages/location.js  -  location.html?slug=nan-fung-tower
  * ---------------------------------------------------------------------------
- * One template for every Work Wise location. The slug picks a record from
+ * One template for every XYZ location. The slug picks a record from
  * data/locations.js; this script draws: hero → perks → office solutions →
  * location details (address, hours, how to get there) → call-to-action.
  * ---------------------------------------------------------------------------
@@ -48,11 +48,11 @@
     '</div></section>';
 
   /* CTA */
-  html += '<section class="section"><div class="container"><div class="cta-band"><h2>Let’s get you set up</h2><p>Come see what Work Wise feels like.</p>' +
+  html += '<section class="section"><div class="container"><div class="cta-band"><h2>Let’s get you set up</h2><p>Come see what XYZ feels like.</p>' +
     '<div class="btn-row"><a class="btn btn--mint" href="get-in-touch.html?type=tour&amp;location=' + encodeURIComponent(L.name) + '">Book Now <img src="img/theme/wise/right-arrow.svg" alt=""></a>' +
     '<a class="btn btn--outline" href="get-in-touch.html">Get in Touch <img src="img/theme/wise/right-arrow-green.svg" alt=""></a></div></div></div></section>';
 
   main.innerHTML = html;
-  document.title = L.name + ' | Work Wise';
+  document.title = L.name + ' | XYZ';
   UI.refresh(main); Contact.init();
 })();
